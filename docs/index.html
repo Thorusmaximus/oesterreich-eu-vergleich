@@ -189,18 +189,17 @@ else {
       + ((nv||nst.length||nsw.length) ? '<div class="sdrit"><h3 class="svh">Ohne Wertung ('+nv+')'+infoIcon("Kennzahlen ohne Wertung: Ob ein hoher oder niedriger Platz gut ist, wird nicht bewertet. Rang 1 steht je nach Kennzahl für den höchsten oder den niedrigsten Wert. Es gelten dieselben Grenzen wie bei Stärken und Schwächen.")+'</h3><div class="ow">'+(nst.length?'<h3>Ganz vorne ('+nst.length+')</h3>'+li(nst,"",1):'')+(nsw.length?'<h3>Ganz hinten ('+nsw.length+')</h3>'+li(nsw,"",1):'')+'</div></div>' : '')
       + '</div>';
     // Vergleich mit einem anderen EU-Land: dieselben Grenzen, nur Kennzahlen mit Wertung
-    var ländern = {}; D.indikatoren.forEach(function(i){ (i.laender||[]).forEach(function(x){ if(x.code!=="AT") ländern[x.code]=x.name; }); });
+    var ländern = {}; D.indikatoren.forEach(function(i){ (i.laender||[]).forEach(function(x){ ländern[x.code]=x.name; }); }); ländern.AT="Österreich";
     var codes = Object.keys(ländern).sort(function(a,b){ return ländern[a].localeCompare(ländern[b],"de"); });
     var vb = document.createElement("div"); vb.className = "svgl";
-    vb.innerHTML = '<label for="svl">Mit einem anderen EU-Land vergleichen:</label> <select id="svl"><option value="">Kein Vergleich</option>'+codes.map(function(c){ return '<option value="'+c+'">'+ländern[c]+'</option>'; }).join('')+'</select>';
+    vb.innerHTML = '<label for="svl0">Land:</label> <select id="svl0">'+codes.map(function(c){ return '<option value="'+c+'"'+(c==="AT"?" selected":"")+'>'+ländern[c]+'</option>'; }).join('')+'</select> <label for="svl">vergleichen mit:</label> <select id="svl"><option value="">Kein Vergleich</option>'+codes.map(function(c){ return '<option value="'+c+'">'+ländern[c]+'</option>'; }).join('')+'</select>';
     box.insertBefore(vb, box.querySelector(".sustg"));
     box.querySelector(".svhint").addEventListener("click", function(){ setTimeout(function(){ var l=box.querySelector("#svl"); if(box.open && l){ l.focus({preventScroll:true}); l.scrollIntoView({block:"center",behavior:"smooth"}); } },50); });
     box.querySelector(".svhint").addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); this.click(); } });
     var sel = vb.querySelector("#svl"), svx = document.createElement("div"); svx.id="svx"; svx.className="svgl2"; box.appendChild(svx);
-    sel.addEventListener("change", function(){
-      var c = sel.value; box.classList.toggle("mitland",!!c); if(!c){ svx.innerHTML=""; return; }
-      fokus="AT"; render(c);
-    });
+    var sel0 = vb.querySelector("#svl0"), basis = "AT";
+    var aktual = function(){ basis = sel0.value; var c = sel.value===basis ? "" : sel.value; box.classList.toggle("mitland", !!c || basis!=="AT"); fokus="AT"; render(c); };
+    sel.addEventListener("change", aktual); sel0.addEventListener("change", aktual);
     var fokus="AT";
     var rk=function(i,code){ if(code==="AT"){ var o=i.oesterreich; return o && o.rang!=null ? o.rang : null; } var x=(i.laender||[]).filter(function(z){ return z.code===code; })[0]; return x && x.rank!=null ? x.rank : null; };
     var sortier=function(l,auf){ return l.sort(function(p,q){ var d=(p.r/p.n)-(q.r/q.n); return (auf?d:-d) || p.i.name.localeCompare(q.i.name,"de"); }); };
@@ -216,17 +215,17 @@ else {
       return {a:sortier(a,true), b:sortier(b2,false), na:sortier(na,true), nb:sortier(nb,false)};
     };
     var render=function(c){
-      if(!c){ svx.innerHTML=""; return; }
-      var fc = fokus==="AT" ? "AT" : c, oc = fokus==="AT" ? c : "AT", fn = fc==="AT" ? "Österreich" : ländern[c], on = oc==="AT" ? "Österreich" : ländern[c];
-      var L=listen(fc), A=listen("AT"), C=listen(c);
-      var lst=function(l,ton){ return l.length ? '<ul>'+l.map(function(e){ var o=rk(e.i,oc); return '<li><a href="indikator.html?id='+encodeURIComponent(e.i.id)+'"><span>'+e.i.name+(e.i.ausgeblendet?' <small>(Daten bis '+periode(e.i.periode)+')</small>':'')+'</span><b class="'+ton+'">Platz '+e.r+' <small>von '+e.n+'</small> <small class="oth">('+on+': '+(o==null?'–':'Platz '+o)+')</small></b></a></li>'; }).join('')+'</ul>' : '<p class="note">Keine.</p>'; };
+      if(!c && basis==="AT"){ svx.innerHTML=""; return; }
+      var fc = fokus==="AT" || !c ? basis : c, oc = !c ? null : fokus==="AT" ? c : basis, on = oc ? ländern[oc] : "";
+      var L=listen(fc), A=listen(basis), C=c ? listen(c) : null;
+      var lst=function(l,ton){ return l.length ? '<ul>'+l.map(function(e){ var o=oc?rk(e.i,oc):null; return '<li><a href="indikator.html?id='+encodeURIComponent(e.i.id)+'"><span>'+e.i.name+(e.i.ausgeblendet?' <small>(Daten bis '+periode(e.i.periode)+')</small>':'')+'</span><b class="'+ton+'">Platz '+e.r+' <small>von '+e.n+'</small> '+(oc?'<small class="oth">('+on+': '+(o==null?'–':'Platz '+o)+')</small>':'')+'</b></a></li>'; }).join('')+'</ul>' : '<p class="note">Keine.</p>'; };
       var sd=function(x,y){ var d=x-y; return (d>0?"+":d<0?"−":"±")+Math.abs(d); };
-      var saldo='<p class="svs"><b>'+ländern[c]+':</b> '+C.a.length+' Stärken, '+C.b.length+' Schwächen, Saldo <b>'+sd(C.a.length,C.b.length)+'</b><span class="svsep">&nbsp;&nbsp;·&nbsp;&nbsp;</span><br class="svbr"><b>Österreich:</b> '+A.a.length+' Stärken, '+A.b.length+' Schwächen, Saldo <b>'+sd(A.a.length,A.b.length)+'</b>'+infoIcon("Das Saldo ist die Zahl der Stärken minus die Zahl der Schwächen, nach denselben Grenzen und für dieselben Kennzahlen mit Wertung. Es ist eine reine Zählung ohne Gewichtung: Jede Kennzahl zählt gleich viel. Es berücksichtigt nur Plätze in der Spitze und am Ende, nicht das Mittelfeld. Fehlen einem Land Daten bei einzelnen Kennzahlen, hat es dort keine Möglichkeit auf eine Stärke oder Schwäche. Das Saldo sagt deshalb wenig darüber aus, welches Land insgesamt besser dasteht.")+'</p>';
-      var tog='<div class="svtog" role="group" aria-label="Sicht wählen"><span>Stärken und Schwächen von:</span><button type="button" data-f="AT" aria-pressed="'+(fokus==="AT")+'">Österreich</button><button type="button" data-f="X" aria-pressed="'+(fokus!=="AT")+'">'+ländern[c]+'</button></div>';
+      var saldo='<p class="svs">'+(C?'<b>'+ländern[c]+':</b> '+C.a.length+' Stärken, '+C.b.length+' Schwächen, Saldo <b>'+sd(C.a.length,C.b.length)+'</b><span class="svsep">&nbsp;&nbsp;·&nbsp;&nbsp;</span><br class="svbr">':'')+'<b>'+ländern[basis]+':</b> '+A.a.length+' Stärken, '+A.b.length+' Schwächen, Saldo <b>'+sd(A.a.length,A.b.length)+'</b>'+infoIcon("Das Saldo ist die Zahl der Stärken minus die Zahl der Schwächen, nach denselben Grenzen und für dieselben Kennzahlen mit Wertung. Es ist eine reine Zählung ohne Gewichtung: Jede Kennzahl zählt gleich viel. Es berücksichtigt nur Plätze in der Spitze und am Ende, nicht das Mittelfeld. Fehlen einem Land Daten bei einzelnen Kennzahlen, hat es dort keine Möglichkeit auf eine Stärke oder Schwäche. Das Saldo sagt deshalb wenig darüber aus, welches Land insgesamt besser dasteht.")+'</p>';
+      var tog=c ? '<div class="svtog" role="group" aria-label="Sicht wählen"><span>Stärken und Schwächen von:</span><button type="button" data-f="AT" aria-pressed="'+(fokus==="AT")+'">'+ländern[basis]+'</button><button type="button" data-f="X" aria-pressed="'+(fokus!=="AT")+'">'+ländern[c]+'</button></div>' : '';
       var on2=L.na.length+L.nb.length;
       svx.innerHTML = tog+saldo+'<div class="svdesk"><div class="sustg"><div><h3 class="good">Stärken ('+L.a.length+')</h3>'+lst(L.a,"good")+'</div><div><h3 class="bad">Schwächen ('+L.b.length+')</h3>'+lst(L.b,"bad")+'</div>'+(on2?'<div class="sdrit"><h3 class="svh">Ohne Wertung ('+on2+')'+infoIcon("Kennzahlen ohne Wertung: Ob ein hoher oder niedriger Platz gut ist, wird nicht bewertet. Rang 1 steht je nach Kennzahl für den höchsten oder den niedrigsten Wert. Es gelten dieselben Grenzen wie bei Stärken und Schwächen.")+'</h3><div class="ow"><h3>Ganz vorne ('+L.na.length+')</h3>'+lst(L.na,"")+'<h3>Ganz hinten ('+L.nb.length+')</h3>'+lst(L.nb,"")+'</div></div>':'')+'</div></div><p class="note">Hat ein Land bei einer Kennzahl keinen Platz, steht dort ein Strich.</p>';
     };
-    svx.addEventListener("click", function(e){ var b=e.target.closest(".svtog button"); if(!b) return; fokus = b.getAttribute("data-f")==="AT" ? "AT" : "X"; render(sel.value); });
+    svx.addEventListener("click", function(e){ var b=e.target.closest(".svtog button"); if(!b) return; fokus = b.getAttribute("data-f")==="AT" ? "AT" : "X"; render(sel.value===basis ? "" : sel.value); });
     box.querySelector("summary").addEventListener("click", function(e){ if(e.target.closest(".info")) e.preventDefault(); });
     var ap=document.getElementById("app"); ap.parentNode.insertBefore(box,ap);
   })();
