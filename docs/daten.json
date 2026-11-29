@@ -1,6 +1,6 @@
 {
  "beispiel": false,
- "aktualisiert": "2026-11-27",
+ "aktualisiert": "2026-11-29",
  "quelle": "Eurostat",
  "regierung": {
   "name": "Regierung Stocker",
@@ -21654,6 +21654,418 @@
    "gruppe": "Preise und Kosten"
   },
   {
+   "id": "eigentumsquote",
+   "name": "Eigentumsquote",
+   "pfeilModus": "wert",
+   "typ": "hoch",
+   "dez": 1,
+   "suffix": " %",
+   "diffEinheit": "Prozentpunkte",
+   "hinweis": "Eigentum schafft Vermögen und Sicherheit, ein großer Mietmarkt bietet dagegen mehr Flexibilität. Österreich liegt mit seinem großen Miet- und Genossenschaftssektor weit unten. Die Quote bezieht sich auf Personen, die Befragung der EZB zum Nettovermögen (Haushalte) kommt auf andere Werte.",
+   "umstritten": false,
+   "trendNeutral": false,
+   "schwelle": 2.1,
+   "schwelleArt": "relativ",
+   "datensatz": "ilc_lvho02",
+   "zusatz": null,
+   "takt": "jahr",
+   "einheit": "Anteil der Bevölkerung, der in der eigenen Wohnung oder im eigenen Haus wohnt",
+   "rangText": "Rang 1 = höchste Eigentumsquote",
+   "periode": "2025",
+   "vorherPeriode": "2024",
+   "anzahlLaender": 27,
+   "alter": 11,
+   "warnung": null,
+   "oesterreich": {
+    "wert": 54.2,
+    "rang": 26,
+    "wertVorher": 54.5,
+    "rangVorher": 26,
+    "schnitt": 54.2,
+    "schnittVorher": 54.5,
+    "veraenderung": -0.3,
+    "richtung": "stabil",
+    "urteil": "unverändert"
+   },
+   "eu": 68.5,
+   "euMittelwert": false,
+   "beste": {
+    "code": "SK",
+    "name": "Slowakei",
+    "value": 93.8,
+    "rank": 1,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 93.8,
+    "wertVorher": 93.1
+   },
+   "schlechteste": {
+    "code": "DE",
+    "name": "Deutschland",
+    "value": 47.2,
+    "rank": 27,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 47.2,
+    "wertVorher": 47.2
+   },
+   "rangVerlauf": [
+    {
+     "t": "2021",
+     "rang": 26,
+     "n": 27
+    },
+    {
+     "t": "2022",
+     "rang": 26,
+     "n": 27
+    },
+    {
+     "t": "2023",
+     "rang": 26,
+     "n": 27
+    },
+    {
+     "t": "2024",
+     "rang": 26,
+     "n": 27
+    },
+    {
+     "t": "2025",
+     "rang": 26,
+     "n": 27
+    }
+   ],
+   "rangVergleich": [
+    {
+     "label": "bei Regierungsantritt",
+     "t": "2024",
+     "rang": 26,
+     "n": 27,
+     "regierung": true
+    }
+   ],
+   "seitStart": {
+    "t": "2024",
+    "wert": 54.5,
+    "rang": 26,
+    "n": 27,
+    "schnitt": 54.5,
+    "veraenderung": -0.3,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "euVeraenderung": 0.1,
+    "euUrteil": "unverändert"
+   },
+   "rueckblick": null,
+   "laender": [
+    {
+     "code": "SK",
+     "name": "Slowakei",
+     "value": 93.8,
+     "rank": 1,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 93.8,
+     "wertVorher": 93.1
+    },
+    {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": 93.2,
+     "rank": 2,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 93.2,
+     "wertVorher": 94.3
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 91.4,
+     "rank": 3,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 91.4,
+     "wertVorher": 91
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": 89.8,
+     "rank": 4,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 89.8,
+     "wertVorher": 91.6
+    },
+    {
+     "code": "PL",
+     "name": "Polen",
+     "value": 87.2,
+     "rank": 5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 87.2,
+     "wertVorher": 87.1
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 86.5,
+     "rank": 6,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 86.5,
+     "wertVorher": 87.4
+    },
+    {
+     "code": "BG",
+     "name": "Bulgarien",
+     "value": 86.1,
+     "rank": 7,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 86.1,
+     "wertVorher": 86
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 82.2,
+     "rank": 8,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 82.2,
+     "wertVorher": 83.7
+    },
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": 79.7,
+     "rank": 9,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 79.7,
+     "wertVorher": 79.3
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 77.1,
+     "rank": 10,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 77.1,
+     "wertVorher": 75.9
+    },
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 75.1,
+     "rank": 11,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 75.1,
+     "wertVorher": 74.7
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 74.2,
+     "rank": 12,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 74.2,
+     "wertVorher": 74.8
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 73.6,
+     "rank": 13,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 73.6,
+     "wertVorher": 73.7
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": 71.2,
+     "rank": 14,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 71.2,
+     "wertVorher": 73.4
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 70.9,
+     "rank": 15,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 70.9,
+     "wertVorher": 70.3
+    },
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 70.9,
+     "rank": 15,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 70.9,
+     "wertVorher": 69.3
+    },
+    {
+     "code": "MT",
+     "name": "Malta",
+     "value": 70.9,
+     "rank": 15,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 70.9,
+     "wertVorher": 69.6
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 69.4,
+     "rank": 18,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 69.4,
+     "wertVorher": 69.7
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 69.2,
+     "rank": 19,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 69.2,
+     "wertVorher": 69.4
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 68.8,
+     "rank": 20,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 68.8,
+     "wertVorher": 68.8
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 66.9,
+     "rank": 21,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 66.9,
+     "wertVorher": 68.1
+    },
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": 64.6,
+     "rank": 22,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 64.6,
+     "wertVorher": 64.8
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 64.1,
+     "rank": 23,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 64.1,
+     "wertVorher": 63.5
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": 61.4,
+     "rank": 24,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 61.4,
+     "wertVorher": 61.2
+    },
+    {
+     "code": "DK",
+     "name": "Dänemark",
+     "value": 58.4,
+     "rank": 25,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 58.4,
+     "wertVorher": 60.9
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 54.2,
+     "rank": 26,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 54.2,
+     "wertVorher": 54.5
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 47.2,
+     "rank": 27,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 47.2,
+     "wertVorher": 47.2
+    }
+   ],
+   "schweiz": {
+    "wert": 42,
+    "periode": "2024"
+   },
+   "verlauf": [
+    {
+     "t": "2021",
+     "at": 54.2,
+     "eu": 69.8
+    },
+    {
+     "t": "2022",
+     "at": 51.4,
+     "eu": 69.1
+    },
+    {
+     "t": "2023",
+     "at": 54.3,
+     "eu": 69.1
+    },
+    {
+     "t": "2024",
+     "at": 54.5,
+     "eu": 68.4
+    },
+    {
+     "t": "2025",
+     "at": 54.2,
+     "eu": 68.5
+    }
+   ],
+   "geaendert": "2026-11-29",
+   "erklaerung": "Wie viele von 100 Menschen in der eigenen Wohnung oder im eigenen Haus leben (Eigentum, auch mit laufendem Kredit). Der Rest wohnt zur Miete oder mietfrei. Gemessen wird der Anteil der Personen, nicht der Haushalte.",
+   "gruppe": "Preise und Kosten"
+  },
+  {
    "id": "mieten",
    "name": "Mieten",
    "pfeilModus": "wert",
@@ -35046,6 +35458,99 @@
    "gruppe": "Gesellschaft"
   },
   {
+   "id": "vermoegenAlter",
+   "name": "Vermögen nach Alter",
+   "art": "profil",
+   "takt": "jahr",
+   "typ": "neutral",
+   "trendNeutral": true,
+   "ohneTrend": true,
+   "umstritten": true,
+   "einheit": "Nettovermögen je Haushalt in Euro nach Alter der Referenzperson",
+   "periode": "2023",
+   "stand": "2026-11-23",
+   "quelle": "Europäische Zentralbank, HFCS Welle 2023, Tabellen A3 und A4 (Nettovermögen nach Alter der Referenzperson)",
+   "quelleUrl": "https://www.ecb.europa.eu/home/pdf/research/hfcn/HFCS_Statistical_Tables_Wave_2023_October_2026.pdf",
+   "hinweisDaten": "Nettovermögen je Haushalt in Euro, nach Alter der Referenzperson des Haushalts. Der Durchschnitt wird von sehr reichen Haushalten stark nach oben gezogen, der Median zeigt den typischen Haushalt. Es sind Momentaufnahmen verschiedener Jahrgänge, keine Verläufe einzelner Menschen. Der Euroraum umfasst die Länder der Erhebung, die den Euro nutzen. Von Hand gepflegt.",
+   "oesterreich": {
+    "wert": 174200,
+    "rang": null,
+    "urteil": null,
+    "richtung": null
+   },
+   "gruppen": [
+    {
+     "name": "16 bis 34",
+     "at": {
+      "median": 13400,
+      "mittel": 174200
+     },
+     "ea": {
+      "median": 24600,
+      "mittel": 106500
+     }
+    },
+    {
+     "name": "35 bis 44",
+     "at": {
+      "median": 68900,
+      "mittel": 290200
+     },
+     "ea": {
+      "median": 100400,
+      "mittel": 221400
+     }
+    },
+    {
+     "name": "45 bis 54",
+     "at": {
+      "median": 186200,
+      "mittel": 380000
+     },
+     "ea": {
+      "median": 160500,
+      "mittel": 342300
+     }
+    },
+    {
+     "name": "55 bis 64",
+     "at": {
+      "median": 231700,
+      "mittel": 442400
+     },
+     "ea": {
+      "median": 208400,
+      "mittel": 408500
+     }
+    },
+    {
+     "name": "65 bis 74",
+     "at": {
+      "median": 197400,
+      "mittel": 344900
+     },
+     "ea": {
+      "median": 202900,
+      "mittel": 386800
+     }
+    },
+    {
+     "name": "75 und älter",
+     "at": {
+      "median": 148800,
+      "mittel": 287200
+     },
+     "ea": {
+      "median": 172900,
+      "mittel": 341900
+     }
+    }
+   ],
+   "geaendert": "2026-11-29",
+   "erklaerung": "Wie sich das Nettovermögen (Besitz minus Schulden) eines Haushalts mit dem Alter der Referenzperson unterscheidet. Meist steigt es bis zur Pension und sinkt danach wieder. Es sind Momentaufnahmen verschiedener Jahrgänge, nicht der Lebensweg einzelner Menschen. Ohne Wertung: Ob ein höherer oder niedrigerer Wert besser ist, wird nicht bewertet.",
+   "gruppe": "Wirtschaft und Arbeit"
+  },
+  {
    "id": "pensionsantrittsalter",
    "name": "Gesetzliches Pensionsantrittsalter",
    "pfeilModus": "wert",
@@ -35692,6 +36197,594 @@
     "gesamtAufklaerung": null
    },
    "erklaerung": "Wie viele von 100 Haushalten börsennotierte Aktien besitzen (direkt gehalten, ohne Fonds), laut der Haushaltsbefragung der EZB und der Notenbanken. Die Erhebung gibt es nur alle paar Jahre und nicht für alle EU-Länder. Der Wert zeigt, wie verbreitet das Investieren in Aktien ist. Ohne Wertung: Ob ein höherer oder niedrigerer Wert besser ist, wird nicht bewertet.",
+   "gruppe": "Wirtschaft und Arbeit"
+  },
+  {
+   "id": "nettovermoegen",
+   "name": "Nettovermögen (Durchschnitt)",
+   "pfeilModus": "wert",
+   "typ": "hoch",
+   "dez": 0,
+   "suffix": " €",
+   "diffEinheit": "Euro",
+   "hinweis": null,
+   "umstritten": false,
+   "trendNeutral": false,
+   "schwelle": 9400,
+   "schwelleArt": "relativ",
+   "datensatz": null,
+   "zusatz": null,
+   "takt": "jahr",
+   "einheit": "Durchschnittliches Nettovermögen je Haushalt in Euro (Befragung, Welle 2023)",
+   "rangText": "Rang 1 = höchstes Vermögen (nur 22 EU-Länder)",
+   "periode": "2023",
+   "vorherPeriode": "2022",
+   "anzahlLaender": 22,
+   "alter": 35,
+   "warnung": null,
+   "oesterreich": {
+    "wert": 336600,
+    "rang": 6,
+    "wertVorher": null,
+    "rangVorher": null,
+    "schnitt": 336600,
+    "schnittVorher": 336600,
+    "veraenderung": 0,
+    "richtung": null,
+    "urteil": null
+   },
+   "eu": null,
+   "euMittelwert": true,
+   "beste": {
+    "code": "LU",
+    "name": "Luxemburg",
+    "value": 1156800,
+    "rank": 1,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 1156800,
+    "wertVorher": 1156800
+   },
+   "schlechteste": {
+    "code": "LV",
+    "name": "Lettland",
+    "value": 108100,
+    "rank": 22,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 108100,
+    "wertVorher": 108100
+   },
+   "rangVerlauf": [],
+   "rangVergleich": [],
+   "seitStart": null,
+   "rueckblick": null,
+   "laender": [
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 1156800,
+     "rank": 1,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 1156800,
+     "wertVorher": 1156800
+    },
+    {
+     "code": "MT",
+     "name": "Malta",
+     "value": 510300,
+     "rank": 2,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 510300,
+     "wertVorher": 510300
+    },
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 486600,
+     "rank": 3,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 486600,
+     "wertVorher": 486600
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 411500,
+     "rank": 4,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 411500,
+     "wertVorher": 411500
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 390300,
+     "rank": 5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 390300,
+     "wertVorher": 390300
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 336600,
+     "rank": 6,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 336600,
+     "wertVorher": 336600
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": 330700,
+     "rank": 7,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 330700,
+     "wertVorher": 330700
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 324000,
+     "rank": 8,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 324000,
+     "wertVorher": 324000
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 321800,
+     "rank": 9,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 321800,
+     "wertVorher": 321800
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 307300,
+     "rank": 10,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 307300,
+     "wertVorher": 307300
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": 278300,
+     "rank": 11,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 278300,
+     "wertVorher": 278300
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 257300,
+     "rank": 12,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 257300,
+     "wertVorher": 257300
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 235700,
+     "rank": 13,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 235700,
+     "wertVorher": 235700
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 228700,
+     "rank": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 228700,
+     "wertVorher": 228700
+    },
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": 209900,
+     "rank": 15,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 209900,
+     "wertVorher": 209900
+    },
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 183600,
+     "rank": 16,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 183600,
+     "wertVorher": 183600
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 183300,
+     "rank": 17,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 183300,
+     "wertVorher": 183300
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 170200,
+     "rank": 18,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 170200,
+     "wertVorher": 170200
+    },
+    {
+     "code": "SK",
+     "name": "Slowakei",
+     "value": 168300,
+     "rank": 19,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 168300,
+     "wertVorher": 168300
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": 133400,
+     "rank": 20,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 133400,
+     "wertVorher": 133400
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 125700,
+     "rank": 21,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 125700,
+     "wertVorher": 125700
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 108100,
+     "rank": 22,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 108100,
+     "wertVorher": 108100
+    }
+   ],
+   "schweiz": null,
+   "verlauf": [],
+   "ohneTrend": true,
+   "kurzHinweis": "Nur 22 von 27 EU-Ländern sind in der Erhebung. Der Rang gilt nur unter diesen 22.",
+   "stand": "2026-11-23",
+   "quelle": "Europäische Zentralbank, Household Finance and Consumption Survey (HFCS), Welle 2023, Tabellen A3 und A4",
+   "quelleUrl": "https://www.ecb.europa.eu/home/pdf/research/hfcn/HFCS_Statistical_Tables_Wave_2023_October_2026.pdf",
+   "hinweisDaten": "Durchschnitt (Mittelwert) des Nettovermögens je Haushalt, in Euro. Nettovermögen = alles, was ein Haushalt besitzt (Immobilien, Konten, Wertpapiere, Fahrzeuge, Firmenanteile), abzüglich aller Schulden. Die Erhebung gibt es nur für 22 EU-Länder, Bulgarien, Dänemark, Polen, Rumänien und Schweden fehlen. Die Werte stammen aus einer Befragung, der Vergleich zwischen Ländern ist wegen unterschiedlicher Erhebung und Preisniveaus nur eingeschränkt aussagekräftig. Pensionsansprüche sind nicht enthalten, das drückt Länder mit starker staatlicher Pension. Von Hand gepflegt.",
+   "geaendert": "2026-11-29",
+   "erklaerung": "Was ein Haushalt im Schnitt besitzt, nachdem alle Schulden abgezogen sind: Immobilien, Konten, Wertpapiere, Fahrzeuge und Firmenanteile. Der Durchschnitt wird von sehr reichen Haushalten stark nach oben gezogen und liegt deshalb deutlich über dem Median. Die Zahlen stammen aus der Haushaltsbefragung der EZB und der Notenbanken (22 EU-Länder, Welle 2023).",
+   "gruppe": "Wirtschaft und Arbeit"
+  },
+  {
+   "id": "nettovermoegenMedian",
+   "name": "Nettovermögen (Median)",
+   "pfeilModus": "wert",
+   "typ": "hoch",
+   "dez": 0,
+   "suffix": " €",
+   "diffEinheit": "Euro",
+   "hinweis": null,
+   "umstritten": false,
+   "trendNeutral": false,
+   "schwelle": 5200,
+   "schwelleArt": "relativ",
+   "datensatz": null,
+   "zusatz": null,
+   "takt": "jahr",
+   "einheit": "Mittleres Nettovermögen (Median) je Haushalt in Euro (Befragung, Welle 2023)",
+   "rangText": "Rang 1 = höchstes Vermögen (nur 22 EU-Länder)",
+   "periode": "2023",
+   "vorherPeriode": "2022",
+   "anzahlLaender": 22,
+   "alter": 35,
+   "warnung": null,
+   "oesterreich": {
+    "wert": 124700,
+    "rang": 14,
+    "wertVorher": null,
+    "rangVorher": null,
+    "schnitt": 124700,
+    "schnittVorher": 124700,
+    "veraenderung": 0,
+    "richtung": null,
+    "urteil": null
+   },
+   "eu": null,
+   "euMittelwert": true,
+   "beste": {
+    "code": "LU",
+    "name": "Luxemburg",
+    "value": 676000,
+    "rank": 1,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 676000,
+    "wertVorher": 676000
+   },
+   "schlechteste": {
+    "code": "LV",
+    "name": "Lettland",
+    "value": 49200,
+    "rank": 22,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 49200,
+    "wertVorher": 49200
+   },
+   "rangVerlauf": [],
+   "rangVergleich": [],
+   "seitStart": null,
+   "rueckblick": null,
+   "laender": [
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 676000,
+     "rank": 1,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 676000,
+     "wertVorher": 676000
+    },
+    {
+     "code": "MT",
+     "name": "Malta",
+     "value": 376400,
+     "rank": 2,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 376400,
+     "wertVorher": 376400
+    },
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 258100,
+     "rank": 3,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 258100,
+     "wertVorher": 258100
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 254200,
+     "rank": 4,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 254200,
+     "wertVorher": 254200
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 240600,
+     "rank": 5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 240600,
+     "wertVorher": 240600
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 162800,
+     "rank": 6,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 162800,
+     "wertVorher": 162800
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 154500,
+     "rank": 7,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 154500,
+     "wertVorher": 154500
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 151600,
+     "rank": 8,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 151600,
+     "wertVorher": 151600
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": 149000,
+     "rank": 9,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 149000,
+     "wertVorher": 149000
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 143500,
+     "rank": 10,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 143500,
+     "wertVorher": 143500
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": 143300,
+     "rank": 11,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 143300,
+     "wertVorher": 143300
+    },
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 138700,
+     "rank": 12,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 138700,
+     "wertVorher": 138700
+    },
+    {
+     "code": "SK",
+     "name": "Slowakei",
+     "value": 125400,
+     "rank": 13,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 125400,
+     "wertVorher": 125400
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 124700,
+     "rank": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 124700,
+     "wertVorher": 124700
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 117000,
+     "rank": 15,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 117000,
+     "wertVorher": 117000
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 103300,
+     "rank": 16,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 103300,
+     "wertVorher": 103300
+    },
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": 103300,
+     "rank": 16,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 103300,
+     "wertVorher": 103300
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 103200,
+     "rank": 18,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 103200,
+     "wertVorher": 103200
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 96000,
+     "rank": 19,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 96000,
+     "wertVorher": 96000
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": 76100,
+     "rank": 20,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 76100,
+     "wertVorher": 76100
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 72100,
+     "rank": 21,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 72100,
+     "wertVorher": 72100
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 49200,
+     "rank": 22,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 49200,
+     "wertVorher": 49200
+    }
+   ],
+   "schweiz": null,
+   "verlauf": [],
+   "ohneTrend": true,
+   "kurzHinweis": "Nur 22 von 27 EU-Ländern sind in der Erhebung. Der Rang gilt nur unter diesen 22.",
+   "stand": "2026-11-23",
+   "quelle": "Europäische Zentralbank, Household Finance and Consumption Survey (HFCS), Welle 2023, Tabellen A3 und A4",
+   "quelleUrl": "https://www.ecb.europa.eu/home/pdf/research/hfcn/HFCS_Statistical_Tables_Wave_2023_October_2026.pdf",
+   "hinweisDaten": "Median des Nettovermögens je Haushalt, in Euro: Die Hälfte der Haushalte hat weniger, die Hälfte mehr. Nettovermögen = alles, was ein Haushalt besitzt (Immobilien, Konten, Wertpapiere, Fahrzeuge, Firmenanteile), abzüglich aller Schulden. Die Erhebung gibt es nur für 22 EU-Länder, Bulgarien, Dänemark, Polen, Rumänien und Schweden fehlen. Die Werte stammen aus einer Befragung, der Vergleich zwischen Ländern ist wegen unterschiedlicher Erhebung und Preisniveaus nur eingeschränkt aussagekräftig. Pensionsansprüche sind nicht enthalten, das drückt Länder mit starker staatlicher Pension. Von Hand gepflegt.",
+   "geaendert": "2026-11-29",
+   "erklaerung": "Das Nettovermögen (Besitz minus Schulden) des mittleren Haushalts: Die Hälfte der Haushalte hat weniger, die Hälfte mehr. Der Median zeigt die typische Lage besser als der Durchschnitt, weil sehr reiche Haushalte ihn nicht verzerren. Quelle ist die Haushaltsbefragung der EZB und der Notenbanken (22 EU-Länder, Welle 2023).",
    "gruppe": "Wirtschaft und Arbeit"
   },
   {
