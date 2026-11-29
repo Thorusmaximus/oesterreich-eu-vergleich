@@ -1,0 +1,8 @@
+name: Probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s "https://ec.europa.eu/eurostat/api/dissemination/catalogue/toc/txt?lang=en" | grep -i "implicit" | cut -c1-250 | head -20
