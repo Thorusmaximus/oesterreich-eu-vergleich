@@ -46,7 +46,7 @@ const GRUPPEN = ["Preise und Kosten", "Wirtschaft und Arbeit", "Staatsfinanzen",
 const GRUPPE_VON = {
   wachstum: 1, "wachstum-pro-kopf": 1, "wachstum-privat": 1, arbeitslosigkeit: 1, beschaeftigung: 1, insolvenzen: 1, insolvenzenEU: 1, einkommen: 1, durchschnittseinkommen: 1, kaufkraft: 1,
   teilzeit: 1, industrie: 1,
-  schulden: 2, defizit: 2, staatsquote: 2, abgabenquote: 2, rating: 2,
+  schulden: 2, defizit: 2, staatsquote: 2, abgabenquote: 2, vermoegenssteuern: 2, rating: 2,
   inflation: 0, benzin: 0, diesel: 0, lebenshaltung: 0, immobilien: 0, strompreis: 0, "strompreis-industrie": 0, heizoel: 0, gaspreis: 0,
   bevoelkerung: 4, geburtenrate: 4, treibhausgase: 6, erneuerbare: 6, terror: 3, betrug: 3, diebstahl: 3, computerdelikte: 3, korruption: 3, bestechung: 3, geldwaesche: 3, aktionaersquote: 1, nettovermoegen: 1, nettovermoegenMedian: 1, vermoegenAlter: 1, eigentumsquote: 0, kapitalmarkt: 1, armut: 4, ausgrenzung: 4, wohnkosten: 0, mieten: 0, jugendarbeitslosigkeit: 1, neet: 1, forschung: 1, ausgabenBildung: 2, ausgabenGesundheit: 2, ausgabenVerteidigung: 2, ausgabenSoziales: 2, genderPayGap: 4, energieabhaengigkeit: 6, nettozuwanderung: 4, asyl: 4, asylOffen: 4, lebenszufriedenheit: 4, kapitalNichtBoerse: 1, kapitalGesamt: 1, religion: 4, durchschnittsalter: 5, lebenserwartung: 5, gesundeJahre: 5, abhaengigkeit: 5, pensionsantrittsalter: 5, marsh: 5, erwerbsdauer: 5, pensionsausgaben: 5, ersatzquote: 5, altersarmut: 5, beschaeftigung5564: 5, sicherheitsgefuehl: 3, toetung: 3, koerperverletzung: 3, sexualdelikte: 3, raub: 3, einbruch: 3, gefaengnis: 3, verurteilungen: 3 };
 // Kurze Erklärung je Kennzahl (wird auf der Detailseite gezeigt)
@@ -126,6 +126,7 @@ const ERKLAERUNG = {
   gesundeJahre: "Wie viele Jahre ein neugeborenes Kind im Durchschnitt ohne gesundheitliche Einschränkungen im Alltag leben wird (Healthy Life Years). Beruht auf der Selbsteinschätzung in einer EU-Befragung. Das sind meist deutlich weniger Jahre als die Lebenserwartung insgesamt.",
   abhaengigkeit: "Wie viele Menschen ab 65 auf 100 Menschen zwischen 15 und 64 Jahren kommen. 30 heißt: Auf 100 Menschen im erwerbsfähigen Alter kommen 30 über 65. Je höher der Wert, desto mehr Ältere müssen von den Jüngeren mitgetragen werden, etwa über das Pensionssystem.",
   aktionaersquote: "Wie viele von 100 Haushalten börsennotierte Aktien besitzen (direkt gehalten, ohne Fonds), laut der Haushaltsbefragung der EZB und der Notenbanken. Die Erhebung gibt es nur alle paar Jahre und nicht für alle EU-Länder. Der Wert zeigt, wie verbreitet das Investieren in Aktien ist.",
+  vermoegenssteuern: "Wie viel der Staat über Vermögenssteuern im weiteren Sinn einnimmt: Grundsteuern, Steuern auf Vermögen und Kapitalsteuern wie die Erbschafts- und Schenkungssteuer, gemessen an der Wirtschaftsleistung (BIP). Rang 1 hat die höchsten Steuern auf Vermögen. Ob das gut oder schlecht ist, hängt von der politischen Sicht ab.",
   eigentumsquote: "Wie viele von 100 Menschen in der eigenen Wohnung oder im eigenen Haus leben (Eigentum, auch mit laufendem Kredit). Der Rest wohnt zur Miete oder mietfrei. Gemessen wird der Anteil der Personen, nicht der Haushalte.",
   nettovermoegen: "Was ein Haushalt im Schnitt besitzt, nachdem alle Schulden abgezogen sind: Immobilien, Konten, Wertpapiere, Fahrzeuge und Firmenanteile. Der Durchschnitt wird von sehr reichen Haushalten stark nach oben gezogen und liegt deshalb deutlich über dem Median. Die Zahlen stammen aus der Haushaltsbefragung der EZB und der Notenbanken (22 EU-Länder, Welle 2023).",
   nettovermoegenMedian: "Das Nettovermögen (Besitz minus Schulden) des mittleren Haushalts: Die Hälfte der Haushalte hat weniger, die Hälfte mehr. Der Median zeigt die typische Lage besser als der Durchschnitt, weil sehr reiche Haushalte ihn nicht verzerren. Quelle ist die Haushaltsbefragung der EZB und der Notenbanken (22 EU-Länder, Welle 2023).",
@@ -444,6 +445,12 @@ const INDICATORS = [
     hinweis: "Eigentum schafft Vermögen und Sicherheit, ein großer Mietmarkt bietet dagegen mehr Flexibilität. Österreich liegt mit seinem großen Miet- und Genossenschaftssektor weit unten. Die Quote bezieht sich auf Personen, die Befragung der EZB zum Nettovermögen (Haushalte) kommt auf andere Werte.",
     ausblenden2025: true,
     typ: "hoch", schwelle: 0.5, mock: { base: 70, step: 1 } }
+  ,{ id: "vermoegenssteuern", name: "Vermögensbezogene Steuern", takt: "jahr", dataset: "gov_10a_taxag",
+    filter: "unit=PC_GDP&sector=S13", summeItems: ["D29A", "D59A", "D91"], // Steuern auf Grund und Gebäude (D29A), laufende Steuern auf Vermögen (D59A) und Kapitalsteuern wie Erbschafts- und Schenkungssteuer (D91)
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
+    einheit: "% des BIP: Steuern auf Grund und Gebäude, auf Vermögen sowie Erbschafts- und Schenkungssteuern", rangText: "Rang 1 = höchste Steuern auf Vermögen",
+    hinweis: "Gezählt werden Grundsteuern, Steuern auf Vermögen und Kapitalsteuern wie die Erbschafts- und Schenkungssteuer, jeweils als Anteil an der Wirtschaftsleistung (BIP). Ob hohe oder niedrige Vermögenssteuern besser sind, ist politisch umstritten, deshalb gibt es keine Wertung. Österreich erhebt weder Vermögen- noch Erbschaftssteuer und hat eine niedrige Grundsteuer.",
+    ausblenden2025: true, typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.1, schwelleFix: true, mock: { base: 1, step: 0.1 } }
   ,{ id: "mieten", name: "Mieten", takt: "monat", dataset: "prc_hicp_minr",
     filter: "unit=RCH_A&coicop18=CP041",
     alternativen: [ { dataset: "prc_hicp_minr", filter: "unit=RCH_A&coicop18=CP0411" }, { dataset: "prc_hicp_manr", filter: "unit=RCH_A&coicop=CP041" } ],
@@ -1196,6 +1203,15 @@ function berechneVerurteilungen() {
     gesamtPersonen: raw.gesamtPersonen, oesterreich: { wert: raw.gesamtPersonen[last], wertVorher: raw.gesamtPersonen[prevY], rang: null, urteil: null, richtung: null } };
 }
 
+async function summeJs(dataset, filter, items, seit) {
+  const teile = {}; // Summe mehrerer Posten (na_item) je Land und Jahr; fehlt ein Posten, gilt er als 0, mindestens ein Posten muss vorhanden sein
+  for (const it of items) { const rs = await fetch(`${BASE}${dataset}?format=JSON&lang=EN&${filter}&na_item=${it}&sinceTimePeriod=${seit}`); if (!rs.ok) throw new Error(`Posten ${it}: HTTP ${rs.status}`); teile[it] = parse(await rs.json()); }
+  const summe = {};
+  for (const it in teile) for (const g in teile[it]) for (const t in teile[it][g]) { (summe[g] ??= {}); summe[g][t] = Math.round(((summe[g][t] ?? 0) + teile[it][g][t]) * 1000) / 1000; }
+  const geos = Object.keys(summe), ts0 = [...new Set(Object.values(summe).flatMap(o => Object.keys(o)))].sort();
+  const idx = arr => Object.fromEntries(arr.map((x, i) => [x, i]));
+  return { id: ["geo", "time"], size: [geos.length, ts0.length], dimension: { geo: { category: { index: idx(geos) } }, time: { category: { index: idx(ts0) } } }, value: geos.flatMap(g => ts0.map(t => summe[g][t] ?? null)) };
+}
 (async () => {
   let prev = {};
   if (!TEST) try { prev = Object.fromEntries(JSON.parse(fs.readFileSync("docs/daten.json", "utf8")).indikatoren.map(i => [i.id, i])); } catch (e) {}
@@ -1212,6 +1228,7 @@ function berechneVerurteilungen() {
         try {
           let js;
           if (TEST) js = mock(ind);
+          else if (ind.summeItems) js = await summeJs(k.dataset, k.filter, ind.summeItems, TAKT[ind.takt].seit);
           else {
             const res = await fetch(`${BASE}${k.dataset}?format=JSON&lang=EN&${k.filter}&sinceTimePeriod=${TAKT[ind.takt].seit}`);
             if (!res.ok) { const txt = (await res.text()).slice(0, 300); throw new Error("Eurostat: HTTP " + res.status + " " + txt); }
