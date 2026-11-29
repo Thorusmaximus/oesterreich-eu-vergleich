@@ -1,0 +1,21 @@
+name: Probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          B="https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_taxag?format=JSON&lang=EN&sector=S13&unit=PC_GDP&time=2023&time=2024"
+          for n in D59A D29A D91 D214A D59 D2 D29; do echo "== $n"; curl -s "$B&na_item=$n" | python3 -c "
+import sys,json
+d=json.load(sys.stdin)
+if 'value' not in d: print(str(d)[:300]); sys.exit()
+g=d['dimension']['geo']['category']['index']; t=d['dimension']['time']['category']['index']
+inv={v:k for k,v in g.items()}; n=len(t)
+print('label',d['dimension']['na_item']['category']['label'])
+out={}
+for k,v in d['value'].items():
+  k=int(k); out[(inv[k//n],list(t)[k%n])]=v
+print({a:b for a,b in out.items() if a[0] in('AT','DE','FR','IT','FI','DK')})
+print('Laender 2024:',len([1 for a in out if a[1]=='2024']),'2023:',len([1 for a in out if a[1]=='2023']))
+"; done
