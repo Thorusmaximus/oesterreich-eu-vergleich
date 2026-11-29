@@ -36491,6 +36491,7 @@
    "quelleUrl": "https://www.ecb.europa.eu/home/pdf/research/hfcn/HFCS_Statistical_Tables_Wave_2023_October_2026.pdf",
    "hinweisDaten": "Durchschnitt (Mittelwert) des Nettovermögens je Haushalt, in Euro. Nettovermögen = alles, was ein Haushalt besitzt (Immobilien, Konten, Wertpapiere, Fahrzeuge, Firmenanteile), abzüglich aller Schulden. Die Erhebung gibt es nur für 22 EU-Länder, Bulgarien, Dänemark, Polen, Rumänien und Schweden fehlen. Die Werte stammen aus einer Befragung, der Vergleich zwischen Ländern ist wegen unterschiedlicher Erhebung und Preisniveaus nur eingeschränkt aussagekräftig. Pensionsansprüche sind nicht enthalten, das drückt Länder mit starker staatlicher Pension. Von Hand gepflegt.",
    "geaendert": "2026-11-29",
+   "ausgeblendet": true,
    "erklaerung": "Was ein Haushalt im Schnitt besitzt, nachdem alle Schulden abgezogen sind: Immobilien, Konten, Wertpapiere, Fahrzeuge und Firmenanteile. Der Durchschnitt wird von sehr reichen Haushalten stark nach oben gezogen und liegt deshalb deutlich über dem Median. Die Zahlen stammen aus der Haushaltsbefragung der EZB und der Notenbanken (22 EU-Länder, Welle 2023).",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -36785,6 +36786,7 @@
    "quelleUrl": "https://www.ecb.europa.eu/home/pdf/research/hfcn/HFCS_Statistical_Tables_Wave_2023_October_2026.pdf",
    "hinweisDaten": "Median des Nettovermögens je Haushalt, in Euro: Die Hälfte der Haushalte hat weniger, die Hälfte mehr. Nettovermögen = alles, was ein Haushalt besitzt (Immobilien, Konten, Wertpapiere, Fahrzeuge, Firmenanteile), abzüglich aller Schulden. Die Erhebung gibt es nur für 22 EU-Länder, Bulgarien, Dänemark, Polen, Rumänien und Schweden fehlen. Die Werte stammen aus einer Befragung, der Vergleich zwischen Ländern ist wegen unterschiedlicher Erhebung und Preisniveaus nur eingeschränkt aussagekräftig. Pensionsansprüche sind nicht enthalten, das drückt Länder mit starker staatlicher Pension. Von Hand gepflegt.",
    "geaendert": "2026-11-29",
+   "ausgeblendet": true,
    "erklaerung": "Das Nettovermögen (Besitz minus Schulden) des mittleren Haushalts: Die Hälfte der Haushalte hat weniger, die Hälfte mehr. Der Median zeigt die typische Lage besser als der Durchschnitt, weil sehr reiche Haushalte ihn nicht verzerren. Quelle ist die Haushaltsbefragung der EZB und der Notenbanken (22 EU-Länder, Welle 2023).",
    "gruppe": "Wirtschaft und Arbeit"
   },
