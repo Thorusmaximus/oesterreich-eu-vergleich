@@ -22066,6 +22066,410 @@
    "gruppe": "Preise und Kosten"
   },
   {
+   "id": "vermoegenssteuern",
+   "name": "Vermögensbezogene Steuern",
+   "pfeilModus": "wert",
+   "typ": "neutral",
+   "dez": 1,
+   "suffix": " %",
+   "diffEinheit": "Prozentpunkte",
+   "hinweis": "Gezählt werden Grundsteuern, Steuern auf Vermögen und Kapitalsteuern wie die Erbschafts- und Schenkungssteuer, jeweils als Anteil an der Wirtschaftsleistung (BIP). Ob hohe oder niedrige Vermögenssteuern besser sind, ist politisch umstritten, deshalb gibt es keine Wertung. Österreich erhebt weder Vermögen- noch Erbschaftssteuer und hat eine niedrige Grundsteuer.",
+   "umstritten": true,
+   "trendNeutral": true,
+   "schwelle": 0.1,
+   "schwelleArt": "fest",
+   "datensatz": "gov_10a_taxag",
+   "zusatz": null,
+   "takt": "jahr",
+   "einheit": "% des BIP: Steuern auf Grund und Gebäude, auf Vermögen sowie Erbschafts- und Schenkungssteuern",
+   "rangText": "Rang 1 = höchste Steuern auf Vermögen",
+   "periode": "2025",
+   "vorherPeriode": "2024",
+   "anzahlLaender": 27,
+   "alter": 11,
+   "warnung": null,
+   "oesterreich": {
+    "wert": 0.2,
+    "rang": 24,
+    "wertVorher": 0.2,
+    "rangVorher": 24,
+    "schnitt": 0.2,
+    "schnittVorher": 0.2,
+    "veraenderung": 0,
+    "richtung": "stabil",
+    "urteil": "unverändert"
+   },
+   "eu": 1.3,
+   "euMittelwert": false,
+   "beste": {
+    "code": "FR",
+    "name": "Frankreich",
+    "value": 3,
+    "rank": 1,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 3,
+    "wertVorher": 3
+   },
+   "schlechteste": {
+    "code": "CZ",
+    "name": "Tschechien",
+    "value": 0.2,
+    "rank": 24,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 0.2,
+    "wertVorher": 0.2
+   },
+   "rangVerlauf": [
+    {
+     "t": "2021",
+     "rang": 24,
+     "n": 27
+    },
+    {
+     "t": "2022",
+     "rang": 24,
+     "n": 27
+    },
+    {
+     "t": "2023",
+     "rang": 24,
+     "n": 27
+    },
+    {
+     "t": "2024",
+     "rang": 24,
+     "n": 27
+    },
+    {
+     "t": "2025",
+     "rang": 24,
+     "n": 27
+    }
+   ],
+   "rangVergleich": [],
+   "seitStart": {
+    "t": "2024",
+    "wert": 0.2,
+    "rang": 24,
+    "n": 27,
+    "schnitt": 0.2,
+    "veraenderung": 0,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "euVeraenderung": 0,
+    "euUrteil": null
+   },
+   "rueckblick": null,
+   "laender": [
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": 3,
+     "rank": 1,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 3,
+     "wertVorher": 3
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 2.1,
+     "rank": 2,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 2.1,
+     "wertVorher": 2.1
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 1.9,
+     "rank": 3,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 1.9,
+     "wertVorher": 1.9
+    },
+    {
+     "code": "DK",
+     "name": "Dänemark",
+     "value": 1.7,
+     "rank": 4,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 1.7,
+     "wertVorher": 1.7
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 1.4,
+     "rank": 5,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 1.4,
+     "wertVorher": 1.5
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 1.2,
+     "rank": 6,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 1.2,
+     "wertVorher": 1.3
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 1.2,
+     "rank": 6,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 1.2,
+     "wertVorher": 1.2
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 1.2,
+     "rank": 6,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 1.2,
+     "wertVorher": 1.5
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 1,
+     "rank": 9,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 1,
+     "wertVorher": 0.9
+    },
+    {
+     "code": "PL",
+     "name": "Polen",
+     "value": 1,
+     "rank": 9,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 1,
+     "wertVorher": 1
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 0.7,
+     "rank": 11,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 0.7,
+     "wertVorher": 0.6
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 0.7,
+     "rank": 11,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 0.7,
+     "wertVorher": 0.7
+    },
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": 0.7,
+     "rank": 11,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 0.7,
+     "wertVorher": 0.6
+    },
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 0.6,
+     "rank": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 0.6,
+     "wertVorher": 0.7
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 0.6,
+     "rank": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 0.6,
+     "wertVorher": 0.6
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": 0.6,
+     "rank": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 0.6,
+     "wertVorher": 0.6
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 0.6,
+     "rank": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 0.6,
+     "wertVorher": 0.6
+    },
+    {
+     "code": "BG",
+     "name": "Bulgarien",
+     "value": 0.5,
+     "rank": 18,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 0.5,
+     "wertVorher": 0.5
+    },
+    {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": 0.5,
+     "rank": 18,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 0.5,
+     "wertVorher": 0.5
+    },
+    {
+     "code": "SK",
+     "name": "Slowakei",
+     "value": 0.4,
+     "rank": 20,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 0.4,
+     "wertVorher": 0.4
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 0.4,
+     "rank": 20,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 0.4,
+     "wertVorher": 0.3
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 0.3,
+     "rank": 22,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 0.3,
+     "wertVorher": 0.3
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": 0.3,
+     "rank": 22,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 0.3,
+     "wertVorher": 0.3
+    },
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": 0.2,
+     "rank": 24,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 0.2,
+     "wertVorher": 0.1
+    },
+    {
+     "code": "MT",
+     "name": "Malta",
+     "value": 0.2,
+     "rank": 24,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 0.2,
+     "wertVorher": 0.2
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 0.2,
+     "rank": 24,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 0.2,
+     "wertVorher": 0.2
+    },
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 0.2,
+     "rank": 24,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 0.2,
+     "wertVorher": 0.2
+    }
+   ],
+   "schweiz": {
+    "wert": 1.8,
+    "periode": "2025"
+   },
+   "verlauf": [
+    {
+     "t": "2021",
+     "at": 0.2,
+     "eu": 1.5
+    },
+    {
+     "t": "2022",
+     "at": 0.2,
+     "eu": 1.3
+    },
+    {
+     "t": "2023",
+     "at": 0.2,
+     "eu": 1.3
+    },
+    {
+     "t": "2024",
+     "at": 0.2,
+     "eu": 1.3
+    },
+    {
+     "t": "2025",
+     "at": 0.2,
+     "eu": 1.3
+    }
+   ],
+   "geaendert": "2026-11-29",
+   "erklaerung": "Wie viel der Staat über Vermögenssteuern im weiteren Sinn einnimmt: Grundsteuern, Steuern auf Vermögen und Kapitalsteuern wie die Erbschafts- und Schenkungssteuer, gemessen an der Wirtschaftsleistung (BIP). Rang 1 hat die höchsten Steuern auf Vermögen. Ob das gut oder schlecht ist, hängt von der politischen Sicht ab. Ohne Wertung: Ob ein höherer oder niedrigerer Wert besser ist, wird nicht bewertet.",
+   "gruppe": "Staatsfinanzen"
+  },
+  {
    "id": "mieten",
    "name": "Mieten",
    "pfeilModus": "wert",
