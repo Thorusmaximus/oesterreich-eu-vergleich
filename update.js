@@ -1372,7 +1372,7 @@ function berechneVerurteilungen() {
   // Fenster ohne Daten ab 2025 (weder Eurostat noch Österreich-Nachtrag): ausblenden, erscheinen automatisch wieder, sobald neuere Daten vorliegen
   // Einheitliche Regel für alle Kennzahlen mit Jahresangabe (außer Bewertungen, Anteile, reine Österreich-Reihen); Ausnahme nur mit ausblenden2025: false
   for (const r of result) { const ind = INDICATORS.find(x => x.id === r.id) || HAND_IND[r.id] || {}, jahr = /^\d{4}/.test(String(r.periode)) ? +String(r.periode).slice(0, 4) : 0;
-    if (ind.ausblenden2025 !== false && !["rating", "anteile", "profil", "nurAT", "verurteilungen"].includes(r.art) && jahr && jahr < 2025 && !r.nachtrag) { r.ausgeblendet = true; console.log(`   AUSGEBLENDET: ${r.name} (jüngste Daten: ${jahr}, kein Nachtrag ab 2025)`); } }
+    if (ind.ausblenden2025 !== false && !["rating", "anteile", "nurAT", "verurteilungen"].includes(r.art) && jahr && jahr < 2025 && !r.nachtrag) { r.ausgeblendet = true; console.log(`   AUSGEBLENDET: ${r.name} (jüngste Daten: ${jahr}, kein Nachtrag ab 2025)`); } }
   { // Beispiel Österreich: hohe Pensionsausgaben bedeuten nicht automatisch hohe Pensionen
     const pa = result.find(x => x.id === "pensionsausgaben"), eq = result.find(x => x.id === "ersatzquote");
     if (pa?.oesterreich && eq?.oesterreich) {
