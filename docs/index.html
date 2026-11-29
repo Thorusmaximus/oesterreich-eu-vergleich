@@ -35,7 +35,7 @@
 </main>
 <script src="daten.js"></script>
 <script src="deko.js"></script>
-<script src="common.js?v=e58cf2d3"></script>
+<script src="common.js?v=dbbf0ee5"></script>
 <script>
 var app = document.getElementById("app");
 // Kennzahlen ohne Daten ab 2025 sind ausgeblendet (sie erscheinen automatisch wieder, sobald es neuere Daten gibt)
@@ -65,6 +65,16 @@ else {
       k += '<div class="card"><div class="t">'+i.name+'</div><p class="warn">Keine Daten verfügbar.</p></div>'; return k;
     }
     var a = i.oesterreich;
+    if(i.art==="profil"){
+      var mx=Math.max.apply(null,i.gruppen.map(function(g){return g.at.median;}));
+      k += '<a class="card tile" href="indikator.html?id='+encodeURIComponent(i.id)+'">'
+        + '<div class="t">'+i.name+'</div>'
+        + '<div class="note"><b>Median je Haushalt, Österreich</b> ('+i.periode+')</div>'
+        + '<div style="margin:6px 0 4px">'+i.gruppen.map(function(g){return '<div style="display:flex;align-items:center;gap:6px;font-size:.78rem;line-height:1.5"><span style="width:4.6em;flex:none">'+g.name.replace(" und älter","+")+'</span><span style="flex:1;height:7px;background:var(--line);border-radius:4px"><span style="display:block;height:7px;width:'+Math.max(2,Math.round(g.at.median/mx*100))+'%;background:var(--mut);opacity:.75;border-radius:4px"></span></span><b style="text-align:right;flex:none;white-space:nowrap">'+Math.round(g.at.median/1000).toLocaleString("de-AT")+'.000 €</b></div>';}).join('')+'</div>'
+        + '<div class="note">Nur Österreich, kein EU-Vergleich</div>'
+        + '<div class="more">Details →</div></a>';
+      return k;
+    }
     if(i.art==="anteile"){
       k += '<a class="card tile" href="indikator.html?id='+encodeURIComponent(i.id)+'">'
         + '<div class="t">'+i.name+'</div>'

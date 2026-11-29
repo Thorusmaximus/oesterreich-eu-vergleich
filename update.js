@@ -48,7 +48,7 @@ const GRUPPE_VON = {
   teilzeit: 1, industrie: 1,
   schulden: 2, defizit: 2, staatsquote: 2, abgabenquote: 2, rating: 2,
   inflation: 0, benzin: 0, diesel: 0, lebenshaltung: 0, immobilien: 0, strompreis: 0, "strompreis-industrie": 0, heizoel: 0, gaspreis: 0,
-  bevoelkerung: 4, geburtenrate: 4, treibhausgase: 6, erneuerbare: 6, terror: 3, betrug: 3, diebstahl: 3, computerdelikte: 3, korruption: 3, bestechung: 3, geldwaesche: 3, aktionaersquote: 1, kapitalmarkt: 1, armut: 4, ausgrenzung: 4, wohnkosten: 0, mieten: 0, jugendarbeitslosigkeit: 1, neet: 1, forschung: 1, ausgabenBildung: 2, ausgabenGesundheit: 2, ausgabenVerteidigung: 2, ausgabenSoziales: 2, genderPayGap: 4, energieabhaengigkeit: 6, nettozuwanderung: 4, asyl: 4, asylOffen: 4, lebenszufriedenheit: 4, kapitalNichtBoerse: 1, kapitalGesamt: 1, religion: 4, durchschnittsalter: 5, lebenserwartung: 5, gesundeJahre: 5, abhaengigkeit: 5, pensionsantrittsalter: 5, marsh: 5, erwerbsdauer: 5, pensionsausgaben: 5, ersatzquote: 5, altersarmut: 5, beschaeftigung5564: 5, sicherheitsgefuehl: 3, toetung: 3, koerperverletzung: 3, sexualdelikte: 3, raub: 3, einbruch: 3, gefaengnis: 3, verurteilungen: 3 };
+  bevoelkerung: 4, geburtenrate: 4, treibhausgase: 6, erneuerbare: 6, terror: 3, betrug: 3, diebstahl: 3, computerdelikte: 3, korruption: 3, bestechung: 3, geldwaesche: 3, aktionaersquote: 1, nettovermoegen: 1, nettovermoegenMedian: 1, vermoegenAlter: 1, eigentumsquote: 0, kapitalmarkt: 1, armut: 4, ausgrenzung: 4, wohnkosten: 0, mieten: 0, jugendarbeitslosigkeit: 1, neet: 1, forschung: 1, ausgabenBildung: 2, ausgabenGesundheit: 2, ausgabenVerteidigung: 2, ausgabenSoziales: 2, genderPayGap: 4, energieabhaengigkeit: 6, nettozuwanderung: 4, asyl: 4, asylOffen: 4, lebenszufriedenheit: 4, kapitalNichtBoerse: 1, kapitalGesamt: 1, religion: 4, durchschnittsalter: 5, lebenserwartung: 5, gesundeJahre: 5, abhaengigkeit: 5, pensionsantrittsalter: 5, marsh: 5, erwerbsdauer: 5, pensionsausgaben: 5, ersatzquote: 5, altersarmut: 5, beschaeftigung5564: 5, sicherheitsgefuehl: 3, toetung: 3, koerperverletzung: 3, sexualdelikte: 3, raub: 3, einbruch: 3, gefaengnis: 3, verurteilungen: 3 };
 // Kurze Erklärung je Kennzahl (wird auf der Detailseite gezeigt)
 const ERKLAERUNG = {
   arbeitslosigkeit: "Wie viele von 100 Menschen, die arbeiten könnten und wollen, keine Arbeit haben, obwohl sie aktiv suchen. Gezählt werden Beschäftigte und Arbeitssuchende zusammen. Die Zahl folgt der internationalen ILO-Definition und ist damit in allen EU-Ländern gleich berechnet. Deshalb weicht sie von der AMS-Arbeitslosenquote ab, die auch Menschen in Schulungen und andere Gruppen anders zählt.",
@@ -126,6 +126,10 @@ const ERKLAERUNG = {
   gesundeJahre: "Wie viele Jahre ein neugeborenes Kind im Durchschnitt ohne gesundheitliche Einschränkungen im Alltag leben wird (Healthy Life Years). Beruht auf der Selbsteinschätzung in einer EU-Befragung. Das sind meist deutlich weniger Jahre als die Lebenserwartung insgesamt.",
   abhaengigkeit: "Wie viele Menschen ab 65 auf 100 Menschen zwischen 15 und 64 Jahren kommen. 30 heißt: Auf 100 Menschen im erwerbsfähigen Alter kommen 30 über 65. Je höher der Wert, desto mehr Ältere müssen von den Jüngeren mitgetragen werden, etwa über das Pensionssystem.",
   aktionaersquote: "Wie viele von 100 Haushalten börsennotierte Aktien besitzen (direkt gehalten, ohne Fonds), laut der Haushaltsbefragung der EZB und der Notenbanken. Die Erhebung gibt es nur alle paar Jahre und nicht für alle EU-Länder. Der Wert zeigt, wie verbreitet das Investieren in Aktien ist.",
+  eigentumsquote: "Wie viele von 100 Menschen in der eigenen Wohnung oder im eigenen Haus leben (Eigentum, auch mit laufendem Kredit). Der Rest wohnt zur Miete oder mietfrei. Gemessen wird der Anteil der Personen, nicht der Haushalte.",
+  nettovermoegen: "Was ein Haushalt im Schnitt besitzt, nachdem alle Schulden abgezogen sind: Immobilien, Konten, Wertpapiere, Fahrzeuge und Firmenanteile. Der Durchschnitt wird von sehr reichen Haushalten stark nach oben gezogen und liegt deshalb deutlich über dem Median. Die Zahlen stammen aus der Haushaltsbefragung der EZB und der Notenbanken (22 EU-Länder, Welle 2023).",
+  nettovermoegenMedian: "Das Nettovermögen (Besitz minus Schulden) des mittleren Haushalts: Die Hälfte der Haushalte hat weniger, die Hälfte mehr. Der Median zeigt die typische Lage besser als der Durchschnitt, weil sehr reiche Haushalte ihn nicht verzerren. Quelle ist die Haushaltsbefragung der EZB und der Notenbanken (22 EU-Länder, Welle 2023).",
+  vermoegenAlter: "Wie sich das Nettovermögen (Besitz minus Schulden) eines Haushalts mit dem Alter der Referenzperson unterscheidet. Meist steigt es bis zur Pension und sinkt danach wieder. Es sind Momentaufnahmen verschiedener Jahrgänge, nicht der Lebensweg einzelner Menschen.",
   religion: "Wie sich Schülerinnen und Schüler (Wiener Pflichtschulen) und die Bevölkerung Österreichs auf Religionen und Konfessionen verteilen. Die Religion wird in Österreich nur an den Schulen laufend erfasst. Bundesweit gibt es nur eine Befragung von 2021. Die Zahlen sind eine reine Übersicht.",
   insolvenzenEU: "Wie stark sich die Zahl der Unternehmensinsolvenzen seit 2021 verändert hat (Index, 2021 = 100). Bei 200 gibt es doppelt so viele Insolvenzen wie 2021. Der Index zeigt nur die Entwicklung, keine absoluten Zahlen, denn die sind wegen unterschiedlicher Insolvenzrechte nicht vergleichbar. 2021 war wegen der Corona-Hilfen ein ungewöhnlich insolvenzarmes Jahr.",
   insolvenzen: "Wie viele Unternehmen in Österreich pro Jahr insolvent werden (eröffnete Verfahren und mangels Vermögen abgewiesene Anträge), laut KSV1870. Das gilt nur für Österreich, ein Vergleich mit anderen Ländern ist hier nicht möglich."
@@ -433,6 +437,13 @@ const INDICATORS = [
     einheit: "Anteil der Menschen in Haushalten, die mehr als 40 % ihres Einkommens fürs Wohnen ausgeben", rangText: "Rang 1 = geringste Wohnkostenbelastung",
     ausblenden2025: true,
     typ: "niedrig", schwelle: 0.5, mock: { base: 10, step: 1 } }
+  ,{ id: "eigentumsquote", name: "Eigentumsquote", takt: "jahr", dataset: "ilc_lvho02",
+    filter: "unit=PC&tenure=OWN&hhcomp=TOTAL&rskpovth=TOTAL",
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
+    einheit: "Anteil der Bevölkerung, der in der eigenen Wohnung oder im eigenen Haus wohnt", rangText: "Rang 1 = höchste Eigentumsquote",
+    hinweis: "Ob eine hohe Quote gut ist, ist Ansichtssache: Eigentum schafft Vermögen und Sicherheit, ein großer Mietmarkt bedeutet mehr Flexibilität. Österreich liegt mit seinem großen Miet- und Genossenschaftssektor weit unten. Die Quote bezieht sich auf Personen, die Befragung der EZB zum Nettovermögen (Haushalte) kommt auf andere Werte.",
+    ausblenden2025: true,
+    typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.5, mock: { base: 70, step: 1 } }
   ,{ id: "mieten", name: "Mieten", takt: "monat", dataset: "prc_hicp_minr",
     filter: "unit=RCH_A&coicop18=CP041",
     alternativen: [ { dataset: "prc_hicp_minr", filter: "unit=RCH_A&coicop18=CP0411" }, { dataset: "prc_hicp_manr", filter: "unit=RCH_A&coicop=CP041" } ],
@@ -1103,12 +1114,24 @@ const HAND_IND = {
   aktionaersquote: { id: "aktionaersquote", name: "Aktionärsquote", takt: "jahr", pfeilModus: "wert", dez: 1, suffix: " %", diffEinheit: "Prozentpunkte",
     einheit: "Anteil der Haushalte mit börsennotierten Aktien in % (Befragung, Welle 2023)", rangText: "Rang 1 = höchster Anteil (nur 22 EU-Länder)",
     typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.5, maxAlter: 80, minLaender: 18, kurzHinweis: "Nur 22 von 27 EU-Ländern sind in der Erhebung. Der Rang gilt nur unter diesen 22." },
+  nettovermoegen: { id: "nettovermoegen", name: "Nettovermögen (Durchschnitt)", takt: "jahr", pfeilModus: "wert", dez: 0, suffix: " €", diffEinheit: "Euro",
+    einheit: "Durchschnittliches Nettovermögen je Haushalt in Euro (Befragung, Welle 2023)", rangText: "Rang 1 = höchstes Vermögen (nur 22 EU-Länder)",
+    typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.5, maxAlter: 80, minLaender: 18, ausblenden2025: false, kurzHinweis: "Nur 22 von 27 EU-Ländern sind in der Erhebung. Der Rang gilt nur unter diesen 22." },
+  nettovermoegenMedian: { id: "nettovermoegenMedian", name: "Nettovermögen (Median)", takt: "jahr", pfeilModus: "wert", dez: 0, suffix: " €", diffEinheit: "Euro",
+    einheit: "Mittleres Nettovermögen (Median) je Haushalt in Euro (Befragung, Welle 2023)", rangText: "Rang 1 = höchstes Vermögen (nur 22 EU-Länder)",
+    typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.5, maxAlter: 80, minLaender: 18, ausblenden2025: false, kurzHinweis: "Nur 22 von 27 EU-Ländern sind in der Erhebung. Der Rang gilt nur unter diesen 22." },
   marsh: { id: "marsh", name: "Finanzierbarkeit des Pensionssystems", takt: "jahr", pfeilModus: "wert", dez: 1, suffix: " Punkte", diffEinheit: "Punkte",
     einheit: "Teilindex Nachhaltigkeit des Marsh CFA Institute Global Pension Index (0 bis 100 Punkte)", rangText: "Rang 1 = beste Nachhaltigkeitsbewertung (nur 14 EU-Länder im Index)",
     hinweis: "Einschätzung einer privaten Studie, keine amtliche Statistik.",
     typ: "hoch", schwelle: 1, maxAlter: 26, minLaender: 12, kurzHinweis: "Nur 14 von 27 EU-Ländern sind im Index. Der Rang gilt nur unter diesen 14." }
 };
 
+function berechneVermoegenAlter() {
+  const raw = JSON.parse(fs.readFileSync("handdaten.json", "utf8")), d = raw.vermoegenAlter;
+  return { id: "vermoegenAlter", name: "Vermögen nach Alter", art: "profil", takt: "jahr", typ: "neutral", trendNeutral: true, ohneTrend: true, umstritten: true,
+    einheit: "Nettovermögen je Haushalt in Euro nach Alter der Referenzperson", periode: String(d.jahr), stand: raw.stand, quelle: d.quelle, quelleUrl: d.url, hinweisDaten: d.hinweis,
+    oesterreich: { wert: d.gruppen[0].at.mittel, rang: null, urteil: null, richtung: null }, gruppen: d.gruppen };
+}
 function berechneReligion() {
   const raw = JSON.parse(fs.readFileSync("handdaten.json", "utf8")), d = raw.religion, [haupt, ...weitere] = d.bloecke;
   return { id: "religion", name: "Religionszugehörigkeit", art: "anteile", takt: "jahr", typ: "neutral", trendNeutral: true, ohneTrend: true, umstritten: true,
@@ -1301,6 +1324,8 @@ function berechneVerurteilungen() {
   }
   try { const r = berechneReligion(); result.push(r); console.log(`OK  Religionszugehörigkeit: ${r.anteileTitel}, ${r.periode}`); }
   catch (e) { fehler++; console.error(`FEHLER Religion: ${e.message}`); result.push(prev.religion ? { ...prev.religion, veraltet: true, fehler: e.message } : { id: "religion", name: "Religionszugehörigkeit", fehler: e.message }); }
+  try { const r = berechneVermoegenAlter(); result.push(r); console.log(`OK  Vermögen nach Alter: ${r.periode}`); }
+  catch (e) { fehler++; console.error(`FEHLER Vermögen nach Alter: ${e.message}`); result.push(prev.vermoegenAlter ? { ...prev.vermoegenAlter, veraltet: true, fehler: e.message } : { id: "vermoegenAlter", name: "Vermögen nach Alter", fehler: e.message }); }
   for (const id of Object.keys(HAND_IND)) {
     try { const r = berechneHand(id, HAND_IND[id]); result.push(r); console.log(`OK  ${r.name}: ${r.periode}, Österreich ${r.oesterreich.wert}, Platz ${r.oesterreich.rang}/${r.anzahlLaender}`); }
     catch (e) { fehler++; console.error(`FEHLER ${HAND_IND[id].name}: ${e.message}`); result.push(prev[id] ? { ...prev[id], veraltet: true, fehler: e.message } : { id, name: HAND_IND[id].name, fehler: e.message }); }
@@ -1346,8 +1371,8 @@ function berechneVerurteilungen() {
   } catch (e) { console.log("   (at-nachtrag.json nicht lesbar: " + e.message + ")"); }
   // Fenster ohne Daten ab 2025 (weder Eurostat noch Österreich-Nachtrag): ausblenden, erscheinen automatisch wieder, sobald neuere Daten vorliegen
   // Einheitliche Regel für alle Kennzahlen mit Jahresangabe (außer Bewertungen, Anteile, reine Österreich-Reihen); Ausnahme nur mit ausblenden2025: false
-  for (const r of result) { const ind = INDICATORS.find(x => x.id === r.id) || {}, jahr = /^\d{4}/.test(String(r.periode)) ? +String(r.periode).slice(0, 4) : 0;
-    if (ind.ausblenden2025 !== false && !["rating", "anteile", "nurAT", "verurteilungen"].includes(r.art) && jahr && jahr < 2025 && !r.nachtrag) { r.ausgeblendet = true; console.log(`   AUSGEBLENDET: ${r.name} (jüngste Daten: ${jahr}, kein Nachtrag ab 2025)`); } }
+  for (const r of result) { const ind = INDICATORS.find(x => x.id === r.id) || HAND_IND[r.id] || {}, jahr = /^\d{4}/.test(String(r.periode)) ? +String(r.periode).slice(0, 4) : 0;
+    if (ind.ausblenden2025 !== false && !["rating", "anteile", "profil", "nurAT", "verurteilungen"].includes(r.art) && jahr && jahr < 2025 && !r.nachtrag) { r.ausgeblendet = true; console.log(`   AUSGEBLENDET: ${r.name} (jüngste Daten: ${jahr}, kein Nachtrag ab 2025)`); } }
   { // Beispiel Österreich: hohe Pensionsausgaben bedeuten nicht automatisch hohe Pensionen
     const pa = result.find(x => x.id === "pensionsausgaben"), eq = result.find(x => x.id === "ersatzquote");
     if (pa?.oesterreich && eq?.oesterreich) {

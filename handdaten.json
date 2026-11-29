@@ -113,6 +113,68 @@
     "FI": 25.0
    },
    "zus": {}
+  },
+  "nettovermoegen": {
+   "jahr": 2023,
+   "quelle": "Europäische Zentralbank, Household Finance and Consumption Survey (HFCS), Welle 2023, Tabellen A3 und A4",
+   "url": "https://www.ecb.europa.eu/home/pdf/research/hfcn/HFCS_Statistical_Tables_Wave_2023_October_2026.pdf",
+   "hinweis": "Durchschnitt (Mittelwert) des Nettovermögens je Haushalt, in Euro. Nettovermögen = alles, was ein Haushalt besitzt (Immobilien, Konten, Wertpapiere, Fahrzeuge, Firmenanteile), abzüglich aller Schulden. Die Erhebung gibt es nur für 22 EU-Länder, Bulgarien, Dänemark, Polen, Rumänien und Schweden fehlen. Die Werte stammen aus einer Befragung, der Vergleich zwischen Ländern ist wegen unterschiedlicher Erhebung und Preisniveaus nur eingeschränkt aussagekräftig. Pensionsansprüche sind nicht enthalten, das drückt Länder mit starker staatlicher Pension. Von Hand gepflegt.",
+   "werte": {
+    "BE": 411500,
+    "CZ": 183600,
+    "DE": 324000,
+    "EE": 209900,
+    "IE": 486600,
+    "EL": 170200,
+    "ES": 321800,
+    "FR": 330700,
+    "HR": 183300,
+    "IT": 307300,
+    "CY": 390300,
+    "LV": 108100,
+    "LT": 125700,
+    "LU": 1156800,
+    "HU": 133400,
+    "MT": 510300,
+    "NL": 257300,
+    "AT": 336600,
+    "PT": 278300,
+    "SI": 235700,
+    "SK": 168300,
+    "FI": 228700
+   },
+   "zus": {}
+  },
+  "nettovermoegenMedian": {
+   "jahr": 2023,
+   "quelle": "Europäische Zentralbank, Household Finance and Consumption Survey (HFCS), Welle 2023, Tabellen A3 und A4",
+   "url": "https://www.ecb.europa.eu/home/pdf/research/hfcn/HFCS_Statistical_Tables_Wave_2023_October_2026.pdf",
+   "hinweis": "Median des Nettovermögens je Haushalt, in Euro: Die Hälfte der Haushalte hat weniger, die Hälfte mehr. Nettovermögen = alles, was ein Haushalt besitzt (Immobilien, Konten, Wertpapiere, Fahrzeuge, Firmenanteile), abzüglich aller Schulden. Die Erhebung gibt es nur für 22 EU-Länder, Bulgarien, Dänemark, Polen, Rumänien und Schweden fehlen. Die Werte stammen aus einer Befragung, der Vergleich zwischen Ländern ist wegen unterschiedlicher Erhebung und Preisniveaus nur eingeschränkt aussagekräftig. Pensionsansprüche sind nicht enthalten, das drückt Länder mit starker staatlicher Pension. Von Hand gepflegt.",
+   "werte": {
+    "BE": 254200,
+    "CZ": 138700,
+    "DE": 103300,
+    "EE": 103300,
+    "IE": 258100,
+    "EL": 103200,
+    "ES": 151600,
+    "FR": 149000,
+    "HR": 117000,
+    "IT": 162800,
+    "CY": 240600,
+    "LV": 49200,
+    "LT": 72100,
+    "LU": 676000,
+    "HU": 76100,
+    "MT": 376400,
+    "NL": 143500,
+    "AT": 124700,
+    "PT": 143300,
+    "SI": 154500,
+    "SK": 125400,
+    "FI": 96000
+   },
+   "zus": {}
   }
  },
  "religion": {
@@ -193,6 +255,80 @@
     "quelle": "Statistik Austria, Mikrozensus 2021 (laut APA, Vienna.at 11.01.2023); katholische Zahl laut Österreichischer Bischofskonferenz",
     "url": "https://www.vienna.at/bekenntnislose-in-oesterreich-zweitgroesste-religions-gruppe/7839565",
     "hinweis": "Seit der Volkszählung 2001 wird die Religion nicht mehr bei Volkszählungen erhoben. Die Zahlen für 2021 stammen aus einer freiwilligen Befragung. Angaben zu Muslimen und Orthodoxen gelten laut Quelle nur eingeschränkt als verlässlich. Nur Österreich, kein EU-Vergleich."
+   }
+  ]
+ },
+ "vermoegenAlter": {
+  "jahr": 2023,
+  "quelle": "Europäische Zentralbank, HFCS Welle 2023, Tabellen A3 und A4 (Nettovermögen nach Alter der Referenzperson)",
+  "url": "https://www.ecb.europa.eu/home/pdf/research/hfcn/HFCS_Statistical_Tables_Wave_2023_October_2026.pdf",
+  "hinweis": "Nettovermögen je Haushalt in Euro, nach Alter der Referenzperson des Haushalts. Der Durchschnitt wird von sehr reichen Haushalten stark nach oben gezogen, der Median zeigt den typischen Haushalt. Es sind Momentaufnahmen verschiedener Jahrgänge, keine Verläufe einzelner Menschen. Der Euroraum umfasst die Länder der Erhebung, die den Euro nutzen. Von Hand gepflegt.",
+  "gruppen": [
+   {
+    "name": "16 bis 34",
+    "at": {
+     "median": 13400,
+     "mittel": 174200
+    },
+    "ea": {
+     "median": 24600,
+     "mittel": 106500
+    }
+   },
+   {
+    "name": "35 bis 44",
+    "at": {
+     "median": 68900,
+     "mittel": 290200
+    },
+    "ea": {
+     "median": 100400,
+     "mittel": 221400
+    }
+   },
+   {
+    "name": "45 bis 54",
+    "at": {
+     "median": 186200,
+     "mittel": 380000
+    },
+    "ea": {
+     "median": 160500,
+     "mittel": 342300
+    }
+   },
+   {
+    "name": "55 bis 64",
+    "at": {
+     "median": 231700,
+     "mittel": 442400
+    },
+    "ea": {
+     "median": 208400,
+     "mittel": 408500
+    }
+   },
+   {
+    "name": "65 bis 74",
+    "at": {
+     "median": 197400,
+     "mittel": 344900
+    },
+    "ea": {
+     "median": 202900,
+     "mittel": 386800
+    }
+   },
+   {
+    "name": "75 und älter",
+    "at": {
+     "median": 148800,
+     "mittel": 287200
+    },
+    "ea": {
+     "median": 172900,
+     "mittel": 341900
+    }
    }
   ]
  }
