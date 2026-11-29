@@ -1,9 +1,0 @@
-name: Probe
-on: workflow_dispatch
-jobs:
-  p:
-    runs-on: ubuntu-latest
-    steps:
-      - run: |
-          curl -s "https://ec.europa.eu/eurostat/api/dissemination/catalogue/toc/txt?lang=en" > t.txt; echo "ZEILEN $(wc -l < t.txt)"
-          grep -i "tax" t.txt | grep -i "rate\|capital\|ITR" | cut -c1-220 | head -25
