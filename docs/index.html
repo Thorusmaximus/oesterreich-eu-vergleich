@@ -141,7 +141,7 @@ else {
     return '<section class="gruppe" data-g="'+g+'"><h2 class="gh">'+g+bil+(vl.length?'<button type="button" class="vbtn" data-t="('+vl.length+' ausgeblendet)" aria-expanded="false" title="Diese Kacheln haben noch keine Daten ab 2025">('+vl.length+' ausgeblendet)</button>':'')+'</h2>'+(vl.length?'<div class="tiles vtiles" hidden><p class="note vnote">Noch keine Daten ab 2025, daher normalerweise ausgeblendet. Sie erscheinen automatisch regulär, sobald neuere Daten vorliegen.</p>'+vl.map(function(i){ var k; try{ k=kachel(i); }catch(e){ k='<a class="card tile" href="indikator.html?id='+i.id+'"><div class="t">'+i.name+'</div><div class="note">Jüngste Daten: '+periode(i.periode)+'</div><div class="more">Details →</div></a>'; } return '<div class="vk" data-n="'+i.name.toLowerCase().replace(/"/g,'')+'">'+k+'</div>'; }).join('')+'</div>':'')+'<div class="tiles">'+liste.map(function(i){ return '<div class="kw" data-k="'+i.name.replace(/"/g,'')+'" data-a="'+anz(i)+'" data-c="'+(kombiVon(i) ? kombiVon(i).v.map(function(id){ return byId[id].geaendert||''; }).sort().pop() : (i.geaendert||''))+'" data-r="'+(kombiVon(i) ? kombiVon(i).v.map(function(id){ return rangStatus(byId[id])||''; }).join(' ') : (rangStatus(i)||''))+'" data-b="'+(kombiVon(i) ? kombiVon(i).v.map(function(id){ return bilanzen(byId[id]).join(' '); }).join(' ') : bilanzen(i).join(' '))+'" data-n="'+suchtext(i).replace(/"/g,'')+'">'+(function(){ var k=kombiVon(i); if(!k) return kachel(i); return k.v.map(function(id,n){ return '<div class="var" data-v="'+id+'" data-r="'+(rangStatus(byId[id])||'')+'" data-b="'+bilanzen(byId[id]).join(' ')+'" data-n="'+(byId[id].name+' '+id).toLowerCase().replace(/"/g,'')+'"'+(n?' style="display:none"':'')+'>'+kachel(byId[id])+'</div>'; }).join(''); })()+'</div>'; }).join('')+'</div></section>';
   }).join('');
   h += '<div class="leiste"><button class="fbtn" id="fbtn" aria-expanded="false" aria-controls="fbox" aria-label="Kennzahlengruppen filtern"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 6h5M14 6h7M3 12h9M18 12h3M3 18h3M12 18h9"/><circle cx="11" cy="6" r="2.4"/><circle cx="15" cy="12" r="2.4"/><circle cx="9" cy="18" r="2.4"/></svg><span>Kennzahlengruppen</span><i class="fdot" id="fdot" hidden></i></button><div class="fbox" id="fbox">'
-  + '<div class="filter gr" role="group" aria-label="Kennzahlengruppen"><button class="on" data-g="">Alle Kennzahlengruppen</button><button data-g="__neu">Neue Daten</button><button data-g="__az">Alle A–Z</button>'+GRUPPEN.map(function(g){ return '<button data-g="'+g+'">'+g+'</button>'; }).join('')+'</div></div>'
+  + '<div class="filter gr" role="group" aria-label="Kennzahlengruppen"><button class="on" data-g="">Alle Kennzahlengruppen</button><button data-g="__neu">Neue Daten</button><button data-g="__az">Alle A–Z</button><button data-g="__neutral">Nur ohne Wertung</button>'+(versteckt.length?'<button data-g="__ausgebl">Nur ausgeblendete</button>':'')+GRUPPEN.map(function(g){ return '<button data-g="'+g+'">'+g+'</button>'; }).join('')+'</div></div>'
   + '<div class="suche"><input type="search" id="suche" placeholder="Kennzahl suchen" aria-label="Kennzahl suchen" autocomplete="off"></div></div>' + gruppenHtml;
   h += fussnote();
   app.innerHTML = h;
@@ -264,12 +264,12 @@ else {
   })();
   var fSt="alle", fRk="alle", fGr="";
   function filtere(){
-    var q = (document.getElementById("suche").value||"").trim().toLowerCase();
+    var q = (document.getElementById("suche").value||"").trim().toLowerCase(), av = fSt==="ausgebl" || fGr==="__ausgebl", fs = fGr==="__neutral" ? "neutral" : fSt;
     document.querySelectorAll(".kw").forEach(function(w){
       var sec = w.closest(".gruppe"), gf = (sec && sec.getAttribute("data-gf")) || "";
-      var okS = function(b){ return (fSt==="alle" || b.indexOf(fSt)>=0) && (!gf || b.indexOf(gf)>=0); };
+      var okS = function(b){ return (fs==="alle" || b.indexOf(fs)>=0) && (!gf || b.indexOf(gf)>=0); };
       var bs = w.getAttribute("data-b").split(" "), rs = w.getAttribute("data-r").split(" "), passt = okS(bs) && (fRk==="alle" || rs.indexOf(fRk)>=0);
-      if(fSt==="ausgebl"){ w.style.display = "none"; return; }
+      if(av){ w.style.display = "none"; return; }
       w.style.display = (passt && (!q || w.getAttribute("data-n").indexOf(q)>=0)) ? "" : "none";
       var vars = w.querySelectorAll(".var"); if(!vars.length) return;
       // Passende Variante: 1. Treffer der Suche (nach Name), 2. Wertungsfilter, 3. zuletzt gewählte (Standard: erste)
@@ -288,7 +288,7 @@ else {
       var ok = {}; vars.forEach(function(v){ ok[v.getAttribute("data-v")] = okF(v); });
       w.querySelectorAll(".umsch button").forEach(function(bt){ bt.style.display = ok[bt.getAttribute("data-v")] ? "" : "none"; });
     });
-    var av = fSt==="ausgebl", az = document.getElementById("az");
+    var az = document.getElementById("az");
     if(az) az.style.display = fGr==="__az" && !av && az.querySelector(".kw:not([style*='none'])") ? "" : "none";
     var nd = document.getElementById("nd");
     if(nd) nd.style.display = fGr==="__neu" && !av && nd.querySelector(".kw:not([style*='none'])") ? "" : "none";
@@ -297,7 +297,7 @@ else {
       t.hidden = !(av || offen);
       t.querySelectorAll(".vk").forEach(function(k){ k.style.display = (!av || !q || k.getAttribute("data-n").indexOf(q)>=0) ? "" : "none"; });
     });
-    document.querySelectorAll(".gruppe").forEach(function(s){ var gOk = !fGr || s.getAttribute("data-g")===fGr || (av && fGr==="__az"); s.style.display = gOk && (s.querySelector(".kw:not([style*='none'])") || (av && s.querySelector(".vk:not([style*='none'])"))) ? "" : "none"; });
+    document.querySelectorAll(".gruppe").forEach(function(s){ var gOk = !fGr || fGr==="__neutral" || s.getAttribute("data-g")===fGr || (av && (fGr==="__az" || fGr==="__ausgebl")); s.style.display = gOk && (s.querySelector(".kw:not([style*='none'])") || (av && s.querySelector(".vk:not([style*='none'])"))) ? "" : "none"; });
   }
   window.__st = function(f){
     if(f.charAt(0)==="r" && f!=="rgleich" || f==="rgleich") fRk = (fRk===f ? "alle" : f); else fSt = (fSt===f ? "alle" : f);
