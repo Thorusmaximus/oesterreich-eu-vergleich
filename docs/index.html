@@ -16,7 +16,7 @@
 <meta property="og:description" content="Was sich verändert hat. Mit Zahlen, nicht mit Meinungen. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=a2436b37">
+<link rel="stylesheet" href="style.css?v=c4866772">
 </head>
 <body>
 <main>
@@ -235,18 +235,9 @@ else {
       var L=Object.keys(S).map(function(k){ var s=S[k]; return {code:k,name:s.name,avg:s.sum/s.n*27,n:s.n}; }).filter(function(x){ return x.n>=Math.max(10,N*0.6); }).sort(function(a,b){ return a.avg-b.avg; });
       if(L.length<10) return;
       var f=function(x){ return x.toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1}); };
-      var chHtml=""; (function(){ // Schweiz: nur zum Vergleich, nur Kennzahlen mit Schweizer Wert; Vergleichsplatz auf derselben Kennzahlenbasis
-        var cs=0, cn=0, T={};
-        D.indikatoren.forEach(function(i){ if(!i.typ || i.typ==="neutral" || i.trendNeutral || !i.anzahlLaender || !(i.laender||[]).length || !i.schweiz || i.schweiz.wert==null) return;
-          var v=i.schweiz.wert, n=i.anzahlLaender, besser=i.laender.filter(function(c){ return i.typ==="niedrig" ? c.value<v : c.value>v; }).length;
-          cs+=(1+besser)/(n+1)*27; cn++;
-          i.laender.forEach(function(c){ if(c.rank==null) return; var t=T[c.code]||(T[c.code]={s:0,n:0}); t.s+=c.rank/n*27; t.n++; }); });
-        if(cn<10) return; var ca=cs/cn, platz=1+Object.keys(T).filter(function(k){ return T[k].n && T[k].s/T[k].n < ca; }).length;
-        chHtml='<div class="avgch"><span class="n">Schweiz <small>(kein EU-Land, nur zum Vergleich)</small></span><b>Ø '+f(ca)+'</b><small>'+cn+' von '+N+' Kennzahlen. Auf denselben '+cn+' Kennzahlen läge sie bei den EU-Ländern auf Platz '+platz+' von '+(Object.keys(T).length+1)+'. Die Platzierung ist ein Richtwert, da die Schweiz nicht bei allen Kennzahlen erfasst ist.</small></div>';
-      })();
       var dk=document.createElement("details"); dk.className="sust avgr";
       dk.innerHTML='<summary><div class="stt"><h2 class="gh">Durchschnittsranking der EU-Länder'+infoIcon("Für jedes Land wird der Mittelwert seiner Plätze bei allen Kennzahlen mit Wertung berechnet (aktuelle Werte). Jede Kennzahl zählt gleich viel, Plätze bei Kennzahlen mit weniger als 27 Ländern sind auf 27 Länder umgerechnet. Kennzahlen ohne Wertung und nur für Österreich vorhandene Kennzahlen zählen nicht mit. Hat ein Land bei einer Kennzahl keinen Wert, zählt diese Kennzahl für das Land nicht mit. Eine niedrigere Zahl heißt: im Schnitt weiter vorne. Der Durchschnitt sagt nichts über die Wichtigkeit einzelner Kennzahlen und ist kein offizieller Index.")+'</h2><p class="note">Ø Platz über '+N+' Kennzahlen mit Wertung. Österreich liegt auf Platz '+(L.map(function(x){return x.code;}).indexOf("AT")+1)+' von '+L.length+'.</p><p class="note"><b>Hinweis:</b> Wenig aussagekräftig. Jede Kennzahl zählt gleich viel, und die Auswahl der Kennzahlen beeinflusst das Ergebnis.</p></div><span class="svhint">Aufklappen</span></summary>'
-        +'<ol class="avgl">'+L.map(function(x,k){ return '<li'+(x.code==="AT"?' class="at"':'')+'><span class="p">'+(k+1)+'</span><span class="n">'+x.name+'</span><b>Ø '+f(x.avg)+'</b><small>'+x.n+' Kennzahlen</small></li>'; }).join('')+'</ol>'+chHtml;
+        +'<ol class="avgl">'+L.map(function(x,k){ return '<li'+(x.code==="AT"?' class="at"':'')+'><span class="p">'+(k+1)+'</span><span class="n">'+x.name+'</span><b>Ø '+f(x.avg)+'</b><small>'+x.n+' Kennzahlen</small></li>'; }).join('')+'</ol>';
       box.parentNode.insertBefore(dk, box.nextSibling);
     })();
 
