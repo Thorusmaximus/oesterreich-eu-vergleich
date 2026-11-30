@@ -478,3 +478,5 @@ h1 a.home{color:inherit;text-decoration:none}
 .avgl .p{color:var(--mut);font-variant-numeric:tabular-nums}.avgl small{grid-column:2/4;color:var(--mut);font-size:.75rem}
 .avgl li.at{font-weight:600;background:var(--bg2,rgba(127,127,127,.12));border-radius:6px;padding-left:6px;padding-right:6px}
 .avgr .avgl{padding:0 12px 8px;margin-top:10px}.avgr li:first-child{border-top:0}
+.avgch{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:baseline;margin:2px 12px 10px;padding:9px 10px;border:1px dashed var(--line);border-radius:8px;font-size:.92rem}
+.avgch small{color:var(--mut);font-size:.75rem}.avgch>small{grid-column:1/3}
