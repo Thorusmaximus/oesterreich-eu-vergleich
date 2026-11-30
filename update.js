@@ -871,7 +871,7 @@ function berechneRating() {
     me.vorherStand = raw.vorher.stand;
   }
   return {
-    id: "rating", name: "Kreditrating", art: "rating", stand: raw.stand, quelle: raw.quelle, warnung, anzahlUnsicher: rows.reduce((n, x) => n + x.unsicher.length, 0),
+    id: "rating", name: "Kreditrating", art: "rating", typ: "niedrig", stand: raw.stand, quelle: raw.quelle, warnung, anzahlUnsicher: rows.reduce((n, x) => n + x.unsicher.length, 0),
     einheit: "Durchschnitt der Ratings von S&P, Moody's und Fitch",
     rangText: "Rang 1 = beste durchschnittliche Bonitätsnote. Gleichstand teilt den Platz",
     anzahlLaender: rows.length, oesterreich: { ...me, rang: me.rank }, beste: rows[0], schlechteste: rows[rows.length - 1],
