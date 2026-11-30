@@ -4349,13 +4349,13 @@
    "id": "geburtenrate",
    "name": "Geburtenrate",
    "pfeilModus": "wert",
-   "typ": "hoch",
+   "typ": "neutral",
    "dez": 2,
    "suffix": "",
    "diffEinheit": "Kinder pro Frau",
    "hinweis": null,
    "umstritten": false,
-   "trendNeutral": false,
+   "trendNeutral": true,
    "schwelle": 0.04,
    "schwelleArt": "relativ",
    "datensatz": "demo_find",
@@ -4399,7 +4399,7 @@
    },
    "takt": "jahr",
    "einheit": "Kinder pro Frau (Gesamtfertilitätsrate)",
-   "rangText": "Rang 1 = höchste Geburtenrate (eine höhere Geburtenrate gilt hier als besser)",
+   "rangText": "Rang 1 = höchste Geburtenrate (ohne Wertung, ob eine höhere oder niedrigere Geburtenrate besser ist)",
    "periode": "2024",
    "vorherPeriode": "2023",
    "anzahlLaender": 27,
@@ -4424,7 +4424,7 @@
     "value": 1.72,
     "rank": 1,
     "richtung": "sinkend",
-    "urteil": "schlechter",
+    "urteil": "niedriger",
     "wertJetzt": 1.72,
     "wertVorher": 1.81
    },
@@ -4434,7 +4434,7 @@
     "value": 1.01,
     "rank": 27,
     "richtung": "sinkend",
-    "urteil": "schlechter",
+    "urteil": "niedriger",
     "wertJetzt": 1.01,
     "wertVorher": 1.06
    },
@@ -4500,7 +4500,7 @@
      "value": 1.72,
      "rank": 1,
      "richtung": "sinkend",
-     "urteil": "schlechter",
+     "urteil": "niedriger",
      "wertJetzt": 1.72,
      "wertVorher": 1.81
     },
@@ -4510,7 +4510,7 @@
      "value": 1.61,
      "rank": 2,
      "richtung": "sinkend",
-     "urteil": "schlechter",
+     "urteil": "niedriger",
      "wertJetzt": 1.61,
      "wertVorher": 1.66
     },
@@ -4600,7 +4600,7 @@
      "value": 1.41,
      "rank": 11,
      "richtung": "sinkend",
-     "urteil": "schlechter",
+     "urteil": "niedriger",
      "wertJetzt": 1.41,
      "wertVorher": 1.55
     },
@@ -4610,7 +4610,7 @@
      "value": 1.39,
      "rank": 12,
      "richtung": "sinkend",
-     "urteil": "schlechter",
+     "urteil": "niedriger",
      "wertJetzt": 1.39,
      "wertVorher": 1.54
     },
@@ -4620,7 +4620,7 @@
      "value": 1.38,
      "rank": 13,
      "richtung": "sinkend",
-     "urteil": "schlechter",
+     "urteil": "niedriger",
      "wertJetzt": 1.38,
      "wertVorher": 1.45
     },
@@ -4640,7 +4640,7 @@
      "value": 1.36,
      "rank": 14,
      "richtung": "sinkend",
-     "urteil": "schlechter",
+     "urteil": "niedriger",
      "wertJetzt": 1.36,
      "wertVorher": 1.46
     },
@@ -4660,7 +4660,7 @@
      "value": 1.27,
      "rank": 17,
      "richtung": "sinkend",
-     "urteil": "schlechter",
+     "urteil": "niedriger",
      "wertJetzt": 1.27,
      "wertVorher": 1.32
     },
@@ -4700,7 +4700,7 @@
      "value": 1.24,
      "rank": 20,
      "richtung": "sinkend",
-     "urteil": "schlechter",
+     "urteil": "niedriger",
      "wertJetzt": 1.24,
      "wertVorher": 1.34
     },
@@ -4710,7 +4710,7 @@
      "value": 1.18,
      "rank": 22,
      "richtung": "sinkend",
-     "urteil": "schlechter",
+     "urteil": "niedriger",
      "wertJetzt": 1.18,
      "wertVorher": 1.31
     },
@@ -4730,7 +4730,7 @@
      "value": 1.14,
      "rank": 24,
      "richtung": "sinkend",
-     "urteil": "schlechter",
+     "urteil": "niedriger",
      "wertJetzt": 1.14,
      "wertVorher": 1.2
     },
@@ -4740,7 +4740,7 @@
      "value": 1.11,
      "rank": 25,
      "richtung": "sinkend",
-     "urteil": "schlechter",
+     "urteil": "niedriger",
      "wertJetzt": 1.11,
      "wertVorher": 1.18
     },
@@ -4760,7 +4760,7 @@
      "value": 1.01,
      "rank": 27,
      "richtung": "sinkend",
-     "urteil": "schlechter",
+     "urteil": "niedriger",
      "wertJetzt": 1.01,
      "wertVorher": 1.06
     }
@@ -4834,7 +4834,7 @@
     "stand": "2026-11-24",
     "gesamtAufklaerung": null
    },
-   "erklaerung": "Wie viele Kinder eine Frau im Schnitt bekommt (Gesamtfertilitätsrate). Etwa 2,1 Kinder wären nötig, damit die Bevölkerung ohne Zuwanderung gleich groß bleibt. Liegt der Wert darunter, wird sie ohne Zuwanderung kleiner.",
+   "erklaerung": "Wie viele Kinder eine Frau im Schnitt bekommt (Gesamtfertilitätsrate). Etwa 2,1 Kinder wären nötig, damit die Bevölkerung ohne Zuwanderung gleich groß bleibt. Liegt der Wert darunter, wird sie ohne Zuwanderung kleiner. Ohne Wertung: Ob ein höherer oder niedrigerer Wert besser ist, wird nicht bewertet.",
    "gruppe": "Gesellschaft"
   },
   {
