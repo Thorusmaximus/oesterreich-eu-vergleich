@@ -16,7 +16,7 @@
 <meta property="og:description" content="Was sich verändert hat. Mit Zahlen, nicht mit Meinungen. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=c4866772">
+<link rel="stylesheet" href="style.css?v=dd123b85">
 </head>
 <body>
 <main>
@@ -244,7 +244,20 @@ else {
       var f=function(x){ return x.toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1}); };
       var dk=document.createElement("details"); dk.className="sust avgr";
       dk.innerHTML='<summary><div class="stt"><h2 class="gh">Durchschnittsranking der EU-Länder'+infoIcon("Für jedes Land wird der Mittelwert seiner Plätze bei allen Kennzahlen mit Wertung berechnet (aktuelle Werte). Jede Kennzahl zählt gleich viel, Plätze bei Kennzahlen mit weniger als 27 Ländern sind auf 27 Länder umgerechnet. Kennzahlen ohne Wertung und nur für Österreich vorhandene Kennzahlen zählen nicht mit. Hat ein Land bei einer Kennzahl keinen Wert, zählt diese Kennzahl für das Land nicht mit. Eine niedrigere Zahl heißt: im Schnitt weiter vorne. Der Durchschnitt sagt nichts über die Wichtigkeit einzelner Kennzahlen und ist kein offizieller Index.")+'</h2><p class="note">Ø Platz über '+N+' Kennzahlen mit Wertung. Österreich liegt auf Platz '+(L.map(function(x){return x.code;}).indexOf("AT")+1)+' von '+L.length+'.</p><p class="note"><b>Hinweis:</b> Wenig aussagekräftig. Jede Kennzahl zählt gleich viel, egal wie wichtig sie ist. Mit einer anderen Gewichtung sähe die Reihenfolge anders aus.</p></div><span class="svhint">Aufklappen</span></summary>'
-        +'<ol class="avgl">'+L.map(function(x,k){ return '<li'+(x.code==="AT"?' class="at"':'')+'><span class="p">'+(k+1)+'</span><span class="n">'+x.name+'</span><b>Ø '+f(x.avg)+'</b><small>'+x.n+' Kennzahlen</small></li>'; }).join('')+'</ol>';
+        +'<ol class="avgl">'+L.map(function(x,k){ return '<li class="klick'+(x.code==="AT"?' at':'')+'" data-code="'+x.code+'" role="button" tabindex="0" aria-expanded="false"><span class="p">'+(k+1)+'</span><span class="n">'+x.name+'</span><b>Ø '+f(x.avg)+'</b><small>'+x.n+' Kennzahlen · antippen für alle Plätze</small></li>'; }).join('')+'</ol>';
+      var oeffne=function(li){
+        var d=li.querySelector(".avgd"), auf=li.getAttribute("aria-expanded")!=="true";
+        if(auf && !d){ var code=li.getAttribute("data-code"), rows=[];
+          D.indikatoren.forEach(function(i){ if(!i.anzahlLaender || !(i.laender||[]).length) return; var c=i.laender.filter(function(q){ return q.code===code && q.rank!=null; })[0]; if(!c) return; setzeEinheit(i); var gew=i.typ && i.typ!=="neutral" && !i.trendNeutral;
+            rows.push({i:i,rank:c.rank,n:i.anzahlLaender,wert:(c.value==null ? "" : window.f(c.value)+SUF),gew:gew,ton:gew ? (c.rank<=5 ? "good" : c.rank>i.anzahlLaender-5 ? "bad" : "") : ""}); });
+          rows.sort(function(p,q){ return p.rank/p.n - q.rank/q.n || p.i.name.localeCompare(q.i.name,"de"); });
+          d=document.createElement("div"); d.className="avgd";
+          d.innerHTML='<ul>'+rows.map(function(e){ return '<li><a href="indikator.html?id='+encodeURIComponent(e.i.id)+'"><span>'+e.i.name+(e.gew?'':' <small>(ohne Wertung)</small>')+' <small>'+e.wert+'</small></span><b class="'+e.ton+'">Platz '+e.rank+' <small>von '+e.n+'</small></b></a></li>'; }).join('')+'</ul>';
+          li.appendChild(d); }
+        if(d) d.hidden=!auf; li.setAttribute("aria-expanded",auf);
+      };
+      dk.addEventListener("click",function(e){ if(e.target.closest("a")) return; var li=e.target.closest("li.klick"); if(li && !e.target.closest(".avgd")) oeffne(li); });
+      dk.addEventListener("keydown",function(e){ if(e.key!=="Enter" && e.key!==" ") return; var li=e.target.closest && e.target.closest("li.klick"); if(li && e.target===li){ e.preventDefault(); oeffne(li); } });
       box.parentNode.insertBefore(dk, box.nextSibling);
     })();
 
