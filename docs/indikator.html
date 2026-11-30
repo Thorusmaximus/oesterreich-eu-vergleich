@@ -15,7 +15,7 @@
 <meta property="og:description" content="Was sich verändert hat. Mit Zahlen, nicht mit Meinungen. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=8139dffb">
+<link rel="stylesheet" href="style.css?v=06e22cbf">
 </head>
 <body>
 <main>
@@ -306,6 +306,7 @@ function ranking(i){
   if(i.schweiz) vals.push(i.schweiz.wert);
   var mn = Math.min.apply(null, vals.concat([0])), mx = Math.max.apply(null, vals.concat([0])), span = (mx-mn)||1;
   var bar = function(v){
+    if(i.id==='pensionsantrittsalter'){ var b0=60, sp=(mx-b0)||1; return '<span class="trk"><span class="bb" style="left:0%;width:'+Math.max(.8,(v-b0)/sp*100)+'%"></span></span>'; } // Balken beginnen bei 60 Jahren, damit Unterschiede sichtbar sind
     var left = (Math.min(v,0)-mn)/span*100, w = Math.max(.8, Math.abs(v)/span*100);
     return '<span class="trk"><span class="bb" style="left:'+left+'%;width:'+w+'%"></span></span>';
   };
