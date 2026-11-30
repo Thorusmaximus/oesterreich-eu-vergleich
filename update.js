@@ -299,6 +299,7 @@ const INDICATORS = [
     hinweis: "Verglichen wird der Gaspreis. Fernwärme, die in Österreich viele Haushalte nutzen, ist in dieser Statistik nicht enthalten.",
     typ: "niedrig", schwelle: 1, mock: { base: 7, step: 1 } }
   ,{ id: "sicherheitsgefuehl", name: "Wahrgenommene Kriminalität im Wohnumfeld", takt: "jahr", dataset: "sdg_16_20",
+    umfrage: "Selbsteinschätzung aus einer Umfrage: Wie viele Menschen Kriminalität in ihrer Wohngegend als Problem empfinden. Das muss nicht der tatsächlichen Kriminalität entsprechen.",
     filter: "hhcomp=TOTAL&rskpovth=TOTAL&unit=PC", alternativen: [ { dataset: "sdg_16_20", filter: "hhcomp=TOTAL&rskpovth=TOTAL&unit=PC" } ],
     maxAlter: 48, rueckblick: 3, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der Bevölkerung, der Kriminalität, Gewalt oder Vandalismus in der Wohngegend meldet (Befragung EU-SILC)", rangText: "Rang 1 = geringster Anteil, der Kriminalität in der Gegend meldet",
@@ -361,6 +362,7 @@ const INDICATORS = [
     einheit: "Lebenserwartung bei der Geburt in Jahren, Frauen und Männer zusammen", rangText: "Rang 1 = höchste Lebenserwartung",
     typ: "hoch", schwelle: 0.1, schwelleFix: true, mock: { base: 79, step: 0.5 } }
   ,{ id: "gesundeJahre", name: "Gesunde Lebensjahre", takt: "jahr", dataset: "hlth_hlye",
+    umfrage: "Selbsteinschätzung aus einer Umfrage: Ob man sich im Alltag wegen eines Gesundheitsproblems dauerhaft eingeschränkt fühlt. Länder sind nur eingeschränkt vergleichbar.",
     filter: "sex=T&unit=YR&hlth_hle=HLY_Y0", alternativen: [ { dataset: "hlth_hlye", filter: "sex=T&unit=YR&hlth_hle=HLY_Y0" } ],
     maxAlter: 26, dez: 1, suffix: " Jahre", diffEinheit: "Jahre", minLaender: 20,
     einheit: "Gesunde Lebensjahre bei der Geburt (Jahre ohne gesundheitliche Einschränkung), Frauen und Männer zusammen", rangText: "Rang 1 = meiste gesunde Lebensjahre",
@@ -566,6 +568,7 @@ const INDICATORS = [
     hinweis: "Gezählt werden Personen, deren Asylantrag im jeweiligen Land noch nicht entschieden ist. Wer bereits Schutz erhalten hat oder abgelehnt wurde, zählt nicht mehr mit. Die Zahl zeigt also nicht, wie viele Schutzberechtigte im Land leben.",
     typ: "neutral", rangNiedrigZuerst: true, trendNeutral: true, schwelle: 5, mock: { base: 100, step: 10 } }
   ,{ id: "lebenszufriedenheit", name: "Lebenszufriedenheit", takt: "jahr", dataset: "ilc_pw01",
+    umfrage: "Selbsteinschätzung aus einer Umfrage auf einer Skala von 0 bis 10. Wegen kultureller Unterschiede im Antwortverhalten sind Länder nur eingeschränkt vergleichbar.",
     filter: "age=Y_GE16&sex=T&isced11=TOTAL&unit=RTG",
     alternativen: [ { dataset: "ilc_pw01", filter: "age=Y_GE16&sex=T&isced11=TOTAL" }, { dataset: "ilc_pw01", filter: "age=Y_GE16&sex=T&unit=RTG" } ],
     maxAlter: 48, dez: 1, suffix: "", diffEinheit: "Punkte", minLaender: 20,
@@ -817,7 +820,7 @@ function berechne(ind0, js) {
   const verlauf = [];
   for (let i = cfg.verlaufN - 1; i >= 0; i--) { const t = shift(latest, -i, takt); verlauf.push({ t, at: data.AT?.[t] ?? null, eu: data.EU27_2020?.[t] ?? euMittel(t) }); }
   return {
-    id: ind.id, name: ind.name, pfeilModus: "wert", typ: ind.typ, dez: DEZ, suffix: ind.suffix ?? " %", diffEinheit: ind.diffEinheit || "Prozentpunkte", hinweis: ind.hinweis || null, umstritten: !!ind.umstritten, trendNeutral: !!(ind.trendNeutral || ind.typ === "neutral"), schwelle: ind.schwelle ?? null, schwelleArt: ind.schwelleArt || "fest", datensatz: ind.dataset || null, zusatz: ladeZusatz(ind), takt, einheit: ind.einheit, rangText: ind.rangText,
+    id: ind.id, name: ind.name, pfeilModus: "wert", typ: ind.typ, dez: DEZ, suffix: ind.suffix ?? " %", diffEinheit: ind.diffEinheit || "Prozentpunkte", hinweis: ind.hinweis || null, umfrage: ind.umfrage || null, umstritten: !!ind.umstritten, trendNeutral: !!(ind.trendNeutral || ind.typ === "neutral"), schwelle: ind.schwelle ?? null, schwelleArt: ind.schwelleArt || "fest", datensatz: ind.dataset || null, zusatz: ladeZusatz(ind), takt, einheit: ind.einheit, rangText: ind.rangText,
     periode: latest, vorherPeriode: vorher, anzahlLaender: ranks.length, alter,
     warnung: alter > (ind.maxAlter ?? cfg.maxAlter) ? `Der letzte verfügbare Wert ist ${alter} Monate alt. Möglicherweise hat Eurostat den Datensatz umgestellt.` : null,
     oesterreich: { wert: me.value, rang: me.rank, wertVorher: meV?.value ?? null, rangVorher: meV?.rank ?? null,
