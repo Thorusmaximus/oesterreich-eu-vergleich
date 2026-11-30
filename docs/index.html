@@ -16,7 +16,7 @@
 <meta property="og:description" content="Was sich verändert hat. Mit Zahlen, nicht mit Meinungen. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=57f992a1">
+<link rel="stylesheet" href="style.css?v=b2da5f4a">
 </head>
 <body>
 <main>
@@ -254,7 +254,9 @@ else {
             rows.push({i:i,rank:c.rank,n:i.anzahlLaender,wert:(c.value==null ? (c.schnittText||"") : window.f(c.value)+SUF),gew:gew,ton:gew ? (c.rank<=5 ? "good" : c.rank>i.anzahlLaender-5 ? "bad" : "") : ""}); });
           rows.sort(function(p,q){ return p.rank/p.n - q.rank/q.n || p.i.name.localeCompare(q.i.name,"de"); });
           d=document.createElement("div"); d.className="avgd";
-          d.innerHTML='<ul>'+rows.map(function(e){ return '<li><a href="indikator.html?id='+encodeURIComponent(e.i.id)+'"><span>'+e.i.name+(e.gew?'':' <small>(ohne Wertung)</small>')+' '+(e.wert?'<small>'+e.wert+'</small>':'')+'</span><b class="'+e.ton+'">Platz '+e.rank+' <small>von '+e.n+'</small></b></a></li>'; }).join('')+'</ul>';
+          var zeile=function(e){ return '<li><a href="indikator.html?id='+encodeURIComponent(e.i.id)+'"><span>'+e.i.name+' '+(e.wert?'<small>'+e.wert+'</small>':'')+'</span><b class="'+e.ton+'">Platz '+e.rank+' <small>von '+e.n+'</small></b></a></li>'; };
+          var mit=rows.filter(function(e){return e.gew;}), ohne=rows.filter(function(e){return !e.gew;});
+          d.innerHTML='<h4>Zählen im Durchschnitt ('+mit.length+')</h4><ul>'+mit.map(zeile).join('')+'</ul>'+(ohne.length?'<h4>Zum Vergleich, ohne Wertung ('+ohne.length+')</h4><ul>'+ohne.map(zeile).join('')+'</ul>':'');
           li.appendChild(d); }
         if(d) d.hidden=!auf; li.setAttribute("aria-expanded",auf);
       };
