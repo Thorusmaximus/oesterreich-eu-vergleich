@@ -292,6 +292,10 @@ else {
       + '<div class="hz h3">'+big("rbesser","verbessert",r)+big("rschlechter","verschlechtert",r)+big("rgleich","unverändert",r)+'</div>'
       + (versteckt.length ? '<div class="hf"><button type="button" class="zb hs ausgebl" data-fz="ausgebl" aria-pressed="false"><b>'+z.ausgebl+'</b> Kennzahlen ausgeblendet (noch keine Daten ab 2025)</button></div>' : '');
     el.hidden = false;
+    (function(){ var fitten=function(){ var l=el.querySelector("a.avglink"); if(!l) return; var ic=l.nextElementSibling; if(!ic) return;
+        var lo=0.7, hi=1, ok=function(s){ l.style.fontSize=s+"em"; return Math.abs(ic.getBoundingClientRect().top-l.getBoundingClientRect().top)<8; };
+        for(var k=0;k<7;k++){ var m=(lo+hi)/2; if(ok(m)) lo=m; else hi=m; } l.style.fontSize=lo+"em"; };
+      fitten(); window.addEventListener("resize",fitten); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitten); })();
     var pg = window.platzGrafik && platzGrafik(D); if(pg) el.appendChild(pg);
     el.addEventListener("click", function(e){
       var b = e.target.closest(".zb"); if(!b) return;
