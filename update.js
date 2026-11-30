@@ -133,7 +133,7 @@ const ERKLAERUNG = {
   vermoegenAlter: "Wie sich das Nettovermögen (Besitz minus Schulden) eines Haushalts mit dem Alter der Referenzperson unterscheidet. Meist steigt es bis zur Pension und sinkt danach wieder. Es sind Momentaufnahmen verschiedener Jahrgänge, nicht der Lebensweg einzelner Menschen.",
   religion: "Wie sich Schülerinnen und Schüler (Wiener Pflichtschulen) und die Bevölkerung Österreichs auf Religionen und Konfessionen verteilen. Die Religion wird in Österreich nur an den Schulen laufend erfasst. Bundesweit gibt es nur eine Befragung von 2021. Die Zahlen sind eine reine Übersicht.",
   insolvenzenEU: "Wie stark sich die Zahl der Unternehmensinsolvenzen seit 2021 verändert hat (Index, 2021 = 100). Bei 200 gibt es doppelt so viele Insolvenzen wie 2021. Der Index zeigt nur die Entwicklung, keine absoluten Zahlen, denn die sind wegen unterschiedlicher Insolvenzrechte nicht vergleichbar. 2021 war wegen der Corona-Hilfen ein ungewöhnlich insolvenzarmes Jahr.",
-  insolvenzen: "Wie viele Unternehmen in Österreich pro Jahr insolvent werden (eröffnete Verfahren und mangels Vermögen abgewiesene Anträge), laut KSV1870. Das gilt nur für Österreich, ein Vergleich mit anderen Ländern ist hier nicht möglich."
+  insolvenzen: "Wie viele Unternehmen in Österreich pro Jahr insolvent werden, laut KSV1870. Ein Vergleich mit anderen Ländern ist hier nicht möglich."
 };
 
 const INDICATORS = [
