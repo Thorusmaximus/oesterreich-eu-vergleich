@@ -1,8 +1,10 @@
 // Gemeinsame Hilfsfunktionen für Überblick und Detailseiten
 var D = window.DATEN;
 var FDEZ = 1, SUF = " %", DIFF = "Prozentpunkte"; // Dezimalstellen, Einheitszeichen und Differenz-Einheit des aktuellen Kennzahl
-function setzeEinheit(i){ FDEZ = i.dez != null ? i.dez : 1; SUF = i.suffix != null ? i.suffix : " %"; DIFF = i.diffEinheit || "Prozentpunkte"; }
-function f(x){ return x==null ? "–" : x.toLocaleString("de-AT",{minimumFractionDigits:FDEZ,maximumFractionDigits:FDEZ}); }
+var FJM = false; // Anzeige als "66 J. 4 M." (Pensionsantrittsalter)
+function setzeEinheit(i){ FJM = i.id==="pensionsantrittsalter"; FDEZ = i.dez != null ? i.dez : 1; SUF = FJM ? "" : (i.suffix != null ? i.suffix : " %"); DIFF = i.diffEinheit || "Prozentpunkte"; }
+function jm(x){ var m = Math.round(x*12), j = Math.floor(m/12); m = m - j*12; return j+" J."+(m ? " "+m+" M." : ""); }
+function f(x){ return x==null ? "–" : FJM ? jm(x) : x.toLocaleString("de-AT",{minimumFractionDigits:FDEZ,maximumFractionDigits:FDEZ}); }
 function sgn(x){ return (x>0?"+":"") + f(x); }
 // Periode als Text: "2026-08" -> "August 2026", "2026-Q3" -> "3. Quartal 2026", "2025" -> "2025"
 function periode(t){
