@@ -21,6 +21,7 @@
 <main>
 <a class="back" href="index.html">← Überblick</a>
 <div id="app"><p>Lade Daten …</p></div>
+<p id="quellenlink" class="note" hidden></p>
 </main>
 <script src="daten.js"></script>
 <script src="deko.js"></script>
@@ -376,6 +377,13 @@ function bindChart(){
   svg.addEventListener("blur", hide);
   document.addEventListener("pointerdown", function(e){ if(!svg.contains(e.target)) hide(); });
 }
+// Link zur Quelle am Ende jeder Detailseite
+(function(){ var q=document.getElementById("quellenlink"); if(!ind||!ind.oesterreich&&ind.art!=="nurAT"||!q) return;
+  var esc=function(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }, t="";
+  if(ind.datensatz){ var ds=String(ind.datensatz); t='Quelle: <a href="https://ec.europa.eu/eurostat/databrowser/view/'+encodeURIComponent(ds)+'/default/table" target="_blank" rel="noopener">Eurostat, Datensatz '+esc(ds)+'</a>'; }
+  else if(ind.quelleUrl){ t='Quelle: <a href="'+esc(ind.quelleUrl)+'" target="_blank" rel="noopener">'+esc(ind.quelle||ind.quelleUrl)+'</a>'; }
+  else if(ind.quelle){ t='Quelle: '+esc(ind.quelle); }
+  if(!t) return; q.innerHTML=t; q.hidden=false; })();
 </script>
 <script>
 // Schweiz-Balken: gestrichelt mit gleich langen Abständen, erster und letzter Strich bündig und gleich breit
