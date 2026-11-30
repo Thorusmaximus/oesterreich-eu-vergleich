@@ -35170,6 +35170,7 @@
    "id": "rating",
    "name": "Kreditrating",
    "art": "rating",
+   "typ": "niedrig",
    "stand": "2026-11-18",
    "quelle": "Zusammengestellt am 18.11.2026 aus Presseberichten zu Rating-Entscheidungen der Agenturen, Wikipedia (List of countries by credit rating) und der OeBFA (Österreich). Ratings werden von Hand gepflegt.",
    "warnung": null,
