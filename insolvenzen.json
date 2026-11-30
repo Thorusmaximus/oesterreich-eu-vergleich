@@ -1,6 +1,7 @@
 {
  "stand": "2026-07-16",
- "quelle": "KSV1870 Insolvenzstatistik (Jahreswerte 2006 bis 2025 laut WKO-Statistikjahrbuch, Stand Jänner 2026; Halbjahr 2026 laut KSV1870 vom 16.7.2026)",
+ "url": "https://www.ksv.at/KSV1870_Insolvenzstatistik_Unternehmen_2025_final",
+  "quelle": "KSV1870 Insolvenzstatistik (Jahreswerte 2006 bis 2025 laut WKO-Statistikjahrbuch, Stand Jänner 2026; Halbjahr 2026 laut KSV1870 vom 16.7.2026)",
  "hinweis": "Gezählt werden Unternehmensinsolvenzen: eröffnete Verfahren plus Verfahren, die mangels Vermögen nicht eröffnet wurden. Die Passiva des Jahres 2025 sind vorläufig.",
  "jahre": {
   "2006": {
