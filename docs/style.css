@@ -506,3 +506,7 @@ h1 a.home{color:inherit;text-decoration:none}
 .row.mz{grid-template-columns:11.5em 1fr var(--nw,3.4em) 1.2em}@media (max-width:440px){.row.mz{grid-template-columns:10.5em 1fr var(--nw,3.2em) 1.2em}}
 
 .row.mz{min-height:2.7em}
+
+.umfr{display:inline-block;font-size:.74rem;font-weight:700;line-height:1.3;padding:2px 9px;border-radius:999px;background:#fdecc8;color:#8a4b00;border:1px solid #f0c36d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .umfr{background:#4a3410;color:#ffd58a;border-color:#8a6420}}
+:root[data-theme="dark"] .umfr{background:#4a3410;color:#ffd58a;border-color:#8a6420}
