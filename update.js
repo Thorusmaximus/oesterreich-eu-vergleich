@@ -1404,7 +1404,6 @@ async function summeJs(dataset, filter, items, seit) {
   }
   for (const r of result) { if (ERKLAERUNG[r.id]) r.erklaerung = ERKLAERUNG[r.id]; if (r.absolutHochgerechnet && r.erklaerung) r.erklaerung += " Die Euro-Beträge in der Tabelle sind für " + r.periode + " hochgerechnet (Forschungsquote mal Wirtschaftsleistung), weil Eurostat die tatsächlichen Beträge erst später veröffentlicht."; if (GRUPPE_VON[r.id] !== undefined) r.gruppe = GRUPPEN[GRUPPE_VON[r.id]]; }
   // Kennzahlen ohne Wertung: einheitlicher Hinweis im Info-Text, sofern nicht schon vorhanden
-  for (const r of result) { if (r.typ === "neutral" && r.id !== "verurteilungen" && r.erklaerung && !/Ohne Wertung|keine Wertung/.test(r.erklaerung)) r.erklaerung += " Ohne Wertung: Ob ein höherer oder niedrigerer Wert besser ist, wird nicht bewertet."; }
   // Kontext je Land (nur Anzeige im Tipp auf den Wert, geht nicht in Rang oder Trend ein): Wie viele Menschen eine Preis-Kennzahl überhaupt betrifft
   const pz = (p, d = 0) => p.toLocaleString("de-AT", { maximumFractionDigits: p < 1 ? 1 : d });
   const eurostat = (ds, filter) => TEST ? null : fetch(`${BASE}${ds}?format=JSON&lang=EN&freq=A&${filter}&sinceTimePeriod=${new Date().getFullYear() - 4}`).then(async r => { if (!r.ok) throw new Error("HTTP " + r.status); return parse(await r.json()); });
