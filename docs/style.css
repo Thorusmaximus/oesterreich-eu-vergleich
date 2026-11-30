@@ -489,4 +489,4 @@ h1 a.home{color:inherit;text-decoration:none}
 .hero .hd .avgb{display:inline-block;line-height:1.35;margin-top:2px}
 .hero .hd .avgb{color:#a9b6d8;display:block;font-size:.76rem}.hero .hd .avglink b{white-space:nowrap}
 .hero .hd a.avglink{display:block;margin-top:6px}
-.avgr summary{display:block}.avgr summary .stt{width:100%;min-width:0}.avgr summary .svhint{display:block;text-align:right;margin-top:8px}
+.avgr>summary .stt{width:100%;min-width:0}
