@@ -4834,7 +4834,7 @@
     "stand": "2026-11-24",
     "gesamtAufklaerung": null
    },
-   "erklaerung": "Durchschnittliche Kinderzahl pro Frau, hochgerechnet aus den Geburten eines einzelnen Jahres (Gesamtfertilitätsrate). Sie zeigt, wie viele Kinder eine Frau im Leben hätte, wenn in jedem Alter so viele Kinder geboren würden wie in diesem Jahr. Etwa 2,1 Kinder wären nötig, damit die Bevölkerung ohne Zuwanderung gleich groß bleibt. Liegt der Wert darunter, wird sie ohne Zuwanderung kleiner.",
+   "erklaerung": "Wie viele Kinder eine Frau im Schnitt bekommt (Gesamtfertilitätsrate). Etwa 2,1 Kinder wären nötig, damit die Bevölkerung ohne Zuwanderung gleich groß bleibt. Liegt der Wert darunter, wird sie ohne Zuwanderung kleiner.",
    "gruppe": "Gesellschaft"
   },
   {
