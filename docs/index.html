@@ -252,7 +252,7 @@ else {
             rows.push({i:i,rank:c.rank,n:i.anzahlLaender,wert:(c.value==null ? "" : window.f(c.value)+SUF),gew:gew,ton:gew ? (c.rank<=5 ? "good" : c.rank>i.anzahlLaender-5 ? "bad" : "") : ""}); });
           rows.sort(function(p,q){ return p.rank/p.n - q.rank/q.n || p.i.name.localeCompare(q.i.name,"de"); });
           d=document.createElement("div"); d.className="avgd";
-          d.innerHTML='<ul>'+rows.map(function(e){ return '<li><a href="indikator.html?id='+encodeURIComponent(e.i.id)+'"><span>'+e.i.name+(e.gew?'':' <small>(ohne Wertung)</small>')+' <small>'+e.wert+'</small></span><b class="'+e.ton+'">Platz '+e.rank+' <small>von '+e.n+'</small></b></a></li>'; }).join('')+'</ul>';
+          d.innerHTML='<ul>'+rows.map(function(e){ return '<li><a href="indikator.html?id='+encodeURIComponent(e.i.id)+'"><span>'+e.i.name+(e.gew?'':' <small>(ohne Wertung)</small>')+' '+(e.wert?'<small>'+e.wert+'</small>':'')+'</span><b class="'+e.ton+'">Platz '+e.rank+' <small>von '+e.n+'</small></b></a></li>'; }).join('')+'</ul>';
           li.appendChild(d); }
         if(d) d.hidden=!auf; li.setAttribute("aria-expanded",auf);
       };
