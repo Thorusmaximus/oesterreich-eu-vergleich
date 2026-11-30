@@ -492,3 +492,5 @@ h1 a.home{color:inherit;text-decoration:none}
 .avgr>summary .stt{width:100%;min-width:0}
 
 .avgd h4{margin:10px 0 2px;font-size:.8rem;color:var(--mut);font-weight:700}
+
+.tile .more,.btile .more{font-size:.78rem;font-weight:700;text-align:right;align-self:stretch}
