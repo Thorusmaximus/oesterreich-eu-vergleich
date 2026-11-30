@@ -101,6 +101,7 @@ else {
         + '<div class="note">Höchster Wert seit '+i.ersteJahr+': Platz '+a.platzHoechste+' von '+i.anzahlJahre+' Jahren</div>'
         + '<div class="note">Stand: '+periode(i.periode)+' '+amtsPille(i)+'</div>'
         + '<div class="trend '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(a.richtung)+'</span> Trend: '+trendWort(a.urteil)+' <span class="note">(zum Vorjahr, '+prozent(a.veraenderungProzent)+')</span></div>'
+        + (i.typ && i.typ!=="neutral" && !i.seitStart ? '<div class="note">Kein Vergleichswert zum Amtsantritt</div>' : '')
         + (hj ? '<div class="rtrend '+urteilCls(hj.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(hj.richtung)+'</span> 1. Halbjahr '+hj.jahr+': '+trendWort(hj.urteil)+' <span class="note">('+prozent(hj.veraenderungProzent)+')</span></div>' : '')
         + (i.warnung ? '<p class="warn">'+i.warnung+'</p>' : '')
       + (i.datenHinweis ? '<p class="altdaten">⏳ Neuere Eurostat-Daten noch nicht verfügbar</p>' : '')
@@ -114,7 +115,9 @@ else {
       + (a.bestand!=null ? '<div class="note">Einwohner: <strong>'+a.bestand.toLocaleString("de-AT",{minimumFractionDigits:2,maximumFractionDigits:2})+' Mio.</strong></div>' : '')
       + (i.art==="rating" ? '<div class="note">Durchschnitt: <strong>'+a.schnittText+'</strong> (S&amp;P, Moody\'s, Fitch)</div>' : '')
       + '<div class="note">Stand: '+(i.art==="rating" ? datum(i.stand) : periode(i.periode))+(i.veraltet ? ' (Aktualisierung fehlgeschlagen)' : '')+' '+amtsPille(i)+'</div>'
-      + (a.urteil && !i.ohneTrend ? '<div class="trend '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,a.urteil,a.richtung)+'</span> Trend: '+trendWort(a.urteil)+' <span class="note">('+trendVergleich(i)+')</span></div>' : '')
+      + (function(){ var ss=i.seitStart, gew=i.typ && i.typ!=="neutral" && !i.trendNeutral && i.art!=="rating";
+          if(gew && ss && ss.urteil){ setzeEinheit(i); return '<div class="trend '+urteilCls(ss.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,ss.urteil,ss.richtung)+'</span> Seit Amtsantritt: '+trendWort(ss.urteil)+' <span class="note">('+sgn(ss.veraenderung)+' '+DIFF+')</span></div>'; }
+          return (a.urteil && !i.ohneTrend ? '<div class="trend '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,a.urteil,a.richtung)+'</span> Trend: '+trendWort(a.urteil)+' <span class="note">('+trendVergleich(i)+')</span></div>' : '') + (gew && !ss ? '<div class="note">Kein Vergleichswert zum Amtsantritt</div>' : ''); })()
       + (i.rangVergleich||[]).map(function(v){ if(!v) return ''; var r=rangTrend(a.rang,v.rang); return '<div class="rtrend '+urteilCls(r.u)+'"><span class="ar" aria-hidden="true">'+r.pfeil+'</span> Rang '+v.label.replace(/^seit /,'bei ')+': Platz '+v.rang+' <span class="note">('+r.text+')</span></div>'; }).join('')
       + (i.art==="rating" ? '<div class="note">Platz bei Regierungsantritt: nicht ermittelt</div>' : '')
       + (startPlatz(i) ? '<div class="note">Platz bei Regierungsantritt: '+startPlatz(i).rang+' von '+startPlatz(i).n+'</div>' : '')
@@ -127,11 +130,15 @@ else {
   return k;
   };
   var GRUPPEN = D.gruppen || ["Wirtschaft und Arbeit","Staatsfinanzen","Preise und Kosten","Gesellschaft","Sicherheit"];
-  var bilanz = function(i){ var u=i.oesterreich && i.oesterreich.urteil; if(u==null && i.oesterreich && i.typ && i.typ!=="neutral") return "gleich"; return u==="besser"?"besser":u==="schlechter"?"schlechter":u==="unverändert"?"gleich":"neutral"; };
+  var trendBil = function(i){ var u=i.oesterreich && i.oesterreich.urteil; if(u==null && i.oesterreich && i.typ && i.typ!=="neutral") return "gleich"; return u==="besser"?"besser":u==="schlechter"?"schlechter":u==="unverändert"?"gleich":"neutral"; };
+  // Bilanz "seit Amtsantritt": Vergleich des Werts beim Amtsantritt mit dem aktuellen Wert (seitStart). Ohne Startwert: "kein" (zählt bei "ohne Wertung").
+  // Beim Rating ist der Trend bereits der Vergleich seit Regierungsantritt.
+  var bilanz = function(i){ var t=trendBil(i); if(!i.oesterreich || !i.typ || i.typ==="neutral" || i.trendNeutral || t==="neutral" || i.art==="rating") return t; var s=i.seitStart && i.seitStart.urteil; if(s==null) return "kein"; return s==="besser"?"besser":s==="schlechter"?"schlechter":"gleich"; };
   // Mit Wertung (Rang), aber neutralem Trend: erscheint bei "unverändert" und bei "ohne Wertung"
   // Veränderung des EU-Platzes seit Amtsantritt (nur Kennzahlen mit Wertung)
   var rangStatus = function(i){ var e = (i.rangVergleich||[]).filter(function(v){ return v && v.regierung; })[0]; if(!e || !i.oesterreich) return null; var t = rangTrend(i.oesterreich.rang, e.rang); return t ? ({besser:"rbesser", schlechter:"rschlechter"}[t.u] || "rgleich") : null; };
-  var bilanzen = function(i){ var b = bilanz(i); return (b==="neutral" && i.oesterreich && i.typ && i.typ!=="neutral") ? ["gleich","neutral"] : [b]; };
+  var bilanzen = function(i){ var b = bilanz(i); if(b==="kein") return ["neutral"]; return (b==="neutral" && i.oesterreich && i.typ && i.typ!=="neutral") ? ["gleich","neutral"] : [b]; };
+  var trendBilanzen = function(i){ var b = trendBil(i); return (b==="neutral" && i.oesterreich && i.typ && i.typ!=="neutral") ? ["gleich","neutral"] : [b]; };
   var gruppenHtml = GRUPPEN.concat(["Weitere"]).map(function(g){
     var liste = D.indikatoren.filter(function(i){ return (i.gruppe||"Weitere")===g && !(kombiVon(i) && kombiVon(i).v[0]!==i.id); }).sort(function(a,b){ return anz(a).localeCompare(anz(b),"de"); });
     var vl = versteckt.filter(function(i){ return (i.gruppe||"Weitere")===g; }).sort(function(a,b){ return anz(a).localeCompare(anz(b),"de"); });
@@ -170,7 +177,7 @@ else {
     var st=[], sw=[], nst=[], nsw=[];
     D.indikatoren.concat(versteckt).forEach(function(i){
       var o=i.oesterreich, n=i.anzahlLaender; if(!o || !n || o.rang==null || !i.typ) return;
-      var ohne = i.typ==="neutral" || i.trendNeutral || (!i.ausgeblendet && bilanzen(i).indexOf("neutral")>=0); // ohne Wertung; ausgeblendete gewertete Kennzahlen zählen mit
+      var ohne = i.typ==="neutral" || i.trendNeutral || (!i.ausgeblendet && trendBilanzen(i).indexOf("neutral")>=0); // ohne Wertung; ausgeblendete gewertete Kennzahlen zählen mit
       var k = n>20 ? 5 : n>15 ? 4 : 3;
       if(o.rang<=k) (ohne?nst:st).push(i); else if(o.rang>=n-k+1) (ohne?nsw:sw).push(i);
     });
@@ -208,7 +215,7 @@ else {
       D.indikatoren.concat(versteckt).forEach(function(i){
         if(!i.typ) return;
         var n=i.anzahlLaender, r=rk(i,code); if(!n || r==null) return;
-        var ohne = i.typ==="neutral" || i.trendNeutral || (!i.ausgeblendet && bilanzen(i).indexOf("neutral")>=0);
+        var ohne = i.typ==="neutral" || i.trendNeutral || (!i.ausgeblendet && trendBilanzen(i).indexOf("neutral")>=0);
         var k = n>20 ? 5 : n>15 ? 4 : 3, e={i:i,r:r,n:n};
         if(r<=k) (ohne?na:a).push(e); else if(r>=n-k+1) (ohne?nb:b2).push(e);
       });
@@ -259,7 +266,7 @@ else {
       avgHtml = '<span class="lg">Durchschnittlicher Platz</span><span class="kt">Ø Platz</span>: <b>'+f(b)+'</b> bei Amtsantritt, <b>'+f(a)+'</b> heute'+infoIcon("Mittelwert aller Plätze Österreichs bei den "+n+" Kennzahlen mit Wertung, für die es einen Platz bei Amtsantritt und heute gibt. Jede Kennzahl zählt gleich viel. Plätze bei Kennzahlen mit weniger als 27 Ländern sind auf 27 Länder umgerechnet. Das ist nur Österreichs eigener Durchschnitt, kein Gesamtplatz im Vergleich mit anderen Ländern, denn die Plätze der anderen Länder bei Amtsantritt liegen nicht vor. Eine niedrigere Zahl heißt: im Schnitt weiter vorne.");
     })();
     var big = function(k, txt, src){ var v=src[k]; return '<button type="button" class="zb hb '+k+'" data-fz="'+k+'" aria-pressed="false"><b>'+v+'</b><span>'+txt+'</span></button>'; };
-    el.innerHTML = '<div class="hk">Werte seit Amtsantritt'+infoIcon("Gezählt wird jede Kennzahl einzeln, bei zusammengeführten Fenstern jede Variante. Die Zahlen zeigen, wie sich Österreich seit dem Amtsantritt verändert hat, nicht, warum. Jede Kennzahl zählt gleich viel, eine Gewichtung fehlt: Ein kleiner Wert und ein großer zählen gleich, deshalb sagt die Zählung wenig darüber, ob die Gesamtlage besser oder schlechter geworden ist. „Ohne Wertung“ sind Kennzahlen, bei denen nicht bewertet wird, ob ein höherer oder niedrigerer Wert besser ist. Ein Tipp auf eine Zahl zeigt nur die passenden Fenster, ein zweiter Tipp hebt den Filter wieder auf.")+'</div>'
+    el.innerHTML = '<div class="hk">Werte seit Amtsantritt'+infoIcon("Gezählt wird jede Kennzahl einzeln, bei zusammengeführten Fenstern jede Variante. Die Zahlen zeigen, wie sich Österreich seit dem Amtsantritt verändert hat, nicht, warum. Verglichen wird der Wert beim Amtsantritt (März 2025) mit dem aktuellen Wert, bei Monatswerten jeweils als Durchschnitt der letzten drei Monate, bei Jahreswerten das jeweilige Jahr. Bei Kennzahlen mit Wertung zählt „unverändert“, wenn die Änderung unter einer kleinen Schwelle liegt. Jede Kennzahl zählt gleich viel, eine Gewichtung fehlt: Ein kleiner Wert und ein großer zählen gleich, deshalb sagt die Zählung wenig darüber, ob die Gesamtlage besser oder schlechter geworden ist. „Ohne Wertung“ sind Kennzahlen, bei denen nicht bewertet wird, ob ein höherer oder niedrigerer Wert besser ist, und solche, für die es keinen Wert zum Amtsantritt gibt. Ein Tipp auf eine Zahl zeigt nur die passenden Fenster, ein zweiter Tipp hebt den Filter wieder auf.")+'</div>'
       + '<p class="hd">Reine Zählung ohne Gewichtung. Die Zählung sagt wenig darüber, ob die Gesamtlage besser oder schlechter geworden ist.</p>'
       + '<div class="hz h4">'+big("besser","verbessert",z)+big("schlechter","verschlechtert",z)+big("gleich","unverändert",z)+big("neutral","ohne Wertung",z)+'</div>'
       + '<div class="hk">'+TROPHY+'<span>Platz im EU-Ranking</span>'+infoIcon("Hier zählt nur, ob sich Österreichs Platz unter den EU-Ländern seit dem Amtsantritt verbessert oder verschlechtert hat. Das ist unabhängig vom Trend der Werte. Nur Kennzahlen mit Wertung werden gezählt. Einige Kennzahlen gibt es nur für Österreich (etwa Insolvenzen und Verurteilungen). Sie lassen sich nicht mit anderen EU-Ländern vergleichen und kommen hier deshalb nicht vor.")+'</div>'
