@@ -35,6 +35,15 @@ else if(!ind){ app.innerHTML = '<p>Diese Kennzahl gibt es nicht. Zurück zum <a 
 else if(!ind.oesterreich){ app.innerHTML = '<h1>'+ind.name+'</h1><p class="warn">Keine Daten verfügbar: '+(ind.fehler||"")+'</p>'; }
 else { document.title = ind.name + " | Regierungstracker Österreich"; if(ind.art==="rating") detailRating(ind); else if(ind.art==="nurAT") detailInsolvenz(ind); else if(ind.art==="verurteilungen") detailVerurteilungen(ind); else if(ind.art==="anteile") detailAnteile(ind); else if(ind.art==="profil") detailProfil(ind); else detail(ind); }
 
+// Zum Einordnen: Wie hat sich die Kennzahl im gleich langen Zeitraum VOR dem Amtsantritt verändert? (Rohwerte des Verlaufs)
+function davorZeile(i, ss){
+  var v=(i.verlauf||[]).filter(function(x){ return x.at!=null; }); if(v.length<3 || !ss || !ss.t) return "";
+  var s=-1; v.forEach(function(x,k){ if(x.t===ss.t) s=k; }); var k=v.length-1-s; if(s<0 || k<1 || s-k<0) return "";
+  var d=Math.round((v[s].at-v[s-k].at)*1000)/1000, jetzt=Math.round((v[v.length-1].at-v[s].at)*1000)/1000;
+  setzeEinheit(i);
+  var r = d>0?"steigend":d<0?"sinkend":"unverändert", gleich = d!==0 && jetzt!==0 && (d>0)===(jetzt>0);
+  return '<div class="v"><span class="k">Zum Einordnen: Im gleich langen Zeitraum davor ('+periode(v[s-k].t)+' bis '+periode(v[s].t)+') hat sich die Kennzahl um '+sgn(d)+' '+DIFF+' verändert ('+r+')'+(d!==0&&jetzt!==0?(gleich?'. Der Trend läuft also schon seit vor dem Amtsantritt in dieselbe Richtung.':'. Die Richtung hat sich seit dem Amtsantritt gedreht.'):'.')+'</span></div>';
+}
 function erkl(i){ return i.erklaerung ? '<p class="erkl">'+i.erklaerung+'</p>' : ''; }
 function einkommenTabs(i){
   var p = paarFuer(i.id); if(!p) return '';
@@ -93,7 +102,7 @@ function detail(i){
     }
     h += '<div class="card"><h2>Seit der '+D.regierung.name+infoIcon('Verglichen wird der Wert bei Amtsantritt ('+periode(ss.t)+': '+f(ss.schnitt)+SUF+(i.takt==="jahr"?', letztes volles Jahr davor':'')+') mit dem aktuellen Wert ('+periode(i.periode)+': '+f(a.schnitt)+SUF+').'+(ss.euUrteil?' „Besser als der EU-Schnitt“ heißt: Österreich hat sich seit dem Amtsantritt günstiger entwickelt als die EU insgesamt. „Schlechter als der EU-Schnitt“ heißt: ungünstiger. „Wie der EU-Schnitt“ heißt: ähnlich. Österreich kann sich verschlechtert haben und trotzdem besser als der EU-Schnitt abschneiden, wenn sich der EU-Schnitt noch stärker verschlechtert hat.':'')+' Die Zahlen zeigen, was sich seit dem Amtsantritt verändert hat. Sie sagen nichts darüber, wie viel davon auf politische Entscheidungen zurückgeht.')+'</h2>'
        + '<div class="v '+urteilCls(ss.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,ss.urteil,ss.richtung)+'</span> '+trendWort(ss.urteil)+' <span class="k">('+sgn(ss.veraenderung)+' '+DIFF+', '+ss.richtung+')</span></div>'
-       + euZeile
+       + euZeile + davorZeile(i, ss)
        + '<p class="note">Amtsantritt: '+datum(D.regierung.start)+' ('+D.regierung.parteien+').</p></div>';
   }
   var rv = (i.rangVergleich||[]).filter(Boolean);
