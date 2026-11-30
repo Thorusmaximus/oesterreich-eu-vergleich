@@ -46,7 +46,8 @@ function urteilCls(u){ return u==="besser" ? "good" : u==="schlechter" ? "bad" :
 function banner(){
   return D.beispiel ? '<div class="banner">Beispieldaten. Das sind keine echten Zahlen. Mit „node update.js" lädst du die aktuellen Eurostat-Daten.</div>' : "";
 }
-function fussnote(){
+function fussnote(kurz){
+  if(kurz) return '<p class="note"><span id="qz"></span>Daten zuletzt abgerufen am '+datum(D.aktualisiert)+' · <a href="methodik.html">Methodik</a> · <a href="impressum.html">Impressum</a></p>';
   var q = D.quellen || "Eurostat, Europäische Kommission, Statistik Austria, Bundeskriminalamt, KSV1870, Europol und weitere";
   return '<p class="note">Quellen: '+q+' (je Kennzahl in der <a href="methodik.html">Methodik</a>). Daten zuletzt abgerufen am '+datum(D.aktualisiert)+' · <a href="methodik.html">Methodik</a>'+' · <a href="impressum.html">Impressum</a></p>';
 }

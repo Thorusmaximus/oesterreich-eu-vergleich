@@ -21,11 +21,10 @@
 <main>
 <a class="back" href="index.html">← Überblick</a>
 <div id="app"><p>Lade Daten …</p></div>
-<p id="quellenlink" class="note" hidden></p>
 </main>
 <script src="daten.js"></script>
 <script src="deko.js"></script>
-<script src="common.js?v=eb042082"></script>
+<script src="common.js?v=5ebea94c"></script>
 <script>
 var app = document.getElementById("app");
 var id = new URLSearchParams(location.search).get("id");
@@ -119,7 +118,7 @@ function detail(i){
        + '<p class="note">Der Staatskonsum macht in Österreich '+kp.anteil.toLocaleString("de-AT",{maximumFractionDigits:1})+' % des BIP aus. Sein Wachstum mal dieser Anteil ergibt den Beitrag des Staates. Zieht man ihn vom BIP-Wachstum ab, bleibt das Wachstum aus der Privatwirtschaft (Konsum der Haushalte, Investitionen der Firmen, Exporte).</p></div>';
   }
   h += '<div class="card"><h2>Alle EU-Länder'+infoIcon('Alle Länder sortiert nach Platz. Ein Tipp auf den Wert oder den Pfeil eines Landes zeigt den Vergleichswert, mit dem der Trend berechnet wird.'+(function(){ var m=/\b(je|pro)\s+([\d.]+\s*(Mio\.\s*)?)?(Einwohner|Person|Frau|Menschen)/.exec(i.einheit||''); var t = m ? (m[4]==='Menschen' ? ' Die Werte zeigen, wie viele Menschen ab 65 auf 100 Menschen im Erwerbsalter (15 bis 64 Jahre) kommen.' : ' Die Werte gelten '+m[0]+'.') : (i.einheit ? ' Einheit: '+String(i.einheit).replace(/\.\s*$/,'')+'.' : ''); if((i.laender||[]).some(function(x){ return x.zus && /(€|Personen)/.test(x.zus); })) t += ' Die kleine Zahl hinter dem Ländernamen ist der absolute Wert (Mrd. = Milliarden, Mio. = Millionen, Tsd. = Tausend).'+(i.absolutHochgerechnet ? ' Sie ist für '+periode(i.periode)+' hochgerechnet (Quote mal Wirtschaftsleistung).' : ''); return t + (i.kontextHinweis ? ' '+i.kontextHinweis : ''); })())+' <span class="note">(Datenstand: '+periode(i.periode)+')</span></h2>'+ranking(i)+'</div>';
-  h += fussnote();
+  h += fussnote(true);
   app.innerHTML = h;
   bindChart();
 }
@@ -178,7 +177,7 @@ function detailInsolvenz(i){
      + i.jahre.slice().reverse().map(function(y){ return '<tr><td>'+y.jahr+'</td><td>'+zahl(y.gesamt)+'</td><td>'+zahl(y.eroeffnet)+'</td><td>'+zahl(y.nichtEroeffnet)+'</td><td>'+y.passivaMrd.toLocaleString("de-AT",{minimumFractionDigits:1})+'</td><td>'+zahl(y.dienstnehmer)+'</td></tr>'; }).join('')
      + '</tbody></table></details></div>';
   h += '<div class="card"><p class="note">'+i.hinweis+' Quelle: '+i.quelle+'.</p></div>';
-  h += fussnote();
+  h += fussnote(true);
   app.innerHTML = h;
   bindInsolvenz(i);
 }
@@ -192,7 +191,7 @@ function detailVerurteilungen(i){
   h += '<div class="card"><h2>Verurteilte Personen insgesamt'+infoIcon('Alle Delikte zusammen. Eine Person kann wegen mehrerer Delikte verurteilt werden, deshalb ist die Zahl der Delikte höher.')+'</h2><table class="rt"><thead><tr><th>Jahr</th><th>Personen</th></tr></thead><tbody>'
      + Object.keys(i.gesamtPersonen).sort().reverse().map(function(y){ return '<tr><td>'+y+'</td><td>'+zahl(i.gesamtPersonen[y])+'</td></tr>'; }).join('')+'</tbody></table></div>';
   h += '<div class="card"><p class="note">'+i.hinweis+' Quelle: <a href="'+i.quelleUrl+'" target="_blank" rel="noopener">'+i.quelle+'</a>.</p></div>';
-  h += fussnote();
+  h += fussnote(true);
   app.innerHTML = h;
 }
 function passivaChart(i){
@@ -378,12 +377,12 @@ function bindChart(){
   document.addEventListener("pointerdown", function(e){ if(!svg.contains(e.target)) hide(); });
 }
 // Link zur Quelle am Ende jeder Detailseite
-(function(){ var q=document.getElementById("quellenlink"); if(!ind||!ind.oesterreich&&ind.art!=="nurAT"||!q) return;
+(function(){ var q=document.getElementById("qz"); if(!ind||(!ind.oesterreich&&ind.art!=="nurAT")) return; if(!q){ q=document.createElement("p"); q.className="note"; q.id="qz"; app.parentNode.appendChild(q); }
   var esc=function(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }, t="";
   if(ind.datensatz){ var ds=String(ind.datensatz); t='Quelle: <a href="https://ec.europa.eu/eurostat/databrowser/view/'+encodeURIComponent(ds)+'/default/table" target="_blank" rel="noopener">Eurostat, Datensatz '+esc(ds)+'</a>'; }
   else if(ind.quelleUrl){ t='Quelle: <a href="'+esc(ind.quelleUrl)+'" target="_blank" rel="noopener">'+esc(ind.quelle||ind.quelleUrl)+'</a>'; }
   else if(ind.quelle){ t='Quelle: '+esc(ind.quelle); }
-  if(!t) return; q.innerHTML=t; q.hidden=false; })();
+  if(!t) return; q.innerHTML=t+(q.tagName==="SPAN"?" · ":""); })();
 </script>
 <script>
 // Schweiz-Balken: gestrichelt mit gleich langen Abständen, erster und letzter Strich bündig und gleich breit
