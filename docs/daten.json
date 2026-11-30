@@ -39901,7 +39901,7 @@
     "urteil": "unverändert",
     "wertJetzt": 67,
     "wertVorher": 67,
-    "zus": "steigt bis 2040 auf 70"
+    "zus": "steigt bis 2040 auf 70 J."
    },
    "schlechteste": {
     "code": "FR",
@@ -39912,7 +39912,7 @@
     "urteil": "unverändert",
     "wertJetzt": 62.75,
     "wertVorher": 62.75,
-    "zus": "steigt bis 2032 auf 64"
+    "zus": "steigt bis 2032 auf 64 J."
    },
    "rangVerlauf": [],
    "rangVergleich": [],
@@ -39928,7 +39928,7 @@
      "urteil": "unverändert",
      "wertJetzt": 67,
      "wertVorher": 67,
-     "zus": "steigt bis 2040 auf 70"
+     "zus": "steigt bis 2040 auf 70 J."
     },
     {
      "code": "EL",
@@ -39999,7 +39999,7 @@
      "urteil": "unverändert",
      "wertJetzt": 66.33,
      "wertVorher": 66.33,
-     "zus": "steigt bis 2031 auf 67"
+     "zus": "steigt bis 2031 auf 67 J."
     },
     {
      "code": "BE",
@@ -40040,7 +40040,7 @@
      "urteil": "unverändert",
      "wertJetzt": 65,
      "wertVorher": 65,
-     "zus": "Frauen 64"
+     "zus": "Frauen 64 J."
     },
     {
      "code": "LV",
@@ -40081,7 +40081,7 @@
      "urteil": "unverändert",
      "wertJetzt": 65,
      "wertVorher": 65,
-     "zus": "Frauen 61,5 (steigt bis 2033 auf 65)"
+     "zus": "Frauen 61 J. 6 M. (steigt bis 2033 auf 65 J.)"
     },
     {
      "code": "PL",
@@ -40092,7 +40092,7 @@
      "urteil": "unverändert",
      "wertJetzt": 65,
      "wertVorher": 65,
-     "zus": "Frauen 60"
+     "zus": "Frauen 60 J."
     },
     {
      "code": "RO",
@@ -40103,7 +40103,7 @@
      "urteil": "unverändert",
      "wertJetzt": 65,
      "wertVorher": 65,
-     "zus": "Frauen 62,5"
+     "zus": "Frauen 62 J. 6 M."
     },
     {
      "code": "SI",
@@ -40154,7 +40154,7 @@
      "urteil": "unverändert",
      "wertJetzt": 64.5,
      "wertVorher": 64.5,
-     "zus": "steigt bis 2056 auf 67"
+     "zus": "steigt bis 2056 auf 67 J."
     },
     {
      "code": "MT",
@@ -40185,7 +40185,7 @@
      "urteil": "unverändert",
      "wertJetzt": 62.75,
      "wertVorher": 62.75,
-     "zus": "steigt bis 2032 auf 64"
+     "zus": "steigt bis 2032 auf 64 J."
     }
    ],
    "schweiz": null,
