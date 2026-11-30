@@ -75,7 +75,7 @@ function detail(i){
          + (n.aufklaerung!=null ? '<div class="v">Aufklärungsquote: '+z(n.aufklaerung)+' % <span class="k">(Vorjahr '+z(n.aufklaerungVorjahr)+' %)</span></div>' : '')
          + (n.gesamtAufklaerung ? '<div class="v">Aufklärungsquote aller Straftaten: '+z(n.gesamtAufklaerung.wert)+' % <span class="k">(Vorjahr '+z(n.gesamtAufklaerung.vorjahr)+' %)</span></div>' : '')
          + '<p class="note">Die Definition kann von der Hauptzahl abweichen. Quelle: <a href="'+n.url+'" target="_blank" rel="noopener">'+n.quelle+'</a>. Stand der Eingabe: '+n.stand+'.</p></div>'; })(i.nachtrag) : '')
-     + (i.ohneTrend && i.hinweisDaten ? '<p class="note">'+i.hinweisDaten+' Quelle: <a href="'+i.quelleUrl+'" target="_blank" rel="noopener">'+i.quelle+'</a>. Stand der Eingabe: '+datum(i.stand)+'.</p>' : '')
+     + (i.ohneTrend && i.hinweisDaten ? '<p class="note">'+i.hinweisDaten+' Stand der Eingabe: '+datum(i.stand)+'.</p>' : '')
      + (i.veraltet ? '<p class="warn">Aktualisierung fehlgeschlagen ('+i.fehler+'). Es werden die letzten Daten gezeigt.</p>' : '')
      + '<div class="grid">'
      + '<div><div class="k">Österreich</div><div class="v">'+f(a.wert)+SUF+'</div>'+(function(){ var at=(i.laender||[]).filter(function(q){return q.code==="AT";})[0]; return at&&at.zus ? '<div class="k">'+at.zus+'</div>' : ""; })()+'</div>'
@@ -123,7 +123,7 @@ function detail(i){
   if(i.oesterreich.anzahl!=null){
     h += '<div class="card"><h2>Anschläge in Zahlen</h2><div class="v">Österreich: '+i.oesterreich.anzahl+(i.oesterreich.anzahl===1?' Anschlag':' Anschläge')+' <span class="k">im Jahr '+i.periode+' (Vorjahr: '+i.oesterreich.anzahlVorher+')</span></div>'
        + '<div class="v">EU insgesamt: '+i.euGesamt+' <span class="k">gemeldete Anschläge '+i.periode+'</span></div>'
-       + '<p class="note">Quelle: '+i.quelle+'. Stand der Eingabe: '+datum(i.stand)+'. '+i.hinweisDaten+'</p></div>';
+       + '<p class="note">Stand der Eingabe: '+datum(i.stand)+'. '+i.hinweisDaten+'</p></div>';
   }
   if(i.komponenten){
     var kp=i.komponenten, fz=function(v){ return (v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1}); };
@@ -166,7 +166,7 @@ function detailProfil(i){
       return '<div class="v">'+g.name+': <b>'+e(a)+'</b> <small>(Euroraum '+e(z)+')</small></div><div style="height:8px;background:var(--line);border-radius:4px;margin:2px 0 10px"><div style="height:8px;width:'+Math.max(1,a/mx*100)+'%;background:var(--mut);opacity:.75;border-radius:4px"></div></div>';
     }).join('')+'</div>';
   });
-  h += '<div class="card"><p class="note">'+i.hinweisDaten+' Quelle: <a href="'+i.quelleUrl+'" target="_blank" rel="noopener">'+i.quelle+'</a>.</p></div><p class="note">Stand der Eingabe: '+datum(i.stand)+'. Kein EU-Vergleich.</p>';
+  h += '<div class="card"><p class="note">'+i.hinweisDaten+'</p></div><p class="note">Stand der Eingabe: '+datum(i.stand)+'. Kein EU-Vergleich.</p>';
   app.innerHTML = h;
 }
 function detailInsolvenz(i){
