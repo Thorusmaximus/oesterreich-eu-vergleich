@@ -41,7 +41,7 @@ function davorZeile(i, ss){
   var s=-1; v.forEach(function(x,k){ if(x.t===ss.t) s=k; }); var k=v.length-1-s; if(s>=0 && i.takt==="jahr") k=Math.max(k,3); if(s<0 || k<1 || s-k<0) return "";
   var d=Math.round((v[s].at-v[s-k].at)*1000)/1000, jetzt=Math.round((v[v.length-1].at-v[s].at)*1000)/1000;
   setzeEinheit(i);
-  var r = d>0?"steigend":d<0?"sinkend":"unverändert", gleich = d!==0 && jetzt!==0 && (d>0)===(jetzt>0);
+  var neutral = i.typ==="neutral" || i.trendNeutral, gut = (i.typ==="niedrig") ? d<0 : d>0, r = d===0 ? "unverändert" : neutral ? (d>0?"steigend":"sinkend") : (gut?"besser":"schlechter"), gleich = d!==0 && jetzt!==0 && (d>0)===(jetzt>0);
   return '<div class="v"><span class="k">Zum Einordnen: Im Zeitraum davor ('+periode(v[s-k].t)+' bis '+periode(v[s].t)+') hat sich die Kennzahl um '+sgn(d)+' '+DIFF+' verändert ('+r+')'+(d!==0&&jetzt!==0?(gleich?'. Der Trend läuft also schon seit vor dem Amtsantritt in dieselbe Richtung.':'. Die Richtung hat sich seit dem Amtsantritt gedreht.'):'.')+'</span></div>';
 }
 function erkl(i){ return i.erklaerung ? '<p class="erkl">'+i.erklaerung+'</p>' : ''; }
