@@ -39864,7 +39864,7 @@
    "dez": 1,
    "suffix": " Jahre",
    "diffEinheit": "Jahre",
-   "hinweis": "Verglichen wird das Alter der Männer, weil es in fast allen Ländern auch für Frauen gilt. Ausnahmen: In Österreich (Frauen derzeit 61,5, Anhebung auf 65 bis 2033), Polen (60), Kroatien (64) und Rumänien (62,5) gilt für Frauen ein niedrigeres Alter. Ob ein höheres Pensionsalter besser ist, ist umstritten: Es entlastet die Pensionskassen, bedeutet aber später in Pension zu gehen.",
+   "hinweis": "Verglichen wird das Alter der Männer, weil es in fast allen Ländern auch für Frauen gilt. Ausnahmen stehen in der Länderliste.",
    "umstritten": true,
    "trendNeutral": true,
    "schwelle": 2,
@@ -40197,7 +40197,7 @@
    "quelleUrl": "https://www.etk.fi/en/the-pension-system/international-comparison/retirement-ages/",
    "hinweisDaten": "Gesetzliches Regelpensionsalter der Männer (Stand 2026), Monate als Dezimalzahl: 66,33 sind 66 Jahre und 4 Monate. Bei Frauen oder bei geplanten Änderungen steht der Zusatz in der Länderliste. Bulgarien fehlt, weil die Quelle uneindeutig ist. Von Hand gepflegt.",
    "geaendert": "2026-11-23",
-   "erklaerung": "Ab welchem Alter man in dem jeweiligen Land nach dem Gesetz die reguläre Alterspension bekommt, hier für Männer. Wer früher in Pension geht, muss oft mit Abschlägen rechnen. Das tatsächliche Antrittsalter liegt häufig darunter. Für Frauen gilt in Österreich, Polen, Kroatien und Rumänien noch ein niedrigeres Alter. In Österreich steigt es bis 2033 schrittweise auf 65. Ohne Wertung: Ob ein höherer oder niedrigerer Wert besser ist, wird nicht bewertet.",
+   "erklaerung": "Ab welchem Alter man in dem jeweiligen Land nach dem Gesetz die reguläre Alterspension bekommt, hier für Männer. Das tatsächliche Antrittsalter liegt häufig darunter. Für Frauen gilt in Österreich, Polen, Kroatien und Rumänien noch ein niedrigeres Alter. In Österreich steigt es bis 2033 schrittweise auf 65. Ohne Wertung: Ob ein höherer oder niedrigerer Wert besser ist, wird nicht bewertet.",
    "gruppe": "Pensionen und Alter"
   },
   {
