@@ -95,12 +95,12 @@
     var alle=gl.concat(ngl).sort(function(a,b){ return a.i.name.localeCompare(b.i.name,'de'); });
     var lnk=function(l){ return l.map(function(r){ return '<a href="indikator.html?id='+encodeURIComponent(r.i.id)+'">'+r.i.name+'</a>'; }).join(', '); };
     var zeile=function(r){ var w=Math.abs(r.d)/mx*50, pos=r.d>0;
-      return '<a class="pg-z" href="indikator.html?id='+encodeURIComponent(r.i.id)+'"><span class="pg-n">'+r.i.name+'</span><span class="pg-b"><span class="pg-m"></span><span class="pg-f '+(r.neu?'neu':pos?'good':'bad')+'" style="'+(pos?'left:50%':'right:50%')+';width:'+w+'%"></span></span><span class="pg-w '+(r.neu?'neu':pos?'good':'bad')+'">'+(pos?'+':'−')+Math.abs(r.d)+'</span><span class="pg-p">Platz '+r.von+' → '+r.nach+'</span></a>'; };
+      return '<a class="pg-z" href="indikator.html?id='+encodeURIComponent(r.i.id)+'"><span class="pg-n">'+r.i.name+'</span><span class="pg-b"><span class="pg-m"></span><span class="pg-f '+(r.neu?'neu':pos?'good':'bad')+'" style="'+(pos?'left:50%':'right:50%')+';width:'+w+'%"></span></span><span class="pg-w '+(r.neu?'neu':pos?'good':'bad')+'">'+(r.neu?Math.abs(r.d)+(pos?' vorn':' hinten'):(pos?'+':'−')+Math.abs(r.d))+'</span><span class="pg-p">Platz '+r.von+' → '+r.nach+'</span></a>'; };
     var box=document.createElement("details"); box.className="pgbox";
     box.innerHTML='<summary><span class="gi">'+svg("saeulen")+'</span><span class="pg-t">Platzveränderung je Kennzahl</span><span class="auf" aria-hidden="true"></span></summary>'
       +'<div class="pg-k"><span>\u2190 schlechter</span><span>besser \u2192</span></div>'
       +ver.map(zeile).join('')
-      +(nrows.length?'<h3 class="pg-h">Ohne Wertung'+(window.infoIcon?infoIcon("Bei diesen Kennzahlen wird nicht gewertet, ob ein höherer oder niedrigerer Platz besser ist. Die Balken zeigen nur, ob die Platznummer kleiner (rechts) oder größer (links) geworden ist. Gezeigt werden Kennzahlen, für die ein Platz bei Regierungsantritt vorliegt."):'')+'</h3>'+nver.map(zeile).join(''):'')
+      +(nrows.length?'<h3 class="pg-h">Ohne Wertung'+(window.infoIcon?infoIcon("Bei diesen Kennzahlen wird nicht gewertet, ob ein höherer oder niedrigerer Platz besser ist. Die Balken zeigen nur, ob Österreich im Ranking weiter vorn (rechts, kleinere Platznummer) oder weiter hinten (links) steht als beim Amtsantritt. Das ist keine Wertung. Gezeigt werden Kennzahlen, für die ein Platz bei Regierungsantritt vorliegt."):'')+'</h3><div class="pg-k"><span>\u2190 weiter hinten</span><span>weiter vorn \u2192</span></div>'+nver.map(zeile).join(''):'')
       +(alle.length?'<p class="note pg-g">Unverändert ('+alle.length+'): '+lnk(alle)+'</p>':'')
       +'<p class="note">Veränderung des Platzes im EU-Vergleich von Regierungsantritt bis heute.</p>';
     return box;

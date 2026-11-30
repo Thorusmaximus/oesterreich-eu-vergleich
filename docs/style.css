@@ -497,3 +497,4 @@ h1 a.home{color:inherit;text-decoration:none}
 .tile>.more,.tile .sprk+.more{margin-top:auto;padding-top:8px}
 
 .avgd li b small.pv{display:block;font-weight:400;font-size:.72rem;color:var(--mut);text-align:right}.avgd li b small.pv.good{color:var(--good)}.avgd li b small.pv.bad{color:var(--bad)}
+.pg-w.neu{white-space:nowrap}
