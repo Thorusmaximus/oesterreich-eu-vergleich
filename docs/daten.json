@@ -41854,6 +41854,7 @@
    "pfeilModus": "wert",
    "stand": "2026-07-16",
    "quelle": "KSV1870 Insolvenzstatistik (Jahreswerte 2006 bis 2025 laut WKO-Statistikjahrbuch, Stand Jänner 2026; Halbjahr 2026 laut KSV1870 vom 16.7.2026)",
+   "quelleUrl": "https://www.ksv.at/KSV1870_Insolvenzstatistik_Unternehmen_2025_final",
    "hinweis": "Gezählt werden Unternehmensinsolvenzen: eröffnete Verfahren plus Verfahren, die mangels Vermögen nicht eröffnet wurden. Die Passiva des Jahres 2025 sind vorläufig.",
    "einheit": "Unternehmensinsolvenzen pro Jahr in Österreich (eröffnete und mangels Vermögen nicht eröffnete Verfahren)",
    "periode": "2025",
