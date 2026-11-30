@@ -35,7 +35,7 @@ const TAKT = {
   monat:   { seit: "2021-01", glaettung: 3, rueckblick: 3, verlaufN: 60, maxAlter: 4 },
   quartal: { seit: "2020-Q1", glaettung: 1, rueckblick: 1, verlaufN: 20, maxAlter: 8 },
   halbjahr:{ seit: "2019-S1", glaettung: 1, rueckblick: 2, verlaufN: 10, maxAlter: 12 },
-  jahr:    { seit: "2019",    glaettung: 1, rueckblick: 1, verlaufN: 5,  maxAlter: 18 }
+  jahr:    { seit: "2014",    glaettung: 1, rueckblick: 1, verlaufN: 10, maxAlter: 18 }
 };
 
 // ===== Neuer Kennzahl = neuer Eintrag in dieser Liste =====

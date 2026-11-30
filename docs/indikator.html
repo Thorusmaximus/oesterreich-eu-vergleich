@@ -15,7 +15,7 @@
 <meta property="og:description" content="Was sich verändert hat. Mit Zahlen, nicht mit Meinungen. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=4000f78c">
+<link rel="stylesheet" href="style.css?v=ee6e9711">
 </head>
 <body>
 <main>
@@ -38,11 +38,11 @@ else { document.title = ind.name + " | Regierungstracker Österreich"; if(ind.ar
 // Zum Einordnen: Wie hat sich die Kennzahl im gleich langen Zeitraum VOR dem Amtsantritt verändert? (Rohwerte des Verlaufs)
 function davorZeile(i, ss){
   var v=(i.verlauf||[]).filter(function(x){ return x.at!=null; }); if(v.length<3 || !ss || !ss.t) return "";
-  var s=-1; v.forEach(function(x,k){ if(x.t===ss.t) s=k; }); var k=v.length-1-s; if(s<0 || k<1 || s-k<0) return "";
+  var s=-1; v.forEach(function(x,k){ if(x.t===ss.t) s=k; }); var k=v.length-1-s; if(s>=0 && i.takt==="jahr") k=Math.max(k,3); if(s<0 || k<1 || s-k<0) return "";
   var d=Math.round((v[s].at-v[s-k].at)*1000)/1000, jetzt=Math.round((v[v.length-1].at-v[s].at)*1000)/1000;
   setzeEinheit(i);
   var r = d>0?"steigend":d<0?"sinkend":"unverändert", gleich = d!==0 && jetzt!==0 && (d>0)===(jetzt>0);
-  return '<div class="v"><span class="k">Zum Einordnen: Im gleich langen Zeitraum davor ('+periode(v[s-k].t)+' bis '+periode(v[s].t)+') hat sich die Kennzahl um '+sgn(d)+' '+DIFF+' verändert ('+r+')'+(d!==0&&jetzt!==0?(gleich?'. Der Trend läuft also schon seit vor dem Amtsantritt in dieselbe Richtung.':'. Die Richtung hat sich seit dem Amtsantritt gedreht.'):'.')+'</span></div>';
+  return '<div class="v"><span class="k">Zum Einordnen: Im Zeitraum davor ('+periode(v[s-k].t)+' bis '+periode(v[s].t)+') hat sich die Kennzahl um '+sgn(d)+' '+DIFF+' verändert ('+r+')'+(d!==0&&jetzt!==0?(gleich?'. Der Trend läuft also schon seit vor dem Amtsantritt in dieselbe Richtung.':'. Die Richtung hat sich seit dem Amtsantritt gedreht.'):'.')+'</span></div>';
 }
 function erkl(i){ return i.erklaerung ? '<p class="erkl">'+i.erklaerung+'</p>' : ''; }
 function einkommenTabs(i){
@@ -112,7 +112,14 @@ function detail(i){
        + (startPlatz(i) ? '<div class="v">Platz '+a.rang+' <span class="k">(heute), Platz '+startPlatz(i).rang+' bei Regierungsantritt ('+periode(startPlatz(i).t)+')</span></div>' : '')
        + rangChart(i.rangVerlauf||[]) + '</div>';
   }
-  if(i.verlauf && i.verlauf.length>1) h += '<div class="card"><h2>Verlauf der letzten 5 Jahre'+infoIcon('Wie sich der Wert Österreichs in den letzten fünf Jahren entwickelt hat.')+'</h2>'+chart(i)+'</div>';
+  if(i.verlauf && i.verlauf.length>1){
+    var lang = i.takt==="jahr" && i.verlauf.filter(function(p){return p.at!=null}).length>6, J = lang ? 10 : 5;
+    h += '<div class="card"><h2><span id="vjt">Verlauf der letzten '+J+' Jahre</span>'+infoIcon('Wie sich der Wert Österreichs in den letzten Jahren entwickelt hat. Bei Jahreswerten kann zwischen 5 und 10 Jahren umgeschaltet werden, weil sich viele Größen nur langsam ändern.')+'</h2>'
+      + (lang ? '<div class="vsw" role="group" aria-label="Zeitraum"><button type="button" data-n="5" aria-pressed="false" onclick="__vch(5)">5 Jahre</button><button type="button" data-n="10" aria-pressed="true" onclick="__vch(10)">10 Jahre</button></div>' : '')
+      + '<div id="vch">'+chart(i, lang ? 10 : null)+'</div></div>';
+    window.__vch = function(n){ document.getElementById("vch").innerHTML = chart(i, n); document.getElementById("vjt").textContent = "Verlauf der letzten "+n+" Jahre";
+      document.querySelectorAll(".vsw button").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-n")===n)); }); try{ bindChart(); }catch(e){} };
+  }
   if(i.oesterreich.anzahl!=null){
     h += '<div class="card"><h2>Anschläge in Zahlen</h2><div class="v">Österreich: '+i.oesterreich.anzahl+(i.oesterreich.anzahl===1?' Anschlag':' Anschläge')+' <span class="k">im Jahr '+i.periode+' (Vorjahr: '+i.oesterreich.anzahlVorher+')</span></div>'
        + '<div class="v">EU insgesamt: '+i.euGesamt+' <span class="k">gemeldete Anschläge '+i.periode+'</span></div>'
@@ -317,8 +324,8 @@ function ranking(i){
   return s;
 }
 
-function chart(i){
-  var H = i.verlauf.filter(function(p){return p.at!=null}), W=640, Hh=220, L=36, R=10, T=10, B=24;
+function chart(i, n){
+  var H = i.verlauf.filter(function(p){return p.at!=null}); if(n) H = H.slice(-n); var W=640, Hh=220, L=36, R=10, T=10, B=24;
   var vals = []; H.forEach(function(p){ vals.push(p.at); if(p.eu!=null) vals.push(p.eu); });
   var lo = Math.floor(Math.min.apply(null,vals)-.3), hi = Math.ceil(Math.max.apply(null,vals)+.3);
   var step = Math.max(1, Math.ceil((hi-lo)/6));
