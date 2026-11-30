@@ -5,7 +5,7 @@
    "jahr": 2026,
    "quelle": "Finnish Centre for Pensions (ETK), Retirement Ages (Stand 2026)",
    "url": "https://www.etk.fi/en/the-pension-system/international-comparison/retirement-ages/",
-   "hinweis": "Gesetzliches Regelpensionsalter der Männer (Stand 2026), Monate als Dezimalzahl: 66,33 sind 66 Jahre und 4 Monate. Bei Frauen oder bei geplanten Änderungen steht der Zusatz in der Länderliste. Bulgarien fehlt, weil die Quelle uneindeutig ist. Von Hand gepflegt.",
+   "hinweis": "",
    "werte": {
     "AT": 65,
     "BE": 66,
