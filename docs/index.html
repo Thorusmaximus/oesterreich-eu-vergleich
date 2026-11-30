@@ -113,6 +113,7 @@ else {
       + '<div class="t">'+(kombiVon(i) ? kombiKopf(i) : i.name.replace('Durchschnittseinkommen','Durchschnitts-<br>einkommen'))+'</div>'
       + '<div class="r">Platz '+a.rang+' '+(i.anzahlLaender<27 ? teilPille(i) : '<small>von '+i.anzahlLaender+'</small>')+'</div>'
       + (a.bestand!=null ? '<div class="note">Einwohner: <strong>'+a.bestand.toLocaleString("de-AT",{minimumFractionDigits:2,maximumFractionDigits:2})+' Mio.</strong></div>' : '')
+      + (function(){ if(i.id!=="pensionsantrittsalter") return ""; var at=(i.laender||[]).filter(function(q){return q.code==="AT";})[0]; return at && at.zus ? '<div class="note">Männer: <strong>'+window.f(i.oesterreich.wert)+' Jahre</strong> · '+at.zus+'</div>' : ""; })()
       + (i.art==="rating" ? '<div class="note">Durchschnitt: <strong>'+a.schnittText+'</strong> (S&amp;P, Moody\'s, Fitch)</div>' : '')
       + '<div class="note">Stand: '+(i.art==="rating" ? datum(i.stand) : periode(i.periode))+(i.veraltet ? ' (Aktualisierung fehlgeschlagen)' : '')+' '+amtsPille(i)+'</div>'
       + (function(){ var ss=i.seitStart, gew=i.typ && i.typ!=="neutral" && !i.trendNeutral && i.art!=="rating";
