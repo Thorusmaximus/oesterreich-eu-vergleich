@@ -20245,7 +20245,7 @@
      "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025"
     }
    },
-   "erklaerung": "Wie viele vorsätzliche Tötungen (Mord, Totschlag) die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Tötungsdelikte lassen sich zwischen Ländern am besten vergleichen, weil sie kaum unbemerkt bleiben. Bei kleinen Ländern können einzelne Fälle den Wert stark verändern.",
+   "erklaerung": "Wie viele vorsätzliche Tötungen (Mord, Totschlag) die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Bei kleinen Ländern können einzelne Fälle den Wert stark verändern.",
    "gruppe": "Sicherheit"
   },
   {
