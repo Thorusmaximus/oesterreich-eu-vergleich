@@ -196,3 +196,24 @@ function paarFuer(id){ for(var k=0;k<PAARE.length;k++) if(PAARE[k].ids.indexOf(i
 
 // Kennzahlen ohne Wertung: Platz bei Regierungsantritt als reine Information (ohne Pfeil und Farbe)
 function startPlatz(i){ var s=i.seitStart; return (i.typ==="neutral" && !(i.rangVergleich||[]).length && s && s.rang!=null && s.n) ? s : null; }
+
+// Automatische Aktualisierung: Wer die Seite einfach offen lässt, bekommt nachts (ab 3 Uhr) die neueste Version.
+// Geprüft wird alle 15 Minuten, ob sich die Seite oder die Daten auf dem Server geändert haben (nur ein kleiner HEAD-Abruf).
+(function(){
+  var URLS = [location.pathname, "daten.json"], start = {}, geladen = Date.now(), fertig = false;
+  function marke(u){
+    return fetch(u + (u.indexOf("?")<0 ? "?" : "&") + "chk=" + Date.now(), {method:"HEAD", cache:"no-store"}).then(function(r){
+      return r.ok ? (r.headers.get("etag") || r.headers.get("last-modified") || "") : "";
+    }).catch(function(){ return ""; });
+  }
+  function pruefe(erst){
+    if(fertig) return;
+    Promise.all(URLS.map(marke)).then(function(m){
+      if(erst){ URLS.forEach(function(u,i){ start[u]=m[i]; }); return; }
+      var neu = URLS.some(function(u,i){ return m[i] && start[u] && m[i]!==start[u]; });
+      var h = new Date().getHours(), nacht = h>=3 && h<5, lang = Date.now()-geladen > 20*3600*1000;
+      if(neu && (nacht || lang)){ fertig = true; location.reload(); }
+    });
+  }
+  try { pruefe(true); setInterval(function(){ pruefe(false); }, 15*60*1000); } catch(e){}
+})();
