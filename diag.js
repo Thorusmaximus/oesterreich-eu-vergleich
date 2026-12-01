@@ -10,7 +10,7 @@ const DS = (process.env.DS || "").split(",").filter(Boolean);
         if (!res.ok) { console.log(`## ${ds}: HTTP ${res.status} ${txt.slice(0, 160)}`); continue; }
         const js = JSON.parse(txt);
         console.log(`## ${ds}: ${js.label}`);
-        for (const d of js.id) { const c = js.dimension[d].category; const k = Object.keys(c.index); console.log(`   ${d}: ${k.slice(0, 30).map(x => x + (c.label && c.label[x] ? "=" + String(c.label[x]).slice(0, 40) : "")).join(" | ")}`); }
+        for (const d of js.id) { const c = js.dimension[d].category; const k = Object.keys(c.index); console.log(`   ${d}: ${k.slice(0, d === "na_item" || d === "indic_is" ? 400 : 30).map(x => x + (c.label && c.label[x] ? "=" + (d === "na_item" ? "" : String(c.label[x]).slice(0, 40)) : "")).join(" | ")}`); }
       } catch (e) { console.log(`## ${ds}: ${e.message}`); }
     }
   }
