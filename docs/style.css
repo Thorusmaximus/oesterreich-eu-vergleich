@@ -567,7 +567,7 @@ tr.svsub td.svn a{color:inherit}
 .vnote .vt{display:flex;align-items:center;gap:12px;font-size:.78rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase}
 .vnote .vt::before,.vnote .vt::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
 .vnote small{display:block;margin-top:3px;font-size:.74rem;font-style:italic}
-.langsw{position:fixed;top:8px;right:8px;z-index:50;display:flex;border:1px solid rgba(128,140,170,.4);border-radius:999px;overflow:hidden;background:var(--card,#fff);font-size:.72rem}
+.langsw{position:absolute;top:8px;right:8px;z-index:50;display:flex;border:1px solid rgba(128,140,170,.4);border-radius:999px;overflow:hidden;background:var(--card,#fff);font-size:.72rem}
 .langsw button{border:0;background:transparent;color:inherit;padding:4px 9px;cursor:pointer;font:inherit;letter-spacing:.06em}
 .langsw button[aria-pressed="true"]{background:rgba(90,110,200,.25);font-weight:600}
 .trend .gl{color:var(--ink)}
