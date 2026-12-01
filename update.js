@@ -399,14 +399,14 @@ const INDICATORS = [
   ,{ id: "unternehmen", name: "Unternehmen pro 1.000 Einwohner", takt: "jahr", dataset: "bd_size",
     filter: "indic_sb=V11910&nace_r2=B-S_X_K642&sizeclas=TOTAL&unit=NR", // Platzhalter (im Test); echte Berechnung: berechneProKopf()
     proKopf: { quellen: [
-        { dataset: "bd_size", zaehler: ["indic_sb=V11910&nace_r2=B-S_X_K642&sizeclas=TOTAL&unit=NR"] },
+        { dataset: "bd_size", zaehler: ["indic_sbs=ENT_NR&age=TOTAL&sizeclas=TOTAL&nace_r2=B-S_X_O_S94"] },
         { dataset: "urt_bd_size", zaehler: ["indic_sb=V11910&nace_r2=B-S_X_K642&sizeclas=TOTAL&unit=NR&terrtypo=TOTAL"] },
         { dataset: "bd_9bd_sz_cl_r2", zaehler: ["indic_sb=V11910&nace_r2=B-S_X_K642&sizeclas=TOTAL&unit=NR"] },
         { dataset: "bd_9bd_sz_cl_r2", zaehler: ["indic_sb=V11910&nace_r2=B-S_X_K642&sizeclas=TOTAL"] } ],
       zaehler: [], diagnose: true, nenner: [ { dataset: "demo_gind", filter: "indic_de=AVG" }, { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ], faktor: 1000, plausibel: [5, 400], minLaender: 18 },
     maxAlter: 30, dez: 0, suffix: "", diffEinheit: "Unternehmen je 1.000 Einwohner", minLaender: 18, typ: "hoch", umstritten: true, schwelle: 2, ausblenden2025: false,
-    einheit: "Aktive Unternehmen je 1.000 Einwohner (Industrie, Bau und Dienstleistungen, ohne Landwirtschaft)", rangText: "Rang 1 = meiste Unternehmen je 1.000 Einwohner",
-    hinweis: "Gezählt werden alle aktiven Unternehmen, auch Einzelunternehmen und Selbständige ohne Beschäftigte. In manchen Ländern ist Selbständigkeit häufiger, auch weil Beschäftigte dort als Selbständige arbeiten oder weil es wenige Angestelltenstellen gibt. Mehr Unternehmen heißt deshalb nicht immer mehr Wohlstand. Die Daten erscheinen erst mit großer Verzögerung.",
+    einheit: "Aktive Unternehmen je 1.000 Einwohner (Industrie, Bau und marktbestimmte Dienstleistungen, ohne Landwirtschaft und öffentlichen Sektor)", rangText: "Rang 1 = meiste Unternehmen je 1.000 Einwohner",
+    hinweis: "Gezählt werden alle aktiven Unternehmen, auch Einzelunternehmen und Selbständige ohne Beschäftigte. In manchen Ländern ist Selbständigkeit häufiger, auch weil Beschäftigte dort als Selbständige arbeiten oder weil es wenige Angestelltenstellen gibt. Mehr Unternehmen heißt deshalb nicht immer mehr Wohlstand. Die Daten erscheinen mit etwa zwei Jahren Verzögerung.",
     mock: { base: 60, step: 7 } }
   ,{ id: "kapitalmarkt", name: "Börsenwert pro Einwohner", takt: "jahr", dataset: "nasa_10_f_bs",
     filter: "unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S11&na_item=F511", // Platzhalter (im Test); echte Berechnung: berechneProKopf()
