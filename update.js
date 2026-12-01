@@ -1197,7 +1197,7 @@ function berechneTerror(result) {
   const js = { id: ["geo", "time"], size: [codes.length, jahre.length], dimension: { geo: { category: { index: idx(codes) } }, time: { category: { index: idx(jahre) } } },
     value: codes.flatMap(c => jahre.map(y => pop[c] ? (raw.jahre[y][c] || 0) / pop[c] * 10 : null)) };
   const ind = TERROR_IND, r = berechne(ind, js), n = (c, y) => raw.jahre[y]?.[c] || 0;
-  r.laender.forEach(x => { x.zus = n(x.code, r.periode) + (n(x.code, r.periode) === 1 ? " Anschlag" : " Anschläge"); });
+  r.laender.forEach(x => { x.zus = n(x.code, r.periode) + " gemeldet (auch vereitelte)"; });
   r.oesterreich.anzahl = n("AT", r.periode); r.oesterreich.anzahlVorher = n("AT", String(+r.periode - 1));
   r.stand = raw.stand; r.quelle = raw.quelle; r.hinweisDaten = raw.hinweis;
   r.euGesamt = Object.values(raw.jahre[r.periode] || {}).reduce((a, b) => a + b, 0);
@@ -1205,7 +1205,7 @@ function berechneTerror(result) {
   return r;
 }
 const TERROR_IND = { id: "terror", name: "Terroranschläge", takt: "jahr", pfeilModus: "wert", dez: 1, suffix: "", diffEinheit: "Anschläge pro 10 Mio. Einwohner",
-  einheit: "Anschläge (vollendet, gescheitert und vereitelt) pro 10 Mio. Einwohner, laut Europol", rangText: "Rang 1 = niedrigste Quote",
+  einheit: "Gemeldete Fälle (vollendete, gescheiterte und vereitelte Anschläge) pro 10 Mio. Einwohner, laut Europol", rangText: "Rang 1 = niedrigste Quote",
   hinweis: "Gezählt werden auch vereitelte Anschläge, eine hohe Zahl kann also auch für erfolgreiche Terrorabwehr sprechen. Die Länder melden unterschiedlich, und die Einzelzahlen sind klein, ein einzelner Anschlag verändert das Ergebnis deutlich. Gemeldet sind nur Anschläge, die den Terrorismus-Definitionen der Mitgliedstaaten entsprechen. Wegen dieser Unschärfe wird die Kennzahl nicht gewertet.",
   typ: "neutral", trendNeutral: true, schwelle: 0.5, schwelleFix: true, maxAlter: 26 };
 

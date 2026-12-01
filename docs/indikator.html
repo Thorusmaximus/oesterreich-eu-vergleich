@@ -122,8 +122,8 @@ function detail(i){
       document.querySelectorAll(".vsw button").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-n")===n)); }); try{ bindChart(); }catch(e){} };
   }
   if(i.oesterreich.anzahl!=null){
-    h += '<div class="card"><h2>Anschläge in Zahlen</h2><div class="v">Österreich: '+i.oesterreich.anzahl+(i.oesterreich.anzahl===1?' Anschlag':' Anschläge')+' <span class="k">im Jahr '+i.periode+' (Vorjahr: '+i.oesterreich.anzahlVorher+')</span></div>'
-       + '<div class="v">EU insgesamt: '+i.euGesamt+' <span class="k">gemeldete Anschläge '+i.periode+'</span></div>'
+    h += '<div class="card"><h2>Gemeldete Fälle in Zahlen</h2><div class="v">Österreich: '+i.oesterreich.anzahl+' <span class="k">gemeldete Fälle im Jahr '+i.periode+' (Vorjahr: '+i.oesterreich.anzahlVorher+'), auch vereitelte</span></div>'
+       + '<div class="v">EU insgesamt: '+i.euGesamt+' <span class="k">gemeldete Fälle '+i.periode+', auch vereitelte</span></div>'
        + '<p class="note">Stand der Eingabe: '+datum(i.stand)+'. '+i.hinweisDaten+'</p></div>';
   }
   if(i.komponenten){
