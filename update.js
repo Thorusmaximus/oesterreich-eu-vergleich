@@ -48,10 +48,13 @@ const GRUPPE_VON = {
   teilzeit: 1, industrie: 1, unternehmen: 1,
   schulden: 2, defizit: 2, staatsquote: 2, abgabenquote: 2, vermoegenssteuern: 2, rating: 2,
   inflation: 0, benzin: 0, diesel: 0, lebenshaltung: 0, immobilien: 0, strompreis: 0, "strompreis-industrie": 0, heizoel: 0, gaspreis: 0,
-  investitionen: 7, breitband: 7, bahn: 7, oepnv: 7, autobahn: 7,
+  alNat: 1, alEU: 1, alNichtEU: 1, investitionen: 7, breitband: 7, bahn: 7, oepnv: 7, autobahn: 7,
   bevoelkerung: 4, geburtenrate: 4, treibhausgase: 6, erneuerbare: 6, terror: 3, betrug: 3, diebstahl: 3, computerdelikte: 3, korruption: 3, bestechung: 3, geldwaesche: 3, aktionaersquote: 1, nettovermoegen: 1, nettovermoegenMedian: 1, vermoegenAlter: 1, eigentumsquote: 0, kapitalmarkt: 1, armut: 4, ausgrenzung: 4, wohnkosten: 0, mieten: 0, jugendarbeitslosigkeit: 1, neet: 1, forschung: 1, ausgabenBildung: 2, ausgabenGesundheit: 2, ausgabenVerteidigung: 2, ausgabenSoziales: 2, genderPayGap: 4, energieabhaengigkeit: 6, nettozuwanderung: 4, asyl: 4, asylOffen: 4, lebenszufriedenheit: 4, kapitalNichtBoerse: 1, kapitalGesamt: 1, religion: 4, durchschnittsalter: 5, lebenserwartung: 5, gesundeJahre: 5, abhaengigkeit: 5, pensionsantrittsalter: 5, marsh: 5, erwerbsdauer: 5, pensionsausgaben: 5, ersatzquote: 5, altersarmut: 5, beschaeftigung5564: 5, sicherheitsgefuehl: 3, toetung: 3, koerperverletzung: 3, sexualdelikte: 3, raub: 3, einbruch: 3, gefaengnis: 3, verurteilungen: 3 };
 // Kurze Erklärung je Kennzahl (wird auf der Detailseite gezeigt)
 const ERKLAERUNG = {
+  alNat: "Wie viele von 100 Erwerbspersonen mit der Staatsbürgerschaft des Landes (20 bis 64 Jahre) arbeitslos sind. Gemessen wird nach internationaler Definition (Arbeitskräfteerhebung), nicht nach der Zahl der beim AMS Gemeldeten.",
+  alEU: "Wie viele von 100 Erwerbspersonen mit der Staatsbürgerschaft eines anderen EU-Landes (20 bis 64 Jahre), die im jeweiligen Land leben, arbeitslos sind. Gemessen wird nach internationaler Definition (Arbeitskräfteerhebung).",
+  alNichtEU: "Wie viele von 100 Erwerbspersonen mit der Staatsbürgerschaft eines Landes außerhalb der EU (20 bis 64 Jahre), die im jeweiligen Land leben, arbeitslos sind. Gemessen wird nach internationaler Definition (Arbeitskräfteerhebung).",
   investitionen: "Wie viel der Staat (Bund, Länder, Gemeinden, Sozialversicherung) in einem Jahr in Bauten und Anlagen investiert, etwa Straßen, Schienen, Schulen, Spitäler und Netze, im Verhältnis zur Wirtschaftsleistung. 3 % heißt: Von je 100 Euro, die im Land erwirtschaftet werden, gehen 3 Euro in neue Anlagen des Staates. Nicht enthalten sind Instandhaltung und laufende Kosten.",
   breitband: "Wie viele von 100 Unternehmen (ab 10 Beschäftigten) einen Festnetz-Internetanschluss mit mindestens 1 Gigabit pro Sekunde gebucht haben. Das zeigt, wie weit sehr schnelle Netze bei Betrieben ankommen.",
   bahn: "Wie viele Kilometer jeder Einwohner im Schnitt pro Jahr mit der Bahn fährt (alle Fahrgäste im Land, geteilt durch die Einwohnerzahl). Ein Fahrgast, der 100 km fährt, zählt 100 Kilometer.",
@@ -414,6 +417,21 @@ const INDICATORS = [
     einheit: "Aktive Unternehmen je 1.000 Einwohner (Industrie, Bau und marktbestimmte Dienstleistungen, ohne Landwirtschaft und öffentlichen Sektor)", rangText: "Rang 1 = meiste Unternehmen je 1.000 Einwohner",
     hinweis: "Gezählt werden alle aktiven Unternehmen, auch Einzelunternehmen und Selbständige ohne Beschäftigte. In manchen Ländern ist Selbständigkeit häufiger, auch weil Beschäftigte dort als Selbständige arbeiten oder weil es wenige Angestelltenstellen gibt. Mehr Unternehmen heißt deshalb nicht immer mehr Wohlstand. Die Daten erscheinen mit etwa zwei Jahren Verzögerung.",
     mock: { base: 60, step: 7 } }
+  ,{ id: "alNat", name: "Arbeitslosenquote Inländer", takt: "jahr", dataset: "lfsa_urgan",
+    filter: "sex=T&age=Y20-64&unit=PC&citizen=NAT", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20, typ: "niedrig", schwelle: 0.3, schwelleFix: true,
+    einheit: "Arbeitslose Inländer (Staatsbürger des Landes), 20 bis 64 Jahre, in % der Erwerbspersonen", rangText: "Rang 1 = niedrigste Arbeitslosenquote",
+    hinweis: "Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stärker. Sie unterscheiden sich von der Arbeitslosenquote des AMS, weil anders gezählt wird.",
+    mock: { base: 5, step: 0.3 } }
+  ,{ id: "alEU", name: "Arbeitslosenquote EU-Ausländer", takt: "jahr", dataset: "lfsa_urgan",
+    filter: "sex=T&age=Y20-64&unit=PC&citizen=EU27_2020_FOR", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 15, typ: "niedrig", schwelle: 0.5, schwelleFix: true,
+    einheit: "Arbeitslose mit Staatsbürgerschaft eines anderen EU-Landes, 20 bis 64 Jahre, in % der Erwerbspersonen dieser Gruppe", rangText: "Rang 1 = niedrigste Arbeitslosenquote",
+    hinweis: "Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stark. Länder mit wenigen Personen dieser Gruppe haben keine Werte, deshalb ist die Länderzahl kleiner. Die Gruppen unterscheiden sich in Alter, Ausbildung und Branche, die Zahl sagt nichts über die Ursachen.",
+    mock: { base: 7, step: 0.4 } }
+  ,{ id: "alNichtEU", name: "Arbeitslosenquote Nicht-EU-Ausländer", takt: "jahr", dataset: "lfsa_urgan",
+    filter: "sex=T&age=Y20-64&unit=PC&citizen=NEU27_2020_FOR", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 15, typ: "niedrig", schwelle: 0.5, schwelleFix: true,
+    einheit: "Arbeitslose mit Staatsbürgerschaft eines Nicht-EU-Landes, 20 bis 64 Jahre, in % der Erwerbspersonen dieser Gruppe", rangText: "Rang 1 = niedrigste Arbeitslosenquote",
+    hinweis: "Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stark. Länder mit wenigen Personen dieser Gruppe haben keine Werte, deshalb ist die Länderzahl kleiner. Die Gruppe umfasst sehr unterschiedliche Personen, etwa Fachkräfte, Studierende und Schutzsuchende. Die Zahl sagt nichts über die Ursachen.",
+    mock: { base: 11, step: 0.6 } }
   ,{ id: "investitionen", name: "Staatsinvestitionen", takt: "jahr", dataset: "gov_10a_main",
     filter: "unit=PC_GDP&sector=S13&na_item=P51G", absolut: { hochrechnen: true }, // Bruttoanlageinvestitionen des Staates (Straßen, Schienen, Gebäude, Netze, Ausrüstung)
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "% des BIP", typ: "hoch", umstritten: true, schwelle: 0.2, schwelleFix: true,

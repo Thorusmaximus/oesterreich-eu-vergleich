@@ -175,6 +175,7 @@ var PAARE = [
   { ids: ["wachstum","industrie"], titel: "Wirtschaftswachstum", labels: ["Gesamt","Industrie"], suche: "wirtschaftswachstum industriewachstum bip industrie" },
   { ids: ["wachstum-pro-kopf","wachstum-privat"], titel: "Wachstum", labels: ["Pro Kopf","Ohne Staat"], suche: "wachstum pro kopf ohne staat privat bip" },
   { ids: ["insolvenzen","insolvenzenEU"], titel: "Insolvenzen", labels: ["Anzahl","EU-Index"], suche: "insolvenzen pleiten firmen" },
+  { ids: ["alNat","alEU","alNichtEU"], titel: "Arbeitslosigkeit nach Staatsbürgerschaft", labels: ["Inländer","EU-Ausländer","Nicht-EU"], suche: "arbeitslosigkeit arbeitslosenquote staatsbürgerschaft staatsangehörigkeit ausländer inländer migranten migration eu nicht-eu drittstaaten" },
   { ids: ["arbeitslosigkeit","beschaeftigung"], titel: "Arbeitsmarkt", labels: ["Arbeitslos","Jobquote"], suche: "arbeitsmarkt arbeitslosenquote arbeitslosigkeit beschäftigungsquote beschäftigung" },
   { ids: ["benzin","diesel"], titel: "Spritpreise", labels: ["Benzin","Diesel"], suche: "spritpreis benzinpreis dieselpreis treibstoff tanken" },
   { ids: ["strompreis","strompreis-industrie","gaspreis","heizoel"], titel: "Energiekosten", labels: ["Strom Haushalte","Strom Industrie","Gas","Heizöl"], suche: "energiekosten strompreis strom gas gaspreis heizöl heizoel heizen heizkosten energie haushalte industrie" },
