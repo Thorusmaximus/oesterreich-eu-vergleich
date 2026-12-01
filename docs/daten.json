@@ -15182,7 +15182,7 @@
    "suffix": " %",
    "diffEinheit": "Prozentpunkte",
    "hinweis": "Subjektives Empfinden aus einer Haushaltsbefragung, kein Maß für tatsächliche Straftaten. Das Sicherheitsgefühl hängt auch von Medien, Stadtanteil und Erwartungen ab.",
-   "umfrage": "Selbsteinschätzung aus einer Umfrage: Wie viele Menschen Kriminalität in ihrer Wohngegend als Problem empfinden. Das muss nicht der tatsächlichen Kriminalität entsprechen.",
+   "umfrage": "Umfragewert: Wie viele Menschen Kriminalität in ihrer Wohngegend als Problem empfinden. Das muss nicht der tatsächlichen Kriminalität entsprechen.",
    "umstritten": true,
    "trendNeutral": false,
    "schwelle": 0.3,
@@ -20570,8 +20570,8 @@
    "dez": 1,
    "suffix": " Jahre",
    "diffEinheit": "Jahre",
-   "hinweis": "Beruht auf der Selbsteinschätzung in der EU-Haushaltsbefragung (EU-SILC), nicht auf ärztlichen Untersuchungen. Die Fragestellung wird in den Ländern unterschiedlich verstanden.",
-   "umfrage": "Selbsteinschätzung aus einer Umfrage: Ob man sich im Alltag wegen eines Gesundheitsproblems dauerhaft eingeschränkt fühlt. Länder sind nur eingeschränkt vergleichbar.",
+   "hinweis": "Beruht auf Umfrageantworten in der EU-Haushaltsbefragung (EU-SILC), nicht auf ärztlichen Untersuchungen. Die Fragestellung wird in den Ländern unterschiedlich verstanden.",
+   "umfrage": "Umfragewert: Ob man sich im Alltag wegen eines Gesundheitsproblems dauerhaft eingeschränkt fühlt. Länder sind nur eingeschränkt vergleichbar.",
    "umstritten": false,
    "trendNeutral": false,
    "schwelle": 0.3,
@@ -21024,7 +21024,7 @@
    "geaendert": "2026-12-01",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
-   "erklaerung": "Wie viele Jahre ein neugeborenes Kind im Durchschnitt ohne gesundheitliche Einschränkungen im Alltag leben wird (Healthy Life Years). Beruht auf der Selbsteinschätzung in einer EU-Befragung. Das sind meist deutlich weniger Jahre als die Lebenserwartung insgesamt.",
+   "erklaerung": "Wie viele Jahre ein neugeborenes Kind im Durchschnitt ohne gesundheitliche Einschränkungen im Alltag leben wird (Healthy Life Years). Beruht auf Umfrageantworten in einer EU-Befragung. Das sind meist deutlich weniger Jahre als die Lebenserwartung insgesamt.",
    "gruppe": "Pensionen und Alter"
   },
   {
@@ -23412,6 +23412,1331 @@
    "geaendert": "2026-12-01",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "erklaerung": "Wie viele aktive Unternehmen es im Land je 1.000 Einwohner gibt, einschließlich Einzelunternehmen und Selbständigen ohne Beschäftigte (ohne Landwirtschaft). Ein höherer Wert gilt hier als besser, weil er für viel unternehmerische Aktivität steht. Er kann aber auch bedeuten, dass viele Menschen selbständig arbeiten, weil es wenige Angestelltenstellen gibt.",
+   "gruppe": "Wirtschaft und Arbeit"
+  },
+  {
+   "id": "alNat",
+   "name": "Arbeitslosenquote Inländer",
+   "pfeilModus": "wert",
+   "typ": "niedrig",
+   "dez": 1,
+   "suffix": " %",
+   "diffEinheit": "Prozentpunkte",
+   "hinweis": "Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stärker. Sie unterscheiden sich von der Arbeitslosenquote des AMS, weil anders gezählt wird.",
+   "umfrage": null,
+   "umstritten": false,
+   "trendNeutral": false,
+   "schwelle": 0.3,
+   "schwelleArt": "fest",
+   "datensatz": "lfsa_urgan",
+   "zusatz": null,
+   "takt": "jahr",
+   "einheit": "Arbeitslose Inländer (Staatsbürger des Landes), 20 bis 64 Jahre, in % der Erwerbspersonen",
+   "rangText": "Rang 1 = niedrigste Arbeitslosenquote",
+   "periode": "2025",
+   "vorherPeriode": "2024",
+   "anzahlLaender": 25,
+   "alter": 12,
+   "warnung": null,
+   "oesterreich": {
+    "wert": 3.9,
+    "rang": 9,
+    "rangMid": 9,
+    "wertVorher": 3.6,
+    "rangVorher": 7,
+    "schnitt": 3.9,
+    "schnittVorher": 3.6,
+    "veraenderung": 0.3,
+    "richtung": "stabil",
+    "urteil": "unverändert"
+   },
+   "eu": 5.2,
+   "euMittelwert": false,
+   "beste": {
+    "code": "CZ",
+    "name": "Tschechien",
+    "value": 2.6,
+    "rank": 1,
+    "rankMid": 1,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 2.6,
+    "wertVorher": 2.4,
+    "rankStart": 1,
+    "rankStartMid": 1
+   },
+   "schlechteste": {
+    "code": "ES",
+    "name": "Spanien",
+    "value": 9.3,
+    "rank": 25,
+    "rankMid": 25,
+    "richtung": "sinkend",
+    "urteil": "besser",
+    "wertJetzt": 9.3,
+    "wertVorher": 10,
+    "rankStart": 25,
+    "rankStartMid": 25
+   },
+   "rangVerlauf": [
+    {
+     "t": "2016",
+     "rang": 5,
+     "n": 27
+    },
+    {
+     "t": "2017",
+     "rang": 7,
+     "n": 27
+    },
+    {
+     "t": "2018",
+     "rang": 6,
+     "n": 27
+    },
+    {
+     "t": "2019",
+     "rang": 7,
+     "n": 27
+    },
+    {
+     "t": "2020",
+     "rang": 6,
+     "n": 27
+    },
+    {
+     "t": "2021",
+     "rang": 8,
+     "n": 25
+    },
+    {
+     "t": "2022",
+     "rang": 5,
+     "n": 25
+    },
+    {
+     "t": "2023",
+     "rang": 6,
+     "n": 25
+    },
+    {
+     "t": "2024",
+     "rang": 7,
+     "n": 25
+    },
+    {
+     "t": "2025",
+     "rang": 9,
+     "n": 25
+    }
+   ],
+   "rangVergleich": [
+    {
+     "label": "bei Regierungsantritt",
+     "t": "2024",
+     "rang": 7,
+     "rangMid": 7,
+     "n": 25,
+     "regierung": true
+    }
+   ],
+   "seitStart": {
+    "t": "2024",
+    "wert": 3.6,
+    "rang": 7,
+    "rangMid": 7,
+    "n": 25,
+    "schnitt": 3.6,
+    "veraenderung": 0.3,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "euVeraenderung": 0,
+    "euUrteil": "unverändert"
+   },
+   "rueckblick": null,
+   "laender": [
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 2.6,
+     "rank": 1,
+     "rankMid": 1,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 2.6,
+     "wertVorher": 2.4,
+     "rankStart": 1,
+     "rankStartMid": 1
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 2.9,
+     "rank": 2,
+     "rankMid": 2,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 2.9,
+     "wertVorher": 2.6,
+     "rankStart": 2,
+     "rankStartMid": 2
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 3,
+     "rank": 3,
+     "rankMid": 3.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 3,
+     "wertVorher": 2.8,
+     "rankStart": 3,
+     "rankStartMid": 3.5
+    },
+    {
+     "code": "PL",
+     "name": "Polen",
+     "value": 3,
+     "rank": 3,
+     "rankMid": 3.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 3,
+     "wertVorher": 2.8,
+     "rankStart": 3,
+     "rankStartMid": 3.5
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 3.3,
+     "rank": 5,
+     "rankMid": 5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 3.3,
+     "wertVorher": 3.1,
+     "rankStart": 5,
+     "rankStartMid": 5
+    },
+    {
+     "code": "BG",
+     "name": "Bulgarien",
+     "value": 3.5,
+     "rank": 6,
+     "rankMid": 6,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 3.5,
+     "wertVorher": 4.1,
+     "rankStart": 8,
+     "rankStartMid": 8
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 3.6,
+     "rank": 7,
+     "rankMid": 7,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 3.6,
+     "wertVorher": 4.3,
+     "rankStart": 9,
+     "rankStartMid": 9.5
+    },
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 3.8,
+     "rank": 8,
+     "rankMid": 8,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 3.8,
+     "wertVorher": 3.5,
+     "rankStart": 6,
+     "rankStartMid": 6
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 3.9,
+     "rank": 9,
+     "rankMid": 9,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 3.9,
+     "wertVorher": 3.6,
+     "rankStart": 7,
+     "rankStartMid": 7
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": 4.3,
+     "rank": 10,
+     "rankMid": 10,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 4.3,
+     "wertVorher": 4.3,
+     "rankStart": 9,
+     "rankStartMid": 9.5
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 4.5,
+     "rank": 11,
+     "rankMid": 11,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 4.5,
+     "wertVorher": 4.7,
+     "rankStart": 11,
+     "rankStartMid": 11.5
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 4.9,
+     "rank": 12,
+     "rankMid": 12,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 4.9,
+     "wertVorher": 4.9,
+     "rankStart": 13,
+     "rankStartMid": 13.5
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 5.3,
+     "rank": 13,
+     "rankMid": 13,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 5.3,
+     "wertVorher": 4.7,
+     "rankStart": 11,
+     "rankStartMid": 11.5
+    },
+    {
+     "code": "SK",
+     "name": "Slowakei",
+     "value": 5.4,
+     "rank": 14,
+     "rankMid": 14,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 5.4,
+     "wertVorher": 5.1,
+     "rankStart": 15,
+     "rankStartMid": 15
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": 5.6,
+     "rank": 15,
+     "rankMid": 15.5,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 5.6,
+     "wertVorher": 5.9,
+     "rankStart": 16,
+     "rankStartMid": 16
+    },
+    {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": 5.6,
+     "rank": 15,
+     "rankMid": 15.5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 5.6,
+     "wertVorher": 4.9,
+     "rankStart": 13,
+     "rankStartMid": 13.5
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 5.8,
+     "rank": 17,
+     "rankMid": 17,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 5.8,
+     "wertVorher": 6,
+     "rankStart": 17,
+     "rankStartMid": 17.5
+    },
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": 6.3,
+     "rank": 18,
+     "rankMid": 18,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 6.3,
+     "wertVorher": 6.5,
+     "rankStart": 19,
+     "rankStartMid": 19.5
+    },
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": 6.5,
+     "rank": 19,
+     "rankMid": 19,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 6.5,
+     "wertVorher": 6,
+     "rankStart": 17,
+     "rankStartMid": 17.5
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": 6.7,
+     "rank": 20,
+     "rankMid": 20.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 6.7,
+     "wertVorher": 6.5,
+     "rankStart": 19,
+     "rankStartMid": 19.5
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 6.7,
+     "rank": 20,
+     "rankMid": 20.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 6.7,
+     "wertVorher": 6.8,
+     "rankStart": 21,
+     "rankStartMid": 21
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 6.8,
+     "rank": 22,
+     "rankMid": 22,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 6.8,
+     "wertVorher": 7.2,
+     "rankStart": 23,
+     "rankStartMid": 23
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 8,
+     "rank": 23,
+     "rankMid": 23,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 8,
+     "wertVorher": 6.9,
+     "rankStart": 22,
+     "rankStartMid": 22
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 8.8,
+     "rank": 24,
+     "rankMid": 24,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 8.8,
+     "wertVorher": 9.8,
+     "rankStart": 24,
+     "rankStartMid": 24
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 9.3,
+     "rank": 25,
+     "rankMid": 25,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 9.3,
+     "wertVorher": 10,
+     "rankStart": 25,
+     "rankStartMid": 25
+    }
+   ],
+   "schweiz": {
+    "wert": 3.3,
+    "periode": "2025"
+   },
+   "verlauf": [
+    {
+     "t": "2016",
+     "at": 4.7,
+     "eu": 8.5
+    },
+    {
+     "t": "2017",
+     "at": 4.3,
+     "eu": 7.5
+    },
+    {
+     "t": "2018",
+     "at": 3.7,
+     "eu": 6.6
+    },
+    {
+     "t": "2019",
+     "at": 3.4,
+     "eu": 6.1
+    },
+    {
+     "t": "2020",
+     "at": 3.9,
+     "eu": 6.3
+    },
+    {
+     "t": "2021",
+     "at": 4.6,
+     "eu": 6.3
+    },
+    {
+     "t": "2022",
+     "at": 3.4,
+     "eu": 5.5
+    },
+    {
+     "t": "2023",
+     "at": 3.6,
+     "eu": 5.4
+    },
+    {
+     "t": "2024",
+     "at": 3.6,
+     "eu": 5.2
+    },
+    {
+     "t": "2025",
+     "at": 3.9,
+     "eu": 5.2
+    }
+   ],
+   "geaendert": "2026-12-01",
+   "erklaerung": "Wie viele von 100 Erwerbspersonen mit der Staatsbürgerschaft des Landes (20 bis 64 Jahre) arbeitslos sind. Gemessen wird nach internationaler Definition (Arbeitskräfteerhebung), nicht nach der Zahl der beim AMS Gemeldeten.",
+   "gruppe": "Wirtschaft und Arbeit"
+  },
+  {
+   "id": "alEU",
+   "name": "Arbeitslosenquote EU-Ausländer",
+   "pfeilModus": "wert",
+   "typ": "niedrig",
+   "dez": 1,
+   "suffix": " %",
+   "diffEinheit": "Prozentpunkte",
+   "hinweis": "Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stark. Länder mit wenigen Personen dieser Gruppe haben keine Werte, deshalb ist die Länderzahl kleiner. Die Gruppen unterscheiden sich in Alter, Ausbildung und Branche, die Zahl sagt nichts über die Ursachen.",
+   "umfrage": null,
+   "umstritten": false,
+   "trendNeutral": false,
+   "schwelle": 0.5,
+   "schwelleArt": "fest",
+   "datensatz": "lfsa_urgan",
+   "zusatz": null,
+   "takt": "jahr",
+   "einheit": "Arbeitslose mit Staatsbürgerschaft eines anderen EU-Landes, 20 bis 64 Jahre, in % der Erwerbspersonen dieser Gruppe",
+   "rangText": "Rang 1 = niedrigste Arbeitslosenquote",
+   "periode": "2020",
+   "vorherPeriode": "2019",
+   "anzahlLaender": 17,
+   "alter": 72,
+   "warnung": "Der letzte verfügbare Wert ist 72 Monate alt. Möglicherweise hat Eurostat den Datensatz umgestellt.",
+   "oesterreich": {
+    "wert": 8.5,
+    "rang": 10,
+    "rangMid": 10,
+    "wertVorher": 5.8,
+    "rangVorher": 6,
+    "schnitt": 8.5,
+    "schnittVorher": 5.8,
+    "veraenderung": 2.7,
+    "richtung": "steigend",
+    "urteil": "schlechter"
+   },
+   "eu": 9.1,
+   "euMittelwert": false,
+   "beste": {
+    "code": "CZ",
+    "name": "Tschechien",
+    "value": 2.1,
+    "rank": 1,
+    "rankMid": 1,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 2.1,
+    "wertVorher": 2.2
+   },
+   "schlechteste": {
+    "code": "EL",
+    "name": "Griechenland",
+    "value": 27.8,
+    "rank": 17,
+    "rankMid": 17,
+    "richtung": "steigend",
+    "urteil": "schlechter",
+    "wertJetzt": 27.8,
+    "wertVorher": 26.6
+   },
+   "rangVerlauf": [
+    {
+     "t": "2014",
+     "rang": 5,
+     "n": 17
+    },
+    {
+     "t": "2015",
+     "rang": 4,
+     "n": 16
+    },
+    {
+     "t": "2016",
+     "rang": 7,
+     "n": 16
+    },
+    {
+     "t": "2017",
+     "rang": 7,
+     "n": 16
+    },
+    {
+     "t": "2018",
+     "rang": 8,
+     "n": 16
+    },
+    {
+     "t": "2019",
+     "rang": 6,
+     "n": 17
+    },
+    {
+     "t": "2020",
+     "rang": 10,
+     "n": 17
+    }
+   ],
+   "rangVergleich": [],
+   "seitStart": null,
+   "rueckblick": null,
+   "laender": [
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 2.1,
+     "rank": 1,
+     "rankMid": 1,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 2.1,
+     "wertVorher": 2.2
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 3.8,
+     "rank": 2,
+     "rankMid": 2,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 3.8,
+     "wertVorher": 3.9
+    },
+    {
+     "code": "MT",
+     "name": "Malta",
+     "value": 5,
+     "rank": 3,
+     "rankMid": 3,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 5,
+     "wertVorher": 3.5
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 5.7,
+     "rank": 4,
+     "rankMid": 4,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 5.7,
+     "wertVorher": 4.2
+    },
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 6.3,
+     "rank": 5,
+     "rankMid": 5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 6.3,
+     "wertVorher": 4.8
+    },
+    {
+     "code": "DK",
+     "name": "Dänemark",
+     "value": 6.7,
+     "rank": 6,
+     "rankMid": 6,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 6.7,
+     "wertVorher": 7.9
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 6.8,
+     "rank": 7,
+     "rankMid": 7,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 6.8,
+     "wertVorher": 6
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": 7,
+     "rank": 8,
+     "rankMid": 8,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 7,
+     "wertVorher": 8.4
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 7.1,
+     "rank": 9,
+     "rankMid": 9,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 7.1,
+     "wertVorher": 7
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 8.5,
+     "rank": 10,
+     "rankMid": 10,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 8.5,
+     "wertVorher": 5.8
+    },
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": 9,
+     "rank": 11,
+     "rankMid": 11,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 9,
+     "wertVorher": 5.8
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 9.3,
+     "rank": 12,
+     "rankMid": 12,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 9.3,
+     "wertVorher": 6.5
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 9.6,
+     "rank": 13,
+     "rankMid": 13,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 9.6,
+     "wertVorher": 7.2
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 11.7,
+     "rank": 14,
+     "rankMid": 14,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 11.7,
+     "wertVorher": 7.8
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 13.2,
+     "rank": 15,
+     "rankMid": 15,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 13.2,
+     "wertVorher": 13.8
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 19.6,
+     "rank": 16,
+     "rankMid": 16,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 19.6,
+     "wertVorher": 15.2
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 27.8,
+     "rank": 17,
+     "rankMid": 17,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 27.8,
+     "wertVorher": 26.6
+    }
+   ],
+   "schweiz": {
+    "wert": 6.5,
+    "periode": "2025"
+   },
+   "verlauf": [
+    {
+     "t": "2014",
+     "at": 8.4,
+     "eu": 13.3
+    },
+    {
+     "t": "2015",
+     "at": 8.3,
+     "eu": 12
+    },
+    {
+     "t": "2016",
+     "at": 8.3,
+     "eu": 10.4
+    },
+    {
+     "t": "2017",
+     "at": 6.7,
+     "eu": 9.2
+    },
+    {
+     "t": "2018",
+     "at": 6.1,
+     "eu": 8.3
+    },
+    {
+     "t": "2019",
+     "at": 5.8,
+     "eu": 7.8
+    },
+    {
+     "t": "2020",
+     "at": 8.5,
+     "eu": 9.1
+    }
+   ],
+   "geaendert": "2026-12-01",
+   "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2020).",
+   "ausgeblendet": true,
+   "erklaerung": "Wie viele von 100 Erwerbspersonen mit der Staatsbürgerschaft eines anderen EU-Landes (20 bis 64 Jahre), die im jeweiligen Land leben, arbeitslos sind. Gemessen wird nach internationaler Definition (Arbeitskräfteerhebung).",
+   "gruppe": "Wirtschaft und Arbeit"
+  },
+  {
+   "id": "alNichtEU",
+   "name": "Arbeitslosenquote Nicht-EU-Ausländer",
+   "pfeilModus": "wert",
+   "typ": "niedrig",
+   "dez": 1,
+   "suffix": " %",
+   "diffEinheit": "Prozentpunkte",
+   "hinweis": "Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stark. Länder mit wenigen Personen dieser Gruppe haben keine Werte, deshalb ist die Länderzahl kleiner. Die Gruppe umfasst sehr unterschiedliche Personen, etwa Fachkräfte, Studierende und Schutzsuchende. Die Zahl sagt nichts über die Ursachen.",
+   "umfrage": null,
+   "umstritten": false,
+   "trendNeutral": false,
+   "schwelle": 0.5,
+   "schwelleArt": "fest",
+   "datensatz": "lfsa_urgan",
+   "zusatz": null,
+   "takt": "jahr",
+   "einheit": "Arbeitslose mit Staatsbürgerschaft eines Nicht-EU-Landes, 20 bis 64 Jahre, in % der Erwerbspersonen dieser Gruppe",
+   "rangText": "Rang 1 = niedrigste Arbeitslosenquote",
+   "periode": "2025",
+   "vorherPeriode": "2024",
+   "anzahlLaender": 20,
+   "alter": 12,
+   "warnung": null,
+   "oesterreich": {
+    "wert": 13.2,
+    "rang": 14,
+    "rangMid": 14,
+    "wertVorher": 12.7,
+    "rangVorher": 12,
+    "schnitt": 13.2,
+    "schnittVorher": 12.7,
+    "veraenderung": 0.5,
+    "richtung": "stabil",
+    "urteil": "unverändert"
+   },
+   "eu": 12.3,
+   "euMittelwert": false,
+   "beste": {
+    "code": "CZ",
+    "name": "Tschechien",
+    "value": 4.2,
+    "rank": 1,
+    "rankMid": 1,
+    "richtung": "steigend",
+    "urteil": "schlechter",
+    "wertJetzt": 4.2,
+    "wertVorher": 3.6,
+    "rankStart": 2,
+    "rankStartMid": 2
+   },
+   "schlechteste": {
+    "code": "SE",
+    "name": "Schweden",
+    "value": 22.8,
+    "rank": 20,
+    "rankMid": 20,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 22.8,
+    "wertVorher": 22.7,
+    "rankStart": 20,
+    "rankStartMid": 20
+   },
+   "rangVerlauf": [
+    {
+     "t": "2016",
+     "rang": 11,
+     "n": 20
+    },
+    {
+     "t": "2017",
+     "rang": 14,
+     "n": 21
+    },
+    {
+     "t": "2018",
+     "rang": 12,
+     "n": 20
+    },
+    {
+     "t": "2019",
+     "rang": 14,
+     "n": 21
+    },
+    {
+     "t": "2020",
+     "rang": 13,
+     "n": 20
+    },
+    {
+     "t": "2021",
+     "rang": 13,
+     "n": 19
+    },
+    {
+     "t": "2022",
+     "rang": 11,
+     "n": 19
+    },
+    {
+     "t": "2023",
+     "rang": 14,
+     "n": 20
+    },
+    {
+     "t": "2024",
+     "rang": 12,
+     "n": 20
+    },
+    {
+     "t": "2025",
+     "rang": 14,
+     "n": 20
+    }
+   ],
+   "rangVergleich": [
+    {
+     "label": "bei Regierungsantritt",
+     "t": "2024",
+     "rang": 12,
+     "rangMid": 12,
+     "n": 20,
+     "regierung": true
+    }
+   ],
+   "seitStart": {
+    "t": "2024",
+    "wert": 12.7,
+    "rang": 12,
+    "rangMid": 12,
+    "n": 20,
+    "schnitt": 12.7,
+    "veraenderung": 0.5,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "euVeraenderung": -0.1,
+    "euUrteil": "schlechter"
+   },
+   "rueckblick": null,
+   "laender": [
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 4.2,
+     "rank": 1,
+     "rankMid": 1,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 4.2,
+     "wertVorher": 3.6,
+     "rankStart": 2,
+     "rankStartMid": 2
+    },
+    {
+     "code": "PL",
+     "name": "Polen",
+     "value": 4.4,
+     "rank": 2,
+     "rankMid": 2,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 4.4,
+     "wertVorher": 3.3,
+     "rankStart": 1,
+     "rankStartMid": 1
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 5.6,
+     "rank": 3,
+     "rankMid": 3,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 5.6,
+     "wertVorher": 5.8,
+     "rankStart": 3,
+     "rankStartMid": 3
+    },
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 6.5,
+     "rank": 4,
+     "rankMid": 4,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 6.5,
+     "wertVorher": 6.3,
+     "rankStart": 4,
+     "rankStartMid": 4
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 7.3,
+     "rank": 5,
+     "rankMid": 5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 7.3,
+     "wertVorher": 6.9,
+     "rankStart": 5,
+     "rankStartMid": 5
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 8.7,
+     "rank": 6,
+     "rankMid": 6,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 8.7,
+     "wertVorher": 15.5,
+     "rankStart": 16,
+     "rankStartMid": 16
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 9.4,
+     "rank": 7,
+     "rankMid": 7,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 9.4,
+     "wertVorher": 10,
+     "rankStart": 10,
+     "rankStartMid": 10
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 10.2,
+     "rank": 8,
+     "rankMid": 8.5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 10.2,
+     "wertVorher": 9.6,
+     "rankStart": 7,
+     "rankStartMid": 7.5
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 10.2,
+     "rank": 8,
+     "rankMid": 8.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 10.2,
+     "wertVorher": 9.7,
+     "rankStart": 9,
+     "rankStartMid": 9
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": 10.3,
+     "rank": 10,
+     "rankMid": 10,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 10.3,
+     "wertVorher": 13.1,
+     "rankStart": 14,
+     "rankStartMid": 14
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 10.6,
+     "rank": 11,
+     "rankMid": 11,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 10.6,
+     "wertVorher": 9.6,
+     "rankStart": 7,
+     "rankStartMid": 7.5
+    },
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": 10.9,
+     "rank": 12,
+     "rankMid": 12,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 10.9,
+     "wertVorher": 12.3,
+     "rankStart": 11,
+     "rankStartMid": 11
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 11.2,
+     "rank": 13,
+     "rankMid": 13,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 11.2,
+     "wertVorher": 8.8,
+     "rankStart": 6,
+     "rankStartMid": 6
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 13.2,
+     "rank": 14,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 13.2,
+     "wertVorher": 12.7,
+     "rankStart": 12,
+     "rankStartMid": 12
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 13.7,
+     "rank": 15,
+     "rankMid": 15,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 13.7,
+     "wertVorher": 12.8,
+     "rankStart": 13,
+     "rankStartMid": 13
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 15.1,
+     "rank": 16,
+     "rankMid": 16,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 15.1,
+     "wertVorher": 16.4,
+     "rankStart": 17,
+     "rankStartMid": 17
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": 15.9,
+     "rank": 17,
+     "rankMid": 17,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 15.9,
+     "wertVorher": 14.9,
+     "rankStart": 15,
+     "rankStartMid": 15
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 16.7,
+     "rank": 18,
+     "rankMid": 18,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 16.7,
+     "wertVorher": 18.1,
+     "rankStart": 18,
+     "rankStartMid": 18
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 20.7,
+     "rank": 19,
+     "rankMid": 19,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 20.7,
+     "wertVorher": 19.9,
+     "rankStart": 19,
+     "rankStartMid": 19
+    },
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": 22.8,
+     "rank": 20,
+     "rankMid": 20,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 22.8,
+     "wertVorher": 22.7,
+     "rankStart": 20,
+     "rankStartMid": 20
+    }
+   ],
+   "schweiz": {
+    "wert": 12.1,
+    "periode": "2025"
+   },
+   "verlauf": [
+    {
+     "t": "2016",
+     "at": 15.5,
+     "eu": 18.7
+    },
+    {
+     "t": "2017",
+     "at": 14.7,
+     "eu": 17.2
+    },
+    {
+     "t": "2018",
+     "at": 13.4,
+     "eu": 15.8
+    },
+    {
+     "t": "2019",
+     "at": 12.7,
+     "eu": 14.6
+    },
+    {
+     "t": "2020",
+     "at": 15.3,
+     "eu": 16.8
+    },
+    {
+     "t": "2021",
+     "at": 15.1,
+     "eu": 15.6
+    },
+    {
+     "t": "2022",
+     "at": 11.4,
+     "eu": 13
+    },
+    {
+     "t": "2023",
+     "at": 12.6,
+     "eu": 12.2
+    },
+    {
+     "t": "2024",
+     "at": 12.7,
+     "eu": 12.4
+    },
+    {
+     "t": "2025",
+     "at": 13.2,
+     "eu": 12.3
+    }
+   ],
+   "geaendert": "2026-12-01",
+   "erklaerung": "Wie viele von 100 Erwerbspersonen mit der Staatsbürgerschaft eines Landes außerhalb der EU (20 bis 64 Jahre), die im jeweiligen Land leben, arbeitslos sind. Gemessen wird nach internationaler Definition (Arbeitskräfteerhebung).",
    "gruppe": "Wirtschaft und Arbeit"
   },
   {
@@ -39814,7 +41139,7 @@
    "suffix": "",
    "diffEinheit": "Punkte",
    "hinweis": "Die Zahl stammt aus einer Befragung, die nur alle paar Jahre durchgeführt wird.",
-   "umfrage": "Selbsteinschätzung aus einer Umfrage auf einer Skala von 0 bis 10. Wegen kultureller Unterschiede im Antwortverhalten sind Länder nur eingeschränkt vergleichbar.",
+   "umfrage": "Umfragewert auf einer Skala von 0 bis 10. Wegen kultureller Unterschiede im Antwortverhalten sind Länder nur eingeschränkt vergleichbar.",
    "umstritten": false,
    "trendNeutral": false,
    "schwelle": 0.15,
