@@ -4,8 +4,15 @@ var FDEZ = 1, SUF = " %", DIFF = "Prozentpunkte"; // Dezimalstellen, Einheitszei
 var FJM = false; // Anzeige als "66 J. 4 M." (Pensionsantrittsalter)
 function setzeEinheit(i){ FJM = i.id==="pensionsantrittsalter"; FDEZ = i.dez != null ? i.dez : 1; SUF = FJM ? "" : (i.suffix != null ? i.suffix : " %"); DIFF = i.diffEinheit || "Prozentpunkte"; }
 function jm(x){ var m = Math.round(x*12), j = Math.floor(m/12); m = m - j*12; return j+" J."+(m ? " "+m+" M." : ""); }
-function f(x){ return x==null ? "–" : FJM ? jm(x) : x.toLocaleString("de-AT",{minimumFractionDigits:FDEZ,maximumFractionDigits:FDEZ}); }
-function sgn(x){ return (x>0?"+":"") + f(x); }
+function f(x){ if(x!=null && !FJM && Math.abs(x) < 0.5*Math.pow(10,-FDEZ)) x = 0; return x==null ? "–" : FJM ? jm(x) : x.toLocaleString("de-AT",{minimumFractionDigits:FDEZ,maximumFractionDigits:FDEZ}); }
+// Vorzeichen-Zahl. Rundet eine echte Veränderung auf 0, werden mehr Nachkommastellen gezeigt (statt "+0" bei "besser").
+function sgn(x){
+  if(x!=null && !FJM && x!==0 && Math.abs(x) < 0.5*Math.pow(10,-FDEZ)){
+    for(var d=FDEZ+1; d<=FDEZ+3; d++){ if(Math.abs(x) >= 0.5*Math.pow(10,-d)) return (x>0?"+":"") + x.toLocaleString("de-AT",{minimumFractionDigits:d,maximumFractionDigits:d}); }
+    return x>0 ? "weniger als +"+(0.001).toLocaleString("de-AT") : "weniger als −"+(0.001).toLocaleString("de-AT");
+  }
+  return (x>0?"+":"") + f(x);
+}
 // Periode als Text: "2026-08" -> "August 2026", "2026-Q3" -> "3. Quartal 2026", "2025" -> "2025"
 function periode(t){
   if(/^\d{4}$/.test(t)) return t;
