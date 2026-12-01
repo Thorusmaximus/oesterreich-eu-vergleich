@@ -464,7 +464,7 @@ const INDICATORS = [
     alternativen: [ { dataset: "une_rt_m", filter: "s_adj=SA&age=Y_LT25&sex=T&unit=PC_ACT" } ],
     maxAlter: 8, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "% der Erwerbspersonen unter 25, saisonbereinigt", rangText: "Rang 1 = niedrigste Jugendarbeitslosigkeit",
-    hinweis: "Die Quote misst nur junge Menschen, die arbeiten wollen. Wer studiert oder zur Schule geht, zählt nicht mit. In kleinen Ländern schwankt sie stärker.",
+    hinweis: "Die Quote misst nur junge Menschen, die arbeiten wollen.",
     typ: "niedrig", schwelle: 0.5, mock: { base: 8, step: 1.5 } }
   ,{ id: "neet", name: "Junge Menschen ohne Job und Ausbildung", takt: "jahr", dataset: "edat_lfse_20",
     filter: "age=Y15-29&sex=T&unit=PC&wstatus=NEMP",
