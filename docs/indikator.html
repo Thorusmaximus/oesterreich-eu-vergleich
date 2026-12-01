@@ -160,7 +160,7 @@ function detailAnteile(i){
 function detailProfil(i){
   var h = banner(), e=function(v){return Math.round(v).toLocaleString("de-AT")+" €";};
   h += '<div class="card"><h2>'+i.name+infoIcon(i.erklaerung)+'</h2>'+(i.veraltet ? '<p class="warn">Aktualisierung fehlgeschlagen ('+i.fehler+'). Es werden die letzten Daten gezeigt.</p>' : '')+'<p class="note">'+i.einheit+' ('+i.periode+').</p></div>';
-  h += '<div class="card"><p class="note">Verglichen wird Österreich mit dem <b>Euroraum</b> (Länder mit Euro als Währung), nicht mit dem EU-Durchschnitt.</p></div>';
+  h += '<div class="card"><p class="note">Verglichen wird Österreich mit dem Euroraum.</p></div>';
   [["median","Median (der typische Haushalt)"],["mittel","Durchschnitt (verzerrt durch sehr reiche Haushalte)"]].forEach(function(m){
     var mx=Math.max.apply(null,i.gruppen.map(function(g){return Math.max(g.at[m[0]],g.ea[m[0]]);}));
     var bar=function(v,c){return '<div style="height:5px;background:var(--line);border-radius:3px;margin-top:3px"><div style="height:5px;width:'+Math.max(1,v/mx*100)+'%;background:'+c+';opacity:.8;border-radius:3px"></div></div>';};
