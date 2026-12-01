@@ -39,7 +39,7 @@
   };
 
   var UI = {
-    "Regierungstracker Österreich":"Austria Government Tracker","Österreich im EU-Vergleich: Zahlen, Plätze, Pokale.":"Austria in the EU comparison: numbers, ranks, trophies.",
+    "Regierungstracker Österreich":"Austria Government Tracker","Österreich im EU-Vergleich: echte Zahlen, entspannt serviert.":"Austria in the EU comparison: real numbers, served relaxed.",
     "Österreich":"Austria","Bundesländer":"Federal states","Beschlüsse":"Decisions","Impressum":"Imprint","Methodik":"Methodology",
     "Wie steht Österreich seit dem Regierungswechsel (3.3.2025) da?":"How is Austria doing since the change of government (3 Mar 2025)?",
     "verbessert":"improved","verschlechtert":"worsened","unverändert":"unchanged","ohne Wertung":"not rated","Ohne Wertung":"Not rated","Unverändert":"Unchanged",
