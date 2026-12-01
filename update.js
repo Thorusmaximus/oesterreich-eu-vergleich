@@ -423,7 +423,7 @@ const INDICATORS = [
     hinweis: "Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stärker. Sie unterscheiden sich von der Arbeitslosenquote des AMS, weil anders gezählt wird.",
     mock: { base: 5, step: 0.3 } }
   ,{ id: "alEU", name: "Arbeitslosenquote EU-Ausländer", takt: "jahr", dataset: "lfsa_urgan",
-    filter: "sex=T&age=Y20-64&unit=PC&citizen=EU27_2020_FOR", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 15, typ: "niedrig", schwelle: 0.5, schwelleFix: true,
+    filter: "sex=T&age=Y20-64&unit=PC&citizen=EU27_2020_FOR", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 12, typ: "niedrig", schwelle: 0.5, schwelleFix: true,
     einheit: "Arbeitslose mit Staatsbürgerschaft eines anderen EU-Landes, 20 bis 64 Jahre, in % der Erwerbspersonen dieser Gruppe", rangText: "Rang 1 = niedrigste Arbeitslosenquote",
     hinweis: "Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stark. Länder mit wenigen Personen dieser Gruppe haben keine Werte, deshalb ist die Länderzahl kleiner. Die Gruppen unterscheiden sich in Alter, Ausbildung und Branche, die Zahl sagt nichts über die Ursachen.",
     mock: { base: 7, step: 0.4 } }
