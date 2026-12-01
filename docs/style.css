@@ -538,3 +538,6 @@ h1 a.home{color:inherit;text-decoration:none}
 .gdt{font-size:.8rem;color:var(--mut)}.gdt summary{cursor:pointer}
 .avgb .avgz{all:unset;cursor:pointer;color:inherit;text-decoration:underline dotted;text-underline-offset:2px}
 .avgb .avgz.on{font-weight:600;text-decoration:underline}
+.gtog{all:unset;cursor:pointer;font-size:.8rem;color:var(--mut);text-decoration:underline dotted}
+tr.svsub td{font-size:.85rem;padding-left:14px;background:transparent}
+tr.svsub td.svn a{color:inherit}

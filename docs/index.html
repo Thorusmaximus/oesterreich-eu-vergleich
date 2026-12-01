@@ -16,7 +16,7 @@
 <meta property="og:description" content="Was sich verändert hat. Mit Zahlen, nicht mit Meinungen. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=ca52c714">
+<link rel="stylesheet" href="style.css?v=27a2784a">
 </head>
 <body>
 <main>
@@ -295,13 +295,15 @@ else {
         var cell=function(r,s,n){ var cl = s>0?"good":s<0?"bad":"mid"; return '<td class="svc '+cl+'">'+(r==null?'–':'<b>Platz '+r+'</b> <small>von '+n+'</small>')+'</td>'; };
         var titel=["Stärken","Gegensätzlich: bei einem Land Stärke, beim anderen Schwäche","Schwächen"], last=-1, body="";
         rows.forEach(function(m){ var g=grp(m); if(g!==last){ last=g; body+='<tr class="svg'+g+'"><th colspan="3">'+titel[g]+' ('+rows.filter(function(x){return grp(x)===g;}).length+')</th></tr>'; }
-          body+='<tr><td class="svn"><a href="indikator.html?id='+encodeURIComponent(m.i.id)+'">'+m.i.name+'</a>'+(m.i.sub?' <small>(Ø aus '+m.i.sub+')</small>':'')+(m.i.mem&&m.i.mem.length>1?'<details class="gdt"><summary>Einzelwerte</summary>'+m.i.mem.map(function(x){ var q=rk(x,basis), w=rk(x,c); return '<div>'+x.name+': '+(q==null?'–':q)+' / '+(w==null?'–':w)+'</div>'; }).join('')+'</details>':'')+(m.i.ausgeblendet?' <small>(Daten bis '+periode(m.i.periode)+')</small>':'')+'</td>'+cell(m.ra,m.s[0],m.n)+cell(m.rc,m.s[1],m.n)+'</tr>'; });
+          body+='<tr><td class="svn"><a href="indikator.html?id='+encodeURIComponent(m.i.id)+'">'+m.i.name+'</a>'+(m.i.sub?' <small>(Ø aus '+m.i.sub+')</small>':'')+(m.i.mem&&m.i.mem.length>1?' <button type="button" class="gtog" data-g="'+m.i.grp+'" aria-expanded="false">Einzelwerte ▸</button>':'')+'</td>'+cell(m.ra,m.s[0],m.n)+cell(m.rc,m.s[1],m.n)+'</tr>';
+          if(m.i.mem && m.i.mem.length>1) m.i.mem.forEach(function(x){ var q=rk(x,basis), w=rk(x,c), n=x.anzahlLaender, k=n>20?5:n>15?4:3, sg=function(r){ return r==null?0:r<=k?1:r>=n-k+1?-1:0; };
+            body+='<tr class="svsub" data-g="'+m.i.grp+'" hidden><td class="svn"><a href="indikator.html?id='+encodeURIComponent(x.id)+'">'+x.name+'</a></td>'+cell(q,sg(q),n)+cell(w,sg(w),n)+'</tr>'; }); });
         svx.innerHTML = tog+saldo+'<table class="svt"><thead><tr><th></th><th>'+ländern[basis]+'</th><th>'+ländern[c]+'</th></tr></thead><tbody>'+body+'</tbody></table><p class="note">Gezeigt werden Kennzahlen mit Wertung, bei denen mindestens eines der beiden Länder eine Stärke oder Schwäche hat. Grün = Stärke, rot = Schwäche, grau = Mittelfeld. Hat ein Land keinen Platz, steht ein Strich.</p>';
         return;
       }
       svx.innerHTML = tog+saldo+'<div class="svdesk"><div class="sustg"><div><h3 class="good">Stärken ('+L.a.length+')</h3>'+lst(L.a,"good")+'</div><div><h3 class="bad">Schwächen ('+L.b.length+')</h3>'+lst(L.b,"bad")+'</div>'+(on2?'<div class="sdrit"><h3 class="svh">Ohne Wertung ('+on2+')'+infoIcon("Kennzahlen ohne Wertung: Ob ein hoher oder niedriger Platz gut ist, wird nicht bewertet. Rang 1 steht je nach Kennzahl für den höchsten oder den niedrigsten Wert. Es gelten dieselben Grenzen wie bei Stärken und Schwächen.")+'</h3><div class="ow"><h3>Ganz vorne ('+L.na.length+')</h3>'+lst(L.na,"")+'<h3>Ganz hinten ('+L.nb.length+')</h3>'+lst(L.nb,"")+'</div></div>':'')+'</div></div><p class="note">Hat ein Land bei einer Kennzahl keinen Platz, steht dort ein Strich.</p>';
     };
-    svx.addEventListener("click", function(e){ var b=e.target.closest(".svtog button"); if(!b) return; fokus = b.getAttribute("data-f")==="AT" ? "AT" : b.getAttribute("data-f")==="B" ? "B" : "X"; render(sel.value===basis ? "" : sel.value); });
+    svx.addEventListener("click", function(e){ var gt=e.target.closest(".gtog"); if(gt){ var auf=gt.getAttribute("aria-expanded")!=="true"; gt.setAttribute("aria-expanded",auf); gt.textContent=auf?"Einzelwerte ▾":"Einzelwerte ▸"; svx.querySelectorAll("tr.svsub").forEach(function(r){ if(r.getAttribute("data-g")===gt.getAttribute("data-g")) r.hidden=!auf; }); return; } var b=e.target.closest(".svtog button"); if(!b) return; fokus = b.getAttribute("data-f")==="AT" ? "AT" : b.getAttribute("data-f")==="B" ? "B" : "X"; render(sel.value===basis ? "" : sel.value); });
     box.querySelector("summary").addEventListener("click", function(e){ if(e.target.closest(".info")) e.preventDefault(); });
     var ap=document.getElementById("app"); ap.parentNode.insertBefore(box,ap);
     (function(){ // Durchschnittsranking: Ø Platz aller Länder über alle Kennzahlen mit Wertung (heute)
