@@ -42,15 +42,21 @@ const TAKT = {
 // takt: "monat", "quartal", "halbjahr" oder "jahr".  typ "niedrig": niedriger Wert ist besser.  typ "hoch": höherer Wert ist besser.
 // schwelle: feste Rückfallschwelle (in der Einheit der Kennzahl). Normalerweise gilt 3 % des EU-Durchschnitts (siehe SCHWELLE_ANTEIL), schwelleFix: true erzwingt die feste Schwelle.
 // Themengruppen der Startseite (Reihenfolge = Reihenfolge auf der Seite)
-const GRUPPEN = ["Preise und Kosten", "Wirtschaft und Arbeit", "Staatsfinanzen", "Sicherheit", "Gesellschaft", "Pensionen und Alter", "Energie und Klima"]; // Reihenfolge: zuerst die Gruppen, deren Zahlen sich am häufigsten ändern (monatlich, quartalsweise, jährlich)
+const GRUPPEN = ["Preise und Kosten", "Wirtschaft und Arbeit", "Staatsfinanzen", "Sicherheit", "Gesellschaft", "Pensionen und Alter", "Energie und Klima", "Infrastruktur"]; // Reihenfolge: zuerst die Gruppen, deren Zahlen sich am häufigsten ändern (monatlich, quartalsweise, jährlich)
 const GRUPPE_VON = {
   wachstum: 1, "wachstum-pro-kopf": 1, "wachstum-privat": 1, arbeitslosigkeit: 1, beschaeftigung: 1, insolvenzen: 1, insolvenzenEU: 1, einkommen: 1, durchschnittseinkommen: 1, kaufkraft: 1,
   teilzeit: 1, industrie: 1, unternehmen: 1,
   schulden: 2, defizit: 2, staatsquote: 2, abgabenquote: 2, vermoegenssteuern: 2, rating: 2,
   inflation: 0, benzin: 0, diesel: 0, lebenshaltung: 0, immobilien: 0, strompreis: 0, "strompreis-industrie": 0, heizoel: 0, gaspreis: 0,
+  investitionen: 7, breitband: 7, bahn: 7, oepnv: 7, autobahn: 7,
   bevoelkerung: 4, geburtenrate: 4, treibhausgase: 6, erneuerbare: 6, terror: 3, betrug: 3, diebstahl: 3, computerdelikte: 3, korruption: 3, bestechung: 3, geldwaesche: 3, aktionaersquote: 1, nettovermoegen: 1, nettovermoegenMedian: 1, vermoegenAlter: 1, eigentumsquote: 0, kapitalmarkt: 1, armut: 4, ausgrenzung: 4, wohnkosten: 0, mieten: 0, jugendarbeitslosigkeit: 1, neet: 1, forschung: 1, ausgabenBildung: 2, ausgabenGesundheit: 2, ausgabenVerteidigung: 2, ausgabenSoziales: 2, genderPayGap: 4, energieabhaengigkeit: 6, nettozuwanderung: 4, asyl: 4, asylOffen: 4, lebenszufriedenheit: 4, kapitalNichtBoerse: 1, kapitalGesamt: 1, religion: 4, durchschnittsalter: 5, lebenserwartung: 5, gesundeJahre: 5, abhaengigkeit: 5, pensionsantrittsalter: 5, marsh: 5, erwerbsdauer: 5, pensionsausgaben: 5, ersatzquote: 5, altersarmut: 5, beschaeftigung5564: 5, sicherheitsgefuehl: 3, toetung: 3, koerperverletzung: 3, sexualdelikte: 3, raub: 3, einbruch: 3, gefaengnis: 3, verurteilungen: 3 };
 // Kurze Erklärung je Kennzahl (wird auf der Detailseite gezeigt)
 const ERKLAERUNG = {
+  investitionen: "Wie viel der Staat (Bund, Länder, Gemeinden, Sozialversicherung) in einem Jahr in Bauten und Anlagen investiert, etwa Straßen, Schienen, Schulen, Spitäler und Netze, im Verhältnis zur Wirtschaftsleistung. 3 % heißt: Von je 100 Euro, die im Land erwirtschaftet werden, gehen 3 Euro in neue Anlagen des Staates. Nicht enthalten sind Instandhaltung und laufende Kosten.",
+  breitband: "Wie viele von 100 Unternehmen (ab 10 Beschäftigten) einen Festnetz-Internetanschluss mit mindestens 1 Gigabit pro Sekunde gebucht haben. Das zeigt, wie weit sehr schnelle Netze bei Betrieben ankommen.",
+  bahn: "Wie viele Kilometer jeder Einwohner im Schnitt pro Jahr mit der Bahn fährt (alle Fahrgäste im Land, geteilt durch die Einwohnerzahl). Ein Fahrgast, der 100 km fährt, zählt 100 Kilometer.",
+  oepnv: "Welcher Anteil der Personenkilometer im Inland (Pkw, Bus, Bahn) auf Bahn und Bus entfällt. 20 % heißt: Von 100 gefahrenen Personenkilometern entfallen 20 auf Bahn oder Bus und 80 auf das Auto.",
+  autobahn: "Wie viele Kilometer Autobahn es im Land je 100.000 Einwohner gibt. Die Zahl sagt nichts über Zustand und Auslastung.",
   arbeitslosigkeit: "Wie viele von 100 Menschen, die arbeiten könnten und wollen, keine Arbeit haben, obwohl sie aktiv suchen. Gezählt werden Beschäftigte und Arbeitssuchende zusammen. Die Zahl folgt der internationalen ILO-Definition und ist damit in allen EU-Ländern gleich berechnet. Deshalb weicht sie von der AMS-Arbeitslosenquote ab, die auch Menschen in Schulungen und andere Gruppen anders zählt.",
   inflation: "Wie viel mehr man heute für einen typischen Einkauf bezahlt als vor einem Jahr. Gemessen wird der Preisanstieg im Vergleich zum gleichen Monat des Vorjahres, über Lebensmittel, Wohnen, Verkehr und Dienstleistungen hinweg (harmonisierter Verbraucherpreisindex). 3 % bedeutet: Was letztes Jahr 100 Euro gekostet hat, kostet jetzt im Schnitt 103 Euro.",
   wachstum: "Um wie viel Prozent die gesamte Wirtschaft (alles, was im Land an Waren und Dienstleistungen hergestellt wird, das BIP) im Vergleich zum gleichen Quartal des Vorjahres gewachsen ist. Preissteigerungen sind herausgerechnet, es zählt also die echte Mehrleistung. Ein Minus bedeutet, dass die Wirtschaft schrumpft.",
@@ -408,6 +414,40 @@ const INDICATORS = [
     einheit: "Aktive Unternehmen je 1.000 Einwohner (Industrie, Bau und marktbestimmte Dienstleistungen, ohne Landwirtschaft und öffentlichen Sektor)", rangText: "Rang 1 = meiste Unternehmen je 1.000 Einwohner",
     hinweis: "Gezählt werden alle aktiven Unternehmen, auch Einzelunternehmen und Selbständige ohne Beschäftigte. In manchen Ländern ist Selbständigkeit häufiger, auch weil Beschäftigte dort als Selbständige arbeiten oder weil es wenige Angestelltenstellen gibt. Mehr Unternehmen heißt deshalb nicht immer mehr Wohlstand. Die Daten erscheinen mit etwa zwei Jahren Verzögerung.",
     mock: { base: 60, step: 7 } }
+  ,{ id: "investitionen", name: "Staatsinvestitionen", takt: "jahr", dataset: "gov_10a_main",
+    filter: "unit=PC_GDP&sector=S13&na_item=P51G", absolut: { hochrechnen: true }, // Bruttoanlageinvestitionen des Staates (Straßen, Schienen, Gebäude, Netze, Ausrüstung)
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "% des BIP", typ: "hoch", umstritten: true, schwelle: 0.2, schwelleFix: true,
+    einheit: "Bruttoanlageinvestitionen des Staates, % des BIP", rangText: "Rang 1 = höchste Staatsinvestitionen im Verhältnis zur Wirtschaftsleistung",
+    hinweis: "Gemessen wird, wie viel der Staat (Bund, Länder, Gemeinden und Sozialversicherung) in Anlagen wie Straßen, Schienen, Schulen und Netze investiert. Höhere Investitionen sind nicht automatisch besser: Entscheidend ist auch, wofür das Geld ausgegeben wird und wie viel schon gebaut wurde. Ausgegliederte Gesellschaften wie die ÖBB zählen teils nicht zum Staat, deshalb sind Vergleiche zwischen Ländern nur grob.",
+    mock: { base: 3, step: 0.2 } }
+  ,{ id: "breitband", name: "Gigabit-Anschluss in Unternehmen", takt: "jahr", dataset: "isoc_ci_it_en2",
+    filter: "size_emp=GE10&nace_r2=C10-S951_X_K&indic_is=E_ISPDF_GE1G&unit=PC_ENT",
+    maxAlter: 30, dez: 0, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 18, typ: "hoch", schwelle: 3, ausblenden2025: false,
+    einheit: "Unternehmen (ab 10 Beschäftigten), deren schnellster Festnetz-Anschluss mindestens 1 Gigabit pro Sekunde hat, in %", rangText: "Rang 1 = höchster Anteil an Unternehmen mit Gigabit-Anschluss",
+    hinweis: "Die Zahl misst den vertraglich gebuchten Anschluss der Unternehmen, nicht die Netzabdeckung im Land. Ein Unternehmen kann ein Gigabit-Netz vor der Tür haben und trotzdem einen langsameren Tarif buchen. Für Haushalte gibt es bei Eurostat keine aktuellen Vergleichsdaten.",
+    mock: { base: 20, step: 2 } }
+  ,{ id: "bahn", name: "Bahnfahrten pro Einwohner", takt: "jahr", dataset: "rail_pa_total",
+    filter: "unit=MIO_PKM", // Platzhalter (im Test); echte Berechnung: berechneProKopf()
+    proKopf: { zaehler: ["unit=MIO_PKM"], nenner: [ { dataset: "demo_gind", filter: "indic_de=AVG" }, { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ], faktor: 1e6, plausibel: [20, 4000], minLaender: 20 },
+    absolut: { art: "anzahl", einheit: "Mio. Personenkilometer", filter: "unit=MIO_PKM" },
+    maxAlter: 30, dez: 0, suffix: " km", diffEinheit: "km pro Einwohner", minLaender: 20, typ: "hoch", umstritten: true, schwelle: 100, schwelleFix: true, ausblenden2025: false,
+    einheit: "Personenkilometer auf der Schiene pro Einwohner und Jahr", rangText: "Rang 1 = meiste Bahnkilometer pro Einwohner",
+    hinweis: "Gezählt werden die Kilometer, die alle Fahrgäste im Land auf der Schiene zurücklegen (Fern-, Regional- und Nahverkehr). Große Länder mit weiten Strecken haben dabei Vorteile, die Zahl sagt nichts über Pünktlichkeit oder Qualität.",
+    mock: { base: 800, step: 70 } }
+  ,{ id: "oepnv", name: "Anteil öffentlicher Verkehr (Bahn und Bus)", takt: "jahr", dataset: "tran_hv_psmod",
+    filter: "unit=PC&vehicle=TRN_BUS_TOT_AVD",
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20, typ: "hoch", umstritten: true, schwelle: 1, schwelleFix: true, ausblenden2025: false,
+    einheit: "Anteil von Bahn und Bus am Personenverkehr (Pkw, Bus, Bahn), in % der Personenkilometer", rangText: "Rang 1 = höchster Anteil von Bahn und Bus",
+    hinweis: "Gezählt wird nur der motorisierte Inlandsverkehr mit Pkw, Bus und Bahn nach Personenkilometern. Fuß- und Radverkehr, Straßenbahn und U-Bahn sind nicht enthalten. Ein höherer Anteil ist nicht überall besser: In dünn besiedelten Ländern ist das Auto oft die einzige Möglichkeit.",
+    mock: { base: 20, step: 1.5 } }
+  ,{ id: "autobahn", name: "Autobahnen pro Einwohner", takt: "jahr", dataset: "road_if_motorwa",
+    filter: "tra_infr=MWAY&unit=KM", // Platzhalter (im Test); echte Berechnung: berechneProKopf()
+    proKopf: { zaehler: ["tra_infr=MWAY&unit=KM"], nenner: [ { dataset: "demo_gind", filter: "indic_de=AVG" }, { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ], faktor: 1e5, plausibel: [1, 1000], minLaender: 20 },
+    absolut: { art: "anzahl", einheit: "km", filter: "tra_infr=MWAY&unit=KM" },
+    maxAlter: 30, dez: 0, suffix: "", diffEinheit: "km je 100.000 Einwohner", minLaender: 20, typ: "neutral", schwelle: 2, schwelleFix: true, ausblenden2025: false,
+    einheit: "Autobahn-Kilometer je 100.000 Einwohner", rangText: "Rang 1 = meiste Autobahn-Kilometer je Einwohner (ohne Wertung, ob mehr oder weniger Autobahn besser ist)",
+    hinweis: "Länge der Autobahnen im Verhältnis zur Einwohnerzahl. Ob mehr Autobahn besser ist, hängt vom Land ab: Fläche, Gelände, Bevölkerungsdichte und Verkehrspolitik unterscheiden sich stark.",
+    mock: { base: 20, step: 3 } }
   ,{ id: "kapitalmarkt", name: "Börsenwert pro Einwohner", takt: "jahr", dataset: "nasa_10_f_bs",
     filter: "unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S11&na_item=F511", // Platzhalter (im Test); echte Berechnung: berechneProKopf()
     proKopf: { zaehler: ["unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S11&na_item=F511", "unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S12&na_item=F511"],
