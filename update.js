@@ -1020,7 +1020,7 @@ async function berechneVerhaeltnis(ind) {
 
 // Wert je Einwohner: Summe mehrerer Eurostat-Reihen (Millionen Euro) geteilt durch die durchschnittliche Bevölkerung des Jahres
 // Diagnose: welche Dimensionen und Codes hat ein Datensatz wirklich? (nur Log)
-async function diagnose(ds) {
+async function diagnoseDatensatz(ds) {
   try {
     const res = await fetch(`${BASE}${ds}?format=JSON&lang=EN&geo=AT&sinceTimePeriod=2020`);
     const txt = await res.text();
@@ -1035,7 +1035,7 @@ async function berechneProKopf(ind) {
     let letzter = null;
     for (const q of ind.proKopf.quellen) {
       try { return await berechneProKopf({ ...ind, dataset: q.dataset, proKopf: { ...ind.proKopf, quellen: null, zaehler: q.zaehler } }); }
-      catch (e) { letzter = e; console.error(`   (Quelle ${q.dataset}: ${e.message})`); if (ind.proKopf.diagnose && !TEST) await diagnose(q.dataset); }
+      catch (e) { letzter = e; console.error(`   (Quelle ${q.dataset}: ${e.message})`); if (ind.proKopf.diagnose && !TEST) await diagnoseDatensatz(q.dataset); }
     }
     throw letzter || new Error("Keine Quelle");
   }
