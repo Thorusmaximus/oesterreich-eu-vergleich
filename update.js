@@ -45,7 +45,7 @@ const TAKT = {
 const GRUPPEN = ["Preise und Kosten", "Wirtschaft und Arbeit", "Staatsfinanzen", "Sicherheit", "Gesellschaft", "Pensionen und Alter", "Energie und Klima"]; // Reihenfolge: zuerst die Gruppen, deren Zahlen sich am häufigsten ändern (monatlich, quartalsweise, jährlich)
 const GRUPPE_VON = {
   wachstum: 1, "wachstum-pro-kopf": 1, "wachstum-privat": 1, arbeitslosigkeit: 1, beschaeftigung: 1, insolvenzen: 1, insolvenzenEU: 1, einkommen: 1, durchschnittseinkommen: 1, kaufkraft: 1,
-  teilzeit: 1, industrie: 1,
+  teilzeit: 1, industrie: 1, unternehmen: 1,
   schulden: 2, defizit: 2, staatsquote: 2, abgabenquote: 2, vermoegenssteuern: 2, rating: 2,
   inflation: 0, benzin: 0, diesel: 0, lebenshaltung: 0, immobilien: 0, strompreis: 0, "strompreis-industrie": 0, heizoel: 0, gaspreis: 0,
   bevoelkerung: 4, geburtenrate: 4, treibhausgase: 6, erneuerbare: 6, terror: 3, betrug: 3, diebstahl: 3, computerdelikte: 3, korruption: 3, bestechung: 3, geldwaesche: 3, aktionaersquote: 1, nettovermoegen: 1, nettovermoegenMedian: 1, vermoegenAlter: 1, eigentumsquote: 0, kapitalmarkt: 1, armut: 4, ausgrenzung: 4, wohnkosten: 0, mieten: 0, jugendarbeitslosigkeit: 1, neet: 1, forschung: 1, ausgabenBildung: 2, ausgabenGesundheit: 2, ausgabenVerteidigung: 2, ausgabenSoziales: 2, genderPayGap: 4, energieabhaengigkeit: 6, nettozuwanderung: 4, asyl: 4, asylOffen: 4, lebenszufriedenheit: 4, kapitalNichtBoerse: 1, kapitalGesamt: 1, religion: 4, durchschnittsalter: 5, lebenserwartung: 5, gesundeJahre: 5, abhaengigkeit: 5, pensionsantrittsalter: 5, marsh: 5, erwerbsdauer: 5, pensionsausgaben: 5, ersatzquote: 5, altersarmut: 5, beschaeftigung5564: 5, sicherheitsgefuehl: 3, toetung: 3, koerperverletzung: 3, sexualdelikte: 3, raub: 3, einbruch: 3, gefaengnis: 3, verurteilungen: 3 };
@@ -78,6 +78,7 @@ const ERKLAERUNG = {
   einbruch: "Wie viele Einbrüche in Privatwohnungen die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Gezählt werden angezeigte Fälle.",
   kapitalmarkt: "Wie viel die börsennotierten Unternehmen eines Landes an der Börse zusammen wert sind (Börsenwert aller ihrer Aktien), geteilt durch die Zahl der Einwohner. Gezählt werden Unternehmen mit Sitz im Land, einschließlich Banken und Versicherungen. Die Zahl sagt nicht, wie viel davon den Einwohnern gehört, denn viele Aktien halten Anleger aus dem Ausland.",
   kapitalNichtBoerse: "Wie viel Unternehmen wert sind, die nicht an der Börse gehandelt werden (zum Beispiel Familienunternehmen, GmbHs und Firmen im Staatsbesitz), geteilt durch die Zahl der Einwohner. Weil diese Firmen keinen Börsenkurs haben, schätzen die Statistikämter den Wert nach eigenen Verfahren. Der Vergleich zwischen den Ländern ist deshalb weniger genau als beim Börsenwert.",
+  unternehmen: "Wie viele aktive Unternehmen es im Land je 1.000 Einwohner gibt, einschließlich Einzelunternehmen und Selbständigen ohne Beschäftigte (ohne Landwirtschaft). Ein höherer Wert gilt hier als besser, weil er für viel unternehmerische Aktivität steht. Er kann aber auch bedeuten, dass viele Menschen selbständig arbeiten, weil es wenige Angestelltenstellen gibt.",
   kapitalGesamt: "Der Wert aller Kapitalgesellschaften eines Landes, börsennotiert und nicht börsennotiert zusammen, geteilt durch die Zahl der Einwohner. Der nicht börsennotierte Teil beruht auf Schätzungen der Statistikämter und ist weniger genau als der Börsenwert.",
   armut: "Wie viele von 100 Menschen weniger als 60 % des mittleren Einkommens im eigenen Land zur Verfügung haben und deshalb als armutsgefährdet gelten (nach Sozialleistungen). Das misst vor allem Ungleichheit im Land, nicht den absoluten Lebensstandard: In einem reichen Land mit großen Einkommensunterschieden kann die Quote hoch sein.",
   ausgrenzung: "Wie viele von 100 Menschen von Armut oder sozialer Ausgrenzung bedroht sind. Dazu zählt, wer armutsgefährdet ist, wer sich grundlegende Dinge nicht leisten kann (zum Beispiel eine Woche Urlaub oder unerwartete Ausgaben) oder wer in einem Haushalt mit sehr wenig Erwerbsarbeit lebt. Die Zahl ist weiter gefasst als die Armutsgefährdung allein.",
@@ -395,6 +396,18 @@ const INDICATORS = [
     einheit: "Von der Polizei erfasste Einbrüche pro 100.000 Einwohner", rangText: "Rang 1 = wenigste Einbrüche pro Einwohner",
     hinweis: "Die Zahlen beruhen auf Polizeistatistiken. Wie Delikte gezählt und erfasst werden, unterscheidet sich zwischen den Ländern, ein hoher Wert kann auch an besserer Erfassung oder höherer Anzeigebereitschaft liegen.",
     typ: "niedrig", schwelle: 15, mock: { base: 100, step: 60 } }
+  ,{ id: "unternehmen", name: "Unternehmen pro 1.000 Einwohner", takt: "jahr", dataset: "bd_size",
+    filter: "indic_sb=V11910&nace_r2=B-S_X_K642&sizeclas=TOTAL&unit=NR", // Platzhalter (im Test); echte Berechnung: berechneProKopf()
+    proKopf: { quellen: [
+        { dataset: "bd_size", zaehler: ["indic_sb=V11910&nace_r2=B-S_X_K642&sizeclas=TOTAL&unit=NR"] },
+        { dataset: "urt_bd_size", zaehler: ["indic_sb=V11910&nace_r2=B-S_X_K642&sizeclas=TOTAL&unit=NR&terrtypo=TOTAL"] },
+        { dataset: "bd_9bd_sz_cl_r2", zaehler: ["indic_sb=V11910&nace_r2=B-S_X_K642&sizeclas=TOTAL&unit=NR"] },
+        { dataset: "bd_9bd_sz_cl_r2", zaehler: ["indic_sb=V11910&nace_r2=B-S_X_K642&sizeclas=TOTAL"] } ],
+      zaehler: [], nenner: [ { dataset: "demo_gind", filter: "indic_de=AVG" }, { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ], faktor: 1000, plausibel: [5, 400], minLaender: 18 },
+    maxAlter: 30, dez: 0, suffix: "", diffEinheit: "Unternehmen je 1.000 Einwohner", minLaender: 18, typ: "hoch", umstritten: true, schwelle: 2, ausblenden2025: false,
+    einheit: "Aktive Unternehmen je 1.000 Einwohner (Industrie, Bau und Dienstleistungen, ohne Landwirtschaft)", rangText: "Rang 1 = meiste Unternehmen je 1.000 Einwohner",
+    hinweis: "Gezählt werden alle aktiven Unternehmen, auch Einzelunternehmen und Selbständige ohne Beschäftigte. In manchen Ländern ist Selbständigkeit häufiger, auch weil Beschäftigte dort als Selbständige arbeiten oder weil es wenige Angestelltenstellen gibt. Mehr Unternehmen heißt deshalb nicht immer mehr Wohlstand. Die Daten erscheinen erst mit großer Verzögerung.",
+    mock: { base: 60, step: 7 } }
   ,{ id: "kapitalmarkt", name: "Börsenwert pro Einwohner", takt: "jahr", dataset: "nasa_10_f_bs",
     filter: "unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S11&na_item=F511", // Platzhalter (im Test); echte Berechnung: berechneProKopf()
     proKopf: { zaehler: ["unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S11&na_item=F511", "unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S12&na_item=F511"],
@@ -1007,6 +1020,14 @@ async function berechneVerhaeltnis(ind) {
 
 // Wert je Einwohner: Summe mehrerer Eurostat-Reihen (Millionen Euro) geteilt durch die durchschnittliche Bevölkerung des Jahres
 async function berechneProKopf(ind) {
+  if (ind.proKopf.quellen) { // mehrere mögliche Datensätze nacheinander probieren
+    let letzter = null;
+    for (const q of ind.proKopf.quellen) {
+      try { return await berechneProKopf({ ...ind, dataset: q.dataset, proKopf: { ...ind.proKopf, quellen: null, zaehler: q.zaehler } }); }
+      catch (e) { letzter = e; console.error(`   (Quelle ${q.dataset}: ${e.message})`); }
+    }
+    throw letzter || new Error("Keine Quelle");
+  }
   const p = ind.proKopf, seit = TAKT[ind.takt].seit;
   const hol = async (ds, f) => { const rs = await fetch(`${BASE}${ds}?format=JSON&lang=EN&${f}&sinceTimePeriod=${seit}`); if (!rs.ok) throw new Error(`${ds}: HTTP ${rs.status}`); return parse(await rs.json()); };
   const teile = []; for (const f of p.zaehler) teile.push(await hol(ind.dataset, f));
