@@ -16,7 +16,7 @@
 <meta property="og:description" content="Was sich verändert hat. Mit Zahlen, nicht mit Meinungen. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=3a303fe3">
+<link rel="stylesheet" href="style.css?v=cc62f248">
 </head>
 <body>
 <main>
@@ -117,7 +117,7 @@ else {
       + (function(){ if(i.id!=="pensionsantrittsalter") return ""; setzeEinheit(i); var at=(i.laender||[]).filter(function(q){return q.code==="AT";})[0]; return at && at.zus ? '<div class="note">Männer: <strong>'+window.f(i.oesterreich.wert)+'</strong> · '+at.zus+'</div>' : ""; })()
       + (i.art==="rating" ? '<div class="note">Durchschnitt: <strong>'+a.schnittText+'</strong> (S&amp;P, Moody\'s, Fitch)</div>' : '')
       + '<div class="note">Stand: '+(i.art==="rating" ? datum(i.stand) : periode(i.periode))+(i.veraltet ? ' (Aktualisierung fehlgeschlagen)' : '')+' '+amtsPille(i)+'</div>'
-      + (i.umfrage ? '<div class="note"><span class="umfr">Selbsteinschätzung</span></div>' : '')
+      + (i.umfrage ? '<div class="note"><span class="umfr">Umfragewerte</span></div>' : '')
       + (function(){ var ss=i.seitStart, gew=i.typ && i.typ!=="neutral" && !i.trendNeutral && i.art!=="rating";
           if(gew && ss && ss.urteil){ setzeEinheit(i); var rv1=(i.rangVergleich||[]).filter(function(v){ return v && v.regierung; })[0], rt1=rv1 ? rangTrend(a.rang,rv1.rang) : null; gemischt=!!rt1; return '<div class="trend '+urteilCls(ss.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,ss.urteil,ss.richtung)+'</span> Seit Amtsantritt: '+trendWort(ss.urteil)+' <span class="note">('+sgn(ss.veraenderung)+' '+DIFF+')</span>'+(rt1 ? ' <span class="'+urteilCls(rt1.u)+'"><span class="ar" aria-hidden="true">'+rt1.pfeil+'</span> '+(rt1.u==="unverändert" ? 'Platz unverändert' : 'Platz '+rv1.rang+' → '+a.rang)+'</span>' : '')+'</div>'; }
           return (a.urteil && !i.ohneTrend ? '<div class="trend '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,a.urteil,a.richtung)+'</span> Trend: '+trendWort(a.urteil)+' <span class="note">('+trendVergleich(i)+')</span></div>' : '') + (gew && !ss ? '<div class="note">Kein Vergleichswert zum Amtsantritt</div>' : ''); })()
@@ -507,7 +507,7 @@ else {
     var ERG=null;
     var einsetzen=function(){ if(!ERG) ERG=berechne(); [].slice.call(document.querySelectorAll("section.gruppe")).forEach(function(s){ if(s.querySelector(".gsieger")) return; var r=ERG[s.getAttribute("data-g")], h=s.querySelector("h2"); if(!r||!h) return;
         var info=infoIcon("Bester durchschnittlicher Platz in dieser Gruppe, gerechnet über die "+r.N+" Kennzahlen mit Wertung (zusammengelegte zählen als eine, nur Daten ab 2024). Jede Kennzahl zählt gleich viel, bei Gleichstand (auf eine Dezimale) sind alle Länder genannt. Plätze bei Kennzahlen mit weniger als 27 Ländern sind auf 27 Länder umgerechnet, Länder mit zu wenigen Werten sind nicht berücksichtigt. Eine niedrigere Zahl heißt: im Schnitt weiter vorne.");
-        h.insertAdjacentHTML("afterend",'<p class="gsieger">'+TR+' <span>Bester Ø-Platz: <b>'+r.top.join(", ")+'</b> ('+f1(r.best)+')'+(r.at!=null && !r.atWin ? ' · Österreich: <b>'+f1(r.at)+'</b>' : r.atWin ? ' · das ist Österreich' : '')+'</span>'+info+'</p>'); }); };
+        var bl=h.querySelector(".bil"); (bl||h).insertAdjacentHTML(bl?"beforebegin":"beforeend",'<span class="gsieger">'+TR+' <span>Bester Ø-Platz: <b>'+r.top.join(", ")+'</b> ('+f1(r.best)+')'+(r.at!=null && !r.atWin ? ' · Österreich: <b>'+f1(r.at)+'</b>' : r.atWin ? ' · das ist Österreich' : '')+'</span>'+info+'</span>'); }); };
     var ap3=document.getElementById("app"); if(ap3){ einsetzen(); new MutationObserver(einsetzen).observe(ap3,{childList:true,subtree:true}); window.GRUPPENSIEGER=function(){ if(!ERG) ERG=berechne(); return ERG; }; } })();
   // Kachel „Infrastruktur-Vorhaben“ (von Hand gepflegt, ohne EU-Vergleich) in der Gruppe Infrastruktur
   (function(){ var nurAT=D.indikatoren.filter(function(i){ return i.oesterreich && i.id!=="insolvenzen" && !(i.laender && i.laender.length); }).map(function(i){ return i.id; });
