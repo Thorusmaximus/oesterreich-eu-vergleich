@@ -16,7 +16,7 @@
 <meta property="og:description" content="Was sich verändert hat. Mit Zahlen, nicht mit Meinungen. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=b7011f31">
+<link rel="stylesheet" href="style.css?v=e63ae1c3">
 </head>
 <body>
 <main>
@@ -175,11 +175,47 @@ else {
     nd.appendChild(t2); sec.parentNode.insertBefore(nd, sec.nextSibling);
   })();
   (function(){
+    // Ähnliche Kennzahlen zählen in Stärken/Schwächen und Durchschnittsranking zusammen als eine (Mittel der Plätze)
+    var GR=[
+      {id:"kapital",name:"Kapitalmarkt und Unternehmenswert",ids:["kapitalmarkt","kapitalNichtBoerse","kapitalGesamt"]},
+      {id:"treibstoff",name:"Treibstoff- und Heizpreise",ids:["benzin","diesel","heizoel","gaspreis"]},
+      {id:"strom",name:"Strompreise",ids:["strompreis","strompreis-industrie"]},
+      {id:"einkommen",name:"Einkommen",ids:["einkommen","durchschnittseinkommen","kaufkraft"]},
+      {id:"armut",name:"Armut",ids:["armut","ausgrenzung","altersarmut"]},
+      {id:"vermoegen",name:"Nettovermögen",ids:["nettovermoegen","nettovermoegenMedian"]},
+      {id:"bip",name:"Wirtschaftswachstum (BIP)",ids:["wachstum","wachstum-pro-kopf"]},
+      {id:"sektoren",name:"Wachstum von Industrie und Privatwirtschaft",ids:["industrie","wachstum-privat"]}
+    ];
+    window.gruppeVon=function(id){ return GR.filter(function(g){ return g.ids.indexOf(id)>=0; })[0] || null; };
+    var mean=function(a){ return a.reduce(function(x,y){return x+y;},0)/a.length; };
+    window.gruppiere=function(list){
+      var out=[], done={};
+      list.forEach(function(i){
+        var g=window.gruppeVon(i.id); if(!g){ out.push(i); return; }
+        if(done[g.id]) return; done[g.id]=1;
+        var ok=list.filter(function(x){ return g.ids.indexOf(x.id)>=0 && x.typ && x.anzahlLaender && (x.laender||[]).length; });
+        if(!ok.length){ list.filter(function(x){ return g.ids.indexOf(x.id)>=0; }).forEach(function(x){ out.push(x); }); return; }
+        var gew=ok.filter(function(x){ return !(x.typ==="neutral" || x.trendNeutral || (!x.ausgeblendet && trendBilanzen(x).indexOf("neutral")>=0)); });
+        var neu=!gew.length, m=neu ? ok : gew, sicht=m.filter(function(x){ return !x.ausgeblendet; }); if(sicht.length) m=sicht;
+        var nb=Math.round(mean(m.map(function(x){ return x.anzahlLaender; })));
+        var p={id:m[0].id,name:g.name,sub:m.map(function(x){ return x.name; }).join(", "),grp:g.id,typ:neu?"neutral":m[0].typ,trendNeutral:false,ausgeblendet:m.every(function(x){ return x.ausgeblendet; }),periode:m[0].periode,anzahlLaender:nb,laender:[],oesterreich:null,seitStart:{n:nb},rangVergleich:null};
+        var cs={}, ens=function(c){ return cs[c.code]||(cs[c.code]={name:c.name,r:[],s:[]}); };
+        m.forEach(function(x){ x.laender.forEach(function(c){ var e=ens(c); if(c.rank!=null) e.r.push(c.rank/x.anzahlLaender); if(c.rankStart!=null && x.seitStart && x.seitStart.n) e.s.push(c.rankStart/x.seitStart.n); }); });
+        Object.keys(cs).forEach(function(k){ var c=cs[k]; if(!c.r.length) return; p.laender.push({code:k,name:c.name,rank:Math.max(1,Math.round(mean(c.r)*nb)),rankStart:c.s.length?Math.max(1,Math.round(mean(c.s)*nb)):null,value:null}); });
+        var at=p.laender.filter(function(c){ return c.code==="AT"; })[0]; if(at) p.oesterreich={rang:at.rank,urteil:null};
+        var va=[], vb=[]; m.forEach(function(x){ var v=(x.rangVergleich||[]).filter(function(q){ return q && q.regierung; })[0]; if(v && v.n && x.oesterreich && x.oesterreich.rang!=null){ vb.push(v.rang/v.n); va.push(x.oesterreich.rang/x.anzahlLaender); } });
+        if(va.length){ p.rangVergleich=[{regierung:true,rang:Math.round(mean(vb)*nb),n:nb}]; p.avgRang=Math.round(mean(va)*nb); }
+        out.push(p);
+      });
+      return out;
+    };
+  })();
+  (function(){
     // Stärken und Schwächen: Platz in den obersten bzw. untersten 5 (bis 20 Länder: 4, bis 15 Länder: 3)
     var st=[], sw=[], nst=[], nsw=[];
-    D.indikatoren.concat(versteckt).forEach(function(i){
+    gruppiere(D.indikatoren.concat(versteckt)).forEach(function(i){
       var o=i.oesterreich, n=i.anzahlLaender; if(!o || !n || o.rang==null || !i.typ) return;
-      var ohne = i.typ==="neutral" || i.trendNeutral || (!i.ausgeblendet && trendBilanzen(i).indexOf("neutral")>=0); // ohne Wertung; ausgeblendete gewertete Kennzahlen zählen mit
+      var ohne = i.grp ? i.typ==="neutral" : i.typ==="neutral" || i.trendNeutral || (!i.ausgeblendet && trendBilanzen(i).indexOf("neutral")>=0); // ohne Wertung; ausgeblendete gewertete Kennzahlen zählen mit
       var k = n>20 ? 5 : n>15 ? 4 : 3;
       if(o.rang<=k) (ohne?nst:st).push(i); else if(o.rang>=n-k+1) (ohne?nsw:sw).push(i);
     });
@@ -191,10 +227,10 @@ else {
     var byRel=function(a,b){ return rel(a)-rel(b) || a.name.localeCompare(b.name,"de"); };
     nst.sort(byRel); nsw.sort(function(a,b){ return byRel(b,a); });
     if(!st.length && !sw.length && !nst.length && !nsw.length) return;
-    var li=function(l,ton,neu){ return l.length ? '<ul>'+l.map(function(i){ return '<li><a href="indikator.html?id='+encodeURIComponent(i.id)+'"><span>'+i.name+(i.ausgeblendet?' <small>(Daten bis '+periode(i.periode)+')</small>':(neu?' <small>(ohne Wertung)</small>':''))+'</span><b class="'+(neu?'':ton)+'">Platz '+i.oesterreich.rang+' <small>von '+i.anzahlLaender+'</small></b></a></li>'; }).join('')+'</ul>' : '<p class="note">Keine.</p>'; };
+    var li=function(l,ton,neu){ return l.length ? '<ul>'+l.map(function(i){ return '<li><a href="indikator.html?id='+encodeURIComponent(i.id)+'"><span>'+i.name+(i.sub?' <small>(Ø aus '+i.sub+')</small>':'')+(i.ausgeblendet?' <small>(Daten bis '+periode(i.periode)+')</small>':(neu?' <small>(ohne Wertung)</small>':''))+'</span><b class="'+(neu?'':ton)+'">Platz '+i.oesterreich.rang+' <small>von '+i.anzahlLaender+'</small></b></a></li>'; }).join('')+'</ul>' : '<p class="note">Keine.</p>'; };
     var box=document.createElement("details"); box.className="sust";
     var SCALE='<svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg>';
-    box.innerHTML='<summary><span class="sk">'+SCALE+'</span><div class="stt"><h2 class="gh">Österreichs Stärken und Schwächen in der EU'+infoIcon("Gezeigt werden Kennzahlen mit Wertung, bei denen Österreich unter den obersten bzw. untersten Plätzen liegt: bei 21 bis 27 Ländern die ersten bzw. letzten fünf, bei 16 bis 20 Ländern vier, bei 15 oder weniger drei. Kennzahlen mit Wertung zählen auch dann, wenn es noch keine Daten ab 2025 gibt (Hinweis „Daten bis 2024“). Kennzahlen ohne Wertung stehen unter „Ohne Wertung“.")+'</h2><span class="sz"><span class="sn"><b class="good">'+st.length+'</b> Stärken</span><span class="sn"><b class="bad">'+sw.length+'</b> Schwächen</span>'+(nv?'<span class="sn"><b>'+nv+'</b> ohne Wertung</span>':'')+'</span><span class="svhint" role="button" tabindex="0">\u21c4 Mit einem EU-Land vergleichen</span></div><span class="auf" aria-hidden="true"></span></summary><div class="sustg"><div><h3 class="good">Stärken ('+st.length+')</h3>'+li(st,"good")+'</div><div><h3 class="bad">Schwächen ('+sw.length+')</h3>'+li(sw,"bad")+'</div>'
+    box.innerHTML='<summary><span class="sk">'+SCALE+'</span><div class="stt"><h2 class="gh">Österreichs Stärken und Schwächen in der EU'+infoIcon("Gezeigt werden Kennzahlen mit Wertung, bei denen Österreich unter den obersten bzw. untersten Plätzen liegt: bei 21 bis 27 Ländern die ersten bzw. letzten fünf, bei 16 bis 20 Ländern vier, bei 15 oder weniger drei. Kennzahlen mit Wertung zählen auch dann, wenn es noch keine Daten ab 2025 gibt (Hinweis „Daten bis 2024“). Ähnliche Kennzahlen (zum Beispiel Benzin-, Diesel- und Heizölpreise) zählen zusammen als eine, mit dem Mittel ihrer Plätze. Kennzahlen ohne Wertung stehen unter „Ohne Wertung“.")+'</h2><span class="sz"><span class="sn"><b class="good">'+st.length+'</b> Stärken</span><span class="sn"><b class="bad">'+sw.length+'</b> Schwächen</span>'+(nv?'<span class="sn"><b>'+nv+'</b> ohne Wertung</span>':'')+'</span><span class="svhint" role="button" tabindex="0">\u21c4 Mit einem EU-Land vergleichen</span></div><span class="auf" aria-hidden="true"></span></summary><div class="sustg"><div><h3 class="good">Stärken ('+st.length+')</h3>'+li(st,"good")+'</div><div><h3 class="bad">Schwächen ('+sw.length+')</h3>'+li(sw,"bad")+'</div>'
       + ((nv||nst.length||nsw.length) ? '<div class="sdrit"><h3 class="svh">Ohne Wertung ('+nv+')'+infoIcon("Kennzahlen ohne Wertung: Ob ein hoher oder niedriger Platz gut ist, wird nicht bewertet. Rang 1 steht je nach Kennzahl für den höchsten oder den niedrigsten Wert. Es gelten dieselben Grenzen wie bei Stärken und Schwächen.")+'</h3><div class="ow">'+(nst.length?'<h3>Ganz vorne ('+nst.length+')</h3>'+li(nst,"",1):'')+(nsw.length?'<h3>Ganz hinten ('+nsw.length+')</h3>'+li(nsw,"",1):'')+'</div></div>' : '')
       + '</div>';
     // Vergleich mit einem anderen EU-Land: dieselben Grenzen, nur Kennzahlen mit Wertung
@@ -214,10 +250,10 @@ else {
     var sortier=function(l,auf){ return l.sort(function(p,q){ var d=(p.r/p.n)-(q.r/q.n); return (auf?d:-d) || p.i.name.localeCompare(q.i.name,"de"); }); };
     var listen=function(code){
       var a=[], b2=[], na=[], nb=[];
-      D.indikatoren.concat(versteckt).forEach(function(i){
+      gruppiere(D.indikatoren.concat(versteckt)).forEach(function(i){
         if(!i.typ) return;
         var n=i.anzahlLaender, r=rk(i,code); if(!n || r==null) return;
-        var ohne = i.typ==="neutral" || i.trendNeutral || (!i.ausgeblendet && trendBilanzen(i).indexOf("neutral")>=0);
+        var ohne = i.grp ? i.typ==="neutral" : i.typ==="neutral" || i.trendNeutral || (!i.ausgeblendet && trendBilanzen(i).indexOf("neutral")>=0);
         var k = n>20 ? 5 : n>15 ? 4 : 3, e={i:i,r:r,n:n};
         if(r<=k) (ohne?na:a).push(e); else if(r>=n-k+1) (ohne?nb:b2).push(e);
       });
@@ -228,7 +264,7 @@ else {
       if(c) fokus="B";
       var fc = fokus==="AT" || fokus==="B" || !c ? basis : c, oc = !c ? null : (fokus==="AT" || fokus==="B") ? c : basis, on = oc ? ländern[oc] : "";
       var L=listen(fc), A=listen(basis), C=c ? listen(c) : null;
-      var lst=function(l,ton){ return l.length ? '<ul>'+l.map(function(e){ var o=oc?rk(e.i,oc):null; return '<li><a href="indikator.html?id='+encodeURIComponent(e.i.id)+'"><span>'+e.i.name+(e.i.ausgeblendet?' <small>(Daten bis '+periode(e.i.periode)+')</small>':'')+'</span><b class="'+ton+'">Platz '+e.r+' <small>von '+e.n+'</small> '+(oc?'<small class="oth">('+on+': '+(o==null?'–':'Platz '+o)+')</small>':'')+'</b></a></li>'; }).join('')+'</ul>' : '<p class="note">Keine.</p>'; };
+      var lst=function(l,ton){ return l.length ? '<ul>'+l.map(function(e){ var o=oc?rk(e.i,oc):null; return '<li><a href="indikator.html?id='+encodeURIComponent(e.i.id)+'"><span>'+e.i.name+(e.i.sub?' <small>(Ø aus '+e.i.sub+')</small>':'')+(e.i.ausgeblendet?' <small>(Daten bis '+periode(e.i.periode)+')</small>':'')+'</span><b class="'+ton+'">Platz '+e.r+' <small>von '+e.n+'</small> '+(oc?'<small class="oth">('+on+': '+(o==null?'–':'Platz '+o)+')</small>':'')+'</b></a></li>'; }).join('')+'</ul>' : '<p class="note">Keine.</p>'; };
       var sd=function(x,y){ var d=x-y; return (d>0?"+":d<0?"−":"±")+Math.abs(d); };
       var saldo='<p class="svs">'+(C?'<b>'+ländern[c]+':</b> '+C.a.length+' Stärken, '+C.b.length+' Schwächen, Saldo <b>'+sd(C.a.length,C.b.length)+'</b><span class="svsep">&nbsp;&nbsp;·&nbsp;&nbsp;</span><br class="svbr">':'')+'<b>'+ländern[basis]+':</b> '+A.a.length+' Stärken, '+A.b.length+' Schwächen, Saldo <b>'+sd(A.a.length,A.b.length)+'</b>'+infoIcon("Das Saldo ist die Zahl der Stärken minus die Zahl der Schwächen, nach denselben Grenzen und für dieselben Kennzahlen mit Wertung. Es ist eine reine Zählung ohne Gewichtung: Jede Kennzahl zählt gleich viel. Es berücksichtigt nur Plätze in der Spitze und am Ende, nicht das Mittelfeld. Fehlen einem Land Daten bei einzelnen Kennzahlen, hat es dort keine Möglichkeit auf eine Stärke oder Schwäche. Das Saldo sagt deshalb wenig darüber aus, welches Land insgesamt besser dasteht.")+'</p>';
       var tog='';
@@ -241,7 +277,7 @@ else {
         var cell=function(r,s,n){ var cl = s>0?"good":s<0?"bad":"mid"; return '<td class="svc '+cl+'">'+(r==null?'–':'<b>Platz '+r+'</b> <small>von '+n+'</small>')+'</td>'; };
         var titel=["Stärken","Gegensätzlich: bei einem Land Stärke, beim anderen Schwäche","Schwächen"], last=-1, body="";
         rows.forEach(function(m){ var g=grp(m); if(g!==last){ last=g; body+='<tr class="svg'+g+'"><th colspan="3">'+titel[g]+' ('+rows.filter(function(x){return grp(x)===g;}).length+')</th></tr>'; }
-          body+='<tr><td class="svn"><a href="indikator.html?id='+encodeURIComponent(m.i.id)+'">'+m.i.name+'</a>'+(m.i.ausgeblendet?' <small>(Daten bis '+periode(m.i.periode)+')</small>':'')+'</td>'+cell(m.ra,m.s[0],m.n)+cell(m.rc,m.s[1],m.n)+'</tr>'; });
+          body+='<tr><td class="svn"><a href="indikator.html?id='+encodeURIComponent(m.i.id)+'">'+m.i.name+'</a>'+(m.i.sub?' <small>(Ø aus '+m.i.sub+')</small>':'')+(m.i.ausgeblendet?' <small>(Daten bis '+periode(m.i.periode)+')</small>':'')+'</td>'+cell(m.ra,m.s[0],m.n)+cell(m.rc,m.s[1],m.n)+'</tr>'; });
         svx.innerHTML = tog+saldo+'<table class="svt"><thead><tr><th></th><th>'+ländern[basis]+'</th><th>'+ländern[c]+'</th></tr></thead><tbody>'+body+'</tbody></table><p class="note">Gezeigt werden Kennzahlen mit Wertung, bei denen mindestens eines der beiden Länder eine Stärke oder Schwäche hat. Grün = Stärke, rot = Schwäche, grau = Mittelfeld. Hat ein Land keinen Platz, steht ein Strich.</p>';
         return;
       }
@@ -252,15 +288,15 @@ else {
     var ap=document.getElementById("app"); ap.parentNode.insertBefore(box,ap);
     (function(){ // Durchschnittsranking: Ø Platz aller Länder über alle Kennzahlen mit Wertung (heute)
       var S={}, N=0;
-      D.indikatoren.forEach(function(i){ if(!i.typ || i.typ==="neutral" || i.trendNeutral || !i.anzahlLaender || !(i.laender||[]).length) return; N++;
+      gruppiere(D.indikatoren).forEach(function(i){ if(!i.typ || i.typ==="neutral" || i.trendNeutral || !i.anzahlLaender || !(i.laender||[]).length) return; N++;
         i.laender.forEach(function(c){ if(c.rank==null) return; var s=S[c.code] || (S[c.code]={name:c.name,sum:0,n:0}); s.sum+=c.rank/i.anzahlLaender; s.n++; }); });
-      var P={}; D.indikatoren.forEach(function(i){ if(!i.typ || i.typ==="neutral" || !i.anzahlLaender || !i.seitStart || !i.seitStart.n || !(i.laender||[]).length) return; // Veränderung seit Amtsantritt: nur Kennzahlen, für die es Plätze heute und beim Amtsantritt gibt
+      var P={}; gruppiere(D.indikatoren).forEach(function(i){ if(!i.typ || i.typ==="neutral" || !i.anzahlLaender || !i.seitStart || !i.seitStart.n || !(i.laender||[]).length) return; // Veränderung seit Amtsantritt: nur Kennzahlen, für die es Plätze heute und beim Amtsantritt gibt
         i.laender.forEach(function(c){ if(c.rank==null || c.rankStart==null) return; var q=P[c.code]||(P[c.code]={a:0,b:0,n:0}); q.a+=c.rank/i.anzahlLaender*27; q.b+=c.rankStart/i.seitStart.n*27; q.n++; }); });
       var L=Object.keys(S).map(function(k){ var s=S[k], q=P[k]; return {code:k,name:s.name,avg:s.sum/s.n*27,n:s.n,dl:(q && q.n>=10) ? (q.a-q.b)/q.n : null}; }).filter(function(x){ return x.n>=Math.max(10,N*0.6); }).sort(function(a,b){ return a.avg-b.avg; });
       if(L.length<10) return;
       var f=function(x){ return x.toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1}); };
       var dk=document.createElement("details"); dk.className="sust avgr"; dk.id="durchschnittsranking"; window.AVGPLATZ={platz:L.map(function(x){return x.code;}).indexOf("AT")+1, n:L.length, k:N};
-      dk.innerHTML='<summary><div class="stt"><h2 class="gh">Durchschnittsranking der EU-Länder'+infoIcon("Durchschnittlicher Platz über "+N+" Kennzahlen mit Wertung. Österreich liegt auf Platz "+(L.map(function(x){return x.code;}).indexOf("AT")+1)+" von "+L.length+" (Durchschnitt "+f(L.filter(function(x){return x.code==="AT";})[0].avg)+"). Für jedes Land wird der Mittelwert seiner Plätze bei allen Kennzahlen mit Wertung berechnet (aktuelle Werte). Jede Kennzahl zählt gleich viel, Plätze bei Kennzahlen mit weniger als 27 Ländern sind auf 27 Länder umgerechnet. Kennzahlen ohne Wertung und nur für Österreich vorhandene Kennzahlen zählen nicht mit. Hat ein Land bei einer Kennzahl keinen Wert, zählt diese Kennzahl für das Land nicht mit. Die Veränderung seit Amtsantritt vergleicht den durchschnittlichen Platz heute mit dem beim Amtsantritt, nur über Kennzahlen, für die es beides gibt. Eine kleinere Zahl heißt: weiter vorne, also besser. Eine niedrigere Zahl heißt: im Schnitt weiter vorne. Der Durchschnitt sagt nichts über die Wichtigkeit einzelner Kennzahlen und ist kein offizieller Index.")+'</h2><p class="avgs"><b>Österreich: Platz '+(L.map(function(x){return x.code;}).indexOf("AT")+1)+' von '+L.length+'</b><br><small>Gerechnet über alle '+N+' Kennzahlen mit Wertung, nur heutiger Stand.<br>Erster: '+L[0].name+' ('+f(L[0].avg)+') · Letzter: '+L[L.length-1].name+' ('+f(L[L.length-1].avg)+')</small></p><p class="note"><b>Hinweis:</b> Wenig aussagekräftig. Jede Kennzahl zählt gleich viel, egal wie wichtig sie ist. Mit einer anderen Gewichtung sähe die Reihenfolge anders aus.</p></div><span class="auf" aria-hidden="true"></span></summary>'
+      dk.innerHTML='<summary><div class="stt"><h2 class="gh">Durchschnittsranking der EU-Länder'+infoIcon("Durchschnittlicher Platz über "+N+" Kennzahlen mit Wertung. Österreich liegt auf Platz "+(L.map(function(x){return x.code;}).indexOf("AT")+1)+" von "+L.length+" (Durchschnitt "+f(L.filter(function(x){return x.code==="AT";})[0].avg)+"). Für jedes Land wird der Mittelwert seiner Plätze bei allen Kennzahlen mit Wertung berechnet (aktuelle Werte). Jede Kennzahl zählt gleich viel. Ähnliche Kennzahlen (zum Beispiel Benzin-, Diesel- und Heizölpreise) zählen zusammen als eine, mit dem Mittel ihrer Plätze. Plätze bei Kennzahlen mit weniger als 27 Ländern sind auf 27 Länder umgerechnet. Kennzahlen ohne Wertung und nur für Österreich vorhandene Kennzahlen zählen nicht mit. Hat ein Land bei einer Kennzahl keinen Wert, zählt diese Kennzahl für das Land nicht mit. Die Veränderung seit Amtsantritt vergleicht den durchschnittlichen Platz heute mit dem beim Amtsantritt, nur über Kennzahlen, für die es beides gibt. Eine kleinere Zahl heißt: weiter vorne, also besser. Eine niedrigere Zahl heißt: im Schnitt weiter vorne. Der Durchschnitt sagt nichts über die Wichtigkeit einzelner Kennzahlen und ist kein offizieller Index.")+'</h2><p class="avgs"><b>Österreich: Platz '+(L.map(function(x){return x.code;}).indexOf("AT")+1)+' von '+L.length+'</b><br><small>Gerechnet über alle '+N+' Kennzahlen mit Wertung, nur heutiger Stand.<br>Erster: '+L[0].name+' ('+f(L[0].avg)+') · Letzter: '+L[L.length-1].name+' ('+f(L[L.length-1].avg)+')</small></p><p class="note"><b>Hinweis:</b> Wenig aussagekräftig. Jede Kennzahl zählt gleich viel, egal wie wichtig sie ist. Mit einer anderen Gewichtung sähe die Reihenfolge anders aus.</p></div><span class="auf" aria-hidden="true"></span></summary>'
         +'<ol class="avgl">'+L.map(function(x,k){ return '<li class="klick'+(x.code==="AT"?' at':'')+'" data-code="'+x.code+'" role="button" tabindex="0" aria-expanded="false"><span class="p">'+(k+1)+'</span><span class="n">'+x.name+'</span><b>Ø '+f(x.avg)+'</b><small>'+x.n+' Kennzahlen · antippen für alle Plätze'+(x.dl!=null ? '<br>seit Österreichs Amtsantritt: <span class="'+(x.dl<=-0.05?'good':x.dl>=0.05?'bad':'')+'">'+(Math.abs(x.dl)<0.05 ? 'unverändert' : f(Math.abs(x.dl))+(x.dl<0?' besser':' schlechter'))+'</span>' : '')+'</small></li>'; }).join('')+'</ol>';
       var oeffne=function(li){
         var d=li.querySelector(".avgd"), auf=li.getAttribute("aria-expanded")!=="true";
@@ -270,9 +306,10 @@ else {
           rows.sort(function(p,q){ return p.rank/p.n - q.rank/q.n || p.i.name.localeCompare(q.i.name,"de"); });
           d=document.createElement("div"); d.className="avgd";
           var pv=function(e){ if(e.rs==null) return ''; var d=e.rs-e.rank; if(!d) return '<small class="pv">Platz unverändert</small>'; var w=Math.abs(d)+(Math.abs(d)===1?' Platz ':' Plätze ')+(d>0?(e.gew?'besser':'weiter vorn'):(e.gew?'schlechter':'weiter hinten')); return '<small class="pv'+(e.gew?(d>0?' good':' bad'):'')+'">'+w+'</small>'; };
-          var zeile=function(e){ return '<li><a href="indikator.html?id='+encodeURIComponent(e.i.id)+'"><span>'+e.i.name+' '+(e.wert?'<small>'+e.wert+'</small>':'')+'</span><b class="'+e.ton+'">Platz '+e.rank+' <small>von '+e.n+'</small>'+pv(e)+'</b></a></li>'; };
+          var zeile=function(e){ var g=e.gew && window.gruppeVon(e.i.id); return '<li><a href="indikator.html?id='+encodeURIComponent(e.i.id)+'"><span>'+e.i.name+' '+(e.wert?'<small>'+e.wert+'</small>':'')+(g?'<small class="gr">zählt mit anderen „'+g.name+'“-Kennzahlen als eine</small>':'')+'</span><b class="'+e.ton+'">Platz '+e.rank+' <small>von '+e.n+'</small>'+pv(e)+'</b></a></li>'; };
           var mit=rows.filter(function(e){return e.gew;}), ohne=rows.filter(function(e){return !e.gew && !e.alt;}), alte=rows.filter(function(e){return e.alt;});
-          d.innerHTML='<h4>Zählen im Durchschnitt ('+mit.length+')</h4><ul>'+mit.map(zeile).join('')+'</ul>'+(ohne.length?'<h4>Zum Vergleich, ohne Wertung ('+ohne.length+')</h4><ul>'+ohne.map(zeile).join('')+'</ul>':'')+(alte.length?'<h4>Noch keine Daten ab 2025, zählen nicht im Durchschnitt ('+alte.length+')</h4><ul>'+alte.map(zeile).join('')+'</ul>':'');
+          var zn={}; mit.forEach(function(e){ var g=window.gruppeVon(e.i.id); zn[g?g.id:e.i.id]=1; });
+          d.innerHTML='<h4>Zählen im Durchschnitt ('+Object.keys(zn).length+')</h4><ul>'+mit.map(zeile).join('')+'</ul>'+(ohne.length?'<h4>Zum Vergleich, ohne Wertung ('+ohne.length+')</h4><ul>'+ohne.map(zeile).join('')+'</ul>':'')+(alte.length?'<h4>Noch keine Daten ab 2025, zählen nicht im Durchschnitt ('+alte.length+')</h4><ul>'+alte.map(zeile).join('')+'</ul>':'');
           li.appendChild(d); }
         if(d) d.hidden=!auf; li.setAttribute("aria-expanded",auf);
       };
@@ -295,9 +332,9 @@ else {
     var TROPHY='<svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg>';
     var avgHtml = ""; (function(){ // Durchschnittlicher Platz Österreichs (Kennzahlen mit Wertung), auf 27 Länder umgerechnet
       var a=0, b=0, n=0;
-      D.indikatoren.forEach(function(i){ if(!i.typ || i.typ==="neutral" || !i.oesterreich || !i.anzahlLaender) return; var v=(i.rangVergleich||[]).filter(function(q){ return q && q.regierung; })[0]; if(!v || !v.n) return; a += i.oesterreich.rang/i.anzahlLaender; b += v.rang/v.n; n++; });
+      gruppiere(D.indikatoren).forEach(function(i){ if(!i.typ || i.typ==="neutral" || !i.oesterreich || !i.anzahlLaender) return; var v=(i.rangVergleich||[]).filter(function(q){ return q && q.regierung; })[0]; if(!v || !v.n) return; a += (i.avgRang!=null ? i.avgRang : i.oesterreich.rang)/i.anzahlLaender; b += v.rang/v.n; n++; });
       if(n<10) return; var f=function(x){ return (x/n*27).toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1}); };
-      avgHtml = '<span class="lg">Durchschnittlicher Platz</span><span class="kt">Ø Platz</span>: <b>'+f(b)+'</b> bei Amtsantritt, <b>'+f(a)+'</b> heute<br><small class="avgb">gerechnet über die '+n+' Kennzahlen mit Wertung, die es schon beim Amtsantritt gab</small>'+(window.AVGPLATZ ? '<a href="#durchschnittsranking" class="avglink">Österreichs Platz im Durchschnittsranking: <b>'+window.AVGPLATZ.platz+' von '+window.AVGPLATZ.n+'</b></a>' : '')+infoIcon("Mittelwert aller Plätze Österreichs bei den "+n+" Kennzahlen mit Wertung, für die es einen Platz bei Amtsantritt und heute gibt. Jede Kennzahl zählt gleich viel. Plätze bei Kennzahlen mit weniger als 27 Ländern sind auf 27 Länder umgerechnet. Hier zählen nur Kennzahlen, für die es auch einen Platz bei Amtsantritt gibt. Das Durchschnittsranking aller Länder nutzt dagegen alle Kennzahlen mit Wertung und nur den heutigen Stand, deshalb kann Österreichs Wert dort leicht abweichen. Eine niedrigere Zahl heißt: im Schnitt weiter vorne.");
+      avgHtml = '<span class="lg">Durchschnittlicher Platz</span><span class="kt">Ø Platz</span>: <b>'+f(b)+'</b> bei Amtsantritt, <b>'+f(a)+'</b> heute<br><small class="avgb">gerechnet über die '+n+' Kennzahlen mit Wertung, die es schon beim Amtsantritt gab</small>'+(window.AVGPLATZ ? '<a href="#durchschnittsranking" class="avglink">Österreichs Platz im Durchschnittsranking: <b>'+window.AVGPLATZ.platz+' von '+window.AVGPLATZ.n+'</b></a>' : '')+infoIcon("Mittelwert aller Plätze Österreichs bei den "+n+" Kennzahlen mit Wertung, für die es einen Platz bei Amtsantritt und heute gibt. Jede Kennzahl zählt gleich viel, ähnliche Kennzahlen zählen zusammen als eine. Plätze bei Kennzahlen mit weniger als 27 Ländern sind auf 27 Länder umgerechnet. Hier zählen nur Kennzahlen, für die es auch einen Platz bei Amtsantritt gibt. Das Durchschnittsranking aller Länder nutzt dagegen alle Kennzahlen mit Wertung und nur den heutigen Stand, deshalb kann Österreichs Wert dort leicht abweichen. Eine niedrigere Zahl heißt: im Schnitt weiter vorne.");
     })();
     var big = function(k, txt, src){ var v=src[k]; return '<button type="button" class="zb hb '+k+'" data-fz="'+k+'" aria-pressed="false"><b>'+v+'</b><span>'+txt+'</span></button>'; };
     el.innerHTML = '<div class="hk">Werte seit Amtsantritt'+infoIcon("Gezählt wird jede Kennzahl einzeln, bei zusammengeführten Fenstern jede Variante. Die Zahlen zeigen, wie sich Österreich seit dem Amtsantritt verändert hat, nicht, warum. Verglichen wird der Wert beim Amtsantritt (März 2025) mit dem aktuellen Wert, bei Monatswerten jeweils als Durchschnitt der letzten drei Monate, bei Jahreswerten das jeweilige Jahr. Bei Kennzahlen mit Wertung zählt „unverändert“, wenn die Änderung unter einer kleinen Schwelle liegt. Jede Kennzahl zählt gleich viel, eine Gewichtung fehlt: Ein kleiner Wert und ein großer zählen gleich, deshalb sagt die Zählung wenig darüber, ob die Gesamtlage besser oder schlechter geworden ist. „Ohne Wertung“ sind Kennzahlen, bei denen nicht bewertet wird, ob ein höherer oder niedrigerer Wert besser ist, und solche, für die es keinen Wert zum Amtsantritt gibt. Ein Tipp auf eine Zahl zeigt nur die passenden Fenster, ein zweiter Tipp hebt den Filter wieder auf.")+'</div>'
