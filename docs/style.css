@@ -556,3 +556,5 @@ tr.svsub td.svn a{color:inherit}
 .gsieger b{color:var(--ink)}
 .gsieger .ic{color:#d4a017;flex:none}
 .gsieger .ic{width:15px;height:15px}
+
+.tsieger{display:flex;align-items:center;gap:.3em;margin:2px 0 4px;font-size:.74rem;color:var(--mut)}.tsieger .ic{width:14px;height:14px;flex:none;color:#d4a017}
