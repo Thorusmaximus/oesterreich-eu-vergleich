@@ -523,3 +523,9 @@ h1 a.home{color:inherit;text-decoration:none}
 .svt tr.svg0 th{color:var(--good)}.svt tr.svg2 th{color:var(--bad)}.svt tr.svg1 th{color:var(--mut)}
 @media (max-width:480px){.svt{font-size:.82rem}.svt td.svc small{display:block}.svt thead th{padding:6px 4px}.svt tbody td{padding:6px 4px}}
 .sustg small.gr,.avgd small.gr{display:block}
+.avgd li.gd details>summary{display:flex;justify-content:space-between;gap:8px;padding:6px 0;cursor:pointer;font-size:.9rem;list-style:none}
+.avgd li.gd details>summary::-webkit-details-marker{display:none}
+.avgd li.gd details>summary::before{content:"▸";margin-right:6px;color:var(--mut)}
+.avgd li.gd details[open]>summary::before{content:"▾"}
+.avgd li.gd details>summary>span{flex:1}.avgd li.gd small{font-weight:400;color:var(--mut)}
+.avgd li.gd details>ul{margin:0 0 6px 14px;padding:0 0 0 8px;border-left:2px solid var(--line)}

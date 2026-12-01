@@ -16,7 +16,7 @@
 <meta property="og:description" content="Was sich verändert hat. Mit Zahlen, nicht mit Meinungen. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=e63ae1c3">
+<link rel="stylesheet" href="style.css?v=faa610e4">
 </head>
 <body>
 <main>
@@ -306,10 +306,16 @@ else {
           rows.sort(function(p,q){ return p.rank/p.n - q.rank/q.n || p.i.name.localeCompare(q.i.name,"de"); });
           d=document.createElement("div"); d.className="avgd";
           var pv=function(e){ if(e.rs==null) return ''; var d=e.rs-e.rank; if(!d) return '<small class="pv">Platz unverändert</small>'; var w=Math.abs(d)+(Math.abs(d)===1?' Platz ':' Plätze ')+(d>0?(e.gew?'besser':'weiter vorn'):(e.gew?'schlechter':'weiter hinten')); return '<small class="pv'+(e.gew?(d>0?' good':' bad'):'')+'">'+w+'</small>'; };
-          var zeile=function(e){ var g=e.gew && window.gruppeVon(e.i.id); return '<li><a href="indikator.html?id='+encodeURIComponent(e.i.id)+'"><span>'+e.i.name+' '+(e.wert?'<small>'+e.wert+'</small>':'')+(g?'<small class="gr">zählt mit anderen „'+g.name+'“-Kennzahlen als eine</small>':'')+'</span><b class="'+e.ton+'">Platz '+e.rank+' <small>von '+e.n+'</small>'+pv(e)+'</b></a></li>'; };
+          var zeile=function(e){ var g=null; return '<li><a href="indikator.html?id='+encodeURIComponent(e.i.id)+'"><span>'+e.i.name+' '+(e.wert?'<small>'+e.wert+'</small>':'')+'</span><b class="'+e.ton+'">Platz '+e.rank+' <small>von '+e.n+'</small>'+pv(e)+'</b></a></li>'; };
           var mit=rows.filter(function(e){return e.gew;}), ohne=rows.filter(function(e){return !e.gew && !e.alt;}), alte=rows.filter(function(e){return e.alt;});
-          var zn={}; mit.forEach(function(e){ var g=window.gruppeVon(e.i.id); zn[g?g.id:e.i.id]=1; });
-          d.innerHTML='<h4>Zählen im Durchschnitt ('+Object.keys(zn).length+')</h4><ul>'+mit.map(zeile).join('')+'</ul>'+(ohne.length?'<h4>Zum Vergleich, ohne Wertung ('+ohne.length+')</h4><ul>'+ohne.map(zeile).join('')+'</ul>':'')+(alte.length?'<h4>Noch keine Daten ab 2025, zählen nicht im Durchschnitt ('+alte.length+')</h4><ul>'+alte.map(zeile).join('')+'</ul>':'');
+          var ent=[], gm={}; mit.forEach(function(e){ var g=window.gruppeVon(e.i.id); if(!g){ ent.push({rel:e.rank/e.n,html:zeile(e)}); return; } (gm[g.id]=gm[g.id]||{g:g,m:[]}).m.push(e); });
+          Object.keys(gm).forEach(function(k){ var G=gm[k], m=G.m, mean=function(a){ return a.reduce(function(x,y){return x+y;},0)/a.length; };
+            if(m.length===1){ ent.push({rel:m[0].rank/m[0].n,html:zeile(m[0])}); return; }
+            var nb=Math.round(mean(m.map(function(e){return e.n;}))), rel=mean(m.map(function(e){return e.rank/e.n;})), r=Math.max(1,Math.round(rel*nb)), rs=m.filter(function(e){return e.rs!=null;}), ton=r<=5?"good":r>nb-5?"bad":"";
+            var pvg=''; if(rs.length===m.length){ var rsr=Math.max(1,Math.round(mean(rs.map(function(e){return e.rs/e.n;}))*nb)), dd=rsr-r; pvg = !dd ? '<small class="pv">Platz unverändert</small>' : '<small class="pv '+(dd>0?'good':'bad')+'">'+Math.abs(dd)+(Math.abs(dd)===1?' Platz ':' Plätze ')+(dd>0?'besser':'schlechter')+'</small>'; }
+            ent.push({rel:rel,html:'<li class="gd"><details><summary><span>'+G.g.name+' <small>Ø aus '+m.length+' Kennzahlen, antippen für Einzelwerte</small></span><b class="'+ton+'">Platz '+r+' <small>von '+nb+'</small>'+pvg+'</b></summary><ul>'+m.map(zeile).join('')+'</ul></details></li>'}); });
+          ent.sort(function(p,q){ return p.rel-q.rel; });
+          d.innerHTML='<h4>Zählen im Durchschnitt ('+ent.length+')</h4><ul>'+ent.map(function(x){return x.html;}).join('')+'</ul>'+(ohne.length?'<h4>Zum Vergleich, ohne Wertung ('+ohne.length+')</h4><ul>'+ohne.map(zeile).join('')+'</ul>':'')+(alte.length?'<h4>Noch keine Daten ab 2025, zählen nicht im Durchschnitt ('+alte.length+')</h4><ul>'+alte.map(zeile).join('')+'</ul>':'');
           li.appendChild(d); }
         if(d) d.hidden=!auf; li.setAttribute("aria-expanded",auf);
       };
