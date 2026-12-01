@@ -160,12 +160,14 @@ function detailAnteile(i){
 function detailProfil(i){
   var h = banner(), e=function(v){return Math.round(v).toLocaleString("de-AT")+" €";};
   h += '<div class="card"><h2>'+i.name+infoIcon(i.erklaerung)+'</h2>'+(i.veraltet ? '<p class="warn">Aktualisierung fehlgeschlagen ('+i.fehler+'). Es werden die letzten Daten gezeigt.</p>' : '')+'<p class="note">'+i.einheit+' ('+i.periode+').</p></div>';
+  h += '<div class="card"><p class="note">Verglichen wird Österreich mit dem <b>Euroraum</b> (Länder mit Euro als Währung), nicht mit dem EU-Durchschnitt.</p></div>';
   [["median","Median (der typische Haushalt)"],["mittel","Durchschnitt (verzerrt durch sehr reiche Haushalte)"]].forEach(function(m){
     var mx=Math.max.apply(null,i.gruppen.map(function(g){return Math.max(g.at[m[0]],g.ea[m[0]]);}));
-    h += '<div class="card"><h2>'+m[1]+'</h2>'+i.gruppen.map(function(g){
+    var bar=function(v,c){return '<div style="height:5px;background:var(--line);border-radius:3px;margin-top:3px"><div style="height:5px;width:'+Math.max(1,v/mx*100)+'%;background:'+c+';opacity:.8;border-radius:3px"></div></div>';};
+    h += '<div class="card"><h2>'+m[1]+'</h2><table style="width:100%;border-collapse:collapse;font-size:.95em"><thead><tr><th style="text-align:left;padding:4px 0">Alter</th><th style="text-align:right;padding:4px 6px">Österreich</th><th style="text-align:right;padding:4px 0">Euroraum</th></tr></thead><tbody>'+i.gruppen.map(function(g){
       var a=g.at[m[0]], z=g.ea[m[0]];
-      return '<div class="v">'+g.name+': <b>'+e(a)+'</b> <small>(Euroraum '+e(z)+')</small></div><div style="height:8px;background:var(--line);border-radius:4px;margin:2px 0 10px"><div style="height:8px;width:'+Math.max(1,a/mx*100)+'%;background:var(--mut);opacity:.75;border-radius:4px"></div></div>';
-    }).join('')+'</div>';
+      return '<tr style="border-top:1px solid var(--line)"><td style="padding:8px 0;vertical-align:top">'+g.name+'</td><td style="text-align:right;padding:8px 6px;vertical-align:top"><b>'+e(a)+'</b>'+bar(a,"var(--at)")+'</td><td style="text-align:right;padding:8px 0;vertical-align:top">'+e(z)+bar(z,"var(--mut)")+'</td></tr>';
+    }).join('')+'</tbody></table></div>';
   });
   h += '<div class="card"><p class="note">'+i.hinweisDaten+'</p></div><p class="note">Stand der Eingabe: '+datum(i.stand)+'. Kein EU-Vergleich.</p>';
   app.innerHTML = h;
