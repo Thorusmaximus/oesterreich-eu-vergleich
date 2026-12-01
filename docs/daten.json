@@ -41769,7 +41769,7 @@
    "datensatz": null,
    "zusatz": null,
    "takt": "jahr",
-   "einheit": "Anschläge (vollendet, gescheitert und vereitelt) pro 10 Mio. Einwohner, laut Europol",
+   "einheit": "Gemeldete Fälle (vollendete, gescheiterte und vereitelte Anschläge) pro 10 Mio. Einwohner, laut Europol",
    "rangText": "Rang 1 = niedrigste Quote",
    "periode": "2025",
    "vorherPeriode": "2024",
@@ -41801,7 +41801,7 @@
     "wertJetzt": 17.007,
     "wertVorher": 17.007,
     "rankStart": 1,
-    "zus": "1 Anschlag"
+    "zus": "1 gemeldet (auch vereitelte)"
    },
    "schlechteste": {
     "code": "CY",
@@ -41813,7 +41813,7 @@
     "wertJetzt": 0,
     "wertVorher": 0,
     "rankStart": 15,
-    "zus": "0 Anschläge"
+    "zus": "0 gemeldet (auch vereitelte)"
    },
    "rangVerlauf": [
     {
@@ -41852,7 +41852,7 @@
      "wertJetzt": 17.007,
      "wertVorher": 17.007,
      "rankStart": 1,
-     "zus": "1 Anschlag"
+     "zus": "1 gemeldet (auch vereitelte)"
     },
     {
      "code": "AT",
@@ -41864,7 +41864,7 @@
      "wertJetzt": 7.595,
      "wertVorher": 3.255,
      "rankStart": 4,
-     "zus": "7 Anschläge"
+     "zus": "7 gemeldet (auch vereitelte)"
     },
     {
      "code": "IE",
@@ -41876,7 +41876,7 @@
      "wertJetzt": 3.629,
      "wertVorher": 1.815,
      "rankStart": 8,
-     "zus": "2 Anschläge"
+     "zus": "2 gemeldet (auch vereitelte)"
     },
     {
      "code": "FR",
@@ -41888,7 +41888,7 @@
      "wertJetzt": 2.026,
      "wertVorher": 2.026,
      "rankStart": 7,
-     "zus": "14 Anschläge"
+     "zus": "14 gemeldet (auch vereitelte)"
     },
     {
      "code": "EL",
@@ -41900,7 +41900,7 @@
      "wertJetzt": 1.929,
      "wertVorher": 2.894,
      "rankStart": 6,
-     "zus": "2 Anschläge"
+     "zus": "2 gemeldet (auch vereitelte)"
     },
     {
      "code": "IT",
@@ -41912,7 +41912,7 @@
      "wertJetzt": 1.866,
      "wertVorher": 3.393,
      "rankStart": 3,
-     "zus": "11 Anschläge"
+     "zus": "11 gemeldet (auch vereitelte)"
     },
     {
      "code": "BE",
@@ -41924,7 +41924,7 @@
      "wertJetzt": 1.673,
      "wertVorher": 0.836,
      "rankStart": 11,
-     "zus": "2 Anschläge"
+     "zus": "2 gemeldet (auch vereitelte)"
     },
     {
      "code": "NL",
@@ -41936,7 +41936,7 @@
      "wertJetzt": 0.552,
      "wertVorher": 0.552,
      "rankStart": 13,
-     "zus": "1 Anschlag"
+     "zus": "1 gemeldet (auch vereitelte)"
     },
     {
      "code": "DE",
@@ -41948,7 +41948,7 @@
      "wertJetzt": 0.479,
      "wertVorher": 0.719,
      "rankStart": 12,
-     "zus": "4 Anschläge"
+     "zus": "4 gemeldet (auch vereitelte)"
     },
     {
      "code": "ES",
@@ -41960,7 +41960,7 @@
      "wertJetzt": 0.202,
      "wertVorher": 0.202,
      "rankStart": 14,
-     "zus": "1 Anschlag"
+     "zus": "1 gemeldet (auch vereitelte)"
     },
     {
      "code": "BG",
@@ -41972,7 +41972,7 @@
      "wertJetzt": 0,
      "wertVorher": 0,
      "rankStart": 15,
-     "zus": "0 Anschläge"
+     "zus": "0 gemeldet (auch vereitelte)"
     },
     {
      "code": "DK",
@@ -41984,7 +41984,7 @@
      "wertJetzt": 0,
      "wertVorher": 3.319,
      "rankStart": 4,
-     "zus": "0 Anschläge"
+     "zus": "0 gemeldet (auch vereitelte)"
     },
     {
      "code": "EE",
@@ -41996,7 +41996,7 @@
      "wertJetzt": 0,
      "wertVorher": 0,
      "rankStart": 15,
-     "zus": "0 Anschläge"
+     "zus": "0 gemeldet (auch vereitelte)"
     },
     {
      "code": "FI",
@@ -42008,7 +42008,7 @@
      "wertJetzt": 0,
      "wertVorher": 0,
      "rankStart": 15,
-     "zus": "0 Anschläge"
+     "zus": "0 gemeldet (auch vereitelte)"
     },
     {
      "code": "HR",
@@ -42020,7 +42020,7 @@
      "wertJetzt": 0,
      "wertVorher": 0,
      "rankStart": 15,
-     "zus": "0 Anschläge"
+     "zus": "0 gemeldet (auch vereitelte)"
     },
     {
      "code": "LV",
@@ -42032,7 +42032,7 @@
      "wertJetzt": 0,
      "wertVorher": 0,
      "rankStart": 15,
-     "zus": "0 Anschläge"
+     "zus": "0 gemeldet (auch vereitelte)"
     },
     {
      "code": "LT",
@@ -42044,7 +42044,7 @@
      "wertJetzt": 0,
      "wertVorher": 6.925,
      "rankStart": 2,
-     "zus": "0 Anschläge"
+     "zus": "0 gemeldet (auch vereitelte)"
     },
     {
      "code": "LU",
@@ -42056,7 +42056,7 @@
      "wertJetzt": 0,
      "wertVorher": 0,
      "rankStart": 15,
-     "zus": "0 Anschläge"
+     "zus": "0 gemeldet (auch vereitelte)"
     },
     {
      "code": "PL",
@@ -42068,7 +42068,7 @@
      "wertJetzt": 0,
      "wertVorher": 0,
      "rankStart": 15,
-     "zus": "0 Anschläge"
+     "zus": "0 gemeldet (auch vereitelte)"
     },
     {
      "code": "PT",
@@ -42080,7 +42080,7 @@
      "wertJetzt": 0,
      "wertVorher": 0,
      "rankStart": 15,
-     "zus": "0 Anschläge"
+     "zus": "0 gemeldet (auch vereitelte)"
     },
     {
      "code": "RO",
@@ -42092,7 +42092,7 @@
      "wertJetzt": 0,
      "wertVorher": 0,
      "rankStart": 15,
-     "zus": "0 Anschläge"
+     "zus": "0 gemeldet (auch vereitelte)"
     },
     {
      "code": "SE",
@@ -42104,7 +42104,7 @@
      "wertJetzt": 0,
      "wertVorher": 0,
      "rankStart": 15,
-     "zus": "0 Anschläge"
+     "zus": "0 gemeldet (auch vereitelte)"
     },
     {
      "code": "SK",
@@ -42116,7 +42116,7 @@
      "wertJetzt": 0,
      "wertVorher": 1.849,
      "rankStart": 8,
-     "zus": "0 Anschläge"
+     "zus": "0 gemeldet (auch vereitelte)"
     },
     {
      "code": "SI",
@@ -42128,7 +42128,7 @@
      "wertJetzt": 0,
      "wertVorher": 0,
      "rankStart": 15,
-     "zus": "0 Anschläge"
+     "zus": "0 gemeldet (auch vereitelte)"
     },
     {
      "code": "CZ",
@@ -42140,7 +42140,7 @@
      "wertJetzt": 0,
      "wertVorher": 1.832,
      "rankStart": 8,
-     "zus": "0 Anschläge"
+     "zus": "0 gemeldet (auch vereitelte)"
     },
     {
      "code": "HU",
@@ -42152,7 +42152,7 @@
      "wertJetzt": 0,
      "wertVorher": 0,
      "rankStart": 15,
-     "zus": "0 Anschläge"
+     "zus": "0 gemeldet (auch vereitelte)"
     },
     {
      "code": "CY",
@@ -42164,7 +42164,7 @@
      "wertJetzt": 0,
      "wertVorher": 0,
      "rankStart": 15,
-     "zus": "0 Anschläge"
+     "zus": "0 gemeldet (auch vereitelte)"
     }
    ],
    "schweiz": null,
