@@ -14406,7 +14406,7 @@
    "dez": 0,
    "suffix": "",
    "diffEinheit": "Indexpunkte",
-   "hinweis": "Zählweise und Insolvenzrecht unterscheiden sich je Land, deshalb vergleicht dieser Index nur die Entwicklung gegenüber dem jeweils eigenen Land im Jahr 2021. 2021 war wegen Corona-Hilfen und Aussetzungen ein ungewöhnlich insolvenzarmes Jahr, der Anstieg danach ist daher teils ein Aufholeffekt.",
+   "hinweis": "Zählweise und Insolvenzrecht unterscheiden sich je Land, deshalb vergleicht dieser Index nur die Entwicklung gegenüber dem jeweils eigenen Land im Jahr 2015. Die Hilfen und Aussetzungen in der Corona-Zeit haben die Zahlen 2020 bis 2022 gedrückt, der Anstieg danach ist daher teils ein Aufholeffekt.",
    "umfrage": null,
    "umstritten": true,
    "trendNeutral": false,
@@ -14415,8 +14415,8 @@
    "datensatz": "sts_rb_q",
    "zusatz": null,
    "takt": "quartal",
-   "einheit": "Index der Insolvenzanmeldungen, 2021 = 100",
-   "rangText": "Rang 1 = niedrigster Index (geringster Anstieg der Insolvenzen seit 2021)",
+   "einheit": "Index der Insolvenzanmeldungen, 2015 = 100",
+   "rangText": "Rang 1 = niedrigster Index (geringster Anstieg der Insolvenzen seit 2015)",
    "periode": "2026-Q3",
    "vorherPeriode": "2026-Q2",
    "anzahlLaender": 25,
@@ -14962,7 +14962,7 @@
     }
    ],
    "geaendert": "2026-11-24",
-   "erklaerung": "Wie stark sich die Zahl der Unternehmensinsolvenzen seit 2021 verändert hat (Index, 2021 = 100). Bei 200 gibt es doppelt so viele Insolvenzen wie 2021. Der Index zeigt nur die Entwicklung, keine absoluten Zahlen, denn die sind wegen unterschiedlicher Insolvenzrechte nicht vergleichbar. 2021 war wegen der Corona-Hilfen ein ungewöhnlich insolvenzarmes Jahr.",
+   "erklaerung": "Wie stark sich die Zahl der Unternehmensinsolvenzen seit 2015 verändert hat (Index, 2015 = 100). Bei 200 gibt es doppelt so viele Insolvenzen wie 2015. Der Index zeigt nur die Entwicklung, keine absoluten Zahlen, denn die sind wegen unterschiedlicher Insolvenzrechte nicht vergleichbar. Als Startpunkt dient 2015, ein Jahr vor Corona-Hilfen und Zinswende. Jeder Startpunkt beeinflusst den Vergleich.",
    "gruppe": "Wirtschaft und Arbeit"
   },
   {
