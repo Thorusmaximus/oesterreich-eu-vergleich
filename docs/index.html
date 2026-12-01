@@ -16,7 +16,7 @@
 <meta property="og:description" content="Was sich verändert hat. Mit Zahlen, nicht mit Meinungen. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=a0a9b19b">
+<link rel="stylesheet" href="style.css?v=5c42600f">
 </head>
 <body>
 <main>
@@ -492,6 +492,9 @@ else {
 }
 
   // Kachel „Infrastruktur-Vorhaben“ (von Hand gepflegt, ohne EU-Vergleich) in der Gruppe Infrastruktur
+  (function(){ var nurAT=D.indikatoren.filter(function(i){ return i.oesterreich && i.id!=="insolvenzen" && !(i.laender && i.laender.length); }).map(function(i){ return i.id; });
+    var kennz=function(){ nurAT.forEach(function(id){ [].slice.call(document.querySelectorAll('a.tile[href$="id='+encodeURIComponent(id)+'"]')).forEach(function(a){ var t=a.querySelector(".t"); if(t && !t.querySelector(".nurat")) t.insertAdjacentHTML("beforeend",' <span class="nurat">nur Österreich</span>'); }); }); };
+    var ap2=document.getElementById("app"); if(ap2){ kennz(); new MutationObserver(kennz).observe(ap2,{childList:true,subtree:true}); } })();
   (function(){ var einfuegen=function(){ var sec=[].slice.call(document.querySelectorAll("section.gruppe")).filter(function(s){ var h=s.querySelector("h2"); return h && /^\s*Infrastruktur/i.test(h.textContent); })[0]; if(!sec || sec.querySelector(".vorhabenk")) return; var t=sec.querySelector(".tiles"); if(!t) return;
       t.insertAdjacentHTML("beforeend",'<a class="card tile vorhabenk" href="vorhaben.html"><div class="t">Infrastruktur-Vorhaben der Regierung</div><div class="r">19,5 Mrd. €</div><div class="note">ÖBB-Rahmenplan 2027 bis 2032. Dazu Straße und Breitband. Von Hand gepflegt, ohne EU-Vergleich und ohne Wertung.</div><div class="more">Details →</div></a>'); };
     var ap=document.getElementById("app"); if(!ap) return; einfuegen(); new MutationObserver(einfuegen).observe(ap,{childList:true,subtree:true}); })();

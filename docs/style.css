@@ -549,3 +549,5 @@ tr.svsub td.svn a{color:inherit}
 .svgl .svlg{display:block;grid-column:1/-1;margin-top:0;color:var(--mut);font-size:.75rem}
 
 .infopop{white-space:pre-line}
+
+.nurat{display:inline-block;margin-left:.2em;font-size:.68rem;font-weight:600;line-height:1.4;padding:.05em .5em;border:1px solid var(--line);border-radius:999px;color:var(--mut);white-space:nowrap;vertical-align:.15em}
