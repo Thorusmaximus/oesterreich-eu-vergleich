@@ -529,3 +529,10 @@ h1 a.home{color:inherit;text-decoration:none}
 .avgd li.gd details[open]>summary::before{content:"▾"}
 .avgd li.gd details>summary>span{flex:1}.avgd li.gd small{font-weight:400;color:var(--mut)}
 .avgd li.gd details>ul{margin:0 0 6px 14px;padding:0 0 0 8px;border-left:2px solid var(--line)}
+.sustg li.gd details>summary{display:flex;justify-content:space-between;gap:8px;padding:6px 0;cursor:pointer;font-size:.9rem;list-style:none}
+.sustg li.gd details>summary::-webkit-details-marker{display:none}
+.sustg li.gd details>summary::before{content:"▸";margin-right:6px;color:var(--mut)}
+.sustg li.gd details[open]>summary::before{content:"▾"}
+.sustg li.gd details>summary>span{flex:1}
+.sustg li.gd details>ul{margin:0 0 6px 14px;padding:0 0 0 8px;border-left:2px solid var(--line)}
+.gdt{font-size:.8rem;color:var(--mut)}.gdt summary{cursor:pointer}

@@ -16,7 +16,7 @@
 <meta property="og:description" content="Was sich verändert hat. Mit Zahlen, nicht mit Meinungen. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=faa610e4">
+<link rel="stylesheet" href="style.css?v=39f7f592">
 </head>
 <body>
 <main>
@@ -195,6 +195,10 @@ else {
     ];
     window.gruppeVon=function(id){ return GR.filter(function(g){ return g.ids.indexOf(id)>=0; })[0] || null; };
     var mean=function(a){ return a.reduce(function(x,y){return x+y;},0)/a.length; };
+    window.gwrap=function(i,inner,rf){
+      if(!i.mem || i.mem.length<2) return '<li><a href="indikator.html?id='+encodeURIComponent(i.id)+'">'+inner+'</a></li>';
+      return '<li class="gd"><details><summary>'+inner+'</summary><ul>'+i.mem.map(function(x){ var r=rf(x); return '<li><a href="indikator.html?id='+encodeURIComponent(x.id)+'"><span>'+x.name+(x.ausgeblendet?' <small>(Daten bis '+periode(x.periode)+')</small>':'')+'</span><b>'+(r==null?'–':'Platz '+r+' <small>von '+x.anzahlLaender+'</small>')+'</b></a></li>'; }).join('')+'</ul></details></li>';
+    };
     window.gruppiere=function(list){
       var out=[], done={};
       list.forEach(function(i){
@@ -205,7 +209,7 @@ else {
         var gew=ok.filter(function(x){ return !(x.typ==="neutral" || x.trendNeutral || (!x.ausgeblendet && trendBilanzen(x).indexOf("neutral")>=0)); });
         var neu=!gew.length, m=neu ? ok : gew, sicht=m.filter(function(x){ return !x.ausgeblendet; }); if(sicht.length) m=sicht;
         var nb=Math.round(mean(m.map(function(x){ return x.anzahlLaender; })));
-        var p={id:m[0].id,name:m.length>1 ? g.name : m[0].name,sub:m.length>1 ? m.map(function(x){ return x.name; }).join(", ") : "",grp:g.id,typ:neu?"neutral":m[0].typ,trendNeutral:false,ausgeblendet:m.every(function(x){ return x.ausgeblendet; }),periode:m[0].periode,anzahlLaender:nb,laender:[],oesterreich:null,seitStart:{n:nb},rangVergleich:null};
+        var p={id:m[0].id,name:m.length>1 ? g.name : m[0].name,sub:m.length>1 ? m.map(function(x){ return x.name; }).join(", ") : "",grp:g.id,mem:m,typ:neu?"neutral":m[0].typ,trendNeutral:false,ausgeblendet:m.every(function(x){ return x.ausgeblendet; }),periode:m[0].periode,anzahlLaender:nb,laender:[],oesterreich:null,seitStart:{n:nb},rangVergleich:null};
         var cs={}, ens=function(c){ return cs[c.code]||(cs[c.code]={name:c.name,r:[],s:[]}); };
         m.forEach(function(x){ x.laender.forEach(function(c){ var e=ens(c); if(c.rank!=null) e.r.push(c.rank/x.anzahlLaender); if(c.rankStart!=null && x.seitStart && x.seitStart.n) e.s.push(c.rankStart/x.seitStart.n); }); });
         Object.keys(cs).forEach(function(k){ var c=cs[k]; if(!c.r.length) return; p.laender.push({code:k,name:c.name,rank:Math.max(1,Math.round(mean(c.r)*nb)),rankStart:c.s.length?Math.max(1,Math.round(mean(c.s)*nb)):null,value:null}); });
@@ -234,7 +238,7 @@ else {
     var byRel=function(a,b){ return rel(a)-rel(b) || a.name.localeCompare(b.name,"de"); };
     nst.sort(byRel); nsw.sort(function(a,b){ return byRel(b,a); });
     if(!st.length && !sw.length && !nst.length && !nsw.length) return;
-    var li=function(l,ton,neu){ return l.length ? '<ul>'+l.map(function(i){ return '<li><a href="indikator.html?id='+encodeURIComponent(i.id)+'"><span>'+i.name+(i.sub?' <small>(Ø aus '+i.sub+')</small>':'')+(i.ausgeblendet?' <small>(Daten bis '+periode(i.periode)+')</small>':(neu?' <small>(ohne Wertung)</small>':''))+'</span><b class="'+(neu?'':ton)+'">Platz '+i.oesterreich.rang+' <small>von '+i.anzahlLaender+'</small></b></a></li>'; }).join('')+'</ul>' : '<p class="note">Keine.</p>'; };
+    var li=function(l,ton,neu){ return l.length ? '<ul>'+l.map(function(i){ return gwrap(i,'<span>'+i.name+(i.sub?' <small>(Ø aus '+i.sub+', antippen)</small>':'')+(i.ausgeblendet?' <small>(Daten bis '+periode(i.periode)+')</small>':(neu?' <small>(ohne Wertung)</small>':''))+'</span><b class="'+(neu?'':ton)+'">Platz '+i.oesterreich.rang+' <small>von '+i.anzahlLaender+'</small></b>',function(x){ return x.oesterreich ? x.oesterreich.rang : null; }); }).join('')+'</ul>' : '<p class="note">Keine.</p>'; };
     var box=document.createElement("details"); box.className="sust";
     var SCALE='<svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg>';
     box.innerHTML='<summary><span class="sk">'+SCALE+'</span><div class="stt"><h2 class="gh">Österreichs Stärken und Schwächen in der EU'+infoIcon("Gezeigt werden Kennzahlen mit Wertung, bei denen Österreich unter den obersten bzw. untersten Plätzen liegt: bei 21 bis 27 Ländern die ersten bzw. letzten fünf, bei 16 bis 20 Ländern vier, bei 15 oder weniger drei. Kennzahlen mit Wertung zählen auch dann, wenn es noch keine Daten ab 2025 gibt (Hinweis „Daten bis 2024“). Ähnliche Kennzahlen (zum Beispiel Benzin-, Diesel- und Heizölpreise) zählen zusammen als eine, mit dem Mittel ihrer Plätze. Kennzahlen ohne Wertung stehen unter „Ohne Wertung“.")+'</h2><span class="sz"><span class="sn"><b class="good">'+st.length+'</b> Stärken</span><span class="sn"><b class="bad">'+sw.length+'</b> Schwächen</span>'+(nv?'<span class="sn"><b>'+nv+'</b> ohne Wertung</span>':'')+'</span><span class="svhint" role="button" tabindex="0">\u21c4 Mit einem EU-Land vergleichen</span></div><span class="auf" aria-hidden="true"></span></summary><div class="sustg"><div><h3 class="good">Stärken ('+st.length+')</h3>'+li(st,"good")+'</div><div><h3 class="bad">Schwächen ('+sw.length+')</h3>'+li(sw,"bad")+'</div>'
@@ -271,7 +275,7 @@ else {
       if(c) fokus="B";
       var fc = fokus==="AT" || fokus==="B" || !c ? basis : c, oc = !c ? null : (fokus==="AT" || fokus==="B") ? c : basis, on = oc ? ländern[oc] : "";
       var L=listen(fc), A=listen(basis), C=c ? listen(c) : null;
-      var lst=function(l,ton){ return l.length ? '<ul>'+l.map(function(e){ var o=oc?rk(e.i,oc):null; return '<li><a href="indikator.html?id='+encodeURIComponent(e.i.id)+'"><span>'+e.i.name+(e.i.sub?' <small>(Ø aus '+e.i.sub+')</small>':'')+(e.i.ausgeblendet?' <small>(Daten bis '+periode(e.i.periode)+')</small>':'')+'</span><b class="'+ton+'">Platz '+e.r+' <small>von '+e.n+'</small> '+(oc?'<small class="oth">('+on+': '+(o==null?'–':'Platz '+o)+')</small>':'')+'</b></a></li>'; }).join('')+'</ul>' : '<p class="note">Keine.</p>'; };
+      var lst=function(l,ton){ return l.length ? '<ul>'+l.map(function(e){ var o=oc?rk(e.i,oc):null; return gwrap(e.i,'<span>'+e.i.name+(e.i.sub?' <small>(Ø aus '+e.i.sub+', antippen)</small>':'')+(e.i.ausgeblendet?' <small>(Daten bis '+periode(e.i.periode)+')</small>':'')+'</span><b class="'+ton+'">Platz '+e.r+' <small>von '+e.n+'</small> '+(oc?'<small class="oth">('+on+': '+(o==null?'–':'Platz '+o)+')</small>':'')+'</b>',function(x){ return rk(x,fc); }); }).join('')+'</ul>' : '<p class="note">Keine.</p>'; };
       var sd=function(x,y){ var d=x-y; return (d>0?"+":d<0?"−":"±")+Math.abs(d); };
       var saldo='<p class="svs">'+(C?'<b>'+ländern[c]+':</b> '+C.a.length+' Stärken, '+C.b.length+' Schwächen, Saldo <b>'+sd(C.a.length,C.b.length)+'</b><span class="svsep">&nbsp;&nbsp;·&nbsp;&nbsp;</span><br class="svbr">':'')+'<b>'+ländern[basis]+':</b> '+A.a.length+' Stärken, '+A.b.length+' Schwächen, Saldo <b>'+sd(A.a.length,A.b.length)+'</b>'+infoIcon("Das Saldo ist die Zahl der Stärken minus die Zahl der Schwächen, nach denselben Grenzen und für dieselben Kennzahlen mit Wertung. Es ist eine reine Zählung ohne Gewichtung: Jede Kennzahl zählt gleich viel. Es berücksichtigt nur Plätze in der Spitze und am Ende, nicht das Mittelfeld. Fehlen einem Land Daten bei einzelnen Kennzahlen, hat es dort keine Möglichkeit auf eine Stärke oder Schwäche. Das Saldo sagt deshalb wenig darüber aus, welches Land insgesamt besser dasteht.")+'</p>';
       var tog='';
@@ -284,7 +288,7 @@ else {
         var cell=function(r,s,n){ var cl = s>0?"good":s<0?"bad":"mid"; return '<td class="svc '+cl+'">'+(r==null?'–':'<b>Platz '+r+'</b> <small>von '+n+'</small>')+'</td>'; };
         var titel=["Stärken","Gegensätzlich: bei einem Land Stärke, beim anderen Schwäche","Schwächen"], last=-1, body="";
         rows.forEach(function(m){ var g=grp(m); if(g!==last){ last=g; body+='<tr class="svg'+g+'"><th colspan="3">'+titel[g]+' ('+rows.filter(function(x){return grp(x)===g;}).length+')</th></tr>'; }
-          body+='<tr><td class="svn"><a href="indikator.html?id='+encodeURIComponent(m.i.id)+'">'+m.i.name+'</a>'+(m.i.sub?' <small>(Ø aus '+m.i.sub+')</small>':'')+(m.i.ausgeblendet?' <small>(Daten bis '+periode(m.i.periode)+')</small>':'')+'</td>'+cell(m.ra,m.s[0],m.n)+cell(m.rc,m.s[1],m.n)+'</tr>'; });
+          body+='<tr><td class="svn"><a href="indikator.html?id='+encodeURIComponent(m.i.id)+'">'+m.i.name+'</a>'+(m.i.sub?' <small>(Ø aus '+m.i.sub+')</small>':'')+(m.i.mem&&m.i.mem.length>1?'<details class="gdt"><summary>Einzelwerte</summary>'+m.i.mem.map(function(x){ var q=rk(x,basis), w=rk(x,c); return '<div>'+x.name+': '+(q==null?'–':q)+' / '+(w==null?'–':w)+'</div>'; }).join('')+'</details>':'')+(m.i.ausgeblendet?' <small>(Daten bis '+periode(m.i.periode)+')</small>':'')+'</td>'+cell(m.ra,m.s[0],m.n)+cell(m.rc,m.s[1],m.n)+'</tr>'; });
         svx.innerHTML = tog+saldo+'<table class="svt"><thead><tr><th></th><th>'+ländern[basis]+'</th><th>'+ländern[c]+'</th></tr></thead><tbody>'+body+'</tbody></table><p class="note">Gezeigt werden Kennzahlen mit Wertung, bei denen mindestens eines der beiden Länder eine Stärke oder Schwäche hat. Grün = Stärke, rot = Schwäche, grau = Mittelfeld. Hat ein Land keinen Platz, steht ein Strich.</p>';
         return;
       }
