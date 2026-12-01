@@ -132,7 +132,7 @@ const ERKLAERUNG = {
   nettovermoegenMedian: "Das Nettovermögen (Besitz minus Schulden) des mittleren Haushalts: Die Hälfte der Haushalte hat weniger, die Hälfte mehr. Der Median zeigt die typische Lage besser als der Durchschnitt, weil sehr reiche Haushalte ihn nicht verzerren. Quelle ist die Haushaltsbefragung der EZB und der Notenbanken (22 EU-Länder, Welle 2023).",
   vermoegenAlter: "Wie sich das Nettovermögen (Besitz minus Schulden) eines Haushalts mit dem Alter der Referenzperson unterscheidet. Meist steigt es bis zur Pension und sinkt danach wieder. Es sind Momentaufnahmen verschiedener Jahrgänge, nicht der Lebensweg einzelner Menschen.",
   religion: "Wie sich Schülerinnen und Schüler (Wiener Pflichtschulen) und die Bevölkerung Österreichs auf Religionen und Konfessionen verteilen. Die Religion wird in Österreich nur an den Schulen laufend erfasst. Bundesweit gibt es nur eine Befragung von 2021. Die Zahlen sind eine reine Übersicht.",
-  insolvenzenEU: "Wie stark sich die Zahl der Unternehmensinsolvenzen seit 2021 verändert hat (Index, 2021 = 100). Bei 200 gibt es doppelt so viele Insolvenzen wie 2021. Der Index zeigt nur die Entwicklung, keine absoluten Zahlen, denn die sind wegen unterschiedlicher Insolvenzrechte nicht vergleichbar. 2021 war wegen der Corona-Hilfen ein ungewöhnlich insolvenzarmes Jahr.",
+  insolvenzenEU: "Wie stark sich die Zahl der Unternehmensinsolvenzen seit 2015 verändert hat (Index, 2015 = 100). Bei 200 gibt es doppelt so viele Insolvenzen wie 2015. Der Index zeigt nur die Entwicklung, keine absoluten Zahlen, denn die sind wegen unterschiedlicher Insolvenzrechte nicht vergleichbar. Als Startpunkt dient 2015, ein Jahr vor Corona-Hilfen und Zinswende. Jeder Startpunkt beeinflusst den Vergleich.",
   insolvenzen: "Wie viele Unternehmen in Österreich pro Jahr insolvent werden, laut KSV1870. Ein Vergleich mit anderen Ländern ist hier nicht möglich."
 };
 
@@ -306,15 +306,16 @@ const INDICATORS = [
     hinweis: "Subjektives Empfinden aus einer Haushaltsbefragung, kein Maß für tatsächliche Straftaten. Das Sicherheitsgefühl hängt auch von Medien, Stadtanteil und Erwartungen ab.",
     typ: "niedrig", umstritten: true, schwelle: 1, mock: { base: 12, step: 1 } }
   ,{ id: "insolvenzenEU", name: "Insolvenzen im EU-Vergleich", takt: "quartal", dataset: "sts_rb_q",
-    filter: "indic_bt=BKRT&nace_r2=B-S_X_O&s_adj=NSA&unit=I21", // Insolvenzanmeldungen, Index 2021 = 100
+    filter: "indic_bt=BKRT&nace_r2=B-S_X_O&s_adj=NSA&unit=I15", // Insolvenzanmeldungen, Index 2015 = 100 (Rückfall auf 2021 = 100 siehe alternativen)
     alternativen: [
+      { dataset: "sts_rb_q", filter: "indic_bt=BKRT&nace_r2=B-S_X_O&s_adj=NSA&unit=I21" },
+      { dataset: "sts_rb_q", filter: "indic_bt=BKRT&nace_r2=B-S_X_O&s_adj=SCA&unit=I15" },
       { dataset: "sts_rb_q", filter: "indic_bt=BKRT&nace_r2=B-S_X_O&s_adj=SCA&unit=I21" },
       { dataset: "sts_rb_q", filter: "indic_bt=BKRT&nace_r2=B-S_X_O_S94&s_adj=NSA&unit=I21" },
-      { dataset: "sts_rb_q", filter: "indic_bt=BKRT&nace_r2=B-S_X_O_S94&s_adj=SCA&unit=I21" },
-      { dataset: "sts_rb_q", filter: "indic_bt=BKRT&nace_r2=B-S_X_O&s_adj=NSA&unit=I15" } ],
+      { dataset: "sts_rb_q", filter: "indic_bt=BKRT&nace_r2=B-S_X_O_S94&s_adj=SCA&unit=I21" } ],
     maxAlter: 12, minLaender: 12, dez: 0, suffix: "", diffEinheit: "Indexpunkte",
-    einheit: "Index der Insolvenzanmeldungen, 2021 = 100", rangText: "Rang 1 = niedrigster Index (geringster Anstieg der Insolvenzen seit 2021)",
-    hinweis: "Zählweise und Insolvenzrecht unterscheiden sich je Land, deshalb vergleicht dieser Index nur die Entwicklung gegenüber dem jeweils eigenen Land im Jahr 2021. 2021 war wegen Corona-Hilfen und Aussetzungen ein ungewöhnlich insolvenzarmes Jahr, der Anstieg danach ist daher teils ein Aufholeffekt.",
+    einheit: "Index der Insolvenzanmeldungen, 2015 = 100", rangText: "Rang 1 = niedrigster Index (geringster Anstieg der Insolvenzen seit 2015)",
+    hinweis: "Zählweise und Insolvenzrecht unterscheiden sich je Land, deshalb vergleicht dieser Index nur die Entwicklung gegenüber dem jeweils eigenen Land im Jahr 2015. Die Hilfen und Aussetzungen in der Corona-Zeit haben die Zahlen 2020 bis 2022 gedrückt, der Anstieg danach ist daher teils ein Aufholeffekt.",
     typ: "niedrig", umstritten: true, schwelle: 5, mock: { base: 110, step: 6 } }
   ,{ id: "erwerbsdauer", name: "Dauer des Erwerbslebens", takt: "jahr", dataset: "lfsi_exi_a",
     filter: "sex=T", alternativen: [ { dataset: "lfsi_dwl_a", filter: "sex=T" } ],
