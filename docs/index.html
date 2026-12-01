@@ -225,12 +225,13 @@ else {
     };
     var render=function(c){
       if(!c && basis==="AT"){ svx.innerHTML=""; return; }
+      if(c) fokus="B";
       var fc = fokus==="AT" || fokus==="B" || !c ? basis : c, oc = !c ? null : (fokus==="AT" || fokus==="B") ? c : basis, on = oc ? ländern[oc] : "";
       var L=listen(fc), A=listen(basis), C=c ? listen(c) : null;
       var lst=function(l,ton){ return l.length ? '<ul>'+l.map(function(e){ var o=oc?rk(e.i,oc):null; return '<li><a href="indikator.html?id='+encodeURIComponent(e.i.id)+'"><span>'+e.i.name+(e.i.ausgeblendet?' <small>(Daten bis '+periode(e.i.periode)+')</small>':'')+'</span><b class="'+ton+'">Platz '+e.r+' <small>von '+e.n+'</small> '+(oc?'<small class="oth">('+on+': '+(o==null?'–':'Platz '+o)+')</small>':'')+'</b></a></li>'; }).join('')+'</ul>' : '<p class="note">Keine.</p>'; };
       var sd=function(x,y){ var d=x-y; return (d>0?"+":d<0?"−":"±")+Math.abs(d); };
       var saldo='<p class="svs">'+(C?'<b>'+ländern[c]+':</b> '+C.a.length+' Stärken, '+C.b.length+' Schwächen, Saldo <b>'+sd(C.a.length,C.b.length)+'</b><span class="svsep">&nbsp;&nbsp;·&nbsp;&nbsp;</span><br class="svbr">':'')+'<b>'+ländern[basis]+':</b> '+A.a.length+' Stärken, '+A.b.length+' Schwächen, Saldo <b>'+sd(A.a.length,A.b.length)+'</b>'+infoIcon("Das Saldo ist die Zahl der Stärken minus die Zahl der Schwächen, nach denselben Grenzen und für dieselben Kennzahlen mit Wertung. Es ist eine reine Zählung ohne Gewichtung: Jede Kennzahl zählt gleich viel. Es berücksichtigt nur Plätze in der Spitze und am Ende, nicht das Mittelfeld. Fehlen einem Land Daten bei einzelnen Kennzahlen, hat es dort keine Möglichkeit auf eine Stärke oder Schwäche. Das Saldo sagt deshalb wenig darüber aus, welches Land insgesamt besser dasteht.")+'</p>';
-      var tog=c ? '<div class="svtog" role="group" aria-label="Sicht wählen"><span>Stärken und Schwächen von:</span><button type="button" data-f="AT" aria-pressed="'+(fokus==="AT")+'">'+ländern[basis]+'</button><button type="button" data-f="X" aria-pressed="'+(fokus==="X")+'">'+ländern[c]+'</button><button type="button" data-f="B" aria-pressed="'+(fokus==="B")+'">Nebeneinander</button></div>' : '';
+      var tog='';
       var on2=L.na.length+L.nb.length;
       if(c && fokus==="B"){
         var M={}; [[A,0],[C,1]].forEach(function(p){ p[0].a.forEach(function(e){ (M[e.i.id]=M[e.i.id]||{i:e.i,s:[0,0]}).s[p[1]]=1; }); p[0].b.forEach(function(e){ (M[e.i.id]=M[e.i.id]||{i:e.i,s:[0,0]}).s[p[1]]=-1; }); });
