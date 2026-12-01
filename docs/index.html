@@ -16,7 +16,7 @@
 <meta property="og:description" content="Was sich verändert hat. Mit Zahlen, nicht mit Meinungen. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=6ec1031e">
+<link rel="stylesheet" href="style.css?v=8475e905">
 </head>
 <body>
 <main>
@@ -256,6 +256,7 @@ else {
     var codes = Object.keys(ländern).sort(function(a,b){ return ländern[a].localeCompare(ländern[b],"de"); });
     var vb = document.createElement("div"); vb.className = "svgl";
     vb.innerHTML = '<label for="svl0">Land:</label> <select id="svl0">'+codes.map(function(c){ return '<option value="'+c+'"'+(c==="AT"?" selected":"")+'>'+ländern[c]+'</option>'; }).join('')+'</select> <label for="svl">vergleichen mit:</label> <select id="svl"><option value="">Kein Vergleich</option>'+codes.map(function(c){ return '<option value="'+c+'">'+ländern[c]+'</option>'; }).join('')+'</select>';
+    var lg=document.createElement("small"); lg.className="svlg"; lg.textContent="In Klammern: Anzahl der Stärken (+) und Schwächen (−) des Landes in der EU."; vb.appendChild(lg);
     box.insertBefore(vb, box.querySelector(".sustg"));
     box.querySelector(".svhint").addEventListener("click", function(){ setTimeout(function(){ var l=box.querySelector("#svl"); if(box.open && l){ l.focus({preventScroll:true}); l.scrollIntoView({block:"center",behavior:"smooth"}); } },50); });
     box.querySelector(".svhint").addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); this.click(); } });
@@ -277,6 +278,9 @@ else {
       });
       return {a:sortier(a,true), b:sortier(b2,false), na:sortier(na,true), nb:sortier(nb,false)};
     };
+    // Anzahl Stärken/Schwächen je Land direkt in der Auswahl
+    codes.forEach(function(c){ var L0=listen(c), t=ländern[c]+" (+"+L0.a.length+" / −"+L0.b.length+")";
+      [sel0, sel].forEach(function(sl){ var o=sl && sl.querySelector('option[value="'+c+'"]'); if(o) o.textContent=t; }); });
     var render=function(c){
       if(!c && basis==="AT"){ svx.innerHTML=""; return; }
       if(c) fokus="B";

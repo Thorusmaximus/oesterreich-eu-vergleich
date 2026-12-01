@@ -546,3 +546,4 @@ tr.svsub td.svn a{color:inherit}
 .avgch .avgl{padding:0;margin-top:4px}.avgch .avgl li:first-child{border-top:0}
 .avgch small.inl{display:block;grid-column:auto;font-weight:400}
 .avgch .avgl small{font-weight:400}
+.svgl .svlg{display:block;grid-column:1/-1;margin-top:0;color:var(--mut);font-size:.75rem}
