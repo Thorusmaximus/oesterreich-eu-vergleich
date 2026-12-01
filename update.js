@@ -1207,7 +1207,7 @@ function berechneTerror(result) {
 const TERROR_IND = { id: "terror", name: "Terroranschläge", takt: "jahr", pfeilModus: "wert", dez: 1, suffix: "", diffEinheit: "Anschläge pro 10 Mio. Einwohner",
   einheit: "Gemeldete Fälle (vollendete, gescheiterte und vereitelte Anschläge) pro 10 Mio. Einwohner, laut Europol", rangText: "Rang 1 = niedrigste Quote",
   hinweis: "Gezählt werden auch vereitelte Anschläge, eine hohe Zahl kann also auch für erfolgreiche Terrorabwehr sprechen. Die Länder melden unterschiedlich, und die Einzelzahlen sind klein, ein einzelner Anschlag verändert das Ergebnis deutlich. Gemeldet sind nur Anschläge, die den Terrorismus-Definitionen der Mitgliedstaaten entsprechen. Wegen dieser Unschärfe wird die Kennzahl nicht gewertet.",
-  typ: "neutral", trendNeutral: true, schwelle: 0.5, schwelleFix: true, maxAlter: 26 };
+  typ: "neutral", rangNiedrigZuerst: true, trendNeutral: true, schwelle: 0.5, schwelleFix: true, maxAlter: 26 };
 
 // ===== Insolvenzen: nur Österreich, von Hand gepflegt (insolvenzen.json, Quelle KSV1870) =====
 function berechneInsolvenzen() {
