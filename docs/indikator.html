@@ -123,7 +123,8 @@ function detail(i){
   }
   if(i.oesterreich.anzahl!=null){
     h += '<div class="card"><h2>Gemeldete Fälle in Zahlen</h2><div class="v">Österreich: '+i.oesterreich.anzahl+' <span class="k">gemeldete Fälle im Jahr '+i.periode+' (Vorjahr: '+i.oesterreich.anzahlVorher+'), inklusive vereitelter</span></div>'
-       + '<div class="v">EU insgesamt: '+i.euGesamt+' <span class="k">gemeldete Fälle '+i.periode+', inklusive vereitelter</span></div></div>';
+       + '<div class="v">EU insgesamt: '+i.euGesamt+' <span class="k">gemeldete Fälle '+i.periode+', inklusive vereitelter</span></div>'
+       + '<p class="note">Stand der Eingabe: '+datum(i.stand)+'.</p></div>';
   }
   if(i.komponenten){
     var kp=i.komponenten, fz=function(v){ return (v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1}); };
