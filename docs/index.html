@@ -16,7 +16,7 @@
 <meta property="og:description" content="Was sich verändert hat. Mit Zahlen, nicht mit Meinungen. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=5c42600f">
+<link rel="stylesheet" href="style.css?v=13031d60">
 </head>
 <body>
 <main>
@@ -491,6 +491,23 @@ else {
   });
 }
 
+  // Gruppensieger: bester Ø-Platz je Themengruppe (gleiche Regeln wie das Durchschnittsranking)
+  (function(){
+    var TR='<svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg>';
+    var f1=function(x){ return x.toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1}); };
+    var berechne=function(){ var out={}, G={};
+      gruppiere(D.indikatoren.concat(versteckt).filter(neuGenug)).forEach(function(i){ if(!i.typ || i.typ==="neutral" || i.trendNeutral || !i.anzahlLaender || !(i.laender||[]).length) return; var g=((i.mem?i.mem[0]:i).gruppe)||"Weitere"; (G[g]=G[g]||[]).push(i); });
+      Object.keys(G).forEach(function(g){ var L=G[g], N=L.length; if(N<5) return; var S={};
+        L.forEach(function(i){ i.laender.forEach(function(c){ if(c.rank==null) return; var s=S[c.code]||(S[c.code]={name:c.name,sum:0,n:0}); s.sum+=(c.rankMid!=null?c.rankMid:c.rank)/i.anzahlLaender; s.n++; }); });
+        var need=Math.max(4,Math.ceil(N*0.6)), R=Object.keys(S).map(function(k){ var s=S[k]; return {code:k,name:s.name,avg:Math.round(s.sum/s.n*27*10)/10,n:s.n}; }).filter(function(x){ return x.n>=need; });
+        if(R.length<10) return; var best=Math.min.apply(null,R.map(function(x){ return x.avg; })), top=R.filter(function(x){ return x.avg===best; }), at=R.filter(function(x){ return x.code==="AT"; })[0];
+        out[g]={N:N,top:top.map(function(x){ return x.name; }),best:best,at:at?at.avg:null,atWin:!!(at && at.avg===best)}; });
+      return out; };
+    var ERG=null;
+    var einsetzen=function(){ if(!ERG) ERG=berechne(); [].slice.call(document.querySelectorAll("section.gruppe")).forEach(function(s){ if(s.querySelector(".gsieger")) return; var r=ERG[s.getAttribute("data-g")], h=s.querySelector("h2"); if(!r||!h) return;
+        var info=infoIcon("Bester durchschnittlicher Platz in dieser Gruppe, gerechnet über die "+r.N+" Kennzahlen mit Wertung (zusammengelegte zählen als eine, nur Daten ab 2024). Jede Kennzahl zählt gleich viel, bei Gleichstand (auf eine Dezimale) sind alle Länder genannt. Plätze bei Kennzahlen mit weniger als 27 Ländern sind auf 27 Länder umgerechnet, Länder mit zu wenigen Werten sind nicht berücksichtigt. Eine niedrigere Zahl heißt: im Schnitt weiter vorne.");
+        h.insertAdjacentHTML("afterend",'<p class="gsieger">'+TR+' <span>Bester Ø-Platz: <b>'+r.top.join(", ")+'</b> ('+f1(r.best)+')'+(r.at!=null && !r.atWin ? ' · Österreich: <b>'+f1(r.at)+'</b>' : r.atWin ? ' · das ist Österreich' : '')+'</span>'+info+'</p>'); }); };
+    var ap3=document.getElementById("app"); if(ap3){ einsetzen(); new MutationObserver(einsetzen).observe(ap3,{childList:true,subtree:true}); window.GRUPPENSIEGER=function(){ if(!ERG) ERG=berechne(); return ERG; }; } })();
   // Kachel „Infrastruktur-Vorhaben“ (von Hand gepflegt, ohne EU-Vergleich) in der Gruppe Infrastruktur
   (function(){ var nurAT=D.indikatoren.filter(function(i){ return i.oesterreich && i.id!=="insolvenzen" && !(i.laender && i.laender.length); }).map(function(i){ return i.id; });
     var kennz=function(){ nurAT.forEach(function(id){ [].slice.call(document.querySelectorAll('a.tile[href$="id='+encodeURIComponent(id)+'"]')).forEach(function(a){ var t=a.querySelector(".t"); if(t && !t.querySelector(".nurat")) t.insertAdjacentHTML("beforeend",' <span class="nurat">nur Österreich</span>'); }); }); };
