@@ -262,7 +262,7 @@
   "jahr": 2023,
   "quelle": "Europäische Zentralbank, HFCS Welle 2023, Tabellen A3 und A4 (Nettovermögen nach Alter der Referenzperson)",
   "url": "https://www.ecb.europa.eu/home/pdf/research/hfcn/HFCS_Statistical_Tables_Wave_2023_October_2026.pdf",
-  "hinweis": "Nettovermögen je Haushalt in Euro, nach Alter der Referenzperson des Haushalts. Der Durchschnitt wird von sehr reichen Haushalten stark nach oben gezogen, der Median zeigt den typischen Haushalt. Es sind Momentaufnahmen verschiedener Jahrgänge, keine Verläufe einzelner Menschen. Der Euroraum umfasst die Länder der Erhebung, die den Euro nutzen. Von Hand gepflegt.",
+  "hinweis": "Nettovermögen je Haushalt in Euro, nach Alter der Referenzperson des Haushalts. Der Durchschnitt wird von sehr reichen Haushalten stark nach oben gezogen, der Median zeigt den typischen Haushalt. Es sind Momentaufnahmen verschiedener Jahrgänge, keine Verläufe einzelner Menschen. Der Wert „Euroraum“ gilt für alle Haushalte der Euro-Länder in der Erhebung zusammen, er ist nicht der Wert für die gesamte EU.",
   "gruppen": [
    {
     "name": "16 bis 34",
