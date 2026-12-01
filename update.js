@@ -403,7 +403,7 @@ const INDICATORS = [
         { dataset: "urt_bd_size", zaehler: ["indic_sb=V11910&nace_r2=B-S_X_K642&sizeclas=TOTAL&unit=NR&terrtypo=TOTAL"] },
         { dataset: "bd_9bd_sz_cl_r2", zaehler: ["indic_sb=V11910&nace_r2=B-S_X_K642&sizeclas=TOTAL&unit=NR"] },
         { dataset: "bd_9bd_sz_cl_r2", zaehler: ["indic_sb=V11910&nace_r2=B-S_X_K642&sizeclas=TOTAL"] } ],
-      zaehler: [], nenner: [ { dataset: "demo_gind", filter: "indic_de=AVG" }, { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ], faktor: 1000, plausibel: [5, 400], minLaender: 18 },
+      zaehler: [], diagnose: true, nenner: [ { dataset: "demo_gind", filter: "indic_de=AVG" }, { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ], faktor: 1000, plausibel: [5, 400], minLaender: 18 },
     maxAlter: 30, dez: 0, suffix: "", diffEinheit: "Unternehmen je 1.000 Einwohner", minLaender: 18, typ: "hoch", umstritten: true, schwelle: 2, ausblenden2025: false,
     einheit: "Aktive Unternehmen je 1.000 Einwohner (Industrie, Bau und Dienstleistungen, ohne Landwirtschaft)", rangText: "Rang 1 = meiste Unternehmen je 1.000 Einwohner",
     hinweis: "Gezählt werden alle aktiven Unternehmen, auch Einzelunternehmen und Selbständige ohne Beschäftigte. In manchen Ländern ist Selbständigkeit häufiger, auch weil Beschäftigte dort als Selbständige arbeiten oder weil es wenige Angestelltenstellen gibt. Mehr Unternehmen heißt deshalb nicht immer mehr Wohlstand. Die Daten erscheinen erst mit großer Verzögerung.",
@@ -1019,12 +1019,23 @@ async function berechneVerhaeltnis(ind) {
 }
 
 // Wert je Einwohner: Summe mehrerer Eurostat-Reihen (Millionen Euro) geteilt durch die durchschnittliche Bevölkerung des Jahres
+// Diagnose: welche Dimensionen und Codes hat ein Datensatz wirklich? (nur Log)
+async function diagnose(ds) {
+  try {
+    const res = await fetch(`${BASE}${ds}?format=JSON&lang=EN&geo=AT&sinceTimePeriod=2020`);
+    const txt = await res.text();
+    if (!res.ok) { console.error(`   DIAGNOSE ${ds}: HTTP ${res.status} ${txt.slice(0, 200)}`); return; }
+    const js = JSON.parse(txt);
+    for (const d of js.id) { const c = js.dimension[d].category.index; console.error(`   DIAGNOSE ${ds} ${d}: ${Object.keys(c).slice(0, 25).join(", ")}${Object.keys(c).length > 25 ? " ..." : ""}`); }
+  } catch (e) { console.error(`   DIAGNOSE ${ds}: ${e.message}`); }
+}
+
 async function berechneProKopf(ind) {
   if (ind.proKopf.quellen) { // mehrere mögliche Datensätze nacheinander probieren
     let letzter = null;
     for (const q of ind.proKopf.quellen) {
       try { return await berechneProKopf({ ...ind, dataset: q.dataset, proKopf: { ...ind.proKopf, quellen: null, zaehler: q.zaehler } }); }
-      catch (e) { letzter = e; console.error(`   (Quelle ${q.dataset}: ${e.message})`); }
+      catch (e) { letzter = e; console.error(`   (Quelle ${q.dataset}: ${e.message})`); if (ind.proKopf.diagnose && !TEST) await diagnose(q.dataset); }
     }
     throw letzter || new Error("Keine Quelle");
   }
