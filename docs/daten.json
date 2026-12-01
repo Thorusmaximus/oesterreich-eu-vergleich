@@ -21090,6 +21090,391 @@
    "gruppe": "Sicherheit"
   },
   {
+   "id": "unternehmen",
+   "name": "Unternehmen pro 1.000 Einwohner",
+   "pfeilModus": "wert",
+   "typ": "hoch",
+   "dez": 0,
+   "suffix": "",
+   "diffEinheit": "Unternehmen je 1.000 Einwohner",
+   "hinweis": "Gezählt werden alle aktiven Unternehmen, auch Einzelunternehmen und Selbständige ohne Beschäftigte. In manchen Ländern ist Selbständigkeit häufiger, auch weil Beschäftigte dort als Selbständige arbeiten oder weil es wenige Angestelltenstellen gibt. Mehr Unternehmen heißt deshalb nicht immer mehr Wohlstand. Die Daten erscheinen erst mit großer Verzögerung.",
+   "umfrage": null,
+   "umstritten": true,
+   "trendNeutral": false,
+   "schwelle": 2.4,
+   "schwelleArt": "relativ",
+   "datensatz": "bd_9bd_sz_cl_r2",
+   "zusatz": null,
+   "takt": "jahr",
+   "einheit": "Aktive Unternehmen je 1.000 Einwohner (Industrie, Bau und Dienstleistungen, ohne Landwirtschaft)",
+   "rangText": "Rang 1 = meiste Unternehmen je 1.000 Einwohner",
+   "periode": "2020",
+   "vorherPeriode": "2019",
+   "anzahlLaender": 24,
+   "alter": 72,
+   "warnung": "Der letzte verfügbare Wert ist 72 Monate alt. Möglicherweise hat Eurostat den Datensatz umgestellt.",
+   "oesterreich": {
+    "wert": 64.28313810774729,
+    "rang": 19,
+    "wertVorher": 64.6071135775998,
+    "rangVorher": 19,
+    "schnitt": 64,
+    "schnittVorher": 65,
+    "veraenderung": 0,
+    "richtung": "stabil",
+    "urteil": "unverändert"
+   },
+   "eu": 79.65,
+   "euMittelwert": true,
+   "beste": {
+    "code": "PT",
+    "name": "Portugal",
+    "value": 114.37635176065801,
+    "rank": 1,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 114.376,
+    "wertVorher": 116.071
+   },
+   "schlechteste": {
+    "code": "DE",
+    "name": "Deutschland",
+    "value": 37.83929824400228,
+    "rank": 24,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 37.839,
+    "wertVorher": 40.043
+   },
+   "rangVerlauf": [
+    {
+     "t": "2014",
+     "rang": 13,
+     "n": 22
+    },
+    {
+     "t": "2015",
+     "rang": 20,
+     "n": 25
+    },
+    {
+     "t": "2016",
+     "rang": 20,
+     "n": 25
+    },
+    {
+     "t": "2017",
+     "rang": 20,
+     "n": 25
+    },
+    {
+     "t": "2018",
+     "rang": 19,
+     "n": 24
+    },
+    {
+     "t": "2019",
+     "rang": 19,
+     "n": 24
+    },
+    {
+     "t": "2020",
+     "rang": 19,
+     "n": 24
+    }
+   ],
+   "rangVergleich": [],
+   "seitStart": null,
+   "rueckblick": null,
+   "laender": [
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": 114.37635176065801,
+     "rank": 1,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 114.376,
+     "wertVorher": 116.071
+    },
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 114.16042351655817,
+     "rank": 1,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 114.16,
+     "wertVorher": 113.321
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 110.7250523177479,
+     "rank": 3,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 110.725,
+     "wertVorher": 105.846
+    },
+    {
+     "code": "SK",
+     "name": "Slowakei",
+     "value": 105.72088106107778,
+     "rank": 4,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 105.721,
+     "wertVorher": 104.549
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 100.92909507612701,
+     "rank": 5,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 100.929,
+     "wertVorher": 96.958
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 95.61810844477232,
+     "rank": 6,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 95.618,
+     "wertVorher": 92.621
+    },
+    {
+     "code": "MT",
+     "name": "Malta",
+     "value": 91.97850588760208,
+     "rank": 7,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 91.979,
+     "wertVorher": 93.201
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": 88.18511379910218,
+     "rank": 8,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 88.185,
+     "wertVorher": 82.03
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 87.84714233977982,
+     "rank": 8,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 87.847,
+     "wertVorher": 85.589
+    },
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": 85.65987127288209,
+     "rank": 10,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 85.66,
+     "wertVorher": 83.239
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": 85.69906618397242,
+     "rank": 10,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 85.699,
+     "wertVorher": 81.329
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 85.88630525123679,
+     "rank": 10,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 85.886,
+     "wertVorher": 85.636
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 78.21214210713373,
+     "rank": 13,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 78.212,
+     "wertVorher": 79.524
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 76.98233417471344,
+     "rank": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 76.982,
+     "wertVorher": 76.414
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 74.33367108660967,
+     "rank": 15,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 74.334,
+     "wertVorher": 73.184
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 70.2256949624951,
+     "rank": 16,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 70.226,
+     "wertVorher": 69.038
+    },
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 69.27986662822558,
+     "rank": 17,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 69.28,
+     "wertVorher": 68.713
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 65.03135216419555,
+     "rank": 18,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 65.031,
+     "wertVorher": 66.102
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 64.28313810774729,
+     "rank": 19,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 64.283,
+     "wertVorher": 64.607
+    },
+    {
+     "code": "BG",
+     "name": "Bulgarien",
+     "value": 61.137320370232416,
+     "rank": 20,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 61.137,
+     "wertVorher": 61.751
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 52.58774697062737,
+     "rank": 21,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 52.588,
+     "wertVorher": 52.571
+    },
+    {
+     "code": "DK",
+     "name": "Dänemark",
+     "value": 48.28528429860116,
+     "rank": 22,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 48.285,
+     "wertVorher": 48.23
+    },
+    {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": 46.71577062327247,
+     "rank": 23,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 46.716,
+     "wertVorher": 44.045
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 37.83929824400228,
+     "rank": 24,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 37.839,
+     "wertVorher": 40.043
+    }
+   ],
+   "schweiz": {
+    "wert": 65.38273686998642,
+    "periode": "2020"
+   },
+   "verlauf": [
+    {
+     "t": "2014",
+     "at": 64.62543802294218,
+     "eu": 67.94
+    },
+    {
+     "t": "2015",
+     "at": 62.674981507512875,
+     "eu": 70.52
+    },
+    {
+     "t": "2016",
+     "at": 62.83974622819592,
+     "eu": 72.43
+    },
+    {
+     "t": "2017",
+     "at": 63.04255063275456,
+     "eu": 74.22
+    },
+    {
+     "t": "2018",
+     "at": 64.96630685001483,
+     "eu": 76.57
+    },
+    {
+     "t": "2019",
+     "at": 64.6071135775998,
+     "eu": 78.53
+    },
+    {
+     "t": "2020",
+     "at": 64.28313810774729,
+     "eu": 79.65
+    }
+   ],
+   "geaendert": "2026-12-01",
+   "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2020).",
+   "erklaerung": "Wie viele aktive Unternehmen es im Land je 1.000 Einwohner gibt, einschließlich Einzelunternehmen und Selbständigen ohne Beschäftigte (ohne Landwirtschaft). Ein höherer Wert gilt hier als besser, weil er für viel unternehmerische Aktivität steht. Er kann aber auch bedeuten, dass viele Menschen selbständig arbeiten, weil es wenige Angestelltenstellen gibt.",
+   "gruppe": "Wirtschaft und Arbeit"
+  },
+  {
    "id": "kapitalmarkt",
    "name": "Börsenwert pro Einwohner",
    "pfeilModus": "wert",
