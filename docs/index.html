@@ -13,17 +13,17 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Regierungstracker Österreich">
-<meta property="og:description" content="Was sich verändert hat. Mit Zahlen, nicht mit Meinungen. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
+<meta property="og:description" content="Österreich im EU-Vergleich: Zahlen, Plätze, Pokale. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=cc62f248">
+<link rel="stylesheet" href="style.css?v=15e94952">
 </head>
 <body>
 <main>
 <div class="band" aria-hidden="true"></div>
 <header class="kopf">
 <div class="tit"><h1 id="h1"><a class="home" href="index.html" aria-label="Zur Startseite"><img class="logo" src="favicon.svg" alt="" width="34" height="34"> Regierungstracker Österreich</a></h1>
-<p class="claim">Was sich verändert hat. Mit Zahlen, nicht mit Meinungen.</p></div>
+<p class="claim">Österreich im EU-Vergleich: Zahlen, Plätze, Pokale.</p></div>
 <div class="tabs seiten seg" role="tablist"><a role="tab" aria-selected="true" class="on" href="index.html">Österreich</a><a role="tab" aria-selected="false" href="bundeslaender.html">Bundesländer</a><a role="tab" aria-selected="false" href="massnahmen.html">Beschlüsse</a></div>
 </header>
 <section class="hero">
@@ -120,11 +120,12 @@ else {
       + (i.umfrage ? '<div class="note"><span class="umfr">Umfragewerte</span></div>' : '')
       + (function(){ var ss=i.seitStart, gew=i.typ && i.typ!=="neutral" && !i.trendNeutral && i.art!=="rating";
           if(gew && ss && ss.urteil){ setzeEinheit(i); var rv1=(i.rangVergleich||[]).filter(function(v){ return v && v.regierung; })[0], rt1=rv1 ? rangTrend(a.rang,rv1.rang) : null; gemischt=!!rt1; return '<div class="trend '+urteilCls(ss.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,ss.urteil,ss.richtung)+'</span> Seit Amtsantritt: '+trendWort(ss.urteil)+' <span class="note">('+sgn(ss.veraenderung)+' '+DIFF+')</span>'+(rt1 ? ' <span class="'+urteilCls(rt1.u)+'"><span class="ar" aria-hidden="true">'+rt1.pfeil+'</span> '+(rt1.u==="unverändert" ? 'Platz unverändert' : 'Platz '+rv1.rang+' → '+a.rang)+'</span>' : '')+'</div>'; }
-          return (a.urteil && !i.ohneTrend ? '<div class="trend '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,a.urteil,a.richtung)+'</span> Trend: '+trendWort(a.urteil)+' <span class="note">('+trendVergleich(i)+')</span></div>' : '') + (gew && !ss ? '<div class="note">Kein Vergleichswert zum Amtsantritt</div>' : ''); })()
+          var rv2=(i.rangVergleich||[]).filter(function(v){ return v && v.regierung; })[0], rt2=rv2 ? rangTrend(a.rang,rv2.rang) : null, sp=startPlatz(i), zus='';
+          if(rt2){ gemischt=true; zus=' <span class="'+urteilCls(rt2.u)+'"><span class="ar" aria-hidden="true">'+rt2.pfeil+'</span> Seit Amtsantritt: '+(rt2.u==="unverändert" ? 'Platz unverändert' : 'Platz '+rv2.rang+' → '+a.rang)+'</span>'; }
+          else if(sp){ zus=' <span class="note">· Platz bei Amtsantritt: '+sp.rang+'</span>'; gemischt=true; }
+          var tr=(a.urteil && !i.ohneTrend ? '<div class="trend '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,a.urteil,a.richtung)+'</span> Trend: '+trendWort(a.urteil)+' <span class="note">('+trendVergleich(i)+')</span>'+zus+'</div>' : (zus ? '<div class="trend">'+zus.replace(/^ /,'')+'</div>' : ''));
+          return tr + (gew && !ss ? '<div class="note">Kein Vergleichswert zum Amtsantritt</div>' : ''); })()
       + (i.rangVergleich||[]).map(function(v){ if(!v || (gemischt && v.regierung)) return ''; var r=rangTrend(a.rang,v.rang); return '<div class="rtrend '+urteilCls(r.u)+'"><span class="ar" aria-hidden="true">'+r.pfeil+'</span> Seit Amtsantritt: '+(r.u==="unverändert" ? 'Platz unverändert' : 'Platz '+v.rang+' → '+a.rang)+'</div>'; }).join('')
-      + (i.art==="rating" ? '<div class="note">Platz bei Regierungsantritt: nicht ermittelt</div>' : '')
-      + (startPlatz(i) ? '<div class="note">Platz bei Regierungsantritt: '+startPlatz(i).rang+' von '+startPlatz(i).n+'</div>' : '')
-      + (i.typ==="neutral" && !i.ausgeblendet && !i.ohneTrend && a.rang!=null && !startPlatz(i) ? '<div class="note">Platz bei Regierungsantritt: nicht verfügbar</div>' : '')
       + (i.typ==="neutral" ? '<div class="note">'+(i.rangText||"Rang 1 = höchster Wert")+'</div>' : '')
       + (i.warnung ? '<p class="warn">'+i.warnung+'</p>' : '')
       + (i.datenHinweis ? '<p class="altdaten">⏳ Neuere Eurostat-Daten noch nicht verfügbar</p>' : '')
@@ -507,8 +508,8 @@ else {
       return out; };
     var ERG=null;
     var einsetzen=function(){ if(!ERG) ERG=berechne(); [].slice.call(document.querySelectorAll("section.gruppe")).forEach(function(s){ if(s.querySelector(".gsieger")) return; var r=ERG[s.getAttribute("data-g")], h=s.querySelector("h2"); if(!r||!h) return;
-        var info=infoIcon("Bester durchschnittlicher Platz in dieser Gruppe, gerechnet über die "+r.N+" Kennzahlen mit Wertung (zusammengelegte zählen als eine, nur Daten ab 2024). Jede Kennzahl zählt gleich viel, bei Gleichstand (auf eine Dezimale) sind alle Länder genannt. Plätze bei Kennzahlen mit weniger als 27 Ländern sind auf 27 Länder umgerechnet, Länder mit zu wenigen Werten sind nicht berücksichtigt. Eine niedrigere Zahl heißt: im Schnitt weiter vorne.");
-        var bl=h.querySelector(".bil"); (bl||h).insertAdjacentHTML(bl?"beforebegin":"beforeend",'<span class="gsieger">'+TR+' <span>Bester Ø-Platz: <b>'+r.top.join(", ")+'</b> ('+f1(r.best)+')'+(r.at!=null && !r.atWin ? ' · Österreich: <b>'+f1(r.at)+'</b>' : r.atWin ? ' · das ist Österreich' : '')+'</span>'+info+'</span>'); }); };
+        var info=infoIcon("Pokal für den besten durchschnittlichen Platz in dieser Gruppe (AT = Österreich), gerechnet über die "+r.N+" Kennzahlen mit Wertung (zusammengelegte zählen als eine, nur Daten ab 2024). Jede Kennzahl zählt gleich viel, bei Gleichstand (auf eine Dezimale) sind alle Länder genannt. Plätze bei Kennzahlen mit weniger als 27 Ländern sind auf 27 Länder umgerechnet, Länder mit zu wenigen Werten sind nicht berücksichtigt. Eine niedrigere Zahl heißt: im Schnitt weiter vorne.");
+        var bl=h.querySelector(".bil"); (bl||h).insertAdjacentHTML(bl?"beforebegin":"beforeend",'<span class="gsieger">'+TR+' <span class="gsz"><b>'+r.top.join(", ")+'</b> '+f1(r.best)+(r.at!=null && !r.atWin ? ' · AT: <b>'+f1(r.at)+'</b>' : r.atWin ? ' · AT' : '')+'</span>'+info+'</span>'); }); };
     var ap3=document.getElementById("app"); if(ap3){ einsetzen(); new MutationObserver(einsetzen).observe(ap3,{childList:true,subtree:true}); window.GRUPPENSIEGER=function(){ if(!ERG) ERG=berechne(); return ERG; }; } })();
   // Kachel „Infrastruktur-Vorhaben“ (von Hand gepflegt, ohne EU-Vergleich) in der Gruppe Infrastruktur
   (function(){ var nurAT=D.indikatoren.filter(function(i){ return i.oesterreich && i.id!=="insolvenzen" && !(i.laender && i.laender.length); }).map(function(i){ return i.id; });

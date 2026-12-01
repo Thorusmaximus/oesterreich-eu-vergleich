@@ -561,3 +561,5 @@ tr.svsub td.svn a{color:inherit}
 
 .gh .gsieger{flex-basis:100%;margin:-4px 0 2px;font-size:.82rem;font-weight:400;color:var(--mut)}.gh .gsieger b{font-weight:700}
 .gh .gsieger{text-transform:none;letter-spacing:normal}
+.gsieger .gsz{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.gsieger .gsz{min-width:0}
