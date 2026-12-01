@@ -547,3 +547,5 @@ tr.svsub td.svn a{color:inherit}
 .avgch small.inl{display:block;grid-column:auto;font-weight:400}
 .avgch .avgl small{font-weight:400}
 .svgl .svlg{display:block;grid-column:1/-1;margin-top:0;color:var(--mut);font-size:.75rem}
+
+.infopop{white-space:pre-line}
