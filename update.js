@@ -743,6 +743,7 @@ function rankAt(data, t, sc) {
   const list = Object.keys(NAMES).filter(c => data[c] && data[c][t] !== undefined)
     .map(c => ({ code: c, name: NAMES[c], value: data[c][t], score: sc(data[c][t]) }));
   list.forEach(x => x.rank = 1 + list.filter(y => r1(y.score) < r1(x.score)).length);
+  list.forEach(x => x.rankMid = x.rank + (list.filter(y => y.rank === x.rank).length - 1) / 2); // mittlerer Platz bei Gleichstand (für Durchschnitte)
   return list.sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name, "de")).map(({ score, ...rest }) => rest);
 }
 const avg = (data, c, t, k, takt) => {
@@ -827,12 +828,12 @@ function berechne(ind0, js) {
       euDd = e1 - e0;
       if (ind.typ !== "neutral" && !ind.trendNeutral) { const rel = ds - (sc(e1) - sc(e0)); euUrteil = rel < -ind.schwelle ? "besser" : rel > ind.schwelle ? "schlechter" : "unverändert"; }
     }
-    seitStart = { t: startP, wert: meS.value, rang: meS.rank, n: rkS.length, schnitt: r1(a0), veraenderung: r1(dd),
+    seitStart = { t: startP, wert: meS.value, rang: meS.rank, rangMid: meS.rankMid, n: rkS.length, schnitt: r1(a0), veraenderung: r1(dd),
       richtung: dd > ind.schwelle ? "steigend" : dd < -ind.schwelle ? "sinkend" : "stabil",
       urteil: urt(ds, dd), euVeraenderung: euDd != null ? r1(euDd) : null, euUrteil };
   }
-  if (seitStart) ranks.forEach(x => { const q = rkS.find(y => y.code === x.code); x.rankStart = q ? q.rank : null; }); // Platz jedes Landes beim Amtsantritt (für das Durchschnittsranking)
-  const rangVergleich = seitStart && ind.typ !== "neutral" ? [{ label: "bei Regierungsantritt", t: startP, rang: seitStart.rang, n: seitStart.n, regierung: true }] : [];
+  if (seitStart) ranks.forEach(x => { const q = rkS.find(y => y.code === x.code); x.rankStart = q ? q.rank : null; x.rankStartMid = q ? q.rankMid : null; }); // Platz jedes Landes beim Amtsantritt (für das Durchschnittsranking)
+  const rangVergleich = seitStart && ind.typ !== "neutral" ? [{ label: "bei Regierungsantritt", t: startP, rang: seitStart.rang, rangMid: seitStart.rangMid, n: seitStart.n, regierung: true }] : [];
   // Gibt es bei Eurostat keinen EU-Gesamtwert (z. B. Kriminalität), nehmen wir den einfachen Mittelwert der EU-Länder
   const euMittel = t => { const v = rankAt(data, t, sc).map(x => x.value).filter(x => x != null); return v.length >= MIN_LAENDER ? Math.round(v.reduce((p, q) => p + q, 0) / v.length * 100) / 100 : null; };
   const verlauf = [];
@@ -841,7 +842,7 @@ function berechne(ind0, js) {
     id: ind.id, name: ind.name, pfeilModus: "wert", typ: ind.typ, dez: DEZ, suffix: ind.suffix ?? " %", diffEinheit: ind.diffEinheit || "Prozentpunkte", hinweis: ind.hinweis || null, umfrage: ind.umfrage || null, umstritten: !!ind.umstritten, trendNeutral: !!(ind.trendNeutral || ind.typ === "neutral"), schwelle: ind.schwelle ?? null, schwelleArt: ind.schwelleArt || "fest", datensatz: ind.dataset || null, zusatz: ladeZusatz(ind), takt, einheit: ind.einheit, rangText: ind.rangText,
     periode: latest, vorherPeriode: vorher, anzahlLaender: ranks.length, alter,
     warnung: alter > (ind.maxAlter ?? cfg.maxAlter) ? `Der letzte verfügbare Wert ist ${alter} Monate alt. Möglicherweise hat Eurostat den Datensatz umgestellt.` : null,
-    oesterreich: { wert: me.value, rang: me.rank, wertVorher: meV?.value ?? null, rangVorher: meV?.rank ?? null,
+    oesterreich: { wert: me.value, rang: me.rank, rangMid: me.rankMid, wertVorher: meV?.value ?? null, rangVorher: meV?.rank ?? null,
       schnitt: r1(avgNow), schnittVorher: r1(avgPrev), veraenderung: r1(delta),
       richtung: delta > ind.schwelle ? "steigend" : delta < -ind.schwelle ? "sinkend" : "stabil",
       urteil: urt(dScore, delta) },
@@ -874,6 +875,7 @@ function berechneRating() {
     return zeile(code, NAMES[code], raw.laender[code]);
   });
   rows.forEach(x => x.rank = 1 + rows.filter(y => y.schnitt < x.schnitt).length);
+  rows.forEach(x => x.rankMid = x.rank + (rows.filter(y => y.rank === x.rank).length - 1) / 2);
   rows.sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name, "de"));
   const me = rows.find(x => x.code === "AT");
   // Trend pro Land nur dort, wo in ratings.json ein Vorjahresstand ("vorher") hinterlegt ist
@@ -897,7 +899,7 @@ function berechneRating() {
     einheit: "Durchschnitt der Ratings von S&P, Moody's und Fitch",
     rangText: "Rang 1 = beste durchschnittliche Bonitätsnote. Gleichstand teilt den Platz",
     hinweis: "Viele Länder haben dieselbe oder eine fast gleiche Note, deshalb gibt es viele Gleichstände. Ein Platz unterscheidet sich oft nur um eine Notenstufe.",
-    anzahlLaender: rows.length, oesterreich: { ...me, rang: me.rank }, beste: rows[0], schlechteste: rows[rows.length - 1],
+    anzahlLaender: rows.length, oesterreich: { ...me, rang: me.rank, rangMid: me.rankMid }, beste: rows[0], schlechteste: rows[rows.length - 1],
     laender: rows, schweiz: raw.schweiz ? zeile("CH", "Schweiz", raw.schweiz) : null
   };
 }
