@@ -570,3 +570,4 @@ tr.svsub td.svn a{color:inherit}
 .langsw{position:fixed;top:8px;right:8px;z-index:50;display:flex;border:1px solid rgba(128,140,170,.4);border-radius:999px;overflow:hidden;background:var(--card,#fff);font-size:.72rem}
 .langsw button{border:0;background:transparent;color:inherit;padding:4px 9px;cursor:pointer;font:inherit;letter-spacing:.06em}
 .langsw button[aria-pressed="true"]{background:rgba(90,110,200,.25);font-weight:600}
+.trend .gl{color:var(--ink)}
