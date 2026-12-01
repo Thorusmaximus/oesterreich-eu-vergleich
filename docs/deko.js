@@ -95,7 +95,7 @@
     var alle=gl.concat(ngl).sort(function(a,b){ return a.i.name.localeCompare(b.i.name,'de'); });
     var lnk=function(l){ return l.map(function(r){ return '<a href="indikator.html?id='+encodeURIComponent(r.i.id)+'">'+r.i.name+'</a>'; }).join(', '); };
     var zeile=function(r){ var w=Math.abs(r.d)/mx*50, pos=r.d>0;
-      return '<a class="pg-z" href="indikator.html?id='+encodeURIComponent(r.i.id)+'"><span class="pg-n">'+r.i.name+'</span><span class="pg-b"><span class="pg-m"></span><span class="pg-f '+(r.neu?'neu':pos?'good':'bad')+'" style="'+(pos?'left:50%':'right:50%')+';width:'+w+'%"></span></span><span class="pg-w '+(r.neu?'neu':pos?'good':'bad')+'">'+(r.neu?Math.abs(r.d)+(pos?' vorn':' hinten'):(pos?'+':'−')+Math.abs(r.d))+'</span><span class="pg-p">Platz '+r.von+' → '+r.nach+'</span></a>'; };
+      return '<a class="pg-z" href="indikator.html?id='+encodeURIComponent(r.i.id)+'"><span class="pg-n">'+r.i.name+'</span><span class="pg-b"><span class="pg-m"></span><span class="pg-f '+(r.neu?'neu':pos?'good':'bad')+'" style="'+(pos?'left:50%':'right:50%')+';width:'+w+'%"></span></span><span class="pg-w '+(r.neu?'neu':pos?'good':'bad')+'">'+(pos?'+':'−')+Math.abs(r.d)+'</span><span class="pg-p">Platz '+r.von+' → '+r.nach+'</span></a>'; };
     var box=document.createElement("details"); box.className="pgbox";
     box.innerHTML='<summary><span class="gi">'+svg("saeulen")+'</span><span class="pg-t">Platzveränderung je Kennzahl</span><span class="auf" aria-hidden="true"></span></summary>'
       +'<div class="pg-k"><span>\u2190 schlechter</span><span>besser \u2192</span></div>'

@@ -536,3 +536,5 @@ h1 a.home{color:inherit;text-decoration:none}
 .sustg li.gd details>summary>span{flex:1}
 .sustg li.gd details>ul{margin:0 0 6px 14px;padding:0 0 0 8px;border-left:2px solid var(--line)}
 .gdt{font-size:.8rem;color:var(--mut)}.gdt summary{cursor:pointer}
+.avgb .avgz{all:unset;cursor:pointer;color:inherit;text-decoration:underline dotted;text-underline-offset:2px}
+.avgb .avgz.on{font-weight:600;text-decoration:underline}

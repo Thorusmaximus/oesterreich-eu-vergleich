@@ -16,7 +16,7 @@
 <meta property="og:description" content="Was sich verändert hat. Mit Zahlen, nicht mit Meinungen. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=39f7f592">
+<link rel="stylesheet" href="style.css?v=ca52c714">
 </head>
 <body>
 <main>
@@ -220,6 +220,7 @@ else {
         Object.keys(cs).forEach(function(k){ var c=cs[k]; if(!c.r.length) return; p.laender.push({code:k,name:c.name,rank:Math.max(1,Math.round(mean(c.r)*nb)),rankStart:c.s.length?Math.max(1,Math.round(mean(c.s)*nb)):null,value:null}); });
         var at=p.laender.filter(function(c){ return c.code==="AT"; })[0]; if(at) p.oesterreich={rang:at.rank,urteil:null};
         var va=[], vb=[]; m.forEach(function(x){ var v=(x.rangVergleich||[]).filter(function(q){ return q && q.regierung; })[0]; if(v && v.n && x.oesterreich && x.oesterreich.rang!=null){ vb.push(v.rang/v.n); va.push(x.oesterreich.rang/x.anzahlLaender); } });
+        p.avgIds=m.filter(function(x){ var v=(x.rangVergleich||[]).filter(function(q){ return q && q.regierung; })[0]; return v && v.n && x.oesterreich && x.oesterreich.rang!=null; }).map(function(x){ return x.id; });
         if(va.length){ p.rangVergleich=[{regierung:true,rang:Math.round(mean(vb)*nb),n:nb}]; p.avgRang=Math.round(mean(va)*nb); }
         out.push(p);
       });
@@ -356,10 +357,10 @@ else {
     var mr = function(k, txt){ return '<button type="button" class="zb rb '+k+'" data-fz="'+k+'" aria-pressed="false"><b>'+r[k]+'</b> '+txt+'</button>'; };
     var TROPHY='<svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg>';
     var avgHtml = ""; (function(){ // Durchschnittlicher Platz Österreichs (Kennzahlen mit Wertung), auf 27 Länder umgerechnet
-      var a=0, b=0, n=0;
-      gruppiere(D.indikatoren).forEach(function(i){ if(!i.typ || i.typ==="neutral" || !i.oesterreich || !i.anzahlLaender) return; var v=(i.rangVergleich||[]).filter(function(q){ return q && q.regierung; })[0]; if(!v || !v.n) return; a += (i.avgRang!=null ? i.avgRang : i.oesterreich.rang)/i.anzahlLaender; b += v.rang/v.n; n++; });
+      var a=0, b=0, n=0, ids=[];
+      gruppiere(D.indikatoren).forEach(function(i){ if(!i.typ || i.typ==="neutral" || !i.oesterreich || !i.anzahlLaender) return; var v=(i.rangVergleich||[]).filter(function(q){ return q && q.regierung; })[0]; if(!v || !v.n) return; (i.avgIds||[i.id]).forEach(function(x){ ids.push(x); }); a += (i.avgRang!=null ? i.avgRang : i.oesterreich.rang)/i.anzahlLaender; b += v.rang/v.n; n++; });
       if(n<10) return; var f=function(x){ return (x/n*27).toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1}); };
-      avgHtml = '<span class="lg">Durchschnittlicher Platz</span><span class="kt">Ø Platz</span>: <b>'+f(b)+'</b> bei Amtsantritt, <b>'+f(a)+'</b> heute<br><small class="avgb">gerechnet über die '+n+' Kennzahlen mit Wertung (teilweise zusammengelegte), die es schon beim Amtsantritt gab</small>'+(window.AVGPLATZ ? '<a href="#durchschnittsranking" class="avglink">Österreichs Platz im Durchschnittsranking: <b>'+window.AVGPLATZ.platz+' von '+window.AVGPLATZ.n+'</b></a>' : '')+infoIcon("Mittelwert aller Plätze Österreichs bei den "+n+" Kennzahlen mit Wertung, für die es einen Platz bei Amtsantritt und heute gibt. Jede Kennzahl zählt gleich viel, ähnliche Kennzahlen zählen zusammen als eine. Plätze bei Kennzahlen mit weniger als 27 Ländern sind auf 27 Länder umgerechnet. Hier zählen nur Kennzahlen, für die es auch einen Platz bei Amtsantritt gibt. Das Durchschnittsranking aller Länder nutzt dagegen alle Kennzahlen mit Wertung und den aktuellsten verfügbaren Stand (nicht älter als 2024), deshalb kann Österreichs Wert dort leicht abweichen. Eine niedrigere Zahl heißt: im Schnitt weiter vorne.");
+      avgHtml = '<span class="lg">Durchschnittlicher Platz</span><span class="kt">Ø Platz</span>: <b>'+f(b)+'</b> bei Amtsantritt, <b>'+f(a)+'</b> heute<br><small class="avgb"><button type="button" class="avgz" aria-pressed="false">gerechnet über die '+n+' Kennzahlen mit Wertung (teilweise zusammengelegte), die es schon beim Amtsantritt gab. Antippen zeigt die gezählten Kacheln.</button></small>'+((window.AVGIDS=ids, window.AVGPLATZ) ? '<a href="#durchschnittsranking" class="avglink">Österreichs Platz im Durchschnittsranking: <b>'+window.AVGPLATZ.platz+' von '+window.AVGPLATZ.n+'</b></a>' : '')+infoIcon("Mittelwert aller Plätze Österreichs bei den "+n+" Kennzahlen mit Wertung, für die es einen Platz bei Amtsantritt und heute gibt. Jede Kennzahl zählt gleich viel, ähnliche Kennzahlen zählen zusammen als eine. Plätze bei Kennzahlen mit weniger als 27 Ländern sind auf 27 Länder umgerechnet. Hier zählen nur Kennzahlen, für die es auch einen Platz bei Amtsantritt gibt. Das Durchschnittsranking aller Länder nutzt dagegen alle Kennzahlen mit Wertung und den aktuellsten verfügbaren Stand (nicht älter als 2024), deshalb kann Österreichs Wert dort leicht abweichen. Eine niedrigere Zahl heißt: im Schnitt weiter vorne.");
     })();
     var big = function(k, txt, src){ var v=src[k]; return '<button type="button" class="zb hb '+k+'" data-fz="'+k+'" aria-pressed="false"><b>'+v+'</b><span>'+txt+'</span></button>'; };
     el.innerHTML = '<div class="hk">Werte seit Amtsantritt'+infoIcon("Gezählt wird jede Kennzahl einzeln, bei zusammengeführten Fenstern jede Variante. Die Zahlen zeigen, wie sich Österreich seit dem Amtsantritt verändert hat, nicht, warum. Verglichen wird der Wert beim Amtsantritt (März 2025) mit dem aktuellen Wert, bei Monatswerten jeweils als Durchschnitt der letzten drei Monate, bei Jahreswerten das jeweilige Jahr. Bei Kennzahlen mit Wertung zählt „unverändert“, wenn die Änderung unter einer kleinen Schwelle liegt. Jede Kennzahl zählt gleich viel, eine Gewichtung fehlt: Ein kleiner Wert und ein großer zählen gleich, deshalb sagt die Zählung wenig darüber, ob die Gesamtlage besser oder schlechter geworden ist. „Ohne Wertung“ sind Kennzahlen, bei denen nicht bewertet wird, ob ein höherer oder niedrigerer Wert besser ist, und solche, für die es keinen Wert zum Amtsantritt gibt. Ein Tipp auf eine Zahl zeigt nur die passenden Fenster, ein zweiter Tipp hebt den Filter wieder auf.")+'</div>'
@@ -382,7 +383,20 @@ else {
     });
   })();
   var fSt="alle", fRk="alle", fGr="";
+  var fZ=null;
+  function zOff(){ if(!fZ) return; fZ=null; var b=document.querySelector(".avgz"); if(b){ b.classList.remove("on"); b.setAttribute("aria-pressed","false"); } }
+  function idVon(w){ var a=w.querySelector('a[href*="id="]'); var m=a && /[?&]id=([^&"]+)/.exec(a.getAttribute("href")); return m ? decodeURIComponent(m[1]) : ""; }
+  function filtereZ(){
+    document.querySelectorAll(".kw").forEach(function(w){ var vars=w.querySelectorAll(".var");
+      if(vars.length){ var zeige=null, ok={}; vars.forEach(function(v){ var o=!!fZ[v.getAttribute("data-v")]; ok[v.getAttribute("data-v")]=o; if(o && !zeige) zeige=v; }); vars.forEach(function(v){ v.style.display = v===zeige ? "" : "none"; }); w.style.display = zeige ? "" : "none";
+        w.querySelectorAll(".umsch button").forEach(function(bt){ bt.style.display = ok[bt.getAttribute("data-v")] ? "" : "none"; }); }
+      else w.style.display = fZ[idVon(w)] ? "" : "none"; });
+    ["az","nd"].forEach(function(id){ var e=document.getElementById(id); if(e) e.style.display="none"; });
+    document.querySelectorAll(".vtiles").forEach(function(t){ var n=0; t.querySelectorAll(".vk").forEach(function(k){ var o=!!fZ[idVon(k)]; k.style.display=o?"":"none"; if(o) n++; }); t.hidden = !n; });
+    document.querySelectorAll(".gruppe").forEach(function(sc){ sc.style.display = (sc.querySelector(".kw:not([style*='none'])") || sc.querySelector(".vtiles:not([hidden]) .vk:not([style*='none'])")) ? "" : "none"; });
+  }
   function filtere(){
+    if(fZ){ filtereZ(); return; }
     var q = (document.getElementById("suche").value||"").trim().toLowerCase(), av = fSt==="ausgebl" || fGr==="__ausgebl", fs = fGr==="__neutral" ? "neutral" : fSt, mitW = fGr==="__bew" && fSt==="alle";
     document.querySelectorAll(".kw").forEach(function(w){
       var sec = w.closest(".gruppe"), gf = (sec && sec.getAttribute("data-gf")) || "";
@@ -420,6 +434,7 @@ else {
     document.querySelectorAll(".gruppe").forEach(function(s){ var gOk = !fGr || fGr==="__neutral" || fGr==="__bew" || s.getAttribute("data-g")===fGr || (av && (fGr==="__az" || fGr==="__ausgebl")); s.style.display = gOk && (s.querySelector(".kw:not([style*='none'])") || ((av || (q && fSt==="alle" && fRk==="alle")) && s.querySelector(".vtiles:not([hidden]) .vk:not([style*='none'])"))) ? "" : "none"; });
   }
   window.__st = function(f){
+    zOff();
     if(f.charAt(0)==="r" && f!=="rgleich" || f==="rgleich") fRk = (fRk===f ? "alle" : f); else fSt = (fSt===f ? "alle" : f);
     document.querySelectorAll(".zb").forEach(function(b){ var k = b.getAttribute("data-fz"), on = k===fSt || k===fRk; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
     filtere();
@@ -429,12 +444,13 @@ else {
       var b = e.target.closest("button"); if(!b) return;
       box.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x===b); });
       fGr=b.getAttribute("data-g");
-      filtere();
+      zOff(); filtere();
       var fb=document.getElementById("fbox"), fbt=document.getElementById("fbtn"); if(fb && fb.classList.contains("offen")){ fb.classList.remove("offen"); fbt.setAttribute("aria-expanded","false"); }
       document.getElementById("fdot").hidden = !fGr;
     });
   });
-  document.getElementById("suche").addEventListener("input", filtere);
+  document.getElementById("suche").addEventListener("input", function(){ zOff(); filtere(); });
+  document.addEventListener("click", function(e){ var b=e.target.closest&&e.target.closest(".avgz"); if(!b) return; if(fZ){ zOff(); filtere(); return; } fZ={}; (window.AVGIDS||[]).forEach(function(x){ fZ[x]=1; }); b.classList.add("on"); b.setAttribute("aria-pressed","true"); filtere(); var fl=document.querySelector(".suche"); if(fl) fl.scrollIntoView({behavior:"smooth",block:"start"}); });
   app.addEventListener("click", function(e){
     var b = e.target.closest && e.target.closest(".gb"); if(!b) return;
     var sec = b.closest(".gruppe"), f = b.getAttribute("data-gf"), neu = sec.getAttribute("data-gf")===f ? "" : f;
