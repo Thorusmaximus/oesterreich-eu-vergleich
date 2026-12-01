@@ -205,7 +205,7 @@ else {
         var gew=ok.filter(function(x){ return !(x.typ==="neutral" || x.trendNeutral || (!x.ausgeblendet && trendBilanzen(x).indexOf("neutral")>=0)); });
         var neu=!gew.length, m=neu ? ok : gew, sicht=m.filter(function(x){ return !x.ausgeblendet; }); if(sicht.length) m=sicht;
         var nb=Math.round(mean(m.map(function(x){ return x.anzahlLaender; })));
-        var p={id:m[0].id,name:g.name,sub:m.map(function(x){ return x.name; }).join(", "),grp:g.id,typ:neu?"neutral":m[0].typ,trendNeutral:false,ausgeblendet:m.every(function(x){ return x.ausgeblendet; }),periode:m[0].periode,anzahlLaender:nb,laender:[],oesterreich:null,seitStart:{n:nb},rangVergleich:null};
+        var p={id:m[0].id,name:m.length>1 ? g.name : m[0].name,sub:m.length>1 ? m.map(function(x){ return x.name; }).join(", ") : "",grp:g.id,typ:neu?"neutral":m[0].typ,trendNeutral:false,ausgeblendet:m.every(function(x){ return x.ausgeblendet; }),periode:m[0].periode,anzahlLaender:nb,laender:[],oesterreich:null,seitStart:{n:nb},rangVergleich:null};
         var cs={}, ens=function(c){ return cs[c.code]||(cs[c.code]={name:c.name,r:[],s:[]}); };
         m.forEach(function(x){ x.laender.forEach(function(c){ var e=ens(c); if(c.rank!=null) e.r.push(c.rank/x.anzahlLaender); if(c.rankStart!=null && x.seitStart && x.seitStart.n) e.s.push(c.rankStart/x.seitStart.n); }); });
         Object.keys(cs).forEach(function(k){ var c=cs[k]; if(!c.r.length) return; p.laender.push({code:k,name:c.name,rank:Math.max(1,Math.round(mean(c.r)*nb)),rankStart:c.s.length?Math.max(1,Math.round(mean(c.s)*nb)):null,value:null}); });
