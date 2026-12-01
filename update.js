@@ -1197,7 +1197,7 @@ function berechneTerror(result) {
   const js = { id: ["geo", "time"], size: [codes.length, jahre.length], dimension: { geo: { category: { index: idx(codes) } }, time: { category: { index: idx(jahre) } } },
     value: codes.flatMap(c => jahre.map(y => pop[c] ? (raw.jahre[y][c] || 0) / pop[c] * 10 : null)) };
   const ind = TERROR_IND, r = berechne(ind, js), n = (c, y) => raw.jahre[y]?.[c] || 0;
-  r.laender.forEach(x => { x.zus = n(x.code, r.periode) + " gemeldet (auch vereitelte)"; });
+  r.laender.forEach(x => { x.zus = n(x.code, r.periode) + " gemeldet (inkl. vereitelte)"; });
   r.oesterreich.anzahl = n("AT", r.periode); r.oesterreich.anzahlVorher = n("AT", String(+r.periode - 1));
   r.stand = raw.stand; r.quelle = raw.quelle; r.hinweisDaten = raw.hinweis;
   r.euGesamt = Object.values(raw.jahre[r.periode] || {}).reduce((a, b) => a + b, 0);
