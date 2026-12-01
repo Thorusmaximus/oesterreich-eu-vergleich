@@ -541,3 +541,8 @@ h1 a.home{color:inherit;text-decoration:none}
 .gtog{all:unset;cursor:pointer;font-size:.8rem;color:var(--mut);text-decoration:underline dotted}
 tr.svsub td{font-size:.85rem;padding-left:14px;background:transparent}
 tr.svsub td.svn a{color:inherit}
+.avgch{margin:10px 12px 10px;padding:6px 10px 4px;border:1px dashed var(--line);border-radius:8px}
+.avgch h4{margin:4px 0 0;font-size:.78rem;font-weight:600;color:var(--mut)}
+.avgch .avgl{padding:0;margin-top:4px}.avgch .avgl li:first-child{border-top:0}
+.avgch small.inl{display:block;grid-column:auto;font-weight:400}
+.avgch .avgl small{font-weight:400}
