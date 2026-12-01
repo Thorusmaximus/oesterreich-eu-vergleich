@@ -497,9 +497,9 @@ else {
     var f1=function(x){ return x.toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1}); };
     var berechne=function(){ var out={}, G={};
       gruppiere(D.indikatoren.concat(versteckt).filter(neuGenug)).forEach(function(i){ if(!i.typ || i.typ==="neutral" || i.trendNeutral || !i.anzahlLaender || !(i.laender||[]).length) return; var g=((i.mem?i.mem[0]:i).gruppe)||"Weitere"; (G[g]=G[g]||[]).push(i); });
-      Object.keys(G).forEach(function(g){ var L=G[g], N=L.length; if(N<5) return; var S={};
+      Object.keys(G).forEach(function(g){ var L=G[g], N=L.length; if(N<3) return; var S={};
         L.forEach(function(i){ i.laender.forEach(function(c){ if(c.rank==null) return; var s=S[c.code]||(S[c.code]={name:c.name,sum:0,n:0}); s.sum+=(c.rankMid!=null?c.rankMid:c.rank)/i.anzahlLaender; s.n++; }); });
-        var need=Math.max(4,Math.ceil(N*0.6)), R=Object.keys(S).map(function(k){ var s=S[k]; return {code:k,name:s.name,avg:Math.round(s.sum/s.n*27*10)/10,n:s.n}; }).filter(function(x){ return x.n>=need; });
+        var need=Math.max(2,Math.ceil(N*0.6)), R=Object.keys(S).map(function(k){ var s=S[k]; return {code:k,name:s.name,avg:Math.round(s.sum/s.n*27*10)/10,n:s.n}; }).filter(function(x){ return x.n>=need; });
         if(R.length<10) return; var best=Math.min.apply(null,R.map(function(x){ return x.avg; })), top=R.filter(function(x){ return x.avg===best; }), at=R.filter(function(x){ return x.code==="AT"; })[0];
         out[g]={N:N,top:top.map(function(x){ return x.name; }),best:best,at:at?at.avg:null,atWin:!!(at && at.avg===best)}; });
       return out; };
