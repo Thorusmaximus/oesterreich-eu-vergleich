@@ -490,6 +490,11 @@ else {
     this.setAttribute("aria-expanded", o ? "true" : "false");
   });
 }
+
+  // Kachel „Infrastruktur-Vorhaben“ (von Hand gepflegt, ohne EU-Vergleich) in der Gruppe Infrastruktur
+  (function(){ var einfuegen=function(){ var sec=[].slice.call(document.querySelectorAll("section.gruppe")).filter(function(s){ var h=s.querySelector("h2"); return h && /^\s*Infrastruktur/i.test(h.textContent); })[0]; if(!sec || sec.querySelector(".vorhabenk")) return; var t=sec.querySelector(".tiles"); if(!t) return;
+      t.insertAdjacentHTML("beforeend",'<a class="card tile vorhabenk" href="vorhaben.html"><div class="t">Infrastruktur-Vorhaben der Regierung</div><div class="r">19,5 Mrd. €</div><div class="note">ÖBB-Rahmenplan 2027 bis 2032. Dazu Straße und Breitband. Von Hand gepflegt, ohne EU-Vergleich und ohne Wertung.</div><div class="more">Details →</div></a>'); };
+    var ap=document.getElementById("app"); if(!ap) return; einfuegen(); new MutationObserver(einfuegen).observe(ap,{childList:true,subtree:true}); })();
 </script>
 </body>
 </html>

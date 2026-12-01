@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>Infrastruktur-Vorhaben | Regierungstracker Österreich</title>
+<meta name="description" content="Was die Bundesregierung für Bahn, Straße und Breitband beschlossen oder angekündigt hat, mit Summen und Quelle.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Regierungstracker Österreich: Infrastruktur-Vorhaben">
+<meta property="og:description" content="Was sich verändert hat. Mit Zahlen, nicht mit Meinungen. Die neun Bundesländer im Vergleich.">
+<meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css?v=a0a9b19b">
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← Österreich</a>
+<h1>Infrastruktur-Vorhaben der Bundesregierung</h1>
+<p class="note">Von Hand gepflegt, Stand 1. Dezember 2026. Gezeigt werden Summen laut Quelle. Es gibt keine Wertung und keinen EU-Vergleich, und die Summen sind nicht gegenseitig vergleichbar: Sie decken unterschiedliche Zeiträume ab und können sich überschneiden (das Doppelbudget enthält zum Beispiel Mittel für die Bahn). Wie viel der Staat tatsächlich investiert, zeigt die Kennzahl „Staatsinvestitionen“ im EU-Vergleich.</p>
+<div id="app"></div>
+</main>
+<script>
+var V=[
+ {d:"2026-06-17",t:"ÖBB-Rahmenplan 2027 bis 2032",b:"rund 19,5 Mrd. €",
+  x:"Die Regierung hat den Rahmenplan für den Ausbau der Schieneninfrastruktur beschlossen. Das Investitionsvolumen beträgt rund 19,5 Milliarden Euro für sechs Jahre. Dazu kommen laut ÖBB rund 5 Milliarden Euro für die Instandhaltung bestehender Anlagen. Genannt werden unter anderem der Brenner-Nordzulauf (Inbetriebnahme 2039) und die Nordbahn (Fertigstellung 2034).",
+  u:"https://www.bmimi.gv.at/en/service/press/releases/2026/0617-framework-plan.html",ut:"Bundesministerium für Innovation, Mobilität und Infrastruktur",
+  w:[{t:"ÖBB Infrastruktur: Rahmenplan 2027–2032",u:"https://infrastruktur.oebb.at/en/projects-for-austria/rahmenplan"}]},
+ {d:"2026-07-10",t:"Doppelbudget 2027 und 2028",b:"rund 32 Mrd. € für Bahn und Straße",
+  x:"Das vom Nationalrat beschlossene Doppelbudget enthält laut Quelle Investitionen von rund 32 Milliarden Euro in Bahn und Straße. Die Summe schließt Mittel für den Rahmenplan ein.",
+  u:"https://www.parlament.gv.at/aktuelles/news/Hitzige-Debatte-ueber-das-Doppelbudget-2027-28",ut:"Parlament"},
+ {d:"2025-11-12",t:"ASFINAG: Neubauprojekte",b:"rund 3,8 Mrd. €",
+  x:"Verkehrsminister Peter Hanke legte die Neubauprojekte der ASFINAG vor. Die S1 mit dem Lobautunnel soll 2026 mit dem Bau beginnen und bis 2040 fertig sein, die A5 wurde ins Bauprogramm aufgenommen, S10 und S36 werden fortgesetzt. Die S34 ist wegen laufender Gerichtsverfahren nicht in der Kostenrechnung enthalten. Der genannte Betrag gilt für die vorgelegten Neubauprojekte, einen Zeitraum nennt die Quelle nicht.",
+  u:"https://orf.at/stories/3411423/",ut:"ORF"},
+ {d:"2025-09-03",t:"Breitbandoffensive (angekündigt)",b:"40 Mio. € pro Jahr 2027 bis 2029",
+  x:"Die Bundesregierung kündigte für den Breitbandausbau jährlich 40 Millionen Euro in den Jahren 2027 bis 2029 an. Laut der Quelle ist das eine Ankündigung, kein Beschluss.",
+  u:"https://orf.at/stories/3404479/",ut:"ORF"}
+];
+function dat(s){ var a=s.split("-"); return +a[2]+"."+(+a[1])+"."+a[0]; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+document.getElementById("app").innerHTML=V.map(function(v){
+  return '<article class="card" style="margin:12px 0;padding:14px 16px"><div class="note">'+dat(v.d)+'</div><h2 style="margin:2px 0 4px;font-size:1.05rem">'+esc(v.t)+'</h2><div class="r" style="font-weight:700">'+esc(v.b)+'</div><p style="margin:8px 0">'+esc(v.x)+'</p><div class="note">Quelle: <a href="'+v.u+'" target="_blank" rel="noopener">'+esc(v.ut)+'</a>'+(v.w||[]).map(function(w){ return ', <a href="'+w.u+'" target="_blank" rel="noopener">'+esc(w.t)+'</a>'; }).join("")+'</div></article>';
+}).join("");
+</script>
+</body>
+</html>
