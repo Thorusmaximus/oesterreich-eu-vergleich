@@ -260,6 +260,7 @@ function detailRating(i){
   h += '<div class="card"><h2>'+i.name+infoIcon(i.erklaerung)+'</h2>'+'<div class="rank">Platz '+a.rang+' '+(i.anzahlLaender<27 ? teilPille(i) : '<small>von '+i.anzahlLaender+'</small>')+'</div>'
      + '<p class="note">Stand: '+datum(i.stand)+'.'+rangInfo(i)+'</p>'
      + (i.warnung ? '<p class="warn">'+i.warnung+'</p>' : '')
+     + (i.hinweis ? '<p class="note">'+i.hinweis+'</p>' : '')
      + (i.veraltet ? '<p class="warn">Aktualisierung fehlgeschlagen ('+i.fehler+'). Es werden die letzten Daten gezeigt.</p>' : '')
      + '<div class="grid">'
      + '<div><div class="k">Durchschnitt Österreich</div><div class="v">'+a.schnittText+'</div><div class="k">Notenstufe '+f2(a.schnitt)+'</div></div>'

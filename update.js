@@ -439,6 +439,7 @@ const INDICATORS = [
     alternativen: [ { dataset: "ilc_lvho07a", filter: "age=TOTAL&sex=T&rskpovth=TOTAL" } ],
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der Menschen in Haushalten, die mehr als 40 % ihres Einkommens fürs Wohnen ausgeben", rangText: "Rang 1 = geringste Wohnkostenbelastung",
+    hinweis: "Gemessen wird nur, wie viele Menschen mehr als 40 % ihres Einkommens fürs Wohnen ausgeben. Das hängt auch davon ab, ob Menschen Eigentümer oder Mieter sind und wie hoch ihr Einkommen ist.",
     ausblenden2025: true,
     typ: "niedrig", schwelle: 0.5, mock: { base: 10, step: 1 } }
   ,{ id: "eigentumsquote", name: "Eigentumsquote", takt: "jahr", dataset: "ilc_lvho02",
@@ -459,6 +460,7 @@ const INDICATORS = [
     alternativen: [ { dataset: "prc_hicp_minr", filter: "unit=RCH_A&coicop18=CP0411" }, { dataset: "prc_hicp_manr", filter: "unit=RCH_A&coicop=CP041" } ],
     maxAlter: 8, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 24,
     einheit: "% Veränderung der tatsächlich gezahlten Mieten zum Vorjahresmonat", rangText: "Rang 1 = geringster Mietanstieg",
+    hinweis: "Gemessen wird die Veränderung der tatsächlich gezahlten Mieten, nicht die Höhe. Regulierte Mieten steigen langsamer, was für Mieter günstig ist, aber das Angebot an Wohnungen einschränken kann. Neuvermietungen werden nicht getrennt gezeigt.",
     typ: "niedrig", schwelle: 0.5, mock: { base: 2, step: 0.4 } }
   ,{ id: "jugendarbeitslosigkeit", name: "Jugendarbeitslosigkeit", takt: "monat", dataset: "une_rt_m",
     filter: "s_adj=SA&age=Y_LT25&unit=PC_ACT&sex=T",
@@ -646,12 +648,14 @@ const INDICATORS = [
     faktor: 100, dez: 1, suffix: " ct", diffEinheit: "Cent pro kWh",
     einheit: "Cent pro kWh, Haushalte mit 2.500 bis 5.000 kWh Jahresverbrauch, inklusive Steuern und Abgaben (Halbjahreswerte)",
     rangText: "Rang 1 = niedrigster Strompreis", maxAlter: 14,
+    hinweis: "Der Preis enthält Steuern und Abgaben, die sich zwischen den Ländern stark unterscheiden. Ein niedriger Preis kann auch durch Förderungen entstehen und ist nicht automatisch besser.",
     typ: "niedrig", schwelle: 1, mock: { base: 14, step: 2.2 } }
   ,{ id: "strompreis-industrie", name: "Strompreise für Industrie", takt: "halbjahr", dataset: "nrg_pc_205",
     filter: "siec=E7000&nrg_cons=MWH2000-19999&unit=KWH&tax=X_VAT&currency=EUR", // mittlere Industrie, 2.000 bis 19.999 MWh Jahresverbrauch, ohne MwSt. und andere erstattungsfähige Steuern
     faktor: 100, dez: 1, suffix: " ct", diffEinheit: "Cent pro kWh",
     einheit: "Cent pro kWh, Unternehmen mit 2.000 bis 19.999 MWh Jahresverbrauch, ohne Mehrwertsteuer und andere erstattungsfähige Steuern (Halbjahreswerte)",
     rangText: "Rang 1 = niedrigster Strompreis", maxAlter: 14,
+    hinweis: "Verglichen wird ein mittlerer Industrieverbrauch ohne Mehrwertsteuer. Große Stromverbraucher bekommen in vielen Ländern Ermäßigungen, die hier nur teilweise erfasst sind.",
     typ: "niedrig", schwelle: 1, mock: { base: 9, step: 1.4 } }
 ];
 
@@ -879,6 +883,7 @@ function berechneRating() {
     id: "rating", name: "Kreditrating", art: "rating", typ: "niedrig", stand: raw.stand, quelle: raw.quelle, warnung, anzahlUnsicher: rows.reduce((n, x) => n + x.unsicher.length, 0),
     einheit: "Durchschnitt der Ratings von S&P, Moody's und Fitch",
     rangText: "Rang 1 = beste durchschnittliche Bonitätsnote. Gleichstand teilt den Platz",
+    hinweis: "Viele Länder haben dieselbe oder eine fast gleiche Note, deshalb gibt es viele Gleichstände. Ein Platz unterscheidet sich oft nur um eine Notenstufe.",
     anzahlLaender: rows.length, oesterreich: { ...me, rang: me.rank }, beste: rows[0], schlechteste: rows[rows.length - 1],
     laender: rows, schweiz: raw.schweiz ? zeile("CH", "Schweiz", raw.schweiz) : null
   };
