@@ -34,23 +34,29 @@
    "schwelle": 0.19,
    "schwelleArt": "relativ",
    "datensatz": "une_rt_m",
+   "datensaetze": [
+    "une_rt_m"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "monat",
    "einheit": "% der Erwerbspersonen, saisonbereinigt",
    "rangText": "Rang 1 = niedrigste Arbeitslosenquote",
-   "periode": "2026-09",
-   "vorherPeriode": "2026-06",
-   "anzahlLaender": 27,
-   "alter": 3,
+   "periode": "2026-10",
+   "vorherPeriode": "2026-07",
+   "anzahlLaender": 26,
+   "alter": 2,
    "warnung": null,
    "oesterreich": {
-    "wert": 6.3,
-    "rang": 16,
-    "rangMid": 17,
-    "wertVorher": 5.8,
-    "rangVorher": 14,
-    "schnitt": 6.4,
-    "schnittVorher": 5.9,
+    "wert": 6.6,
+    "rang": 15,
+    "rangMid": 16.5,
+    "wertVorher": 6.2,
+    "rangVorher": 15,
+    "schnitt": 6.5,
+    "schnittVorher": 6,
     "veraenderung": 0.5,
     "richtung": "steigend",
     "urteil": "schlechter"
@@ -60,37 +66,32 @@
    "beste": {
     "code": "CZ",
     "name": "Tschechien",
-    "value": 2.8,
+    "value": 3,
     "rank": 1,
     "rankMid": 1,
     "richtung": "stabil",
     "urteil": "unverändert",
-    "wertJetzt": 3.067,
-    "wertVorher": 3.067,
+    "wertJetzt": 3,
+    "wertVorher": 3.167,
     "rankStart": 1,
     "rankStartMid": 1,
-    "zus": "154 Tsd. Personen"
+    "zus": "165 Tsd. Personen"
    },
    "schlechteste": {
     "code": "FI",
     "name": "Finnland",
-    "value": 11,
-    "rank": 27,
-    "rankMid": 27,
+    "value": 10.6,
+    "rank": 26,
+    "rankMid": 26,
     "richtung": "stabil",
     "urteil": "unverändert",
-    "wertJetzt": 10.467,
-    "wertVorher": 10.567,
+    "wertJetzt": 10.5,
+    "wertVorher": 10.533,
     "rankStart": 26,
     "rankStartMid": 26,
-    "zus": "316 Tsd. Personen"
+    "zus": "305 Tsd. Personen"
    },
    "rangVerlauf": [
-    {
-     "t": "2021-10",
-     "rang": 13,
-     "n": 27
-    },
     {
      "t": "2021-11",
      "rang": 11,
@@ -158,12 +159,12 @@
     },
     {
      "t": "2022-12",
-     "rang": 12,
+     "rang": 11,
      "n": 27
     },
     {
      "t": "2023-01",
-     "rang": 12,
+     "rang": 13,
      "n": 27
     },
     {
@@ -328,7 +329,7 @@
     },
     {
      "t": "2025-10",
-     "rang": 13,
+     "rang": 14,
      "n": 27
     },
     {
@@ -353,7 +354,7 @@
     },
     {
      "t": "2026-03",
-     "rang": 13,
+     "rang": 12,
      "n": 27
     },
     {
@@ -373,18 +374,23 @@
     },
     {
      "t": "2026-07",
-     "rang": 16,
+     "rang": 15,
      "n": 27
     },
     {
      "t": "2026-08",
-     "rang": 19,
+     "rang": 18,
      "n": 27
     },
     {
      "t": "2026-09",
-     "rang": 16,
+     "rang": 14,
      "n": 27
+    },
+    {
+     "t": "2026-10",
+     "rang": 15,
+     "n": 26
     }
    ],
    "rangVergleich": [
@@ -404,7 +410,7 @@
     "rangMid": 13,
     "n": 27,
     "schnitt": 5.5,
-    "veraenderung": 0.9,
+    "veraenderung": 1.1,
     "richtung": "steigend",
     "urteil": "schlechter",
     "euVeraenderung": 0.2,
@@ -415,111 +421,97 @@
     {
      "code": "CZ",
      "name": "Tschechien",
-     "value": 2.8,
+     "value": 3,
      "rank": 1,
      "rankMid": 1,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 3.067,
-     "wertVorher": 3.067,
+     "wertJetzt": 3,
+     "wertVorher": 3.167,
      "rankStart": 1,
      "rankStartMid": 1,
-     "zus": "154 Tsd. Personen"
+     "zus": "165 Tsd. Personen"
     },
     {
      "code": "BG",
      "name": "Bulgarien",
      "value": 3.4,
      "rank": 2,
-     "rankMid": 3,
+     "rankMid": 2,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 3.467,
-     "wertVorher": 3.367,
+     "wertJetzt": 3.4,
+     "wertVorher": 3.467,
      "rankStart": 4,
      "rankStartMid": 4,
-     "zus": "103 Tsd. Personen"
-    },
-    {
-     "code": "MT",
-     "name": "Malta",
-     "value": 3.4,
-     "rank": 2,
-     "rankMid": 3,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 3.433,
-     "wertVorher": 3.567,
-     "rankStart": 3,
-     "rankStartMid": 3,
-     "zus": "12 Tsd. Personen"
+     "zus": "100 Tsd. Personen"
     },
     {
      "code": "PL",
      "name": "Polen",
-     "value": 3.4,
-     "rank": 2,
+     "value": 3.6,
+     "rank": 3,
      "rankMid": 3,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 3.4,
-     "wertVorher": 3.367,
+     "wertJetzt": 3.6,
+     "wertVorher": 3.467,
      "rankStart": 2,
      "rankStartMid": 2,
-     "zus": "596 Tsd. Personen"
+     "zus": "638 Tsd. Personen"
     },
     {
      "code": "SI",
      "name": "Slowenien",
-     "value": 3.6,
-     "rank": 5,
-     "rankMid": 5,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 3.5,
-     "wertVorher": 3.967,
+     "value": 3.9,
+     "rank": 4,
+     "rankMid": 4,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 3.633,
+     "wertVorher": 3.767,
      "rankStart": 6,
      "rankStartMid": 6,
-     "zus": "37 Tsd. Personen"
+     "zus": "41 Tsd. Personen"
     },
     {
      "code": "NL",
      "name": "Niederlande",
      "value": 4,
-     "rank": 6,
-     "rankMid": 6.5,
+     "rank": 5,
+     "rankMid": 5.5,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 4,
-     "wertVorher": 3.867,
+     "wertVorher": 3.9,
      "rankStart": 7,
      "rankStartMid": 7,
-     "zus": "408 Tsd. Personen"
+     "zus": "414 Tsd. Personen"
     },
     {
      "code": "CY",
      "name": "Zypern",
      "value": 4,
-     "rank": 6,
-     "rankMid": 6.5,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 3.967,
-     "wertVorher": 3.767,
+     "rank": 5,
+     "rankMid": 5.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 4,
+     "wertVorher": 3.833,
      "rankStart": 10,
      "rankStartMid": 10,
-     "zus": "21 Tsd. Personen"
+     "zus": "22 Tsd. Personen"
     },
     {
      "code": "DE",
      "name": "Deutschland",
      "value": 4.1,
-     "rank": 8,
-     "rankMid": 8,
+     "rank": 7,
+     "rankMid": 7,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 4.067,
-     "wertVorher": 3.933,
+     "wertVorher": 4,
      "rankStart": 5,
      "rankStartMid": 5,
      "zus": "1,8 Mio. Personen"
@@ -527,13 +519,13 @@
     {
      "code": "HR",
      "name": "Kroatien",
-     "value": 4.3,
-     "rank": 9,
-     "rankMid": 9,
+     "value": 4.4,
+     "rank": 8,
+     "rankMid": 8.5,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 4.333,
-     "wertVorher": 4.4,
+     "wertJetzt": 4.4,
+     "wertVorher": 4.5,
      "rankStart": 11,
      "rankStartMid": 11,
      "zus": "78 Tsd. Personen"
@@ -541,167 +533,167 @@
     {
      "code": "HU",
      "name": "Ungarn",
-     "value": 4.6,
-     "rank": 10,
-     "rankMid": 10,
+     "value": 4.4,
+     "rank": 8,
+     "rankMid": 8.5,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 4.6,
-     "wertVorher": 4.5,
+     "wertJetzt": 4.567,
+     "wertVorher": 4.467,
      "rankStart": 8,
      "rankStartMid": 8,
-     "zus": "225 Tsd. Personen"
+     "zus": "217 Tsd. Personen"
     },
     {
      "code": "IE",
      "name": "Irland",
-     "value": 4.7,
-     "rank": 11,
-     "rankMid": 11,
+     "value": 4.8,
+     "rank": 10,
+     "rankMid": 10,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 4.733,
-     "wertVorher": 4.867,
+     "wertVorher": 4.833,
      "rankStart": 9,
      "rankStartMid": 9,
-     "zus": "142 Tsd. Personen"
+     "zus": "144 Tsd. Personen"
     },
     {
      "code": "PT",
      "name": "Portugal",
-     "value": 5.6,
-     "rank": 12,
-     "rankMid": 12,
+     "value": 5.7,
+     "rank": 11,
+     "rankMid": 11.5,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 5.633,
+     "wertJetzt": 5.6,
      "wertVorher": 5.667,
      "rankStart": 17,
      "rankStartMid": 17,
-     "zus": "313 Tsd. Personen"
+     "zus": "319 Tsd. Personen"
     },
     {
      "code": "SK",
      "name": "Slowakei",
      "value": 5.7,
-     "rank": 13,
-     "rankMid": 13,
+     "rank": 11,
+     "rankMid": 11.5,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 5.7,
-     "wertVorher": 5.733,
+     "wertJetzt": 5.667,
+     "wertVorher": 5.7,
      "rankStart": 12,
      "rankStartMid": 12,
-     "zus": "156 Tsd. Personen"
-    },
-    {
-     "code": "BE",
-     "name": "Belgien",
-     "value": 6,
-     "rank": 14,
-     "rankMid": 14,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 5.967,
-     "wertVorher": 6.3,
-     "rankStart": 14,
-     "rankStartMid": 14,
-     "zus": "329 Tsd. Personen"
-    },
-    {
-     "code": "LT",
-     "name": "Litauen",
-     "value": 6.2,
-     "rank": 15,
-     "rankMid": 15,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 6.167,
-     "wertVorher": 6.333,
-     "rankStart": 19,
-     "rankStartMid": 19,
-     "zus": "97 Tsd. Personen"
-    },
-    {
-     "code": "IT",
-     "name": "Italien",
-     "value": 6.3,
-     "rank": 16,
-     "rankMid": 17,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 6.2,
-     "wertVorher": 5.8,
-     "rankStart": 16,
-     "rankStartMid": 16,
-     "zus": "1,6 Mio. Personen"
-    },
-    {
-     "code": "AT",
-     "name": "Österreich",
-     "value": 6.3,
-     "rank": 16,
-     "rankMid": 17,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 6.4,
-     "wertVorher": 5.9,
-     "rankStart": 13,
-     "rankStartMid": 13,
-     "zus": "296 Tsd. Personen"
+     "zus": "154 Tsd. Personen"
     },
     {
      "code": "RO",
      "name": "Rumänien",
      "value": 6.3,
-     "rank": 16,
-     "rankMid": 17,
+     "rank": 13,
+     "rankMid": 13,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 6.367,
-     "wertVorher": 6.767,
-     "rankStart": 15,
-     "rankStartMid": 15,
-     "zus": "517 Tsd. Personen"
+     "wertJetzt": 6.433,
+     "wertVorher": 6.667,
+     "rankStart": 14,
+     "rankStartMid": 14.5,
+     "zus": "524 Tsd. Personen"
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 6.5,
+     "rank": 14,
+     "rankMid": 14,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 6.4,
+     "wertVorher": 6,
+     "rankStart": 16,
+     "rankStartMid": 16,
+     "zus": "1,7 Mio. Personen"
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 6.6,
+     "rank": 15,
+     "rankMid": 16.5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 6.533,
+     "wertVorher": 6.333,
+     "rankStart": 14,
+     "rankStartMid": 14.5,
+     "zus": "366 Tsd. Personen"
     },
     {
      "code": "DK",
      "name": "Dänemark",
-     "value": 6.8,
-     "rank": 19,
-     "rankMid": 19,
+     "value": 6.6,
+     "rank": 15,
+     "rankMid": 16.5,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 6.433,
-     "wertVorher": 6.833,
+     "wertJetzt": 6.333,
+     "wertVorher": 6.7,
      "rankStart": 21,
      "rankStartMid": 21,
-     "zus": "227 Tsd. Personen"
+     "zus": "218 Tsd. Personen"
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 6.6,
+     "rank": 15,
+     "rankMid": 16.5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 6.633,
+     "wertVorher": 6.433,
+     "rankStart": 19,
+     "rankStartMid": 19,
+     "zus": "105 Tsd. Personen"
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 6.6,
+     "rank": 15,
+     "rankMid": 16.5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 6.533,
+     "wertVorher": 6,
+     "rankStart": 13,
+     "rankStartMid": 13,
+     "zus": "313 Tsd. Personen"
     },
     {
      "code": "LV",
      "name": "Lettland",
-     "value": 7.3,
-     "rank": 20,
-     "rankMid": 20.5,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 7.3,
-     "wertVorher": 6.933,
+     "value": 6.8,
+     "rank": 19,
+     "rankMid": 19,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 6.8,
+     "wertVorher": 6.967,
      "rankStart": 20,
      "rankStartMid": 20,
-     "zus": "69 Tsd. Personen"
+     "zus": "65 Tsd. Personen"
     },
     {
      "code": "LU",
      "name": "Luxemburg",
-     "value": 7.3,
+     "value": 7.4,
      "rank": 20,
-     "rankMid": 20.5,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 7.233,
-     "wertVorher": 7.067,
+     "rankMid": 20,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 7.433,
+     "wertVorher": 7.2,
      "rankStart": 18,
      "rankStartMid": 18,
      "zus": "26 Tsd. Personen"
@@ -709,68 +701,68 @@
     {
      "code": "EL",
      "name": "Griechenland",
-     "value": 7.6,
-     "rank": 22,
-     "rankMid": 22,
+     "value": 7.7,
+     "rank": 21,
+     "rankMid": 21,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 7.633,
-     "wertVorher": 8.267,
+     "wertJetzt": 7.867,
+     "wertVorher": 8.133,
      "rankStart": 25,
      "rankStartMid": 25,
-     "zus": "360 Tsd. Personen"
+     "zus": "367 Tsd. Personen"
     },
     {
      "code": "EE",
      "name": "Estland",
-     "value": 8,
-     "rank": 23,
-     "rankMid": 23,
+     "value": 8.2,
+     "rank": 22,
+     "rankMid": 22.5,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 7.833,
-     "wertVorher": 6.633,
+     "wertJetzt": 8.067,
+     "wertVorher": 7.133,
      "rankStart": 24,
      "rankStartMid": 24,
-     "zus": "59 Tsd. Personen"
+     "zus": "60 Tsd. Personen"
+    },
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": 8.2,
+     "rank": 22,
+     "rankMid": 22.5,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 8.533,
+     "wertVorher": 8.767,
+     "rankStart": 23,
+     "rankStartMid": 23,
+     "zus": "476 Tsd. Personen"
     },
     {
      "code": "FR",
      "name": "Frankreich",
-     "value": 8.5,
+     "value": 8.3,
      "rank": 24,
-     "rankMid": 24.5,
+     "rankMid": 24,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 8.367,
+     "wertJetzt": 8.267,
      "wertVorher": 8.333,
      "rankStart": 22,
      "rankStartMid": 22,
      "zus": "2,7 Mio. Personen"
     },
     {
-     "code": "SE",
-     "name": "Schweden",
-     "value": 8.5,
-     "rank": 24,
-     "rankMid": 24.5,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 8.667,
-     "wertVorher": 8.733,
-     "rankStart": 23,
-     "rankStartMid": 23,
-     "zus": "496 Tsd. Personen"
-    },
-    {
      "code": "ES",
      "name": "Spanien",
      "value": 10.3,
-     "rank": 26,
-     "rankMid": 26,
+     "rank": 25,
+     "rankMid": 25,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 10.233,
+     "wertJetzt": 10.267,
      "wertVorher": 10.2,
      "rankStart": 27,
      "rankStartMid": 27,
@@ -779,28 +771,23 @@
     {
      "code": "FI",
      "name": "Finnland",
-     "value": 11,
-     "rank": 27,
-     "rankMid": 27,
+     "value": 10.6,
+     "rank": 26,
+     "rankMid": 26,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 10.467,
-     "wertVorher": 10.567,
+     "wertJetzt": 10.5,
+     "wertVorher": 10.533,
      "rankStart": 26,
      "rankStartMid": 26,
-     "zus": "316 Tsd. Personen"
+     "zus": "305 Tsd. Personen"
     }
    ],
    "schweiz": {
-    "wert": 5.1,
-    "periode": "2026-06"
+    "wert": 5.6,
+    "periode": "2026-09"
    },
    "verlauf": [
-    {
-     "t": "2021-10",
-     "at": 5.6,
-     "eu": 6.6
-    },
     {
      "t": "2021-11",
      "at": 5.1,
@@ -848,7 +835,7 @@
     },
     {
      "t": "2022-08",
-     "at": 4.9,
+     "at": 5,
      "eu": 6.2
     },
     {
@@ -1088,16 +1075,21 @@
     },
     {
      "t": "2026-08",
-     "at": 6.7,
+     "at": 6.6,
      "eu": 6.2
     },
     {
      "t": "2026-09",
-     "at": 6.3,
+     "at": 6.4,
+     "eu": 6.2
+    },
+    {
+     "t": "2026-10",
+     "at": 6.6,
      "eu": 6.2
     }
    ],
-   "geaendert": "2026-12-01",
+   "geaendert": "2026-12-02",
    "erklaerung": "Wie viele von 100 Menschen, die arbeiten könnten und wollen, keine Arbeit haben, obwohl sie aktiv suchen. Gezählt werden Beschäftigte und Arbeitssuchende zusammen. Die Zahl folgt der internationalen ILO-Definition und ist damit in allen EU-Ländern gleich berechnet. Deshalb weicht sie von der AMS-Arbeitslosenquote ab, die auch Menschen in Schulungen und andere Gruppen anders zählt.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -1116,6 +1108,12 @@
    "schwelle": 0.12,
    "schwelleArt": "relativ",
    "datensatz": "prc_hicp_minr",
+   "datensaetze": [
+    "prc_hicp_minr"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "monat",
    "einheit": "% Veränderung zum Vorjahresmonat",
@@ -2169,6 +2167,12 @@
    "schwelle": 0.1,
    "schwelleArt": "relativ",
    "datensatz": "namq_10_gdp",
+   "datensaetze": [
+    "namq_10_gdp"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "quartal",
    "einheit": "% Veränderung des BIP zum Vorjahresquartal (preis-, saison- und kalenderbereinigt)",
@@ -2783,6 +2787,12 @@
    "schwelle": 0.1,
    "schwelleArt": "relativ",
    "datensatz": "namq_10_a10",
+   "datensaetze": [
+    "namq_10_a10"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "quartal",
    "einheit": "% Veränderung der Wertschöpfung der Industrie zum Vorjahresquartal (preis-, saison- und kalenderbereinigt)",
@@ -3436,6 +3446,12 @@
    "schwelle": 0.5,
    "schwelleArt": "fest",
    "datensatz": "gov_10q_ggdebt",
+   "datensaetze": [
+    "gov_10q_ggdebt"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "quartal",
    "einheit": "% des BIP, Staat insgesamt, Stand am Quartalsende",
@@ -4115,6 +4131,12 @@
    "schwelle": 0.5,
    "schwelleArt": "fest",
    "datensatz": "gov_10dd_edpt1",
+   "datensaetze": [
+    "gov_10dd_edpt1"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "% des BIP, Staat insgesamt (negativ = Defizit)",
@@ -4694,6 +4716,12 @@
    "schwelle": 0.04,
    "schwelleArt": "relativ",
    "datensatz": "demo_find",
+   "datensaetze": [
+    "demo_find"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": {
     "titel": "Geburtenrate nach Staatsangehörigkeit",
     "quelle": "Statistik Austria, Demographie 2024: Strukturen und Trends (Übersicht 9), Gesamtfertilitätsrate nach Staatsangehörigkeit der Mutter",
@@ -5217,6 +5245,12 @@
    "schwelle": 0.5,
    "schwelleArt": "fest",
    "datensatz": "gov_10a_main",
+   "datensaetze": [
+    "gov_10a_main"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "% des BIP: gesamte Staatsausgaben",
@@ -5770,6 +5804,12 @@
    "schwelle": 0.5,
    "schwelleArt": "fest",
    "datensatz": "gov_10a_taxag",
+   "datensaetze": [
+    "gov_10a_taxag"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "quartal",
    "einheit": "% des BIP: Steuern und Sozialbeiträge (Quartalswerte: Summe der letzten 4 Quartale, ohne EU-Steuern)",
@@ -6423,6 +6463,12 @@
    "schwelle": 0.2,
    "schwelleArt": "fest",
    "datensatz": "lfsi_emp_q",
+   "datensaetze": [
+    "lfsi_emp_q"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "quartal",
    "einheit": "% der 20- bis 64-Jährigen, saisonbereinigt",
@@ -7076,6 +7122,12 @@
    "schwelle": 0.01,
    "schwelleArt": "relativ",
    "datensatz": "demo_gind",
+   "datensaetze": [
+    "demo_gind"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "% Veränderung der Einwohnerzahl (1. Jänner gegenüber 1. Jänner des Vorjahres)",
@@ -7679,6 +7731,12 @@
    "schwelle": 0.1,
    "schwelleArt": "relativ",
    "datensatz": "nama_10_pc",
+   "datensaetze": [
+    "nama_10_pc"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "% Veränderung des realen BIP je Einwohner zum Vorjahr (preisbereinigt)",
@@ -8232,6 +8290,12 @@
    "schwelle": 1,
    "schwelleArt": "fest",
    "datensatz": "prc_ppp_ind",
+   "datensaetze": [
+    "prc_ppp_ind"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Preisniveau-Index, EU-27 = 100 (Preise gegenüber dem EU-Durchschnitt)",
@@ -8708,6 +8772,12 @@
    "schwelle": 0.19,
    "schwelleArt": "relativ",
    "datensatz": "prc_hpi_q",
+   "datensaetze": [
+    "prc_hpi_q"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "quartal",
    "einheit": "% Preisänderung von Wohnimmobilien seit dem Quartal des Regierungsantritts (Preisindex, ohne Inflationsbereinigung)",
@@ -9152,6 +9222,12 @@
    "schwelle": 250,
    "schwelleArt": "fest",
    "datensatz": "ilc_di03",
+   "datensaetze": [
+    "ilc_di03"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Euro pro Jahr: Median des verfügbaren Nettoeinkommens je Person (nach Haushaltsgröße gewichtet), EU-SILC-Erhebung",
@@ -9706,6 +9782,12 @@
    "schwelle": 300,
    "schwelleArt": "fest",
    "datensatz": "ilc_di03",
+   "datensaetze": [
+    "ilc_di03"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Euro pro Jahr: Durchschnitt des verfügbaren Nettoeinkommens je Person (nach Haushaltsgröße gewichtet), EU-SILC-Erhebung",
@@ -10260,6 +10342,12 @@
    "schwelle": 250,
    "schwelleArt": "fest",
    "datensatz": "ilc_di03",
+   "datensaetze": [
+    "ilc_di03"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "PPS (Kaufkraftstandard) pro Jahr: Median des verfügbaren Nettoeinkommens je Person, bereinigt um die Preisunterschiede zwischen den Ländern",
@@ -10814,6 +10902,12 @@
    "schwelle": 0.1,
    "schwelleArt": "relativ",
    "datensatz": "namq_10_gdp",
+   "datensaetze": [
+    "namq_10_gdp"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "quartal",
    "einheit": "Prozentpunkte: BIP-Wachstum zum Vorjahresquartal minus Wachstumsbeitrag des Staatskonsums (preis- und saisonbereinigt)",
@@ -11472,7 +11566,11 @@
    "trendNeutral": false,
    "schwelle": 5.6,
    "schwelleArt": "relativ",
-   "datensatz": "une_rt_m",
+   "datensatz": null,
+   "datensaetze": [],
+   "quelleName": "Weekly Oil Bulletin der EU-Kommission",
+   "quelleUrl": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+   "berechnung": "Das Weekly Oil Bulletin meldet Wochenpreise. Daraus wird je Monat der Durchschnitt der gemeldeten Wochen gebildet. Länder werden nach diesem Monatsdurchschnitt gereiht.",
    "zusatz": null,
    "takt": "monat",
    "einheit": "Cent pro Liter Euro-super 95 an der Tankstelle, inklusive Steuern, Monatsdurchschnitt",
@@ -12550,7 +12648,11 @@
    "trendNeutral": false,
    "schwelle": 6.2,
    "schwelleArt": "relativ",
-   "datensatz": "une_rt_m",
+   "datensatz": null,
+   "datensaetze": [],
+   "quelleName": "Weekly Oil Bulletin der EU-Kommission",
+   "quelleUrl": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+   "berechnung": "Das Weekly Oil Bulletin meldet Wochenpreise. Daraus wird je Monat der Durchschnitt der gemeldeten Wochen gebildet. Länder werden nach diesem Monatsdurchschnitt gereiht.",
    "zusatz": null,
    "takt": "monat",
    "einheit": "Cent pro Liter Diesel an der Tankstelle, inklusive Steuern, Monatsdurchschnitt",
@@ -13628,7 +13730,11 @@
    "trendNeutral": false,
    "schwelle": 5,
    "schwelleArt": "relativ",
-   "datensatz": "une_rt_m",
+   "datensatz": null,
+   "datensaetze": [],
+   "quelleName": "Weekly Oil Bulletin der EU-Kommission",
+   "quelleUrl": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+   "berechnung": "Das Weekly Oil Bulletin meldet Wochenpreise. Daraus wird je Monat der Durchschnitt der gemeldeten Wochen gebildet. Länder werden nach diesem Monatsdurchschnitt gereiht.",
    "zusatz": null,
    "takt": "monat",
    "einheit": "Cent pro Liter Heizöl (extraleicht), inklusive Steuern, Monatsdurchschnitt",
@@ -14664,6 +14770,12 @@
    "schwelle": 0.33,
    "schwelleArt": "relativ",
    "datensatz": "nrg_pc_202",
+   "datensaetze": [
+    "nrg_pc_202"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "halbjahr",
    "einheit": "Cent pro kWh, Haushalte mit 20 bis 200 Gigajoule Jahresverbrauch, inklusive Steuern und Abgaben (Halbjahreswerte)",
@@ -15188,6 +15300,12 @@
    "schwelle": 0.3,
    "schwelleArt": "relativ",
    "datensatz": "sdg_16_20",
+   "datensaetze": [
+    "sdg_16_20"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Anteil der Bevölkerung, der Kriminalität, Gewalt oder Vandalismus in der Wohngegend meldet (Befragung EU-SILC)",
@@ -15671,6 +15789,12 @@
    "schwelle": 5.1,
    "schwelleArt": "relativ",
    "datensatz": "sts_rb_q",
+   "datensaetze": [
+    "sts_rb_q"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "quartal",
    "einheit": "Index der Insolvenzanmeldungen, 2015 = 100",
@@ -16295,6 +16419,12 @@
    "schwelle": 0.1,
    "schwelleArt": "fest",
    "datensatz": "lfsi_exi_a",
+   "datensaetze": [
+    "lfsi_exi_a"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Erwartete Jahre im Erwerbsleben (Erwerbstätige und Arbeitssuchende), in Jahren",
@@ -16839,6 +16969,12 @@
    "schwelle": 0.38,
    "schwelleArt": "relativ",
    "datensatz": "spr_exp_pens",
+   "datensaetze": [
+    "spr_exp_pens"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Pensionsausgaben in % des BIP",
@@ -17344,6 +17480,12 @@
    "schwelle": 1,
    "schwelleArt": "fest",
    "datensatz": "ilc_pnp3",
+   "datensaetze": [
+    "ilc_pnp3"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Pensionen (65 bis 74 Jahre) in % der Einkommen der 50- bis 59-Jährigen",
@@ -17897,6 +18039,12 @@
    "schwelle": 0.49,
    "schwelleArt": "relativ",
    "datensatz": "ilc_li02",
+   "datensaetze": [
+    "ilc_li02"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Anteil der Menschen ab 65 mit weniger als 60 % des mittleren Einkommens",
@@ -18450,6 +18598,12 @@
    "schwelle": 0.3,
    "schwelleArt": "fest",
    "datensatz": "lfsa_eppgan",
+   "datensaetze": [
+    "lfsa_eppgan"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Teilzeitbeschäftigte 20 bis 64 Jahre in % aller Erwerbstätigen dieser Altersgruppe",
@@ -18994,6 +19148,12 @@
    "schwelle": 0.5,
    "schwelleArt": "fest",
    "datensatz": "lfsi_emp_a",
+   "datensaetze": [
+    "lfsi_emp_a"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Erwerbstätige 55 bis 64 Jahre in % der Bevölkerung dieser Altersgruppe",
@@ -19547,6 +19707,12 @@
    "schwelle": 0.1,
    "schwelleArt": "fest",
    "datensatz": "demo_pjanind",
+   "datensaetze": [
+    "demo_pjanind"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Medianalter der Bevölkerung zum 1. Jänner (die Hälfte ist jünger, die Hälfte älter)",
@@ -20091,6 +20257,12 @@
    "schwelle": 0.1,
    "schwelleArt": "fest",
    "datensatz": "demo_mlexpec",
+   "datensaetze": [
+    "demo_mlexpec"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Lebenserwartung bei der Geburt in Jahren, Frauen und Männer zusammen",
@@ -20577,6 +20749,12 @@
    "schwelle": 0.3,
    "schwelleArt": "fest",
    "datensatz": "hlth_hlye",
+   "datensaetze": [
+    "hlth_hlye"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Gesunde Lebensjahre bei der Geburt (Jahre ohne gesundheitliche Einschränkung), Frauen und Männer zusammen",
@@ -21042,6 +21220,12 @@
    "schwelle": 0.5,
    "schwelleArt": "fest",
    "datensatz": "demo_pjanind",
+   "datensaetze": [
+    "demo_pjanind"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Menschen ab 65 je 100 Menschen im Alter von 15 bis 64 Jahren",
@@ -21595,6 +21779,12 @@
    "schwelle": 0.031,
    "schwelleArt": "relativ",
    "datensatz": "crim_off_cat",
+   "datensaetze": [
+    "crim_off_cat"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Von der Polizei erfasste Fälle vorsätzlicher Tötung pro 100.000 Einwohner",
@@ -22088,6 +22278,12 @@
    "schwelle": 1.1,
    "schwelleArt": "relativ",
    "datensatz": "crim_off_cat",
+   "datensaetze": [
+    "crim_off_cat"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Von der Polizei erfasste Raubdelikte pro 100.000 Einwohner",
@@ -22570,6 +22766,12 @@
    "schwelle": 3.6,
    "schwelleArt": "relativ",
    "datensatz": "crim_off_cat",
+   "datensaetze": [
+    "crim_off_cat"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Von der Polizei erfasste Einbrüche pro 100.000 Einwohner",
@@ -23017,6 +23219,14 @@
    "schwelle": 2.3,
    "schwelleArt": "relativ",
    "datensatz": "bd_size",
+   "datensaetze": [
+    "bd_size",
+    "demo_gind",
+    "demo_pjan"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": "Der Wert wird aus zwei Eurostat-Zahlen berechnet: der Gesamtmenge im Land geteilt durch die Einwohnerzahl (Durchschnittsbevölkerung des Jahres), damit große und kleine Länder vergleichbar sind.",
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Aktive Unternehmen je 1.000 Einwohner (Industrie, Bau und marktbestimmte Dienstleistungen, ohne Landwirtschaft und öffentlichen Sektor)",
@@ -23429,6 +23639,12 @@
    "schwelle": 0.3,
    "schwelleArt": "fest",
    "datensatz": "lfsa_urgan",
+   "datensaetze": [
+    "lfsa_urgan"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Arbeitslose Inländer (Staatsbürger des Landes), 20 bis 64 Jahre, in % der Erwerbspersonen",
@@ -23947,6 +24163,12 @@
    "schwelle": 0.5,
    "schwelleArt": "fest",
    "datensatz": "lfsa_urgan",
+   "datensaetze": [
+    "lfsa_urgan"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Arbeitslose mit Staatsbürgerschaft eines anderen EU-Landes, 20 bis 64 Jahre, in % der Erwerbspersonen dieser Gruppe",
@@ -24309,6 +24531,12 @@
    "schwelle": 0.5,
    "schwelleArt": "fest",
    "datensatz": "lfsa_urgan",
+   "datensaetze": [
+    "lfsa_urgan"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Arbeitslose mit Staatsbürgerschaft eines Nicht-EU-Landes, 20 bis 64 Jahre, in % der Erwerbspersonen dieser Gruppe",
@@ -24762,6 +24990,12 @@
    "schwelle": 0.2,
    "schwelleArt": "fest",
    "datensatz": "gov_10a_main",
+   "datensaetze": [
+    "gov_10a_main"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Bruttoanlageinvestitionen des Staates, % des BIP",
@@ -25344,6 +25578,12 @@
    "schwelle": 1,
    "schwelleArt": "relativ",
    "datensatz": "isoc_ci_it_en2",
+   "datensaetze": [
+    "isoc_ci_it_en2"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Unternehmen (ab 10 Beschäftigten), deren schnellster Festnetz-Anschluss mindestens 1 Gigabit pro Sekunde hat, in %",
@@ -25854,6 +26094,14 @@
    "schwelle": 100,
    "schwelleArt": "fest",
    "datensatz": "rail_pa_total",
+   "datensaetze": [
+    "rail_pa_total",
+    "demo_gind",
+    "demo_pjan"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": "Der Wert wird aus zwei Eurostat-Zahlen berechnet: der Gesamtmenge im Land geteilt durch die Einwohnerzahl (Durchschnittsbevölkerung des Jahres), damit große und kleine Länder vergleichbar sind.",
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Personenkilometer auf der Schiene pro Einwohner und Jahr",
@@ -26391,6 +26639,12 @@
    "schwelle": 1,
    "schwelleArt": "fest",
    "datensatz": "tran_hv_psmod",
+   "datensaetze": [
+    "tran_hv_psmod"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Anteil von Bahn und Bus am Personenverkehr (Pkw, Bus, Bahn), in % der Personenkilometer",
@@ -26866,6 +27120,14 @@
    "schwelle": 2,
    "schwelleArt": "fest",
    "datensatz": "road_if_motorwa",
+   "datensaetze": [
+    "road_if_motorwa",
+    "demo_gind",
+    "demo_pjan"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": "Der Wert wird aus zwei Eurostat-Zahlen berechnet: der Gesamtmenge im Land geteilt durch die Einwohnerzahl (Durchschnittsbevölkerung des Jahres), damit große und kleine Länder vergleichbar sind.",
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Autobahn-Kilometer je 100.000 Einwohner",
@@ -27310,6 +27572,14 @@
    "schwelle": 890,
    "schwelleArt": "relativ",
    "datensatz": "nasa_10_f_bs",
+   "datensaetze": [
+    "nasa_10_f_bs",
+    "demo_gind",
+    "demo_pjan"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": "Der Wert wird aus zwei Eurostat-Zahlen berechnet: der Gesamtmenge im Land geteilt durch die Einwohnerzahl (Durchschnittsbevölkerung des Jahres), damit große und kleine Länder vergleichbar sind.",
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Euro pro Einwohner (Börsenwert der börsennotierten Aktien von Unternehmen im Land, Stand Jahresende)",
@@ -27860,6 +28130,14 @@
    "schwelle": 2200,
    "schwelleArt": "relativ",
    "datensatz": "nasa_10_f_bs",
+   "datensaetze": [
+    "nasa_10_f_bs",
+    "demo_gind",
+    "demo_pjan"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": "Der Wert wird aus zwei Eurostat-Zahlen berechnet: der Gesamtmenge im Land geteilt durch die Einwohnerzahl (Durchschnittsbevölkerung des Jahres), damit große und kleine Länder vergleichbar sind.",
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Euro pro Einwohner (geschätzter Wert nicht börsennotierter Kapitalgesellschaften im Land, Stand Jahresende)",
@@ -28410,6 +28688,14 @@
    "schwelle": 3100,
    "schwelleArt": "relativ",
    "datensatz": "nasa_10_f_bs",
+   "datensaetze": [
+    "nasa_10_f_bs",
+    "demo_gind",
+    "demo_pjan"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": "Der Wert wird aus zwei Eurostat-Zahlen berechnet: der Gesamtmenge im Land geteilt durch die Einwohnerzahl (Durchschnittsbevölkerung des Jahres), damit große und kleine Länder vergleichbar sind.",
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Euro pro Einwohner (börsennotierte und nicht börsennotierte Kapitalgesellschaften im Land, Stand Jahresende)",
@@ -28960,6 +29246,12 @@
    "schwelle": 0.49,
    "schwelleArt": "relativ",
    "datensatz": "ilc_li02",
+   "datensaetze": [
+    "ilc_li02"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Anteil der Menschen mit weniger als 60 % des mittleren Einkommens (nach Sozialleistungen)",
@@ -29513,6 +29805,12 @@
    "schwelle": 0.63,
    "schwelleArt": "relativ",
    "datensatz": "ilc_peps01n",
+   "datensaetze": [
+    "ilc_peps01n"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Anteil der Menschen, die von Armut oder sozialer Ausgrenzung bedroht sind (AROPE)",
@@ -30095,6 +30393,12 @@
    "schwelle": 0.23,
    "schwelleArt": "relativ",
    "datensatz": "ilc_lvho07a",
+   "datensaetze": [
+    "ilc_lvho07a"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Anteil der Menschen in Haushalten, die mehr als 40 % ihres Einkommens fürs Wohnen ausgeben",
@@ -30648,6 +30952,12 @@
    "schwelle": 2.1,
    "schwelleArt": "relativ",
    "datensatz": "ilc_lvho02",
+   "datensaetze": [
+    "ilc_lvho02"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Anteil der Bevölkerung, der in der eigenen Wohnung oder im eigenen Haus wohnt",
@@ -31201,6 +31511,12 @@
    "schwelle": 0.1,
    "schwelleArt": "fest",
    "datensatz": "gov_10a_taxag",
+   "datensaetze": [
+    "gov_10a_taxag"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "% des BIP: Steuern auf Grund und Gebäude, auf Vermögen sowie Erbschafts- und Schenkungssteuern",
@@ -31745,6 +32061,12 @@
    "schwelle": 0.1,
    "schwelleArt": "relativ",
    "datensatz": "prc_hicp_minr",
+   "datensaetze": [
+    "prc_hicp_minr"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "monat",
    "einheit": "% Veränderung der tatsächlich gezahlten Mieten zum Vorjahresmonat",
@@ -32825,64 +33147,65 @@
    "umfrage": null,
    "umstritten": false,
    "trendNeutral": false,
-   "schwelle": 0.46,
+   "schwelle": 0.48,
    "schwelleArt": "relativ",
    "datensatz": "une_rt_m",
+   "datensaetze": [
+    "une_rt_m"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "monat",
    "einheit": "% der Erwerbspersonen unter 25, saisonbereinigt",
    "rangText": "Rang 1 = niedrigste Jugendarbeitslosigkeit",
-   "periode": "2026-09",
-   "vorherPeriode": "2026-06",
-   "anzahlLaender": 26,
-   "alter": 3,
+   "periode": "2026-10",
+   "vorherPeriode": "2026-07",
+   "anzahlLaender": 21,
+   "alter": 2,
    "warnung": null,
    "oesterreich": {
-    "wert": 12.8,
-    "rang": 8,
-    "rangMid": 8,
-    "wertVorher": 10.7,
-    "rangVorher": 4,
-    "schnitt": 12.7,
-    "schnittVorher": 9.7,
-    "veraenderung": 3,
+    "wert": 13.2,
+    "rang": 7,
+    "rangMid": 7,
+    "wertVorher": 12,
+    "rangVorher": 7,
+    "schnitt": 13.2,
+    "schnittVorher": 10.4,
+    "veraenderung": 2.8,
     "richtung": "steigend",
     "urteil": "schlechter"
    },
-   "eu": 15.5,
+   "eu": 15.9,
    "euMittelwert": false,
    "beste": {
     "code": "DE",
     "name": "Deutschland",
-    "value": 7.5,
+    "value": 7.6,
     "rank": 1,
     "rankMid": 1,
     "richtung": "stabil",
     "urteil": "unverändert",
-    "wertJetzt": 7.533,
-    "wertVorher": 7.6,
+    "wertJetzt": 7.6,
+    "wertVorher": 7.667,
     "rankStart": 1,
     "rankStartMid": 1
    },
    "schlechteste": {
     "code": "FI",
     "name": "Finnland",
-    "value": 25.3,
-    "rank": 26,
-    "rankMid": 26,
-    "richtung": "stabil",
-    "urteil": "unverändert",
-    "wertJetzt": 23.867,
-    "wertVorher": 23.7,
+    "value": 26,
+    "rank": 21,
+    "rankMid": 21,
+    "richtung": "steigend",
+    "urteil": "schlechter",
+    "wertJetzt": 24.7,
+    "wertVorher": 23.9,
     "rankStart": 25,
     "rankStartMid": 25
    },
    "rangVerlauf": [
-    {
-     "t": "2021-10",
-     "rang": 5,
-     "n": 27
-    },
     {
      "t": "2021-11",
      "rang": 6,
@@ -32920,7 +33243,7 @@
     },
     {
      "t": "2022-06",
-     "rang": 5,
+     "rang": 6,
      "n": 27
     },
     {
@@ -32960,7 +33283,7 @@
     },
     {
      "t": "2023-02",
-     "rang": 8,
+     "rang": 7,
      "n": 27
     },
     {
@@ -32985,7 +33308,7 @@
     },
     {
      "t": "2023-07",
-     "rang": 8,
+     "rang": 9,
      "n": 27
     },
     {
@@ -32995,7 +33318,7 @@
     },
     {
      "t": "2023-09",
-     "rang": 8,
+     "rang": 7,
      "n": 27
     },
     {
@@ -33050,7 +33373,7 @@
     },
     {
      "t": "2024-08",
-     "rang": 9,
+     "rang": 10,
      "n": 27
     },
     {
@@ -33110,7 +33433,7 @@
     },
     {
      "t": "2025-08",
-     "rang": 6,
+     "rang": 7,
      "n": 27
     },
     {
@@ -33165,18 +33488,23 @@
     },
     {
      "t": "2026-07",
-     "rang": 9,
-     "n": 26
+     "rang": 7,
+     "n": 27
     },
     {
      "t": "2026-08",
-     "rang": 9,
-     "n": 26
+     "rang": 8,
+     "n": 27
     },
     {
      "t": "2026-09",
      "rang": 8,
-     "n": 26
+     "n": 27
+    },
+    {
+     "t": "2026-10",
+     "rang": 7,
+     "n": 21
     }
    ],
    "rangVergleich": [
@@ -33196,10 +33524,10 @@
     "rangMid": 9,
     "n": 27,
     "schnitt": 11.3,
-    "veraenderung": 1.4,
+    "veraenderung": 1.9,
     "richtung": "steigend",
     "urteil": "schlechter",
-    "euVeraenderung": 0.4,
+    "euVeraenderung": 0.8,
     "euUrteil": "schlechter"
    },
    "rueckblick": null,
@@ -33207,352 +33535,282 @@
     {
      "code": "DE",
      "name": "Deutschland",
-     "value": 7.5,
+     "value": 7.6,
      "rank": 1,
      "rankMid": 1,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 7.533,
-     "wertVorher": 7.6,
+     "wertJetzt": 7.6,
+     "wertVorher": 7.667,
      "rankStart": 1,
      "rankStartMid": 1
     },
     {
      "code": "NL",
      "name": "Niederlande",
-     "value": 8.8,
+     "value": 9.2,
      "rank": 2,
      "rankMid": 2,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 8.733,
-     "wertVorher": 8.633,
+     "wertJetzt": 8.933,
+     "wertVorher": 8.6,
      "rankStart": 3,
      "rankStartMid": 3
     },
     {
      "code": "CZ",
      "name": "Tschechien",
-     "value": 8.9,
+     "value": 10.9,
      "rank": 3,
      "rankMid": 3,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 11,
-     "wertVorher": 10.5,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 10.533,
+     "wertVorher": 11.3,
      "rankStart": 4,
      "rankStartMid": 4
     },
     {
-     "code": "MT",
-     "name": "Malta",
-     "value": 9.6,
-     "rank": 4,
-     "rankMid": 4,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 9.6,
-     "wertVorher": 9.033,
-     "rankStart": 2,
-     "rankStartMid": 2
-    },
-    {
-     "code": "PL",
-     "name": "Polen",
-     "value": 11.3,
-     "rank": 5,
-     "rankMid": 5.5,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 11.367,
-     "wertVorher": 11.833,
-     "rankStart": 10,
-     "rankStartMid": 10
-    },
-    {
-     "code": "CY",
-     "name": "Zypern",
-     "value": 11.3,
-     "rank": 5,
-     "rankMid": 5.5,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 11.3,
-     "wertVorher": 11.8,
-     "rankStart": 5,
-     "rankStartMid": 5
-    },
-    {
      "code": "IE",
      "name": "Irland",
-     "value": 11.4,
-     "rank": 7,
-     "rankMid": 7,
+     "value": 11.5,
+     "rank": 4,
+     "rankMid": 4,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 11.333,
-     "wertVorher": 11.4,
+     "wertJetzt": 11.367,
+     "wertVorher": 11.367,
      "rankStart": 6,
      "rankStartMid": 6
     },
     {
-     "code": "AT",
-     "name": "Österreich",
-     "value": 12.8,
-     "rank": 8,
-     "rankMid": 8,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 12.733,
-     "wertVorher": 9.733,
-     "rankStart": 9,
-     "rankStartMid": 9
-    },
-    {
-     "code": "BG",
-     "name": "Bulgarien",
-     "value": 13,
-     "rank": 9,
-     "rankMid": 9,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 13.5,
-     "wertVorher": 12.8,
-     "rankStart": 8,
-     "rankStartMid": 8
-    },
-    {
-     "code": "LT",
-     "name": "Litauen",
-     "value": 14,
-     "rank": 10,
-     "rankMid": 10,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 12.867,
-     "wertVorher": 12.233,
-     "rankStart": 12,
-     "rankStartMid": 12
-    },
-    {
-     "code": "SI",
-     "name": "Slowenien",
-     "value": 14.6,
-     "rank": 11,
-     "rankMid": 11.5,
+     "code": "PL",
+     "name": "Polen",
+     "value": 12.3,
+     "rank": 5,
+     "rankMid": 5,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 14.6,
-     "wertVorher": 14.4,
-     "rankStart": 7,
-     "rankStartMid": 7
+     "wertJetzt": 12.333,
+     "wertVorher": 12.167,
+     "rankStart": 10,
+     "rankStartMid": 10
     },
     {
      "code": "HU",
      "name": "Ungarn",
-     "value": 14.6,
-     "rank": 11,
-     "rankMid": 11.5,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 15.067,
-     "wertVorher": 13.033,
+     "value": 12.6,
+     "rank": 6,
+     "rankMid": 6,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 14.2,
+     "wertVorher": 13.833,
      "rankStart": 11,
      "rankStartMid": 11
     },
     {
-     "code": "HR",
-     "name": "Kroatien",
-     "value": 16.1,
-     "rank": 13,
-     "rankMid": 13,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 16.1,
-     "wertVorher": 16.5,
-     "rankStart": 17,
-     "rankStartMid": 17
+     "code": "AT",
+     "name": "Österreich",
+     "value": 13.2,
+     "rank": 7,
+     "rankMid": 7,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 13.2,
+     "wertVorher": 10.433,
+     "rankStart": 9,
+     "rankStartMid": 9
     },
     {
      "code": "DK",
      "name": "Dänemark",
-     "value": 16.2,
-     "rank": 14,
-     "rankMid": 14,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 13.933,
-     "wertVorher": 14.3,
+     "value": 13.8,
+     "rank": 8,
+     "rankMid": 8,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 15.333,
+     "wertVorher": 13.9,
      "rankStart": 14,
      "rankStartMid": 14
     },
     {
-     "code": "LV",
-     "name": "Lettland",
-     "value": 16.5,
-     "rank": 15,
-     "rankMid": 15,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 16,
-     "wertVorher": 13.5,
-     "rankStart": 15,
-     "rankStartMid": 15
+     "code": "BG",
+     "name": "Bulgarien",
+     "value": 13.9,
+     "rank": 9,
+     "rankMid": 9,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 13.867,
+     "wertVorher": 13.467,
+     "rankStart": 8,
+     "rankStartMid": 8
     },
     {
      "code": "EL",
      "name": "Griechenland",
-     "value": 17.3,
-     "rank": 16,
-     "rankMid": 16,
+     "value": 14.7,
+     "rank": 10,
+     "rankMid": 10,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 16.7,
-     "wertVorher": 18.6,
+     "wertJetzt": 16.633,
+     "wertVorher": 18.9,
      "rankStart": 23,
      "rankStartMid": 23
     },
     {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 15.9,
+     "rank": 11,
+     "rankMid": 11,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 16.033,
+     "wertVorher": 13.033,
+     "rankStart": 12,
+     "rankStartMid": 12
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 16.3,
+     "rank": 12,
+     "rankMid": 12,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 16.333,
+     "wertVorher": 14.733,
+     "rankStart": 15,
+     "rankStartMid": 15
+    },
+    {
      "code": "SK",
      "name": "Slowakei",
-     "value": 17.7,
-     "rank": 17,
-     "rankMid": 17,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 17.733,
-     "wertVorher": 18.633,
+     "value": 18.4,
+     "rank": 13,
+     "rankMid": 13,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 18.267,
+     "wertVorher": 18.6,
      "rankStart": 13,
      "rankStartMid": 13
     },
     {
-     "code": "BE",
-     "name": "Belgien",
-     "value": 18,
-     "rank": 18,
-     "rankMid": 18,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 18,
-     "wertVorher": 19.1,
-     "rankStart": 16,
-     "rankStartMid": 16
-    },
-    {
      "code": "PT",
      "name": "Portugal",
-     "value": 19.1,
-     "rank": 19,
-     "rankMid": 19,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 20,
-     "wertVorher": 19.2,
+     "value": 19.3,
+     "rank": 14,
+     "rankMid": 14,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 19.467,
+     "wertVorher": 20.233,
      "rankStart": 22,
      "rankStartMid": 22
     },
     {
-     "code": "IT",
-     "name": "Italien",
-     "value": 19.9,
-     "rank": 20,
-     "rankMid": 20,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 20,
-     "wertVorher": 18.567,
-     "rankStart": 24,
-     "rankStartMid": 24
-    },
-    {
-     "code": "SE",
-     "name": "Schweden",
-     "value": 21.7,
-     "rank": 21,
-     "rankMid": 21,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 22.533,
-     "wertVorher": 24.767,
-     "rankStart": 21,
-     "rankStartMid": 21
-    },
-    {
      "code": "FR",
      "name": "Frankreich",
-     "value": 21.9,
-     "rank": 22,
-     "rankMid": 22,
+     "value": 21.5,
+     "rank": 15,
+     "rankMid": 15,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 21.233,
-     "wertVorher": 21.6,
+     "wertJetzt": 21.367,
+     "wertVorher": 21.4,
      "rankStart": 20,
      "rankStartMid": 20
     },
     {
-     "code": "LU",
-     "name": "Luxemburg",
-     "value": 22,
-     "rank": 23,
-     "rankMid": 23,
+     "code": "IT",
+     "name": "Italien",
+     "value": 21.8,
+     "rank": 16,
+     "rankMid": 16,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 21.067,
-     "wertVorher": 19.8,
-     "rankStart": 18,
-     "rankStartMid": 18
+     "wertJetzt": 21.4,
+     "wertVorher": 19.733,
+     "rankStart": 24,
+     "rankStartMid": 24
     },
     {
-     "code": "ES",
-     "name": "Spanien",
-     "value": 22.8,
-     "rank": 24,
-     "rankMid": 24,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 22.767,
-     "wertVorher": 23.8,
-     "rankStart": 27,
-     "rankStartMid": 27
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 22.3,
+     "rank": 17,
+     "rankMid": 17,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 22.2,
+     "wertVorher": 20.7,
+     "rankStart": 18,
+     "rankStartMid": 18.5
     },
     {
      "code": "EE",
      "name": "Estland",
-     "value": 23.9,
-     "rank": 25,
-     "rankMid": 25,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 24.7,
-     "wertVorher": 22.667,
-     "rankStart": 19,
-     "rankStartMid": 19
+     "value": 23.2,
+     "rank": 18,
+     "rankMid": 18,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 23.533,
+     "wertVorher": 25.067,
+     "rankStart": 17,
+     "rankStartMid": 17
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 23.3,
+     "rank": 19,
+     "rankMid": 19,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 23,
+     "wertVorher": 23.533,
+     "rankStart": 27,
+     "rankStartMid": 27
+    },
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": 23.6,
+     "rank": 20,
+     "rankMid": 20,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 22.733,
+     "wertVorher": 24.267,
+     "rankStart": 21,
+     "rankStartMid": 21
     },
     {
      "code": "FI",
      "name": "Finnland",
-     "value": 25.3,
-     "rank": 26,
-     "rankMid": 26,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 23.867,
-     "wertVorher": 23.7,
+     "value": 26,
+     "rank": 21,
+     "rankMid": 21,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 24.7,
+     "wertVorher": 23.9,
      "rankStart": 25,
      "rankStartMid": 25
     }
    ],
    "schweiz": {
-    "wert": 9,
-    "periode": "2026-06"
+    "wert": 11.5,
+    "periode": "2026-09"
    },
    "verlauf": [
-    {
-     "t": "2021-10",
-     "at": 10.2,
-     "eu": 15.3
-    },
     {
      "t": "2021-11",
      "at": 9.3,
@@ -33576,7 +33834,7 @@
     {
      "t": "2022-03",
      "at": 6.9,
-     "eu": 14.4
+     "eu": 14.5
     },
     {
      "t": "2022-04",
@@ -33586,22 +33844,22 @@
     {
      "t": "2022-05",
      "at": 8.1,
-     "eu": 14.2
+     "eu": 14.1
     },
     {
      "t": "2022-06",
      "at": 9.9,
-     "eu": 14.7
+     "eu": 14.6
     },
     {
      "t": "2022-07",
-     "at": 9.4,
+     "at": 9.5,
      "eu": 14.6
     },
     {
      "t": "2022-08",
      "at": 10.1,
-     "eu": 14.8
+     "eu": 14.7
     },
     {
      "t": "2022-09",
@@ -33611,7 +33869,7 @@
     {
      "t": "2022-10",
      "at": 9,
-     "eu": 14.5
+     "eu": 14.4
     },
     {
      "t": "2022-11",
@@ -33621,7 +33879,7 @@
     {
      "t": "2022-12",
      "at": 9.1,
-     "eu": 14.4
+     "eu": 14.5
     },
     {
      "t": "2023-01",
@@ -33641,12 +33899,12 @@
     {
      "t": "2023-04",
      "at": 10.9,
-     "eu": 14.1
+     "eu": 14.2
     },
     {
      "t": "2023-05",
      "at": 11,
-     "eu": 14.3
+     "eu": 14.4
     },
     {
      "t": "2023-06",
@@ -33655,7 +33913,7 @@
     },
     {
      "t": "2023-07",
-     "at": 11.2,
+     "at": 11.3,
      "eu": 14.5
     },
     {
@@ -33665,7 +33923,7 @@
     },
     {
      "t": "2023-09",
-     "at": 11.6,
+     "at": 11.5,
      "eu": 14.8
     },
     {
@@ -33680,7 +33938,7 @@
     },
     {
      "t": "2023-12",
-     "at": 12,
+     "at": 11.9,
      "eu": 15.1
     },
     {
@@ -33691,7 +33949,7 @@
     {
      "t": "2024-02",
      "at": 9.3,
-     "eu": 14.9
+     "eu": 15
     },
     {
      "t": "2024-03",
@@ -33711,7 +33969,7 @@
     {
      "t": "2024-06",
      "at": 9.3,
-     "eu": 14.8
+     "eu": 14.9
     },
     {
      "t": "2024-07",
@@ -33725,7 +33983,7 @@
     },
     {
      "t": "2024-09",
-     "at": 9.8,
+     "at": 9.7,
      "eu": 15.3
     },
     {
@@ -33776,7 +34034,7 @@
     {
      "t": "2025-07",
      "at": 10,
-     "eu": 15
+     "eu": 14.9
     },
     {
      "t": "2025-08",
@@ -33785,13 +34043,13 @@
     },
     {
      "t": "2025-09",
-     "at": 11.5,
-     "eu": 15.4
+     "at": 11.4,
+     "eu": 15.3
     },
     {
      "t": "2025-10",
      "at": 12.2,
-     "eu": 15.6
+     "eu": 15.5
     },
     {
      "t": "2025-11",
@@ -33826,30 +34084,35 @@
     {
      "t": "2026-05",
      "at": 8.6,
-     "eu": 15.6
+     "eu": 15.7
     },
     {
      "t": "2026-06",
      "at": 10.7,
-     "eu": 15.7
+     "eu": 15.9
     },
     {
      "t": "2026-07",
-     "at": 12.3,
-     "eu": 15.3
+     "at": 12,
+     "eu": 15.6
     },
     {
      "t": "2026-08",
      "at": 13.1,
-     "eu": 15.4
+     "eu": 15.7
     },
     {
      "t": "2026-09",
-     "at": 12.8,
-     "eu": 15.5
+     "at": 13.3,
+     "eu": 15.8
+    },
+    {
+     "t": "2026-10",
+     "at": 13.2,
+     "eu": 15.9
     }
    ],
-   "geaendert": "2026-12-01",
+   "geaendert": "2026-12-02",
    "erklaerung": "Wie viele von 100 jungen Menschen unter 25, die arbeiten könnten und wollen, keine Arbeit haben, obwohl sie aktiv suchen. Schüler und Studierende, die nicht arbeiten wollen, zählen nicht mit. Die Quote schwankt stärker als die allgemeine Arbeitslosenquote, weil die Gruppe kleiner ist.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -33868,6 +34131,12 @@
    "schwelle": 0.33,
    "schwelleArt": "relativ",
    "datensatz": "edat_lfse_20",
+   "datensaetze": [
+    "edat_lfse_20"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Anteil der 15- bis 29-Jährigen, die weder erwerbstätig sind noch in Ausbildung stehen",
@@ -34421,6 +34690,12 @@
    "schwelle": 0.055,
    "schwelleArt": "relativ",
    "datensatz": "rd_e_gerdtot",
+   "datensaetze": [
+    "rd_e_gerdtot"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Ausgaben für Forschung und Entwicklung in % des BIP",
@@ -34990,6 +35265,12 @@
    "schwelle": 0.14,
    "schwelleArt": "relativ",
    "datensatz": "gov_10a_exp",
+   "datensaetze": [
+    "gov_10a_exp"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Staatsausgaben für Bildung in % des BIP",
@@ -35495,6 +35776,12 @@
    "schwelle": 0.22,
    "schwelleArt": "relativ",
    "datensatz": "gov_10a_exp",
+   "datensaetze": [
+    "gov_10a_exp"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Staatsausgaben für Gesundheit in % des BIP",
@@ -36000,6 +36287,12 @@
    "schwelle": 0.1,
    "schwelleArt": "relativ",
    "datensatz": "gov_10a_exp",
+   "datensaetze": [
+    "gov_10a_exp"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Staatsausgaben für Verteidigung in % des BIP",
@@ -36505,6 +36798,12 @@
    "schwelle": 0.58,
    "schwelleArt": "relativ",
    "datensatz": "gov_10a_exp",
+   "datensaetze": [
+    "gov_10a_exp"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Staatsausgaben für soziale Sicherung in % des BIP",
@@ -37010,6 +37309,12 @@
    "schwelle": 0.33,
    "schwelleArt": "relativ",
    "datensatz": "earn_gr_gpgr2",
+   "datensaetze": [
+    "earn_gr_gpgr2"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "% Unterschied im durchschnittlichen Stundenverdienst (unbereinigt), Frauen im Vergleich zu Männern",
@@ -37486,6 +37791,12 @@
    "schwelle": 0.79,
    "schwelleArt": "relativ",
    "datensatz": "nrg_ind_ren",
+   "datensaetze": [
+    "nrg_ind_ren"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Anteil erneuerbarer Quellen am gesamten Energieverbrauch in %",
@@ -38027,6 +38338,13 @@
    "schwelle": 0.21,
    "schwelleArt": "relativ",
    "datensatz": "sdg_13_10",
+   "datensaetze": [
+    "sdg_13_10",
+    "env_air_gge"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Tonnen CO2-Äquivalent je Einwohner und Jahr (ohne Landnutzung und Forstwirtschaft)",
@@ -38532,6 +38850,12 @@
    "schwelle": 1.7,
    "schwelleArt": "relativ",
    "datensatz": "nrg_ind_id",
+   "datensaetze": [
+    "nrg_ind_id"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "% des Energiebedarfs, die aus dem Ausland importiert werden",
@@ -39005,6 +39329,12 @@
    "schwelle": 0.14,
    "schwelleArt": "relativ",
    "datensatz": "demo_gind",
+   "datensaetze": [
+    "demo_gind"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Zuzüge minus Wegzüge je 1.000 Einwohner (einschließlich statistischer Korrekturen)",
@@ -39549,6 +39879,14 @@
    "schwelle": 5.3,
    "schwelleArt": "relativ",
    "datensatz": "migr_asyappctza",
+   "datensaetze": [
+    "migr_asyappctza",
+    "demo_gind",
+    "demo_pjan"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": "Der Wert wird aus zwei Eurostat-Zahlen berechnet: der Gesamtmenge im Land geteilt durch die Einwohnerzahl (Durchschnittsbevölkerung des Jahres), damit große und kleine Länder vergleichbar sind.",
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Asylanträge je 100.000 Einwohner",
@@ -40122,6 +40460,14 @@
    "schwelle": 8.3,
    "schwelleArt": "relativ",
    "datensatz": "migr_asypenctzm",
+   "datensaetze": [
+    "migr_asypenctzm",
+    "demo_gind",
+    "demo_pjan"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": "Der Wert wird aus zwei Eurostat-Zahlen berechnet: der Gesamtmenge im Land geteilt durch die Einwohnerzahl (Durchschnittsbevölkerung des Jahres), damit große und kleine Länder vergleichbar sind.",
    "zusatz": null,
    "takt": "monat",
    "einheit": "Personen mit laufendem Asylverfahren je 100.000 Einwohner (Stand Monatsende)",
@@ -41153,6 +41499,12 @@
    "schwelle": 0.15,
    "schwelleArt": "fest",
    "datensatz": "ilc_pw01",
+   "datensaetze": [
+    "ilc_pw01"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Durchschnitt auf einer Skala von 0 (gar nicht zufrieden) bis 10 (völlig zufrieden)",
@@ -41686,6 +42038,12 @@
    "schwelle": 3,
    "schwelleArt": "relativ",
    "datensatz": "crim_pris_cap",
+   "datensaetze": [
+    "crim_pris_cap"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "% der Haftplätze, die belegt sind (über 100 % = überbelegt)",
@@ -42172,6 +42530,12 @@
    "schwelle": 2.5,
    "schwelleArt": "relativ",
    "datensatz": "crim_off_cat",
+   "datensaetze": [
+    "crim_off_cat"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Von der Polizei erfasste Fälle schwerer Körperverletzung pro 100.000 Einwohner",
@@ -42649,6 +43013,12 @@
    "schwelle": 1.4,
    "schwelleArt": "relativ",
    "datensatz": "crim_off_cat",
+   "datensaetze": [
+    "crim_off_cat"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Von der Polizei erfasste Sexualdelikte (sexuelle Gewalt) pro 100.000 Einwohner",
@@ -43142,6 +43512,12 @@
    "schwelle": 17,
    "schwelleArt": "relativ",
    "datensatz": "crim_off_cat",
+   "datensaetze": [
+    "crim_off_cat"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Von der Polizei erfasste Betrugsfälle pro 100.000 Einwohner",
@@ -43594,6 +43970,12 @@
    "schwelle": 1,
    "schwelleArt": "relativ",
    "datensatz": "crim_off_cat",
+   "datensaetze": [
+    "crim_off_cat"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Von der Polizei erfasste Fälle (Korruption) pro 100.000 Einwohner",
@@ -44060,6 +44442,12 @@
    "schwelle": 1,
    "schwelleArt": "relativ",
    "datensatz": "crim_off_cat",
+   "datensaetze": [
+    "crim_off_cat"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Von der Polizei erfasste Fälle (Bestechung) pro 100.000 Einwohner",
@@ -44504,6 +44892,12 @@
    "schwelle": 1,
    "schwelleArt": "relativ",
    "datensatz": "crim_off_cat",
+   "datensaetze": [
+    "crim_off_cat"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Von der Polizei erfasste Fälle (Geldwäsche) pro 100.000 Einwohner",
@@ -44945,6 +45339,12 @@
    "schwelle": 31,
    "schwelleArt": "relativ",
    "datensatz": "crim_off_cat",
+   "datensaetze": [
+    "crim_off_cat"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Von der Polizei erfasste Diebstähle ohne Gewalt und ohne Einbruch pro 100.000 Einwohner",
@@ -45421,6 +45821,12 @@
    "schwelle": 1.4,
    "schwelleArt": "relativ",
    "datensatz": "crim_off_cat",
+   "datensaetze": [
+    "crim_off_cat"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Von der Polizei erfasste Delikte gegen Computersysteme pro 100.000 Einwohner",
@@ -45840,6 +46246,12 @@
    "schwelle": 0.85,
    "schwelleArt": "relativ",
    "datensatz": "nrg_pc_204",
+   "datensaetze": [
+    "nrg_pc_204"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "halbjahr",
    "einheit": "Cent pro kWh, Haushalte mit 2.500 bis 5.000 kWh Jahresverbrauch, inklusive Steuern und Abgaben (Halbjahreswerte)",
@@ -46390,6 +46802,12 @@
    "schwelle": 0.47,
    "schwelleArt": "relativ",
    "datensatz": "nrg_pc_205",
+   "datensaetze": [
+    "nrg_pc_205"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "halbjahr",
    "einheit": "Cent pro kWh, Unternehmen mit 2.000 bis 19.999 MWh Jahresverbrauch, ohne Mehrwertsteuer und andere erstattungsfähige Steuern (Halbjahreswerte)",
@@ -47762,6 +48180,10 @@
    "schwelle": 2,
    "schwelleArt": "relativ",
    "datensatz": null,
+   "datensaetze": [],
+   "quelleName": null,
+   "quelleUrl": "https://www.etk.fi/en/the-pension-system/international-comparison/retirement-ages/",
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Gesetzliches Regelpensionsalter in Jahren (Männer, Stand 2026)",
@@ -48115,7 +48537,6 @@
    "kurzHinweis": null,
    "stand": "2026-11-23",
    "quelle": "Finnish Centre for Pensions (ETK), Retirement Ages (Stand 2026)",
-   "quelleUrl": "https://www.etk.fi/en/the-pension-system/international-comparison/retirement-ages/",
    "hinweisDaten": "",
    "geaendert": "2026-12-01",
    "erklaerung": "Ab welchem Alter man in dem jeweiligen Land nach dem Gesetz die reguläre Alterspension bekommt, hier für Männer. Das tatsächliche Antrittsalter liegt häufig darunter. Für Frauen gilt in Österreich, Polen, Kroatien und Rumänien noch ein niedrigeres Alter. In Österreich steigt es bis 2033 schrittweise auf 65.",
@@ -48136,6 +48557,10 @@
    "schwelle": 0.25,
    "schwelleArt": "relativ",
    "datensatz": null,
+   "datensaetze": [],
+   "quelleName": null,
+   "quelleUrl": "https://www.ecb.europa.eu/home/pdf/research/hfcn/HFCS_Statistical_Tables_Wave_2023_October_2026.pdf",
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Anteil der Haushalte mit börsennotierten Aktien in % (Befragung, Welle 2023)",
@@ -48435,7 +48860,6 @@
    "kurzHinweis": "Nur 22 von 27 EU-Ländern sind in der Erhebung. Der Rang gilt nur unter diesen 22.",
    "stand": "2026-11-23",
    "quelle": "Europäische Zentralbank, Household Finance and Consumption Survey (HFCS), Welle 2023, Tabelle C1",
-   "quelleUrl": "https://www.ecb.europa.eu/home/pdf/research/hfcn/HFCS_Statistical_Tables_Wave_2023_October_2026.pdf",
    "hinweisDaten": "Anteil der Haushalte mit börsennotierten Aktien (Befragung, Welle 2023). Die Erhebung gibt es nur für 22 EU-Länder, Bulgarien, Dänemark, Polen, Rumänien und Schweden fehlen. Die Zahlen sind Haushaltsanteile, nicht Anteile der Einzelpersonen. Fondsbesitz ist nicht enthalten. Die nächste Welle erscheint erst in einigen Jahren. Von Hand gepflegt.",
    "geaendert": "2026-12-01",
    "nachtrag": {
@@ -48467,6 +48891,10 @@
    "schwelle": 9400,
    "schwelleArt": "relativ",
    "datensatz": null,
+   "datensaetze": [],
+   "quelleName": null,
+   "quelleUrl": "https://www.ecb.europa.eu/home/pdf/research/hfcn/HFCS_Statistical_Tables_Wave_2023_October_2026.pdf",
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Durchschnittliches Nettovermögen je Haushalt in Euro (Befragung, Welle 2023)",
@@ -48766,7 +49194,6 @@
    "kurzHinweis": "Nur 22 von 27 EU-Ländern sind in der Erhebung. Der Rang gilt nur unter diesen 22.",
    "stand": "2026-11-23",
    "quelle": "Europäische Zentralbank, Household Finance and Consumption Survey (HFCS), Welle 2023, Tabellen A3 und A4",
-   "quelleUrl": "https://www.ecb.europa.eu/home/pdf/research/hfcn/HFCS_Statistical_Tables_Wave_2023_October_2026.pdf",
    "hinweisDaten": "Durchschnitt (Mittelwert) des Nettovermögens je Haushalt, in Euro. Nettovermögen = alles, was ein Haushalt besitzt (Immobilien, Konten, Wertpapiere, Fahrzeuge, Firmenanteile), abzüglich aller Schulden. Die Erhebung gibt es nur für 22 EU-Länder, Bulgarien, Dänemark, Polen, Rumänien und Schweden fehlen. Die Werte stammen aus einer Befragung, der Vergleich zwischen Ländern ist wegen unterschiedlicher Erhebung und Preisniveaus nur eingeschränkt aussagekräftig. Pensionsansprüche sind nicht enthalten, das drückt Länder mit starker staatlicher Pension. Von Hand gepflegt.",
    "geaendert": "2026-12-01",
    "ausgeblendet": true,
@@ -48788,6 +49215,10 @@
    "schwelle": 5200,
    "schwelleArt": "relativ",
    "datensatz": null,
+   "datensaetze": [],
+   "quelleName": null,
+   "quelleUrl": "https://www.ecb.europa.eu/home/pdf/research/hfcn/HFCS_Statistical_Tables_Wave_2023_October_2026.pdf",
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Mittleres Nettovermögen (Median) je Haushalt in Euro (Befragung, Welle 2023)",
@@ -49087,7 +49518,6 @@
    "kurzHinweis": "Nur 22 von 27 EU-Ländern sind in der Erhebung. Der Rang gilt nur unter diesen 22.",
    "stand": "2026-11-23",
    "quelle": "Europäische Zentralbank, Household Finance and Consumption Survey (HFCS), Welle 2023, Tabellen A3 und A4",
-   "quelleUrl": "https://www.ecb.europa.eu/home/pdf/research/hfcn/HFCS_Statistical_Tables_Wave_2023_October_2026.pdf",
    "hinweisDaten": "Median des Nettovermögens je Haushalt, in Euro: Die Hälfte der Haushalte hat weniger, die Hälfte mehr. Nettovermögen = alles, was ein Haushalt besitzt (Immobilien, Konten, Wertpapiere, Fahrzeuge, Firmenanteile), abzüglich aller Schulden. Die Erhebung gibt es nur für 22 EU-Länder, Bulgarien, Dänemark, Polen, Rumänien und Schweden fehlen. Die Werte stammen aus einer Befragung, der Vergleich zwischen Ländern ist wegen unterschiedlicher Erhebung und Preisniveaus nur eingeschränkt aussagekräftig. Pensionsansprüche sind nicht enthalten, das drückt Länder mit starker staatlicher Pension. Von Hand gepflegt.",
    "geaendert": "2026-12-01",
    "ausgeblendet": true,
@@ -49109,6 +49539,10 @@
    "schwelle": 1.6,
    "schwelleArt": "relativ",
    "datensatz": null,
+   "datensaetze": [],
+   "quelleName": null,
+   "quelleUrl": "https://cri.georgetown.edu/wp-content/uploads/2026/10/pdf-2026-marsh-cfa-institute-global-pension-index-main.pdf",
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Teilindex Nachhaltigkeit des Marsh CFA Institute Global Pension Index (0 bis 100 Punkte)",
@@ -49336,7 +49770,6 @@
    "kurzHinweis": "Nur 14 von 27 EU-Ländern sind im Index. Der Rang gilt nur unter diesen 14.",
    "stand": "2026-11-23",
    "quelle": "Marsh CFA Institute Global Pension Index 2026, Teilindex Nachhaltigkeit",
-   "quelleUrl": "https://cri.georgetown.edu/wp-content/uploads/2026/10/pdf-2026-marsh-cfa-institute-global-pension-index-main.pdf",
    "hinweisDaten": "Der Weltrang bezieht sich auf alle 55 untersuchten Systeme. Der Index misst die langfristige Finanzierbarkeit und ist eine Einschätzung der Studie, keine amtliche Statistik.",
    "geaendert": "2026-12-01",
    "erklaerung": "Wie gut ein Pensionssystem langfristig bezahlbar ist, laut dem Marsh CFA Institute Global Pension Index (Teilindex Nachhaltigkeit). Berücksichtigt werden unter anderem angespartes Pensionsvermögen, Altersstruktur, Staatsschulden und die Erwerbsquote Älterer. Der Index ist eine Bewertung einer Studie, keine amtliche Statistik, und enthält nur 14 der 27 EU-Länder.",
@@ -49357,6 +49790,10 @@
    "schwelle": 0.5,
    "schwelleArt": "fest",
    "datensatz": null,
+   "datensaetze": [],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
    "einheit": "Gemeldete Fälle (vollendete, gescheiterte und vereitelte Anschläge) pro 10 Mio. Einwohner, laut Europol",
