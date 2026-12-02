@@ -81,8 +81,8 @@ function detail(i){
      + '<div class="grid">'
      + '<div><div class="k">Österreich</div><div class="v">'+f(a.wert)+SUF+'</div>'+(function(){ var at=(i.laender||[]).filter(function(q){return q.code==="AT";})[0]; return at&&at.zus ? '<div class="k">'+at.zus+'</div>' : ""; })()+'</div>'
      + (i.eu!=null ? '<div><div class="k">EU-Durchschnitt'+(i.euMittelwert?' (ungewichtet)':'')+'</div><div class="v">'+f(i.eu)+SUF+'</div></div>' : '')
-     + '<div><div class="k">'+(i.typ==='neutral'?'Höchster Wert':'Bester Rang')+'</div><div class="v">'+f(i.beste.value)+SUF+'</div><div class="k">'+i.beste.name+'</div></div>'
-     + '<div><div class="k">'+(i.typ==='neutral'?'Niedrigster Wert':'Schlechtester Rang')+'</div><div class="v">'+f(i.schlechteste.value)+SUF+'</div><div class="k">'+i.schlechteste.name+'</div></div>'
+     + '<div><div class="k">'+(i.typ==='neutral'?(i.beste.value>=i.schlechteste.value?'Höchster Wert':'Niedrigster Wert'):'Bester Rang')+'</div><div class="v">'+f(i.beste.value)+SUF+'</div><div class="k">'+i.beste.name+'</div></div>'
+     + '<div><div class="k">'+(i.typ==='neutral'?(i.beste.value>=i.schlechteste.value?'Niedrigster Wert':'Höchster Wert'):'Schlechtester Rang')+'</div><div class="v">'+f(i.schlechteste.value)+SUF+'</div><div class="k">'+i.schlechteste.name+'</div></div>'
      + '</div></div>';
   if(i.zusatz){
     var z = i.zusatz, jj = Object.keys(z.reihen[0].werte).sort(), last = jj[jj.length-1], cols = ["var(--at)","var(--eu)"];
