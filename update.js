@@ -44,7 +44,7 @@ const TAKT = {
 // Themengruppen der Startseite (Reihenfolge = Reihenfolge auf der Seite)
 const GRUPPEN = ["Preise und Kosten", "Wirtschaft und Arbeit", "Staatsfinanzen", "Sicherheit", "Gesellschaft", "Pensionen und Alter", "Energie und Klima", "Infrastruktur", "Bildung und Gesundheit"]; // Reihenfolge: zuerst die Gruppen, deren Zahlen sich am häufigsten ändern (monatlich, quartalsweise, jährlich)
 const GRUPPE_VON = {
-  schulabbrecher: 8, sekundarabschluss: 8, hochschulabschluss: 8, ungedeckterBedarf: 8, vermeidbareSterblichkeit: 8, digitalkompetenz: 8, einkommensverhaeltnis: 4, recycling: 6, feinstaubTode: 6, produktivitaet: 1, exporte: 1, handelsbilanz: 1, verfahrensdauer: 3,
+  schulabbrecher: 8, sekundarabschluss: 8, hochschulabschluss: 8, ungedeckterBedarf: 8, vermeidbareSterblichkeit: 8, digitalkompetenz: 8, einkommensverhaeltnis: 4, recycling: 6, feinstaubTode: 6, produktivitaet: 1, exporte: 1, verfahrensdauer: 3,
   wachstum: 1, "wachstum-pro-kopf": 1, "wachstum-privat": 1, arbeitslosigkeit: 1, beschaeftigung: 1, insolvenzen: 1, insolvenzenEU: 1, einkommen: 1, durchschnittseinkommen: 1, kaufkraft: 1,
   teilzeit: 1, industrie: 1, unternehmen: 1,
   schulden: 2, defizit: 2, staatsquote: 2, abgabenquote: 2, vermoegenssteuern: 2, rating: 2,
@@ -55,7 +55,6 @@ const GRUPPE_VON = {
 const ERKLAERUNG = {
   verfahrensdauer: "Wie viele Tage ein Zivil- oder Handelsstreit im Schnitt in erster Instanz bis zum Urteil braucht (Daten 2023, EU Justice Scoreboard). Kürzer ist besser, weil Betroffene schneller Rechtssicherheit haben. Zypern, Irland und die Niederlande melden keine Werte.",
   exporte: "Wie viel Euro an Waren und Dienstleistungen ein Land je 100 Euro Wirtschaftsleistung ins Ausland verkauft. Ohne Wertung, weil kleine Länder fast immer höhere Anteile haben und ein hoher Wert auch Abhängigkeit vom Ausland bedeuten kann.",
-  handelsbilanz: "Der Unterschied zwischen Exporten und Importen von Waren und Dienstleistungen, gemessen an der Wirtschaftsleistung. Ein positiver Wert heißt: Es wird mehr verkauft als eingekauft. Ohne Wertung.",
   schulabbrecher: "Wie viele von 100 jungen Menschen zwischen 18 und 24 Jahren höchstens die Pflichtschule abgeschlossen haben und nicht mehr in Aus- oder Weiterbildung sind. Ein niedriger Wert ist besser.",
   sekundarabschluss: "Wie viele von 100 Menschen zwischen 25 und 64 Jahren mindestens einen Abschluss der Sekundarstufe II haben, etwa Lehre, Matura, Fachschule oder höher. Gezählt wird also alles über der Pflichtschule, nicht nur die Matura.",
   hochschulabschluss: "Wie viele von 100 Menschen zwischen 25 und 34 Jahren einen Hochschulabschluss haben. Ohne Wertung, weil ein höherer Akademikeranteil nicht automatisch besser ist, etwa wenn Berufsbildung wie die Lehre viele Fachkräfte ausbildet.",
@@ -617,13 +616,6 @@ const INDICATORS = [
     ausblenden2025: false, typ: "neutral", umstritten: true, schwelle: 1, schwelleFix: true,
     hinweis: "Ohne Wertung: Ein hoher Exportanteil zeigt starke Verflechtung mit dem Ausland, macht ein Land aber auch abhängiger von der Weltwirtschaft. Kleine Länder haben fast immer höhere Anteile als große. Gezeigt wird nur der Vergleich.",
     mock: { base: 55, step: 4 } }
-  ,{ id: "handelsbilanz", name: "Handelsbilanz", takt: "jahr", dataset: "nama_10_gdp",
-    filter: "unit=PC_GDP&na_item=B11", // Außenbeitrag: Exporte minus Importe von Waren und Dienstleistungen in % des BIP
-    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
-    einheit: "Exporte minus Importe von Waren und Dienstleistungen in % der Wirtschaftsleistung (BIP). Plus: mehr Exporte als Importe.", rangText: "Rang 1 = höchster Überschuss",
-    ausblenden2025: false, typ: "neutral", umstritten: true, schwelle: 0.5, schwelleFix: true,
-    hinweis: "Ohne Wertung: Ein Überschuss heißt, dass ein Land mehr verkauft als es einkauft. Das ist nicht automatisch besser, denn ein Defizit kann auch auf Investitionen oder starke Nachfrage im Inland hindeuten.",
-    mock: { base: 2, step: 1 } }
   ,{ id: "neet", name: "Junge Menschen ohne Job und Ausbildung", takt: "jahr", dataset: "edat_lfse_20",
     filter: "age=Y15-29&sex=T&unit=PC&wstatus=NEMP",
     alternativen: [ { dataset: "edat_lfse_20", filter: "age=Y15-29&sex=T&wstatus=NEMP" } ],
