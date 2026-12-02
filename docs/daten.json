@@ -26088,7 +26088,7 @@
    "dez": 0,
    "suffix": " km",
    "diffEinheit": "km pro Einwohner",
-   "hinweis": "Gezählt werden die Kilometer, die alle Fahrgäste im Land auf der Schiene zurücklegen (Fern-, Regional- und Nahverkehr). Große Länder mit weiten Strecken haben dabei Vorteile, die Zahl sagt nichts über Pünktlichkeit oder Qualität.",
+   "hinweis": "Gezählt werden die Kilometer, die alle Fahrgäste im Land auf der Schiene zurücklegen (Fern-, Regional- und Nahverkehr). Große Länder mit weiten Strecken haben dabei Vorteile, die Zahl sagt nichts über Pünktlichkeit oder Qualität. Ungarns Wert hat sich laut der nationalen Statistik von 2022 auf 2024 fast verdoppelt, teilweise wegen einer geänderten Zählweise. Der Spitzenplatz ist daher mit Vorsicht zu lesen.",
    "umfrage": null,
    "umstritten": true,
    "trendNeutral": false,
@@ -39860,14 +39860,6 @@
    ],
    "geaendert": "2026-12-02",
    "erklaerung": "Wie viel Euro an Waren und Dienstleistungen ein Land je 100 Euro Wirtschaftsleistung ins Ausland verkauft. Ohne Wertung, weil kleine Länder fast immer höhere Anteile haben und ein hoher Wert auch Abhängigkeit vom Ausland bedeuten kann.",
-   "gruppe": "Wirtschaft und Arbeit"
-  },
-  {
-   "id": "handelsbilanz",
-   "name": "Handelsbilanz",
-   "fehler": "Filter unvollständig: Dimension \"na_item\" hat 0 Werte. Filter im Skript anpassen.",
-   "geaendert": "2026-12-02",
-   "erklaerung": "Der Unterschied zwischen Exporten und Importen von Waren und Dienstleistungen, gemessen an der Wirtschaftsleistung. Ein positiver Wert heißt: Es wird mehr verkauft als eingekauft. Ohne Wertung.",
    "gruppe": "Wirtschaft und Arbeit"
   },
   {
