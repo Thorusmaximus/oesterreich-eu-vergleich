@@ -585,3 +585,10 @@ tr.svsub td.svn a{color:inherit}
 .kwv{display:flex;flex-direction:column}
 .kwv>.var,.kwv>.card{flex:1;display:flex;flex-direction:column}
 .kwv>.var>.card{flex:1;display:flex;flex-direction:column}
+
+/* Positionsstreifen auf Kacheln mit wenig Inhalt */
+.spanne{margin:8px 0 0;font-size:.72rem;color:var(--mut);line-height:1.35}
+.spanne svg{display:block;width:100%;height:12px;margin-bottom:4px;color:var(--mut);overflow:visible}
+.spanne .spz b{color:var(--ink);font-weight:600}
+.tile .spanne{margin-top:auto;padding-top:8px}
+.tile .spanne+.more{margin-top:6px}

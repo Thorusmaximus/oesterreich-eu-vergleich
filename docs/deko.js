@@ -60,8 +60,21 @@
     return '<svg class="spark" viewBox="0 0 '+W+' '+H+'" width="100" height="24" role="img" aria-label="Verlauf der letzten Jahre"><polyline points="'+pts.map(function(q){ return q[0].toFixed(1)+','+q[1].toFixed(1); }).join(" ")+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/><circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="2.2" fill="currentColor"/></svg>';
   }
   window.symbolFuer=function(id,gr,groesse){ var h=svg(T[id]||G[gr]||'kurs','ico'); return groesse? h.replace(/width="22" height="22"/,'width="'+groesse+'" height="'+groesse+'"'):h; };
+  // Positionsstreifen: wo Österreich zwischen dem ersten und letzten Land liegt, dazu Erster, Letzter und EU-Schnitt
+  function spanne(i){
+    var L=(i.laender||[]).filter(function(c){ return c && c.rank!=null && c.value!=null && c.name; }), a=i.oesterreich;
+    if(L.length<8 || !a || a.wert==null || a.rang==null || !i.anzahlLaender || !window.setzeEinheit || !window.f) return "";
+    L.sort(function(x,y){ return x.rank-y.rank; });
+    var best=L[0], worst=L[L.length-1], n=Math.max(2,i.anzahlLaender), pos=Math.min(1,Math.max(0,(a.rang-1)/(n-1)));
+    setzeEinheit(i);
+    var fw=function(v){ return window.f(v)+(window.SUF||""); };
+    var eu=(typeof i.eu==="number") ? '<div class="spz">Österreich <b>'+fw(a.wert)+'</b> · EU-Schnitt <b>'+fw(i.eu)+'</b></div>' : '<div class="spz">Österreich <b>'+fw(a.wert)+'</b></div>';
+    var x=(4+pos*92).toFixed(1);
+    return '<div class="spanne"><svg viewBox="0 0 100 10" role="img" aria-label="Position Österreichs zwischen erstem und letztem Land"><line x1="4" y1="5" x2="96" y2="5" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/><circle cx="'+x+'" cy="5" r="3.6" fill="var(--acc,#4f7cff)" stroke="var(--bg,#0f1630)" stroke-width="1"/></svg>'
+      +'<div class="spz"><span>Erster: '+best.name+' <b>'+fw(best.value)+'</b></span></div><div class="spz"><span>Letzter: '+worst.name+' <b>'+fw(worst.value)+'</b></span></div>'+eu+'</div>';
+  }
   window.dekoriere=function(D){
-    var byId={}; (D.indikatoren||[]).forEach(function(i){ byId[i.id]=i; });
+    var byId={}; (D.indikatoren||[]).concat(window.VERSTECKT||[]).forEach(function(i){ byId[i.id]=i; });
     document.querySelectorAll(".gruppe").forEach(function(s){
       var g=s.getAttribute("data-g"), h=s.querySelector(".gh");
       if(h && !h.querySelector(".gi")) h.insertAdjacentHTML("afterbegin",'<span class="gi">'+svg(G[g]||"kurs")+'</span>');
@@ -73,7 +86,20 @@
         if(sp && more) more.insertAdjacentHTML("beforebegin",'<div class="sprk">'+sp+'</div>');
       });
     });
+    fuellePlatz(D);
   };
+  // Kacheln mit viel freiem Platz bekommen den Positionsstreifen (nur ergänzen, nie entfernen)
+  function fuellePlatz(D){
+    var byId={}; (D.indikatoren||[]).concat(window.VERSTECKT||[]).forEach(function(i){ byId[i.id]=i; });
+    var lauf=function(){ document.querySelectorAll("a.card.tile").forEach(function(c){
+      if(c.querySelector(".spanne") || !c.offsetParent) return;
+      var m=/[?&]id=([^&]+)/.exec(c.getAttribute("href")||""), ind=m&&byId[decodeURIComponent(m[1])], more=c.querySelector(".more"); if(!ind||!more) return;
+      var prev=more.previousElementSibling; if(!prev) return;
+      var gap=more.getBoundingClientRect().top-prev.getBoundingClientRect().bottom; if(gap<64) return;
+      var sn=spanne(ind); if(sn) more.insertAdjacentHTML("beforebegin",sn);
+    }); };
+    lauf(); setTimeout(lauf,400); setTimeout(lauf,1500); window.addEventListener("load",lauf); var t=null; window.addEventListener("resize",function(){ clearTimeout(t); t=setTimeout(lauf,250); });
+  }
   // Grafik: Veränderung des Platzes seit Regierungsantritt
   window.platzGrafik=function(D){
     var rows=[];
