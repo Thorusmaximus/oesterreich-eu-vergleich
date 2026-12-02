@@ -15,7 +15,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=bbca147d">
+<link rel="stylesheet" href="style.css?v=a600f7d7">
 </head>
 <body>
 <main>
@@ -394,6 +394,33 @@ function bindChart(){
   svg.addEventListener("blur", hide);
   document.addEventListener("pointerdown", function(e){ if(!svg.contains(e.target)) hide(); });
 }
+// Methodik dieser Kennzahl: Quelle, Zeitraum, Berechnung und Bedeutung des Rankings
+(function(){ if(!ind||(!ind.oesterreich&&ind.art!=="nurAT")||document.getElementById("mk")) return;
+  var esc=function(x){ return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }, rows=[], eu=!!ind.datensatz||(ind.datensaetze&&ind.datensaetze.length)||ind.quelleName;
+  var ds=(ind.datensaetze&&ind.datensaetze.length)?ind.datensaetze:(ind.datensatz?[ind.datensatz]:[]);
+  var q=""; if(ds.length){ q='Eurostat, '+(ds.length>1?'Datensätze ':'Datensatz ')+ds.map(function(d){ return '<a href="https://ec.europa.eu/eurostat/databrowser/view/'+encodeURIComponent(d)+'/default/table" target="_blank" rel="noopener">'+esc(d)+'</a>'; }).join(", "); }
+  else if(ind.quelleName){ q=ind.quelleUrl?'<a href="'+esc(ind.quelleUrl)+'" target="_blank" rel="noopener">'+esc(ind.quelleName)+'</a>':esc(ind.quelleName); }
+  else if(ind.quelle){ q=ind.quelleUrl?'<a href="'+esc(ind.quelleUrl)+'" target="_blank" rel="noopener">'+esc(ind.quelle)+'</a>':esc(ind.quelle); }
+  if(q) rows.push(["Datenquelle", q+(ds.length?' (EU-Statistikamt, Meldungen der nationalen Statistikämter)':'')]);
+  var takt={monat:"monatlich",quartal:"vierteljährlich",halbjahr:"halbjährlich",jahr:"jährlich"}[ind.takt]||"";
+  var z=[], pp=function(t){ return /^\d{4}/.test(String(t)) ? periode(t) : String(t); }; if(takt && (ds.length||ind.quelleName)) z.push("Die Daten werden "+takt+" veröffentlicht.");
+  if(ind.periode) z.push("Aktueller Stand: "+pp(ind.periode)+(ind.vorherPeriode&&ind.oesterreich?", Vergleichsstand davor: "+pp(ind.vorherPeriode):"")+".");
+  if(ind.stand) z.push("Von Hand erfasst, Stand der Eingabe: "+datum(ind.stand)+".");
+  if(ind.oesterreich&&ind.seitStart) z.push("Für „Seit Amtsantritt“ wird der Wert beim Amtsantritt (März 2025) mit dem aktuellen Wert verglichen"+(ind.takt==="monat"?", jeweils als Durchschnitt der letzten drei Monate":ind.takt==="jahr"?", jeweils der Jahreswert":"")+".");
+  if(z.length) rows.push(["Erhebungszeitraum", z.join(" ")]);
+  var b=[]; if(ind.einheit) b.push("Gemessen wird: "+esc(ind.einheit)+".");
+  if(ind.berechnung) b.push(esc(ind.berechnung));
+  if(ind.schwelle!=null && ind.oesterreich && ind.typ && ind.typ!=="neutral" && !ind.trendNeutral){ var sw=Number(ind.schwelle).toLocaleString("de-AT"); b.push("Eine Veränderung gilt als „unverändert“, wenn sie unter "+sw+" "+esc(ind.diffEinheit||"")+" liegt"+(ind.schwelleArt==="relativ"?" (3 % des EU-Durchschnitts)":"")+"; erst darüber zählt sie als besser oder schlechter."); }
+  if(b.length) rows.push(["Berechnung", b.join(" ")]);
+  var r=[]; if(ind.oesterreich&&ind.anzahlLaender){ if(ind.rangText) r.push(esc(ind.rangText)+"."); r.push(ind.anzahlLaender>=27?"Verglichen werden alle 27 EU-Länder.":"Verglichen werden "+ind.anzahlLaender+" der 27 EU-Länder (nur Länder, die für diese Kennzahl Daten melden)."); r.push("Bei gleichem Wert teilen sich Länder den Platz; in der Zählung zählt dann der mittlere Platz.");
+    if(ind.typ==="neutral") r.push("Ohne Wertung: Es wird nicht bewertet, ob ein höherer oder niedrigerer Wert besser ist.");
+    else if(ind.typ){ r.push("Bewertet wird "+(ind.typ==="niedrig"?"ein niedrigerer":"ein höherer")+" Wert als besser."+(ind.umstritten?" Diese Wertung ist umstritten, weil der Wert auch andere Gründe haben kann.":"")); } }
+  else if(ind.art) r.push("Kein EU-Ranking: Diese Kennzahl gibt es nur für Österreich.");
+  if(r.length) rows.push(["Bedeutung des Rankings", r.join(" ")]);
+  if(!rows.length) return;
+  var c=document.createElement("div"); c.className="card methodik"; c.id="mk";
+  c.innerHTML='<h2>Methodik dieser Kennzahl</h2><dl class="mk">'+rows.map(function(x){ return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'; }).join("")+'</dl>';
+  app.parentNode.appendChild(c); })();
 // Link zur Quelle am Ende jeder Detailseite
 (function(){ var q=document.getElementById("qz"); if(!ind||(!ind.oesterreich&&ind.art!=="nurAT")) return; if(!q){ q=document.createElement("p"); q.className="note"; q.id="qz"; app.parentNode.appendChild(q); }
   var esc=function(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }, t="";

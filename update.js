@@ -810,6 +810,20 @@ const avg = (data, c, t, k, takt) => {
 };
 
 // Zusatzdaten nur für Österreich (von Hand gepflegte Datei, z. B. Geburtenrate nach Staatsangehörigkeit)
+// Methodik-Angaben je Kennzahl für die Detailseite: alle beteiligten Eurostat-Datensätze und die Quelle der Spritpreise
+function datensaetzeVon(ind) {
+  const s = new Set(); if (!ind.oel && ind.dataset) s.add(ind.dataset);
+  const pk = ind.proKopf; if (pk) { (pk.nenner || []).forEach(n => n.dataset && s.add(n.dataset)); (pk.quellen || []).forEach(q => q.dataset && s.add(q.dataset)); }
+  if (ind.absolut && ind.absolut.dataset) s.add(ind.absolut.dataset);
+  return [...s];
+}
+function berechnungVon(ind) {
+  if (ind.berechnung) return ind.berechnung;
+  if (ind.oel) return "Das Weekly Oil Bulletin meldet Wochenpreise. Daraus wird je Monat der Durchschnitt der gemeldeten Wochen gebildet. Länder werden nach diesem Monatsdurchschnitt gereiht.";
+  if (ind.proKopf) return "Der Wert wird aus zwei Eurostat-Zahlen berechnet: der Gesamtmenge im Land geteilt durch die Einwohnerzahl (Durchschnittsbevölkerung des Jahres), damit große und kleine Länder vergleichbar sind.";
+  return null;
+}
+
 function ladeZusatz(ind) {
   if (!ind.zusatzDatei) return null;
   try { return JSON.parse(fs.readFileSync(ind.zusatzDatei, "utf8")); } catch (e) { console.error("Hinweis: Zusatzdatei " + ind.zusatzDatei + " nicht lesbar: " + e.message); return null; }
@@ -897,7 +911,7 @@ function berechne(ind0, js) {
   const verlauf = [];
   for (let i = cfg.verlaufN - 1; i >= 0; i--) { const t = shift(latest, -i, takt); verlauf.push({ t, at: data.AT?.[t] ?? null, eu: data.EU27_2020?.[t] ?? euMittel(t) }); }
   return {
-    id: ind.id, name: ind.name, pfeilModus: "wert", typ: ind.typ, dez: DEZ, suffix: ind.suffix ?? " %", diffEinheit: ind.diffEinheit || "Prozentpunkte", hinweis: ind.hinweis || null, umfrage: ind.umfrage || null, umstritten: !!ind.umstritten, trendNeutral: !!(ind.trendNeutral || ind.typ === "neutral"), schwelle: ind.schwelle ?? null, schwelleArt: ind.schwelleArt || "fest", datensatz: ind.dataset || null, zusatz: ladeZusatz(ind), takt, einheit: ind.einheit, rangText: ind.rangText,
+    id: ind.id, name: ind.name, pfeilModus: "wert", typ: ind.typ, dez: DEZ, suffix: ind.suffix ?? " %", diffEinheit: ind.diffEinheit || "Prozentpunkte", hinweis: ind.hinweis || null, umfrage: ind.umfrage || null, umstritten: !!ind.umstritten, trendNeutral: !!(ind.trendNeutral || ind.typ === "neutral"), schwelle: ind.schwelle ?? null, schwelleArt: ind.schwelleArt || "fest", datensatz: ind.oel ? null : (ind.dataset || null), datensaetze: datensaetzeVon(ind), quelleName: ind.oel ? "Weekly Oil Bulletin der EU-Kommission" : null, quelleUrl: ind.oel ? "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" : (ind.quelleUrl || null), berechnung: berechnungVon(ind), zusatz: ladeZusatz(ind), takt, einheit: ind.einheit, rangText: ind.rangText,
     periode: latest, vorherPeriode: vorher, anzahlLaender: ranks.length, alter,
     warnung: alter > (ind.maxAlter ?? cfg.maxAlter) ? `Der letzte verfügbare Wert ist ${alter} Monate alt. Möglicherweise hat Eurostat den Datensatz umgestellt.` : null,
     oesterreich: { wert: me.value, rang: me.rank, rangMid: me.rankMid, wertVorher: meV?.value ?? null, rangVorher: meV?.rank ?? null,
