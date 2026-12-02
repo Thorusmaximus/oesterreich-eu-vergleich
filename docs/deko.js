@@ -54,7 +54,7 @@
     var v=(i&&i.verlauf||[]).filter(function(p){ return p && p.at!=null && p.t; });
     if(v.length){ var ly=parseInt(v[v.length-1].t,10)-5, lm=parseInt(v[v.length-1].t.slice(5,7),10)||0; v=v.filter(function(p){ var y=parseInt(p.t,10), m=parseInt(p.t.slice(5,7),10)||0; return y>ly || (y===ly && m>=lm); }); }
     if(v.length<3) return "";
-    var mn=Math.min.apply(null,v.map(function(p){return p.at;})), mx=Math.max.apply(null,v.map(function(p){return p.at;})), sp=(mx-mn)||1, W=100, H=24, pad=3;
+    var mn=Math.min.apply(null,v.map(function(p){return p.at;})), mx=Math.max.apply(null,v.map(function(p){return p.at;})); if(mx-mn<=Math.abs(mx)*0.005 || mx===mn) return ""; var sp=(mx-mn)||1, W=100, H=24, pad=3;
     var pts=v.map(function(p,k){ return [pad+k*(W-2*pad)/(v.length-1), H-pad-(p.at-mn)/sp*(H-2*pad)]; });
     var last=pts[pts.length-1];
     return '<svg class="spark" viewBox="0 0 '+W+' '+H+'" width="100" height="24" role="img" aria-label="Verlauf der letzten Jahre"><polyline points="'+pts.map(function(q){ return q[0].toFixed(1)+','+q[1].toFixed(1); }).join(" ")+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/><circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="2.2" fill="currentColor"/></svg>';
@@ -68,7 +68,7 @@
     var best=L[0], worst=L[L.length-1], n=Math.max(2,i.anzahlLaender), pos=Math.min(1,Math.max(0,(a.rang-1)/(n-1)));
     setzeEinheit(i);
     var fw=function(v){ return window.f(v)+(window.SUF||""); };
-    var eu=(typeof i.eu==="number") ? '<div class="spz">Österreich <b>'+fw(a.wert)+'</b> · EU-Schnitt <b>'+fw(i.eu)+'</b></div>' : '<div class="spz">Österreich <b>'+fw(a.wert)+'</b></div>';
+    var eu=(typeof i.eu==="number") ? '<div class="spz">Österreich <b>'+fw(a.wert)+'</b> · EU <b>'+fw(i.eu)+'</b></div>' : '<div class="spz">Österreich <b>'+fw(a.wert)+'</b></div>';
     var x=(4+pos*92).toFixed(1);
     return '<div class="spanne"><svg viewBox="0 0 100 10" role="img" aria-label="Position Österreichs zwischen erstem und letztem Land"><line x1="4" y1="5" x2="96" y2="5" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/><circle cx="'+x+'" cy="5" r="3.6" fill="var(--acc,#4f7cff)" stroke="var(--bg,#0f1630)" stroke-width="1"/></svg>'
       +'<div class="spz"><span>Erster: '+best.name+' <b>'+fw(best.value)+'</b></span></div><div class="spz"><span>Letzter: '+worst.name+' <b>'+fw(worst.value)+'</b></span></div>'+eu+'</div>';
@@ -84,6 +84,7 @@
         c.insertAdjacentHTML("afterbegin",'<span class="ti">'+svg(T[id]||G[g]||"kurs")+'</span>');
         var sp=ind&&spark(ind), more=c.querySelector(".more");
         if(sp && more) more.insertAdjacentHTML("beforebegin",'<div class="sprk">'+sp+'</div>');
+        else if(!sp && more && ind && (ind.verlauf||[]).length>=3){ var sn0=spanne(ind); if(sn0) more.insertAdjacentHTML("beforebegin",sn0); } // flache Linie: stattdessen Positionsstreifen
       });
     });
     fuellePlatz(D);
