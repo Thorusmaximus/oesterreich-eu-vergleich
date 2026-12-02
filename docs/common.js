@@ -207,23 +207,37 @@ function paarFuer(id){ for(var k=0;k<PAARE.length;k++) if(PAARE[k].ids.indexOf(i
 // Kennzahlen ohne Wertung: Platz bei Regierungsantritt als reine Information (ohne Pfeil und Farbe)
 function startPlatz(i){ var s=i.seitStart; return (i.typ==="neutral" && !(i.rangVergleich||[]).length && s && s.rang!=null && s.n) ? s : null; }
 
-// Automatische Aktualisierung: Wer die Seite einfach offen lässt, bekommt nachts (ab 3 Uhr) die neueste Version.
-// Geprüft wird alle 15 Minuten, ob sich die Seite oder die Daten auf dem Server geändert haben (nur ein kleiner HEAD-Abruf).
+// Automatische Aktualisierung: Die Version der geladenen Skripte (?v=...) wird mit der Seite auf dem Server verglichen.
+// Geprüft wird beim Zurückkehren zur Seite (Handy-Browser stoppen Zeitgeber im Hintergrund) und alle 15 Minuten.
+// Ist die Seite veraltet, lädt sie neu: sofort, wenn sie länger als 5 Minuten im Hintergrund war, sonst nachts (3 bis 5 Uhr) oder nach 20 Stunden.
 (function(){
-  var URLS = [location.pathname, "daten.json"], start = {}, geladen = Date.now(), fertig = false;
-  function marke(u){
-    return fetch(u + (u.indexOf("?")<0 ? "?" : "&") + "chk=" + Date.now(), {method:"HEAD", cache:"no-store"}).then(function(r){
-      return r.ok ? (r.headers.get("etag") || r.headers.get("last-modified") || "") : "";
-    }).catch(function(){ return ""; });
+  var geladen = Date.now(), weg = 0, fertig = false;
+  function versionen(root){ var o = []; root.querySelectorAll("script[src]").forEach(function(sc){ var m = /([\w.\-]+\.js)\?v=([\w]+)/.exec(sc.getAttribute("src")||""); if(m) o.push(m[1]+"="+m[2]); }); return o.sort().join("|"); }
+  var meine = versionen(document);
+  function datenVeraltet(){
+    return fetch("daten.json?chk=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+      return !!(j && window.DATEN && j.aktualisiert && j.aktualisiert !== window.DATEN.aktualisiert);
+    }).catch(function(){ return false; });
   }
-  function pruefe(erst){
+  function veraltet(){
+    return Promise.all([seiteVeraltet(), datenVeraltet()]).then(function(r){ return r[0] || r[1]; });
+  }
+  function seiteVeraltet(){
+    return fetch(location.pathname + (location.search ? location.search + "&" : "?") + "chk=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
+      if(!t) return false; var d = new DOMParser().parseFromString(t, "text/html"); var neu = versionen(d); return !!neu && neu !== meine;
+    }).catch(function(){ return false; });
+  }
+  function pruefe(sofort){
     if(fertig) return;
-    Promise.all(URLS.map(marke)).then(function(m){
-      if(erst){ URLS.forEach(function(u,i){ start[u]=m[i]; }); return; }
-      var neu = URLS.some(function(u,i){ return m[i] && start[u] && m[i]!==start[u]; });
+    veraltet().then(function(v){
+      if(!v) return;
       var h = new Date().getHours(), nacht = h>=3 && h<5, lang = Date.now()-geladen > 20*3600*1000;
-      if(neu && (nacht || lang)){ fertig = true; location.reload(); }
+      if(sofort || nacht || lang){ fertig = true; location.reload(); }
     });
   }
-  try { pruefe(true); setInterval(function(){ pruefe(false); }, 15*60*1000); } catch(e){}
+  try {
+    document.addEventListener("visibilitychange", function(){ if(document.hidden){ weg = Date.now(); } else if(weg && Date.now()-weg > 5*60*1000){ pruefe(true); } });
+    window.addEventListener("pageshow", function(e){ if(e.persisted) pruefe(true); });
+    setInterval(function(){ if(!document.hidden) pruefe(false); }, 15*60*1000);
+  } catch(e){}
 })();
