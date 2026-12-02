@@ -139,7 +139,10 @@ function infoIcon(text){
 }
 function rangInfo(i){ var t=i.rangText||""; return /\(|Gleichstand/.test(t) ? infoIcon(t) : ""; }
 function teilPille(i){
-  var t="Nur "+i.anzahlLaender+" von 27 EU-Ländern liefern Daten für diese Kennzahl.";
+  var EU27=["Belgien","Bulgarien","Dänemark","Deutschland","Estland","Finnland","Frankreich","Griechenland","Irland","Italien","Kroatien","Lettland","Litauen","Luxemburg","Malta","Niederlande","Österreich","Polen","Portugal","Rumänien","Schweden","Slowakei","Slowenien","Spanien","Tschechien","Ungarn","Zypern"];
+  var da={}; (i.laender||[]).forEach(function(c){ if(c && c.name) da[c.name]=1; });
+  var fehlt=EU27.filter(function(n){ return !da[n]; });
+  var t="Nur "+i.anzahlLaender+" von 27 EU-Ländern liefern Daten für diese Kennzahl."+(fehlt.length && fehlt.length<=14 ? " Es fehlen: "+fehlt.join(", ")+"." : "");
   return '<span class="info pille" role="button" tabindex="0" aria-label="Erklärung anzeigen" data-info="'+t+'">von '+i.anzahlLaender+'</span>';
 }
 (function(){

@@ -87,6 +87,7 @@
   ];
 
   var RULES = [
+    [/^Nur (\d+) von 27 EU-Ländern liefern Daten für diese Kennzahl\.(?: Es fehlen: (.+)\.)?$/, function(m, n, f){ return "Only " + n + " of 27 EU countries provide data for this indicator." + (f ? " Missing: " + f + "." : ""); }],
     [/^Rang 1 = (.+)$/, function(m, r){ return "Rank 1 = " + (PHR[r] || r); }],
     [/Platz (\d+) → (\d+)/g, "Rank $1 → $2"], [/Platz unverändert/g, "Rank unchanged"], [/Platz bei Amtsantritt/g, "Rank when taking office"], [/Platz bei Regierungsantritt/g, "Rank when the government took office"], [/\bPlatz (\d+)/g, "Rank $1"], [/\bvon (\d+)\b/g, "of $1"],
     [/Seit Amtsantritt:/g, "Since taking office:"], [/Trend: besser/g, "Trend: better"], [/Trend: schlechter/g, "Trend: worse"], [/Trend: unverändert/g, "Trend: unchanged"], [/Trend: höher/g, "Trend: higher"], [/Trend: niedriger/g, "Trend: lower"],
@@ -132,7 +133,7 @@
     return lead + zahlen(out) + trail;
   };
 
-  var ATTR = ["title", "aria-label", "placeholder", "alt", "data-t"];
+  var ATTR = ["title", "aria-label", "placeholder", "alt", "data-t", "data-info"];
   var walk = function(root){
     if(!root) return;
     if(root.nodeType === 3){ txt(root); return; }
