@@ -581,7 +581,7 @@ const INDICATORS = [
     rangText: "Rang 1 = geringste Sterberate", ausblenden2025: false, typ: "niedrig", schwelle: 5, schwelleFix: true, mock: { base: 150, step: 6 } }
   ,{ id: "digitalkompetenz", name: "Digitale Grundkompetenz", takt: "jahr", dataset: "isoc_sk_dskl_i21",
     filter: "ind_type=IND_TOTAL&indic_is=I_DSK2_BAB&unit=PC_IND", // mindestens grundlegende digitale Fähigkeiten (Erhebung alle 2 Jahre)
-    maxAlter: 36, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
+    maxAlter: 36, rueckblick: 2, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der 16- bis 74-Jährigen mit mindestens grundlegenden digitalen Fähigkeiten (Erhebung alle zwei Jahre)",
     rangText: "Rang 1 = höchster Anteil", ausblenden2025: false, typ: "hoch", schwelle: 2, schwelleFix: true, mock: { base: 60, step: 3 } }
   ,{ id: "einkommensverhaeltnis", name: "Einkommensverteilung (reichste zu ärmste 20 %)", takt: "jahr", dataset: "ilc_di11",
