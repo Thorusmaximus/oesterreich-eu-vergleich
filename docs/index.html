@@ -336,7 +336,7 @@ else {
       var oeffne=function(li){
         var d=li.querySelector(".avgd"), auf=li.getAttribute("aria-expanded")!=="true";
         if(auf && !d){ var code=li.getAttribute("data-code"), rows=[];
-          D.indikatoren.concat(versteckt).forEach(function(i){ if(!i.anzahlLaender || !(i.laender||[]).length) return; var c=i.laender.filter(function(q){ return q.code===code && q.rank!=null; })[0]; if(!c) return; setzeEinheit(i); var alt=!neuGenug(i), gew=!alt && i.typ && i.typ!=="neutral" && !i.trendNeutral;
+          D.indikatoren.concat(versteckt).forEach(function(i){ if(!i.anzahlLaender || !(i.laender||[]).length) return; var c=i.laender.filter(function(q){ return q.code===code && q.rank!=null; })[0]; if(!c) return; setzeEinheit(i); var alt=!neuGenug(i), gew=!alt && i.typ && i.typ!=="neutral" && !i.trendNeutral && !i.zaehltNicht;
             rows.push({i:i,alt:alt,rank:c.rank,rs:(alt||i.ausgeblendet)?null:c.rankStart,n:i.anzahlLaender,wert:(c.value==null ? (c.schnittText||"") : window.f(c.value)+SUF),gew:gew,ton:gew ? (c.rank<=5 ? "good" : c.rank>i.anzahlLaender-5 ? "bad" : "") : ""}); });
           rows.sort(function(p,q){ return p.rank/p.n - q.rank/q.n || p.i.name.localeCompare(q.i.name,"de"); });
           d=document.createElement("div"); d.className="avgd";
