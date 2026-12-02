@@ -414,6 +414,7 @@ function bindChart(){
   if(ind.schwelle!=null && ind.oesterreich && ind.typ && ind.typ!=="neutral" && !ind.trendNeutral){ var sw=Number(ind.schwelle).toLocaleString("de-AT"); b.push("Eine Veränderung gilt als „unverändert“, wenn sie unter "+sw+" "+esc(ind.diffEinheit||"")+" liegt"+(ind.schwelleArt==="relativ"?" (3 % des EU-Durchschnitts)":"")+"; erst darüber zählt sie als besser oder schlechter."); }
   if(b.length) rows.push(["Berechnung", b.join(" ")]);
   var r=[]; if(ind.oesterreich&&ind.anzahlLaender){ if(ind.rangText) r.push(esc(ind.rangText)+"."); r.push(ind.anzahlLaender>=27?"Verglichen werden alle 27 EU-Länder.":"Verglichen werden "+ind.anzahlLaender+" der 27 EU-Länder (nur Länder, die für diese Kennzahl Daten melden)."); r.push("Bei gleichem Wert teilen sich Länder den Platz; in der Zählung zählt dann der mittlere Platz.");
+    if(ind.zaehltNicht) r.push("Diese Aufschlüsselung wird bewertet, zählt aber nicht im Durchschnittsranking und bei den Stärken und Schwächen mit. Dort gilt nur die Gesamtquote.");
     if(ind.typ==="neutral") r.push("Ohne Wertung: Es wird nicht bewertet, ob ein höherer oder niedrigerer Wert besser ist.");
     else if(ind.typ){ r.push("Bewertet wird "+(ind.typ==="niedrig"?"ein niedrigerer":"ein höherer")+" Wert als besser."+(ind.umstritten?" Diese Wertung ist umstritten, weil der Wert auch andere Gründe haben kann.":"")); } }
   else if(ind.art) r.push("Kein EU-Ranking: Diese Kennzahl gibt es nur für Österreich.");

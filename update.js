@@ -431,19 +431,19 @@ const INDICATORS = [
     hinweis: "Gezählt werden alle aktiven Unternehmen, auch Einzelunternehmen und Selbständige ohne Beschäftigte. In manchen Ländern ist Selbständigkeit häufiger, auch weil Beschäftigte dort als Selbständige arbeiten oder weil es wenige Angestelltenstellen gibt. Mehr Unternehmen heißt deshalb nicht immer mehr Wohlstand. Die Daten erscheinen mit etwa zwei Jahren Verzögerung.",
     mock: { base: 60, step: 7 } }
   ,{ id: "alNat", name: "Arbeitslosenquote Inländer", takt: "jahr", dataset: "lfsa_urgan",
-    filter: "sex=T&age=Y20-64&unit=PC&citizen=NAT", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20, typ: "neutral", rangNiedrigZuerst: true, schwelle: 0.3, schwelleFix: true,
+    filter: "sex=T&age=Y20-64&unit=PC&citizen=NAT", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20, typ: "niedrig", zaehltNicht: true, rangNiedrigZuerst: true, schwelle: 0.3, schwelleFix: true,
     einheit: "Arbeitslose Inländer (Staatsbürger des Landes), 20 bis 64 Jahre, in % der Erwerbspersonen", rangText: "Rang 1 = niedrigste Arbeitslosenquote",
-    hinweis: "Aufschlüsselung der Arbeitslosenquote: ohne Wertung, gezählt wird nur die Arbeitslosenquote gesamt. Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stärker. Sie unterscheiden sich von der Arbeitslosenquote des AMS, weil anders gezählt wird.",
+    hinweis: "Aufschlüsselung der Arbeitslosenquote: Sie wird bewertet (weniger Arbeitslose sind besser), zählt aber nicht im Durchschnittsranking und bei den Stärken und Schwächen mit. Dort gilt nur die Arbeitslosenquote gesamt. Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stärker. Sie unterscheiden sich von der Arbeitslosenquote des AMS, weil anders gezählt wird.",
     mock: { base: 5, step: 0.3 } }
   ,{ id: "alEU", name: "Arbeitslosenquote EU-Ausländer", takt: "jahr", dataset: "lfsa_urgan",
-    filter: "sex=T&age=Y20-64&unit=PC&citizen=EU27_2020_FOR", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 12, typ: "neutral", rangNiedrigZuerst: true, schwelle: 0.5, schwelleFix: true,
+    filter: "sex=T&age=Y20-64&unit=PC&citizen=EU27_2020_FOR", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 12, typ: "niedrig", zaehltNicht: true, rangNiedrigZuerst: true, schwelle: 0.5, schwelleFix: true,
     einheit: "Arbeitslose mit Staatsbürgerschaft eines anderen EU-Landes, 20 bis 64 Jahre, in % der Erwerbspersonen dieser Gruppe", rangText: "Rang 1 = niedrigste Arbeitslosenquote",
-    hinweis: "Aufschlüsselung der Arbeitslosenquote: ohne Wertung, gezählt wird nur die Arbeitslosenquote gesamt. Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stark. Länder mit wenigen Personen dieser Gruppe haben keine Werte, deshalb ist die Länderzahl kleiner. Die Gruppen unterscheiden sich in Alter, Ausbildung und Branche, die Zahl sagt nichts über die Ursachen.",
+    hinweis: "Aufschlüsselung der Arbeitslosenquote: Sie wird bewertet (weniger Arbeitslose sind besser), zählt aber nicht im Durchschnittsranking und bei den Stärken und Schwächen mit. Dort gilt nur die Arbeitslosenquote gesamt. Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stark. Länder mit wenigen Personen dieser Gruppe haben keine Werte, deshalb ist die Länderzahl kleiner. Die Gruppen unterscheiden sich in Alter, Ausbildung und Branche, die Zahl sagt nichts über die Ursachen.",
     mock: { base: 7, step: 0.4 } }
   ,{ id: "alNichtEU", name: "Arbeitslosenquote Nicht-EU-Ausländer", takt: "jahr", dataset: "lfsa_urgan",
-    filter: "sex=T&age=Y20-64&unit=PC&citizen=NEU27_2020_FOR", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 15, typ: "neutral", rangNiedrigZuerst: true, schwelle: 0.5, schwelleFix: true,
+    filter: "sex=T&age=Y20-64&unit=PC&citizen=NEU27_2020_FOR", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 15, typ: "niedrig", zaehltNicht: true, rangNiedrigZuerst: true, schwelle: 0.5, schwelleFix: true,
     einheit: "Arbeitslose mit Staatsbürgerschaft eines Nicht-EU-Landes, 20 bis 64 Jahre, in % der Erwerbspersonen dieser Gruppe", rangText: "Rang 1 = niedrigste Arbeitslosenquote",
-    hinweis: "Aufschlüsselung der Arbeitslosenquote: ohne Wertung, gezählt wird nur die Arbeitslosenquote gesamt. Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stark. Länder mit wenigen Personen dieser Gruppe haben keine Werte, deshalb ist die Länderzahl kleiner. Die Gruppe umfasst sehr unterschiedliche Personen, etwa Fachkräfte, Studierende und Schutzsuchende. Die Zahl sagt nichts über die Ursachen.",
+    hinweis: "Aufschlüsselung der Arbeitslosenquote: Sie wird bewertet (weniger Arbeitslose sind besser), zählt aber nicht im Durchschnittsranking und bei den Stärken und Schwächen mit. Dort gilt nur die Arbeitslosenquote gesamt. Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stark. Länder mit wenigen Personen dieser Gruppe haben keine Werte, deshalb ist die Länderzahl kleiner. Die Gruppe umfasst sehr unterschiedliche Personen, etwa Fachkräfte, Studierende und Schutzsuchende. Die Zahl sagt nichts über die Ursachen.",
     mock: { base: 11, step: 0.6 } }
   ,{ id: "investitionen", name: "Staatsinvestitionen", takt: "jahr", dataset: "gov_10a_main",
     filter: "unit=PC_GDP&sector=S13&na_item=P51G", absolut: { hochrechnen: true }, // Bruttoanlageinvestitionen des Staates (Straßen, Schienen, Gebäude, Netze, Ausrüstung)
@@ -995,7 +995,7 @@ function berechne(ind0, js) {
       richtung: delta > ind.schwelle ? "steigend" : delta < -ind.schwelle ? "sinkend" : "stabil",
       urteil: urt(dScore, delta) },
     eu: data.EU27_2020?.[latest] ?? euMittel(latest), euMittelwert: data.EU27_2020?.[latest] == null, beste: ranks[0], schlechteste: ranks[ranks.length - 1],
-    rangVerlauf, rangVergleich, seitStart, rueckblick: ind.rueckblick || null,
+    rangVerlauf, rangVergleich, seitStart, rueckblick: ind.rueckblick || null, zaehltNicht: !!ind.zaehltNicht,
     laender: ranks, schweiz, verlauf
   };
 }
