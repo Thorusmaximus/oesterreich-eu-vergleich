@@ -44,7 +44,7 @@ const TAKT = {
 // Themengruppen der Startseite (Reihenfolge = Reihenfolge auf der Seite)
 const GRUPPEN = ["Preise und Kosten", "Wirtschaft und Arbeit", "Staatsfinanzen", "Sicherheit", "Gesellschaft", "Pensionen und Alter", "Energie und Klima", "Infrastruktur", "Bildung und Gesundheit"]; // Reihenfolge: zuerst die Gruppen, deren Zahlen sich am häufigsten ändern (monatlich, quartalsweise, jährlich)
 const GRUPPE_VON = {
-  schulabbrecher: 8, sekundarabschluss: 8, hochschulabschluss: 8, ungedeckterBedarf: 8, vermeidbareSterblichkeit: 8, digitalkompetenz: 8, einkommensverhaeltnis: 4, recycling: 6, feinstaubTode: 6, produktivitaet: 1,
+  schulabbrecher: 8, sekundarabschluss: 8, hochschulabschluss: 8, ungedeckterBedarf: 8, vermeidbareSterblichkeit: 8, digitalkompetenz: 8, einkommensverhaeltnis: 4, recycling: 6, feinstaubTode: 6, produktivitaet: 1, exporte: 1, handelsbilanz: 1, verfahrensdauer: 3,
   wachstum: 1, "wachstum-pro-kopf": 1, "wachstum-privat": 1, arbeitslosigkeit: 1, beschaeftigung: 1, insolvenzen: 1, insolvenzenEU: 1, einkommen: 1, durchschnittseinkommen: 1, kaufkraft: 1,
   teilzeit: 1, industrie: 1, unternehmen: 1,
   schulden: 2, defizit: 2, staatsquote: 2, abgabenquote: 2, vermoegenssteuern: 2, rating: 2,
@@ -53,6 +53,9 @@ const GRUPPE_VON = {
   bevoelkerung: 4, geburtenrate: 4, treibhausgase: 6, erneuerbare: 6, terror: 3, betrug: 3, diebstahl: 3, computerdelikte: 3, korruption: 3, bestechung: 3, geldwaesche: 3, aktionaersquote: 1, nettovermoegen: 1, nettovermoegenMedian: 1, vermoegenAlter: 1, eigentumsquote: 0, kapitalmarkt: 1, armut: 4, ausgrenzung: 4, wohnkosten: 0, mieten: 0, jugendarbeitslosigkeit: 1, neet: 1, forschung: 1, ausgabenBildung: 2, ausgabenGesundheit: 2, ausgabenVerteidigung: 2, ausgabenSoziales: 2, genderPayGap: 4, energieabhaengigkeit: 6, nettozuwanderung: 4, asyl: 4, asylOffen: 4, lebenszufriedenheit: 4, kapitalNichtBoerse: 1, kapitalGesamt: 1, religion: 4, durchschnittsalter: 5, lebenserwartung: 5, gesundeJahre: 5, abhaengigkeit: 5, pensionsantrittsalter: 5, marsh: 5, erwerbsdauer: 5, pensionsausgaben: 5, ersatzquote: 5, altersarmut: 5, beschaeftigung5564: 5, sicherheitsgefuehl: 3, toetung: 3, koerperverletzung: 3, sexualdelikte: 3, raub: 3, einbruch: 3, gefaengnis: 3, verurteilungen: 3 };
 // Kurze Erklärung je Kennzahl (wird auf der Detailseite gezeigt)
 const ERKLAERUNG = {
+  verfahrensdauer: "Wie viele Tage ein Zivil- oder Handelsstreit im Schnitt in erster Instanz bis zum Urteil braucht (Daten 2023, EU Justice Scoreboard). Kürzer ist besser, weil Betroffene schneller Rechtssicherheit haben. Zypern, Irland und die Niederlande melden keine Werte.",
+  exporte: "Wie viel Euro an Waren und Dienstleistungen ein Land je 100 Euro Wirtschaftsleistung ins Ausland verkauft. Ohne Wertung, weil kleine Länder fast immer höhere Anteile haben und ein hoher Wert auch Abhängigkeit vom Ausland bedeuten kann.",
+  handelsbilanz: "Der Unterschied zwischen Exporten und Importen von Waren und Dienstleistungen, gemessen an der Wirtschaftsleistung. Ein positiver Wert heißt: Es wird mehr verkauft als eingekauft. Ohne Wertung.",
   schulabbrecher: "Wie viele von 100 jungen Menschen zwischen 18 und 24 Jahren höchstens die Pflichtschule abgeschlossen haben und nicht mehr in Aus- oder Weiterbildung sind. Ein niedriger Wert ist besser.",
   sekundarabschluss: "Wie viele von 100 Menschen zwischen 25 und 64 Jahren mindestens einen Abschluss der Sekundarstufe II haben, etwa Lehre, Matura, Fachschule oder höher. Gezählt wird also alles über der Pflichtschule, nicht nur die Matura.",
   hochschulabschluss: "Wie viele von 100 Menschen zwischen 25 und 34 Jahren einen Hochschulabschluss haben. Ohne Wertung, weil ein höherer Akademikeranteil nicht automatisch besser ist, etwa wenn Berufsbildung wie die Lehre viele Fachkräfte ausbildet.",
@@ -607,6 +610,20 @@ const INDICATORS = [
     maxAlter: 30, dez: 1, suffix: "", diffEinheit: "Indexpunkte", minLaender: 20,
     einheit: "Wirtschaftsleistung je geleisteter Arbeitsstunde, kaufkraftbereinigt (EU-27 = 100)",
     rangText: "Rang 1 = höchste Produktivität", ausblenden2025: false, typ: "hoch", schwelle: 1, schwelleFix: true, mock: { base: 100, step: 4 } }
+  ,{ id: "exporte", name: "Exporte", takt: "jahr", dataset: "nama_10_gdp",
+    filter: "unit=PC_GDP&na_item=P6", // Exporte von Waren und Dienstleistungen in % der Wirtschaftsleistung
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
+    einheit: "Exporte von Waren und Dienstleistungen in % der Wirtschaftsleistung (BIP)", rangText: "Rang 1 = höchster Exportanteil",
+    ausblenden2025: false, typ: "neutral", umstritten: true, schwelle: 1, schwelleFix: true,
+    hinweis: "Ohne Wertung: Ein hoher Exportanteil zeigt starke Verflechtung mit dem Ausland, macht ein Land aber auch abhängiger von der Weltwirtschaft. Kleine Länder haben fast immer höhere Anteile als große. Gezeigt wird nur der Vergleich.",
+    mock: { base: 55, step: 4 } }
+  ,{ id: "handelsbilanz", name: "Handelsbilanz", takt: "jahr", dataset: "nama_10_gdp",
+    filter: "unit=PC_GDP&na_item=B11", // Außenbeitrag: Exporte minus Importe von Waren und Dienstleistungen in % des BIP
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
+    einheit: "Exporte minus Importe von Waren und Dienstleistungen in % der Wirtschaftsleistung (BIP). Plus: mehr Exporte als Importe.", rangText: "Rang 1 = höchster Überschuss",
+    ausblenden2025: false, typ: "neutral", umstritten: true, schwelle: 0.5, schwelleFix: true,
+    hinweis: "Ohne Wertung: Ein Überschuss heißt, dass ein Land mehr verkauft als es einkauft. Das ist nicht automatisch besser, denn ein Defizit kann auch auf Investitionen oder starke Nachfrage im Inland hindeuten.",
+    mock: { base: 2, step: 1 } }
   ,{ id: "neet", name: "Junge Menschen ohne Job und Ausbildung", takt: "jahr", dataset: "edat_lfse_20",
     filter: "age=Y15-29&sex=T&unit=PC&wstatus=NEMP",
     alternativen: [ { dataset: "edat_lfse_20", filter: "age=Y15-29&sex=T&wstatus=NEMP" } ],
@@ -1310,6 +1327,10 @@ const HAND_IND = {
   nettovermoegenMedian: { id: "nettovermoegenMedian", name: "Nettovermögen (Median)", takt: "jahr", pfeilModus: "wert", dez: 0, suffix: " €", diffEinheit: "Euro",
     einheit: "Mittleres Nettovermögen (Median) je Haushalt in Euro (Befragung, Welle 2023)", rangText: "Rang 1 = höchstes Vermögen (nur 22 EU-Länder)",
     typ: "hoch", schwelle: 0.5, maxAlter: 80, minLaender: 18, kurzHinweis: "Nur 22 von 27 EU-Ländern sind in der Erhebung. Der Rang gilt nur unter diesen 22." },
+  verfahrensdauer: { id: "verfahrensdauer", name: "Dauer von Zivilprozessen", takt: "jahr", pfeilModus: "wert", dez: 0, suffix: " Tage", diffEinheit: "Tage",
+    einheit: "Geschätzte Dauer von Zivil- und Handelsverfahren in erster Instanz in Tagen (Daten 2023)", rangText: "Rang 1 = kürzeste Verfahrensdauer (nur 24 EU-Länder)",
+    hinweis: "Die Dauer ist ein Maß für die Effizienz der Justiz, sagt aber nichts über die Qualität der Urteile.",
+    typ: "niedrig", trendNeutral: false, schwelle: 10, maxAlter: 60, minLaender: 20, kurzHinweis: "Nur 24 von 27 EU-Ländern haben Werte. Der Rang gilt nur unter diesen 24." },
   marsh: { id: "marsh", name: "Finanzierbarkeit des Pensionssystems", takt: "jahr", pfeilModus: "wert", dez: 1, suffix: " Punkte", diffEinheit: "Punkte",
     einheit: "Teilindex Nachhaltigkeit des Marsh CFA Institute Global Pension Index (0 bis 100 Punkte)", rangText: "Rang 1 = beste Nachhaltigkeitsbewertung (nur 14 EU-Länder im Index)",
     hinweis: "Einschätzung einer privaten Studie, keine amtliche Statistik.",

@@ -175,6 +175,39 @@
     "FI": 96000
    },
    "zus": {}
+  },
+  "verfahrensdauer": {
+   "jahr": 2023,
+   "quelle": "EU Justice Scoreboard der Europäischen Kommission (Daten 2023, CEPEJ)",
+   "url": "https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/upholding-rule-law/eu-justice-scoreboard_en",
+   "hinweis": "Für Zypern, Irland und die Niederlande liegen keine Werte vor.",
+   "werte": {
+    "AT": 141,
+    "BE": 246,
+    "BG": 186,
+    "CZ": 126,
+    "DE": 249,
+    "DK": 265,
+    "EE": 196,
+    "EL": 771,
+    "ES": 444,
+    "FI": 349,
+    "FR": 354,
+    "HR": 533,
+    "HU": 135,
+    "IT": 511,
+    "LT": 120,
+    "LU": 221,
+    "LV": 204,
+    "MT": 454,
+    "PL": 357,
+    "PT": 267,
+    "RO": 218,
+    "SE": 157,
+    "SI": 344,
+    "SK": 173
+   },
+   "zus": {}
   }
  },
  "religion": {
