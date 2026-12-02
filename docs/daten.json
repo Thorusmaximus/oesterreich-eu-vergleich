@@ -25641,7 +25641,7 @@
    "dez": 0,
    "suffix": " %",
    "diffEinheit": "Prozentpunkte",
-   "hinweis": "Die Zahl misst den vertraglich gebuchten Anschluss der Unternehmen, nicht die Netzabdeckung im Land. Ein Unternehmen kann ein Gigabit-Netz vor der Tür haben und trotzdem einen langsameren Tarif buchen. Für Haushalte gibt es bei Eurostat keine aktuellen Vergleichsdaten.",
+   "hinweis": "Die Zahl misst den vertraglich gebuchten Anschluss der Unternehmen, nicht die Netzabdeckung im Land. Ein Unternehmen kann ein Gigabit-Netz vor der Tür haben und trotzdem einen langsameren Tarif buchen.",
    "umfrage": null,
    "umstritten": false,
    "trendNeutral": false,
