@@ -449,7 +449,7 @@ const INDICATORS = [
     filter: "unit=PC_GDP&sector=S13&na_item=P51G", absolut: { hochrechnen: true }, // Bruttoanlageinvestitionen des Staates (Straßen, Schienen, Gebäude, Netze, Ausrüstung)
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "% des BIP", typ: "hoch", umstritten: true, schwelle: 0.2, schwelleFix: true,
     einheit: "Bruttoanlageinvestitionen des Staates, % des BIP", rangText: "Rang 1 = höchste Staatsinvestitionen im Verhältnis zur Wirtschaftsleistung",
-    hinweis: "Gemessen wird, wie viel der Staat (Bund, Länder, Gemeinden und Sozialversicherung) in Anlagen wie Straßen, Schienen, Schulen und Netze investiert. Höhere Investitionen sind nicht automatisch besser: Entscheidend ist auch, wofür das Geld ausgegeben wird und wie viel schon gebaut wurde. Ausgegliederte Gesellschaften wie die ÖBB zählen teils nicht zum Staat, deshalb sind Vergleiche zwischen Ländern nur grob.",
+    hinweis: "Gemessen wird, wie viel der Staat (Bund, Länder, Gemeinden und Sozialversicherung) in Anlagen wie Straßen, Schienen, Schulen und Netze investiert. Ausgegliederte Gesellschaften wie die ÖBB zählen teils nicht zum Staat, deshalb sind Vergleiche zwischen Ländern nur grob.",
     mock: { base: 3, step: 0.2 } }
   ,{ id: "breitband", name: "Gigabit-Anschluss in Unternehmen", takt: "jahr", dataset: "isoc_ci_it_en2",
     filter: "size_emp=GE10&nace_r2=C10-S951_X_K&indic_is=E_ISPDF_GE1G&unit=PC_ENT",
