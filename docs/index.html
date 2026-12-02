@@ -102,7 +102,7 @@ else {
         + '<div class="note">Höchster Wert seit '+i.ersteJahr+': Platz '+a.platzHoechste+' von '+i.anzahlJahre+' Jahren</div>'
         + '<div class="note">Stand: '+periode(i.periode)+' '+amtsPille(i)+'</div>'
         + '<div class="trend '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(a.richtung)+'</span> Trend: '+trendWort(a.urteil)+' <span class="note">(zum Vorjahr, '+prozent(a.veraenderungProzent)+')</span></div>'
-        + (i.typ && i.typ!=="neutral" && !i.seitStart ? '<div class="note">Kein Vergleichswert zum Amtsantritt</div>' : '')
+        + ''
         + (hj ? '<div class="rtrend '+urteilCls(hj.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(hj.richtung)+'</span> 1. Halbjahr '+hj.jahr+': '+trendWort(hj.urteil)+' <span class="note">('+prozent(hj.veraenderungProzent)+')</span></div>' : '')
         + (i.warnung ? '<p class="warn">'+i.warnung+'</p>' : '')
       + (i.nachtrag ? '<p class="altdaten"><span class="flagge" role="img" aria-label="Österreich"></span> '+i.nachtrag.jahr+': '+i.nachtrag.wert.toLocaleString("de-AT")+' '+i.nachtrag.einheit+(i.nachtrag.vorjahr!=null?' (Vorjahr '+i.nachtrag.vorjahr.toLocaleString("de-AT")+')':'')+'</p>' : '')
@@ -124,7 +124,7 @@ else {
           if(rt2){ gemischt=true; zus=' <span class="'+(urteilCls(rt2.u)||'gl')+'"><span class="ar" aria-hidden="true">'+rt2.pfeil+'</span> Seit Amtsantritt: '+(rt2.u==="unverändert" ? 'Platz unverändert' : 'Platz '+rv2.rang+' → '+a.rang)+'</span>'; }
           else if(sp){ zus=' <span class="note">· Platz bei Amtsantritt: '+sp.rang+'</span>'; gemischt=true; }
           var tr=(a.urteil && !i.ohneTrend ? '<div class="trend '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,a.urteil,a.richtung)+'</span> Trend: '+trendWort(a.urteil)+' <span class="note">('+trendVergleich(i)+')</span>'+zus+'</div>' : (zus ? '<div class="trend">'+zus.replace(/^ /,'')+'</div>' : ''));
-          return tr + (gew && !ss ? '<div class="note">Kein Vergleichswert zum Amtsantritt</div>' : ''); })()
+          return tr; })()
       + (i.rangVergleich||[]).map(function(v){ if(!v || (gemischt && v.regierung)) return ''; var r=rangTrend(a.rang,v.rang); return '<div class="rtrend '+urteilCls(r.u)+'"><span class="ar" aria-hidden="true">'+r.pfeil+'</span> Seit Amtsantritt: '+(r.u==="unverändert" ? 'Platz unverändert' : 'Platz '+v.rang+' → '+a.rang)+'</div>'; }).join('')
       + (i.typ==="neutral" ? '<div class="note">'+(i.rangText||"Rang 1 = höchster Wert")+'</div>' : '')
       + (i.warnung ? '<p class="warn">'+i.warnung+'</p>' : '')
