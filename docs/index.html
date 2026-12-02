@@ -512,7 +512,7 @@ else {
     var ap3=document.getElementById("app"); if(ap3){ einsetzen(); new MutationObserver(einsetzen).observe(ap3,{childList:true,subtree:true}); window.GRUPPENSIEGER=function(){ if(!ERG) ERG=berechne(); return ERG; }; } })();
   // „nur Österreich“-Hinweis bei Kennzahlen ohne EU-Vergleich
   (function(){ var nurAT=D.indikatoren.filter(function(i){ return i.oesterreich && i.id!=="insolvenzen" && !(i.laender && i.laender.length); }).map(function(i){ return i.id; });
-    var kennz=function(){ nurAT.forEach(function(id){ [].slice.call(document.querySelectorAll('a.tile[href$="id='+encodeURIComponent(id)+'"]')).forEach(function(a){ var t=a.querySelector(".t"); if(t && !t.querySelector(".nurat")) t.insertAdjacentHTML("beforeend",' <span class="nurat">nur Österreich</span>'); }); }); };
+    var kennz=function(){ nurAT.forEach(function(id){ [].slice.call(document.querySelectorAll('a.tile[href$="id='+encodeURIComponent(id)+'"]')).forEach(function(a){ var t=a.querySelector(".t"); if(t && !t.querySelector(".nurat") && !t.querySelector(".umsch")) t.insertAdjacentHTML("beforeend",' <span class="nurat">nur Österreich</span>');}); }); };
     var ap2=document.getElementById("app"); if(ap2){ kennz(); new MutationObserver(kennz).observe(ap2,{childList:true,subtree:true}); } })();
 </script>
 </body>
