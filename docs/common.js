@@ -73,14 +73,16 @@ function rangChart(rv){
   var pts = rv.filter(function(x){return x.rang!=null;});
   if(pts.length<2) return "";
   var W=640,H=150,pl=34,pr=10,pt=10,pb=22, mx=Math.max.apply(null,pts.map(function(x){return x.rang;}));
-  var lo=1, hi=Math.max(mx,3);
+  var nn=Math.max.apply(null,pts.map(function(x){return x.n||0;})), lo=1, hi=Math.max(mx,nn,3); // Skala immer von Platz 1 bis zur Länderzahl
   var X=function(k){return pl+(W-pl-pr)*k/(rv.length-1);}, Y=function(r){return pt+(H-pt-pb)*(r-lo)/(hi-lo);};
   var path="", dots="", info=[];
   rv.forEach(function(x,k){ if(x.rang==null) return; path+=(path?"L":"M")+X(k).toFixed(1)+" "+Y(x.rang).toFixed(1);
     dots+='<circle cx="'+X(k).toFixed(1)+'" cy="'+Y(x.rang).toFixed(1)+'" r="'+(k===rv.length-1?4.5:2.5)+'" fill="var(--at)"/>';
     info.push([+X(k).toFixed(1), +Y(x.rang).toFixed(1), periode(x.t)+": Platz "+x.rang+" von "+x.n]); });
-  var ticks="";
-  for(var r=lo;r<=hi;r+= (hi>8?Math.ceil((hi-lo)/4):1)){ ticks+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(r)+'" y2="'+Y(r)+'" stroke="var(--line)"/><text x="'+(pl-6)+'" y="'+(Y(r)+4)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+r+'</text>'; }
+  var ticks="", tv=[lo], stp=Math.max(1,Math.ceil((hi-lo)/4));
+  for(var r=lo+stp;r<hi;r+=stp){ if(hi-r>=stp*0.6) tv.push(r); }
+  tv.push(hi);
+  tv.forEach(function(r){ ticks+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(r)+'" y2="'+Y(r)+'" stroke="var(--line)"/><text x="'+(pl-6)+'" y="'+(Y(r)+4)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+r+'</text>'; });
   return '<div class="hvwrap" style="position:relative"><svg class="hv" data-w="'+W+'" data-info="'+JSON.stringify(info).replace(/"/g,"&quot;")+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Rang von Österreich im Zeitverlauf" style="touch-action:pan-y">'+ticks
     +'<path d="'+path+'" fill="none" stroke="var(--at)" stroke-width="2"/>'+dots
     +'<line class="hl" x1="0" x2="0" y1="'+pt+'" y2="'+(H-pb)+'" stroke="var(--mut)" stroke-dasharray="3 3" style="display:none"/><circle class="hc" r="6" fill="none" stroke="var(--at)" stroke-width="2" style="display:none"/>'
