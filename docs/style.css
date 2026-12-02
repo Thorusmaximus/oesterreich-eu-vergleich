@@ -577,3 +577,4 @@ tr.svsub td.svn a{color:inherit}
 @media (max-width:380px){.kw .umsch:not(.zwei),.kwv .umsch:not(.zwei){margin-left:-10px;margin-right:-10px}}
 .tile .sprk+.more{margin-top:6px}.tile .sprk{margin-top:auto}
 .tile .lage.vor{display:none}
+.avgb .avgz{display:inline}.avgb .avgz+.info{display:inline-flex;vertical-align:-.1em}
