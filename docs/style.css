@@ -581,3 +581,7 @@ tr.svsub td.svn a{color:inherit}
 .avgtl .avgtr{display:inline-flex;align-items:center;gap:.3em}.avgtl .ic{width:14px;height:14px;color:#d4a017;flex:none}
 .avgs .avgtl{display:block;line-height:1.45}.avgs .avgtl .avgtr{margin-top:2px}
 .methodik h2{margin:0 0 8px;font-size:1rem}.mk{margin:0}.mk dt{margin:10px 0 2px;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}.mk dd{margin:0;font-size:.9rem;line-height:1.5}.mk a{color:var(--eu)}
+/* Zusammengelegte Kacheln mit älteren Daten: gleich hoch wie die Nachbarkacheln */
+.kwv{display:flex;flex-direction:column}
+.kwv>.var,.kwv>.card{flex:1;display:flex;flex-direction:column}
+.kwv>.var>.card{flex:1;display:flex;flex-direction:column}

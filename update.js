@@ -586,7 +586,7 @@ const INDICATORS = [
     maxAlter: 36, rueckblick: 2, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der 16- bis 74-Jährigen mit mindestens grundlegenden digitalen Fähigkeiten (Erhebung alle zwei Jahre)",
     rangText: "Rang 1 = höchster Anteil", ausblenden2025: false, typ: "hoch", schwelle: 2, schwelleFix: true, mock: { base: 60, step: 3 } }
-  ,{ id: "einkommensverhaeltnis", name: "Einkommensverteilung (reichste zu ärmste 20 %)", takt: "jahr", dataset: "ilc_di11",
+  ,{ id: "einkommensverhaeltnis", name: "Einkommensverteilung", takt: "jahr", dataset: "ilc_di11",
     filter: "age=TOTAL&sex=T&unit=RAT", // S80/S20-Verhältnis
     maxAlter: 30, dez: 1, suffix: "", diffEinheit: "Verhältnis", minLaender: 20,
     einheit: "Einkommen der reichsten 20 % im Verhältnis zu den ärmsten 20 % (nach Steuern und Sozialleistungen). Ein Wert von 4 heißt: Die reichsten 20 % haben viermal so viel.",
