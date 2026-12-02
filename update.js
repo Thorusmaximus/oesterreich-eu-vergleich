@@ -463,7 +463,7 @@ const INDICATORS = [
     absolut: { art: "anzahl", einheit: "Mio. Personenkilometer", filter: "unit=MIO_PKM" },
     maxAlter: 30, dez: 0, suffix: " km", diffEinheit: "km pro Einwohner", minLaender: 20, typ: "hoch", umstritten: true, schwelle: 100, schwelleFix: true, ausblenden2025: false,
     einheit: "Personenkilometer auf der Schiene pro Einwohner und Jahr", rangText: "Rang 1 = meiste Bahnkilometer pro Einwohner",
-    hinweis: "Gezählt werden die Kilometer, die alle Fahrgäste im Land auf der Schiene zurücklegen (Fern-, Regional- und Nahverkehr). Große Länder mit weiten Strecken haben dabei Vorteile, die Zahl sagt nichts über Pünktlichkeit oder Qualität.",
+    hinweis: "Gezählt werden die Kilometer, die alle Fahrgäste im Land auf der Schiene zurücklegen (Fern-, Regional- und Nahverkehr). Große Länder mit weiten Strecken haben dabei Vorteile, die Zahl sagt nichts über Pünktlichkeit oder Qualität. Ungarns Wert hat sich laut der nationalen Statistik von 2022 auf 2024 fast verdoppelt, teilweise wegen einer geänderten Zählweise. Der Spitzenplatz ist daher mit Vorsicht zu lesen.",
     mock: { base: 800, step: 70 } }
   ,{ id: "oepnv", name: "Anteil öffentlicher Verkehr (Bahn und Bus)", takt: "jahr", dataset: "tran_hv_psmod",
     filter: "unit=PC&vehicle=TRN_BUS_TOT_AVD",
