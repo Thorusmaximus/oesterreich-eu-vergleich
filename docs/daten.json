@@ -37346,7 +37346,7 @@
   },
   {
    "id": "einkommensverhaeltnis",
-   "name": "Einkommensverteilung (reichste zu ärmste 20 %)",
+   "name": "Einkommensverteilung",
    "pfeilModus": "wert",
    "typ": "neutral",
    "dez": 1,
