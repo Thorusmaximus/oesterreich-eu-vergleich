@@ -65,7 +65,6 @@ function detail(i){
     : 'Verglichen werden die Durchschnitte der letzten 3 Monate ('+f(a.schnitt)+SUF+') und der 3 Monate davor ('+f(a.schnittVorher)+SUF+'), damit einzelne Ausreißer den Trend nicht verzerren.';
   var h = banner() + einkommenTabs(i);
   h += '<div class="card"><h2>'+i.name+'</h2>'+'<div class="rank">Platz '+a.rang+' '+(i.anzahlLaender<27 ? teilPille(i) : '<small>von '+i.anzahlLaender+'</small>')+'</div>'
-     + (i.kurzHinweis ? '<p class="note"><b>'+i.kurzHinweis+'</b></p>' : '')
      + (i.umfrage ? '<p class="note"><b>Umfragewert.</b> '+i.umfrage+'</p>' : '')
      + '<p class="note">Stand: '+periode(i.periode)+(amtsLage(i)==="vor" ? ' '+amtsPille(i) : '')+'. Einheit: '+i.einheit+rangInfo(i)+'</p>'
      + (amtsLage(i)==="vor" ? '<p class="altdaten">'+amtsHinweis(i)+'</p>' : '')

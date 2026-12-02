@@ -1311,22 +1311,22 @@ const HAND_IND = {
     hinweis: "Verglichen wird das Alter der Männer, weil es in fast allen Ländern auch für Frauen gilt. Ausnahmen stehen in der Länderliste.",
     typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.1, maxAlter: 26, minLaender: 20 },
   aktionaersquote: { id: "aktionaersquote", name: "Aktionärsquote", takt: "jahr", pfeilModus: "wert", dez: 1, suffix: " %", diffEinheit: "Prozentpunkte",
-    einheit: "Anteil der Haushalte mit börsennotierten Aktien in % (Befragung, Welle 2023)", rangText: "Rang 1 = höchster Anteil (nur 22 EU-Länder)",
-    typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.5, maxAlter: 80, minLaender: 18, kurzHinweis: "Nur 22 von 27 EU-Ländern sind in der Erhebung. Der Rang gilt nur unter diesen 22." },
+    einheit: "Anteil der Haushalte mit börsennotierten Aktien in % (Befragung, Welle 2023)", rangText: "Rang 1 = höchster Anteil",
+    typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.5, maxAlter: 80, minLaender: 18 },
   nettovermoegen: { id: "nettovermoegen", name: "Nettovermögen (Durchschnitt)", takt: "jahr", pfeilModus: "wert", dez: 0, suffix: " €", diffEinheit: "Euro",
-    einheit: "Durchschnittliches Nettovermögen je Haushalt in Euro (Befragung, Welle 2023)", rangText: "Rang 1 = höchstes Vermögen (nur 22 EU-Länder)",
-    typ: "hoch", schwelle: 0.5, maxAlter: 80, minLaender: 18, kurzHinweis: "Nur 22 von 27 EU-Ländern sind in der Erhebung. Der Rang gilt nur unter diesen 22." },
+    einheit: "Durchschnittliches Nettovermögen je Haushalt in Euro (Befragung, Welle 2023)", rangText: "Rang 1 = höchstes Vermögen",
+    typ: "hoch", schwelle: 0.5, maxAlter: 80, minLaender: 18 },
   nettovermoegenMedian: { id: "nettovermoegenMedian", name: "Nettovermögen (Median)", takt: "jahr", pfeilModus: "wert", dez: 0, suffix: " €", diffEinheit: "Euro",
-    einheit: "Mittleres Nettovermögen (Median) je Haushalt in Euro (Befragung, Welle 2023)", rangText: "Rang 1 = höchstes Vermögen (nur 22 EU-Länder)",
-    typ: "hoch", schwelle: 0.5, maxAlter: 80, minLaender: 18, kurzHinweis: "Nur 22 von 27 EU-Ländern sind in der Erhebung. Der Rang gilt nur unter diesen 22." },
+    einheit: "Mittleres Nettovermögen (Median) je Haushalt in Euro (Befragung, Welle 2023)", rangText: "Rang 1 = höchstes Vermögen",
+    typ: "hoch", schwelle: 0.5, maxAlter: 80, minLaender: 18 },
   verfahrensdauer: { id: "verfahrensdauer", name: "Dauer von Zivilprozessen", takt: "jahr", pfeilModus: "wert", dez: 0, suffix: " Tage", diffEinheit: "Tage",
-    einheit: "Geschätzte Dauer von Zivil- und Handelsverfahren in erster Instanz in Tagen (Daten 2023)", rangText: "Rang 1 = kürzeste Verfahrensdauer (nur 24 EU-Länder)",
+    einheit: "Geschätzte Dauer von Zivil- und Handelsverfahren in erster Instanz in Tagen (Daten 2023)", rangText: "Rang 1 = kürzeste Verfahrensdauer",
     hinweis: "Die Dauer ist ein Maß für die Effizienz der Justiz, sagt aber nichts über die Qualität der Urteile.",
-    typ: "niedrig", trendNeutral: false, schwelle: 10, maxAlter: 60, minLaender: 20, kurzHinweis: "Nur 24 von 27 EU-Ländern haben Werte. Der Rang gilt nur unter diesen 24." },
+    typ: "niedrig", trendNeutral: false, schwelle: 10, maxAlter: 60, minLaender: 20 },
   marsh: { id: "marsh", name: "Finanzierbarkeit des Pensionssystems", takt: "jahr", pfeilModus: "wert", dez: 1, suffix: " Punkte", diffEinheit: "Punkte",
-    einheit: "Teilindex Nachhaltigkeit des Marsh CFA Institute Global Pension Index (0 bis 100 Punkte)", rangText: "Rang 1 = beste Nachhaltigkeitsbewertung (nur 14 EU-Länder im Index)",
+    einheit: "Teilindex Nachhaltigkeit des Marsh CFA Institute Global Pension Index (0 bis 100 Punkte)", rangText: "Rang 1 = beste Nachhaltigkeitsbewertung",
     hinweis: "Einschätzung einer privaten Studie, keine amtliche Statistik.",
-    typ: "hoch", schwelle: 1, maxAlter: 26, minLaender: 12, kurzHinweis: "Nur 14 von 27 EU-Ländern sind im Index. Der Rang gilt nur unter diesen 14." }
+    typ: "hoch", schwelle: 1, maxAlter: 26, minLaender: 12 }
 };
 
 function berechneVermoegenAlter() {
