@@ -455,7 +455,7 @@ const INDICATORS = [
     filter: "size_emp=GE10&nace_r2=C10-S951_X_K&indic_is=E_ISPDF_GE1G&unit=PC_ENT",
     maxAlter: 30, dez: 0, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 18, typ: "hoch", schwelle: 3, ausblenden2025: false,
     einheit: "Unternehmen (ab 10 Beschäftigten), deren schnellster Festnetz-Anschluss mindestens 1 Gigabit pro Sekunde hat, in %", rangText: "Rang 1 = höchster Anteil an Unternehmen mit Gigabit-Anschluss",
-    hinweis: "Die Zahl misst den vertraglich gebuchten Anschluss der Unternehmen, nicht die Netzabdeckung im Land. Ein Unternehmen kann ein Gigabit-Netz vor der Tür haben und trotzdem einen langsameren Tarif buchen. Für Haushalte gibt es bei Eurostat keine aktuellen Vergleichsdaten.",
+    hinweis: "Die Zahl misst den vertraglich gebuchten Anschluss der Unternehmen, nicht die Netzabdeckung im Land. Ein Unternehmen kann ein Gigabit-Netz vor der Tür haben und trotzdem einen langsameren Tarif buchen.",
     mock: { base: 20, step: 2 } }
   ,{ id: "bahn", name: "Bahnfahrten pro Einwohner", takt: "jahr", dataset: "rail_pa_total",
     filter: "unit=MIO_PKM", // Platzhalter (im Test); echte Berechnung: berechneProKopf()
