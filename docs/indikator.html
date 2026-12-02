@@ -64,7 +64,7 @@ function detail(i){
     : j ? 'Verglichen wird der Wert des aktuellen Jahres ('+f(a.schnitt)+SUF+') mit dem des Vorjahres ('+f(a.schnittVorher)+SUF+').'
     : 'Verglichen werden die Durchschnitte der letzten 3 Monate ('+f(a.schnitt)+SUF+') und der 3 Monate davor ('+f(a.schnittVorher)+SUF+'), damit einzelne Ausreißer den Trend nicht verzerren.';
   var h = banner() + einkommenTabs(i);
-  h += '<div class="card"><h2>'+i.name+infoIcon(i.erklaerung)+'</h2>'+'<div class="rank">Platz '+a.rang+' '+(i.anzahlLaender<27 ? teilPille(i) : '<small>von '+i.anzahlLaender+'</small>')+'</div>'
+  h += '<div class="card"><h2>'+i.name+'</h2>'+'<div class="rank">Platz '+a.rang+' '+(i.anzahlLaender<27 ? teilPille(i) : '<small>von '+i.anzahlLaender+'</small>')+'</div>'
      + (i.kurzHinweis ? '<p class="note"><b>'+i.kurzHinweis+'</b></p>' : '')
      + (i.umfrage ? '<p class="note"><b>Umfragewert.</b> '+i.umfrage+'</p>' : '')
      + '<p class="note">Stand: '+periode(i.periode)+(amtsLage(i)==="vor" ? ' '+amtsPille(i) : '')+'. Einheit: '+i.einheit+rangInfo(i)+'</p>'
@@ -143,7 +143,7 @@ function mark(x, ag){ return x.unsicher && x.unsicher.indexOf(ag)>=0 ? '<span ti
 // Kreditrating: Tabelle statt Balken, da keine Zeitreihe
 function detailAnteile(i){
   var h = banner(), z=function(v){return v.toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1});};
-  h += '<div class="card"><h2>'+i.name+infoIcon(i.erklaerung)+'</h2>'+(i.veraltet ? '<p class="warn">Aktualisierung fehlgeschlagen ('+i.fehler+'). Es werden die letzten Daten gezeigt.</p>' : '')+'</div>';
+  h += '<div class="card"><h2>'+i.name+'</h2>'+(i.veraltet ? '<p class="warn">Aktualisierung fehlgeschlagen ('+i.fehler+'). Es werden die letzten Daten gezeigt.</p>' : '')+'</div>';
   i.bloecke.forEach(function(b){
     h += '<div class="card"><h2>'+b.titel+' <small>('+b.periode+')</small></h2>'
       + (b.scope ? '<p class="note"><b>'+b.scope+'</b></p>' : '')
@@ -155,7 +155,7 @@ function detailAnteile(i){
 }
 function detailProfil(i){
   var h = banner(), e=function(v){return Math.round(v).toLocaleString("de-AT")+" €";};
-  h += '<div class="card"><h2>'+i.name+infoIcon(i.erklaerung)+'</h2>'+(i.veraltet ? '<p class="warn">Aktualisierung fehlgeschlagen ('+i.fehler+'). Es werden die letzten Daten gezeigt.</p>' : '')+'<p class="note">'+i.einheit+' ('+i.periode+').</p></div>';
+  h += '<div class="card"><h2>'+i.name+'</h2>'+(i.veraltet ? '<p class="warn">Aktualisierung fehlgeschlagen ('+i.fehler+'). Es werden die letzten Daten gezeigt.</p>' : '')+'<p class="note">'+i.einheit+' ('+i.periode+').</p></div>';
   h += '<div class="card"><p class="note">Verglichen wird Österreich mit dem Euroraum.</p></div>';
   [["median","Median (der typische Haushalt)"],["mittel","Durchschnitt (verzerrt durch sehr reiche Haushalte)"]].forEach(function(m){
     var mx=Math.max.apply(null,i.gruppen.map(function(g){return Math.max(g.at[m[0]],g.ea[m[0]]);}));
@@ -170,7 +170,7 @@ function detailProfil(i){
 }
 function detailInsolvenz(i){
   var a = i.oesterreich, hj = i.halbjahr, h = banner() + einkommenTabs(i);
-  h += '<div class="card"><h2>'+i.name+infoIcon(i.erklaerung)+'</h2>'+'<div class="rank">'+zahl(a.wert)+' <small>Firmen '+i.periode+'</small></div>'
+  h += '<div class="card"><h2>'+i.name+'</h2>'+'<div class="rank">'+zahl(a.wert)+' <small>Firmen '+i.periode+'</small></div>'
      + '<p class="note">'+i.einheit+'. Stand: '+periode(i.periode)+'.</p>'
      + (i.warnung ? '<p class="warn">'+i.warnung+'</p>' : '')
      + (i.veraltet ? '<p class="warn">Aktualisierung fehlgeschlagen ('+i.fehler+'). Es werden die letzten Daten gezeigt.</p>' : '')
@@ -253,7 +253,7 @@ function bindInsolvenz(i){
 }
 function detailRating(i){
   var a = i.oesterreich, h = banner();
-  h += '<div class="card"><h2>'+i.name+infoIcon(i.erklaerung)+'</h2>'+'<div class="rank">Platz '+a.rang+' '+(i.anzahlLaender<27 ? teilPille(i) : '<small>von '+i.anzahlLaender+'</small>')+'</div>'
+  h += '<div class="card"><h2>'+i.name+'</h2>'+'<div class="rank">Platz '+a.rang+' '+(i.anzahlLaender<27 ? teilPille(i) : '<small>von '+i.anzahlLaender+'</small>')+'</div>'
      + '<p class="note">Stand: '+datum(i.stand)+'.'+rangInfo(i)+'</p>'
      + (i.warnung ? '<p class="warn">'+i.warnung+'</p>' : '')
      + (i.hinweis ? '<p class="note">'+i.hinweis+'</p>' : '')
@@ -401,6 +401,7 @@ function bindChart(){
   var q=""; if(ds.length){ q='Eurostat, '+(ds.length>1?'Datensätze ':'Datensatz ')+ds.map(function(d){ return '<a href="https://ec.europa.eu/eurostat/databrowser/view/'+encodeURIComponent(d)+'/default/table" target="_blank" rel="noopener">'+esc(d)+'</a>'; }).join(", "); }
   else if(ind.quelleName){ q=ind.quelleUrl?'<a href="'+esc(ind.quelleUrl)+'" target="_blank" rel="noopener">'+esc(ind.quelleName)+'</a>':esc(ind.quelleName); }
   else if(ind.quelle){ q=ind.quelleUrl?'<a href="'+esc(ind.quelleUrl)+'" target="_blank" rel="noopener">'+esc(ind.quelle)+'</a>':esc(ind.quelle); }
+  if(ind.erklaerung) rows.push(["Was wird gemessen", esc(ind.erklaerung)]);
   if(q) rows.push(["Datenquelle", q+(ds.length?' (EU-Statistikamt, Meldungen der nationalen Statistikämter)':'')]);
   var takt={monat:"monatlich",quartal:"vierteljährlich",halbjahr:"halbjährlich",jahr:"jährlich"}[ind.takt]||"";
   var z=[], pp=function(t){ return /^\d{4}/.test(String(t)) ? periode(t) : String(t); }; if(takt && (ds.length||ind.quelleName)) z.push("Die Daten werden "+takt+" veröffentlicht.");
@@ -408,7 +409,7 @@ function bindChart(){
   if(ind.stand) z.push("Von Hand erfasst, Stand der Eingabe: "+datum(ind.stand)+".");
   if(ind.oesterreich&&ind.seitStart) z.push("Für „Seit Amtsantritt“ wird der Wert beim Amtsantritt (März 2025) mit dem aktuellen Wert verglichen"+(ind.takt==="monat"?", jeweils als Durchschnitt der letzten drei Monate":ind.takt==="jahr"?", jeweils der Jahreswert":"")+".");
   if(z.length) rows.push(["Erhebungszeitraum", z.join(" ")]);
-  var b=[]; if(ind.einheit) b.push("Gemessen wird: "+esc(ind.einheit)+".");
+  var b=[]; if(ind.einheit&&!ind.erklaerung) b.push("Gemessen wird: "+esc(ind.einheit)+".");
   if(ind.berechnung) b.push(esc(ind.berechnung));
   if(ind.schwelle!=null && ind.oesterreich && ind.typ && ind.typ!=="neutral" && !ind.trendNeutral){ var sw=Number(ind.schwelle).toLocaleString("de-AT"); b.push("Eine Veränderung gilt als „unverändert“, wenn sie unter "+sw+" "+esc(ind.diffEinheit||"")+" liegt"+(ind.schwelleArt==="relativ"?" (3 % des EU-Durchschnitts)":"")+"; erst darüber zählt sie als besser oder schlechter."); }
   if(b.length) rows.push(["Berechnung", b.join(" ")]);
