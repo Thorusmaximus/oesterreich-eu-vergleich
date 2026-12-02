@@ -36828,7 +36828,429 @@
   {
    "id": "digitalkompetenz",
    "name": "Digitale Grundkompetenz",
-   "fehler": "Für Österreich fehlen Werte für den Vergleich mit der Vorperiode",
+   "pfeilModus": "wert",
+   "typ": "hoch",
+   "dez": 1,
+   "suffix": " %",
+   "diffEinheit": "Prozentpunkte",
+   "hinweis": null,
+   "umfrage": null,
+   "umstritten": false,
+   "trendNeutral": false,
+   "schwelle": 2,
+   "schwelleArt": "fest",
+   "datensatz": "isoc_sk_dskl_i21",
+   "datensaetze": [
+    "isoc_sk_dskl_i21"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
+   "zusatz": null,
+   "takt": "jahr",
+   "einheit": "Anteil der 16- bis 74-Jährigen mit mindestens grundlegenden digitalen Fähigkeiten (Erhebung alle zwei Jahre)",
+   "rangText": "Rang 1 = höchster Anteil",
+   "periode": "2025",
+   "vorherPeriode": "2023",
+   "anzahlLaender": 27,
+   "alter": 12,
+   "warnung": null,
+   "oesterreich": {
+    "wert": 69.77,
+    "rang": 7,
+    "rangMid": 7,
+    "wertVorher": 64.68,
+    "rangVorher": 8,
+    "schnitt": 69.8,
+    "schnittVorher": 64.7,
+    "veraenderung": 5.1,
+    "richtung": "steigend",
+    "urteil": "besser"
+   },
+   "eu": 60.4,
+   "euMittelwert": false,
+   "beste": {
+    "code": "NL",
+    "name": "Niederlande",
+    "value": 83.61,
+    "rank": 1,
+    "rankMid": 1,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 83.61,
+    "wertVorher": 82.7
+   },
+   "schlechteste": {
+    "code": "RO",
+    "name": "Rumänien",
+    "value": 31.84,
+    "rank": 27,
+    "rankMid": 27,
+    "richtung": "steigend",
+    "urteil": "besser",
+    "wertJetzt": 31.84,
+    "wertVorher": 27.73
+   },
+   "rangVerlauf": [
+    {
+     "t": "2021",
+     "rang": 9,
+     "n": 27
+    },
+    {
+     "t": "2022",
+     "rang": null,
+     "n": 0
+    },
+    {
+     "t": "2023",
+     "rang": 8,
+     "n": 27
+    },
+    {
+     "t": "2024",
+     "rang": null,
+     "n": 0
+    },
+    {
+     "t": "2025",
+     "rang": 7,
+     "n": 27
+    }
+   ],
+   "rangVergleich": [],
+   "seitStart": null,
+   "rueckblick": 2,
+   "laender": [
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 83.61,
+     "rank": 1,
+     "rankMid": 1,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 83.61,
+     "wertVorher": 82.7
+    },
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 82.82,
+     "rank": 2,
+     "rankMid": 2,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 82.82,
+     "wertVorher": 72.91
+    },
+    {
+     "code": "DK",
+     "name": "Dänemark",
+     "value": 81.45,
+     "rank": 3,
+     "rankMid": 3,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 81.45,
+     "wertVorher": 69.62
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 80.98,
+     "rank": 4,
+     "rankMid": 4,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 80.98,
+     "wertVorher": 81.99
+    },
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 70.45,
+     "rank": 5,
+     "rankMid": 5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 70.45,
+     "wertVorher": 69.11
+    },
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": 69.99,
+     "rank": 6,
+     "rankMid": 6,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 69.99,
+     "wertVorher": 66.44
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 69.77,
+     "rank": 7,
+     "rankMid": 7,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 69.77,
+     "wertVorher": 64.68
+    },
+    {
+     "code": "MT",
+     "name": "Malta",
+     "value": 66.8,
+     "rank": 8,
+     "rankMid": 8,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 66.8,
+     "wertVorher": 62.78
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 66.5,
+     "rank": 9,
+     "rankMid": 9,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 66.5,
+     "wertVorher": 66.18
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": 65.74,
+     "rank": 10,
+     "rankMid": 10,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 65.74,
+     "wertVorher": 59.67
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 63.38,
+     "rank": 11,
+     "rankMid": 11,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 63.38,
+     "wertVorher": 58.95
+    },
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": 62.52,
+     "rank": 12,
+     "rankMid": 12,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 62.52,
+     "wertVorher": 62.61
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 62.4,
+     "rank": 13,
+     "rankMid": 13,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 62.4,
+     "wertVorher": 60.14
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 61.22,
+     "rank": 14,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 61.22,
+     "wertVorher": 59.39
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 59.55,
+     "rank": 15,
+     "rankMid": 15,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 59.55,
+     "wertVorher": 52.22
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": 59.15,
+     "rank": 16,
+     "rankMid": 16,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 59.15,
+     "wertVorher": 55.97
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": 57.32,
+     "rank": 17,
+     "rankMid": 17,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 57.32,
+     "wertVorher": 58.89
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 55.75,
+     "rank": 18,
+     "rankMid": 18,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 55.75,
+     "wertVorher": 49.46
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 54.27,
+     "rank": 19,
+     "rankMid": 19,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 54.27,
+     "wertVorher": 45.75
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 53.8,
+     "rank": 20,
+     "rankMid": 20,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 53.8,
+     "wertVorher": 52.91
+    },
+    {
+     "code": "SK",
+     "name": "Slowakei",
+     "value": 53.56,
+     "rank": 21,
+     "rankMid": 21,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 53.56,
+     "wertVorher": 51.31
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 50.96,
+     "rank": 22,
+     "rankMid": 22,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 50.96,
+     "wertVorher": 52.4
+    },
+    {
+     "code": "PL",
+     "name": "Polen",
+     "value": 50.42,
+     "rank": 23,
+     "rankMid": 23,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 50.42,
+     "wertVorher": 44.3
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 48.43,
+     "rank": 24,
+     "rankMid": 24,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 48.43,
+     "wertVorher": 45.34
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 46.5,
+     "rank": 25,
+     "rankMid": 25,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 46.5,
+     "wertVorher": 46.7
+    },
+    {
+     "code": "BG",
+     "name": "Bulgarien",
+     "value": 38.26,
+     "rank": 26,
+     "rankMid": 26,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 38.26,
+     "wertVorher": 35.52
+    },
+    {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": 31.84,
+     "rank": 27,
+     "rankMid": 27,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 31.84,
+     "wertVorher": 27.73
+    }
+   ],
+   "schweiz": {
+    "wert": 78.01,
+    "periode": "2025"
+   },
+   "verlauf": [
+    {
+     "t": "2021",
+     "at": 63.33,
+     "eu": 53.92
+    },
+    {
+     "t": "2022",
+     "at": null,
+     "eu": null
+    },
+    {
+     "t": "2023",
+     "at": 64.68,
+     "eu": 55.56
+    },
+    {
+     "t": "2024",
+     "at": null,
+     "eu": null
+    },
+    {
+     "t": "2025",
+     "at": 69.77,
+     "eu": 60.4
+    }
+   ],
    "geaendert": "2026-12-02",
    "erklaerung": "Wie viele von 100 Menschen zwischen 16 und 74 Jahren mindestens grundlegende digitale Fähigkeiten haben, etwa Informationen finden, kommunizieren, Inhalte erstellen und sicher im Netz unterwegs sein. Erhebung alle zwei Jahre.",
    "gruppe": "Bildung und Gesundheit"
