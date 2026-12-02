@@ -42,8 +42,9 @@ const TAKT = {
 // takt: "monat", "quartal", "halbjahr" oder "jahr".  typ "niedrig": niedriger Wert ist besser.  typ "hoch": höherer Wert ist besser.
 // schwelle: feste Rückfallschwelle (in der Einheit der Kennzahl). Normalerweise gilt 3 % des EU-Durchschnitts (siehe SCHWELLE_ANTEIL), schwelleFix: true erzwingt die feste Schwelle.
 // Themengruppen der Startseite (Reihenfolge = Reihenfolge auf der Seite)
-const GRUPPEN = ["Preise und Kosten", "Wirtschaft und Arbeit", "Staatsfinanzen", "Sicherheit", "Gesellschaft", "Pensionen und Alter", "Energie und Klima", "Infrastruktur"]; // Reihenfolge: zuerst die Gruppen, deren Zahlen sich am häufigsten ändern (monatlich, quartalsweise, jährlich)
+const GRUPPEN = ["Preise und Kosten", "Wirtschaft und Arbeit", "Staatsfinanzen", "Sicherheit", "Gesellschaft", "Pensionen und Alter", "Energie und Klima", "Infrastruktur", "Bildung und Gesundheit"]; // Reihenfolge: zuerst die Gruppen, deren Zahlen sich am häufigsten ändern (monatlich, quartalsweise, jährlich)
 const GRUPPE_VON = {
+  schulabbrecher: 8, sekundarabschluss: 8, hochschulabschluss: 8, ungedeckterBedarf: 8, vermeidbareSterblichkeit: 8, digitalkompetenz: 8, einkommensverhaeltnis: 4, recycling: 6, feinstaubTode: 6, produktivitaet: 1,
   wachstum: 1, "wachstum-pro-kopf": 1, "wachstum-privat": 1, arbeitslosigkeit: 1, beschaeftigung: 1, insolvenzen: 1, insolvenzenEU: 1, einkommen: 1, durchschnittseinkommen: 1, kaufkraft: 1,
   teilzeit: 1, industrie: 1, unternehmen: 1,
   schulden: 2, defizit: 2, staatsquote: 2, abgabenquote: 2, vermoegenssteuern: 2, rating: 2,
@@ -52,6 +53,16 @@ const GRUPPE_VON = {
   bevoelkerung: 4, geburtenrate: 4, treibhausgase: 6, erneuerbare: 6, terror: 3, betrug: 3, diebstahl: 3, computerdelikte: 3, korruption: 3, bestechung: 3, geldwaesche: 3, aktionaersquote: 1, nettovermoegen: 1, nettovermoegenMedian: 1, vermoegenAlter: 1, eigentumsquote: 0, kapitalmarkt: 1, armut: 4, ausgrenzung: 4, wohnkosten: 0, mieten: 0, jugendarbeitslosigkeit: 1, neet: 1, forschung: 1, ausgabenBildung: 2, ausgabenGesundheit: 2, ausgabenVerteidigung: 2, ausgabenSoziales: 2, genderPayGap: 4, energieabhaengigkeit: 6, nettozuwanderung: 4, asyl: 4, asylOffen: 4, lebenszufriedenheit: 4, kapitalNichtBoerse: 1, kapitalGesamt: 1, religion: 4, durchschnittsalter: 5, lebenserwartung: 5, gesundeJahre: 5, abhaengigkeit: 5, pensionsantrittsalter: 5, marsh: 5, erwerbsdauer: 5, pensionsausgaben: 5, ersatzquote: 5, altersarmut: 5, beschaeftigung5564: 5, sicherheitsgefuehl: 3, toetung: 3, koerperverletzung: 3, sexualdelikte: 3, raub: 3, einbruch: 3, gefaengnis: 3, verurteilungen: 3 };
 // Kurze Erklärung je Kennzahl (wird auf der Detailseite gezeigt)
 const ERKLAERUNG = {
+  schulabbrecher: "Wie viele von 100 jungen Menschen zwischen 18 und 24 Jahren höchstens die Pflichtschule abgeschlossen haben und nicht mehr in Aus- oder Weiterbildung sind. Ein niedriger Wert ist besser.",
+  sekundarabschluss: "Wie viele von 100 Menschen zwischen 25 und 64 Jahren mindestens einen Abschluss der Sekundarstufe II haben, etwa Lehre, Matura, Fachschule oder höher. Gezählt wird also alles über der Pflichtschule, nicht nur die Matura.",
+  hochschulabschluss: "Wie viele von 100 Menschen zwischen 25 und 34 Jahren einen Hochschulabschluss haben. Ohne Wertung, weil ein höherer Akademikeranteil nicht automatisch besser ist, etwa wenn Berufsbildung wie die Lehre viele Fachkräfte ausbildet.",
+  ungedeckterBedarf: "Wie viele von 100 Menschen ab 16 Jahren in den letzten zwölf Monaten auf nötige ärztliche Untersuchungen verzichtet haben, weil sie zu teuer waren, zu weit entfernt lagen oder die Wartezeit zu lang war. Befragung (EU-SILC).",
+  vermeidbareSterblichkeit: "Wie viele Menschen je 100.000 Einwohner an Ursachen sterben, die sich durch Vorsorge, Impfungen, Gesundheitspolitik und gesündere Lebensweise vermeiden lassen. Altersstandardisiert, damit Länder mit unterschiedlicher Altersstruktur vergleichbar sind.",
+  digitalkompetenz: "Wie viele von 100 Menschen zwischen 16 und 74 Jahren mindestens grundlegende digitale Fähigkeiten haben, etwa Informationen finden, kommunizieren, Inhalte erstellen und sicher im Netz unterwegs sein. Erhebung alle zwei Jahre.",
+  einkommensverhaeltnis: "Wie viel mehr die reichsten 20 % der Bevölkerung im Vergleich zu den ärmsten 20 % verdienen (verfügbares Einkommen nach Steuern und Sozialleistungen). Ein Wert von 4 heißt: viermal so viel. Ohne Wertung.",
+  recycling: "Welcher Anteil des Siedlungsabfalls (Haushalts- und ähnlicher Abfall) recycelt oder kompostiert wird statt verbrannt oder deponiert. Die Länder messen nicht ganz einheitlich.",
+  feinstaubTode: "Wie viele Menschen je 100.000 Einwohner vorzeitig an den Folgen von Feinstaub (PM2,5) in der Luft sterben. Berechnet aus Messdaten der Europäischen Umweltagentur, ein Maß für die Luftqualität.",
+  produktivitaet: "Wie viel Wirtschaftsleistung in einer Arbeitsstunde entsteht, bereinigt um Preisunterschiede (EU-27 = 100). Zeigt, wie effizient Arbeit eingesetzt wird, sagt aber nichts über die Arbeitsbedingungen.",
   alNat: "Wie viele von 100 Erwerbspersonen mit der Staatsbürgerschaft des Landes (20 bis 64 Jahre) arbeitslos sind. Gemessen wird nach internationaler Definition (Arbeitskräfteerhebung), nicht nach der Zahl der beim AMS Gemeldeten.",
   alEU: "Wie viele von 100 Erwerbspersonen mit der Staatsbürgerschaft eines anderen EU-Landes (20 bis 64 Jahre), die im jeweiligen Land leben, arbeitslos sind. Gemessen wird nach internationaler Definition (Arbeitskräfteerhebung).",
   alNichtEU: "Wie viele von 100 Erwerbspersonen mit der Staatsbürgerschaft eines Landes außerhalb der EU (20 bis 64 Jahre), die im jeweiligen Land leben, arbeitslos sind. Gemessen wird nach internationaler Definition (Arbeitskräfteerhebung).",
@@ -540,6 +551,62 @@ const INDICATORS = [
     einheit: "% der Erwerbspersonen unter 25, saisonbereinigt", rangText: "Rang 1 = niedrigste Jugendarbeitslosigkeit",
     hinweis: "Die Quote misst nur junge Menschen, die arbeiten wollen.",
     typ: "niedrig", schwelle: 0.5, mock: { base: 8, step: 1.5 } }
+  ,{ id: "schulabbrecher", name: "Frühe Schulabgänger", takt: "jahr", dataset: "edat_lfse_14",
+    filter: "age=Y18-24&sex=T&unit=PC&wstatus=POP", // 18- bis 24-Jährige ohne Abschluss über der Pflichtschule, die nicht mehr in Ausbildung sind
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
+    einheit: "Anteil der 18- bis 24-Jährigen, die höchstens die Pflichtschule abgeschlossen haben und nicht mehr in Aus- oder Weiterbildung sind",
+    rangText: "Rang 1 = geringster Anteil", ausblenden2025: false, typ: "niedrig", schwelle: 0.5, schwelleFix: true, mock: { base: 8, step: 0.4 } }
+  ,{ id: "sekundarabschluss", name: "Abschluss über der Pflichtschule", takt: "jahr", dataset: "edat_lfse_03",
+    filter: "age=Y25-64&sex=T&unit=PC&isced11=ED3-8", // mindestens Sekundarstufe II (Matura, Lehre, Fachschule) oder höher
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
+    einheit: "Anteil der 25- bis 64-Jährigen mit mindestens einem Abschluss der Sekundarstufe II (zum Beispiel Lehre, Matura oder Fachschule) oder höher",
+    rangText: "Rang 1 = höchster Anteil", ausblenden2025: false, typ: "hoch", schwelle: 0.5, schwelleFix: true, mock: { base: 85, step: 0.3 } }
+  ,{ id: "hochschulabschluss", name: "Anteil mit Hochschulabschluss", takt: "jahr", dataset: "edat_lfse_03",
+    filter: "age=Y25-34&sex=T&unit=PC&isced11=ED5-8",
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
+    einheit: "Anteil der 25- bis 34-Jährigen mit einem tertiären Abschluss (Universität, Fachhochschule, Kolleg, Meister- und Werkmeisterschulen zählen je nach Land mit)",
+    rangText: "Rang 1 = höchster Anteil", ausblenden2025: false, typ: "neutral", rangNiedrigZuerst: false, umstritten: true, schwelle: 1, schwelleFix: true,
+    hinweis: "Ohne Wertung: Ein hoher Akademikeranteil ist nicht automatisch besser. In Österreich übernimmt zum Beispiel die Lehre mit dualer Ausbildung einen großen Teil der Berufsbildung, und Fachkräfte mit Lehre sind sehr gefragt. Gezeigt wird nur, wie der Anteil im EU-Vergleich liegt.",
+    mock: { base: 40, step: 0.8 } }
+  ,{ id: "ungedeckterBedarf", name: "Verzicht auf Arztbesuch", takt: "jahr", dataset: "hlth_silc_08",
+    filter: "unit=PC&quant_inc=TOTAL&reason=TXP_TFAR_WLIST&age=Y_GE16&sex=T", // ungedeckter Bedarf an ärztlicher Untersuchung wegen Kosten, Entfernung oder Wartezeit
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
+    einheit: "Anteil der Personen ab 16 Jahren, die auf nötige ärztliche Untersuchungen verzichteten, weil sie zu teuer, zu weit entfernt oder die Wartezeit zu lang war",
+    rangText: "Rang 1 = geringster Anteil", ausblenden2025: false, typ: "niedrig", schwelle: 0.3, schwelleFix: true,
+    hinweis: "Grundlage ist eine Befragung (EU-SILC), die Angaben beruhen auf der Selbsteinschätzung der Befragten.", mock: { base: 2, step: 0.3 } }
+  ,{ id: "vermeidbareSterblichkeit", name: "Vermeidbare Sterbefälle", takt: "jahr", dataset: "hlth_cd_apr",
+    filter: "mortalit=PRVT&sex=T&icd10=TOTAL&unit=RT", // durch Vorsorge und Gesundheitspolitik vermeidbare Todesfälle je 100.000 Einwohner (altersstandardisiert)
+    maxAlter: 48, dez: 0, suffix: "", diffEinheit: "Fälle je 100.000 Einwohner", minLaender: 20,
+    einheit: "Vermeidbare Todesfälle je 100.000 Einwohner (altersstandardisiert, zum Beispiel durch Vorsorge, Impfung oder gesündere Lebensweise)",
+    rangText: "Rang 1 = geringste Sterberate", ausblenden2025: false, typ: "niedrig", schwelle: 5, schwelleFix: true, mock: { base: 150, step: 6 } }
+  ,{ id: "digitalkompetenz", name: "Digitale Grundkompetenz", takt: "jahr", dataset: "isoc_sk_dskl_i21",
+    filter: "ind_type=IND_TOTAL&indic_is=I_DSK2_BAB&unit=PC_IND", // mindestens grundlegende digitale Fähigkeiten (Erhebung alle 2 Jahre)
+    maxAlter: 36, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
+    einheit: "Anteil der 16- bis 74-Jährigen mit mindestens grundlegenden digitalen Fähigkeiten (Erhebung alle zwei Jahre)",
+    rangText: "Rang 1 = höchster Anteil", ausblenden2025: false, typ: "hoch", schwelle: 2, schwelleFix: true, mock: { base: 60, step: 3 } }
+  ,{ id: "einkommensverhaeltnis", name: "Einkommensverteilung (reichste zu ärmste 20 %)", takt: "jahr", dataset: "ilc_di11",
+    filter: "age=TOTAL&sex=T&unit=RAT", // S80/S20-Verhältnis
+    maxAlter: 30, dez: 1, suffix: "", diffEinheit: "Verhältnis", minLaender: 20,
+    einheit: "Einkommen der reichsten 20 % im Verhältnis zu den ärmsten 20 % (nach Steuern und Sozialleistungen). Ein Wert von 4 heißt: Die reichsten 20 % haben viermal so viel.",
+    rangText: "Rang 1 = geringster Unterschied", ausblenden2025: false, typ: "neutral", rangNiedrigZuerst: true, umstritten: true, schwelle: 0.1, schwelleFix: true,
+    hinweis: "Ohne Wertung: Wie groß der Einkommensunterschied sein soll, ist eine politische Frage. Manche sehen mehr Gleichheit als Ziel, andere betonen Leistungsanreize. Gezeigt wird nur, wie das Verhältnis im EU-Vergleich liegt.",
+    mock: { base: 4.5, step: 0.15 } }
+  ,{ id: "recycling", name: "Recyclingquote", takt: "jahr", dataset: "sdg_11_60",
+    filter: "unit=PC",
+    maxAlter: 36, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
+    einheit: "Anteil des Siedlungsabfalls (Haushalts- und ähnlicher Abfall), der recycelt oder kompostiert wird",
+    rangText: "Rang 1 = höchster Anteil", ausblenden2025: false, typ: "hoch", schwelle: 1, schwelleFix: true,
+    hinweis: "Die Länder messen die Recyclingquote nicht ganz einheitlich, Vergleiche sind deshalb nur eine Orientierung.", mock: { base: 45, step: 1.2 } }
+  ,{ id: "feinstaubTode", name: "Todesfälle durch Feinstaub", takt: "jahr", dataset: "sdg_11_52",
+    filter: "airpol=PM2_5&effect=PMD&unit=RT", // vorzeitige Todesfälle durch Feinstaub (PM2,5) je 100.000 Einwohner
+    maxAlter: 48, dez: 0, suffix: "", diffEinheit: "Fälle je 100.000 Einwohner", minLaender: 20,
+    einheit: "Vorzeitige Todesfälle durch Feinstaub (PM2,5) je 100.000 Einwohner, ein Maß für die Luftqualität",
+    rangText: "Rang 1 = wenigste Todesfälle", ausblenden2025: false, typ: "niedrig", schwelle: 3, schwelleFix: true, mock: { base: 40, step: 3 } }
+  ,{ id: "produktivitaet", name: "Arbeitsproduktivität", takt: "jahr", dataset: "tesem160",
+    filter: "unit=PC_EU27_2020_MPPS_CP&na_item=NLPR_HW", // Wirtschaftsleistung je geleisteter Arbeitsstunde, EU-27 = 100
+    maxAlter: 30, dez: 1, suffix: "", diffEinheit: "Indexpunkte", minLaender: 20,
+    einheit: "Wirtschaftsleistung je geleisteter Arbeitsstunde, kaufkraftbereinigt (EU-27 = 100)",
+    rangText: "Rang 1 = höchste Produktivität", ausblenden2025: false, typ: "hoch", schwelle: 1, schwelleFix: true, mock: { base: 100, step: 4 } }
   ,{ id: "neet", name: "Junge Menschen ohne Job und Ausbildung", takt: "jahr", dataset: "edat_lfse_20",
     filter: "age=Y15-29&sex=T&unit=PC&wstatus=NEMP",
     alternativen: [ { dataset: "edat_lfse_20", filter: "age=Y15-29&sex=T&wstatus=NEMP" } ],
