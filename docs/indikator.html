@@ -25,7 +25,7 @@
 <script src="daten.js"></script>
 <script src="deko.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=c2469a40"></script>
+<script src="common.js?v=5925f49b"></script>
 <script>
 var app = document.getElementById("app");
 var id = new URLSearchParams(location.search).get("id");
@@ -92,17 +92,17 @@ function detail(i){
        + '<p class="note">'+z.hinweis+' Quelle: '+z.quelle+'.</p></div>';
   }
   if(!i.ohneTrend) h += '<div class="card"><h2>'+trendTitel+infoIcon(i.realText||trendText)+'</h2>'
-     + '<div class="v '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,a.urteil,a.richtung)+'</span> '+trendWort(a.urteil)+' <span class="k">('+sgn(a.veraenderung)+' '+DIFF+', '+a.richtung+')</span></div>'
+     + '<div class="v '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,a.urteil,a.richtung)+'</span> '+trendWort(a.urteil,i)+' <span class="k">('+sgn(a.veraenderung)+' '+DIFF+', '+a.richtung+')</span></div>'
      + (rangDiff ? '<p class="note">Der Rang hat sich seit '+periode(i.vorherPeriode)+' '+rangDiff+'.</p>' : '')+'</div>';
   var ss = i.seitStart;
   if(ss && D.regierung){
     var euZeile = '';
     if(ss.euUrteil){
       var eu = ss.euUrteil, euPf = eu==="besser" ? "↑" : eu==="schlechter" ? "↓" : "→";
-      euZeile = '<div class="v '+urteilCls(eu)+'"><span class="ar" aria-hidden="true">'+euPf+'</span> '+(eu==="besser"?"besser als der EU-Schnitt":eu==="schlechter"?"schlechter als der EU-Schnitt":"wie der EU-Schnitt")+'</div>';
+      euZeile = '<div class="v '+urteilCls(eu)+'"><span class="ar" aria-hidden="true">'+euPf+'</span> '+(eu==="besser"?(PREIS_IDS[i.id]?"günstiger":"besser")+" als der EU-Schnitt":eu==="schlechter"?(PREIS_IDS[i.id]?"teurer":"schlechter")+" als der EU-Schnitt":"wie der EU-Schnitt")+'</div>';
     }
     h += '<div class="card"><h2>Seit der '+D.regierung.name+infoIcon('Verglichen wird der Wert bei Amtsantritt ('+periode(ss.t)+': '+f(ss.schnitt)+SUF+(i.takt==="jahr"?', letztes volles Jahr davor':'')+') mit dem aktuellen Wert ('+periode(i.periode)+': '+f(a.schnitt)+SUF+').'+(ss.euUrteil?' „Besser als der EU-Schnitt“ heißt: Österreich hat sich seit dem Amtsantritt günstiger entwickelt als die EU insgesamt. „Schlechter als der EU-Schnitt“ heißt: ungünstiger. „Wie der EU-Schnitt“ heißt: ähnlich. Österreich kann sich verschlechtert haben und trotzdem besser als der EU-Schnitt abschneiden, wenn sich der EU-Schnitt noch stärker verschlechtert hat.':'')+' Die Zahlen zeigen, was sich seit dem Amtsantritt verändert hat. Sie sagen nichts darüber, wie viel davon auf politische Entscheidungen zurückgeht.')+'</h2>'
-       + '<div class="v '+urteilCls(ss.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,ss.urteil,ss.richtung)+'</span> '+trendWort(ss.urteil)+' <span class="k">('+sgn(ss.veraenderung)+' '+DIFF+', '+ss.richtung+')</span></div>'
+       + '<div class="v '+urteilCls(ss.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,ss.urteil,ss.richtung)+'</span> '+trendWort(ss.urteil,i)+' <span class="k">('+sgn(ss.veraenderung)+' '+DIFF+', '+ss.richtung+')</span></div>'
        + euZeile + davorZeile(i, ss)
        + '<p class="note">Amtsantritt: '+datum(D.regierung.start)+' ('+D.regierung.parteien+').</p></div>';
   }
@@ -180,7 +180,7 @@ function detailInsolvenz(i){
      + '<div><div class="k">Höchster Wert</div><div class="v bad">'+zahl(a.hoechstes.wert)+'</div><div class="k">'+a.hoechstes.jahr+'</div></div>'
      + '<div><div class="k">Niedrigster Wert</div><div class="v good">'+zahl(a.niedrigstes.wert)+'</div><div class="k">'+a.niedrigstes.jahr+'</div></div>'
      + '</div></div>';
-  h += '<div class="card"><h2>Trend gegenüber dem Vorjahr'+infoIcon('Weniger Insolvenzen gelten als besser. Eine Veränderung unter 3 % wird als unverändert gewertet. Grün = besser, rot = schlechter.')+'</h2><div class="v '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(a.richtung)+'</span> '+trendWort(a.urteil)+' <span class="k">('+prozent(a.veraenderungProzent)+', '+zahl(a.wertVorher)+' auf '+zahl(a.wert)+')</span></div>'
+  h += '<div class="card"><h2>Trend gegenüber dem Vorjahr'+infoIcon('Weniger Insolvenzen gelten als besser. Eine Veränderung unter 3 % wird als unverändert gewertet. Grün = besser, rot = schlechter.')+'</h2><div class="v '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(a.richtung)+'</span> '+trendWort(a.urteil,i)+' <span class="k">('+prozent(a.veraenderungProzent)+', '+zahl(a.wertVorher)+' auf '+zahl(a.wert)+')</span></div>'
      + (hj ? '<div class="v '+urteilCls(hj.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(hj.richtung)+'</span> 1. Halbjahr '+hj.jahr+': '+trendWort(hj.urteil)+' <span class="k">('+prozent(hj.veraenderungProzent)+', '+zahl(hj.wertVorher)+' auf '+zahl(hj.wert)+' im Vergleich zum 1. Halbjahr '+hj.vorjahr+')</span></div>' : '')
      + '</div>';
   h += '<div class="card"><h2>Insolvenzen der letzten '+i.anzahlJahre+' Jahre'+infoIcon('Eröffnet: Das Gericht eröffnet ein Insolvenzverfahren, weil das Vermögen des Unternehmens mindestens die Verfahrenskosten deckt. Es wird dann saniert oder verwertet. Nicht eröffnet (mangels Vermögen): Der Antrag wird abgewiesen, weil nicht einmal die Verfahrenskosten gedeckt wären. Solche Unternehmen werden meist aufgelöst und gelten ebenfalls als insolvent.'+' '+'Die Krisen sind markiert. In den Corona-Jahren 2020 und 2021 lagen die Zahlen wegen staatlicher Hilfen und ausgesetzter Antragspflichten deutlich niedriger. Dass sie danach wieder stiegen, ist teilweise ein Aufholeffekt. Die hohen Verbindlichkeiten 2023 und 2024 gehen vor allem auf einzelne Großinsolvenzen zurück.')+'</h2><div class="chartwrap" id="iwrap">'+insolvenzChart(i)+'<div class="tip r" id="itip" style="display:none"></div></div>'
@@ -264,7 +264,7 @@ function detailRating(i){
      + '<div><div class="k">Fitch</div><div class="v">'+a.fitch+mark(a,"fitch")+'</div></div>'
      + '</div></div>';
   if(a.urteil){
-    h += '<div class="card"><h2>Trend seit Regierungsantritt</h2><div class="v '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+trendPfeil(a.urteil)+'</span> '+trendWort(a.urteil)+' <span class="k">(Notenstufe '+f2(a.schnittVorher)+' auf '+f2(a.schnitt)+')</span></div>'
+    h += '<div class="card"><h2>Trend seit Regierungsantritt</h2><div class="v '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+trendPfeil(a.urteil)+'</span> '+trendWort(a.urteil,i)+' <span class="k">(Notenstufe '+f2(a.schnittVorher)+' auf '+f2(a.schnitt)+')</span></div>'
        + '<p class="note">Verglichen wird der Durchschnitt heute mit dem Stand vom '+datum(a.vorherStand)+' (Amtsantritt der Regierung). Eine kleinere Stufe ist besser. Der Vergleich ist nur für Länder hinterlegt, deren damalige Ratings belegt sind (siehe Tabelle). Einen Platz bei Regierungsantritt gibt es deshalb nicht: Die damaligen Ratings sind erst für wenige EU-Länder hinterlegt.</p></div>';
   }
   h += '<div class="card"><h2>Die Notenskala</h2>'

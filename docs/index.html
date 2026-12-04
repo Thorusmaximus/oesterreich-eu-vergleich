@@ -36,7 +36,7 @@
 <script src="daten.js"></script>
 <script src="deko.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=c2469a40"></script>
+<script src="common.js?v=5925f49b"></script>
 <script>
 var app = document.getElementById("app");
 // Kennzahlen ohne Daten ab 2025 sind ausgeblendet (sie erscheinen automatisch wieder, sobald es neuere Daten gibt)
@@ -101,7 +101,7 @@ else {
         + '<div class="r">'+zahl(a.wert)+' <small>Firmen '+i.periode+'</small></div>'
         + '<div class="note">Höchster Wert seit '+i.ersteJahr+': Platz '+a.platzHoechste+' von '+i.anzahlJahre+' Jahren</div>'
         + '<div class="note">Stand: '+periode(i.periode)+' '+amtsPille(i)+'</div>'
-        + '<div class="trend '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(a.richtung)+'</span> Trend: '+trendWort(a.urteil)+' <span class="note">(zum Vorjahr, '+prozent(a.veraenderungProzent)+')</span></div>'
+        + '<div class="trend '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(a.richtung)+'</span> Trend: '+trendWort(a.urteil,i)+' <span class="note">(zum Vorjahr, '+prozent(a.veraenderungProzent)+')</span></div>'
         + ''
         + (hj ? '<div class="rtrend '+urteilCls(hj.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(hj.richtung)+'</span> 1. Halbjahr '+hj.jahr+': '+trendWort(hj.urteil)+' <span class="note">('+prozent(hj.veraenderungProzent)+')</span></div>' : '')
         + (i.warnung ? '<p class="warn">'+i.warnung+'</p>' : '')
@@ -119,11 +119,11 @@ else {
       + '<div class="note">Stand: '+(i.art==="rating" ? datum(i.stand) : periode(i.periode))+(i.veraltet ? ' (Aktualisierung fehlgeschlagen)' : '')+' '+amtsPille(i)+'</div>'
       + (i.umfrage ? '<div class="note"><span class="umfr">Umfragewerte</span></div>' : '')
       + (function(){ var ss=i.seitStart, gew=i.typ && i.typ!=="neutral" && !i.trendNeutral && i.art!=="rating";
-          if(gew && ss && ss.urteil){ setzeEinheit(i); var rv1=(i.rangVergleich||[]).filter(function(v){ return v && v.regierung; })[0], rt1=rv1 ? rangTrend(a.rang,rv1.rang) : null; gemischt=!!rt1; return '<div class="trend '+urteilCls(ss.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,ss.urteil,ss.richtung)+'</span> Seit Amtsantritt: '+trendWort(ss.urteil)+' <span class="note">('+sgn(ss.veraenderung)+' '+DIFF+')</span>'+(rt1 ? ' <span class="'+(urteilCls(rt1.u)||'gl')+'"><span class="ar" aria-hidden="true">'+rt1.pfeil+'</span> '+(rt1.u==="unverändert" ? 'Platz unverändert' : 'Platz '+rv1.rang+' → '+a.rang)+'</span>' : '')+'</div>'; }
+          if(gew && ss && ss.urteil){ setzeEinheit(i); var rv1=(i.rangVergleich||[]).filter(function(v){ return v && v.regierung; })[0], rt1=rv1 ? rangTrend(a.rang,rv1.rang) : null; gemischt=!!rt1; return '<div class="trend '+urteilCls(ss.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,ss.urteil,ss.richtung)+'</span> Seit Amtsantritt: '+trendWort(ss.urteil,i)+' <span class="note">('+sgn(ss.veraenderung)+' '+DIFF+')</span>'+(rt1 ? ' <span class="'+(urteilCls(rt1.u)||'gl')+'"><span class="ar" aria-hidden="true">'+rt1.pfeil+'</span> '+(rt1.u==="unverändert" ? 'Platz unverändert' : 'Platz '+rv1.rang+' → '+a.rang)+'</span>' : '')+'</div>'; }
           var rv2=(i.rangVergleich||[]).filter(function(v){ return v && v.regierung; })[0], rt2=rv2 ? rangTrend(a.rang,rv2.rang) : null, sp=startPlatz(i), zus='';
           if(rt2){ gemischt=true; zus=' <span class="'+(urteilCls(rt2.u)||'gl')+'"><span class="ar" aria-hidden="true">'+rt2.pfeil+'</span> Seit Amtsantritt: '+(rt2.u==="unverändert" ? 'Platz unverändert' : 'Platz '+rv2.rang+' → '+a.rang)+'</span>'; }
           else if(sp){ zus=' <span class="note">· Platz bei Amtsantritt: '+sp.rang+'</span>'; gemischt=true; }
-          var tr=(a.urteil && !i.ohneTrend ? '<div class="trend '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,a.urteil,a.richtung)+'</span> Trend: '+trendWort(a.urteil)+' <span class="note">('+trendVergleich(i)+')</span>'+zus+'</div>' : (zus ? '<div class="trend">'+zus.replace(/^ /,'')+'</div>' : ''));
+          var tr=(a.urteil && !i.ohneTrend ? '<div class="trend '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,a.urteil,a.richtung)+'</span> Trend: '+trendWort(a.urteil,i)+' <span class="note">('+trendVergleich(i)+')</span>'+zus+'</div>' : (zus ? '<div class="trend">'+zus.replace(/^ /,'')+'</div>' : ''));
           return tr; })()
       + (i.rangVergleich||[]).map(function(v){ if(!v || (gemischt && v.regierung)) return ''; var r=rangTrend(a.rang,v.rang); return '<div class="rtrend '+urteilCls(r.u)+'"><span class="ar" aria-hidden="true">'+r.pfeil+'</span> Seit Amtsantritt: '+(r.u==="unverändert" ? 'Platz unverändert' : 'Platz '+v.rang+' → '+a.rang)+'</div>'; }).join('')
       + (i.typ==="neutral" ? '<div class="note">'+(i.rangText||"Rang 1 = höchster Wert")+'</div>' : '')

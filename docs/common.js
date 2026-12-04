@@ -49,7 +49,8 @@ function trendPfeil(u){ return u==="besser" ? "↑" : u==="schlechter" ? "↓" :
 // Pfeilsymbol: "urteil" = nach oben heißt besser; "wert" = Pfeil folgt dem Zahlenwert (z. B. Arbeitslosenquote sinkt = Pfeil nach unten, grün)
 function pfeilFuer(i, u, r){ return i.pfeilModus==="wert" ? (r ? pfeil(r) : "") : trendPfeil(u); }
 function pfeilHinweis(i){ return i.trendNeutral ? "" : i.pfeilModus==="wert" ? "Grün = besser, rot = schlechter." : "↑ besser, → unverändert, ↓ schlechter."; }
-function trendWort(u){ return u==="besser" ? "besser" : u==="schlechter" ? "schlechter" : u==="höher" ? "höher" : u==="niedriger" ? "niedriger" : "unverändert"; }
+var PREIS_IDS={benzin:1,diesel:1,heizoel:1,gaspreis:1,strompreis:1,"strompreis-industrie":1,lebenshaltung:1}; // Preise: günstiger/teurer statt besser/schlechter
+function trendWort(u,i){ if(i && PREIS_IDS[i.id] && (u==="besser"||u==="schlechter")) return u==="besser" ? "günstiger" : "teurer"; return u==="besser" ? "besser" : u==="schlechter" ? "schlechter" : u==="höher" ? "höher" : u==="niedriger" ? "niedriger" : "unverändert"; }
 function trendVergleich(i){ return i.art==="rating" ? "seit Regierungsantritt" : i.takt==="quartal" ? (i.rueckblick===4 ? "zum gleichen Quartal des Vorjahres" : "zum Vorquartal") : i.takt==="jahr" ? "zum Vorjahr" : i.takt==="halbjahr" ? "zum gleichen Halbjahr des Vorjahres" : "zu vor 3 Monaten"; }
 function urteilCls(u){ return u==="besser" ? "good" : u==="schlechter" ? "bad" : ""; }
 function banner(){
