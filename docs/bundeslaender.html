@@ -59,7 +59,7 @@ function gesamt(){
   return h + '</div>';
 }
 var SA_OFFEN = "";
-function antritt(){ return antrittTab(B.seitAntritt, "seitantritt", "Seit Regierungsantritt", false) + antrittTab(B.seitBund, "seitbund", "Seit Regierung Stocker", true); }
+function antritt(){ return antrittTab(B.seitAntritt, "seitantritt", "Seit Regierungsantritt", false) + antrittTab(B.seitBund, "seitbund", "Seit Antritt der Bundesregierung", true); }
 function antrittTab(Q, tid, titel, bund){
   if(!Q) return "";
   if(bund && Q.filter(function(a){ return !a.zuKurz; }).length < 5) return ""; // erscheint automatisch, sobald genug Daten nach dem Antritt vorliegen
