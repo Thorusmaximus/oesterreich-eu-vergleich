@@ -23710,7 +23710,7 @@
    "dez": 1,
    "suffix": " %",
    "diffEinheit": "Prozentpunkte",
-   "hinweis": "Aufschlüsselung der Arbeitslosenquote: Sie wird bewertet (weniger Arbeitslose sind besser), zählt aber nicht im Durchschnittsranking und bei den Stärken und Schwächen mit. Dort gilt nur die Arbeitslosenquote gesamt. Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stärker. Sie unterscheiden sich von der Arbeitslosenquote des AMS, weil anders gezählt wird.",
+   "hinweis": "Aufschlüsselung der Arbeitslosenquote: Sie wird bewertet (weniger Arbeitslose sind besser), zählt aber nicht im Durchschnittsranking und bei den Stärken und Schwächen mit. Dort gilt nur die Arbeitslosenquote gesamt. Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stärker. Sie unterscheiden sich von der Arbeitslosenquote des AMS, weil anders gezählt wird. Die Gruppen sind unterschiedlich zusammengesetzt, etwa nach Bildung und Alter. Das beeinflusst die Quoten. Die Zusammensetzung steht auf der Detailseite, die Quote selbst ist nicht um diese Faktoren bereinigt.",
    "umfrage": null,
    "umstritten": false,
    "trendNeutral": false,
@@ -23757,7 +23757,16 @@
     "wertJetzt": 2.6,
     "wertVorher": 2.4,
     "rankStart": 1,
-    "rankStartMid": 1
+    "rankStartMid": 1,
+    "mix": {
+     "bn": 5,
+     "bh": 28,
+     "jb": "2025",
+     "a65": 22.2,
+     "a1564": 62.2,
+     "ja": "2025",
+     "nPers": 9926844
+    }
    },
    "schlechteste": {
     "code": "ES",
@@ -23770,7 +23779,16 @@
     "wertJetzt": 9.3,
     "wertVorher": 10,
     "rankStart": 25,
-    "rankStartMid": 25
+    "rankStartMid": 25,
+    "mix": {
+     "bn": 32,
+     "bh": 46,
+     "jb": "2025",
+     "a65": 22.8,
+     "a1564": 64.3,
+     "ja": "2025",
+     "nPers": 42216326
+    }
    },
    "rangVerlauf": [
     {
@@ -23861,7 +23879,16 @@
      "wertJetzt": 2.6,
      "wertVorher": 2.4,
      "rankStart": 1,
-     "rankStartMid": 1
+     "rankStartMid": 1,
+     "mix": {
+      "bn": 5,
+      "bh": 28,
+      "jb": "2025",
+      "a65": 22.2,
+      "a1564": 62.2,
+      "ja": "2025",
+      "nPers": 9926844
+     }
     },
     {
      "code": "DE",
@@ -23874,7 +23901,16 @@
      "wertJetzt": 2.9,
      "wertVorher": 2.6,
      "rankStart": 2,
-     "rankStartMid": 2
+     "rankStartMid": 2,
+     "mix": {
+      "bn": 9,
+      "bh": 37,
+      "jb": "2025",
+      "a65": 25.2,
+      "a1564": 61,
+      "ja": "2025",
+      "nPers": 71184865
+     }
     },
     {
      "code": "NL",
@@ -23887,7 +23923,16 @@
      "wertJetzt": 3,
      "wertVorher": 2.8,
      "rankStart": 3,
-     "rankStartMid": 3.5
+     "rankStartMid": 3.5,
+     "mix": {
+      "bn": 17,
+      "bh": 46,
+      "jb": "2025",
+      "a65": 22.4,
+      "a1564": 62.4,
+      "ja": "2025",
+      "nPers": 16428041
+     }
     },
     {
      "code": "PL",
@@ -23900,7 +23945,16 @@
      "wertJetzt": 3,
      "wertVorher": 2.8,
      "rankStart": 3,
-     "rankStartMid": 3.5
+     "rankStartMid": 3.5,
+     "mix": {
+      "bn": 5,
+      "bh": 40,
+      "jb": "2025",
+      "a65": 21.2,
+      "a1564": 64,
+      "ja": "2025",
+      "nPers": 36069586
+     }
     },
     {
      "code": "SI",
@@ -23913,7 +23967,16 @@
      "wertJetzt": 3.3,
      "wertVorher": 3.1,
      "rankStart": 5,
-     "rankStartMid": 5
+     "rankStartMid": 5,
+     "mix": {
+      "bn": 9,
+      "bh": 38,
+      "jb": "2025",
+      "a65": 24.1,
+      "a1564": 61.4,
+      "ja": "2025",
+      "nPers": 1915919
+     }
     },
     {
      "code": "BG",
@@ -23926,7 +23989,16 @@
      "wertJetzt": 3.5,
      "wertVorher": 4.1,
      "rankStart": 8,
-     "rankStartMid": 8
+     "rankStartMid": 8,
+     "mix": {
+      "bn": 13,
+      "bh": 36,
+      "jb": "2025",
+      "a65": 24.2,
+      "a1564": 61.7,
+      "ja": "2025",
+      "nPers": 6284422
+     }
     },
     {
      "code": "CY",
@@ -23939,7 +24011,16 @@
      "wertJetzt": 3.6,
      "wertVorher": 4.3,
      "rankStart": 9,
-     "rankStartMid": 9.5
+     "rankStartMid": 9.5,
+     "mix": {
+      "bn": 10,
+      "bh": 56,
+      "jb": "2025",
+      "a65": 21.1,
+      "a1564": 62.5,
+      "ja": "2025",
+      "nPers": 739677
+     }
     },
     {
      "code": "IE",
@@ -23952,7 +24033,16 @@
      "wertJetzt": 3.8,
      "wertVorher": 3.5,
      "rankStart": 6,
-     "rankStartMid": 6
+     "rankStartMid": 6,
+     "mix": {
+      "bn": 11,
+      "bh": 56,
+      "jb": "2025",
+      "a65": 17.4,
+      "a1564": 62.8,
+      "ja": "2025",
+      "nPers": 4565956
+     }
     },
     {
      "code": "AT",
@@ -23965,7 +24055,16 @@
      "wertJetzt": 3.9,
      "wertVorher": 3.6,
      "rankStart": 7,
-     "rankStartMid": 7
+     "rankStartMid": 7,
+     "mix": {
+      "bn": 10,
+      "bh": 38,
+      "jb": "2025",
+      "a65": 23.4,
+      "a1564": 62.7,
+      "ja": "2025",
+      "nPers": 7341794
+     }
     },
     {
      "code": "HU",
@@ -23978,7 +24077,16 @@
      "wertJetzt": 4.3,
      "wertVorher": 4.3,
      "rankStart": 9,
-     "rankStartMid": 9.5
+     "rankStartMid": 9.5,
+     "mix": {
+      "bn": 12,
+      "bh": 31,
+      "jb": "2025",
+      "a65": 21.2,
+      "a1564": 64.2,
+      "ja": "2025",
+      "nPers": 9284059
+     }
     },
     {
      "code": "HR",
@@ -23991,7 +24099,16 @@
      "wertJetzt": 4.5,
      "wertVorher": 4.7,
      "rankStart": 11,
-     "rankStartMid": 11.5
+     "rankStartMid": 11.5,
+     "mix": {
+      "bn": 9,
+      "bh": 31,
+      "jb": "2025",
+      "a65": 24,
+      "a1564": 62,
+      "ja": "2025",
+      "nPers": 3720379
+     }
     },
     {
      "code": "LU",
@@ -24004,7 +24121,16 @@
      "wertJetzt": 4.9,
      "wertVorher": 4.9,
      "rankStart": 13,
-     "rankStartMid": 13.5
+     "rankStartMid": 13.5,
+     "mix": {
+      "bn": 15,
+      "bh": 46,
+      "jb": "2025",
+      "a65": 19.7,
+      "a1564": 64.3,
+      "ja": "2025",
+      "nPers": 361247
+     }
     },
     {
      "code": "BE",
@@ -24017,7 +24143,16 @@
      "wertJetzt": 5.3,
      "wertVorher": 4.7,
      "rankStart": 11,
-     "rankStartMid": 11.5
+     "rankStartMid": 11.5,
+     "mix": {
+      "bn": 14,
+      "bh": 48,
+      "jb": "2025",
+      "a65": 22,
+      "a1564": 61.8,
+      "ja": "2025",
+      "nPers": 10193392
+     }
     },
     {
      "code": "SK",
@@ -24030,7 +24165,16 @@
      "wertJetzt": 5.4,
      "wertVorher": 5.1,
      "rankStart": 15,
-     "rankStartMid": 15
+     "rankStartMid": 15,
+     "mix": {
+      "bn": 6,
+      "bh": 30,
+      "jb": "2025",
+      "a65": 18.9,
+      "a1564": 65.2,
+      "ja": "2025",
+      "nPers": 5350766
+     }
     },
     {
      "code": "PT",
@@ -24043,7 +24187,16 @@
      "wertJetzt": 5.6,
      "wertVorher": 5.9,
      "rankStart": 16,
-     "rankStartMid": 16
+     "rankStartMid": 16,
+     "mix": {
+      "bn": 37,
+      "bh": 33,
+      "jb": "2025",
+      "a65": 25.9,
+      "a1564": 61.1,
+      "ja": "2025",
+      "nPers": 9848796
+     }
     },
     {
      "code": "RO",
@@ -24056,7 +24209,16 @@
      "wertJetzt": 5.6,
      "wertVorher": 4.9,
      "rankStart": 13,
-     "rankStartMid": 13.5
+     "rankStartMid": 13.5,
+     "mix": {
+      "bn": 20,
+      "bh": 19,
+      "jb": "2025",
+      "a65": 20.6,
+      "a1564": 63.9,
+      "ja": "2025",
+      "nPers": 18674247
+     }
     },
     {
      "code": "IT",
@@ -24069,7 +24231,16 @@
      "wertJetzt": 5.8,
      "wertVorher": 6,
      "rankStart": 17,
-     "rankStartMid": 17.5
+     "rankStartMid": 17.5,
+     "mix": {
+      "bn": 31,
+      "bh": 24,
+      "jb": "2025",
+      "a65": 26.6,
+      "a1564": 61.9,
+      "ja": "2025",
+      "nPers": 53572213
+     }
     },
     {
      "code": "EE",
@@ -24082,7 +24253,16 @@
      "wertJetzt": 6.3,
      "wertVorher": 6.5,
      "rankStart": 19,
-     "rankStartMid": 19.5
+     "rankStartMid": 19.5,
+     "mix": {
+      "bn": 11,
+      "bh": 43,
+      "jb": "2025",
+      "a65": 19.9,
+      "a1564": 62.9,
+      "ja": "2025",
+      "nPers": 1123385
+     }
     },
     {
      "code": "SE",
@@ -24095,7 +24275,16 @@
      "wertJetzt": 6.5,
      "wertVorher": 6,
      "rankStart": 17,
-     "rankStartMid": 17.5
+     "rankStartMid": 17.5,
+     "mix": {
+      "bn": 9,
+      "bh": 50,
+      "jb": "2025",
+      "a65": 22,
+      "a1564": 61,
+      "ja": "2025",
+      "nPers": 9755897
+     }
     },
     {
      "code": "FR",
@@ -24108,7 +24297,16 @@
      "wertJetzt": 6.7,
      "wertVorher": 6.5,
      "rankStart": 19,
-     "rankStartMid": 19.5
+     "rankStartMid": 19.5,
+     "mix": {
+      "bn": 13,
+      "bh": 46,
+      "jb": "2025",
+      "a65": 22.8,
+      "a1564": 60.8,
+      "ja": "2025",
+      "nPers": 62414394
+     }
     },
     {
      "code": "LV",
@@ -24121,7 +24319,16 @@
      "wertJetzt": 6.7,
      "wertVorher": 6.8,
      "rankStart": 21,
-     "rankStartMid": 21
+     "rankStartMid": 21,
+     "mix": {
+      "bn": 9,
+      "bh": 42,
+      "jb": "2025",
+      "a65": 18.8,
+      "a1564": 64.4,
+      "ja": "2025",
+      "nPers": 1630884
+     }
     },
     {
      "code": "LT",
@@ -24134,7 +24341,16 @@
      "wertJetzt": 6.8,
      "wertVorher": 7.2,
      "rankStart": 23,
-     "rankStartMid": 23
+     "rankStartMid": 23,
+     "mix": {
+      "bn": 4,
+      "bh": 49,
+      "jb": "2025",
+      "a65": 21.8,
+      "a1564": 63.9,
+      "ja": "2025",
+      "nPers": 2740912
+     }
     },
     {
      "code": "FI",
@@ -24147,7 +24363,16 @@
      "wertJetzt": 8,
      "wertVorher": 6.9,
      "rankStart": 22,
-     "rankStartMid": 22
+     "rankStartMid": 22,
+     "mix": {
+      "bn": 9,
+      "bh": 45,
+      "jb": "2025",
+      "a65": 25.1,
+      "a1564": 60.4,
+      "ja": "2025",
+      "nPers": 5224870
+     }
     },
     {
      "code": "EL",
@@ -24160,7 +24385,16 @@
      "wertJetzt": 8.8,
      "wertVorher": 9.8,
      "rankStart": 24,
-     "rankStartMid": 24
+     "rankStartMid": 24,
+     "mix": {
+      "bn": 17,
+      "bh": 36,
+      "jb": "2025",
+      "a65": 25,
+      "a1564": 62.2,
+      "ja": "2025",
+      "nPers": 9635274
+     }
     },
     {
      "code": "ES",
@@ -24173,7 +24407,16 @@
      "wertJetzt": 9.3,
      "wertVorher": 10,
      "rankStart": 25,
-     "rankStartMid": 25
+     "rankStartMid": 25,
+     "mix": {
+      "bn": 32,
+      "bh": 46,
+      "jb": "2025",
+      "a65": 22.8,
+      "a1564": 64.3,
+      "ja": "2025",
+      "nPers": 42216326
+     }
     }
    ],
    "schweiz": {
@@ -24234,7 +24477,8 @@
    ],
    "geaendert": "2026-12-01",
    "erklaerung": "Wie viele von 100 Erwerbspersonen mit der Staatsbürgerschaft des Landes (20 bis 64 Jahre) arbeitslos sind. Gemessen wird nach internationaler Definition (Arbeitskräfteerhebung), nicht nach der Zahl der beim AMS Gemeldeten.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Wirtschaft und Arbeit",
+   "mixHinweis": true
   },
   {
    "id": "alEU",
@@ -24244,7 +24488,7 @@
    "dez": 1,
    "suffix": " %",
    "diffEinheit": "Prozentpunkte",
-   "hinweis": "Aufschlüsselung der Arbeitslosenquote: Sie wird bewertet (weniger Arbeitslose sind besser), zählt aber nicht im Durchschnittsranking und bei den Stärken und Schwächen mit. Dort gilt nur die Arbeitslosenquote gesamt. Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stark. Länder mit wenigen Personen dieser Gruppe haben keine Werte, deshalb ist die Länderzahl kleiner. Die Gruppen unterscheiden sich in Alter, Ausbildung und Branche, die Zahl sagt nichts über die Ursachen.",
+   "hinweis": "Aufschlüsselung der Arbeitslosenquote: Sie wird bewertet (weniger Arbeitslose sind besser), zählt aber nicht im Durchschnittsranking und bei den Stärken und Schwächen mit. Dort gilt nur die Arbeitslosenquote gesamt. Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stark. Länder mit wenigen Personen dieser Gruppe haben keine Werte, deshalb ist die Länderzahl kleiner. Die Gruppen unterscheiden sich in Alter, Ausbildung und Branche, die Zahl sagt nichts über die Ursachen. Die Gruppen sind unterschiedlich zusammengesetzt, etwa nach Bildung und Alter. Das beeinflusst die Quoten. Die Zusammensetzung steht auf der Detailseite, die Quote selbst ist nicht um diese Faktoren bereinigt.",
    "umfrage": null,
    "umstritten": false,
    "trendNeutral": false,
@@ -24291,7 +24535,16 @@
     "wertJetzt": 3.6,
     "wertVorher": 5.3,
     "rankStart": 6,
-    "rankStartMid": 6
+    "rankStartMid": 6,
+    "mix": {
+     "bn": 13,
+     "bh": 42,
+     "jb": "2025",
+     "a65": 5.8,
+     "a1564": 81.6,
+     "ja": "2025",
+     "nPers": 99030
+    }
    },
    "schlechteste": {
     "code": "EL",
@@ -24304,7 +24557,16 @@
     "wertJetzt": 17.2,
     "wertVorher": 20.9,
     "rankStart": 14,
-    "rankStartMid": 14
+    "rankStartMid": 14,
+    "mix": {
+     "bn": 16,
+     "bh": 23,
+     "jb": "2025",
+     "a65": 13.2,
+     "a1564": 79.5,
+     "ja": "2025",
+     "nPers": 114128
+    }
    },
    "rangVerlauf": [
     {
@@ -24395,7 +24657,16 @@
      "wertJetzt": 3.6,
      "wertVorher": 5.3,
      "rankStart": 6,
-     "rankStartMid": 6
+     "rankStartMid": 6,
+     "mix": {
+      "bn": 13,
+      "bh": 42,
+      "jb": "2025",
+      "a65": 5.8,
+      "a1564": 81.6,
+      "ja": "2025",
+      "nPers": 99030
+     }
     },
     {
      "code": "IE",
@@ -24408,7 +24679,16 @@
      "wertJetzt": 4.1,
      "wertVorher": 4.6,
      "rankStart": 4,
-     "rankStartMid": 4
+     "rankStartMid": 4,
+     "mix": {
+      "bn": 3,
+      "bh": 56,
+      "jb": "2025",
+      "a65": 4,
+      "a1564": 85.2,
+      "ja": "2025",
+      "nPers": 366693
+     }
     },
     {
      "code": "DE",
@@ -24421,7 +24701,16 @@
      "wertJetzt": 5.1,
      "wertVorher": 4.4,
      "rankStart": 2,
-     "rankStartMid": 2
+     "rankStartMid": 2,
+     "mix": {
+      "bn": 33,
+      "bh": 27,
+      "jb": "2025",
+      "a65": 11,
+      "a1564": 77.3,
+      "ja": "2025",
+      "nPers": 4350923
+     }
     },
     {
      "code": "NL",
@@ -24434,7 +24723,16 @@
      "wertJetzt": 5.2,
      "wertVorher": 4.5,
      "rankStart": 3,
-     "rankStartMid": 3
+     "rankStartMid": 3,
+     "mix": {
+      "bn": 31,
+      "bh": 49,
+      "jb": "2025",
+      "a65": 4.4,
+      "a1564": 84.5,
+      "ja": "2025",
+      "nPers": 770888
+     }
     },
     {
      "code": "LU",
@@ -24447,7 +24745,16 @@
      "wertJetzt": 5.4,
      "wertVorher": 5.1,
      "rankStart": 5,
-     "rankStartMid": 5
+     "rankStartMid": 5,
+     "mix": {
+      "bn": 19,
+      "bh": 62,
+      "jb": "2025",
+      "a65": 11.8,
+      "a1564": 73.4,
+      "ja": "2025",
+      "nPers": 244291
+     }
     },
     {
      "code": "BE",
@@ -24460,7 +24767,16 @@
      "wertJetzt": 7.1,
      "wertVorher": 6.8,
      "rankStart": 7,
-     "rankStartMid": 7
+     "rankStartMid": 7,
+     "mix": {
+      "bn": 18,
+      "bh": 49,
+      "jb": "2025",
+      "a65": 12.9,
+      "a1564": 73.3,
+      "ja": "2025",
+      "nPers": 1006037
+     }
     },
     {
      "code": "FR",
@@ -24473,7 +24789,16 @@
      "wertJetzt": 7.9,
      "wertVorher": 9.1,
      "rankStart": 10,
-     "rankStartMid": 10
+     "rankStartMid": 10,
+     "mix": {
+      "bn": 33,
+      "bh": 38,
+      "jb": "2025",
+      "a65": 19.8,
+      "a1564": 63.6,
+      "ja": "2025",
+      "nPers": 1621028
+     }
     },
     {
      "code": "IT",
@@ -24486,7 +24811,16 @@
      "wertJetzt": 7.9,
      "wertVorher": 9.7,
      "rankStart": 11,
-     "rankStartMid": 11
+     "rankStartMid": 11,
+     "mix": {
+      "bn": 33,
+      "bh": 13,
+      "jb": "2025",
+      "a65": 6.8,
+      "a1564": 78.6,
+      "ja": "2025",
+      "nPers": 1373870
+     }
     },
     {
      "code": "SE",
@@ -24499,7 +24833,16 @@
      "wertJetzt": 8.3,
      "wertVorher": 8.2,
      "rankStart": 9,
-     "rankStartMid": 9
+     "rankStartMid": 9,
+     "mix": {
+      "bn": 14,
+      "bh": 66,
+      "jb": "2025",
+      "a65": 12.5,
+      "a1564": 76.5,
+      "ja": "2025",
+      "nPers": 306724
+     }
     },
     {
      "code": "AT",
@@ -24512,7 +24855,16 @@
      "wertJetzt": 8.6,
      "wertVorher": 6.9,
      "rankStart": 8,
-     "rankStartMid": 8
+     "rankStartMid": 8,
+     "mix": {
+      "bn": 12,
+      "bh": 43,
+      "jb": "2025",
+      "a65": 7.4,
+      "a1564": 77.8,
+      "ja": "2025",
+      "nPers": 923854
+     }
     },
     {
      "code": "ES",
@@ -24525,7 +24877,16 @@
      "wertJetzt": 10.7,
      "wertVorher": 12.1,
      "rankStart": 12,
-     "rankStartMid": 12
+     "rankStartMid": 12,
+     "mix": {
+      "bn": 33,
+      "bh": 35,
+      "jb": "2025",
+      "a65": 11.6,
+      "a1564": 76.2,
+      "ja": "2025",
+      "nPers": 1757955
+     }
     },
     {
      "code": "FI",
@@ -24538,7 +24899,16 @@
      "wertJetzt": 16,
      "wertVorher": 12.5,
      "rankStart": 13,
-     "rankStartMid": 13
+     "rankStartMid": 13,
+     "mix": {
+      "bn": 30,
+      "bh": 25,
+      "jb": "2025",
+      "a65": 7.2,
+      "a1564": 79.7,
+      "ja": "2025",
+      "nPers": 107956
+     }
     },
     {
      "code": "EL",
@@ -24551,7 +24921,16 @@
      "wertJetzt": 17.2,
      "wertVorher": 20.9,
      "rankStart": 14,
-     "rankStartMid": 14
+     "rankStartMid": 14,
+     "mix": {
+      "bn": 16,
+      "bh": 23,
+      "jb": "2025",
+      "a65": 13.2,
+      "a1564": 79.5,
+      "ja": "2025",
+      "nPers": 114128
+     }
     }
    ],
    "schweiz": {
@@ -24612,7 +24991,8 @@
    ],
    "geaendert": "2026-12-01",
    "erklaerung": "Wie viele von 100 Erwerbspersonen mit der Staatsbürgerschaft eines anderen EU-Landes (20 bis 64 Jahre), die im jeweiligen Land leben, arbeitslos sind. Gemessen wird nach internationaler Definition (Arbeitskräfteerhebung).",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Wirtschaft und Arbeit",
+   "mixHinweis": true
   },
   {
    "id": "alNichtEU",
@@ -24622,7 +25002,7 @@
    "dez": 1,
    "suffix": " %",
    "diffEinheit": "Prozentpunkte",
-   "hinweis": "Aufschlüsselung der Arbeitslosenquote: Sie wird bewertet (weniger Arbeitslose sind besser), zählt aber nicht im Durchschnittsranking und bei den Stärken und Schwächen mit. Dort gilt nur die Arbeitslosenquote gesamt. Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stark. Länder mit wenigen Personen dieser Gruppe haben keine Werte, deshalb ist die Länderzahl kleiner. Die Gruppe umfasst sehr unterschiedliche Personen, etwa Fachkräfte, Studierende und Schutzsuchende. Die Zahl sagt nichts über die Ursachen.",
+   "hinweis": "Aufschlüsselung der Arbeitslosenquote: Sie wird bewertet (weniger Arbeitslose sind besser), zählt aber nicht im Durchschnittsranking und bei den Stärken und Schwächen mit. Dort gilt nur die Arbeitslosenquote gesamt. Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stark. Länder mit wenigen Personen dieser Gruppe haben keine Werte, deshalb ist die Länderzahl kleiner. Die Gruppe umfasst sehr unterschiedliche Personen, etwa Fachkräfte, Studierende und Schutzsuchende. Die Zahl sagt nichts über die Ursachen. Die Gruppen sind unterschiedlich zusammengesetzt, etwa nach Bildung und Alter. Das beeinflusst die Quoten. Die Zusammensetzung steht auf der Detailseite, die Quote selbst ist nicht um diese Faktoren bereinigt.",
    "umfrage": null,
    "umstritten": false,
    "trendNeutral": false,
@@ -24669,7 +25049,16 @@
     "wertJetzt": 4.2,
     "wertVorher": 3.6,
     "rankStart": 2,
-    "rankStartMid": 2
+    "rankStartMid": 2,
+    "mix": {
+     "bn": 16,
+     "bh": 32,
+     "jb": "2025",
+     "a65": 4.2,
+     "a1564": 80,
+     "ja": "2025",
+     "nPers": 784772
+    }
    },
    "schlechteste": {
     "code": "SE",
@@ -24682,7 +25071,16 @@
     "wertJetzt": 22.8,
     "wertVorher": 22.7,
     "rankStart": 20,
-    "rankStartMid": 20
+    "rankStartMid": 20,
+    "mix": {
+     "bn": 33,
+     "bh": 51,
+     "jb": "2025",
+     "a65": 4.6,
+     "a1564": 80,
+     "ja": "2025",
+     "nPers": 508931
+    }
    },
    "rangVerlauf": [
     {
@@ -24773,7 +25171,16 @@
      "wertJetzt": 4.2,
      "wertVorher": 3.6,
      "rankStart": 2,
-     "rankStartMid": 2
+     "rankStartMid": 2,
+     "mix": {
+      "bn": 16,
+      "bh": 32,
+      "jb": "2025",
+      "a65": 4.2,
+      "a1564": 80,
+      "ja": "2025",
+      "nPers": 784772
+     }
     },
     {
      "code": "PL",
@@ -24786,7 +25193,16 @@
      "wertJetzt": 4.4,
      "wertVorher": 3.3,
      "rankStart": 1,
-     "rankStartMid": 1
+     "rankStartMid": 1,
+     "mix": {
+      "bn": 3,
+      "bh": 50,
+      "jb": "2025",
+      "a65": 1.6,
+      "a1564": 87.3,
+      "ja": "2025",
+      "nPers": 392169
+     }
     },
     {
      "code": "SI",
@@ -24799,7 +25215,16 @@
      "wertJetzt": 5.6,
      "wertVorher": 5.8,
      "rankStart": 3,
-     "rankStartMid": 3
+     "rankStartMid": 3,
+     "mix": {
+      "bn": 25,
+      "bh": 13,
+      "jb": "2025",
+      "a65": 3.9,
+      "a1564": 81,
+      "ja": "2025",
+      "nPers": 193498
+     }
     },
     {
      "code": "IE",
@@ -24812,7 +25237,16 @@
      "wertJetzt": 6.5,
      "wertVorher": 6.3,
      "rankStart": 4,
-     "rankStartMid": 4
+     "rankStartMid": 4,
+     "mix": {
+      "bn": 4,
+      "bh": 76,
+      "jb": "2025",
+      "a65": 8.8,
+      "a1564": 79.1,
+      "ja": "2025",
+      "nPers": 506707
+     }
     },
     {
      "code": "CY",
@@ -24825,7 +25259,16 @@
      "wertJetzt": 7.3,
      "wertVorher": 6.9,
      "rankStart": 5,
-     "rankStartMid": 5
+     "rankStartMid": 5,
+     "mix": {
+      "bn": 25,
+      "bh": 43,
+      "jb": "2025",
+      "a65": 12.4,
+      "a1564": 77.1,
+      "ja": "2025",
+      "nPers": 144259
+     }
     },
     {
      "code": "EL",
@@ -24838,7 +25281,16 @@
      "wertJetzt": 8.7,
      "wertVorher": 15.5,
      "rankStart": 16,
-     "rankStartMid": 16
+     "rankStartMid": 16,
+     "mix": {
+      "bn": 51,
+      "bh": 8,
+      "jb": "2025",
+      "a65": 6,
+      "a1564": 81.1,
+      "ja": "2025",
+      "nPers": 622933
+     }
     },
     {
      "code": "IT",
@@ -24851,7 +25303,16 @@
      "wertJetzt": 9.4,
      "wertVorher": 10,
      "rankStart": 10,
-     "rankStartMid": 10
+     "rankStartMid": 10,
+     "mix": {
+      "bn": 54,
+      "bh": 12,
+      "jb": "2025",
+      "a65": 6.5,
+      "a1564": 77.3,
+      "ja": "2025",
+      "nPers": 3996856
+     }
     },
     {
      "code": "LV",
@@ -24864,7 +25325,16 @@
      "wertJetzt": 10.2,
      "wertVorher": 9.6,
      "rankStart": 7,
-     "rankStartMid": 7.5
+     "rankStartMid": 7.5,
+     "mix": {
+      "bn": 8,
+      "bh": 28,
+      "jb": "2025",
+      "a65": 43.6,
+      "a1564": 53.2,
+      "ja": "2025",
+      "nPers": 225629
+     }
     },
     {
      "code": "NL",
@@ -24877,7 +25347,16 @@
      "wertJetzt": 10.2,
      "wertVorher": 9.7,
      "rankStart": 9,
-     "rankStartMid": 9
+     "rankStartMid": 9,
+     "mix": {
+      "bn": 39,
+      "bh": 46,
+      "jb": "2025",
+      "a65": 4.1,
+      "a1564": 81.6,
+      "ja": "2025",
+      "nPers": 821732
+     }
     },
     {
      "code": "PT",
@@ -24890,7 +25369,16 @@
      "wertJetzt": 10.3,
      "wertVorher": 13.1,
      "rankStart": 14,
-     "rankStartMid": 14
+     "rankStartMid": 14,
+     "mix": {
+      "bn": 18,
+      "bh": 34,
+      "jb": "2025",
+      "a65": 3.5,
+      "a1564": 86.3,
+      "ja": "2025",
+      "nPers": 1375721
+     }
     },
     {
      "code": "DE",
@@ -24903,7 +25391,16 @@
      "wertJetzt": 10.6,
      "wertVorher": 9.6,
      "rankStart": 7,
-     "rankStartMid": 7.5
+     "rankStartMid": 7.5,
+     "mix": {
+      "bn": 42,
+      "bh": 32,
+      "jb": "2025",
+      "a65": 7.6,
+      "a1564": 76.7,
+      "ja": "2025",
+      "nPers": 8024309
+     }
     },
     {
      "code": "EE",
@@ -24916,7 +25413,16 @@
      "wertJetzt": 10.9,
      "wertVorher": 12.3,
      "rankStart": 11,
-     "rankStartMid": 11
+     "rankStartMid": 11,
+     "mix": {
+      "bn": 8,
+      "bh": 36,
+      "jb": "2025",
+      "a65": 26.8,
+      "a1564": 64.7,
+      "ja": "2025",
+      "nPers": 223135
+     }
     },
     {
      "code": "LT",
@@ -24929,7 +25435,16 @@
      "wertJetzt": 11.2,
      "wertVorher": 8.8,
      "rankStart": 6,
-     "rankStartMid": 6
+     "rankStartMid": 6,
+     "mix": {
+      "bn": 4,
+      "bh": 68,
+      "jb": "2024",
+      "a65": 4.4,
+      "a1564": 85,
+      "ja": "2025",
+      "nPers": 144294
+     }
     },
     {
      "code": "AT",
@@ -24942,7 +25457,16 @@
      "wertJetzt": 13.2,
      "wertVorher": 12.7,
      "rankStart": 12,
-     "rankStartMid": 12
+     "rankStartMid": 12,
+     "mix": {
+      "bn": 35,
+      "bh": 32,
+      "jb": "2025",
+      "a65": 7.9,
+      "a1564": 75.9,
+      "ja": "2025",
+      "nPers": 909689
+     }
     },
     {
      "code": "LU",
@@ -24955,7 +25479,16 @@
      "wertJetzt": 13.7,
      "wertVorher": 12.8,
      "rankStart": 13,
-     "rankStartMid": 13
+     "rankStartMid": 13,
+     "mix": {
+      "bn": 15,
+      "bh": 72,
+      "jb": "2025",
+      "a65": 4.9,
+      "a1564": 78.1,
+      "ja": "2025",
+      "nPers": 76142
+     }
     },
     {
      "code": "BE",
@@ -24968,7 +25501,16 @@
      "wertJetzt": 15.1,
      "wertVorher": 16.4,
      "rankStart": 17,
-     "rankStartMid": 17
+     "rankStartMid": 17,
+     "mix": {
+      "bn": 36,
+      "bh": 38,
+      "jb": "2025",
+      "a65": 4.6,
+      "a1564": 79.5,
+      "ja": "2025",
+      "nPers": 662127
+     }
     },
     {
      "code": "FR",
@@ -24981,7 +25523,16 @@
      "wertJetzt": 15.9,
      "wertVorher": 14.9,
      "rankStart": 15,
-     "rankStartMid": 15
+     "rankStartMid": 15,
+     "mix": {
+      "bn": 40,
+      "bh": 35,
+      "jb": "2025",
+      "a65": 10.2,
+      "a1564": 69.9,
+      "ja": "2025",
+      "nPers": 4847178
+     }
     },
     {
      "code": "ES",
@@ -24994,7 +25545,16 @@
      "wertJetzt": 16.7,
      "wertVorher": 18.1,
      "rankStart": 18,
-     "rankStartMid": 18
+     "rankStartMid": 18,
+     "mix": {
+      "bn": 50,
+      "bh": 24,
+      "jb": "2025",
+      "a65": 6.7,
+      "a1564": 79.9,
+      "ja": "2025",
+      "nPers": 5149235
+     }
     },
     {
      "code": "FI",
@@ -25007,7 +25567,16 @@
      "wertJetzt": 20.7,
      "wertVorher": 19.9,
      "rankStart": 19,
-     "rankStartMid": 19
+     "rankStartMid": 19,
+     "mix": {
+      "bn": 31,
+      "bh": 25,
+      "jb": "2025",
+      "a65": 3.5,
+      "a1564": 80.3,
+      "ja": "2025",
+      "nPers": 300096
+     }
     },
     {
      "code": "SE",
@@ -25020,7 +25589,16 @@
      "wertJetzt": 22.8,
      "wertVorher": 22.7,
      "rankStart": 20,
-     "rankStartMid": 20
+     "rankStartMid": 20,
+     "mix": {
+      "bn": 33,
+      "bh": 51,
+      "jb": "2025",
+      "a65": 4.6,
+      "a1564": 80,
+      "ja": "2025",
+      "nPers": 508931
+     }
     }
    ],
    "schweiz": {
@@ -25081,7 +25659,8 @@
    ],
    "geaendert": "2026-12-01",
    "erklaerung": "Wie viele von 100 Erwerbspersonen mit der Staatsbürgerschaft eines Landes außerhalb der EU (20 bis 64 Jahre), die im jeweiligen Land leben, arbeitslos sind. Gemessen wird nach internationaler Definition (Arbeitskräfteerhebung).",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Wirtschaft und Arbeit",
+   "mixHinweis": true
   },
   {
    "id": "investitionen",
