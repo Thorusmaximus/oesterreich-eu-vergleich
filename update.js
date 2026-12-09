@@ -637,11 +637,11 @@ const INDICATORS = [
     typ: "hoch", schwelle: 0.5, schwelleFix: true, ausblenden2025: false,
     hinweis: "Gezählt werden Investitionen der Unternehmen in Maschinen, Gebäude und Ausrüstung im Verhältnis zur Wirtschaftsleistung. Die Quote hängt stark von der Branchenstruktur ab und schwankt mit der Konjunktur.", mock: { base: 14, step: 0.5 } }
   ,{ id: "egovernment", name: "Behördenwege im Internet", takt: "jahr", dataset: "isoc_ciegi_ac",
-    filter: "indic_is=I_IUGOV12&unit=PC_IND&ind_type=IND_TOTAL", // Nutzung von Behörden-Websites in den letzten 12 Monaten
+    filter: "indic_is=I_IUGOV1&unit=PC_IND&ind_type=IND_TOTAL", alternativen: [ { dataset: "isoc_ciegi_ac", filter: "indic_is=I_IUGOV1&unit=PC_IND&ind_type=IND_TOTAL" } ], // Kontakt mit Behörden im Internet in den letzten 12 Monaten (Reihe ab 2022; die ältere Reihe I_IUGOV12 endet 2021)
     maxAlter: 30, dez: 0, suffix: " %", diffEinheit: "%", minLaender: 22,
     einheit: "% der 16- bis 74-Jährigen, die in den letzten zwölf Monaten Behörden im Internet genutzt haben", rangText: "Rang 1 = höchster Anteil",
     typ: "hoch", schwelle: 2, schwelleFix: true, ausblenden2025: false,
-    hinweis: "Grundlage ist eine Befragung. Gezählt wird, wer Behörden-Websites oder -Apps genutzt hat, etwa für Informationen, Formulare oder Anträge. Die Zahl sagt nichts über die Qualität der Angebote.", mock: { base: 65, step: 2 } }
+    hinweis: "Grundlage ist eine Befragung. Gezählt wird, wer im Internet mit Behörden zu tun hatte, etwa für Informationen, Formulare oder Anträge. Eurostat hat die Befragung 2022 umgestellt, die Reihe beginnt deshalb erst 2022. Die Zahl sagt nichts über die Qualität der Angebote.", mock: { base: 65, step: 2 } }
   ,{ id: "gesundheitsausgaben", name: "Gesundheitsausgaben je Einwohner", takt: "jahr", dataset: "hlth_sha11_hf",
     filter: "unit=PPS_HAB&icha11_hf=TOT_HF", alternativen: [ { dataset: "hlth_sha11_hf", filter: "unit=EUR_HAB&icha11_hf=TOT_HF" } ], // laufende Gesundheitsausgaben, kaufkraftbereinigt
     maxAlter: 30, dez: 0, suffix: "", diffEinheit: "Kaufkrafteinheiten", minLaender: 22,
