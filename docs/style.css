@@ -616,3 +616,8 @@ details.card.mk>summary h3{display:inline;margin:0}
 .krit details summary{cursor:pointer;font-size:.9rem;color:var(--link,#0b5cad);margin:0 0 8px}.krit details[open] summary{margin-bottom:10px}
 
 html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[open]>summary .auf::before{content:"Collapse"}
+.fbtn svg{width:1.25em;height:1.25em;flex:none}
+.umsch.zwei.mz{grid-template-columns:repeat(auto-fit,minmax(min(100%,4.5rem),1fr))}.umsch.zwei.mz button{font-size:.68rem;padding:4px 6px}
+.umsch button,.kw .umsch:not(.zwei) button,.kwv .umsch:not(.zwei) button{white-space:normal;max-width:100%;overflow-wrap:break-word;line-height:1.15}
+@media (max-width:700px){.tile .r{white-space:normal}.tile .r small{display:inline-block}}
+.tile .r small{line-height:1.2}
