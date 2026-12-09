@@ -39090,6 +39090,2524 @@
    "gruppe": "Bildung und Gesundheit"
   },
   {
+   "id": "verkehrstote",
+   "name": "Verkehrstote",
+   "pfeilModus": "wert",
+   "typ": "niedrig",
+   "dez": 1,
+   "suffix": "",
+   "diffEinheit": "je 100.000 Einwohner",
+   "hinweis": "Gezählt werden Menschen, die innerhalb von 30 Tagen nach einem Unfall im Straßenverkehr sterben. Die Zahl hängt auch von Verkehrsmenge, Wetter und Straßennetz ab und schwankt von Jahr zu Jahr.",
+   "umfrage": null,
+   "umstritten": false,
+   "trendNeutral": false,
+   "schwelle": 0.2,
+   "schwelleArt": "fest",
+   "datensatz": "sdg_11_40",
+   "datensaetze": [
+    "sdg_11_40"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
+   "zusatz": null,
+   "takt": "jahr",
+   "einheit": "Verkehrstote je 100.000 Einwohner",
+   "rangText": "Rang 1 = wenigste Verkehrstote",
+   "periode": "2024",
+   "vorherPeriode": "2023",
+   "anzahlLaender": 27,
+   "alter": 24,
+   "warnung": null,
+   "oesterreich": {
+    "wert": 3.8,
+    "rang": 11,
+    "rangMid": 11,
+    "wertVorher": 4.4,
+    "rangVorher": 14,
+    "schnitt": 3.8,
+    "schnittVorher": 4.4,
+    "veraenderung": -0.6,
+    "richtung": "sinkend",
+    "urteil": "besser"
+   },
+   "eu": 4.4,
+   "euMittelwert": false,
+   "beste": {
+    "code": "SE",
+    "name": "Schweden",
+    "value": 2,
+    "rank": 1,
+    "rankMid": 1,
+    "richtung": "sinkend",
+    "urteil": "besser",
+    "wertJetzt": 2,
+    "wertVorher": 2.2
+   },
+   "schlechteste": {
+    "code": "RO",
+    "name": "Rumänien",
+    "value": 7.8,
+    "rank": 27,
+    "rankMid": 27,
+    "richtung": "sinkend",
+    "urteil": "besser",
+    "wertJetzt": 7.8,
+    "wertVorher": 8.1
+   },
+   "rangVerlauf": [
+    {
+     "t": "2015",
+     "rang": 11,
+     "n": 27
+    },
+    {
+     "t": "2016",
+     "rang": 8,
+     "n": 27
+    },
+    {
+     "t": "2017",
+     "rang": 11,
+     "n": 27
+    },
+    {
+     "t": "2018",
+     "rang": 10,
+     "n": 27
+    },
+    {
+     "t": "2019",
+     "rang": 11,
+     "n": 27
+    },
+    {
+     "t": "2020",
+     "rang": 10,
+     "n": 27
+    },
+    {
+     "t": "2021",
+     "rang": 9,
+     "n": 27
+    },
+    {
+     "t": "2022",
+     "rang": 11,
+     "n": 27
+    },
+    {
+     "t": "2023",
+     "rang": 14,
+     "n": 27
+    },
+    {
+     "t": "2024",
+     "rang": 11,
+     "n": 27
+    }
+   ],
+   "rangVergleich": [],
+   "seitStart": null,
+   "rueckblick": null,
+   "zaehltNicht": false,
+   "laender": [
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": 2,
+     "rank": 1,
+     "rankMid": 1,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 2,
+     "wertVorher": 2.2
+    },
+    {
+     "code": "MT",
+     "name": "Malta",
+     "value": 2.1,
+     "rank": 2,
+     "rankMid": 2,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 2.1,
+     "wertVorher": 2.9
+    },
+    {
+     "code": "DK",
+     "name": "Dänemark",
+     "value": 2.4,
+     "rank": 3,
+     "rankMid": 3,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 2.4,
+     "wertVorher": 2.7
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 2.7,
+     "rank": 4,
+     "rankMid": 4,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 2.7,
+     "wertVorher": 3.9
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 3.1,
+     "rank": 5,
+     "rankMid": 5,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 3.1,
+     "wertVorher": 3.4
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 3.2,
+     "rank": 6,
+     "rankMid": 7,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 3.2,
+     "wertVorher": 3.3
+    },
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 3.2,
+     "rank": 6,
+     "rankMid": 7,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 3.2,
+     "wertVorher": 3.4
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 3.2,
+     "rank": 6,
+     "rankMid": 7,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 3.2,
+     "wertVorher": 4
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 3.3,
+     "rank": 9,
+     "rankMid": 9,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 3.3,
+     "wertVorher": 3.4
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 3.7,
+     "rank": 10,
+     "rankMid": 10,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 3.7,
+     "wertVorher": 3.7
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 3.8,
+     "rank": 11,
+     "rankMid": 11,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 3.8,
+     "wertVorher": 4.4
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 4,
+     "rank": 12,
+     "rankMid": 12,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 4,
+     "wertVorher": 4.3
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 4.2,
+     "rank": 13,
+     "rankMid": 13,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 4.2,
+     "wertVorher": 3.6
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 4.3,
+     "rank": 14,
+     "rankMid": 14,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 4.3,
+     "wertVorher": 5.5
+    },
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 4.5,
+     "rank": 15,
+     "rankMid": 15,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 4.5,
+     "wertVorher": 4.6
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": 4.6,
+     "rank": 16,
+     "rankMid": 16,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 4.6,
+     "wertVorher": 4.6
+    },
+    {
+     "code": "SK",
+     "name": "Slowakei",
+     "value": 4.8,
+     "rank": 17,
+     "rankMid": 17,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 4.8,
+     "wertVorher": 4.9
+    },
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": 5,
+     "rank": 18,
+     "rankMid": 18,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 5,
+     "wertVorher": 4.3
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 5.1,
+     "rank": 19,
+     "rankMid": 19,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 5.1,
+     "wertVorher": 5.2
+    },
+    {
+     "code": "PL",
+     "name": "Polen",
+     "value": 5.2,
+     "rank": 20,
+     "rankMid": 20.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 5.2,
+     "wertVorher": 5.2
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": 5.2,
+     "rank": 20,
+     "rankMid": 20.5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 5.2,
+     "wertVorher": 4.9
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": 5.5,
+     "rank": 22,
+     "rankMid": 22,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 5.5,
+     "wertVorher": 5.8
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 6,
+     "rank": 23,
+     "rankMid": 23,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 6,
+     "wertVorher": 7.3
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 6.2,
+     "rank": 24,
+     "rankMid": 24,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 6.2,
+     "wertVorher": 7.1
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 6.4,
+     "rank": 25,
+     "rankMid": 25,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 6.4,
+     "wertVorher": 6.2
+    },
+    {
+     "code": "BG",
+     "name": "Bulgarien",
+     "value": 7.4,
+     "rank": 26,
+     "rankMid": 26,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 7.4,
+     "wertVorher": 8.1
+    },
+    {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": 7.8,
+     "rank": 27,
+     "rankMid": 27,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 7.8,
+     "wertVorher": 8.1
+    }
+   ],
+   "schweiz": {
+    "wert": 2.8,
+    "periode": "2024"
+   },
+   "verlauf": [
+    {
+     "t": "2015",
+     "at": 5.5,
+     "eu": 5.5
+    },
+    {
+     "t": "2016",
+     "at": 4.9,
+     "eu": 5.4
+    },
+    {
+     "t": "2017",
+     "at": 4.7,
+     "eu": 5.3
+    },
+    {
+     "t": "2018",
+     "at": 4.6,
+     "eu": 5.2
+    },
+    {
+     "t": "2019",
+     "at": 4.7,
+     "eu": 5.1
+    },
+    {
+     "t": "2020",
+     "at": 3.9,
+     "eu": 4.2
+    },
+    {
+     "t": "2021",
+     "at": 4,
+     "eu": 4.5
+    },
+    {
+     "t": "2022",
+     "at": 4.1,
+     "eu": 4.6
+    },
+    {
+     "t": "2023",
+     "at": 4.4,
+     "eu": 4.5
+    },
+    {
+     "t": "2024",
+     "at": 3.8,
+     "eu": 4.4
+    }
+   ],
+   "geaendert": "2026-12-09",
+   "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
+   "erklaerung": "Wie viele Menschen je 100.000 Einwohner im Jahr bei Unfällen im Straßenverkehr ums Leben kommen (Tod innerhalb von 30 Tagen). Weniger ist besser. Die Zahl hängt auch von Verkehrsmenge und Straßennetz ab.",
+   "gruppe": "Infrastruktur"
+  },
+  {
+   "id": "leistungsbilanz",
+   "name": "Leistungsbilanz",
+   "pfeilModus": "wert",
+   "typ": "neutral",
+   "dez": 1,
+   "suffix": " %",
+   "diffEinheit": "% des BIP",
+   "hinweis": "Die Leistungsbilanz zeigt, ob ein Land mit dem Ausland mehr einnimmt als es ausgibt (Überschuss) oder umgekehrt (Defizit). Dazu zählen Waren, Dienstleistungen und Einkommen aus dem Ausland. Ein Überschuss ist nicht automatisch besser, ein Defizit nicht automatisch schlechter, deshalb steht die Kennzahl ohne Wertung.",
+   "umfrage": null,
+   "umstritten": false,
+   "trendNeutral": true,
+   "schwelle": 0.5,
+   "schwelleArt": "fest",
+   "datensatz": "tipsbp20",
+   "datensaetze": [
+    "tipsbp20"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
+   "zusatz": null,
+   "takt": "jahr",
+   "einheit": "Leistungsbilanzsaldo in % der Wirtschaftsleistung",
+   "rangText": "Rang 1 = höchster Überschuss",
+   "periode": "2025",
+   "vorherPeriode": "2024",
+   "anzahlLaender": 27,
+   "alter": 12,
+   "warnung": null,
+   "oesterreich": {
+    "wert": 2.5,
+    "rang": 9,
+    "rangMid": 9,
+    "wertVorher": 2.8,
+    "rangVorher": 8,
+    "schnitt": 2.5,
+    "schnittVorher": 2.8,
+    "veraenderung": -0.3,
+    "richtung": "stabil",
+    "urteil": "unverändert"
+   },
+   "eu": 0.67,
+   "euMittelwert": true,
+   "beste": {
+    "code": "DK",
+    "name": "Dänemark",
+    "value": 12.3,
+    "rank": 1,
+    "rankMid": 1,
+    "richtung": "steigend",
+    "urteil": "höher",
+    "wertJetzt": 12.3,
+    "wertVorher": 11.2,
+    "rankStart": 2,
+    "rankStartMid": 2
+   },
+   "schlechteste": {
+    "code": "CY",
+    "name": "Zypern",
+    "value": -8.4,
+    "rank": 27,
+    "rankMid": 27,
+    "richtung": "sinkend",
+    "urteil": "niedriger",
+    "wertJetzt": -8.4,
+    "wertVorher": -5.3,
+    "rankStart": 25,
+    "rankStartMid": 25
+   },
+   "rangVerlauf": [
+    {
+     "t": "2016",
+     "rang": 9,
+     "n": 27
+    },
+    {
+     "t": "2017",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2018",
+     "rang": 12,
+     "n": 27
+    },
+    {
+     "t": "2019",
+     "rang": 10,
+     "n": 27
+    },
+    {
+     "t": "2020",
+     "rang": 10,
+     "n": 27
+    },
+    {
+     "t": "2021",
+     "rang": 11,
+     "n": 27
+    },
+    {
+     "t": "2022",
+     "rang": 11,
+     "n": 27
+    },
+    {
+     "t": "2023",
+     "rang": 11,
+     "n": 27
+    },
+    {
+     "t": "2024",
+     "rang": 8,
+     "n": 27
+    },
+    {
+     "t": "2025",
+     "rang": 9,
+     "n": 27
+    }
+   ],
+   "rangVergleich": [],
+   "seitStart": {
+    "t": "2024",
+    "wert": 2.8,
+    "rang": 8,
+    "rangMid": 8,
+    "n": 27,
+    "schnitt": 2.8,
+    "veraenderung": -0.3,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "euVeraenderung": -0.6,
+    "euUrteil": null
+   },
+   "rueckblick": null,
+   "zaehltNicht": false,
+   "laender": [
+    {
+     "code": "DK",
+     "name": "Dänemark",
+     "value": 12.3,
+     "rank": 1,
+     "rankMid": 1,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 12.3,
+     "wertVorher": 11.2,
+     "rankStart": 2,
+     "rankStartMid": 2
+    },
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 8,
+     "rank": 2,
+     "rankMid": 2,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 8,
+     "wertVorher": 17.1,
+     "rankStart": 1,
+     "rankStartMid": 1
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 7.6,
+     "rank": 3,
+     "rankMid": 3,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 7.6,
+     "wertVorher": 7.8,
+     "rankStart": 3,
+     "rankStartMid": 3
+    },
+    {
+     "code": "MT",
+     "name": "Malta",
+     "value": 6.7,
+     "rank": 4,
+     "rankMid": 4,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 6.7,
+     "wertVorher": -1,
+     "rankStart": 20,
+     "rankStartMid": 20
+    },
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": 6.5,
+     "rank": 5,
+     "rankMid": 5,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 6.5,
+     "wertVorher": 7.3,
+     "rankStart": 4,
+     "rankStartMid": 4
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 4.4,
+     "rank": 6,
+     "rankMid": 6,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 4.4,
+     "wertVorher": 5.8,
+     "rankStart": 5,
+     "rankStartMid": 5
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 4.1,
+     "rank": 7,
+     "rankMid": 7,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 4.1,
+     "wertVorher": 5.2,
+     "rankStart": 6,
+     "rankStartMid": 6
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 3.2,
+     "rank": 8,
+     "rankMid": 8,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 3.2,
+     "wertVorher": 3.3,
+     "rankStart": 7,
+     "rankStartMid": 7
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 2.5,
+     "rank": 9,
+     "rankMid": 9,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 2.5,
+     "wertVorher": 2.8,
+     "rankStart": 8,
+     "rankStartMid": 8
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": 2.3,
+     "rank": 10,
+     "rankMid": 10,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 2.3,
+     "wertVorher": 1.8,
+     "rankStart": 10,
+     "rankStartMid": 10
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": 1.2,
+     "rank": 11,
+     "rankMid": 11,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 1.2,
+     "wertVorher": 2.5,
+     "rankStart": 9,
+     "rankStartMid": 9
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 1,
+     "rank": 12,
+     "rankMid": 12,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 1,
+     "wertVorher": -0.6,
+     "rankStart": 18,
+     "rankStartMid": 18
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 0.7,
+     "rank": 13,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 0.7,
+     "wertVorher": 0.8,
+     "rankStart": 14,
+     "rankStartMid": 14
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 0.7,
+     "rank": 13,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 0.7,
+     "wertVorher": 1,
+     "rankStart": 13,
+     "rankStartMid": 13
+    },
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 0.7,
+     "rank": 13,
+     "rankMid": 14,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 0.7,
+     "wertVorher": 1.7,
+     "rankStart": 11,
+     "rankStartMid": 11
+    },
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": 0.3,
+     "rank": 16,
+     "rankMid": 16,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 0.3,
+     "wertVorher": -1.7,
+     "rankStart": 21,
+     "rankStartMid": 21
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": -0.2,
+     "rank": 17,
+     "rankMid": 17,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": -0.2,
+     "wertVorher": 0.7,
+     "rankStart": 15,
+     "rankStartMid": 15
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": -0.4,
+     "rank": 18,
+     "rankMid": 18,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": -0.4,
+     "wertVorher": -0.3,
+     "rankStart": 17,
+     "rankStartMid": 17
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": -1,
+     "rank": 19,
+     "rankMid": 19.5,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": -1,
+     "wertVorher": 1.6,
+     "rankStart": 12,
+     "rankStartMid": 12
+    },
+    {
+     "code": "PL",
+     "name": "Polen",
+     "value": -1,
+     "rank": 19,
+     "rankMid": 19.5,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": -1,
+     "wertVorher": 0.3,
+     "rankStart": 16,
+     "rankStartMid": 16
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": -4.3,
+     "rank": 21,
+     "rankMid": 21,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": -4.3,
+     "wertVorher": -2.8,
+     "rankStart": 22,
+     "rankStartMid": 22
+    },
+    {
+     "code": "SK",
+     "name": "Slowakei",
+     "value": -4.7,
+     "rank": 22,
+     "rankMid": 22,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": -4.7,
+     "wertVorher": -4.8,
+     "rankStart": 24,
+     "rankStartMid": 24
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": -5.2,
+     "rank": 23,
+     "rankMid": 23,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": -5.2,
+     "wertVorher": -3.4,
+     "rankStart": 23,
+     "rankStartMid": 23
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": -5.5,
+     "rank": 24,
+     "rankMid": 24,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": -5.5,
+     "wertVorher": -7.5,
+     "rankStart": 26,
+     "rankStartMid": 26
+    },
+    {
+     "code": "BG",
+     "name": "Bulgarien",
+     "value": -6.1,
+     "rank": 25,
+     "rankMid": 25,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": -6.1,
+     "wertVorher": -0.7,
+     "rankStart": 19,
+     "rankStartMid": 19
+    },
+    {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": -7.4,
+     "rank": 26,
+     "rankMid": 26,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": -7.4,
+     "wertVorher": -8.1,
+     "rankStart": 27,
+     "rankStartMid": 27
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": -8.4,
+     "rank": 27,
+     "rankMid": 27,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": -8.4,
+     "wertVorher": -5.3,
+     "rankStart": 25,
+     "rankStartMid": 25
+    }
+   ],
+   "schweiz": null,
+   "verlauf": [
+    {
+     "t": "2016",
+     "at": 2.6,
+     "eu": 1.74
+    },
+    {
+     "t": "2017",
+     "at": 1.3,
+     "eu": 2.33
+    },
+    {
+     "t": "2018",
+     "at": 0.8,
+     "eu": 1.66
+    },
+    {
+     "t": "2019",
+     "at": 2.4,
+     "eu": 1.06
+    },
+    {
+     "t": "2020",
+     "at": 3.4,
+     "eu": 1.04
+    },
+    {
+     "t": "2021",
+     "at": 1.7,
+     "eu": 0.84
+    },
+    {
+     "t": "2022",
+     "at": -1.5,
+     "eu": -1.81
+    },
+    {
+     "t": "2023",
+     "at": 1.5,
+     "eu": 0.85
+    },
+    {
+     "t": "2024",
+     "at": 2.8,
+     "eu": 1.29
+    },
+    {
+     "t": "2025",
+     "at": 2.5,
+     "eu": 0.67
+    }
+   ],
+   "geaendert": "2026-12-09",
+   "erklaerung": "Der Saldo aus Waren, Dienstleistungen und Einkommen mit dem Ausland in Prozent der Wirtschaftsleistung. Plus heißt Überschuss, minus Defizit. Ohne Wertung, weil beides je nach Lage des Landes sinnvoll sein kann.",
+   "gruppe": "Wirtschaft und Arbeit"
+  },
+  {
+   "id": "unternehmensinvestitionen",
+   "name": "Unternehmensinvestitionen",
+   "pfeilModus": "wert",
+   "typ": "hoch",
+   "dez": 1,
+   "suffix": " %",
+   "diffEinheit": "% des BIP",
+   "hinweis": "Gezählt werden Investitionen der Unternehmen in Maschinen, Gebäude und Ausrüstung im Verhältnis zur Wirtschaftsleistung. Die Quote hängt stark von der Branchenstruktur ab und schwankt mit der Konjunktur.",
+   "umfrage": null,
+   "umstritten": false,
+   "trendNeutral": false,
+   "schwelle": 0.5,
+   "schwelleArt": "fest",
+   "datensatz": "tec00132",
+   "datensaetze": [
+    "tec00132"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
+   "zusatz": null,
+   "takt": "jahr",
+   "einheit": "Investitionen der Unternehmen in % der Wirtschaftsleistung",
+   "rangText": "Rang 1 = höchste Investitionsquote",
+   "periode": "2025",
+   "vorherPeriode": "2024",
+   "anzahlLaender": 26,
+   "alter": 12,
+   "warnung": null,
+   "oesterreich": {
+    "wert": 14.88,
+    "rang": 6,
+    "rangMid": 6,
+    "wertVorher": 14.52,
+    "rangVorher": 6,
+    "schnitt": 14.9,
+    "schnittVorher": 14.5,
+    "veraenderung": 0.4,
+    "richtung": "stabil",
+    "urteil": "unverändert"
+   },
+   "eu": 12.82,
+   "euMittelwert": false,
+   "beste": {
+    "code": "IE",
+    "name": "Irland",
+    "value": 18.02,
+    "rank": 1,
+    "rankMid": 1,
+    "richtung": "steigend",
+    "urteil": "besser",
+    "wertJetzt": 18.02,
+    "wertVorher": 12.83,
+    "rankStart": 12,
+    "rankStartMid": 13
+   },
+   "schlechteste": {
+    "code": "CY",
+    "name": "Zypern",
+    "value": 7.11,
+    "rank": 26,
+    "rankMid": 26,
+    "richtung": "steigend",
+    "urteil": "besser",
+    "wertJetzt": 7.11,
+    "wertVorher": 5.26,
+    "rankStart": 26,
+    "rankStartMid": 26
+   },
+   "rangVerlauf": [
+    {
+     "t": "2016",
+     "rang": 6,
+     "n": 27
+    },
+    {
+     "t": "2017",
+     "rang": 5,
+     "n": 27
+    },
+    {
+     "t": "2018",
+     "rang": 4,
+     "n": 27
+    },
+    {
+     "t": "2019",
+     "rang": 4,
+     "n": 27
+    },
+    {
+     "t": "2020",
+     "rang": 3,
+     "n": 27
+    },
+    {
+     "t": "2021",
+     "rang": 5,
+     "n": 27
+    },
+    {
+     "t": "2022",
+     "rang": 8,
+     "n": 27
+    },
+    {
+     "t": "2023",
+     "rang": 7,
+     "n": 26
+    },
+    {
+     "t": "2024",
+     "rang": 6,
+     "n": 26
+    },
+    {
+     "t": "2025",
+     "rang": 6,
+     "n": 26
+    }
+   ],
+   "rangVergleich": [
+    {
+     "label": "bei Regierungsantritt",
+     "t": "2024",
+     "rang": 6,
+     "rangMid": 6,
+     "n": 26,
+     "regierung": true
+    }
+   ],
+   "seitStart": {
+    "t": "2024",
+    "wert": 14.52,
+    "rang": 6,
+    "rangMid": 6,
+    "n": 26,
+    "schnitt": 14.5,
+    "veraenderung": 0.4,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "euVeraenderung": 0,
+    "euUrteil": "unverändert"
+   },
+   "rueckblick": null,
+   "zaehltNicht": false,
+   "laender": [
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 18.02,
+     "rank": 1,
+     "rankMid": 1,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 18.02,
+     "wertVorher": 12.83,
+     "rankStart": 12,
+     "rankStartMid": 13
+    },
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": 16.59,
+     "rank": 2,
+     "rankMid": 2,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 16.59,
+     "wertVorher": 16.74,
+     "rankStart": 2,
+     "rankStartMid": 2
+    },
+    {
+     "code": "DK",
+     "name": "Dänemark",
+     "value": 16.45,
+     "rank": 3,
+     "rankMid": 3,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 16.45,
+     "wertVorher": 17.95,
+     "rankStart": 1,
+     "rankStartMid": 1
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 15.96,
+     "rank": 4,
+     "rankMid": 4,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 15.96,
+     "wertVorher": 16.02,
+     "rankStart": 3,
+     "rankStartMid": 3
+    },
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 15.39,
+     "rank": 5,
+     "rankMid": 5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 15.39,
+     "wertVorher": 15.86,
+     "rankStart": 4,
+     "rankStartMid": 4
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 14.88,
+     "rank": 6,
+     "rankMid": 6,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 14.88,
+     "wertVorher": 14.52,
+     "rankStart": 6,
+     "rankStartMid": 6
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": 14.1,
+     "rank": 7,
+     "rankMid": 7,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 14.1,
+     "wertVorher": 14.8,
+     "rankStart": 5,
+     "rankStartMid": 5
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 13.69,
+     "rank": 8,
+     "rankMid": 8.5,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 13.69,
+     "wertVorher": 13.05,
+     "rankStart": 11,
+     "rankStartMid": 11
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": 13.66,
+     "rank": 8,
+     "rankMid": 8.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 13.66,
+     "wertVorher": 13.74,
+     "rankStart": 7,
+     "rankStartMid": 7
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 13.35,
+     "rank": 10,
+     "rankMid": 10,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 13.35,
+     "wertVorher": 13.34,
+     "rankStart": 8,
+     "rankStartMid": 8
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 13.08,
+     "rank": 11,
+     "rankMid": 11.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 13.08,
+     "wertVorher": 12.79,
+     "rankStart": 12,
+     "rankStartMid": 13
+    },
+    {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": 13.15,
+     "rank": 11,
+     "rankMid": 11.5,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 13.15,
+     "wertVorher": 10.96,
+     "rankStart": 22,
+     "rankStartMid": 22
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 13.04,
+     "rank": 13,
+     "rankMid": 13,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 13.04,
+     "wertVorher": 13.1,
+     "rankStart": 9,
+     "rankStartMid": 9.5
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 12.8,
+     "rank": 14,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 12.8,
+     "wertVorher": 12.8,
+     "rankStart": 12,
+     "rankStartMid": 13
+    },
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": 12.63,
+     "rank": 15,
+     "rankMid": 15.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 12.63,
+     "wertVorher": 13.11,
+     "rankStart": 9,
+     "rankStartMid": 9.5
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 12.6,
+     "rank": 15,
+     "rankMid": 15.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 12.6,
+     "wertVorher": 12.25,
+     "rankStart": 17,
+     "rankStartMid": 17
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": 12.54,
+     "rank": 17,
+     "rankMid": 17,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 12.54,
+     "wertVorher": 12.63,
+     "rankStart": 15,
+     "rankStartMid": 15.5
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 11.78,
+     "rank": 18,
+     "rankMid": 18,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 11.78,
+     "wertVorher": 11.33,
+     "rankStart": 20,
+     "rankStartMid": 20
+    },
+    {
+     "code": "SK",
+     "name": "Slowakei",
+     "value": 11.47,
+     "rank": 19,
+     "rankMid": 19,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 11.47,
+     "wertVorher": 12.61,
+     "rankStart": 15,
+     "rankStartMid": 15.5
+    },
+    {
+     "code": "MT",
+     "name": "Malta",
+     "value": 11.3,
+     "rank": 20,
+     "rankMid": 20,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 11.3,
+     "wertVorher": 11.66,
+     "rankStart": 18,
+     "rankStartMid": 18
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 11.01,
+     "rank": 21,
+     "rankMid": 21,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 11.01,
+     "wertVorher": 11.38,
+     "rankStart": 19,
+     "rankStartMid": 19
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 10.66,
+     "rank": 22,
+     "rankMid": 22,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 10.66,
+     "wertVorher": 11.06,
+     "rankStart": 21,
+     "rankStartMid": 21
+    },
+    {
+     "code": "PL",
+     "name": "Polen",
+     "value": 8.96,
+     "rank": 23,
+     "rankMid": 23,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 8.96,
+     "wertVorher": 9.19,
+     "rankStart": 23,
+     "rankStartMid": 23
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 8.67,
+     "rank": 24,
+     "rankMid": 24,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 8.67,
+     "wertVorher": 8.81,
+     "rankStart": 24,
+     "rankStartMid": 24
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 7.88,
+     "rank": 25,
+     "rankMid": 25,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 7.88,
+     "wertVorher": 8.56,
+     "rankStart": 25,
+     "rankStartMid": 25
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 7.11,
+     "rank": 26,
+     "rankMid": 26,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 7.11,
+     "wertVorher": 5.26,
+     "rankStart": 26,
+     "rankStartMid": 26
+    }
+   ],
+   "schweiz": {
+    "wert": 19.25,
+    "periode": "2023"
+   },
+   "verlauf": [
+    {
+     "t": "2016",
+     "at": 14.8,
+     "eu": 12.55
+    },
+    {
+     "t": "2017",
+     "at": 15.05,
+     "eu": 12.73
+    },
+    {
+     "t": "2018",
+     "at": 15.4,
+     "eu": 12.95
+    },
+    {
+     "t": "2019",
+     "at": 16.06,
+     "eu": 13.87
+    },
+    {
+     "t": "2020",
+     "at": 15.67,
+     "eu": 13.39
+    },
+    {
+     "t": "2021",
+     "at": 15.78,
+     "eu": 12.92
+    },
+    {
+     "t": "2022",
+     "at": 15.44,
+     "eu": 13.15
+    },
+    {
+     "t": "2023",
+     "at": 15.07,
+     "eu": 13.15
+    },
+    {
+     "t": "2024",
+     "at": 14.52,
+     "eu": 12.82
+    },
+    {
+     "t": "2025",
+     "at": 14.88,
+     "eu": 12.82
+    }
+   ],
+   "geaendert": "2026-12-09",
+   "erklaerung": "Wie viel Prozent der Wirtschaftsleistung die Unternehmen in Maschinen, Gebäude und Ausrüstung investieren. Mehr Investitionen können künftiges Wachstum stärken, die Quote hängt aber stark von der Branchenstruktur ab.",
+   "gruppe": "Wirtschaft und Arbeit"
+  },
+  {
+   "id": "egovernment",
+   "name": "Behördenwege im Internet",
+   "pfeilModus": "wert",
+   "typ": "hoch",
+   "dez": 0,
+   "suffix": " %",
+   "diffEinheit": "%",
+   "hinweis": "Grundlage ist eine Befragung. Gezählt wird, wer Behörden-Websites oder -Apps genutzt hat, etwa für Informationen, Formulare oder Anträge. Die Zahl sagt nichts über die Qualität der Angebote.",
+   "umfrage": null,
+   "umstritten": false,
+   "trendNeutral": false,
+   "schwelle": 2,
+   "schwelleArt": "fest",
+   "datensatz": "isoc_ciegi_ac",
+   "datensaetze": [
+    "isoc_ciegi_ac"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
+   "zusatz": null,
+   "takt": "jahr",
+   "einheit": "% der 16- bis 74-Jährigen, die in den letzten zwölf Monaten Behörden im Internet genutzt haben",
+   "rangText": "Rang 1 = höchster Anteil",
+   "periode": "2021",
+   "vorherPeriode": "2020",
+   "anzahlLaender": 27,
+   "alter": 60,
+   "warnung": "Der letzte verfügbare Wert ist 60 Monate alt. Möglicherweise hat Eurostat den Datensatz umgestellt.",
+   "oesterreich": {
+    "wert": 72.97,
+    "rang": 10,
+    "rangMid": 10.5,
+    "wertVorher": 72.04,
+    "rangVorher": 7,
+    "schnitt": 73,
+    "schnittVorher": 72,
+    "veraenderung": 1,
+    "richtung": "stabil",
+    "urteil": "unverändert"
+   },
+   "eu": 58.5,
+   "euMittelwert": false,
+   "beste": {
+    "code": "DK",
+    "name": "Dänemark",
+    "value": 92.25,
+    "rank": 1,
+    "rankMid": 1,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 92.25,
+    "wertVorher": 90.69
+   },
+   "schlechteste": {
+    "code": "RO",
+    "name": "Rumänien",
+    "value": 14.65,
+    "rank": 27,
+    "rankMid": 27,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 14.65,
+    "wertVorher": 13.43
+   },
+   "rangVerlauf": [
+    {
+     "t": "2014",
+     "rang": 7,
+     "n": 27
+    },
+    {
+     "t": "2015",
+     "rang": 8,
+     "n": 27
+    },
+    {
+     "t": "2016",
+     "rang": 9,
+     "n": 27
+    },
+    {
+     "t": "2017",
+     "rang": 9,
+     "n": 27
+    },
+    {
+     "t": "2018",
+     "rang": 7,
+     "n": 27
+    },
+    {
+     "t": "2019",
+     "rang": 7,
+     "n": 27
+    },
+    {
+     "t": "2020",
+     "rang": 7,
+     "n": 26
+    },
+    {
+     "t": "2021",
+     "rang": 10,
+     "n": 27
+    }
+   ],
+   "rangVergleich": [],
+   "seitStart": null,
+   "rueckblick": null,
+   "zaehltNicht": false,
+   "laender": [
+    {
+     "code": "DK",
+     "name": "Dänemark",
+     "value": 92.25,
+     "rank": 1,
+     "rankMid": 1,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 92.25,
+     "wertVorher": 90.69
+    },
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 91.2,
+     "rank": 2,
+     "rankMid": 2.5,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 91.2,
+     "wertVorher": 61.58
+    },
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": 90.63,
+     "rank": 2,
+     "rankMid": 2.5,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 90.63,
+     "wertVorher": 85.7
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 89.39,
+     "rank": 4,
+     "rankMid": 4,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 89.39,
+     "wertVorher": 88.23
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 87.27,
+     "rank": 5,
+     "rankMid": 5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 87.27,
+     "wertVorher": 86.13
+    },
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": 81.93,
+     "rank": 6,
+     "rankMid": 6,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 81.93,
+     "wertVorher": 80.29
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": 80.66,
+     "rank": 7,
+     "rankMid": 7,
+     "urteil": null
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 78.2,
+     "rank": 8,
+     "rankMid": 8,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 78.2,
+     "wertVorher": 62.9
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 77.43,
+     "rank": 9,
+     "rankMid": 9,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 77.43,
+     "wertVorher": 76.29
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 72.97,
+     "rank": 10,
+     "rankMid": 10.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 72.97,
+     "wertVorher": 72.04
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": 72.61,
+     "rank": 10,
+     "rankMid": 10.5,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 72.61,
+     "wertVorher": 60.33
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 69.62,
+     "rank": 12,
+     "rankMid": 12,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 69.62,
+     "wertVorher": 60.9
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 69.1,
+     "rank": 13,
+     "rankMid": 13.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 69.1,
+     "wertVorher": 67.16
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 68.71,
+     "rank": 13,
+     "rankMid": 13.5,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 68.71,
+     "wertVorher": 62.94
+    },
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 68.24,
+     "rank": 15,
+     "rankMid": 15,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 68.24,
+     "wertVorher": 56.75
+    },
+    {
+     "code": "MT",
+     "name": "Malta",
+     "value": 63.38,
+     "rank": 16,
+     "rankMid": 16,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 63.38,
+     "wertVorher": 55.26
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 61.62,
+     "rank": 17,
+     "rankMid": 17,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 61.62,
+     "wertVorher": 57.72
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 57.25,
+     "rank": 18,
+     "rankMid": 18,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 57.25,
+     "wertVorher": 53.34
+    },
+    {
+     "code": "SK",
+     "name": "Slowakei",
+     "value": 55.95,
+     "rank": 19,
+     "rankMid": 19,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 55.95,
+     "wertVorher": 61.84
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 55,
+     "rank": 20,
+     "rankMid": 20,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 55,
+     "wertVorher": 52.93
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 50.3,
+     "rank": 21,
+     "rankMid": 21,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 50.3,
+     "wertVorher": 65.87
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": 48.85,
+     "rank": 22,
+     "rankMid": 22,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 48.85,
+     "wertVorher": 45.2
+    },
+    {
+     "code": "PL",
+     "name": "Polen",
+     "value": 47.5,
+     "rank": 23,
+     "rankMid": 23,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 47.5,
+     "wertVorher": 41.95
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 45.05,
+     "rank": 24,
+     "rankMid": 24,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 45.05,
+     "wertVorher": 41.31
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 33.91,
+     "rank": 25,
+     "rankMid": 25,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 33.91,
+     "wertVorher": 29.38
+    },
+    {
+     "code": "BG",
+     "name": "Bulgarien",
+     "value": 26.6,
+     "rank": 26,
+     "rankMid": 26,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 26.6,
+     "wertVorher": 26.94
+    },
+    {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": 14.65,
+     "rank": 27,
+     "rankMid": 27,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 14.65,
+     "wertVorher": 13.43
+    }
+   ],
+   "schweiz": {
+    "wert": 83.17,
+    "periode": "2021"
+   },
+   "verlauf": [
+    {
+     "t": "2014",
+     "at": 58.63,
+     "eu": 46.03
+    },
+    {
+     "t": "2015",
+     "at": 56.75,
+     "eu": 45.84
+    },
+    {
+     "t": "2016",
+     "at": 59.98,
+     "eu": 47.63
+    },
+    {
+     "t": "2017",
+     "at": 61.98,
+     "eu": 48.76
+    },
+    {
+     "t": "2018",
+     "at": 66.12,
+     "eu": 51.31
+    },
+    {
+     "t": "2019",
+     "at": 69.74,
+     "eu": 53.42
+    },
+    {
+     "t": "2020",
+     "at": 72.04,
+     "eu": 57.21
+    },
+    {
+     "t": "2021",
+     "at": 72.97,
+     "eu": 58.5
+    }
+   ],
+   "geaendert": "2026-12-09",
+   "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2021).",
+   "erklaerung": "Wie viele von 100 Menschen zwischen 16 und 74 Jahren in den letzten zwölf Monaten Behörden im Internet genutzt haben, etwa für Informationen, Formulare oder Anträge. Befragung, sagt nichts über die Qualität der Angebote.",
+   "gruppe": "Infrastruktur"
+  },
+  {
+   "id": "gesundheitsausgaben",
+   "name": "Gesundheitsausgaben je Einwohner",
+   "pfeilModus": "wert",
+   "typ": "neutral",
+   "dez": 0,
+   "suffix": "",
+   "diffEinheit": "Kaufkrafteinheiten",
+   "hinweis": "Gezählt werden öffentliche und private Ausgaben für Gesundheit je Einwohner, bereinigt um Preisunterschiede. Hohe Ausgaben können gute Versorgung heißen, aber auch hohe Kosten, deshalb steht die Kennzahl ohne Wertung.",
+   "umfrage": null,
+   "umstritten": false,
+   "trendNeutral": true,
+   "schwelle": 50,
+   "schwelleArt": "fest",
+   "datensatz": "hlth_sha11_hf",
+   "datensaetze": [
+    "hlth_sha11_hf"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
+   "zusatz": null,
+   "takt": "jahr",
+   "einheit": "Gesundheitsausgaben je Einwohner in Kaufkraftstandards",
+   "rangText": "Rang 1 = höchste Ausgaben je Einwohner",
+   "periode": "2024",
+   "vorherPeriode": "2023",
+   "anzahlLaender": 27,
+   "alter": 24,
+   "warnung": null,
+   "oesterreich": {
+    "wert": 5347.51,
+    "rang": 2,
+    "rangMid": 2,
+    "wertVorher": 4989.61,
+    "rangVorher": 2,
+    "schnitt": 5348,
+    "schnittVorher": 4990,
+    "veraenderung": 358,
+    "richtung": "steigend",
+    "urteil": "höher"
+   },
+   "eu": 4074.88,
+   "euMittelwert": false,
+   "beste": {
+    "code": "DE",
+    "name": "Deutschland",
+    "value": 5790.77,
+    "rank": 1,
+    "rankMid": 1,
+    "richtung": "steigend",
+    "urteil": "höher",
+    "wertJetzt": 5790.77,
+    "wertVorher": 5380.74
+   },
+   "schlechteste": {
+    "code": "RO",
+    "name": "Rumänien",
+    "value": 1968.69,
+    "rank": 27,
+    "rankMid": 27,
+    "richtung": "steigend",
+    "urteil": "höher",
+    "wertJetzt": 1968.69,
+    "wertVorher": 1738.21
+   },
+   "rangVerlauf": [
+    {
+     "t": "2015",
+     "rang": 3,
+     "n": 27
+    },
+    {
+     "t": "2016",
+     "rang": 2,
+     "n": 27
+    },
+    {
+     "t": "2017",
+     "rang": 2,
+     "n": 27
+    },
+    {
+     "t": "2018",
+     "rang": 2,
+     "n": 27
+    },
+    {
+     "t": "2019",
+     "rang": 2,
+     "n": 27
+    },
+    {
+     "t": "2020",
+     "rang": 3,
+     "n": 27
+    },
+    {
+     "t": "2021",
+     "rang": 2,
+     "n": 27
+    },
+    {
+     "t": "2022",
+     "rang": 2,
+     "n": 27
+    },
+    {
+     "t": "2023",
+     "rang": 2,
+     "n": 27
+    },
+    {
+     "t": "2024",
+     "rang": 2,
+     "n": 27
+    }
+   ],
+   "rangVergleich": [],
+   "seitStart": null,
+   "rueckblick": null,
+   "zaehltNicht": false,
+   "laender": [
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 5790.77,
+     "rank": 1,
+     "rankMid": 1,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 5790.77,
+     "wertVorher": 5380.74
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 5347.51,
+     "rank": 2,
+     "rankMid": 2,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 5347.51,
+     "wertVorher": 4989.61
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 5253.83,
+     "rank": 3,
+     "rankMid": 3,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 5253.83,
+     "wertVorher": 4913.02
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 4944.38,
+     "rank": 4,
+     "rankMid": 4,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 4944.38,
+     "wertVorher": 4662.95
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 4891.55,
+     "rank": 5,
+     "rankMid": 5,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 4891.55,
+     "wertVorher": 4635.41
+    },
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": 4776.56,
+     "rank": 6,
+     "rankMid": 6,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 4776.56,
+     "wertVorher": 4613.83
+    },
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 4773.28,
+     "rank": 7,
+     "rankMid": 7,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 4773.28,
+     "wertVorher": 4420.24
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": 4490.89,
+     "rank": 8,
+     "rankMid": 8,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 4490.89,
+     "wertVorher": 4318.63
+    },
+    {
+     "code": "DK",
+     "name": "Dänemark",
+     "value": 4471.49,
+     "rank": 9,
+     "rankMid": 9,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 4471.49,
+     "wertVorher": 4265.19
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 4079.12,
+     "rank": 10,
+     "rankMid": 10,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 4079.12,
+     "wertVorher": 3952.6
+    },
+    {
+     "code": "MT",
+     "name": "Malta",
+     "value": 3726.07,
+     "rank": 11,
+     "rankMid": 11,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 3726.07,
+     "wertVorher": 3593.37
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 3318.68,
+     "rank": 12,
+     "rankMid": 12,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 3318.68,
+     "wertVorher": 3164.64
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 3250.96,
+     "rank": 13,
+     "rankMid": 13,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 3250.96,
+     "wertVorher": 3135.22
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": 3247.42,
+     "rank": 14,
+     "rankMid": 14,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 3247.42,
+     "wertVorher": 3016.91
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 3224.83,
+     "rank": 15,
+     "rankMid": 15,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 3224.83,
+     "wertVorher": 3082.39
+    },
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 3142.66,
+     "rank": 16,
+     "rankMid": 16,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 3142.66,
+     "wertVorher": 2965.76
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 3041.73,
+     "rank": 17,
+     "rankMid": 17,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 3041.73,
+     "wertVorher": 2792.88
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 2655.33,
+     "rank": 18,
+     "rankMid": 18,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 2655.33,
+     "wertVorher": 2382.07
+    },
+    {
+     "code": "PL",
+     "name": "Polen",
+     "value": 2614.85,
+     "rank": 19,
+     "rankMid": 19,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 2614.85,
+     "wertVorher": 2236.98
+    },
+    {
+     "code": "BG",
+     "name": "Bulgarien",
+     "value": 2408.34,
+     "rank": 20,
+     "rankMid": 20,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 2408.34,
+     "wertVorher": 2073.77
+    },
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": 2374.73,
+     "rank": 21,
+     "rankMid": 21,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 2374.73,
+     "wertVorher": 2150.6
+    },
+    {
+     "code": "SK",
+     "name": "Slowakei",
+     "value": 2370.3,
+     "rank": 22,
+     "rankMid": 22,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 2370.3,
+     "wertVorher": 2100.04
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 2290.62,
+     "rank": 23,
+     "rankMid": 23,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 2290.62,
+     "wertVorher": 2186.83
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 2274.04,
+     "rank": 24,
+     "rankMid": 24,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 2274.04,
+     "wertVorher": 1956.83
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 2265.56,
+     "rank": 25,
+     "rankMid": 25,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 2265.56,
+     "wertVorher": 1988.95
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": 2018.32,
+     "rank": 26,
+     "rankMid": 26,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 2018.32,
+     "wertVorher": 1905.77
+    },
+    {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": 1968.69,
+     "rank": 27,
+     "rankMid": 27,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 1968.69,
+     "wertVorher": 1738.21
+    }
+   ],
+   "schweiz": {
+    "wert": 6231.95,
+    "periode": "2024"
+   },
+   "verlauf": [
+    {
+     "t": "2015",
+     "at": 3650.33,
+     "eu": 2737.65
+    },
+    {
+     "t": "2016",
+     "at": 3717.04,
+     "eu": 2808.55
+    },
+    {
+     "t": "2017",
+     "at": 3790.13,
+     "eu": 2904.76
+    },
+    {
+     "t": "2018",
+     "at": 3891.3,
+     "eu": 2995.38
+    },
+    {
+     "t": "2019",
+     "at": 4004.98,
+     "eu": 3112.15
+    },
+    {
+     "t": "2020",
+     "at": 4095.05,
+     "eu": 3273.49
+    },
+    {
+     "t": "2021",
+     "at": 4788.91,
+     "eu": 3578.9
+    },
+    {
+     "t": "2022",
+     "at": 4877.08,
+     "eu": 3711.34
+    },
+    {
+     "t": "2023",
+     "at": 4989.61,
+     "eu": 3826.38
+    },
+    {
+     "t": "2024",
+     "at": 5347.51,
+     "eu": 4074.88
+    }
+   ],
+   "geaendert": "2026-12-09",
+   "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
+   "erklaerung": "Wie viel Geld je Einwohner für Gesundheit ausgegeben wird, öffentlich und privat, bereinigt um Preisunterschiede. Ohne Wertung, weil hohe Ausgaben sowohl gute Versorgung als auch hohe Kosten bedeuten können.",
+   "gruppe": "Bildung und Gesundheit"
+  },
+  {
    "id": "krankenhausbetten",
    "name": "Krankenhausbetten",
    "pfeilModus": "wert",
