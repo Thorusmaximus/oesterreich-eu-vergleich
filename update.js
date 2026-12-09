@@ -44,6 +44,7 @@ const TAKT = {
 // Themengruppen der Startseite (Reihenfolge = Reihenfolge auf der Seite)
 const GRUPPEN = ["Preise und Kosten", "Wirtschaft und Arbeit", "Staatsfinanzen", "Sicherheit", "Gesellschaft", "Pensionen und Alter", "Energie und Klima", "Infrastruktur", "Bildung und Gesundheit"]; // Reihenfolge: zuerst die Gruppen, deren Zahlen sich am häufigsten ändern (monatlich, quartalsweise, jährlich)
 const GRUPPE_VON = {
+  langzeitAL: 1, aerzte: 8, pflegekraefte: 8, krankenhausbetten: 8, ueberbelegung: 0, weiterbildung: 8, zinsen: 2, beschaeftigungsluecke: 4, energieintensitaet: 6,
   schulabbrecher: 8, sekundarabschluss: 8, hochschulabschluss: 8, ungedeckterBedarf: 8, vermeidbareSterblichkeit: 8, digitalkompetenz: 8, einkommensverhaeltnis: 4, recycling: 6, feinstaubTode: 6, produktivitaet: 1, exporte: 1, verfahrensdauer: 3, kinderbetreuung: 4, wartezeitVerzicht: 8, verguenstigtesWohnen: 0,
   wachstum: 1, "wachstum-pro-kopf": 1, "wachstum-privat": 1, arbeitslosigkeit: 1, beschaeftigung: 1, insolvenzen: 1, insolvenzenEU: 1, einkommen: 1, durchschnittseinkommen: 1, kaufkraft: 1,
   teilzeit: 1, industrie: 1, unternehmen: 1,
@@ -53,6 +54,15 @@ const GRUPPE_VON = {
   bevoelkerung: 4, geburtenrate: 4, treibhausgase: 6, erneuerbare: 6, terror: 3, betrug: 3, diebstahl: 3, computerdelikte: 3, korruption: 3, bestechung: 3, geldwaesche: 3, aktionaersquote: 1, nettovermoegen: 1, nettovermoegenMedian: 1, vermoegenAlter: 1, eigentumsquote: 0, kapitalmarkt: 1, armut: 4, ausgrenzung: 4, wohnkosten: 0, mieten: 0, jugendarbeitslosigkeit: 1, neet: 1, forschung: 1, ausgabenBildung: 2, ausgabenGesundheit: 2, ausgabenVerteidigung: 2, ausgabenSoziales: 2, genderPayGap: 4, energieabhaengigkeit: 6, nettozuwanderung: 4, asyl: 4, asylOffen: 4, lebenszufriedenheit: 4, kapitalNichtBoerse: 1, kapitalGesamt: 1, religion: 4, durchschnittsalter: 5, lebenserwartung: 5, gesundeJahre: 5, abhaengigkeit: 5, pensionsantrittsalter: 5, marsh: 5, erwerbsdauer: 5, pensionsausgaben: 5, ersatzquote: 5, altersarmut: 5, beschaeftigung5564: 5, sicherheitsgefuehl: 3, toetung: 3, koerperverletzung: 3, sexualdelikte: 3, raub: 3, einbruch: 3, gefaengnis: 3, verurteilungen: 3 };
 // Kurze Erklärung je Kennzahl (wird auf der Detailseite gezeigt)
 const ERKLAERUNG = {
+  langzeitAL: "Wie viele von 100 Erwerbspersonen seit mindestens zwölf Monaten arbeitslos sind. Eine hohe Langzeitarbeitslosigkeit ist für die Betroffenen besonders belastend, weil der Wiedereinstieg mit der Dauer schwerer wird.",
+  aerzte: "Wie viele praktizierende Ärztinnen und Ärzte es je 100.000 Einwohner gibt. Die Zahl sagt etwas über das Angebot, nicht über die Qualität der Versorgung oder die Wartezeiten.",
+  pflegekraefte: "Wie viele praktizierende Pflegefachkräfte es je 100.000 Einwohner gibt. Die Länder zählen unterschiedlich, zum Beispiel nur Spitalspersonal oder auch Pflege außerhalb des Spitals, deshalb ist der Vergleich nur grob.",
+  krankenhausbetten: "Wie viele Betten die Krankenhäuser je 100.000 Einwohner haben. Viele Betten können gute Versorgung heißen, aber auch hohe Kosten und viele Spitalsaufenthalte, deshalb steht die Kennzahl ohne Wertung.",
+  ueberbelegung: "Wie viele von 100 Menschen in einer überbelegten Wohnung leben, also in einer Wohnung mit zu wenigen Räumen für die Haushaltsmitglieder. Die Zahl zeigt, wie knapp Wohnraum für den Einzelnen ist.",
+  weiterbildung: "Wie viele von 100 Menschen zwischen 25 und 64 Jahren in den letzten vier Wochen an einer Aus- oder Weiterbildung teilgenommen haben. Dazu zählen auch kurze Kurse und Weiterbildung im Betrieb.",
+  zinsen: "Welche Zinsen ein Staat am Markt für zehnjährige Anleihen zahlen muss. Höhere Zinsen heißen, dass Geldgeber mehr Risiko sehen, und sie verteuern neue Schulden.",
+  beschaeftigungsluecke: "Um wie viele Prozentpunkte die Beschäftigungsquote der Männer (20 bis 64 Jahre) über der der Frauen liegt. Hinter der Lücke stehen viele Gründe, zum Beispiel Kinderbetreuung, Teilzeit und persönliche Entscheidungen, deshalb steht sie ohne Wertung.",
+  energieintensitaet: "Wie viel Energie eine Volkswirtschaft für einen Euro Wirtschaftsleistung braucht (kaufkraftbereinigt). Weniger ist effizienter. Länder mit viel Schwerindustrie haben es dabei strukturell schwerer.",
   kinderbetreuung: "Wie viele von 100 Kindern unter 3 Jahren mindestens 25 Stunden pro Woche in formaler Betreuung sind, etwa in Krippe, Kindergruppe oder bei Tageseltern. Ein höherer Wert ist besser, weil Eltern leichter arbeiten können und Kinder früh gefördert werden. Befragung (EU-SILC).",
   wartezeitVerzicht: "Wie viele von 100 Menschen ab 16 Jahren in den letzten zwölf Monaten auf nötige ärztliche Untersuchungen verzichtet haben, weil die Wartezeit zu lang war. Ein niedriger Wert ist besser. Die Zahl ist ein Teil von „Verzicht auf Arztbesuch“, im Durchschnittsranking zählen beide zusammen als eine Kennzahl. Befragung (EU-SILC).",
   verguenstigtesWohnen: "Wie viele von 100 Menschen zur Miete wohnen, aber nur einen reduzierten Preis zahlen oder mietfrei wohnen. Dazu zählen unter anderem Gemeinde- und geförderte Wohnungen, aber auch mietfreies Wohnen bei Verwandten. Ohne Wertung, weil es nur eine Näherung für „geförderte Wohnungen“ ist.",
@@ -585,6 +595,60 @@ const INDICATORS = [
     einheit: "Anteil der Personen ab 16 Jahren, die auf nötige ärztliche Untersuchungen verzichteten, weil die Wartezeit zu lang war",
     rangText: "Rang 1 = geringster Anteil", ausblenden2025: false, typ: "niedrig", schwelle: 0.3, schwelleFix: true,
     hinweis: "Die Zahl ist ein Teil von „Verzicht auf Arztbesuch“ (Hauptgrund Wartezeit). Beide zählen im Durchschnittsranking zusammen als eine Kennzahl. Grundlage ist eine Befragung (EU-SILC), die Angaben beruhen auf der Selbsteinschätzung. Die Werte sind klein, kleine Unterschiede sind daher kaum aussagekräftig.", mock: { base: 0.5, step: 0.1 } }
+  ,{ id: "langzeitAL", name: "Langzeitarbeitslosigkeit", takt: "jahr", dataset: "une_ltu_a",
+    filter: "indic_em=LTU&age=Y15-74&sex=T&unit=PC_ACT", // seit mindestens 12 Monaten arbeitslos, in % der Erwerbspersonen
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 22,
+    einheit: "% der Erwerbspersonen (15 bis 74 Jahre), die seit mindestens 12 Monaten arbeitslos sind", rangText: "Rang 1 = niedrigster Anteil",
+    typ: "niedrig", schwelle: 0.3, schwelleFix: true, ausblenden2025: false,
+    hinweis: "Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und unterscheiden sich von den Zahlen des AMS. Langzeitarbeitslos ist, wer seit mindestens zwölf Monaten arbeitslos ist.", mock: { base: 1.5, step: 0.2 } }
+  ,{ id: "aerzte", name: "Ärztinnen und Ärzte", takt: "jahr", dataset: "hlth_rs_prs2",
+    filter: "unit=P_HTHAB&wstatus=PRACT&med_spec=PHYS", // praktizierende Ärzte je 100.000 Einwohner
+    maxAlter: 30, dez: 0, suffix: "", diffEinheit: "je 100.000 Einwohner", minLaender: 18,
+    einheit: "Praktizierende Ärztinnen und Ärzte je 100.000 Einwohner", rangText: "Rang 1 = meiste Ärzte je Einwohner",
+    typ: "hoch", ausblenden2025: false,
+    hinweis: "Gezählt werden praktizierende Ärztinnen und Ärzte. Die Zahl sagt nichts über Wartezeiten oder die Qualität der Versorgung. In Ländern mit vielen Wahlärzten oder Teilzeitstellen kann die tatsächliche Behandlungskapazität kleiner sein, als die Zahl vermuten lässt.", mock: { base: 400, step: 10 } }
+  ,{ id: "pflegekraefte", name: "Pflegekräfte", takt: "jahr", dataset: "hlth_rs_prs2",
+    filter: "unit=P_HTHAB&wstatus=PRACT&med_spec=NRS", // praktizierende Pflegefachkräfte je 100.000 Einwohner
+    maxAlter: 30, dez: 0, suffix: "", diffEinheit: "je 100.000 Einwohner", minLaender: 15,
+    einheit: "Praktizierende Pflegefachkräfte je 100.000 Einwohner", rangText: "Rang 1 = meiste Pflegekräfte je Einwohner",
+    typ: "neutral", ausblenden2025: false,
+    hinweis: "Die Länder melden unterschiedliche Gruppen (zum Beispiel nur Spitalspersonal oder auch Pflege in Heimen und zu Hause). Der Vergleich ist deshalb nur grob, die Kennzahl steht ohne Wertung. Sie zeigt nicht, wie hoch der Pflegebedarf ist.", mock: { base: 800, step: 40 } }
+  ,{ id: "krankenhausbetten", name: "Krankenhausbetten", takt: "jahr", dataset: "hlth_rs_bds1",
+    filter: "unit=P_HTHAB&facility=HBEDT&hlthcare=TOTAL", // Krankenhausbetten je 100.000 Einwohner
+    maxAlter: 30, dez: 0, suffix: "", diffEinheit: "je 100.000 Einwohner", minLaender: 20,
+    einheit: "Krankenhausbetten je 100.000 Einwohner", rangText: "Rang 1 = meiste Betten je Einwohner",
+    typ: "neutral", ausblenden2025: false,
+    hinweis: "Viele Betten können für guten Zugang zur Versorgung stehen, aber auch für viele und teure Spitalsaufenthalte. Deshalb steht die Kennzahl ohne Wertung.", mock: { base: 500, step: 20 } }
+  ,{ id: "ueberbelegung", name: "Überbelegte Wohnungen", takt: "jahr", dataset: "ilc_lvho05a",
+    filter: "unit=PC&rskpovth=TOTAL&age=TOTAL&sex=T", // Anteil der Bevölkerung in überbelegten Wohnungen
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
+    einheit: "% der Bevölkerung, die in einer überbelegten Wohnung lebt", rangText: "Rang 1 = geringster Anteil",
+    typ: "niedrig", schwelle: 1, schwelleFix: true, ausblenden2025: false,
+    hinweis: "Eine Wohnung gilt als überbelegt, wenn sie nach einer EU-Formel zu wenige Räume für die Haushaltsmitglieder hat (nach Zahl, Alter und Geschlecht der Personen). Grundlage ist eine Befragung (EU-SILC).", mock: { base: 10, step: 1 } }
+  ,{ id: "weiterbildung", name: "Weiterbildung Erwachsener", takt: "jahr", dataset: "trng_lfse_01",
+    filter: "unit=PC&sex=T&age=Y25-64", // Teilnahme an Aus- und Weiterbildung in den letzten 4 Wochen
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 22,
+    einheit: "% der 25- bis 64-Jährigen, die in den letzten vier Wochen an Aus- oder Weiterbildung teilgenommen haben", rangText: "Rang 1 = höchster Anteil",
+    typ: "hoch", schwelle: 1, schwelleFix: true, ausblenden2025: false,
+    hinweis: "Grundlage ist die Arbeitskräfteerhebung (Stichprobe). Gezählt werden auch kurze Kurse und Weiterbildung im Betrieb. Die Zahl sagt nichts über Dauer oder Qualität.", mock: { base: 12, step: 1 } }
+  ,{ id: "zinsen", name: "Zinsen auf Staatsanleihen", takt: "monat", dataset: "irt_lt_mcby_m",
+    filter: "int_rt=MCBY", // Rendite zehnjähriger Staatsanleihen (Konvergenzkriterium)
+    maxAlter: 4, dez: 2, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 22,
+    einheit: "% Rendite zehnjähriger Staatsanleihen", rangText: "Rang 1 = niedrigste Zinsen",
+    typ: "niedrig", schwelle: 0.1, schwelleFix: true,
+    hinweis: "Die Zinsen zeigen, was der Staat am Markt für zehnjährige Kredite zahlen muss. Sie hängen auch von der Geldpolitik der Europäischen Zentralbank ab und gelten für alle Euro-Länder gemeinsam. Unterschiede zwischen Ländern zeigen, wie die Märkte das jeweilige Risiko einschätzen.", mock: { base: 3, step: 0.1 } }
+  ,{ id: "beschaeftigungsluecke", name: "Beschäftigungslücke Frauen und Männer", takt: "jahr", dataset: "tesem060",
+    filter: "indic_em=EMP_LFS&age=Y20-64&unit=PC_POP", // Differenz der Beschäftigungsquoten Männer minus Frauen in Prozentpunkten
+    maxAlter: 30, dez: 1, suffix: " Pp", diffEinheit: "Prozentpunkte", minLaender: 24,
+    einheit: "Prozentpunkte, um die die Beschäftigungsquote der Männer (20 bis 64 Jahre) über der der Frauen liegt", rangText: "Rang 1 = kleinste Lücke",
+    typ: "neutral", rangNiedrigZuerst: true, ausblenden2025: false,
+    hinweis: "Die Lücke hat viele Gründe, zum Beispiel Kinderbetreuung, Teilzeit und persönliche Entscheidungen. Deshalb steht sie ohne Wertung. Grundlage ist die Arbeitskräfteerhebung (Stichprobe).", mock: { base: 8, step: 1 } }
+  ,{ id: "energieintensitaet", name: "Energieintensität der Wirtschaft", takt: "jahr", dataset: "nrg_ind_ei",
+    filter: "nrg_bal=EI_GDP_PPS&unit=KGOE_TEUR_PPS", // Energieverbrauch je 1.000 Euro BIP, kaufkraftbereinigt
+    maxAlter: 30, dez: 0, suffix: "", diffEinheit: "kg Öläquivalent je 1.000 Euro", minLaender: 24,
+    einheit: "Kilogramm Öläquivalent je 1.000 Euro BIP (kaufkraftbereinigt)", rangText: "Rang 1 = geringster Energieeinsatz je Euro",
+    typ: "niedrig", ausblenden2025: false,
+    hinweis: "Ein niedriger Wert heißt, dass die Wirtschaft aus der eingesetzten Energie mehr Leistung herausholt. Länder mit viel Schwerindustrie haben dabei strukturelle Nachteile, auch ohne dass dort weniger sparsam gewirtschaftet wird.", mock: { base: 120, step: 5 } }
   ,{ id: "kinderbetreuung", name: "Kinderbetreuung unter 3 Jahren", takt: "jahr", dataset: "ilc_caindform25",
     filter: "unit=PC&yn_arope=TOTAL&duration=H_GE25&age=Y_LT3", // Kinder unter 3 Jahren mit mindestens 25 Stunden formaler Betreuung pro Woche
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
