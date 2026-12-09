@@ -54,7 +54,7 @@ const GRUPPE_VON = {
 // Kurze Erklärung je Kennzahl (wird auf der Detailseite gezeigt)
 const ERKLAERUNG = {
   kinderbetreuung: "Wie viele von 100 Kindern unter 3 Jahren mindestens 25 Stunden pro Woche in formaler Betreuung sind, etwa in Krippe, Kindergruppe oder bei Tageseltern. Ein höherer Wert ist besser, weil Eltern leichter arbeiten können und Kinder früh gefördert werden. Befragung (EU-SILC).",
-  wartezeitVerzicht: "Wie viele von 100 Menschen ab 16 Jahren in den letzten zwölf Monaten auf nötige ärztliche Untersuchungen verzichtet haben, weil die Wartezeit zu lang war. Ohne Wertung, weil die Zahl bereits Teil von „Verzicht auf Arztbesuch“ ist und sonst doppelt zählen würde. Befragung (EU-SILC).",
+  wartezeitVerzicht: "Wie viele von 100 Menschen ab 16 Jahren in den letzten zwölf Monaten auf nötige ärztliche Untersuchungen verzichtet haben, weil die Wartezeit zu lang war. Ein niedriger Wert ist besser. Die Zahl ist ein Teil von „Verzicht auf Arztbesuch“, im Durchschnittsranking zählen beide zusammen als eine Kennzahl. Befragung (EU-SILC).",
   verguenstigtesWohnen: "Wie viele von 100 Menschen zur Miete wohnen, aber nur einen reduzierten Preis zahlen oder mietfrei wohnen. Dazu zählen unter anderem Gemeinde- und geförderte Wohnungen, aber auch mietfreies Wohnen bei Verwandten. Ohne Wertung, weil es nur eine Näherung für „geförderte Wohnungen“ ist.",
   verfahrensdauer: "Wie viele Tage ein Zivil- oder Handelsstreit im Schnitt in erster Instanz bis zum Urteil braucht (Daten 2023, EU Justice Scoreboard). Kürzer ist besser, weil Betroffene schneller Rechtssicherheit haben. Zypern, Irland und die Niederlande melden keine Werte.",
   exporte: "Wie viel Euro an Waren und Dienstleistungen ein Land je 100 Euro Wirtschaftsleistung ins Ausland verkauft. Ohne Wertung, weil kleine Länder fast immer höhere Anteile haben und ein hoher Wert auch Abhängigkeit vom Ausland bedeuten kann.",
@@ -583,8 +583,8 @@ const INDICATORS = [
     filter: "unit=PC&quant_inc=TOTAL&reason=WLIST&age=Y_GE16&sex=T", // Verzicht auf nötige ärztliche Untersuchung, Hauptgrund Warteliste
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
     einheit: "Anteil der Personen ab 16 Jahren, die auf nötige ärztliche Untersuchungen verzichteten, weil die Wartezeit zu lang war",
-    rangText: "Rang 1 = geringster Anteil", ausblenden2025: false, typ: "neutral", rangNiedrigZuerst: true, schwelle: 0.3, schwelleFix: true,
-    hinweis: "Die Zahl ist ein Teil von „Verzicht auf Arztbesuch“ und wird deshalb nicht extra gewertet. Grundlage ist eine Befragung (EU-SILC), die Angaben beruhen auf der Selbsteinschätzung. Die Werte sind klein, kleine Unterschiede sind daher kaum aussagekräftig.", mock: { base: 0.5, step: 0.1 } }
+    rangText: "Rang 1 = geringster Anteil", ausblenden2025: false, typ: "niedrig", schwelle: 0.3, schwelleFix: true,
+    hinweis: "Die Zahl ist ein Teil von „Verzicht auf Arztbesuch“ (Hauptgrund Wartezeit). Beide zählen im Durchschnittsranking zusammen als eine Kennzahl. Grundlage ist eine Befragung (EU-SILC), die Angaben beruhen auf der Selbsteinschätzung. Die Werte sind klein, kleine Unterschiede sind daher kaum aussagekräftig.", mock: { base: 0.5, step: 0.1 } }
   ,{ id: "kinderbetreuung", name: "Kinderbetreuung unter 3 Jahren", takt: "jahr", dataset: "ilc_caindform25",
     filter: "unit=PC&yn_arope=TOTAL&duration=H_GE25&age=Y_LT3", // Kinder unter 3 Jahren mit mindestens 25 Stunden formaler Betreuung pro Woche
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,

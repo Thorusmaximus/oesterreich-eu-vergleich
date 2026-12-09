@@ -24,7 +24,7 @@
 </main>
 <script src="daten.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=5925f49b"></script>
+<script src="common.js?v=cda84482"></script>
 <script>
 var app = document.getElementById("app");
 if(!D){ app.innerHTML = '<p class="warn">Keine Daten gefunden.</p>'; }
@@ -50,6 +50,13 @@ else {
 
   h += '<div class="card"><h2>Die Zahlen oben auf der Startseite</h2>'
     + '<p>Die Zähler oben (besser, schlechter, unverändert, ohne Wertung) zählen Kennzahlen. <b>Jede Kennzahl zählt gleich viel.</b> Das ist eine Vereinfachung: Staatsschulden und Immobilienpreise wiegen dort genauso viel wie eine kleinere Kennzahl, und zusammengelegte Fenster (zum Beispiel Median- und Durchschnittseinkommen) zählen mit jeder Kennzahl einzeln. Die Zähler sind ein Einstieg und ersetzen keine Gesamtnote. Ein Klick darauf zeigt, welche Fenster dahinterstehen.</p></div>';
+
+  h += '<div class="card"><h2>Durchschnittsranking und Stärken/Schwächen</h2>'
+    + '<p>Das <b>Durchschnittsranking</b> der EU-Länder bildet für jedes Land den Mittelwert seiner Plätze über alle Kennzahlen mit Wertung. Bei Kennzahlen mit weniger als 27 Ländern wird der Platz auf eine Skala von 27 Ländern umgerechnet, damit sie vergleichbar bleiben. Ein Land kommt in die Liste, wenn es bei mindestens 60 % der gewerteten Kennzahlen (mindestens 10) einen Platz hat. Kennzahlen ohne Wertung zählen nicht mit.</p>'
+    + '<p><b>Jede Kennzahl zählt gleich viel.</b> Das ist eine Vereinfachung: Staatsschulden wiegen dort genauso viel wie eine kleinere Kennzahl, und die Auswahl der Kennzahlen bestimmt das Ergebnis mit. Eng verwandte Kennzahlen (zum Beispiel Benzin und Diesel, Verzicht auf Arztbesuch und Verzicht wegen Wartezeit) werden zu einer zusammengelegt, ihr Platz ist der Mittelwert, damit sie nicht doppelt zählen. Eine andere Gewichtung würde die Reihenfolge verändern.</p>'
+    + '<p><b>Stärken und Schwächen</b> sind die Kennzahlen mit Wertung, bei denen Österreich ganz vorne oder ganz hinten liegt: bei 21 bis 27 verglichenen Ländern die ersten oder letzten fünf, bei 16 bis 20 vier, bei weniger drei.</p>'
+    + '<p><b>Ältere Daten:</b> Alle Kennzahlen mit Wertung zählen mit ihrem jüngsten verfügbaren Stand, auch wenn der älter ist. Solche Werte tragen den Vermerk „Daten bis 2024“ (oder früher). Sie stammen aus der Zeit vor dem Regierungsantritt und sagen nichts über die derzeitige Regierung aus. In den Vergleich „seit dem Regierungswechsel“ fließen sie nicht ein, dort zählen nur Werte, bei denen es einen Stand bei Amtsantritt und einen späteren Stand gibt.</p>'
+    + '<p><b>Wie die Schwelle von 3 % zustande kommt:</b> Sie ist eine Festlegung dieser Seite, kein statistischer Test. Sie soll Schwankungen, die im Rauschen der Messung untergehen, von echten Veränderungen trennen. Weil sie sich auf den EU-Durchschnitt der jeweiligen Kennzahl bezieht, gilt für große und kleine Zahlen derselbe Maßstab. Mindestens gilt eine Einheit der letzten angezeigten Stelle. Bei Kennzahlen mit Werten um null oder mit sehr kleinen Unterschieden ist die Schwelle fest angegeben. Auf jeder Detailseite steht die verwendete Schwelle, zum Beispiel „0,19 (3 % des EU-Durchschnitts)“. Mit einer anderen Schwelle würden mehr oder weniger Kennzahlen als „besser“ oder „schlechter“ gelten, die Richtung bleibt gleich.</p></div>';
 
   h += '<div class="card"><h2>Datenstand und Amtsantritt</h2>'
     + '<p>Statistiken erscheinen mit Verzögerung. Bei manchen Kennzahlen liegt der jüngste Wert deshalb noch vor dem Amtsantritt. Diese tragen den Vermerk <span class="lage vor">vor Amtsantritt</span> und zeigen die Lage davor, nicht die Entwicklung seither. Liegt der Datenstand im Jahr des Amtsantritts (etwa das Gesamtjahr 2025), gibt es keinen Vermerk. Der Wert enthält dann aber auch Monate vor dem 3.3.2025.</p>'
