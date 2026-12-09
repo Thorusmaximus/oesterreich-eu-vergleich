@@ -593,3 +593,4 @@ tr.svsub td.svn a{color:inherit}
 .spanne .spz b{color:var(--ink);font-weight:600}
 .tile .spanne{margin-top:auto;padding-top:8px}
 .tile .spanne+.more{margin-top:6px}
+.mb{margin:6px 0}.mb ul{margin:4px 0 6px;padding-left:18px;font-size:.88rem}.mb li{margin:0 0 4px}
