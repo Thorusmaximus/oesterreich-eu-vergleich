@@ -44,7 +44,7 @@ const TAKT = {
 // Themengruppen der Startseite (Reihenfolge = Reihenfolge auf der Seite)
 const GRUPPEN = ["Preise und Kosten", "Wirtschaft und Arbeit", "Staatsfinanzen", "Sicherheit", "Gesellschaft", "Pensionen und Alter", "Energie und Klima", "Infrastruktur", "Bildung und Gesundheit"]; // Reihenfolge: zuerst die Gruppen, deren Zahlen sich am häufigsten ändern (monatlich, quartalsweise, jährlich)
 const GRUPPE_VON = {
-  langzeitAL: 1, verkehrstote: 7, leistungsbilanz: 1, unternehmensinvestitionen: 1, egovernment: 7, gesundheitsausgaben: 8, aerzte: 8, pflegekraefte: 8, krankenhausbetten: 8, ueberbelegung: 0, weiterbildung: 8, zinsen: 2, beschaeftigungsluecke: 4, energieintensitaet: 6,
+  langzeitAL: 1, pisaLesen: 8, pisaMathe: 8, pisaNaturwissenschaft: 8, korruptionswahrnehmung: 4, rechtsstaat: 4, regierungswirksamkeit: 4, mitsprache: 4, verkehrstote: 7, leistungsbilanz: 1, unternehmensinvestitionen: 1, egovernment: 7, gesundheitsausgaben: 8, aerzte: 8, pflegekraefte: 8, krankenhausbetten: 8, ueberbelegung: 0, weiterbildung: 8, zinsen: 2, beschaeftigungsluecke: 4, energieintensitaet: 6,
   schulabbrecher: 8, sekundarabschluss: 8, hochschulabschluss: 8, ungedeckterBedarf: 8, vermeidbareSterblichkeit: 8, digitalkompetenz: 8, einkommensverhaeltnis: 4, recycling: 6, feinstaubTode: 6, produktivitaet: 1, exporte: 1, verfahrensdauer: 3, kinderbetreuung: 4, wartezeitVerzicht: 8, verguenstigtesWohnen: 0,
   wachstum: 1, "wachstum-pro-kopf": 1, "wachstum-privat": 1, arbeitslosigkeit: 1, beschaeftigung: 1, insolvenzen: 1, insolvenzenEU: 1, einkommen: 1, durchschnittseinkommen: 1, kaufkraft: 1,
   teilzeit: 1, industrie: 1, unternehmen: 1,
@@ -54,6 +54,13 @@ const GRUPPE_VON = {
   bevoelkerung: 4, geburtenrate: 4, treibhausgase: 6, erneuerbare: 6, terror: 3, betrug: 3, diebstahl: 3, computerdelikte: 3, korruption: 3, bestechung: 3, geldwaesche: 3, aktionaersquote: 1, nettovermoegen: 1, nettovermoegenMedian: 1, vermoegenAlter: 1, eigentumsquote: 0, kapitalmarkt: 1, armut: 4, ausgrenzung: 4, wohnkosten: 0, mieten: 0, jugendarbeitslosigkeit: 1, neet: 1, forschung: 1, ausgabenBildung: 2, ausgabenGesundheit: 2, ausgabenVerteidigung: 2, ausgabenSoziales: 2, genderPayGap: 4, energieabhaengigkeit: 6, nettozuwanderung: 4, asyl: 4, asylOffen: 4, lebenszufriedenheit: 4, kapitalNichtBoerse: 1, kapitalGesamt: 1, religion: 4, durchschnittsalter: 5, lebenserwartung: 5, gesundeJahre: 5, abhaengigkeit: 5, pensionsantrittsalter: 5, marsh: 5, erwerbsdauer: 5, pensionsausgaben: 5, ersatzquote: 5, altersarmut: 5, beschaeftigung5564: 5, sicherheitsgefuehl: 3, toetung: 3, koerperverletzung: 3, sexualdelikte: 3, raub: 3, einbruch: 3, gefaengnis: 3, verurteilungen: 3 };
 // Kurze Erklärung je Kennzahl (wird auf der Detailseite gezeigt)
 const ERKLAERUNG = {
+  pisaLesen: "Wie viele von 100 15-Jährigen beim PISA-Test der OECD im Lesen unter der Mindestkompetenz (Stufe 2) bleiben. Weniger ist besser. Stichprobe alle drei Jahre, kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
+  pisaMathe: "Wie viele von 100 15-Jährigen beim PISA-Test der OECD in Mathematik unter der Mindestkompetenz (Stufe 2) bleiben. Weniger ist besser. Stichprobe alle drei Jahre, kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
+  pisaNaturwissenschaft: "Wie viele von 100 15-Jährigen beim PISA-Test der OECD in Naturwissenschaft unter der Mindestkompetenz (Stufe 2) bleiben. Weniger ist besser. Stichprobe alle drei Jahre, kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
+  korruptionswahrnehmung: "Wie sauber ein Land laut Transparency International wahrgenommen wird, auf einer Skala von 0 (sehr korrupt) bis 100 (sehr sauber). Der Index beruht auf Einschätzungen von Fachleuten und Führungskräften, nicht auf gezählten Fällen.",
+  rechtsstaat: "Wie stark Menschen und Fachleute Regeln, Verträgen, Polizei und Gerichten eines Landes vertrauen (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung aus vielen Umfragen.",
+  regierungswirksamkeit: "Wie gut Verwaltung, öffentliche Dienste und die Umsetzung von Politik laut Umfragen und Expertenbewertungen funktionieren (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung.",
+  mitsprache: "Wie stark Menschen laut Umfragen und Expertenbewertungen bei Wahlen mitbestimmen können und Meinungs-, Vereinigungs- und Medienfreiheit genießen (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung.",
   verkehrstote: "Wie viele Menschen je 100.000 Einwohner im Jahr bei Unfällen im Straßenverkehr ums Leben kommen (Tod innerhalb von 30 Tagen). Weniger ist besser. Die Zahl hängt auch von Verkehrsmenge und Straßennetz ab.",
   leistungsbilanz: "Der Saldo aus Waren, Dienstleistungen und Einkommen mit dem Ausland in Prozent der Wirtschaftsleistung. Plus heißt Überschuss, minus Defizit. Ohne Wertung, weil beides je nach Lage des Landes sinnvoll sein kann.",
   unternehmensinvestitionen: "Wie viel Prozent der Wirtschaftsleistung die Unternehmen in Maschinen, Gebäude und Ausrüstung investieren. Mehr Investitionen können künftiges Wachstum stärken, die Quote hängt aber stark von der Branchenstruktur ab.",
@@ -648,6 +655,34 @@ const INDICATORS = [
     einheit: "Gesundheitsausgaben je Einwohner in Kaufkraftstandards", rangText: "Rang 1 = höchste Ausgaben je Einwohner",
     typ: "neutral", schwelle: 50, schwelleFix: true, ausblenden2025: false,
     hinweis: "Gezählt werden öffentliche und private Ausgaben für Gesundheit je Einwohner, bereinigt um Preisunterschiede. Hohe Ausgaben können gute Versorgung heißen, aber auch hohe Kosten, deshalb steht die Kennzahl ohne Wertung.", mock: { base: 3500, step: 100 } }
+  ,{ id: "pisaLesen", name: "Schwache Leseleistung (PISA)", takt: "jahr", dataset: "educ_outc_pisa",
+    filter: "levels=LOW&field=READ&sex=T&unit=PC", alternativen: [ { dataset: "educ_outc_pisa", filter: "levels=LOW&field=READ&sex=T&unit=PC" } ], // Anteil der 15-Jährigen unter der Mindestkompetenz
+    umfrage: "Stichprobenwert aus dem PISA-Test der OECD, der alle drei Jahre an einer Auswahl von 15-Jährigen durchgeführt wird. Kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
+    maxAlter: 60, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
+    einheit: "% der 15-Jährigen mit schwachen Leistungen in Lesen (unter Kompetenzstufe 2, PISA)", rangText: "Rang 1 = geringster Anteil",
+    typ: "niedrig", schwelle: 1, schwelleFix: true, ausblenden2025: false,
+    hinweis: "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Lesen nicht erreichen. Die Daten kommen alle drei Jahre, der Trend zeigt den Vergleich mit der vorigen Erhebung.", mock: { base: 22, step: 1 } }
+  ,{ id: "pisaMathe", name: "Schwache Mathematikleistung (PISA)", takt: "jahr", dataset: "educ_outc_pisa",
+    filter: "levels=LOW&field=EF461&sex=T&unit=PC", alternativen: [ { dataset: "educ_outc_pisa", filter: "levels=LOW&field=EF461&sex=T&unit=PC" } ], // Anteil der 15-Jährigen unter der Mindestkompetenz
+    umfrage: "Stichprobenwert aus dem PISA-Test der OECD, der alle drei Jahre an einer Auswahl von 15-Jährigen durchgeführt wird. Kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
+    maxAlter: 60, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
+    einheit: "% der 15-Jährigen mit schwachen Leistungen in Mathematik (unter Kompetenzstufe 2, PISA)", rangText: "Rang 1 = geringster Anteil",
+    typ: "niedrig", schwelle: 1, schwelleFix: true, ausblenden2025: false,
+    hinweis: "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Mathematik nicht erreichen. Die Daten kommen alle drei Jahre, der Trend zeigt den Vergleich mit der vorigen Erhebung.", mock: { base: 23, step: 1 } }
+  ,{ id: "pisaNaturwissenschaft", name: "Schwache Leistung in Naturwissenschaft (PISA)", takt: "jahr", dataset: "educ_outc_pisa",
+    filter: "levels=LOW&field=SCI&sex=T&unit=PC", alternativen: [ { dataset: "educ_outc_pisa", filter: "levels=LOW&field=SCI&sex=T&unit=PC" } ], // Anteil der 15-Jährigen unter der Mindestkompetenz
+    umfrage: "Stichprobenwert aus dem PISA-Test der OECD, der alle drei Jahre an einer Auswahl von 15-Jährigen durchgeführt wird. Kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
+    maxAlter: 60, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
+    einheit: "% der 15-Jährigen mit schwachen Leistungen in Naturwissenschaft (unter Kompetenzstufe 2, PISA)", rangText: "Rang 1 = geringster Anteil",
+    typ: "niedrig", schwelle: 1, schwelleFix: true, ausblenden2025: false,
+    hinweis: "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Naturwissenschaft nicht erreichen. Die Daten kommen alle drei Jahre, der Trend zeigt den Vergleich mit der vorigen Erhebung.", mock: { base: 20, step: 1 } }
+  ,{ id: "korruptionswahrnehmung", name: "Korruptionswahrnehmung", takt: "jahr", dataset: "sdg_16_50",
+    filter: "unit=SC", alternativen: [ { dataset: "sdg_16_50", filter: "unit=SC" } ], // Korruptionswahrnehmungsindex von Transparency International
+    umfrage: "Der Index misst nicht Korruption selbst, sondern wie Fachleute und Führungskräfte sie einschätzen. Grundlage sind mehrere Befragungen und Expertenbewertungen.",
+    maxAlter: 30, dez: 0, suffix: " Punkte", diffEinheit: "Punkte", minLaender: 22,
+    einheit: "Korruptionswahrnehmungsindex von Transparency International (0 = sehr korrupt, 100 = sehr sauber)", rangText: "Rang 1 = geringste wahrgenommene Korruption",
+    typ: "hoch", schwelle: 1, schwelleFix: true, ausblenden2025: false,
+    hinweis: "Eurostat übernimmt die Werte von Transparency International. Der Wert beruht auf Einschätzungen, nicht auf gezählten Fällen. Die tatsächlich erfassten Korruptionsdelikte stehen bei „Korruption“ unter Sicherheit.", mock: { base: 70, step: 1 } }
   ,{ id: "krankenhausbetten", name: "Krankenhausbetten", takt: "jahr", dataset: "hlth_rs_bds1",
     filter: "unit=P_HTHAB&facility=HBEDT&hlthcare=TOTAL", // Krankenhausbetten je 100.000 Einwohner
     maxAlter: 30, dez: 0, suffix: "", diffEinheit: "je 100.000 Einwohner", minLaender: 20,
@@ -1426,6 +1461,36 @@ function berechneHand(id, ind) {
   r.kurzHinweis = ind.kurzHinweis || null; r.stand = raw.stand; r.quelle = d.quelle; r.quelleUrl = d.url; r.hinweisDaten = d.hinweis; r.schweiz = null; r.eu = null;
   return r;
 }
+
+// Weltbank, Worldwide Governance Indicators (Schätzwerte von etwa -2,5 bis +2,5, höher ist besser)
+const WGI_ISO = { AT:"AUT", BE:"BEL", BG:"BGR", CY:"CYP", CZ:"CZE", DE:"DEU", DK:"DNK", EE:"EST", EL:"GRC", ES:"ESP", FI:"FIN", FR:"FRA", HR:"HRV", HU:"HUN", IE:"IRL", IT:"ITA", LT:"LTU", LU:"LUX", LV:"LVA", MT:"MLT", NL:"NLD", PL:"POL", PT:"PRT", RO:"ROU", SE:"SWE", SI:"SVN", SK:"SVK" };
+const WGI_TEXT = "Der Index fasst viele Umfragen und Expertenbewertungen zu einer Schätzung zusammen (Weltbank, Worldwide Governance Indicators). Er misst Wahrnehmung, keine gezählten Fälle. Die Werte reichen ungefähr von -2,5 bis +2,5, höher ist besser. Kleine Unterschiede zwischen Ländern liegen innerhalb der Fehlerspanne.";
+const WGI_IND = {
+  rechtsstaat: { code: "RL", ind: { id: "rechtsstaat", name: "Rechtsstaatlichkeit", takt: "jahr", pfeilModus: "wert", dez: 2, suffix: " Punkte", diffEinheit: "Punkte",
+    einheit: "Weltbank-Index zur Rechtsstaatlichkeit (ca. -2,5 bis +2,5): Vertrauen in Regeln, Vertragsdurchsetzung, Polizei und Gerichte", rangText: "Rang 1 = höchster Wert",
+    hinweis: WGI_TEXT, typ: "hoch", schwelle: 0.05, schwelleFix: true, maxAlter: 30, minLaender: 22 } },
+  regierungswirksamkeit: { code: "GE", ind: { id: "regierungswirksamkeit", name: "Qualität der Verwaltung", takt: "jahr", pfeilModus: "wert", dez: 2, suffix: " Punkte", diffEinheit: "Punkte",
+    einheit: "Weltbank-Index zur Regierungswirksamkeit (ca. -2,5 bis +2,5): Qualität von Verwaltung, öffentlichen Diensten und Umsetzung von Politik", rangText: "Rang 1 = höchster Wert",
+    hinweis: WGI_TEXT, typ: "hoch", schwelle: 0.05, schwelleFix: true, maxAlter: 30, minLaender: 22 } },
+  mitsprache: { code: "VA", ind: { id: "mitsprache", name: "Mitsprache und Medienfreiheit", takt: "jahr", pfeilModus: "wert", dez: 2, suffix: " Punkte", diffEinheit: "Punkte",
+    einheit: "Weltbank-Index „Voice and Accountability“ (ca. -2,5 bis +2,5): Mitbestimmung bei Wahlen, Meinungs-, Vereinigungs- und Medienfreiheit", rangText: "Rang 1 = höchster Wert",
+    hinweis: WGI_TEXT, typ: "hoch", schwelle: 0.05, schwelleFix: true, maxAlter: 30, minLaender: 22 } }
+};
+async function berechneWGI(w) {
+  const codes = Object.keys(NAMES), rev = Object.fromEntries(Object.entries(WGI_ISO).map(([a, b]) => [b, a]));
+  const url = `https://api.worldbank.org/v2/country/${codes.map(c => WGI_ISO[c]).join(";")}/indicator/GOV_WGI_${w.code}.EST?format=json&per_page=2000&date=2014:2030&source=3`;
+  const res = await fetch(url); if (!res.ok) throw new Error("Weltbank HTTP " + res.status);
+  const j = await res.json(); if (!Array.isArray(j) || !j[1]) throw new Error("Weltbank: " + JSON.stringify(j).slice(0, 120));
+  const val = {}, jahre = new Set();
+  j[1].forEach(x => { if (x.value != null && rev[x.countryiso3code]) { val[rev[x.countryiso3code] + "|" + x.date] = x.value; jahre.add(x.date); } });
+  const ys = [...jahre].sort(), idx = arr => Object.fromEntries(arr.map((x, i) => [x, i]));
+  const js = { id: ["geo", "time"], size: [codes.length, ys.length], dimension: { geo: { category: { index: idx(codes) } }, time: { category: { index: idx(ys) } } },
+    value: codes.flatMap(c => ys.map(y => val[c + "|" + y] ?? null)) };
+  const r = berechne(w.ind, js);
+  r.quelleName = "Weltbank, Worldwide Governance Indicators"; r.quelleUrl = "https://www.worldbank.org/en/publication/worldwide-governance-indicators";
+  r.datensatz = null; r.datensaetze = []; r.umfrage = "Schätzwert aus vielen Umfragen und Expertenbewertungen, keine gezählten Fälle.";
+  return r;
+}
 const HAND_IND = {
   pensionsantrittsalter: { id: "pensionsantrittsalter", name: "Gesetzliches Pensionsantrittsalter", takt: "jahr", pfeilModus: "wert", dez: 1, suffix: " Jahre", diffEinheit: "Jahre",
     einheit: "Gesetzliches Regelpensionsalter in Jahren (Männer, Stand 2026)", rangText: "Rang 1 = höchstes Pensionsalter",
@@ -1663,6 +1728,10 @@ async function summeJs(dataset, filter, items, seit) {
   for (const id of Object.keys(HAND_IND)) {
     try { const r = berechneHand(id, HAND_IND[id]); result.push(r); console.log(`OK  ${r.name}: ${r.periode}, Österreich ${r.oesterreich.wert}, Platz ${r.oesterreich.rang}/${r.anzahlLaender}`); }
     catch (e) { fehler++; console.error(`FEHLER ${HAND_IND[id].name}: ${e.message}`); result.push(prev[id] ? { ...prev[id], veraltet: true, fehler: e.message } : { id, name: HAND_IND[id].name, fehler: e.message }); }
+  }
+  for (const id of Object.keys(WGI_IND)) {
+    try { const r = await berechneWGI(WGI_IND[id]); result.push(r); console.log(`OK  ${r.name}: ${r.periode}, Österreich ${r.oesterreich.wert}, Platz ${r.oesterreich.rang}/${r.anzahlLaender}`); }
+    catch (e) { fehler++; console.error(`FEHLER ${WGI_IND[id].ind.name}: ${e.message}`); result.push(prev[id] ? { ...prev[id], veraltet: true, fehler: e.message } : { id, name: WGI_IND[id].ind.name, fehler: e.message }); }
   }
   try {
     const r = berechneTerror(result); result.push(r);
