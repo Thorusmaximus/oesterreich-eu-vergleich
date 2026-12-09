@@ -372,9 +372,9 @@ const INDICATORS = [
   ,{ id: "ersatzquote", name: "Pensionshöhe (Ersatzquote)", takt: "jahr", dataset: "ilc_pnp3", faktor: 100,
     filter: "sex=T", alternativen: [ { dataset: "ilc_pnp3", filter: "sex=T&indic_il=AGG_RR" }, { dataset: "ilc_pnp3", filter: "sex=T&unit=PC" } ],
     maxAlter: 26, dez: 0, suffix: " %", diffEinheit: "%", minLaender: 20,
-    einheit: "Pensionen (65 bis 74 Jahre) in % der Einkommen der 50- bis 59-Jährigen", rangText: "Rang 1 = höchste Ersatzquote",
-    hinweis: "Eine höhere Ersatzquote bedeutet höhere Pensionen im Verhältnis zum früheren Einkommen, kostet das System aber mehr.",
-    typ: "hoch", umstritten: true, schwelle: 1, schwelleFix: true, mock: { base: 55, step: 3 } }
+    einheit: "Pensionen (65 bis 74 Jahre) in % der Einkommen der 50- bis 59-Jährigen", rangText: "Rang 1 = höchste Ersatzquote (ohne Wertung)",
+    hinweis: "Eine höhere Ersatzquote bedeutet höhere Pensionen im Verhältnis zum früheren Einkommen, kostet das System aber mehr. Ob höhere Pensionen besser sind, hängt davon ab, wie viel Beitragszahler und Staat dafür aufbringen sollen, deshalb steht die Kennzahl ohne Wertung.",
+    typ: "neutral", umstritten: true, schwelle: 1, schwelleFix: true, mock: { base: 55, step: 3 } }
   ,{ id: "altersarmut", name: "Armutsgefährdung ab 65", takt: "jahr", dataset: "ilc_li02",
     filter: "statinfo=MED_EI&age=Y_GE65&sex=T&unit=PC&rskpovth=B_60", alternativen: [ { dataset: "ilc_li02", filter: "statinfo=MEAN_EI&age=Y_GE65&sex=T&unit=PC&rskpovth=B_60" } ],
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
@@ -465,9 +465,9 @@ const INDICATORS = [
     mock: { base: 11, step: 0.6 } }
   ,{ id: "investitionen", name: "Staatsinvestitionen", takt: "jahr", dataset: "gov_10a_main",
     filter: "unit=PC_GDP&sector=S13&na_item=P51G", absolut: { hochrechnen: true }, // Bruttoanlageinvestitionen des Staates (Straßen, Schienen, Gebäude, Netze, Ausrüstung)
-    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "% des BIP", typ: "hoch", umstritten: true, schwelle: 0.2, schwelleFix: true,
-    einheit: "Bruttoanlageinvestitionen des Staates, % des BIP", rangText: "Rang 1 = höchste Staatsinvestitionen im Verhältnis zur Wirtschaftsleistung",
-    hinweis: "Gemessen wird, wie viel der Staat (Bund, Länder, Gemeinden und Sozialversicherung) in Anlagen wie Straßen, Schienen, Schulen und Netze investiert. Ausgegliederte Gesellschaften wie die ÖBB zählen teils nicht zum Staat, deshalb sind Vergleiche zwischen Ländern nur grob.",
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "% des BIP", typ: "neutral", umstritten: true, schwelle: 0.2, schwelleFix: true,
+    einheit: "Bruttoanlageinvestitionen des Staates, % des BIP", rangText: "Rang 1 = höchste Staatsinvestitionen im Verhältnis zur Wirtschaftsleistung (ohne Wertung)",
+    hinweis: "Gemessen wird, wie viel der Staat (Bund, Länder, Gemeinden und Sozialversicherung) in Anlagen wie Straßen, Schienen, Schulen und Netze investiert. Ausgegliederte Gesellschaften wie die ÖBB zählen teils nicht zum Staat, deshalb sind Vergleiche zwischen Ländern nur grob. Ob mehr Staatsinvestitionen besser sind, hängt auch von der Finanzierung ab, deshalb steht die Kennzahl ohne Wertung.",
     mock: { base: 3, step: 0.2 } }
   ,{ id: "breitband", name: "Gigabit-Anschluss in Unternehmen", takt: "jahr", dataset: "isoc_ci_it_en2",
     filter: "size_emp=GE10&nace_r2=C10-S951_X_K&indic_is=E_ISPDF_GE1G&unit=PC_ENT",
