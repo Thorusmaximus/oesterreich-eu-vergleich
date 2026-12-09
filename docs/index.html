@@ -196,7 +196,8 @@ else {
       {id:"bevoelkerung",name:"Bevölkerungsentwicklung",ids:["bevoelkerung","nettozuwanderung"]},
       {id:"staatsgroesse",name:"Staatsquote und Abgabenquote",ids:["staatsquote","abgabenquote"]},
       {id:"gewalt",name:"Gewaltdelikte",ids:["koerperverletzung","sexualdelikte"]},
-      {id:"sektoren",name:"Wachstum von Industrie und Privatwirtschaft",ids:["industrie","wachstum-privat"]}
+      {id:"sektoren",name:"Wachstum von Industrie und Privatwirtschaft",ids:["industrie","wachstum-privat"]},
+      {id:"arztverzicht",name:"Verzicht auf Arztbesuch",ids:["ungedeckterBedarf","wartezeitVerzicht"]}
     ];
     window.gruppeVon=function(id){ return GR.filter(function(g){ return g.ids.indexOf(id)>=0; })[0] || null; };
     var mean=function(a){ return a.reduce(function(x,y){return x+y;},0)/a.length; };
