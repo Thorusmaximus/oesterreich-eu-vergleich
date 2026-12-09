@@ -350,6 +350,53 @@
     "Rang 1 = niedrigste Steuer- und Abgabenquote (ohne Wertung, ob eine höhere oder niedrigere Quote besser ist)":"Rank 1 = lowest tax and contribution ratio (not rated: whether a higher or lower ratio is better is left open)",
     "Mittelwert aller Plätze Österreichs bei den 26 Kennzahlen mit Wertung, für die es einen Platz bei Amtsantritt und heute gibt":"Average of all Austrian ranks across the 26 rated indicators that have a rank both when taking office and today"
   });
+
+  Object.assign(NAMEN, {
+    "Schwache Leseleistung (PISA)":"Weak reading performance (PISA)", "Schwache Mathematikleistung (PISA)":"Weak maths performance (PISA)", "Schwache Leistung in Naturwissenschaft (PISA)":"Weak science performance (PISA)",
+    "Korruptionswahrnehmung":"Perceived corruption", "Rechtsstaatlichkeit":"Rule of law", "Qualität der Verwaltung":"Quality of public administration", "Mitsprache und Medienfreiheit":"Voice and media freedom",
+    "PISA-Leistungen":"PISA performance", "Rechtsstaat und Verwaltung":"Rule of law and administration"
+  });
+  sd({
+    "% der 15-Jährigen mit schwachen Leistungen in Lesen (unter Kompetenzstufe 2, PISA)":"% of 15-year-olds with weak reading performance (below proficiency level 2, PISA)",
+    "% der 15-Jährigen mit schwachen Leistungen in Mathematik (unter Kompetenzstufe 2, PISA)":"% of 15-year-olds with weak maths performance (below proficiency level 2, PISA)",
+    "% der 15-Jährigen mit schwachen Leistungen in Naturwissenschaft (unter Kompetenzstufe 2, PISA)":"% of 15-year-olds with weak science performance (below proficiency level 2, PISA)",
+    "Rang 1 = geringster Anteil":"Rank 1 = lowest share",
+    "Stichprobenwert aus dem PISA-Test der OECD, der alle drei Jahre an einer Auswahl von 15-Jährigen durchgeführt wird":"Sample value from the OECD’s PISA test, which is carried out every three years with a selection of 15-year-olds",
+    "Kleine Unterschiede zwischen Ländern sind nicht aussagekräftig":"Small differences between countries are not meaningful",
+    "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Lesen nicht erreichen":"Counted is how many 15-year-olds do not reach the minimum proficiency in reading",
+    "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Mathematik nicht erreichen":"Counted is how many 15-year-olds do not reach the minimum proficiency in maths",
+    "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Naturwissenschaft nicht erreichen":"Counted is how many 15-year-olds do not reach the minimum proficiency in science",
+    "Die Daten kommen alle drei Jahre":"The data come every three years",
+    "Zwischen zwei Erhebungen bleibt der Wert der letzten Erhebung stehen, der Trend zeigt deshalb den Vergleich mit der vorigen Erhebung":"Between two surveys the value of the last survey stays in place, so the trend shows the comparison with the previous survey",
+    "Wie viele von 100 15-Jährigen beim PISA-Test der OECD im Lesen unter der Mindestkompetenz (Stufe 2) bleiben":"How many of 100 15-year-olds stay below the minimum proficiency (level 2) in reading in the OECD’s PISA test",
+    "Wie viele von 100 15-Jährigen beim PISA-Test der OECD in Mathematik unter der Mindestkompetenz (Stufe 2) bleiben":"How many of 100 15-year-olds stay below the minimum proficiency (level 2) in maths in the OECD’s PISA test",
+    "Wie viele von 100 15-Jährigen beim PISA-Test der OECD in Naturwissenschaft unter der Mindestkompetenz (Stufe 2) bleiben":"How many of 100 15-year-olds stay below the minimum proficiency (level 2) in science in the OECD’s PISA test",
+    "Stichprobe alle drei Jahre, kleine Unterschiede zwischen Ländern sind nicht aussagekräftig":"Sample every three years, small differences between countries are not meaningful",
+    "Korruptionswahrnehmungsindex von Transparency International (0 = sehr korrupt, 100 = sehr sauber)":"Corruption Perceptions Index of Transparency International (0 = very corrupt, 100 = very clean)",
+    "Rang 1 = geringste wahrgenommene Korruption":"Rank 1 = lowest perceived corruption",
+    "Der Index misst nicht Korruption selbst, sondern wie Fachleute und Führungskräfte sie einschätzen":"The index does not measure corruption itself but how experts and business leaders assess it",
+    "Grundlage sind mehrere Befragungen und Expertenbewertungen":"It is based on several surveys and expert assessments",
+    "Eurostat übernimmt die Werte von Transparency International":"Eurostat takes over the values from Transparency International",
+    "Der Wert beruht auf Einschätzungen, nicht auf gezählten Fällen":"The value is based on assessments, not on counted cases",
+    "Die tatsächlich erfassten Korruptionsdelikte stehen bei „Korruption“ unter Sicherheit":"Corruption offences actually recorded are shown under “Corruption” in the security section",
+    "Wie sauber ein Land laut Transparency International wahrgenommen wird, auf einer Skala von 0 (sehr korrupt) bis 100 (sehr sauber)":"How clean a country is perceived to be according to Transparency International, on a scale from 0 (very corrupt) to 100 (very clean)",
+    "Der Index beruht auf Einschätzungen von Fachleuten und Führungskräften, nicht auf gezählten Fällen":"The index is based on assessments by experts and business leaders, not on counted cases",
+    "Weltbank-Index zur Rechtsstaatlichkeit (ca. -2,5 bis +2,5): Vertrauen in Regeln, Vertragsdurchsetzung, Polizei und Gerichte":"World Bank rule of law index (approx. -2.5 to +2.5): confidence in rules, contract enforcement, police and courts",
+    "Weltbank-Index zur Regierungswirksamkeit (ca. -2,5 bis +2,5): Qualität von Verwaltung, öffentlichen Diensten und Umsetzung von Politik":"World Bank government effectiveness index (approx. -2.5 to +2.5): quality of administration, public services and policy implementation",
+    "Weltbank-Index „Voice and Accountability“ (ca. -2,5 bis +2,5): Mitbestimmung bei Wahlen, Meinungs-, Vereinigungs- und Medienfreiheit":"World Bank Voice and Accountability index (approx. -2.5 to +2.5): participation in elections, freedom of expression, association and media",
+    "Rang 1 = höchster Wert":"Rank 1 = highest value",
+    "Der Index fasst viele Umfragen und Expertenbewertungen zu einer Schätzung zusammen (Weltbank, Worldwide Governance Indicators)":"The index combines many surveys and expert assessments into one estimate (World Bank, Worldwide Governance Indicators)",
+    "Er misst Wahrnehmung, keine gezählten Fälle":"It measures perception, not counted cases",
+    "Die Werte reichen ungefähr von -2,5 bis +2,5, höher ist besser":"Values range roughly from -2.5 to +2.5, higher is better",
+    "Kleine Unterschiede zwischen Ländern liegen innerhalb der Fehlerspanne":"Small differences between countries lie within the margin of error",
+    "Schätzwert aus vielen Umfragen und Expertenbewertungen, keine gezählten Fälle":"Estimate from many surveys and expert assessments, not counted cases",
+    "Wie stark Menschen und Fachleute Regeln, Verträgen, Polizei und Gerichten eines Landes vertrauen (Weltbank, ca. -2,5 bis +2,5)":"How much people and experts trust a country’s rules, contracts, police and courts (World Bank, approx. -2.5 to +2.5)",
+    "Höher ist besser":"Higher is better",
+    "Der Wert ist eine Schätzung aus vielen Umfragen":"The value is an estimate from many surveys",
+    "Wie gut Verwaltung, öffentliche Dienste und die Umsetzung von Politik laut Umfragen und Expertenbewertungen funktionieren (Weltbank, ca. -2,5 bis +2,5)":"How well administration, public services and policy implementation work according to surveys and expert assessments (World Bank, approx. -2.5 to +2.5)",
+    "Der Wert ist eine Schätzung":"The value is an estimate",
+    "Wie stark Menschen laut Umfragen und Expertenbewertungen bei Wahlen mitbestimmen können und Meinungs-, Vereinigungs- und Medienfreiheit genießen (Weltbank, ca. -2,5 bis +2,5)":"How much people can take part in elections and enjoy freedom of expression, association and media, according to surveys and expert assessments (World Bank, approx. -2.5 to +2.5)"
+  });
   var nm = function(x){ x = x.trim(); return NAMEN[x] || ALLE[x] || x; };
   SP.unshift(
     [/^\((oberes Drittel|unteres Drittel|Mittelfeld)\)$/, function(m){ return "(" + NAMEN[m[1]] + ")"; }],
