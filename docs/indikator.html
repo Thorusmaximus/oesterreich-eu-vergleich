@@ -355,8 +355,10 @@ function ranking(i){
 function chart(i, n){
   var H = i.verlauf.filter(function(p){return p.at!=null}); if(n) H = H.slice(-n); var W=640, Hh=220, L=36, R=10, T=10, B=24;
   var vals = []; H.forEach(function(p){ vals.push(p.at); if(p.eu!=null) vals.push(p.eu); });
-  var lo = Math.floor(Math.min.apply(null,vals)-.3), hi = Math.ceil(Math.max.apply(null,vals)+.3);
-  var step = Math.max(1, Math.ceil((hi-lo)/6));
+  var mnv = Math.min.apply(null,vals), mxv = Math.max.apply(null,vals); // Skala immer ab 0 (bzw. darunter bei negativen Werten) bis zum Maximum
+  var lo = mnv<0 ? Math.floor(mnv-.3) : 0, hi = mxv>0 ? Math.ceil(mxv+.3) : 0; if(hi===lo) hi=lo+1;
+  var step = 1; [1,2,5,10,20,25,50,100,200,500,1000,2000,5000,10000,20000,50000,100000].some(function(c){ step=c; return (hi-lo)/c<=6; });
+  if(hi%step) hi = Math.ceil(hi/step)*step; if(lo%step) lo = Math.floor(lo/step)*step;
   var x = function(k){ return L + k*(W-L-R)/Math.max(1,H.length-1); };
   var y = function(v){ return T + (hi-v)*(Hh-T-B)/(hi-lo); };
   var line = function(key,color){
