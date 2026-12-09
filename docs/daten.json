@@ -41612,7 +41612,559 @@
   {
    "id": "pisaLesen",
    "name": "Schwache Leseleistung (PISA)",
-   "fehler": "Für Österreich fehlen Werte für den Vergleich mit der Vorperiode",
+   "pfeilModus": "wert",
+   "typ": "niedrig",
+   "dez": 1,
+   "suffix": " %",
+   "diffEinheit": "%",
+   "hinweis": "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Lesen nicht erreichen. Die Daten kommen alle drei Jahre. Zwischen zwei Erhebungen bleibt der Wert der letzten Erhebung stehen, der Trend zeigt deshalb den Vergleich mit der vorigen Erhebung.",
+   "umfrage": "Stichprobenwert aus dem PISA-Test der OECD, der alle drei Jahre an einer Auswahl von 15-Jährigen durchgeführt wird. Kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
+   "umstritten": false,
+   "trendNeutral": false,
+   "schwelle": 1,
+   "schwelleArt": "fest",
+   "datensatz": "educ_outc_pisa",
+   "datensaetze": [
+    "educ_outc_pisa"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
+   "zusatz": null,
+   "takt": "jahr",
+   "einheit": "% der 15-Jährigen mit schwachen Leistungen in Lesen (unter Kompetenzstufe 2, PISA)",
+   "rangText": "Rang 1 = geringster Anteil",
+   "periode": "2025",
+   "vorherPeriode": "2024",
+   "anzahlLaender": 27,
+   "alter": 12,
+   "warnung": null,
+   "oesterreich": {
+    "wert": 28,
+    "rang": 8,
+    "rangMid": 8,
+    "wertVorher": 25.3,
+    "rangVorher": 14,
+    "schnitt": 28,
+    "schnittVorher": 25.3,
+    "veraenderung": 2.7,
+    "richtung": "steigend",
+    "urteil": "schlechter"
+   },
+   "eu": 31.3,
+   "euMittelwert": false,
+   "beste": {
+    "code": "IE",
+    "name": "Irland",
+    "value": 16.5,
+    "rank": 1,
+    "rankMid": 1,
+    "richtung": "steigend",
+    "urteil": "schlechter",
+    "wertJetzt": 16.5,
+    "wertVorher": 11.4,
+    "rankStart": 1,
+    "rankStartMid": 1
+   },
+   "schlechteste": {
+    "code": "CY",
+    "name": "Zypern",
+    "value": 62.1,
+    "rank": 27,
+    "rankMid": 27,
+    "richtung": "steigend",
+    "urteil": "schlechter",
+    "wertJetzt": 62.1,
+    "wertVorher": 60.6,
+    "rankStart": 27,
+    "rankStartMid": 27
+   },
+   "rangVerlauf": [
+    {
+     "t": "2016",
+     "rang": 18,
+     "n": 27
+    },
+    {
+     "t": "2017",
+     "rang": 18,
+     "n": 27
+    },
+    {
+     "t": "2018",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2019",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2020",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2021",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2022",
+     "rang": 14,
+     "n": 27
+    },
+    {
+     "t": "2023",
+     "rang": 14,
+     "n": 27
+    },
+    {
+     "t": "2024",
+     "rang": 14,
+     "n": 27
+    },
+    {
+     "t": "2025",
+     "rang": 8,
+     "n": 27
+    }
+   ],
+   "rangVergleich": [
+    {
+     "label": "bei Regierungsantritt",
+     "t": "2024",
+     "rang": 14,
+     "rangMid": 14.5,
+     "n": 27,
+     "regierung": true
+    }
+   ],
+   "seitStart": {
+    "t": "2024",
+    "wert": 25.3,
+    "rang": 14,
+    "rangMid": 14.5,
+    "n": 27,
+    "schnitt": 25.3,
+    "veraenderung": 2.7,
+    "richtung": "steigend",
+    "urteil": "schlechter",
+    "euVeraenderung": 5.1,
+    "euUrteil": "besser"
+   },
+   "rueckblick": null,
+   "zaehltNicht": false,
+   "laender": [
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 16.5,
+     "rank": 1,
+     "rankMid": 1,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 16.5,
+     "wertVorher": 11.4,
+     "rankStart": 1,
+     "rankStartMid": 1
+    },
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": 17,
+     "rank": 2,
+     "rankMid": 2,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 17,
+     "wertVorher": 13.8,
+     "rankStart": 2,
+     "rankStartMid": 2
+    },
+    {
+     "code": "PL",
+     "name": "Polen",
+     "value": 23.9,
+     "rank": 3,
+     "rankMid": 3,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 23.9,
+     "wertVorher": 22.2,
+     "rankStart": 7,
+     "rankStartMid": 7
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 24.4,
+     "rank": 4,
+     "rankMid": 4,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 24.4,
+     "wertVorher": 21.4,
+     "rankStart": 5,
+     "rankStartMid": 5.5
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 25.8,
+     "rank": 5,
+     "rankMid": 5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 25.8,
+     "wertVorher": 21.4,
+     "rankStart": 5,
+     "rankStartMid": 5.5
+    },
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 27,
+     "rank": 6,
+     "rankMid": 6,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 27,
+     "wertVorher": 21.3,
+     "rankStart": 4,
+     "rankStartMid": 4
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 27.7,
+     "rank": 7,
+     "rankMid": 7,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 27.7,
+     "wertVorher": 24.9,
+     "rankStart": 13,
+     "rankStartMid": 13
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 28,
+     "rank": 8,
+     "rankMid": 8,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 28,
+     "wertVorher": 25.3,
+     "rankStart": 14,
+     "rankStartMid": 14.5
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": 28.4,
+     "rank": 9,
+     "rankMid": 9,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 28.4,
+     "wertVorher": 23.1,
+     "rankStart": 10,
+     "rankStartMid": 10
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 28.9,
+     "rank": 10,
+     "rankMid": 10,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 28.9,
+     "wertVorher": 25.3,
+     "rankStart": 14,
+     "rankStartMid": 14.5
+    },
+    {
+     "code": "DK",
+     "name": "Dänemark",
+     "value": 29.2,
+     "rank": 11,
+     "rankMid": 11,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 29.2,
+     "wertVorher": 19,
+     "rankStart": 3,
+     "rankStartMid": 3
+    },
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": 30.9,
+     "rank": 12,
+     "rankMid": 12,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 30.9,
+     "wertVorher": 24.3,
+     "rankStart": 11,
+     "rankStartMid": 11
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 31.5,
+     "rank": 13,
+     "rankMid": 13.5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 31.5,
+     "wertVorher": 25.5,
+     "rankStart": 16,
+     "rankStartMid": 16
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 31.5,
+     "rank": 13,
+     "rankMid": 13.5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 31.5,
+     "wertVorher": 24.4,
+     "rankStart": 12,
+     "rankStartMid": 12
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 31.7,
+     "rank": 15,
+     "rankMid": 15,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 31.7,
+     "wertVorher": 22.7,
+     "rankStart": 8,
+     "rankStartMid": 8
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": 32.2,
+     "rank": 16,
+     "rankMid": 16,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 32.2,
+     "wertVorher": 25.9,
+     "rankStart": 17,
+     "rankStartMid": 17
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": 32.7,
+     "rank": 17,
+     "rankMid": 17,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 32.7,
+     "wertVorher": 26.9,
+     "rankStart": 19,
+     "rankStartMid": 19
+    },
+    {
+     "code": "SK",
+     "name": "Slowakei",
+     "value": 34.4,
+     "rank": 18,
+     "rankMid": 18,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 34.4,
+     "wertVorher": 35.4,
+     "rankStart": 22,
+     "rankStartMid": 22
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 35.8,
+     "rank": 19,
+     "rankMid": 19,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 35.8,
+     "wertVorher": 26.1,
+     "rankStart": 18,
+     "rankStartMid": 18
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 38.4,
+     "rank": 20,
+     "rankMid": 20,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 38.4,
+     "wertVorher": 29.3,
+     "rankStart": 20,
+     "rankStartMid": 20
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 38.5,
+     "rank": 21,
+     "rankMid": 21,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 38.5,
+     "wertVorher": 34.6,
+     "rankStart": 21,
+     "rankStartMid": 21
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 41.3,
+     "rank": 22,
+     "rankMid": 22,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 41.3,
+     "wertVorher": 22.8,
+     "rankStart": 9,
+     "rankStartMid": 9
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 43.9,
+     "rank": 23,
+     "rankMid": 23,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 43.9,
+     "wertVorher": 37.6,
+     "rankStart": 24,
+     "rankStartMid": 24
+    },
+    {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": 47.7,
+     "rank": 24,
+     "rankMid": 24,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 47.7,
+     "wertVorher": 41.7,
+     "rankStart": 25,
+     "rankStartMid": 25
+    },
+    {
+     "code": "MT",
+     "name": "Malta",
+     "value": 47.9,
+     "rank": 25,
+     "rankMid": 25,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 47.9,
+     "wertVorher": 36.3,
+     "rankStart": 23,
+     "rankStartMid": 23
+    },
+    {
+     "code": "BG",
+     "name": "Bulgarien",
+     "value": 58.4,
+     "rank": 26,
+     "rankMid": 26,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 58.4,
+     "wertVorher": 52.9,
+     "rankStart": 26,
+     "rankStartMid": 26
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 62.1,
+     "rank": 27,
+     "rankMid": 27,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 62.1,
+     "wertVorher": 60.6,
+     "rankStart": 27,
+     "rankStartMid": 27
+    }
+   ],
+   "schweiz": {
+    "wert": 28.7,
+    "periode": "2025"
+   },
+   "verlauf": [
+    {
+     "t": "2016",
+     "at": 22.5,
+     "eu": 20
+    },
+    {
+     "t": "2017",
+     "at": 22.5,
+     "eu": 20
+    },
+    {
+     "t": "2018",
+     "at": 23.6,
+     "eu": 22.5
+    },
+    {
+     "t": "2019",
+     "at": 23.6,
+     "eu": 22.5
+    },
+    {
+     "t": "2020",
+     "at": 23.6,
+     "eu": 22.5
+    },
+    {
+     "t": "2021",
+     "at": 23.6,
+     "eu": 22.5
+    },
+    {
+     "t": "2022",
+     "at": 25.3,
+     "eu": 26.2
+    },
+    {
+     "t": "2023",
+     "at": 25.3,
+     "eu": 26.2
+    },
+    {
+     "t": "2024",
+     "at": 25.3,
+     "eu": 26.2
+    },
+    {
+     "t": "2025",
+     "at": 28,
+     "eu": 31.3
+    }
+   ],
    "geaendert": "2026-12-09",
    "erklaerung": "Wie viele von 100 15-Jährigen beim PISA-Test der OECD im Lesen unter der Mindestkompetenz (Stufe 2) bleiben. Weniger ist besser. Stichprobe alle drei Jahre, kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
    "gruppe": "Bildung und Gesundheit"
@@ -41620,7 +42172,559 @@
   {
    "id": "pisaMathe",
    "name": "Schwache Mathematikleistung (PISA)",
-   "fehler": "Für Österreich fehlen Werte für den Vergleich mit der Vorperiode",
+   "pfeilModus": "wert",
+   "typ": "niedrig",
+   "dez": 1,
+   "suffix": " %",
+   "diffEinheit": "%",
+   "hinweis": "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Mathematik nicht erreichen. Die Daten kommen alle drei Jahre. Zwischen zwei Erhebungen bleibt der Wert der letzten Erhebung stehen, der Trend zeigt deshalb den Vergleich mit der vorigen Erhebung.",
+   "umfrage": "Stichprobenwert aus dem PISA-Test der OECD, der alle drei Jahre an einer Auswahl von 15-Jährigen durchgeführt wird. Kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
+   "umstritten": false,
+   "trendNeutral": false,
+   "schwelle": 1,
+   "schwelleArt": "fest",
+   "datensatz": "educ_outc_pisa",
+   "datensaetze": [
+    "educ_outc_pisa"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
+   "zusatz": null,
+   "takt": "jahr",
+   "einheit": "% der 15-Jährigen mit schwachen Leistungen in Mathematik (unter Kompetenzstufe 2, PISA)",
+   "rangText": "Rang 1 = geringster Anteil",
+   "periode": "2025",
+   "vorherPeriode": "2024",
+   "anzahlLaender": 27,
+   "alter": 12,
+   "warnung": null,
+   "oesterreich": {
+    "wert": 27.8,
+    "rang": 4,
+    "rangMid": 4,
+    "wertVorher": 24.9,
+    "rangVorher": 7,
+    "schnitt": 27.8,
+    "schnittVorher": 24.9,
+    "veraenderung": 2.9,
+    "richtung": "steigend",
+    "urteil": "schlechter"
+   },
+   "eu": 33.9,
+   "euMittelwert": false,
+   "beste": {
+    "code": "EE",
+    "name": "Estland",
+    "value": 17.2,
+    "rank": 1,
+    "rankMid": 1,
+    "richtung": "steigend",
+    "urteil": "schlechter",
+    "wertJetzt": 17.2,
+    "wertVorher": 15,
+    "rankStart": 1,
+    "rankStartMid": 1
+   },
+   "schlechteste": {
+    "code": "BG",
+    "name": "Bulgarien",
+    "value": 57.2,
+    "rank": 27,
+    "rankMid": 27,
+    "richtung": "steigend",
+    "urteil": "schlechter",
+    "wertJetzt": 57.2,
+    "wertVorher": 53.6,
+    "rankStart": 27,
+    "rankStartMid": 27
+   },
+   "rangVerlauf": [
+    {
+     "t": "2016",
+     "rang": 13,
+     "n": 27
+    },
+    {
+     "t": "2017",
+     "rang": 13,
+     "n": 27
+    },
+    {
+     "t": "2018",
+     "rang": 12,
+     "n": 27
+    },
+    {
+     "t": "2019",
+     "rang": 12,
+     "n": 27
+    },
+    {
+     "t": "2020",
+     "rang": 12,
+     "n": 27
+    },
+    {
+     "t": "2021",
+     "rang": 12,
+     "n": 27
+    },
+    {
+     "t": "2022",
+     "rang": 7,
+     "n": 27
+    },
+    {
+     "t": "2023",
+     "rang": 7,
+     "n": 27
+    },
+    {
+     "t": "2024",
+     "rang": 7,
+     "n": 27
+    },
+    {
+     "t": "2025",
+     "rang": 4,
+     "n": 27
+    }
+   ],
+   "rangVergleich": [
+    {
+     "label": "bei Regierungsantritt",
+     "t": "2024",
+     "rang": 7,
+     "rangMid": 7.5,
+     "n": 27,
+     "regierung": true
+    }
+   ],
+   "seitStart": {
+    "t": "2024",
+    "wert": 24.9,
+    "rang": 7,
+    "rangMid": 7.5,
+    "n": 27,
+    "schnitt": 24.9,
+    "veraenderung": 2.9,
+    "richtung": "steigend",
+    "urteil": "schlechter",
+    "euVeraenderung": 4.4,
+    "euUrteil": "besser"
+   },
+   "rueckblick": null,
+   "zaehltNicht": false,
+   "laender": [
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": 17.2,
+     "rank": 1,
+     "rankMid": 1,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 17.2,
+     "wertVorher": 15,
+     "rankStart": 1,
+     "rankStartMid": 1
+    },
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 24.2,
+     "rank": 2,
+     "rankMid": 2,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 24.2,
+     "wertVorher": 19,
+     "rankStart": 2,
+     "rankStartMid": 2
+    },
+    {
+     "code": "PL",
+     "name": "Polen",
+     "value": 25.7,
+     "rank": 3,
+     "rankMid": 3,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 25.7,
+     "wertVorher": 23,
+     "rankStart": 5,
+     "rankStartMid": 5
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 27.8,
+     "rank": 4,
+     "rankMid": 4,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 27.8,
+     "wertVorher": 24.9,
+     "rankStart": 7,
+     "rankStartMid": 7.5
+    },
+    {
+     "code": "DK",
+     "name": "Dänemark",
+     "value": 28.3,
+     "rank": 5,
+     "rankMid": 5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 28.3,
+     "wertVorher": 20.4,
+     "rankStart": 3,
+     "rankStartMid": 3
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 28.4,
+     "rank": 6,
+     "rankMid": 6,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 28.4,
+     "wertVorher": 25,
+     "rankStart": 9,
+     "rankStartMid": 9
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 28.7,
+     "rank": 7,
+     "rankMid": 7,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 28.7,
+     "wertVorher": 27.8,
+     "rankStart": 15,
+     "rankStartMid": 15
+    },
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 29,
+     "rank": 8,
+     "rankMid": 8,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 29,
+     "wertVorher": 25.5,
+     "rankStart": 10,
+     "rankStartMid": 10
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 29.7,
+     "rank": 9,
+     "rankMid": 9,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 29.7,
+     "wertVorher": 27.4,
+     "rankStart": 14,
+     "rankStartMid": 14
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 31,
+     "rank": 10,
+     "rankMid": 10,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 31,
+     "wertVorher": 24.9,
+     "rankStart": 7,
+     "rankStartMid": 7.5
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 31.3,
+     "rank": 11,
+     "rankMid": 11,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 31.3,
+     "wertVorher": 29.6,
+     "rankStart": 19,
+     "rankStartMid": 19
+    },
+    {
+     "code": "SK",
+     "name": "Slowakei",
+     "value": 32.2,
+     "rank": 12,
+     "rankMid": 12,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 32.2,
+     "wertVorher": 33.2,
+     "rankStart": 23,
+     "rankStartMid": 23
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 32.8,
+     "rank": 13,
+     "rankMid": 13,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 32.8,
+     "wertVorher": 22.2,
+     "rankStart": 4,
+     "rankStartMid": 4
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 33.4,
+     "rank": 14,
+     "rankMid": 14,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 33.4,
+     "wertVorher": 27.3,
+     "rankStart": 13,
+     "rankStartMid": 13
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": 33.6,
+     "rank": 15,
+     "rankMid": 15,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 33.6,
+     "wertVorher": 29.5,
+     "rankStart": 17,
+     "rankStartMid": 17.5
+    },
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": 33.9,
+     "rank": 16,
+     "rankMid": 16,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 33.9,
+     "wertVorher": 27.2,
+     "rankStart": 11,
+     "rankStartMid": 11.5
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 34.4,
+     "rank": 17,
+     "rankMid": 17,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 34.4,
+     "wertVorher": 29.5,
+     "rankStart": 17,
+     "rankStartMid": 17.5
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 34.9,
+     "rank": 18,
+     "rankMid": 18,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 34.9,
+     "wertVorher": 24.6,
+     "rankStart": 6,
+     "rankStartMid": 6
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": 35.2,
+     "rank": 19,
+     "rankMid": 19,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 35.2,
+     "wertVorher": 29.7,
+     "rankStart": 20,
+     "rankStartMid": 20
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": 35.7,
+     "rank": 20,
+     "rankMid": 20,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 35.7,
+     "wertVorher": 28.8,
+     "rankStart": 16,
+     "rankStartMid": 16
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 36.1,
+     "rank": 21,
+     "rankMid": 21,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 36.1,
+     "wertVorher": 32.9,
+     "rankStart": 22,
+     "rankStartMid": 22
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 37,
+     "rank": 22,
+     "rankMid": 22,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 37,
+     "wertVorher": 27.2,
+     "rankStart": 11,
+     "rankStartMid": 11.5
+    },
+    {
+     "code": "MT",
+     "name": "Malta",
+     "value": 44,
+     "rank": 23,
+     "rankMid": 23,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 44,
+     "wertVorher": 32.6,
+     "rankStart": 21,
+     "rankStartMid": 21
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 49.6,
+     "rank": 24,
+     "rankMid": 24,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 49.6,
+     "wertVorher": 47.2,
+     "rankStart": 24,
+     "rankStartMid": 24
+    },
+    {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": 51.9,
+     "rank": 25,
+     "rankMid": 25,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 51.9,
+     "wertVorher": 48.6,
+     "rankStart": 25,
+     "rankStartMid": 25
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 55.6,
+     "rank": 26,
+     "rankMid": 26,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 55.6,
+     "wertVorher": 53.2,
+     "rankStart": 26,
+     "rankStartMid": 26
+    },
+    {
+     "code": "BG",
+     "name": "Bulgarien",
+     "value": 57.2,
+     "rank": 27,
+     "rankMid": 27,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 57.2,
+     "wertVorher": 53.6,
+     "rankStart": 27,
+     "rankStartMid": 27
+    }
+   ],
+   "schweiz": {
+    "wert": 23.2,
+    "periode": "2025"
+   },
+   "verlauf": [
+    {
+     "t": "2016",
+     "at": 21.8,
+     "eu": 22.2
+    },
+    {
+     "t": "2017",
+     "at": 21.8,
+     "eu": 22.2
+    },
+    {
+     "t": "2018",
+     "at": 21.1,
+     "eu": 22.9
+    },
+    {
+     "t": "2019",
+     "at": 21.1,
+     "eu": 22.9
+    },
+    {
+     "t": "2020",
+     "at": 21.1,
+     "eu": 22.9
+    },
+    {
+     "t": "2021",
+     "at": 21.1,
+     "eu": 22.9
+    },
+    {
+     "t": "2022",
+     "at": 24.9,
+     "eu": 29.5
+    },
+    {
+     "t": "2023",
+     "at": 24.9,
+     "eu": 29.5
+    },
+    {
+     "t": "2024",
+     "at": 24.9,
+     "eu": 29.5
+    },
+    {
+     "t": "2025",
+     "at": 27.8,
+     "eu": 33.9
+    }
+   ],
    "geaendert": "2026-12-09",
    "erklaerung": "Wie viele von 100 15-Jährigen beim PISA-Test der OECD in Mathematik unter der Mindestkompetenz (Stufe 2) bleiben. Weniger ist besser. Stichprobe alle drei Jahre, kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
    "gruppe": "Bildung und Gesundheit"
@@ -41628,7 +42732,559 @@
   {
    "id": "pisaNaturwissenschaft",
    "name": "Schwache Leistung in Naturwissenschaft (PISA)",
-   "fehler": "Für Österreich fehlen Werte für den Vergleich mit der Vorperiode",
+   "pfeilModus": "wert",
+   "typ": "niedrig",
+   "dez": 1,
+   "suffix": " %",
+   "diffEinheit": "%",
+   "hinweis": "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Naturwissenschaft nicht erreichen. Die Daten kommen alle drei Jahre. Zwischen zwei Erhebungen bleibt der Wert der letzten Erhebung stehen, der Trend zeigt deshalb den Vergleich mit der vorigen Erhebung.",
+   "umfrage": "Stichprobenwert aus dem PISA-Test der OECD, der alle drei Jahre an einer Auswahl von 15-Jährigen durchgeführt wird. Kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
+   "umstritten": false,
+   "trendNeutral": false,
+   "schwelle": 1,
+   "schwelleArt": "fest",
+   "datensatz": "educ_outc_pisa",
+   "datensaetze": [
+    "educ_outc_pisa"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
+   "zusatz": null,
+   "takt": "jahr",
+   "einheit": "% der 15-Jährigen mit schwachen Leistungen in Naturwissenschaft (unter Kompetenzstufe 2, PISA)",
+   "rangText": "Rang 1 = geringster Anteil",
+   "periode": "2025",
+   "vorherPeriode": "2024",
+   "anzahlLaender": 27,
+   "alter": 12,
+   "warnung": null,
+   "oesterreich": {
+    "wert": 21.1,
+    "rang": 6,
+    "rangMid": 6,
+    "wertVorher": 22.7,
+    "rangVorher": 14,
+    "schnitt": 21.1,
+    "schnittVorher": 22.7,
+    "veraenderung": -1.6,
+    "richtung": "sinkend",
+    "urteil": "besser"
+   },
+   "eu": 25.9,
+   "euMittelwert": false,
+   "beste": {
+    "code": "EE",
+    "name": "Estland",
+    "value": 9.9,
+    "rank": 1,
+    "rankMid": 1,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 9.9,
+    "wertVorher": 10.1,
+    "rankStart": 1,
+    "rankStartMid": 1
+   },
+   "schlechteste": {
+    "code": "CY",
+    "name": "Zypern",
+    "value": 51.9,
+    "rank": 27,
+    "rankMid": 27,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 51.9,
+    "wertVorher": 51.8,
+    "rankStart": 27,
+    "rankStartMid": 27
+   },
+   "rangVerlauf": [
+    {
+     "t": "2016",
+     "rang": 14,
+     "n": 27
+    },
+    {
+     "t": "2017",
+     "rang": 14,
+     "n": 27
+    },
+    {
+     "t": "2018",
+     "rang": 16,
+     "n": 27
+    },
+    {
+     "t": "2019",
+     "rang": 16,
+     "n": 27
+    },
+    {
+     "t": "2020",
+     "rang": 16,
+     "n": 27
+    },
+    {
+     "t": "2021",
+     "rang": 16,
+     "n": 27
+    },
+    {
+     "t": "2022",
+     "rang": 14,
+     "n": 27
+    },
+    {
+     "t": "2023",
+     "rang": 14,
+     "n": 27
+    },
+    {
+     "t": "2024",
+     "rang": 14,
+     "n": 27
+    },
+    {
+     "t": "2025",
+     "rang": 6,
+     "n": 27
+    }
+   ],
+   "rangVergleich": [
+    {
+     "label": "bei Regierungsantritt",
+     "t": "2024",
+     "rang": 14,
+     "rangMid": 14,
+     "n": 27,
+     "regierung": true
+    }
+   ],
+   "seitStart": {
+    "t": "2024",
+    "wert": 22.7,
+    "rang": 14,
+    "rangMid": 14,
+    "n": 27,
+    "schnitt": 22.7,
+    "veraenderung": -1.6,
+    "richtung": "sinkend",
+    "urteil": "besser",
+    "euVeraenderung": 1.7,
+    "euUrteil": "besser"
+   },
+   "rueckblick": null,
+   "zaehltNicht": false,
+   "laender": [
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": 9.9,
+     "rank": 1,
+     "rankMid": 1,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 9.9,
+     "wertVorher": 10.1,
+     "rankStart": 1,
+     "rankStartMid": 1
+    },
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 17.6,
+     "rank": 2,
+     "rankMid": 2,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 17.6,
+     "wertVorher": 15.6,
+     "rankStart": 2,
+     "rankStartMid": 2
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 19.4,
+     "rank": 3,
+     "rankMid": 3,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 19.4,
+     "wertVorher": 18,
+     "rankStart": 5,
+     "rankStartMid": 5
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 19.7,
+     "rank": 4,
+     "rankMid": 4,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 19.7,
+     "wertVorher": 21.8,
+     "rankStart": 10,
+     "rankStartMid": 10.5
+    },
+    {
+     "code": "PL",
+     "name": "Polen",
+     "value": 20,
+     "rank": 5,
+     "rankMid": 5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 20,
+     "wertVorher": 18.6,
+     "rankStart": 6,
+     "rankStartMid": 6
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 21.1,
+     "rank": 6,
+     "rankMid": 6,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 21.1,
+     "wertVorher": 22.7,
+     "rankStart": 14,
+     "rankStartMid": 14
+    },
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 21.3,
+     "rank": 7,
+     "rankMid": 7,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 21.3,
+     "wertVorher": 19.9,
+     "rankStart": 8,
+     "rankStartMid": 8
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 22.3,
+     "rank": 8,
+     "rankMid": 8,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 22.3,
+     "wertVorher": 23.9,
+     "rankStart": 19,
+     "rankStartMid": 19
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 23.4,
+     "rank": 9,
+     "rankMid": 9,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 23.4,
+     "wertVorher": 22.4,
+     "rankStart": 12,
+     "rankStartMid": 12.5
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": 24,
+     "rank": 10,
+     "rankMid": 10,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 24,
+     "wertVorher": 22.9,
+     "rankStart": 15,
+     "rankStartMid": 15.5
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 24.2,
+     "rank": 11,
+     "rankMid": 11,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 24.2,
+     "wertVorher": 17.8,
+     "rankStart": 4,
+     "rankStartMid": 4
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": 24.4,
+     "rank": 12,
+     "rankMid": 12.5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 24.4,
+     "wertVorher": 21.8,
+     "rankStart": 10,
+     "rankStartMid": 10.5
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 24.4,
+     "rank": 12,
+     "rankMid": 12.5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 24.4,
+     "wertVorher": 21.3,
+     "rankStart": 9,
+     "rankStartMid": 9
+    },
+    {
+     "code": "DK",
+     "name": "Dänemark",
+     "value": 24.9,
+     "rank": 14,
+     "rankMid": 14,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 24.9,
+     "wertVorher": 19.5,
+     "rankStart": 7,
+     "rankStartMid": 7
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 25.3,
+     "rank": 15,
+     "rankMid": 15,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 25.3,
+     "wertVorher": 22.4,
+     "rankStart": 12,
+     "rankStartMid": 12.5
+    },
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": 25.7,
+     "rank": 16,
+     "rankMid": 16,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 25.7,
+     "wertVorher": 23.7,
+     "rankStart": 17,
+     "rankStartMid": 17
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": 25.8,
+     "rank": 17,
+     "rankMid": 17,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 25.8,
+     "wertVorher": 23.8,
+     "rankStart": 18,
+     "rankStartMid": 18
+    },
+    {
+     "code": "SK",
+     "name": "Slowakei",
+     "value": 26.6,
+     "rank": 18,
+     "rankMid": 18,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 26.6,
+     "wertVorher": 30.6,
+     "rankStart": 23,
+     "rankStartMid": 23
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 26.8,
+     "rank": 19,
+     "rankMid": 19,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 26.8,
+     "wertVorher": 22.9,
+     "rankStart": 15,
+     "rankStartMid": 15.5
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 27,
+     "rank": 20,
+     "rankMid": 20,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 27,
+     "wertVorher": 27.3,
+     "rankStart": 21,
+     "rankStartMid": 21
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 27.8,
+     "rank": 21,
+     "rankMid": 21,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 27.8,
+     "wertVorher": 16.5,
+     "rankStart": 3,
+     "rankStartMid": 3
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 31.5,
+     "rank": 22,
+     "rankMid": 22,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 31.5,
+     "wertVorher": 26.8,
+     "rankStart": 20,
+     "rankStartMid": 20
+    },
+    {
+     "code": "MT",
+     "name": "Malta",
+     "value": 36.6,
+     "rank": 23,
+     "rankMid": 23,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 36.6,
+     "wertVorher": 30.3,
+     "rankStart": 22,
+     "rankStartMid": 22
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 41,
+     "rank": 24,
+     "rankMid": 24,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 41,
+     "wertVorher": 37.3,
+     "rankStart": 24,
+     "rankStartMid": 24
+    },
+    {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": 45.8,
+     "rank": 25,
+     "rankMid": 25,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 45.8,
+     "wertVorher": 44,
+     "rankStart": 25,
+     "rankStartMid": 25
+    },
+    {
+     "code": "BG",
+     "name": "Bulgarien",
+     "value": 47.5,
+     "rank": 26,
+     "rankMid": 26,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 47.5,
+     "wertVorher": 48,
+     "rankStart": 26,
+     "rankStartMid": 26
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 51.9,
+     "rank": 27,
+     "rankMid": 27,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 51.9,
+     "wertVorher": 51.8,
+     "rankStart": 27,
+     "rankStartMid": 27
+    }
+   ],
+   "schweiz": {
+    "wert": 20.8,
+    "periode": "2025"
+   },
+   "verlauf": [
+    {
+     "t": "2016",
+     "at": 20.8,
+     "eu": 21.1
+    },
+    {
+     "t": "2017",
+     "at": 20.8,
+     "eu": 21.1
+    },
+    {
+     "t": "2018",
+     "at": 21.9,
+     "eu": 22.3
+    },
+    {
+     "t": "2019",
+     "at": 21.9,
+     "eu": 22.3
+    },
+    {
+     "t": "2020",
+     "at": 21.9,
+     "eu": 22.3
+    },
+    {
+     "t": "2021",
+     "at": 21.9,
+     "eu": 22.3
+    },
+    {
+     "t": "2022",
+     "at": 22.7,
+     "eu": 24.2
+    },
+    {
+     "t": "2023",
+     "at": 22.7,
+     "eu": 24.2
+    },
+    {
+     "t": "2024",
+     "at": 22.7,
+     "eu": 24.2
+    },
+    {
+     "t": "2025",
+     "at": 21.1,
+     "eu": 25.9
+    }
+   ],
    "geaendert": "2026-12-09",
    "erklaerung": "Wie viele von 100 15-Jährigen beim PISA-Test der OECD in Naturwissenschaft unter der Mindestkompetenz (Stufe 2) bleiben. Weniger ist besser. Stichprobe alle drei Jahre, kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
    "gruppe": "Bildung und Gesundheit"
