@@ -1,8 +1,8 @@
 // Gemeinsame Hilfsfunktionen für Überblick und Detailseiten
 var D = window.DATEN;
-var FDEZ = 1, SUF = " %", DIFF = "Prozentpunkte"; // Dezimalstellen, Einheitszeichen und Differenz-Einheit des aktuellen Kennzahl
+var FDEZ = 1, SUF = " %", DIFF = "%"; // Dezimalstellen, Einheitszeichen und Differenz-Einheit des aktuellen Kennzahl
 var FJM = false; // Anzeige als "66 J. 4 M." (Pensionsantrittsalter)
-function setzeEinheit(i){ FJM = i.id==="pensionsantrittsalter"; FDEZ = i.dez != null ? i.dez : 1; SUF = FJM ? "" : (i.suffix != null ? i.suffix : " %"); DIFF = i.diffEinheit || "Prozentpunkte"; }
+function setzeEinheit(i){ FJM = i.id==="pensionsantrittsalter"; FDEZ = i.dez != null ? i.dez : 1; SUF = FJM ? "" : (i.suffix != null ? i.suffix : " %"); DIFF = i.diffEinheit || "%"; }
 function jm(x){ var m = Math.round(x*12), j = Math.floor(m/12); m = m - j*12; return j+" J."+(m ? " "+m+" M." : ""); }
 function f(x){ if(x!=null && !FJM && Math.abs(x) < 0.5*Math.pow(10,-FDEZ)) x = 0; return x==null ? "–" : FJM ? jm(x) : x.toLocaleString("de-AT",{minimumFractionDigits:FDEZ,maximumFractionDigits:FDEZ}); }
 // Vorzeichen-Zahl. Rundet eine echte Veränderung auf 0, werden mehr Nachkommastellen gezeigt (statt "+0" bei "besser").

@@ -25,7 +25,7 @@
 <script src="daten.js"></script>
 <script src="deko.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=e42fe8e1"></script>
+<script src="common.js?v=1e311935"></script>
 <script>
 var app = document.getElementById("app");
 var id = new URLSearchParams(location.search).get("id");
@@ -126,8 +126,8 @@ function detail(i){ window.__ind = i;
     var kp=i.komponenten, fz=function(v){ return (v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1}); };
     h += '<div class="card"><h2>So setzt sich das Wachstum zusammen</h2>'
        + '<div class="v">BIP-Wachstum '+fz(kp.bip)+' % <span class="k">(zum Vorjahresquartal)</span></div>'
-       + '<div class="v">davon Staat '+fz(kp.staat)+' Prozentpunkte</div>'
-       + '<div class="v">Privatwirtschaft '+fz(kp.privat)+' Prozentpunkte</div>'
+       + '<div class="v">davon Staat '+fz(kp.staat)+' %</div>'
+       + '<div class="v">Privatwirtschaft '+fz(kp.privat)+' %</div>'
        + '<p class="note">Der Staatskonsum macht in Österreich '+kp.anteil.toLocaleString("de-AT",{maximumFractionDigits:1})+' % des BIP aus. Sein Wachstum mal dieser Anteil ergibt den Beitrag des Staates. Zieht man ihn vom BIP-Wachstum ab, bleibt das Wachstum aus der Privatwirtschaft (Konsum der Haushalte, Investitionen der Firmen, Exporte).</p></div>';
   }
   h += '<div class="card"><h2>Alle EU-Länder'+infoIcon('Ein Tipp auf den Wert oder den Pfeil eines Landes zeigt den Vergleichswert, mit dem der Trend berechnet wird.'+(function(){ var m=/\b(je|pro)\s+([\d.]+\s*(Mio\.\s*)?)?(Einwohner|Person|Frau|Menschen)/.exec(i.einheit||''); var t = m ? (m[4]==='Menschen' ? ' Die Werte zeigen, wie viele Menschen ab 65 auf 100 Menschen im Erwerbsalter (15 bis 64 Jahre) kommen.' : ' Die Werte gelten '+m[0]+'.') : (i.einheit ? ' Einheit: '+String(i.einheit).replace(/\.\s*$/,'')+'.' : ''); if((i.laender||[]).some(function(x){ return x.zus && /(€|Personen)/.test(x.zus); })) t += ' Die kleine Zahl hinter dem Ländernamen ist der absolute Wert (Mrd. = Milliarden, Mio. = Millionen, Tsd. = Tausend).'+(i.absolutHochgerechnet ? ' Sie ist für '+periode(i.periode)+' hochgerechnet (Quote mal Wirtschaftsleistung).' : ''); return t + (i.kontextHinweis ? ' '+i.kontextHinweis : ''); })())+' <span class="note">(Datenstand: '+periode(i.periode)+')</span></h2>'+ranking(i)+'</div>';
@@ -148,7 +148,7 @@ function csvLaden(){
   var i = window.__ind; if(!i) return;
   var q = function(v){ v = v==null ? "" : String(v); return /[;"\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; };
   var rows = [["Land","Code","Rang","Wert","Einheit","Periode","Kennzahl","Quelle","Stand der Daten"]];
-  i.laender.forEach(function(x){ rows.push([x.name,x.code,x.rank,x.value==null?"":String(x.value).replace(".",","),(i.suffix||"").trim(),i.periode||"",i.name,i.quelleName||"Eurostat",(window.DATEN&&window.DATEN.aktualisiert)||""]); });
+  i.laender.forEach(function(x){ rows.push([x.name,x.code,x.rank,x.value==null?"":String(x.value).replace(".",","),(i.suffix||"").trim(),i.periode||"",i.name,i.quelleName||"Eurostat",(window.DATEN&&window.DATEN.aktualisiert ? "Stand "+window.DATEN.aktualisiert : "")]); });
   var csv = "\ufeff"+rows.map(function(r){ return r.map(q).join(";"); }).join("\r\n");
   var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download = i.id+".csv"; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500);
 }

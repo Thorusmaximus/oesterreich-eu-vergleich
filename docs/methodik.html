@@ -24,7 +24,7 @@
 </main>
 <script src="daten.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=e42fe8e1"></script>
+<script src="common.js?v=1e311935"></script>
 <script>
 var app = document.getElementById("app");
 if(!D){ app.innerHTML = '<p class="warn">Keine Daten gefunden.</p>'; }
@@ -41,7 +41,7 @@ else {
 
   h += '<div class="card"><h2>Trend: besser, schlechter, unverändert</h2>'
     + '<p>Verglichen wird der aktuelle Wert mit dem Wert der Vorperiode. Bei Monatswerten gilt der Durchschnitt der letzten 3 Monate gegen die 3 Monate davor, damit einzelne Ausreißer nicht zählen. Bei Quartalen, Halbjahren und Jahren wird je nach Kennzahl mit der Vorperiode oder dem gleichen Zeitraum des Vorjahres verglichen. Das steht im Fenster in Klammern.</p>'
-    + '<p>Ändert sich der Wert um weniger als die <b>Schwelle</b>, gilt er als „unverändert“. Darüber gilt er als „besser“ oder „schlechter“, je nachdem, in welche Richtung die Kennzahl zählt. Die Schwelle beträgt <b>3 % des aktuellen EU-Durchschnitts</b>, mindestens aber eine Einheit der letzten angezeigten Stelle (bei Prozentwerten also 0,1 Prozentpunkte). So gilt für ähnlich große Zahlen dieselbe Regel. Eine feste Schwelle gilt bei trägen Bestandsgrößen, die sich pro Jahr nur um Zehntelwerte ändern (zum Beispiel Lebenserwartung, Durchschnittsalter, Beschäftigungsquote, Einkommen, Schulden-, Staats- und Abgabenquote), beim Staatsdefizit, bei Index- und Zählwerten sowie bei Kennzahlen ohne EU-Durchschnitt. 3 % des EU-Werts wären dort zu grob. Die genaue Schwelle steht in der Liste unten. Sie ist eine Setzung, die kleine Schwankungen ausblenden soll.</p>'
+    + '<p>Ändert sich der Wert um weniger als die <b>Schwelle</b>, gilt er als „unverändert“. Darüber gilt er als „besser“ oder „schlechter“, je nachdem, in welche Richtung die Kennzahl zählt. Die Schwelle beträgt <b>3 % des aktuellen EU-Durchschnitts</b>, mindestens aber eine Einheit der letzten angezeigten Stelle (bei Prozentwerten also 0,1 %). So gilt für ähnlich große Zahlen dieselbe Regel. Eine feste Schwelle gilt bei trägen Bestandsgrößen, die sich pro Jahr nur um Zehntelwerte ändern (zum Beispiel Lebenserwartung, Durchschnittsalter, Beschäftigungsquote, Einkommen, Schulden-, Staats- und Abgabenquote), beim Staatsdefizit, bei Index- und Zählwerten sowie bei Kennzahlen ohne EU-Durchschnitt. 3 % des EU-Werts wären dort zu grob. Die genaue Schwelle steht in der Liste unten. Sie ist eine Setzung, die kleine Schwankungen ausblenden soll.</p>'
     + '<p>Kennzahlen ohne Wertung zeigen nur die Richtung (steigt, sinkt) und fließen nicht in „besser“ und „schlechter“ ein.</p></div>';
 
   h += '<div class="card"><h2>Seit dem Amtsantritt</h2>'
@@ -87,7 +87,7 @@ else {
       h += '<div class="mi"><a href="indikator.html?id='+encodeURIComponent(i.id)+'"><b>'+i.name+'</b></a>'
         + (i.ausgeblendet ? ' <span class="lage">ausgeblendet</span>' : '')
         + '<div class="note"><b>Besser:</b> '+besser+(i.umstritten ? ' (umstritten, siehe Hinweis bei der Kennzahl)' : '')
-        + (i.schwelle!=null && i.typ!=="neutral" ? '. <b>Schwelle:</b> '+i.schwelle.toLocaleString("de-AT")+' '+(i.diffEinheit||"Prozentpunkte")+(i.schwelleArt==="relativ" ? ' (3 % des EU-Durchschnitts)' : ' (fest)') : '')
+        + (i.schwelle!=null && i.typ!=="neutral" ? '. <b>Schwelle:</b> '+i.schwelle.toLocaleString("de-AT")+' '+(i.diffEinheit||"%")+(i.schwelleArt==="relativ" ? ' (3 % des EU-Durchschnitts)' : ' (fest)') : '')
         + (i.rangText ? '. '+i.rangText : '')+'</div>'
         + '<div class="note">'+stand+(stand ? '. ' : '')+'<b>Quelle:</b> '+quelle+'</div></div>';
     });
