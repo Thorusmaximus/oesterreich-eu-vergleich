@@ -193,17 +193,8 @@ var M=[
 M.forEach(function(m){ var v=m.v||{}; m.s=(v.c||[]).length+0.5*(v.t||[]).length; });
 function jahr(m){ return +m.d.slice(0,4); }
 function rang(a,b){ return (b.h-a.h)||(b.s-a.s)||(a.d<b.d?1:-1); }
-// Kurzansicht: die 4 interessantesten Beschlüsse des laufenden Jahres und die 3 des Vorjahres.
-// Gibt es im laufenden Jahr weniger als 4 (z. B. im Jänner), werden die freien Plätze mit den nächsten des Vorjahres gefüllt.
-function kurz(){
-  var J=new Date().getFullYear();
-  var a=M.filter(function(m){ return jahr(m)===J; }).sort(rang).slice(0,4);
-  var b=M.filter(function(m){ return jahr(m)===J-1; }).sort(rang);
-  var n=3+(4-a.length);
-  return a.concat(b.slice(0,n)).sort(function(x,y){ return x.d<y.d?1:x.d>y.d?-1:0; });
-}
-var TABS=[["kurz","Kurzansicht"],["alle","Alle"],["hoch","Hervorgehoben"],["streit","Stimmverhalten"]];
-var fT="kurz", fG="";
+var TABS=[["hoch","Hervorgehoben"],["alle","Alle"]];
+var fT="hoch", fG="";
 function seite(){
   var gr=[]; M.forEach(function(m){ if(gr.indexOf(m.g)<0) gr.push(m.g); });
   var J=new Date().getFullYear();
@@ -242,16 +233,11 @@ function begruendung(m){
 function liste(){
   var J=new Date().getFullYear(), L, txt;
   var ATT="Redaktionelle Einstufung in drei Stufen, kein gemessener Wert. Maßstab sind, soweit vorhanden, die Angaben der Regierungsvorlage und der Wirkungsfolgenabschätzung. Stufe 3: Budgetwirkung von mindestens 1 Milliarde Euro im Jahr, oder betrifft mehr als eine Million Menschen oder Haushalte, oder war ein zentrales, breit diskutiertes Thema. Stufe 2: Budgetwirkung von etwa 100 Millionen bis 1 Milliarde Euro, oder betrifft eine klar abgegrenzte, aber große Gruppe (etwa 100.000 bis eine Million Menschen), oder wurde sichtbar diskutiert. Stufe 1: darunter, meist Fach- oder Verwaltungsgesetze. Ein automatisches Maß (etwa Medienzählung oder Suchanfragen) ist noch nicht eingebaut. Ältere Einstufungen werden schrittweise an diese Maßstäbe angeglichen.";
-  var tx={kurz:"Die jüngsten Beschlüsse im Überblick: bis zu vier aus dem laufenden Jahr und drei aus dem Vorjahr. Die Auswahl richtet sich in dieser Reihenfolge nach Aufmerksamkeitsstufe, Gegenstimmen und Aktualität."+infoIcon(ATT),
-    alle:"Alle erfassten Beschlüsse.",
-    hoch:"Beschlüsse mit hoher Aufmerksamkeit (Stufe 3)."+infoIcon(ATT),
-    streit:"Beschlüsse, bei denen laut Quelle mindestens eine Partei nicht oder nur teilweise zustimmte, geordnet nach der Zahl der Gegenstimmen."+infoIcon("Bewertung: jede Partei, die laut Quelle dagegen stimmte, zählt 1, eine teilweise Zustimmung 0,5. Parteien, deren Verhalten die Quelle nicht nennt, zählen nicht. Die Liste kann deshalb Beschlüsse mit Gegenstimmen auslassen. Berücksichtigt wird nur das Abstimmungsverhalten im Nationalrat, nicht die öffentliche Debatte.")};
+  var tx={alle:"Alle erfassten Beschlüsse.",
+    hoch:"Beschlüsse mit hoher Aufmerksamkeit (Stufe 3), neueste zuerst."+infoIcon(ATT)};
   document.getElementById("tx").innerHTML=tx[fT];
-  if(fT==="kurz") L=kurz();
-  else if(fT==="alle") L=M.slice();
-  else if(fT==="hoch") L=M.filter(function(m){ return m.h>=3; });
-  else L=M.filter(function(m){ return m.s>0; }).sort(function(a,b){ return (b.s-a.s)||(a.d<b.d?1:-1); });
-  if(fT!=="streit") L.sort(function(a,b){ return a.d<b.d?1:a.d>b.d?-1:0; });
+  L=fT==="alle" ? M.slice() : M.filter(function(m){ return m.h>=3; });
+  L.sort(function(a,b){ return a.d<b.d?1:a.d>b.d?-1:0; });
   L=L.filter(function(m){ return !fG||m.g===fG; });
   document.getElementById("ml").innerHTML=L.length?L.map(function(m){
     var q='<a href="'+m.u+'" rel="noopener">parlament.gv.at</a>'+(m.w||[]).map(function(w){ return ', <a href="'+w.u+'" rel="noopener">'+w.t+'</a>'; }).join("");
