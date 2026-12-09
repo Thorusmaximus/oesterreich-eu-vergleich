@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=3f5fa281">
+<link rel="stylesheet" href="style.css?v=fdba6e50">
 </head>
 <body>
 <main>
@@ -36,7 +36,7 @@
 <script src="daten.js"></script>
 <script src="deko.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=cda84482"></script>
+<script src="common.js?v=e42fe8e1"></script>
 <script>
 var app = document.getElementById("app");
 // Kennzahlen ohne Daten ab 2025 sind ausgeblendet (sie erscheinen automatisch wieder, sobald es neuere Daten gibt)
@@ -340,7 +340,7 @@ else {
         if(rows.length<3) return;
         var inf=infoIcon("Für jeden Bereich wird derselbe Durchschnittsplatz berechnet wie im Gesamtranking, aber nur über die Kennzahlen mit Wertung aus diesem Bereich. Ein Land wird gezeigt, wenn es für mindestens 60 % dieser Kennzahlen einen Wert hat. Je weniger Kennzahlen ein Bereich hat, desto stärker kann ein einzelner Wert den Platz verschieben, und die Plätze liegen oft eng beieinander. Die Zuordnung der Kennzahlen zu Bereichen ist eine Entscheidung dieser Seite.");
         bhHtml='<div class="avgch"><h4>Österreich nach Bereichen'+inf+'</h4><ul class="avgl">'+rows.map(function(r){ var c=r.p<=Math.ceil(r.n/3)?"good":(r.p>r.n-Math.ceil(r.n/3)?"bad":"");
-          return '<li><span class="p '+c+'">'+r.p+'</span><span class="n">'+r.gn+'</span><b>Ø '+f(r.avg)+'</b><small>Platz '+r.p+' von '+r.n+' Ländern · '+r.k+' Kennzahlen · Platz 1: '+r.best+'</small></li>'; }).join("")+'</ul></div>'; })();
+          return '<li><span class="p '+c+'">'+r.p+'</span><span class="n">'+r.gn+' <small class="inl">'+window.platzWort(r.p,r.n)+'</small></span><b>Ø '+f(r.avg)+'</b><small>Platz '+r.p+' von '+r.n+' Ländern · '+r.k+' Kennzahlen · Platz 1: '+r.best+'</small></li>'; }).join("")+'</ul></div>'; })();
       var dk=document.createElement("details"); dk.className="sust avgr"; dk.id="durchschnittsranking"; window.AVGPLATZ={platz:L.map(function(x){return x.code;}).indexOf("AT")+1, n:L.length, k:N};
       dk.innerHTML='<summary><div class="stt"><h2 class="gh">Durchschnittsranking der EU-Länder'+infoIcon("Durchschnittlicher Platz über "+N+" Kennzahlen mit Wertung. Österreich liegt auf Platz "+(L.map(function(x){return x.code;}).indexOf("AT")+1)+" von "+L.length+" (Durchschnitt "+f(L.filter(function(x){return x.code==="AT";})[0].avg)+"). Für jedes Land wird der Mittelwert seiner Plätze bei allen Kennzahlen mit Wertung berechnet (aktuellster verfügbarer Stand; bei Daten bis 2024 oder früher steht der Datenstand in der Liste, solche Werte stammen aus der Zeit vor dem Regierungsantritt). Jede Kennzahl zählt gleich viel. Ähnliche Kennzahlen (zum Beispiel Benzin- und Dieselpreise) zählen zusammen als eine, mit dem Mittel ihrer Plätze. Plätze bei Kennzahlen mit weniger als 27 Ländern sind auf 27 Länder umgerechnet. Kennzahlen ohne Wertung und nur für Österreich vorhandene Kennzahlen zählen nicht mit. Bewusst ohne Wertung stehen Bereiche, in denen nicht eindeutig ist, ob mehr oder weniger besser ist (zum Beispiel Staatsausgaben für Bildung und Gesundheit oder Migration). Diese Bereiche kommen im Durchschnittsranking daher nicht vor, auch wenn sie politisch wichtig sind. Hat ein Land bei einer Kennzahl keinen Wert, zählt diese Kennzahl für das Land nicht mit. Die Veränderung seit Amtsantritt vergleicht den durchschnittlichen Platz heute mit dem beim Amtsantritt, nur über Kennzahlen, für die es beides gibt. Eine kleinere Zahl heißt: im Schnitt weiter vorne, also besser. Der Durchschnitt sagt nichts über die Wichtigkeit einzelner Kennzahlen und ist kein offizieller Index. Jede Kennzahl zählt gleich viel, egal wie wichtig sie ist. Mit einer anderen Gewichtung sähe die Reihenfolge anders aus, der Durchschnitt ist daher wenig aussagekräftig.")+'</h2><p class="avgs"><b>Österreich: Platz '+(L.map(function(x){return x.code;}).indexOf("AT")+1)+' von '+L.length+'</b><br><small class="avgtl">Durchschnittlicher Platz über '+N+' Kennzahlen mit Wertung.<br><span class="avgtr"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg><b>'+L[0].name+'</b> Ø '+f(L[0].avg)+'</span> · Letzter: <b>'+L[L.length-1].name+'</b> Ø '+f(L[L.length-1].avg)+'</small></p></div><span class="auf" aria-hidden="true"></span></summary>'
         +'<ol class="avgl">'+L.map(function(x,k){ return '<li class="klick'+(x.code==="AT"?' at':'')+'" data-code="'+x.code+'" role="button" tabindex="0" aria-expanded="false"><span class="p">'+(k+1)+'</span><span class="n">'+x.name+'</span><b>Ø '+f(x.avg)+'</b><small>'+x.n+' Kennzahlen · antippen für alle Plätze'+(x.dl!=null ? '<br>seit Österreichs Amtsantritt: <span class="'+(x.dl<=-0.05?'good':x.dl>=0.05?'bad':'')+'">'+(Math.abs(x.dl)<0.05 ? 'unverändert' : f(Math.abs(x.dl))+(x.dl<0?' besser':' schlechter'))+'</span>' : '')+'</small></li>'; }).join('')+'</ol>'+bhHtml+chHtml;
@@ -389,7 +389,7 @@ else {
       var a=0, b=0, n=0, ids=[], zg=[];
       gruppiere(D.indikatoren).forEach(function(i){ if(!i.typ || (i.typ==="neutral"||i.zaehltNicht) || !i.oesterreich || !i.anzahlLaender) return; var v=(i.rangVergleich||[]).filter(function(q){ return q && q.regierung; })[0]; if(!v || !v.n) return; (i.avgIds||[i.id]).forEach(function(x){ ids.push(x); }); if(i.grp && (i.avgIds||[]).length>1) zg.push(i.name+": ("+(i.mem||[]).filter(function(x){ return i.avgIds.indexOf(x.id)>=0; }).map(function(x){ return x.name; }).join(" / ")+")"); a += (i.avgRang!=null ? i.avgRang : (i.oesterreich.rangMid!=null ? i.oesterreich.rangMid : i.oesterreich.rang))/i.anzahlLaender; b += (v.rangMid!=null ? v.rangMid : v.rang)/v.n; n++; });
       if(n<10) return; var f=function(x){ return (x/n*27).toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1}); };
-      avgHtml = '<span class="lg">Durchschnittlicher Platz</span><span class="kt">Ø Platz</span>: <b>'+f(b)+'</b> bei Amtsantritt, <b>'+f(a)+'</b> heute<br><small class="avgb"><span role="button" tabindex="0" class="avgz" aria-pressed="false">gerechnet über die '+n+' Kennzahlen mit Wertung (teilweise zusammengelegte), die es schon beim Amtsantritt gab</span>'+(zg.length ? infoIcon('Zusammengelegte Kennzahlen, die jeweils als eine zählen:\n'+zg.join('\n')+'\nAlle anderen Kennzahlen zählen einzeln.') : '')+'</small>'+((window.AVGIDS=ids, window.AVGPLATZ) ? '<a href="#durchschnittsranking" class="avglink">Österreichs Platz im Durchschnittsranking: <b>'+window.AVGPLATZ.platz+' von '+window.AVGPLATZ.n+'</b></a>' : '')+infoIcon("Mittelwert aller Plätze Österreichs bei den "+n+" Kennzahlen mit Wertung, für die es einen Platz bei Amtsantritt und heute gibt. Jede Kennzahl zählt gleich viel, ähnliche Kennzahlen zählen zusammen als eine. Plätze bei Kennzahlen mit weniger als 27 Ländern sind auf 27 Länder umgerechnet. Hier zählen nur Kennzahlen, für die es auch einen Platz bei Amtsantritt gibt. Das Durchschnittsranking aller Länder nutzt dagegen alle Kennzahlen mit Wertung und den aktuellsten verfügbaren Stand (nicht älter als 2024), deshalb kann Österreichs Wert dort leicht abweichen. Eine niedrigere Zahl heißt: im Schnitt weiter vorne.");
+      avgHtml = '<span class="lg">Durchschnittlicher Platz</span><span class="kt">Ø Platz</span>: <b>'+f(b)+'</b> bei Amtsantritt, <b>'+f(a)+'</b> heute<br><small class="avgb"><span role="button" tabindex="0" class="avgz" aria-pressed="false">gerechnet über die '+n+' Kennzahlen mit Wertung (teilweise zusammengelegte), die es schon beim Amtsantritt gab</span>'+(zg.length ? infoIcon('Zusammengelegte Kennzahlen, die jeweils als eine zählen:\n'+zg.join('\n')+'\nAlle anderen Kennzahlen zählen einzeln.') : '')+'</small>'+((window.AVGIDS=ids, window.AVGPLATZ) ? '<a href="#durchschnittsranking" class="avglink">Österreichs Platz im Durchschnittsranking: <b>'+window.AVGPLATZ.platz+' von '+window.AVGPLATZ.n+'</b> ('+window.platzWort(window.AVGPLATZ.platz,window.AVGPLATZ.n)+')</a>' : '')+infoIcon("Mittelwert aller Plätze Österreichs bei den "+n+" Kennzahlen mit Wertung, für die es einen Platz bei Amtsantritt und heute gibt. Jede Kennzahl zählt gleich viel, ähnliche Kennzahlen zählen zusammen als eine. Plätze bei Kennzahlen mit weniger als 27 Ländern sind auf 27 Länder umgerechnet. Hier zählen nur Kennzahlen, für die es auch einen Platz bei Amtsantritt gibt. Das Durchschnittsranking aller Länder nutzt dagegen alle Kennzahlen mit Wertung und den aktuellsten verfügbaren Stand (nicht älter als 2024), deshalb kann Österreichs Wert dort leicht abweichen. Eine niedrigere Zahl heißt: im Schnitt weiter vorne.");
     })();
     var big = function(k, txt, src){ var v=src[k]; return '<button type="button" class="zb hb '+k+'" data-fz="'+k+'" aria-pressed="false"><b>'+v+'</b><span>'+txt+'</span></button>'; };
     el.innerHTML = '<div class="hk">Werte seit Amtsantritt ('+(z.besser+z.schlechter+z.gleich+z.neutral)+')'+infoIcon("Gezählt wird jede Kennzahl einzeln, bei zusammengeführten Fenstern jede Variante. Die Zahlen zeigen, wie sich Österreich seit dem Amtsantritt verändert hat, nicht, warum. Verglichen wird der Wert beim Amtsantritt (März 2025) mit dem aktuellen Wert, bei Monatswerten jeweils als Durchschnitt der letzten drei Monate, bei Jahreswerten das jeweilige Jahr. Bei Kennzahlen mit Wertung zählt „unverändert“, wenn die Änderung unter einer kleinen Schwelle liegt. Jede Kennzahl zählt gleich viel, eine Gewichtung fehlt: Ein kleiner Wert und ein großer zählen gleich, deshalb sagt die Zählung wenig darüber, ob die Gesamtlage besser oder schlechter geworden ist. „Ohne Wertung“ sind Kennzahlen, bei denen nicht bewertet wird, ob ein höherer oder niedrigerer Wert besser ist. Ein Tipp auf eine Zahl zeigt nur die passenden Fenster, ein zweiter Tipp hebt den Filter wieder auf. Momentaufnahme, keine Ursachenzuordnung.")+'</div>'
@@ -414,7 +414,26 @@ else {
   var fZ=null;
   function zOff(){ if(!fZ) return; fZ=null; var b=document.querySelector(".avgz"); if(b){ b.classList.remove("on"); b.setAttribute("aria-pressed","false"); } }
   function idVon(w){ var a=w.querySelector('a[href*="id="]'); var m=a && /[?&]id=([^&"]+)/.exec(a.getAttribute("href")); return m ? decodeURIComponent(m[1]) : ""; }
-  function filtereZ(){
+  // Handy: pro Bereich zunächst nur die ersten 5 Kennzahlen, Rest per Knopf; bei Suche oder aktivem Filter alles
+  function kuerzeMobil(){
+    var mq = window.matchMedia && window.matchMedia("(max-width:600px)").matches;
+    var q = ((document.getElementById("suche")||{}).value||"").trim();
+    var kurz = mq && !q && fSt==="alle" && fRk==="alle" && !fGr && !fZ && !document.querySelector(".gruppe[data-gf]");
+    document.body.classList.toggle("kurz", !!kurz);
+  }
+  (function(){
+    var secs = app.querySelectorAll("section.gruppe");
+    Array.prototype.forEach.call(secs, function(sec){
+      var ks = sec.querySelectorAll(".tiles > .kw"); if(ks.length<=5) return;
+      Array.prototype.forEach.call(ks, function(k,ix){ if(ix>=4) k.classList.add("mehr"); });
+      var b = document.createElement("button"); b.type="button"; b.className="mehrbtn"; b.setAttribute("aria-expanded","false"); b.textContent = "Alle "+ks.length+" Kennzahlen zeigen ▾";
+      b.addEventListener("click", function(){ var auf = sec.classList.toggle("offen"); b.setAttribute("aria-expanded", String(auf)); b.textContent = auf ? "Weniger zeigen ▴" : "Alle "+ks.length+" Kennzahlen zeigen ▾"; });
+      var t = sec.querySelector(".tiles"); t.parentNode.insertBefore(b, t.nextSibling);
+    });
+    window.addEventListener("resize", function(){ kuerzeMobil(); });
+    kuerzeMobil();
+  })();
+  function filtereZ(){ kuerzeMobil();
     document.querySelectorAll(".kw").forEach(function(w){ var vars=w.querySelectorAll(".var");
       if(vars.length){ var zeige=null, ok={}; vars.forEach(function(v){ var o=!!fZ[v.getAttribute("data-v")]; ok[v.getAttribute("data-v")]=o; if(o && !zeige) zeige=v; }); vars.forEach(function(v){ v.style.display = v===zeige ? "" : "none"; }); w.style.display = zeige ? "" : "none";
         w.querySelectorAll(".umsch button").forEach(function(bt){ bt.style.display = ok[bt.getAttribute("data-v")] ? "" : "none"; }); }
@@ -423,7 +442,7 @@ else {
     document.querySelectorAll(".vtiles").forEach(function(t){ var n=0; t.querySelectorAll(".vk").forEach(function(k){ var o=!!fZ[idVon(k)]; k.style.display=o?"":"none"; if(o) n++; }); t.hidden = !n; });
     document.querySelectorAll(".gruppe").forEach(function(sc){ sc.style.display = (sc.querySelector(".kw:not([style*='none'])") || sc.querySelector(".vtiles:not([hidden]) .vk:not([style*='none'])")) ? "" : "none"; });
   }
-  function filtere(){
+  function filtere(){ kuerzeMobil();
     if(fZ){ filtereZ(); return; }
     var q = (document.getElementById("suche").value||"").trim().toLowerCase(), av = fSt==="ausgebl" || fGr==="__ausgebl", fs = fGr==="__neutral" ? "neutral" : fSt, mitW = fGr==="__bew" && fSt==="alle";
     document.querySelectorAll(".kw").forEach(function(w){

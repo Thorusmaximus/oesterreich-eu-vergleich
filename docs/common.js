@@ -249,3 +249,5 @@ function startPlatz(i){ var s=i.seitStart; return (i.typ==="neutral" && !(i.rang
     setInterval(function(){ if(!document.hidden) pruefe(false); }, 15*60*1000);
   } catch(e){}
 })();
+
+window.platzWort=function(p,n){ var d=Math.ceil(n/3); return p<=d ? "oberes Drittel" : p>n-d ? "unteres Drittel" : "Mittelfeld"; };

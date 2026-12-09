@@ -600,3 +600,6 @@ tr.svsub td.svn a{color:inherit}
 @media(max-width:480px){.tabs:not(.seg){gap:5px;flex-wrap:wrap}.tabs:not(.seg) a{padding:6px 11px;font-size:.85rem}}
 .avgl .p.good{color:var(--good);font-weight:700}.avgl .p.bad{color:var(--bad);font-weight:700}
 .csvl{margin:10px 0 0;font-size:.85rem}.csvl button{font:inherit;color:var(--eu);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+
+.mehrbtn{display:none;width:100%;margin:8px 0 0;padding:9px 12px;font:inherit;font-size:.9rem;font-weight:600;color:var(--eu);background:var(--card);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+@media(max-width:600px){body.kurz .gruppe:not(.offen) .kw.mehr{display:none!important}body.kurz .gruppe:not(.offen) .mehrbtn,body.kurz .gruppe.offen .mehrbtn{display:block}}
