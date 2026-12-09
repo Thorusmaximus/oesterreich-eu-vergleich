@@ -612,3 +612,4 @@ details.card.mk>summary{cursor:pointer;list-style:none}details.card.mk>summary::
 details.card.mk>summary h3{display:inline;margin:0}
 
 .avgl li.bgk{cursor:pointer}.avgl li.bgk:hover .n{text-decoration:underline}.avgl li.bgk:focus-visible{outline:2px solid var(--mut);outline-offset:2px;border-radius:6px}
+.krit .kh{font-size:1.05rem;margin:0 0 8px}.krit p{font-size:.9rem;margin:0 0 8px}.krit p:last-child{margin-bottom:0}.mn .stufe{font-size:.86rem}

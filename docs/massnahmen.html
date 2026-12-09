@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Beschlüsse und Vorhaben der Bundesregierung im Überblick.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=764f822d">
+<link rel="stylesheet" href="style.css?v=7ee8bca5">
 </head>
 <body>
 <main>
@@ -33,85 +33,156 @@ var app=document.getElementById("app");
 // h Aufmerksamkeit 1-3 (Redaktionseinstufung, Kriterien siehe ⓘ), v Abstimmung laut Quelle {p: dafür, c: dagegen, t: teils, n: Hinweis}
 var P="ÖVP, SPÖ, NEOS".split(", ");
 var M=[
- {d:"2026-10-14",g:"Wirtschaft und Arbeit",t:"Versorgungssicherheit bei Energie und Gütern, Gewerbeordnung entschlackt",h:1,
+ {d:"2026-10-14",g:"Wirtschaft und Arbeit",t:"Versorgungssicherheit bei Energie und Gütern, Gewerbeordnung entschlackt",h:1,hz:"Die Quelle nennt keine Kosten- und keine Betroffenenzahl. Einstufung redaktionell.",
   x:"Gas-Speicher- und Lenkungsregeln werden bis 2029 verlängert, Raffinerien müssen Versorgungskonzepte erstellen. Das Gesetz zur Vorratshaltung wichtiger Güter gilt bis 2035. Die Gewerbeordnung erlaubt unter Bedingungen genehmigungsfreie PV-Anlagen und E-Ladestationen.",
   v:{p:["ÖVP","SPÖ","NEOS","FPÖ"],t:["Grüne"],n:"Energiegesetz: Grüne stimmten in Teilen zu. Vorratshaltung und Gewerbeordnung: alle Parteien dafür."},
+  b:[{k:"ÖVP (dafür)",t:"Pöttinger: Eine sichere Energieversorgung sei keine Selbstverständlichkeit, die Regelung leiste einen wichtigen Beitrag für den Ernstfall."},
+     {k:"SPÖ (dafür)",t:"Schroll: Europa habe sich in eine „gefährliche Abhängigkeit“ von Energieträgern begeben."},
+     {k:"NEOS (dafür)",t:"Doppelbauer: Unabhängigkeit von fossilen Energieträgern sei nötig, mit erneuerbaren, regional erzeugten Energien und Batteriespeichern. Zur Gewerbeordnung: Hofer nennt wesentliche praktische Verbesserungen, etwa Genehmigungsfreistellungen und den Wegfall von 5.000 Vor-Ort-Betriebskontrollen."},
+     {k:"FPÖ (Kritik, bei Vorratshaltung und Gewerbeordnung dafür)",t:"Hammer fordert mehr „energiewirtschaftlichen Sachverstand“ und warnt vor „Strafsteuern“. Schiefer zur Gewerbeordnung: Der Schritt sei richtig, das „Bürokratiemonster“ werde aber nicht wirklich bekämpft."},
+     {k:"Grüne (Kritik, bei der Vorratshaltung dafür)",t:"Hammer: Es brauche einen Plan B, das Auslaufen der Pflicht für Gasversorger, Versorgungssicherheitskonzepte zu erstellen, sei zu kritisieren. Stögmüller stimmte der Vorratshaltung mit einem „Vertrauensvorschuss“ zu, die zu lagernden Güter seien nicht ausreichend bestimmt. Götze zur Gewerbeordnung: „Stückwerk“."}],
   u:"https://www.parlament.gv.at/aktuelles/pk/jahr_2026/pk0942"},
- {d:"2026-09-23",g:"Wirtschaft und Arbeit",t:"Dürrehilfe für die Landwirtschaft",h:1,
+ {d:"2026-09-23",g:"Wirtschaft und Arbeit",t:"Dürrehilfe für die Landwirtschaft",h:2,hz:"Die Beitragsgutschrift entlastet die Betriebe um rund 140 Mio. €, dazu kommen 50 Mio. € aus dem Gesundheitsbudget (Quelle). Das ist Stufe 2 (etwa 100 Mio. bis 1 Mrd. €).",
   x:"Betriebe erhalten für Oktober und November einen Beitragskredit, der die Sozialversicherungsbeiträge ersetzt (rund 140 Millionen Euro). Gegenfinanziert wird unter anderem über einen vorübergehend gesenkten Hebesatz in der bäuerlichen Krankenversicherung.",
   v:{p:["ÖVP","SPÖ"],c:["Grüne"],n:"FPÖ nannte die Hilfe zu gering, ihr Stimmverhalten nennt die Quelle nicht."},
+  b:[{k:"ÖVP (dafür)",t:"Strasser: Die Dürrehilfen seien notwendig, Vorsorge und Dürreversicherung seien an ihre Grenzen gestoßen. Lindinger: Das Paket sei aus dem Budgetvollzug finanzierbar."},
+     {k:"SPÖ (dafür)",t:"Feichtinger: Das Dürrepaket sei ein notwendiger „Feuerlöscher“."},
+     {k:"FPÖ (Kritik)",t:"Schmiedlechner: Die Hilfe reiche nicht, die Beitragsgutschrift sei ein „Taschenspielertrick“. Royer: Die Regierung habe die Dürre „völlig verschlafen“, die Hilfe komme zu spät und mit der „Gießkanne“."},
+     {k:"Grüne (Kritik)",t:"Voglauer: Die „Gießkanne“ verteile auch an Betriebe ohne große Dürreschäden."}],
   u:"https://www.parlament.gv.at/aktuelles/pk/jahr_2026/pk0839"},
- {d:"2026-07-10",g:"Staatsfinanzen",t:"Doppelbudget 2027 und 2028",h:3,
+ {d:"2026-07-10",g:"Staatsfinanzen",t:"Doppelbudget 2027 und 2028",h:3,hz:"Ausgaben 2027 von 128,2 Mrd. € und 2028 von 129 Mrd. € (Quelle). Das ist Stufe 3 (mindestens 1 Mrd. € im Jahr).",
   x:"Defizitziel 3,5 Prozent der Wirtschaftsleistung 2027 und 3 Prozent 2028, damit soll das EU-Defizitverfahren enden. Geplant sind 2027 Einnahmen von 112,7 und Ausgaben von 128,2 Milliarden Euro, 2028 115,8 und 129 Milliarden. Enthalten sind unter anderem eine Paketsteuer, die Pensionsanpassung 2027 und eingefrorene Familienleistungen, dazu Investitionen von rund 32 Milliarden Euro in Bahn und Straße.",
   v:{p:P,n:"Die Quelle nennt das Verhalten der Oppositionsparteien nicht."},
+  b:[{k:"SPÖ (dafür)",t:"Krainer: Das Budget sei ein Kompromiss, der „sich sehen lassen“ könne. Banken, Konzerne und Besserverdienende trügen mehr als die Hälfte zur Sanierung bei."},
+     {k:"ÖVP (dafür)",t:"Gödl: ein „Doppelbudget für Aufschwung, Leistungsgerechtigkeit und Reformen“."},
+     {k:"NEOS (dafür)",t:"Shetty: Das Budget mache nicht jeden glücklich, das liege in der Natur eines Koalitionskompromisses."},
+     {k:"FPÖ (Kritik)",t:"Schiefer: „mutlos, reformlos und zukunftslos“."},
+     {k:"Grüne (Kritik)",t:"Gewessler: eine „in Zahlen gegossene Ungerechtigkeit“, weil Vermögende nicht über eine Erbschaftssteuer beitrügen."}],
   u:"https://www.parlament.gv.at/aktuelles/news/Hitzige-Debatte-ueber-das-Doppelbudget-2027-28",
   w:[{t:"Beschluss und Eckzahlen (salzburg24)",u:"https://www.salzburg24.at/news/oesterreich/doppelbudget-20272028-beschlossen-wo-oesterreich-jetzt-spart-und-investiert-art-331479"}]},
- {d:"2026-06-10",g:"Staatsfinanzen",t:"Budgetmaßnahmengesetz 2026",h:2,
+ {d:"2026-06-10",g:"Staatsfinanzen",t:"Budgetmaßnahmengesetz 2026",h:2,hz:"Einsparungen von rund 100 Mio. € bis 2030, dazu 70 Mio. € Mehrausgaben für die Mitarbeiterprämie im laufenden Jahr (Quelle). Das liegt an der Untergrenze von Stufe 2.",
   x:"Acht Gesetze mit rund 100 Millionen Euro Einsparungen bis 2030: schärfere Regeln gegen Scheinfirmen, Pauschalgebühren für Aufenthaltstitel, die steuerfreie Mitarbeiterprämie sinkt von 1.000 auf 500 Euro, niedrigere Reisekostenzuschüsse im öffentlichen Dienst.",
   v:{p:P,c:["Grüne"],n:"Das Kontenregister-Gesetz beschlossen Koalition und Grüne gemeinsam mit Zweidrittelmehrheit. FPÖ: nicht genannt."},
-  u:"https://www.parlament.gv.at/aktuelles/pk/jahr_2026/pk0531"},
- {d:"2026-05-21",g:"Wirtschaft und Arbeit",t:"Weniger Mehrwertsteuer auf Grundnahrungsmittel",h:3,
+  b:[{k:"Regierung (dafür)",t:"Finanzminister Marterbauer: „Budgetsanierung macht kein Vergnügen, aber sie ist notwendig“."},
+     {k:"Grüne (Kritik)",t:"Tomaselli: Die Bekämpfung von Steuerbetrug werde nicht gelingen, wenn im Bereich Personal eingespart wird (sinngemäß)."},
+     {k:"FPÖ (Kritik)",t:"Kolm: Das Gesetz löse keine Strukturprobleme (sinngemäß). ÖVP, SPÖ und NEOS: keine eigenen Argumente in der Quelle."}],
+  u:"https://www.parlament.gv.at/aktuelles/pk/jahr_2026/pk0531",
+  w:[{t:"Nationalrat fixiert erste budgetbegleitende Maßnahmen (parlament.gv.at)",u:"https://www.parlament.gv.at/aktuelles/news/Nationalrat-fixiert-erste-budgetbegleitende-Massnahmen"}]},
+ {d:"2026-05-21",g:"Wirtschaft und Arbeit",t:"Weniger Mehrwertsteuer auf Grundnahrungsmittel",h:3,hz:"Steuerausfall von 400 Mio. € im Jahr 2027 laut Finanzministerium (Stufe 2 nach Budget). Die Senkung betrifft aber alle privaten Haushalte (laut Regierung im Schnitt rund 100 € Ersparnis im Jahr). Das ergibt Stufe 3 nach Betroffenen.",
   x:"Der Steuersatz auf ausgewählte Grundnahrungsmittel wie Milch, Butter, Brot, Eier sowie viele Obst- und Gemüsesorten sinkt unbefristet von 10 auf 4,9 Prozent, gültig ab 1. Juli.",
   v:{p:P,n:"Weitere Parteien nennt die Quelle nicht."},
+  b:[{k:"ÖVP, SPÖ, NEOS (dafür)",t:"Laut Regierung sparen Haushalte durchschnittlich rund 100 € pro Jahr. Einzelne Abgeordnete nennt die Quelle nicht."},
+     {k:"FPÖ und Grüne (Kritik)",t:"Die Gegenfinanzierung durch eine Paketsteuer sei „keine wirkliche Entlastung“. Einzelne Abgeordnete nennt die Quelle nicht."}],
   u:"https://www.parlament.gv.at/aktuelles/news/Nationalrat-beschliesst-Umsatzsteuersenkung-auf-Grundnahrungsmittel/"},
- {d:"2026-05-20",g:"Gesellschaft",t:"EU-Asyl- und Migrationspakt, Familiennachzug",h:3,
+ {d:"2026-05-20",g:"Gesellschaft",t:"EU-Asyl- und Migrationspakt, Familiennachzug",h:3,hz:"Die Quelle nennt keine Kostenzahl. Innenminister Karner spricht von der größten Asyl- und Fremdenrechtsnovelle seit mehr als 20 Jahren, das Thema wurde breit diskutiert. Einstufung nach dem Maßstab „zentrales Thema“.",
   x:"Umsetzung des EU-Asyl- und Migrationspakts, unter anderem mit einem Screening statt des bisherigen Zulassungsverfahrens und längeren Anhaltungen an den EU-Außengrenzen. Der Familiennachzug wird aus dem Asyl- ins Niederlassungsrecht überführt und in ein Quotensystem aufgenommen.",
-  v:{p:P,t:["Grüne"],n:"Die FPÖ kritisierte das Paket als „Unterwerfung unter die Europäische Union“, ihr Abstimmungsverhalten nennt die Quelle nicht."},
-  u:"https://www.parlament.gv.at/aktuelles/news/Nationalrat-ebnet-Weg-fuer-Quotenregelung-bei-Familiennachzug"},
- {d:"2026-02-25",g:"Gesellschaft",t:"Gesetz gegen Shrinkflation („Mogelpackungen“)",h:2,
+  v:{p:["ÖVP","SPÖ","NEOS"],t:["Grüne"],c:["FPÖ"],n:"Laut Quelle lehnte die FPÖ das gesamte Paket ab. Die Grünen stimmten der Obsorge für unbegleitete Minderjährige zu, ihr Verhalten zum Anpassungsgesetz und zur Familiennachzugs-Novelle nennt die Quelle nicht ausdrücklich."},
+  b:[{k:"ÖVP (dafür)",t:"Gödl: ein „Meilenstein“ in der Asylpolitik. Falkner: klarere, schnellere Verfahren, beim Familiennachzug ein steuerbares System, das auch auf null gesetzt werden könne. Karner: Die Quote sichere die Entlastung des Systems, der Pakt sei aber keine „Wundertüte“."},
+     {k:"SPÖ (dafür)",t:"Oxonitsch: Migration sei nur gemeinsam lösbar. Erasim: Einzelne Länder sollen nicht überproportional Verantwortung tragen."},
+     {k:"NEOS (dafür)",t:"Wotschke: Das Problem langsamer Verfahren werde angegangen, die Obsorge für unbegleitete Minderjährige sei ein Meilenstein."},
+     {k:"Grüne (teils)",t:"Prammer: Die Umsetzung sei „mittelprächtig“ gelungen, rechtsstaatliche Standards würden „heruntergeschraubt“, etwa bei den Rechtsmittelfristen. Zadić begrüßt die langjährige Forderung zur Obsorge und rät bei der Quote zu „vorausschauend fahren“."},
+     {k:"FPÖ (dagegen)",t:"Darmann: eine „frevelhafte Ausrollung des roten Teppichs für Massenmigration“, die Quote sei „in höchstem Maße verantwortungslos“. Heiß: ein „trojanisches Pferd der Massenzuwanderung“."}],
+  u:"https://www.parlament.gv.at/aktuelles/pk/jahr_2026/pk0440",
+  w:[{t:"Nationalrat ebnet Weg für Quotenregelung bei Familiennachzug (parlament.gv.at)",u:"https://www.parlament.gv.at/aktuelles/news/Nationalrat-ebnet-Weg-fuer-Quotenregelung-bei-Familiennachzug"}]},
+ {d:"2026-02-25",g:"Gesellschaft",t:"Gesetz gegen Shrinkflation („Mogelpackungen“)",h:2,hz:"Die Quelle nennt keine Kosten- und keine Betroffenenzahl, die Kennzeichnungspflicht betrifft aber alle Konsumentinnen und Konsumenten. Einstufung redaktionell nach „sichtbar diskutiert“.",
   x:"Ab April 2026 muss der Handel darauf hinweisen, wenn bei gleicher Verpackungsgröße weniger Inhalt im Produkt ist.",
   v:{p:["ÖVP","SPÖ","NEOS","Grüne"],c:["FPÖ"]},
+  b:[{k:"SPÖ (dafür)",t:"Herr: Das Gesetz stärke Konsumentinnen und Konsumenten, die „versteckte Teuerung“ werde sichtbar."},
+     {k:"NEOS (dafür)",t:"Hofer: Shrinkflation soll für Unternehmen so unattraktiv werden, dass sie nicht mehr vorkommt."},
+     {k:"ÖVP (dafür, differenziert)",t:"Jeitler-Cincelli: Transparenz sei „kein Allheilmittel“, die Maßnahme aber vertretbar."},
+     {k:"Grüne (dafür)",t:"Zadić: begrüßt den Schritt, fordert aber mehr Maßnahmen für leistbare Lebensmittel."},
+     {k:"FPÖ (dagegen)",t:"Schiefer: mehr Verwaltungsaufwand. Kolm: Eigenverantwortung der Konsumenten, warnt vor „mehr Kontrolle, mehr Verwaltung, mehr Bürokratie“."}],
   u:"https://www.parlament.gv.at/aktuelles/news/Nationalrat-beschliesst-Gesetz-zur-Shrinkflation"},
- {d:"2025-12-11",g:"Gesellschaft",t:"Kopftuchverbot an Schulen bis 14 Jahre",h:3,
+ {d:"2025-12-11",g:"Gesellschaft",t:"Kopftuchverbot an Schulen bis 14 Jahre",h:3,hz:"Die Quelle nennt keine Betroffenenzahl. Der Strafrahmen für ungerechtfertigtes Fernbleiben vom Unterricht steigt von 110 bis 440 € auf 150 bis 800 €. Einstufung nach dem Maßstab „zentrales, breit diskutiertes Thema“.",
   x:"Verbot für Schülerinnen bis zum 14. Lebensjahr. Im selben Beschluss wird der Strafrahmen für ungerechtfertigtes Fernbleiben vom Unterricht von 110 bis 440 Euro auf 150 bis 800 Euro angehoben.",
   v:{p:["FPÖ","ÖVP","SPÖ","NEOS"],c:["Grüne"]},
+  b:[{k:"Grüne (dagegen)",t:"Maurer sah „Handlungsbedarf“, hielt die Novelle aber für „nicht verfassungskonform“."},
+     {k:"FPÖ (dafür, wollte mehr)",t:"Die FPÖ wollte das Verbot auf Lehrerinnen ausweiten, ihr Antrag fand keine Mehrheit."},
+     {k:"ÖVP, SPÖ, NEOS (dafür)",t:"Die Quelle nennt zu diesem Gesetz keine Argumente der drei Fraktionen."}],
   u:"https://www.parlament.gv.at/aktuelles/news/Nationalrat-beschliesst-Kopftuchverbot-fuer-unter-14-jaehrige-Schuelerinnen"},
- {d:"2025-10-16",g:"Gesellschaft",t:"Pensionsanpassung 2026",h:3,
+ {d:"2025-10-16",g:"Gesellschaft",t:"Pensionsanpassung 2026",h:3,hz:"Laut Sozialministerin Schumann erhalten 71,4 % aller ASVG-Pensionistinnen und -Pensionisten die volle Anpassung. Das betrifft mehr als eine Million Menschen und damit Stufe 3.",
   x:"Pensionen bis 2.500 Euro im Monat steigen um die volle Inflationsrate von 2,7 Prozent, höhere Pensionen um einen Fixbetrag von 67,50 Euro im Monat. Wer 2025 in Pension geht, erhält die halbe Erhöhung.",
-  v:{p:["ÖVP","SPÖ","NEOS","Grüne"],c:["FPÖ"],n:"Laut Quelle hat die FPÖ nicht zugestimmt."},
-  u:"https://www.parlament.gv.at/aktuelles/news/Nationalrat-beschliesst-Trinkgeld-Pauschalen-und-Weiterbildungsbeihilfe"},
- {d:"2025-10-16",g:"Wirtschaft und Arbeit",t:"Weiterbildungsbeihilfe",h:2,
+  v:{p:["ÖVP","SPÖ","NEOS","Grüne"],c:["FPÖ"],n:"Die Begrenzung der Sonderpensionen wurde einstimmig beschlossen, auch mit den Stimmen von FPÖ und Grünen."},
+  b:[{k:"FPÖ (dagegen)",t:"Belakowitsch: Eine Anpassung unter der Inflation lehne sie ab, die Regierung „greife den Pensionisten in die Tasche“. Wurm: Die Inflation liege bei 4 %, die Anpassung bei 2,7 %."},
+     {k:"SPÖ (dafür)",t:"Muchitsch: Alle Pensionen würden angehoben, der Fixbetrag werde monatlich ausgezahlt, nicht einmalig."},
+     {k:"Grüne (dafür, mit Kritik)",t:"Koza: Die zentrale Forderung, volle Abgeltung für niedrige und mittlere Pensionen, sei erfüllt. Er kritisiert, dass der Sicherungsbeitrag der Luxuspensionen seit Jahren schrumpfe."},
+     {k:"ÖVP (dafür)",t:"Wöginger: Ein Inflationsausgleich bis zu einer bestimmten Höhe plus Sockelbetrag sei nicht neu."},
+     {k:"NEOS (dafür)",t:"Shetty: Der Bund müsse jährlich 30 Mrd. € für die Ausfinanzierung des Pensionssystems aufwenden, der Beschluss sei ein „deutlicher Kurswechsel“."}],
+  u:"https://www.parlament.gv.at/aktuelles/pk/jahr_2025/pk0908",
+  w:[{t:"Parlamentsmeldung (parlament.gv.at)",u:"https://www.parlament.gv.at/aktuelles/news/Nationalrat-beschliesst-Trinkgeld-Pauschalen-und-Weiterbildungsbeihilfe"}]},
+ {d:"2025-10-16",g:"Wirtschaft und Arbeit",t:"Weiterbildungsbeihilfe",h:2,hz:"Für die Beihilfe stehen 150 Mio. € pro Jahr zur Verfügung (Quelle). Das ist Stufe 2 (etwa 100 Mio. bis 1 Mrd. €).",
   x:"Nachfolge der Bildungskarenz ab Jänner 2026: Mindestbetrag 1.212 Euro im Monat, 150 Millionen Euro pro Jahr, mit strengeren Auflagen zum Bildungsziel.",
-  v:{n:"Mehrheitlich beschlossen, Abstimmungsverhalten der Klubs in der Quelle nicht genannt."},
-  u:"https://www.parlament.gv.at/aktuelles/news/Nationalrat-beschliesst-Trinkgeld-Pauschalen-und-Weiterbildungsbeihilfe"},
- {d:"2025-10-16",g:"Wirtschaft und Arbeit",t:"Einheitliche Trinkgeld-Pauschalen",h:1,
+  v:{p:["ÖVP","SPÖ","NEOS"],c:["FPÖ","Grüne"],n:"Laut Plenarprotokoll-Datenbank des Parlaments (Gesetzesvorschlag in dritter Lesung): dafür ÖVP, SPÖ, NEOS, dagegen FPÖ und Grüne."},
+  b:[{k:"ÖVP (dafür)",t:"Zopf: Die Beihilfe sei eine Weiterentwicklung der Bildungskarenz, die teils „nicht ordentlich“ genutzt worden sei. Sieber: Es brauche Einsparungen."},
+     {k:"SPÖ (dafür)",t:"Ministerin Schumann: Die Maßnahme solle vor allem Menschen mit geringen formalen Bildungsabschlüssen helfen, der Mindestbetrag sei deutlich angehoben worden. Teiber: ein „bitterer Kompromiss“ wegen der Sparnotwendigkeit."},
+     {k:"NEOS (dafür)",t:"Gasser: Bei der Bildungskarenz habe es eine Kostenexplosion gegeben, sie sei zu oft als „Verlängerung der Elternkarenz“ genutzt worden."},
+     {k:"FPÖ (dagegen)",t:"Wurm: eine klare Einsparung zulasten von Arbeitnehmenden, besonders von Frauen. Schuch-Gubik: eine Verschlechterung, Betroffenen drohten hohe Rückforderungen."},
+     {k:"Grüne (dagegen)",t:"Koza: keine echte Nachfolge der Bildungskarenz, die Selbstbestimmung gehe zugunsten „betrieblicher Verwertbarkeit“ verloren. Neßler: „besser als nix“, aber ein „Rückschritt für Frauen“."}],
+  u:"https://www.parlament.gv.at/aktuelles/pk/jahr_2025/pk0907",
+  w:[{t:"Nationalrat beschließt Trinkgeld-Pauschalen und Weiterbildungsbeihilfe (parlament.gv.at)",u:"https://www.parlament.gv.at/aktuelles/news/Nationalrat-beschliesst-Trinkgeld-Pauschalen-und-Weiterbildungsbeihilfe"},{t:"Gesetzesvorschlag 232 d.B. mit Abstimmung (parlament.gv.at)",u:"https://www.parlament.gv.at/gegenstand/XXVIII/I/232"}]},
+ {d:"2025-10-16",g:"Wirtschaft und Arbeit",t:"Einheitliche Trinkgeld-Pauschalen",h:1,hz:"Die Quelle nennt keine Kosten- und keine Betroffenenzahl. Die monatlichen Obergrenzen betragen 65 € (2026), 85 € (2027) und 100 € (2028). Einstufung redaktionell.",
   x:"Ab 2026 gelten österreichweit einheitliche Pauschalen für die Sozialversicherungsbeiträge auf Trinkgelder. Trinkgeld bleibt steuerfrei.",
-  v:{p:["ÖVP","SPÖ","NEOS","Grüne"],n:"FPÖ: nicht genannt."},
-  u:"https://www.parlament.gv.at/aktuelles/news/Nationalrat-beschliesst-Trinkgeld-Pauschalen-und-Weiterbildungsbeihilfe"},
- {d:"2025-07-09",g:"Gesellschaft",t:"Überwachung verschlüsselter Nachrichten (Messenger)",h:3,
+  v:{p:["ÖVP","SPÖ","NEOS","Grüne"],c:["FPÖ"],n:"Laut Quelle: breite Mehrheit, nur die FPÖ stimmte dagegen. Die Regierungsvorlage zu den freien Dienstnehmerinnen und Dienstnehmern wurde einstimmig angenommen."},
+  b:[{k:"Regierung (dafür)",t:"Ministerin Schumann: ein „guter Kompromiss“, die Sozialversicherungsabgaben seien nach oben gedeckelt, Trinkgeld bleibe steuerfrei."},
+     {k:"SPÖ (dafür)",t:"Muchitsch: ein „gutes Ergebnis für alle Beteiligten“. Seemayer: Ohne Einbeziehung der Trinkgelder in die Sozialversicherung wäre das ein „wahrer Pensionsraub“."},
+     {k:"ÖVP (dafür)",t:"Egger: ein „echter Meilenstein“. Graf: Ohne Neuregelung drohten Betrieben hohe Nachzahlungen."},
+     {k:"NEOS (dafür)",t:"Oberhofer: Trinkgeld bleibe steuerfrei, aus 36 Regelungen werde eine einheitliche Lösung."},
+     {k:"Grüne (dafür)",t:"Götze: Die Regelung schaffe Rechtssicherheit für Arbeitnehmerinnen, Arbeitnehmer und Arbeitgeber."},
+     {k:"FPÖ (dagegen)",t:"Belakowitsch: eine „massive Belastung“ für Kellnerinnen und Kellner. Wurm: ein „Bürokratiemonster“."}],
+  u:"https://www.parlament.gv.at/aktuelles/pk/jahr_2025/pk0906",
+  w:[{t:"Parlamentsmeldung (parlament.gv.at)",u:"https://www.parlament.gv.at/aktuelles/news/Nationalrat-beschliesst-Trinkgeld-Pauschalen-und-Weiterbildungsbeihilfe"}]},
+ {d:"2025-07-09",g:"Gesellschaft",t:"Überwachung verschlüsselter Nachrichten (Messenger)",h:3,hz:"Die Quelle nennt keine Kostenzahl. Namentliche Abstimmung: 105 Ja, 71 Nein. Einstufung nach dem Maßstab „zentrales, breit diskutiertes Thema“.",
   x:"Die Direktion Staatsschutz und Nachrichtendienst darf unter eng gefassten Voraussetzungen, etwa bei Verdacht auf Anschlagspläne, auch verschlüsselte Chats mit Spionagesoftware auslesen, mit Kontrollmechanismen. Namentliche Abstimmung.",
-  v:{p:["ÖVP","SPÖ"],c:["FPÖ","Grüne"],t:["NEOS"],n:"NEOS stimmten in Teilen zu."},
-  u:"https://www.parlament.gv.at/aktuelles/news/Nationalrat-beschliesst-Messenger-Ueberwachung/"},
- {d:"2025-06-18",g:"Staatsfinanzen",t:"Doppelbudget 2025 und 2026",h:2,
+  v:{p:["ÖVP","SPÖ"],c:["FPÖ","Grüne"],t:["NEOS"],n:"NEOS stimmten in Teilen zu, die Abgeordneten Krisper und Scherak stimmten dagegen. Dritte Lesung: 176 abgegebene Stimmen, 105 Ja, 71 Nein."},
+  b:[{k:"ÖVP (dafür)",t:"Gödl: ein „Meilenstein“. Gerstl hält das Gesetz für verhältnismäßig und verfassungskonform. Falkner: Es gebe keine Massenüberwachung, der Rechtsstaat dürfe sich nicht „blind und taub“ machen."},
+     {k:"SPÖ (dafür)",t:"Köllner: Die Vorlage enthalte Schutzmechanismen, nur bei konkretem Verdacht, mit richterlicher Kontrolle und als „Ultima Ratio“."},
+     {k:"NEOS (teils)",t:"Shetty: Größtmöglicher Rechtsschutz und engste Anwendungsgrenzen seien nicht verhandelbar gewesen, Massenüberwachung sei ausgeschlossen."},
+     {k:"FPÖ (dagegen)",t:"Darmann: ein überschießender, verfassungswidriger Grundrechtseingriff. Fürst: eine „Totalüberwachung“, offen gehaltene Sicherheitslücken könnten von Kriminellen genutzt werden."},
+     {k:"Grüne (dagegen)",t:"Zorba: Das Gesetz sei technisch nicht realisierbar und rechtlich nicht haltbar, die Grünen prüfen eine Klage vor dem VfGH. Zadić fordert statt der Überwachung mehr Personal und bessere Ausstattung für den Geheimdienst."},
+     {k:"Regierung (dafür)",t:"Innenminister Karner: Die Gefährderüberwachung sei notwendig, um „auf Augenhöhe“ gegen Terroristen vorzugehen."}],
+  u:"https://www.parlament.gv.at/aktuelles/pk/jahr_2025/pk0661",
+  w:[{t:"Nationalrat beschließt Messenger-Überwachung (parlament.gv.at)",u:"https://www.parlament.gv.at/aktuelles/news/Nationalrat-beschliesst-Messenger-Ueberwachung"},{t:"Parlamentsmeldung (parlament.gv.at)",u:"https://www.parlament.gv.at/aktuelles/news/Nationalrat-beschliesst-Messenger-Ueberwachung/"}]},
+ {d:"2025-06-18",g:"Staatsfinanzen",t:"Doppelbudget 2025 und 2026",h:3,hz:"Ausgaben 2025 von 123,2 Mrd. € und 2026 von 125,9 Mrd. €, Konsolidierungsmaßnahmen von rund 15 Mrd. € in zwei Jahren (Quelle). Das ist Stufe 3.",
   x:"Geplante Ausgaben 2025: 123,2 Milliarden Euro bei Einnahmen von 105,1 Milliarden Euro (Defizit 18,1 Milliarden). 2026: 125,9 Milliarden Euro Ausgaben, 107,6 Milliarden Einnahmen (Defizit 18,3 Milliarden).",
-  v:{n:"Abstimmungsverhalten in der Quelle nicht genannt."},
-  u:"https://www.parlament.gv.at/aktuelles/news/in-einfacher-sprache/Nationalrat-beschliesst-Budget-fuer-2025-und-2026"},
- {d:"2025-03-07",g:"Wirtschaft und Arbeit",t:"Bildungskarenz und Bildungsteilzeit gestrichen",h:2,
+  v:{p:["ÖVP","SPÖ","NEOS"],c:["FPÖ","Grüne"],n:"Laut Quelle wurden die Bundesfinanzgesetze mit den Stimmen von ÖVP, SPÖ und NEOS beschlossen. Das Parlamentsbudget und die Budgets der Obersten Organe erhielten einhellige Zustimmung. FPÖ und Grüne stimmten den Bundesfinanzgesetzen damit nicht zu."},
+  b:[{k:"FPÖ (dagegen)",t:"Kickl: Der Bevölkerung werde ein „gigantischer Belastungshammer“ zugemutet, untere Einkommensschichten und „Leistungsträger“ würden überproportional belastet."},
+     {k:"Grüne (dagegen)",t:"Kritik an falscher Prioritätensetzung, Kürzungen für sozial schwache Familien und im Umweltsektor. Die Quelle nennt keine einzelnen Abgeordneten."},
+     {k:"SPÖ (dafür)",t:"Kucher: Banken, Energiekonzerne und Stiftungen müssten einen „fairen Beitrag“ leisten, es gebe keine Kürzungen in Bildung, Gesundheit und Arbeitsmarkt."},
+     {k:"ÖVP (dafür)",t:"Wöginger: Das Wirtschaftswachstum als „zarte Pflänzchen“ werde durch Offensivmaßnahmen unterstützt."},
+     {k:"NEOS (dafür)",t:"Nach dem Ende der „Gießkannenpolitik“ seien weitere Reformschritte wichtig. Die Quelle nennt keinen einzelnen Abgeordneten."},
+     {k:"Regierung (dafür)",t:"Finanzminister Marterbauer: Mit dem Budget sei eine Trendwende in der Budgetpolitik eingeleitet."}],
+  u:"https://www.parlament.gv.at/aktuelles/pk/jahr_2025/pk0565",
+  w:[{t:"Parlamentsmeldung (parlament.gv.at)",u:"https://www.parlament.gv.at/aktuelles/news/in-einfacher-sprache/Nationalrat-beschliesst-Budget-fuer-2025-und-2026"}]},
+ {d:"2025-03-07",g:"Wirtschaft und Arbeit",t:"Bildungskarenz und Bildungsteilzeit gestrichen",h:2,hz:"Die Ausgaben für die Bildungskarenz stiegen von 236 Mio. € (2019) auf 646 Mio. € (2024), diese Förderung fällt weg (Quelle). Das ist Stufe 2.",
   x:"Im Budgetsanierungsmaßnahmengesetz 2025 wird die staatliche Förderung gestrichen, Weiterbildungsgeld und Bildungsteilzeitgeld laufen Ende März 2025 aus, mit Übergangsregeln für laufende Fälle.",
-  v:{n:"Abstimmungsverhalten der Klubs in der Quelle nicht genannt."},
-  u:"https://www.parlament.gv.at/aktuelles/news/Nationalrat-besiegelt-vorlaeufiges-Aus-fuer-Bildungskarenz"},
- {d:"2026-04-23",g:"Gesundheit und Pflege",t:"Wohnschirm verlängert, Qualitätskontrollen bei häuslicher Pflege",h:2,
+  v:{c:["Grüne"],n:"Die Koalition (ÖVP, SPÖ, NEOS) brachte den Abänderungsantrag ein, eine gesonderte Abstimmung nennt die Quelle für sie nicht. Die Grünen lehnten die Abschaffung in getrennter Abstimmung ab. FPÖ: nicht genannt."},
+  b:[{k:"Begründung der Regierungsseite (dafür)",t:"Evaluierungen zeigten geringe oder negative Wirkungen auf Beschäftigung und Einkommen. NEOS (Gasser): Die Bildungskarenz habe dem Arbeitsmarkt nicht geholfen. ÖVP (Lindinger): Als Nachfolge solle ein „treffsicheres Modell“ aufgestellt werden. SPÖ (Teiber): Man setze alles daran, ein Nachfolgemodell zu schaffen."},
+     {k:"Grüne (dagegen)",t:"Koza: Man müsse künftig „reich sein“, um sich Weiterbildung zu leisten. Die Grünen forderten eine zielsichere Reform statt der Abschaffung."},
+     {k:"FPÖ (Kritik am Paket)",t:"Schiefer befürchtet, dass nach dem Paket nicht viele Reformen übrig bleiben. Leinfellner nennt die Regierung eine „Verliererkoalition“."}],
+  u:"https://www.parlament.gv.at/aktuelles/pk/jahr_2025/pk0119",
+  w:[{t:"Nationalrat besiegelt vorläufiges Aus für Bildungskarenz (parlament.gv.at)",u:"https://www.parlament.gv.at/aktuelles/news/Nationalrat-besiegelt-vorlaeufiges-Aus-fuer-Bildungskarenz"}]},
+ {d:"2026-04-23",g:"Gesundheit und Pflege",t:"Wohnschirm verlängert, Qualitätskontrollen bei häuslicher Pflege",h:2,hz:"Zahlen dazu wurden nicht ausgewertet. Einstufung redaktionell.",
   x:"Wohnschirm (Hilfe bei drohendem Wohnungsverlust) und Schulstarthilfe laufen bis Ende 2029. Das Pflegegeldgesetz erweitert die Qualitätskontrollen bei häuslicher Pflege und stellt den Angehörigenbonus klar.",
   v:{p:["ÖVP","SPÖ","NEOS","FPÖ","Grüne"],n:"Beide Beschlüsse einstimmig. Kritik gab es trotzdem."},
   b:[{k:"FPÖ",t:"Wohnschirm sei ein „politisches Placebo“ (Oberlechner); die Pflegegeld-Novelle sei unzureichend, es fehlten Maßnahmen gegen willkürliche Einstufungen."},
      {k:"Grüne",t:"Die Befristung bis 2029 sei zu kurz (Anträge auf unbefristete Verlängerung fanden keine Mehrheit); Tomaselli kritisierte, Wohnbauförderungsmittel würden zum Stopfen von Budgetlöchern verwendet."},
      {k:"ÖVP, NEOS",t:"Der Bund solle nur in Ausnahmesituationen einspringen, daher die Befristung."}],
   u:"https://www.parlament.gv.at/aktuelles/pk/jahr_2026/pk0343"},
- {d:"2025-12-11",g:"Gesundheit und Pflege",t:"Gesundheitsreformfonds (500 Mio. Euro pro Jahr bis 2030)",h:3,
+ {d:"2025-12-11",g:"Gesundheit und Pflege",t:"Gesundheitsreformfonds (500 Mio. Euro pro Jahr bis 2030)",h:3,hz:"500 Mio. € pro Jahr bis 2030 (Stufe 2 nach Budget). Die Stufe 3 beruht auf einer redaktionellen Einstufung, weil die Gesundheitsreform alle Versicherten betrifft und breit diskutiert wurde.",
   x:"Aus erhöhten Zuzahlungen der Pensionsversicherung fließen jährlich rund 500 Millionen Euro in drei Fonds bei ÖGK, SVS und BVAEB, vor allem für den Ausbau der Versorgung im niedergelassenen Bereich und Prävention.",
   v:{p:["ÖVP","SPÖ","NEOS"],c:["FPÖ","Grüne"]},
   b:[{k:"FPÖ",t:"Ein „völlig unnötiges Konstrukt“ (Belakowitsch); eine Verbesserung für Patientinnen und Patienten sei nicht zu erwarten, eine Reform „nicht einmal ansatzweise in Sicht“ (Kaniak); Pensionisten finanzierten den Fonds und warteten trotzdem auf Behandlung (Wurm)."},
      {k:"Grüne",t:"Ein „potemkinsches Dorf“ (Schallmeiner): Die Mittel würden großteils vorab ausgezahlt, die Kassen bekämen sie unabhängig vom Erreichen der Ziele. Drei weitere Geldströme verschärften die Zersplitterung der Finanzierung (Koza)."},
      {k:"SPÖ",t:"Der Fonds sei ein Schritt weg von der „Zwei-Klassen-Medizin“ (Kucher)."}],
   u:"https://www.parlament.gv.at/aktuelles/pk/jahr_2025/pk1177"},
- {d:"2026-03-25",g:"Medien und Rechtsstaat",t:"Medienfreiheitsgesetz-Begleitgesetz und Politische-Werbung-Gesetz",h:2,
+ {d:"2026-03-25",g:"Medien und Rechtsstaat",t:"Medienfreiheitsgesetz-Begleitgesetz und Politische-Werbung-Gesetz",h:2,hz:"Zahlen dazu wurden nicht ausgewertet. Einstufung redaktionell.",
   x:"Umsetzung des Europäischen Medienfreiheitsgesetzes (unter anderem frühere Ausschreibung des ORF-Generaldirektors) und der EU-Regeln zur Kennzeichnung politischer Werbung.",
   v:{p:["ÖVP","SPÖ","NEOS"],c:["Grüne"],n:"Die FPÖ kritisierte beide Pakete, ihr Stimmverhalten nennt die Quelle nicht."},
   b:[{k:"FPÖ",t:"Die EU mische sich in Bereiche ohne Zuständigkeit ein; die Regeln seien „ein Anschlag auf den freien politischen Wettbewerb“ (Schilchegger), Österreich regle politische Werbung bereits, drei zuständige Behörden seien „Murks“."},
      {k:"Grüne",t:"Man unterstütze die EU-Regeln im Grundsatz, wolle aber das „Kopfverbot“ in Regierungsinseraten auch auf Kammerpräsidenten ausweiten (Maurer). Die SPÖ habe das blockiert."},
      {k:"ÖVP",t:"Das Gesetz sichere Medienvielfalt und Unabhängigkeit, Medien seien „kein lästiger Störfaktor“ (Jachs)."}],
   u:"https://www.parlament.gv.at/aktuelles/pk/jahr_2026/pk0242"},
- {d:"2026-11-18",g:"Medien und Rechtsstaat",t:"Medienpaket mit Zustellförderung für Zeitungen",h:2,
+ {d:"2026-11-18",g:"Medien und Rechtsstaat",t:"Medienpaket mit Zustellförderung für Zeitungen",h:2,hz:"Zahlen dazu wurden nicht ausgewertet. Einstufung redaktionell.",
   x:"26,5 Millionen Euro pro Jahr für die Zustellung abonnierter Zeitungen und regionaler Wochenblätter, der Fonds für digitale Transformation wird 2027 und 2028 aufgestockt, dazu eine unabhängige Kontaktstelle für bedrohte Journalistinnen und Journalisten.",
   v:{p:["ÖVP","SPÖ","NEOS","Grüne"],c:["FPÖ"]},
   b:[{k:"FPÖ",t:"Gratiszeitungen wie „Heute“ oder „oe24“ seien von der Förderung ausgeschlossen, bevorzugt würden der Regierung nahestehende Medien („Klientelpolitik“, Hafenecker)."},
@@ -137,14 +208,24 @@ function seite(){
   var gr=[]; M.forEach(function(m){ if(gr.indexOf(m.g)<0) gr.push(m.g); });
   var J=new Date().getFullYear();
   var h='<h1 class="lh">Beschlossene <span style="white-space:nowrap">Gesetze'
-   +infoIcon("Gesetzesbeschlüsse des Nationalrats seit dem Amtsantritt der Bundesregierung am 3.3.2025, neueste zuerst. Eine Auswahl aus den Gesetzesbeschlüssen des Nationalrats (XXVIII. Gesetzgebungsperiode). Aufgenommen werden Beschlüsse ab Stufe 2 oder solche, bei denen mindestens eine Fraktion dagegen gestimmt hat; Stufe 1 nur ausnahmsweise. Sie müssen sich mit Datum und Quelle auf parlament.gv.at belegen lassen. Die Liste ist nicht vollständig und von Hand gepflegt, die Auswahl ist eine Entscheidung dieser Seite.")+'</span></h1>'
+   +infoIcon("Gesetzesbeschlüsse des Nationalrats seit dem Amtsantritt der Bundesregierung am 3.3.2025, neueste zuerst. Eine Auswahl aus den Gesetzesbeschlüssen des Nationalrats (XXVIII. Gesetzgebungsperiode). Aufgenommen werden Beschlüsse ab Stufe 2 oder solche, bei denen mindestens eine Fraktion dagegen oder nur teilweise dafür gestimmt hat. Die Kriterien stehen unten ausführlich. Sie müssen sich mit Datum und Quelle auf parlament.gv.at belegen lassen. Die Liste ist nicht vollständig und von Hand gepflegt, die Auswahl ist eine Entscheidung dieser Seite.")+'</span></h1>'
    +'<div class="filter" id="tt" role="tablist" aria-label="Ansicht">'+TABS.map(function(t){ return '<button data-t="'+t[0]+'"'+(t[0]===fT?' class="on"':'')+'>'+t[1]+'</button>'; }).join("")+'</div>'
+   +kriterien()
    +'<p class="note" id="tx"></p>'
    +'<div class="filter gr" id="tg" role="group" aria-label="Gruppen"><button class="on" data-g="">Alle Gruppen</button>'+gr.map(function(g){ return '<button data-g="'+g+'">'+g+'</button>'; }).join("")+'</div><div id="ml"></div>';
   app.innerHTML=h+fussnote();
   document.getElementById("tt").onclick=function(e){ var b=e.target.closest("button"); if(!b) return; fT=b.getAttribute("data-t"); this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on",x===b); }); liste(); };
   document.getElementById("tg").onclick=function(e){ var b=e.target.closest("button"); if(!b) return; this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on",x===b); }); fG=b.getAttribute("data-g"); liste(); };
   liste();
+}
+function kriterien(){
+  var z=M.length;
+  return '<div class="card krit"><h2 class="kh">So wurde ausgewählt</h2>'
+   +'<p><b>Umfang:</b> Der Nationalrat hat in der XXVIII. Gesetzgebungsperiode (seit 24.10.2024) bis zum 15.10.2026 insgesamt <b>206 Gesetzesbeschlüsse</b> gefasst (<a href="https://www.parlament.gv.at/dokument/unterlagen/Beschlussstatistik-NR-XXVIII.GP.pdf" rel="noopener">Beschlussstatistik der Parlamentsdirektion</a>, Stand 104. Sitzung). In der Tagung 2025/26 waren es 135 (<a href="https://www.parlament.gv.at/aktuelles/pk/jahr_2026/pk0730" rel="noopener">Tagungsbilanz, Parlamentskorrespondenz Nr. 730</a>). Die Gesetzgebungsperiode begann vor dem Amtsantritt der Regierung am 3.3.2025. Eine amtliche Zahl nur für die Zeit seit dem Amtsantritt gibt es nicht. Der SPÖ-Klub nannte 179 bis 12.7.2026 (<a href="https://orf.at/stories/3435970/" rel="noopener">ORF</a>). Diese Seite zeigt <b>'+z+'</b> Beschlüsse, also nur einen kleinen Teil.</p>'
+   +'<p><b>Aufnahme:</b> Aufgenommen wird ein Beschluss, wenn er mindestens Stufe 2 hat oder wenn mindestens eine Fraktion laut Quelle dagegen oder nur teilweise dafür gestimmt hat. Stufe 1 ohne Gegenstimme kommt nicht vor. Jeder Eintrag muss sich mit Datum und Quelle auf parlament.gv.at belegen lassen.</p>'
+   +'<p><b>Stufen (Aufmerksamkeit):</b> Stufe 3: Budgetwirkung von mindestens 1 Milliarde Euro im Jahr, oder mehr als eine Million betroffene Menschen oder Haushalte, oder ein zentrales, breit diskutiertes Thema. Stufe 2: Budgetwirkung von etwa 100 Millionen bis 1 Milliarde Euro, oder eine klar abgegrenzte große Gruppe (etwa 100.000 bis eine Million Menschen), oder sichtbar diskutiert. Stufe 1: darunter. Bei jedem Eintrag steht, auf welcher Zahl aus der Quelle die Stufe beruht. Wo die Quelle keine Zahl nennt, ist die Stufe eine redaktionelle Einschätzung und so gekennzeichnet.</p>'
+   +'<p><b>Argumente:</b> Bei jedem Eintrag stehen die Argumente der Fraktionen dafür und dagegen, soweit die Parlamentskorrespondenz sie nennt, mit Namen der Abgeordneten. Es sind die Begründungen der Parteien, keine Bewertung durch diese Seite. Nennt die Quelle das Verhalten einer Fraktion nicht, steht das dort.</p>'
+   +'<p class="note">Die Auswahl ist eine Entscheidung dieser Seite, die Liste ist nicht vollständig und wird von Hand gepflegt. Hinweise auf fehlende Beschlüsse sind willkommen.</p></div>';
 }
 function stimmen(v){
   if(!v) return "";
@@ -156,7 +237,7 @@ function stimmen(v){
 }
 function begruendung(m){
   if(!m.b||!m.b.length) return "";
-  return '<div class="mb"><p class="note"><strong>Begründungen und Kritik laut Quelle</strong>'+infoIcon("Sinngemäße Wiedergabe der in der Parlamentskorrespondenz genannten Argumente der Fraktionen, mit Namen der Abgeordneten. Es sind die Begründungen der Parteien, keine Bewertung durch diese Seite. Bei manchen Beschlüssen gab es trotz Kritik keine Gegenstimme.")+'</p><ul>'+m.b.map(function(x){ return '<li><strong>'+x.k+':</strong> '+x.t+'</li>'; }).join("")+'</ul></div>';
+  return '<div class="mb"><p class="note"><strong>Argumente dafür und dagegen laut Quelle</strong>'+infoIcon("Sinngemäße Wiedergabe der in der Parlamentskorrespondenz genannten Argumente der Fraktionen, mit Namen der Abgeordneten. Zitate stehen in Anführungszeichen. Es sind die Begründungen der Parteien, keine Bewertung durch diese Seite. Bei manchen Beschlüssen gab es trotz Kritik keine Gegenstimme.")+'</p><ul>'+m.b.map(function(x){ return '<li><strong>'+x.k+':</strong> '+x.t+'</li>'; }).join("")+'</ul></div>';
 }
 function liste(){
   var J=new Date().getFullYear(), L, txt;
@@ -174,7 +255,7 @@ function liste(){
   L=L.filter(function(m){ return !fG||m.g===fG; });
   document.getElementById("ml").innerHTML=L.length?L.map(function(m){
     var q='<a href="'+m.u+'" rel="noopener">parlament.gv.at</a>'+(m.w||[]).map(function(w){ return ', <a href="'+w.u+'" rel="noopener">'+w.t+'</a>'; }).join("");
-    return '<div class="card mn"><div class="md">'+datum(m.d)+' <span class="mg">'+m.g+'</span></div><h3>'+m.t+'</h3><p>'+m.x+'</p>'+stimmen(m.v)+begruendung(m)+'<p class="note">Quelle: '+q+'</p></div>';
+    return '<div class="card mn"><div class="md">'+datum(m.d)+' <span class="mg">'+m.g+'</span></div><h3>'+m.t+'</h3><p>'+m.x+'</p><p class="note stufe"><strong>Aufmerksamkeit: Stufe '+m.h+'.</strong> '+(m.hz||'')+'</p>'+stimmen(m.v)+begruendung(m)+'<p class="note">Quelle: '+q+'</p></div>';
   }).join(""):'<p class="note">Keine Einträge.</p>';
 }
 seite();

@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=764f822d">
+<link rel="stylesheet" href="style.css?v=7ee8bca5">
 </head>
 <body>
 <main>
@@ -204,9 +204,12 @@ else {
     var mean=function(a){ return a.reduce(function(x,y){return x+y;},0)/a.length; };
     window.neuGenug=function(i){ return true; }; // alles mit Wertung zählt, unabhängig vom Alter der Daten
     window.altDaten=function(i){ var y=parseInt(String(i.periode).slice(0,4),10); return y<2025; }; // Daten vor dem Regierungsantritt: werden gekennzeichnet
+    // Regel: Gibt es in einer Gruppe verwandter Kennzahlen mindestens eine mit aktuellen Daten (ab 2025), zählen die Kennzahlen mit älteren Daten nicht im Ranking mit. Sie bleiben bewertet und sichtbar.
+    var VD=null; window.verdraengt=function(id){ if(!VD){ VD={}; var all=D.indikatoren.concat(versteckt); GR.forEach(function(g){ var mem=all.filter(function(x){ return g.ids.indexOf(x.id)>=0 && x.typ && x.anzahlLaender && (x.laender||[]).length; }); if(mem.some(function(x){ return !window.altDaten(x); })) mem.forEach(function(x){ if(window.altDaten(x)) VD[x.id]=true; }); }); } return !!VD[id]; };
     window.gwrap=function(i,inner,rf){
-      if(!i.mem || i.mem.length<2) return '<li><a href="indikator.html?id='+encodeURIComponent(i.id)+'">'+inner+'</a></li>';
-      return '<li class="gd"><details><summary>'+inner+'</summary><ul>'+i.mem.map(function(x){ var r=rf(x); return '<li><a href="indikator.html?id='+encodeURIComponent(x.id)+'"><span>'+x.name+((x.ausgeblendet||altDaten(x))?' <small>(Daten bis '+periode(x.periode)+')</small>':'')+'</span><b>'+(r==null?'–':'Platz '+r+' <small>von '+x.anzahlLaender+'</small>')+'</b></a></li>'; }).join('')+'</ul></details></li>';
+      var vdn=(i.vd&&i.vd.length) ? '<li class="vdn"><small>Zählt nicht mit, weil aktuellere Kennzahlen derselben Gruppe vorhanden sind: '+i.vd.map(function(x){ return '<a href="indikator.html?id='+encodeURIComponent(x.id)+'">'+x.name+'</a> (Daten '+periode(x.periode)+')'; }).join(', ')+'. Die Kennzahl bleibt bewertet.</small></li>' : '';
+      if(!i.mem || i.mem.length<2) return '<li><a href="indikator.html?id='+encodeURIComponent(i.id)+'">'+inner+'</a>'+(vdn ? '<div class="vdn">'+vdn.replace(/^<li class="vdn">|<\/li>$/g,'')+'</div>' : '')+'</li>';
+      return '<li class="gd"><details><summary>'+inner+'</summary><ul>'+i.mem.map(function(x){ var r=rf(x); return '<li><a href="indikator.html?id='+encodeURIComponent(x.id)+'"><span>'+x.name+((x.ausgeblendet||altDaten(x))?' <small>(Daten bis '+periode(x.periode)+')</small>':'')+'</span><b>'+(r==null?'–':'Platz '+r+' <small>von '+x.anzahlLaender+'</small>')+'</b></a></li>'; }).join('')+vdn+'</ul></details></li>';
     };
     window.gruppiere=function(list){
       var out=[], done={};
@@ -214,11 +217,12 @@ else {
         var g=window.gruppeVon(i.id); if(!g){ out.push(i); return; }
         if(done[g.id]) return; done[g.id]=1;
         var ok=list.filter(function(x){ return g.ids.indexOf(x.id)>=0 && x.typ && x.anzahlLaender && (x.laender||[]).length; });
+        var vd=ok.filter(function(x){ return window.verdraengt(x.id); }); if(vd.length && vd.length<ok.length) ok=ok.filter(function(x){ return !window.verdraengt(x.id); }); else vd=[];
         if(!ok.length){ list.filter(function(x){ return g.ids.indexOf(x.id)>=0; }).forEach(function(x){ out.push(x); }); return; }
         var gew=ok.filter(function(x){ return !((x.typ==="neutral"||x.zaehltNicht) || x.trendNeutral || (!x.ausgeblendet && trendBilanzen(x).indexOf("neutral")>=0)); });
         var neu=!gew.length, m=neu ? ok : gew, sicht=m.filter(function(x){ return !x.ausgeblendet; }); if(sicht.length) m=sicht;
         var nb=Math.round(mean(m.map(function(x){ return x.anzahlLaender; })));
-        var p={id:m[0].id,gruppe:m[0].gruppe,name:m.length>1 ? g.name : m[0].name,sub:m.length>1 ? m.map(function(x){ return x.name; }).join(", ") : "",grp:g.id,mem:m,typ:neu?"neutral":m[0].typ,trendNeutral:false,ausgeblendet:m.every(function(x){ return x.ausgeblendet; }),periode:m[0].periode,anzahlLaender:nb,laender:[],oesterreich:null,seitStart:{n:nb},rangVergleich:null};
+        var p={vd:vd,id:m[0].id,gruppe:m[0].gruppe,name:m.length>1 ? g.name : m[0].name,sub:m.length>1 ? m.map(function(x){ return x.name; }).join(", ") : "",grp:g.id,mem:m,typ:neu?"neutral":m[0].typ,trendNeutral:false,ausgeblendet:m.every(function(x){ return x.ausgeblendet; }),periode:m[0].periode,anzahlLaender:nb,laender:[],oesterreich:null,seitStart:{n:nb},rangVergleich:null};
         var cs={}, ens=function(c){ return cs[c.code]||(cs[c.code]={name:c.name,r:[],s:[]}); };
         m.forEach(function(x){ x.laender.forEach(function(c){ var e=ens(c); if(c.rank!=null) e.r.push((c.rankMid!=null?c.rankMid:c.rank)/x.anzahlLaender); if(c.rankStart!=null && x.seitStart && x.seitStart.n) e.s.push((c.rankStartMid!=null?c.rankStartMid:c.rankStart)/x.seitStart.n); }); });
         Object.keys(cs).forEach(function(k){ var c=cs[k]; if(!c.r.length) return; p.laender.push({code:k,name:c.name,rank:Math.max(1,Math.round(mean(c.r)*nb)),rankMid:Math.max(1,mean(c.r)*nb),rankStart:c.s.length?Math.max(1,Math.round(mean(c.s)*nb)):null,rankStartMid:c.s.length?Math.max(1,mean(c.s)*nb):null,value:null}); });
@@ -353,13 +357,13 @@ else {
       var oeffne=function(li){
         var d=li.querySelector(".avgd"), auf=li.getAttribute("aria-expanded")!=="true";
         if(auf && !d){ var code=li.getAttribute("data-code"), rows=[];
-          D.indikatoren.concat(versteckt).forEach(function(i){ if(!i.anzahlLaender || !(i.laender||[]).length) return; var c=i.laender.filter(function(q){ return q.code===code && q.rank!=null; })[0]; if(!c) return; setzeEinheit(i); var alt=!neuGenug(i), gew=!alt && i.typ && i.typ!=="neutral" && !i.trendNeutral && !i.zaehltNicht;
-            rows.push({i:i,alt:alt,rank:c.rank,rs:(alt||i.ausgeblendet||altDaten(i))?null:c.rankStart,n:i.anzahlLaender,wert:(c.value==null ? (c.schnittText||"") : window.f(c.value)+SUF),gew:gew,ton:gew ? (c.rank<=5 ? "good" : c.rank>i.anzahlLaender-5 ? "bad" : "") : ""}); });
+          D.indikatoren.concat(versteckt).forEach(function(i){ if(!i.anzahlLaender || !(i.laender||[]).length) return; var c=i.laender.filter(function(q){ return q.code===code && q.rank!=null; })[0]; if(!c) return; setzeEinheit(i); var alt=!neuGenug(i), vdr=window.verdraengt(i.id), gew=!alt && !vdr && i.typ && i.typ!=="neutral" && !i.trendNeutral && !i.zaehltNicht;
+            rows.push({i:i,vdr:vdr&&!!i.typ&&i.typ!=="neutral"&&!i.trendNeutral,alt:alt,rank:c.rank,rs:(alt||i.ausgeblendet||altDaten(i))?null:c.rankStart,n:i.anzahlLaender,wert:(c.value==null ? (c.schnittText||"") : window.f(c.value)+SUF),gew:gew,ton:gew ? (c.rank<=5 ? "good" : c.rank>i.anzahlLaender-5 ? "bad" : "") : ""}); });
           rows.sort(function(p,q){ return p.rank/p.n - q.rank/q.n || p.i.name.localeCompare(q.i.name,"de"); });
           d=document.createElement("div"); d.className="avgd";
           var pv=function(e){ if(e.rs==null) return ''; var d=e.rs-e.rank; if(!d) return '<small class="pv">Platz unverändert</small>'; var w=Math.abs(d)+(Math.abs(d)===1?' Platz ':' Plätze ')+(d>0?(e.gew?'besser':'weiter vorn'):(e.gew?'schlechter':'weiter hinten')); return '<small class="pv'+(e.gew?(d>0?' good':' bad'):'')+'">'+w+'</small>'; };
           var zeile=function(e){ var g=null; return '<li><a href="indikator.html?id='+encodeURIComponent(e.i.id)+'"><span>'+e.i.name+' '+(e.wert?'<small>'+e.wert+'</small>':'')+((e.i.ausgeblendet||altDaten(e.i))&&!e.alt?' <small class="gr">Daten bis '+periode(e.i.periode)+'</small>':'')+'</span><b class="'+e.ton+'">Platz '+e.rank+' <small>von '+e.n+'</small>'+pv(e)+'</b></a></li>'; };
-          var mit=rows.filter(function(e){return e.gew;}), ohne=rows.filter(function(e){return !e.gew && !e.alt;}), alte=rows.filter(function(e){return e.alt;});
+          var mit=rows.filter(function(e){return e.gew;}), ohne=rows.filter(function(e){return !e.gew && !e.alt && !e.vdr;}), vdl=rows.filter(function(e){return e.vdr;}), alte=rows.filter(function(e){return e.alt;});
           var mean=function(a){ return a.reduce(function(x,y){return x+y;},0)/a.length; };
           var gruppen=function(arr){ var ent=[], gm={};
             arr.forEach(function(e){ var g=window.gruppeVon(e.i.id); if(!g){ ent.push({rel:e.rank/e.n,html:zeile(e)}); return; } (gm[g.id]=gm[g.id]||{g:g,m:[]}).m.push(e); });
@@ -369,8 +373,8 @@ else {
               var pvg=''; if(rs.length===m.length){ var rsr=Math.max(1,Math.round(mean(rs.map(function(e){return e.rs/e.n;}))*nb)), dd=rsr-r; pvg = !dd ? '<small class="pv">Platz unverändert</small>' : '<small class="pv'+(gew?(dd>0?' good':' bad'):'')+'">'+Math.abs(dd)+(Math.abs(dd)===1?' Platz ':' Plätze ')+(dd>0?(gew?'besser':'weiter vorn'):(gew?'schlechter':'weiter hinten'))+'</small>'; }
               ent.push({rel:rel,html:'<li class="gd"><details><summary><span>'+G.g.name+' <small>Ø aus '+m.length+' Kennzahlen, antippen für Einzelwerte</small></span><b class="'+ton+'">Platz '+r+' <small>von '+nb+'</small>'+pvg+'</b></summary><ul>'+m.map(zeile).join('')+'</ul></details></li>'}); });
             ent.sort(function(p,q){ return p.rel-q.rel; }); return ent; };
-          var em=gruppen(mit), eo=gruppen(ohne), ea=gruppen(alte), uh=function(en){ return '<ul>'+en.map(function(x){return x.html;}).join('')+'</ul>'; };
-          d.innerHTML='<h4>Zählen im Durchschnitt ('+em.length+')</h4>'+uh(em)+(eo.length?'<h4>Zum Vergleich, ohne Wertung ('+eo.length+')</h4>'+uh(eo):'')+(ea.length?'<h4>Daten vor 2024, zählen nicht im Durchschnitt ('+ea.length+')</h4>'+uh(ea):'');
+          var em=gruppen(mit), eo=gruppen(ohne), ea=gruppen(alte), ev=gruppen(vdl), uh=function(en){ return '<ul>'+en.map(function(x){return x.html;}).join('')+'</ul>'; };
+          d.innerHTML='<h4>Zählen im Durchschnitt ('+em.length+')</h4>'+uh(em)+(eo.length?'<h4>Zum Vergleich, ohne Wertung ('+eo.length+')</h4>'+uh(eo):'')+(ev.length?'<h4>Bewertet, zählt aber nicht mit: ältere Daten, aktuellere Kennzahl derselben Gruppe vorhanden ('+ev.length+')</h4>'+uh(ev):'')+(ea.length?'<h4>Daten vor 2024, zählen nicht im Durchschnitt ('+ea.length+')</h4>'+uh(ea):'');
           li.appendChild(d); }
         if(d) d.hidden=!auf; li.setAttribute("aria-expanded",auf);
       };

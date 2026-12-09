@@ -44,7 +44,7 @@ const TAKT = {
 // Themengruppen der Startseite (Reihenfolge = Reihenfolge auf der Seite)
 const GRUPPEN = ["Preise und Kosten", "Wirtschaft und Arbeit", "Staatsfinanzen", "Sicherheit", "Gesellschaft", "Pensionen und Alter", "Energie und Klima", "Infrastruktur", "Bildung und Gesundheit"]; // Reihenfolge: zuerst die Gruppen, deren Zahlen sich am häufigsten ändern (monatlich, quartalsweise, jährlich)
 const GRUPPE_VON = {
-  langzeitAL: 1, aerzte: 8, pflegekraefte: 8, krankenhausbetten: 8, ueberbelegung: 0, weiterbildung: 8, zinsen: 2, beschaeftigungsluecke: 4, energieintensitaet: 6,
+  langzeitAL: 1, verkehrstote: 7, leistungsbilanz: 1, unternehmensinvestitionen: 1, egovernment: 7, gesundheitsausgaben: 8, aerzte: 8, pflegekraefte: 8, krankenhausbetten: 8, ueberbelegung: 0, weiterbildung: 8, zinsen: 2, beschaeftigungsluecke: 4, energieintensitaet: 6,
   schulabbrecher: 8, sekundarabschluss: 8, hochschulabschluss: 8, ungedeckterBedarf: 8, vermeidbareSterblichkeit: 8, digitalkompetenz: 8, einkommensverhaeltnis: 4, recycling: 6, feinstaubTode: 6, produktivitaet: 1, exporte: 1, verfahrensdauer: 3, kinderbetreuung: 4, wartezeitVerzicht: 8, verguenstigtesWohnen: 0,
   wachstum: 1, "wachstum-pro-kopf": 1, "wachstum-privat": 1, arbeitslosigkeit: 1, beschaeftigung: 1, insolvenzen: 1, insolvenzenEU: 1, einkommen: 1, durchschnittseinkommen: 1, kaufkraft: 1,
   teilzeit: 1, industrie: 1, unternehmen: 1,
@@ -54,6 +54,11 @@ const GRUPPE_VON = {
   bevoelkerung: 4, geburtenrate: 4, treibhausgase: 6, erneuerbare: 6, terror: 3, betrug: 3, diebstahl: 3, computerdelikte: 3, korruption: 3, bestechung: 3, geldwaesche: 3, aktionaersquote: 1, nettovermoegen: 1, nettovermoegenMedian: 1, vermoegenAlter: 1, eigentumsquote: 0, kapitalmarkt: 1, armut: 4, ausgrenzung: 4, wohnkosten: 0, mieten: 0, jugendarbeitslosigkeit: 1, neet: 1, forschung: 1, ausgabenBildung: 2, ausgabenGesundheit: 2, ausgabenVerteidigung: 2, ausgabenSoziales: 2, genderPayGap: 4, energieabhaengigkeit: 6, nettozuwanderung: 4, asyl: 4, asylOffen: 4, lebenszufriedenheit: 4, kapitalNichtBoerse: 1, kapitalGesamt: 1, religion: 4, durchschnittsalter: 5, lebenserwartung: 5, gesundeJahre: 5, abhaengigkeit: 5, pensionsantrittsalter: 5, marsh: 5, erwerbsdauer: 5, pensionsausgaben: 5, ersatzquote: 5, altersarmut: 5, beschaeftigung5564: 5, sicherheitsgefuehl: 3, toetung: 3, koerperverletzung: 3, sexualdelikte: 3, raub: 3, einbruch: 3, gefaengnis: 3, verurteilungen: 3 };
 // Kurze Erklärung je Kennzahl (wird auf der Detailseite gezeigt)
 const ERKLAERUNG = {
+  verkehrstote: "Wie viele Menschen je 100.000 Einwohner im Jahr bei Unfällen im Straßenverkehr ums Leben kommen (Tod innerhalb von 30 Tagen). Weniger ist besser. Die Zahl hängt auch von Verkehrsmenge und Straßennetz ab.",
+  leistungsbilanz: "Der Saldo aus Waren, Dienstleistungen und Einkommen mit dem Ausland in Prozent der Wirtschaftsleistung. Plus heißt Überschuss, minus Defizit. Ohne Wertung, weil beides je nach Lage des Landes sinnvoll sein kann.",
+  unternehmensinvestitionen: "Wie viel Prozent der Wirtschaftsleistung die Unternehmen in Maschinen, Gebäude und Ausrüstung investieren. Mehr Investitionen können künftiges Wachstum stärken, die Quote hängt aber stark von der Branchenstruktur ab.",
+  egovernment: "Wie viele von 100 Menschen zwischen 16 und 74 Jahren in den letzten zwölf Monaten Behörden im Internet genutzt haben, etwa für Informationen, Formulare oder Anträge. Befragung, sagt nichts über die Qualität der Angebote.",
+  gesundheitsausgaben: "Wie viel Geld je Einwohner für Gesundheit ausgegeben wird, öffentlich und privat, bereinigt um Preisunterschiede. Ohne Wertung, weil hohe Ausgaben sowohl gute Versorgung als auch hohe Kosten bedeuten können.",
   langzeitAL: "Wie viele von 100 Erwerbspersonen seit mindestens zwölf Monaten arbeitslos sind. Eine hohe Langzeitarbeitslosigkeit ist für die Betroffenen besonders belastend, weil der Wiedereinstieg mit der Dauer schwerer wird.",
   aerzte: "Wie viele praktizierende Ärztinnen und Ärzte es je 100.000 Einwohner gibt. Die Zahl sagt etwas über das Angebot, nicht über die Qualität der Versorgung oder die Wartezeiten.",
   pflegekraefte: "Wie viele praktizierende Pflegefachkräfte es je 100.000 Einwohner gibt. Die Länder zählen unterschiedlich, zum Beispiel nur Spitalspersonal oder auch Pflege außerhalb des Spitals, deshalb ist der Vergleich nur grob.",
@@ -613,6 +618,36 @@ const INDICATORS = [
     einheit: "Praktizierende Pflegefachkräfte je 100.000 Einwohner", rangText: "Rang 1 = meiste Pflegekräfte je Einwohner",
     typ: "neutral", schwelle: 10, schwelleFix: true, ausblenden2025: false,
     hinweis: "Die Länder melden unterschiedliche Gruppen (zum Beispiel nur Spitalspersonal oder auch Pflege in Heimen und zu Hause). Der Vergleich ist deshalb nur grob, die Kennzahl steht ohne Wertung. Sie zeigt nicht, wie hoch der Pflegebedarf ist.", mock: { base: 800, step: 40 } }
+  ,{ id: "verkehrstote", name: "Verkehrstote", takt: "jahr", dataset: "sdg_11_40",
+    filter: "tra_infr=TOTAL&unit=RT", alternativen: [ { dataset: "sdg_11_40", filter: "tra_infr=TOTAL&unit=RT" } ], // Getötete im Straßenverkehr je 100.000 Einwohner
+    maxAlter: 30, dez: 1, suffix: "", diffEinheit: "je 100.000 Einwohner", minLaender: 22,
+    einheit: "Verkehrstote je 100.000 Einwohner", rangText: "Rang 1 = wenigste Verkehrstote",
+    typ: "niedrig", schwelle: 0.2, schwelleFix: true, ausblenden2025: false,
+    hinweis: "Gezählt werden Menschen, die innerhalb von 30 Tagen nach einem Unfall im Straßenverkehr sterben. Die Zahl hängt auch von Verkehrsmenge, Wetter und Straßennetz ab und schwankt von Jahr zu Jahr.", mock: { base: 4.5, step: 0.2 } }
+  ,{ id: "leistungsbilanz", name: "Leistungsbilanz", takt: "jahr", dataset: "tipsbp20",
+    filter: "unit=PC_GDP&bop_item=CA&sector10=S1&sectpart=S1&stk_flow=BAL&partner=WRL_REST&s_adj=NSA", // Saldo der Leistungsbilanz in % des BIP
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "% des BIP", minLaender: 22,
+    einheit: "Leistungsbilanzsaldo in % der Wirtschaftsleistung", rangText: "Rang 1 = höchster Überschuss",
+    typ: "neutral", schwelle: 0.5, schwelleFix: true, ausblenden2025: false,
+    hinweis: "Die Leistungsbilanz zeigt, ob ein Land mit dem Ausland mehr einnimmt als es ausgibt (Überschuss) oder umgekehrt (Defizit). Dazu zählen Waren, Dienstleistungen und Einkommen aus dem Ausland. Ein Überschuss ist nicht automatisch besser, ein Defizit nicht automatisch schlechter, deshalb steht die Kennzahl ohne Wertung.", mock: { base: 1, step: 0.5 } }
+  ,{ id: "unternehmensinvestitionen", name: "Unternehmensinvestitionen", takt: "jahr", dataset: "tec00132",
+    filter: "unit=PC&indic=INV_BSN", // Investitionen der Unternehmen in % des BIP
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "% des BIP", minLaender: 22,
+    einheit: "Investitionen der Unternehmen in % der Wirtschaftsleistung", rangText: "Rang 1 = höchste Investitionsquote",
+    typ: "hoch", schwelle: 0.5, schwelleFix: true, ausblenden2025: false,
+    hinweis: "Gezählt werden Investitionen der Unternehmen in Maschinen, Gebäude und Ausrüstung im Verhältnis zur Wirtschaftsleistung. Die Quote hängt stark von der Branchenstruktur ab und schwankt mit der Konjunktur.", mock: { base: 14, step: 0.5 } }
+  ,{ id: "egovernment", name: "Behördenwege im Internet", takt: "jahr", dataset: "isoc_ciegi_ac",
+    filter: "indic_is=I_IUGOV12&unit=PC_IND&ind_type=IND_TOTAL", // Nutzung von Behörden-Websites in den letzten 12 Monaten
+    maxAlter: 30, dez: 0, suffix: " %", diffEinheit: "%", minLaender: 22,
+    einheit: "% der 16- bis 74-Jährigen, die in den letzten zwölf Monaten Behörden im Internet genutzt haben", rangText: "Rang 1 = höchster Anteil",
+    typ: "hoch", schwelle: 2, schwelleFix: true, ausblenden2025: false,
+    hinweis: "Grundlage ist eine Befragung. Gezählt wird, wer Behörden-Websites oder -Apps genutzt hat, etwa für Informationen, Formulare oder Anträge. Die Zahl sagt nichts über die Qualität der Angebote.", mock: { base: 65, step: 2 } }
+  ,{ id: "gesundheitsausgaben", name: "Gesundheitsausgaben je Einwohner", takt: "jahr", dataset: "hlth_sha11_hf",
+    filter: "unit=PPS_HAB&icha11_hf=TOT_HF", alternativen: [ { dataset: "hlth_sha11_hf", filter: "unit=EUR_HAB&icha11_hf=TOT_HF" } ], // laufende Gesundheitsausgaben, kaufkraftbereinigt
+    maxAlter: 30, dez: 0, suffix: "", diffEinheit: "Kaufkrafteinheiten", minLaender: 22,
+    einheit: "Gesundheitsausgaben je Einwohner in Kaufkraftstandards", rangText: "Rang 1 = höchste Ausgaben je Einwohner",
+    typ: "neutral", schwelle: 50, schwelleFix: true, ausblenden2025: false,
+    hinweis: "Gezählt werden öffentliche und private Ausgaben für Gesundheit je Einwohner, bereinigt um Preisunterschiede. Hohe Ausgaben können gute Versorgung heißen, aber auch hohe Kosten, deshalb steht die Kennzahl ohne Wertung.", mock: { base: 3500, step: 100 } }
   ,{ id: "krankenhausbetten", name: "Krankenhausbetten", takt: "jahr", dataset: "hlth_rs_bds1",
     filter: "unit=P_HTHAB&facility=HBEDT&hlthcare=TOTAL", // Krankenhausbetten je 100.000 Einwohner
     maxAlter: 30, dez: 0, suffix: "", diffEinheit: "je 100.000 Einwohner", minLaender: 20,
