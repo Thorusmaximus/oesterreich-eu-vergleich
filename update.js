@@ -44,7 +44,7 @@ const TAKT = {
 // Themengruppen der Startseite (Reihenfolge = Reihenfolge auf der Seite)
 const GRUPPEN = ["Preise und Kosten", "Wirtschaft und Arbeit", "Staatsfinanzen", "Sicherheit", "Gesellschaft", "Pensionen und Alter", "Energie und Klima", "Infrastruktur", "Bildung und Gesundheit"]; // Reihenfolge: zuerst die Gruppen, deren Zahlen sich am häufigsten ändern (monatlich, quartalsweise, jährlich)
 const GRUPPE_VON = {
-  schulabbrecher: 8, sekundarabschluss: 8, hochschulabschluss: 8, ungedeckterBedarf: 8, vermeidbareSterblichkeit: 8, digitalkompetenz: 8, einkommensverhaeltnis: 4, recycling: 6, feinstaubTode: 6, produktivitaet: 1, exporte: 1, verfahrensdauer: 3,
+  schulabbrecher: 8, sekundarabschluss: 8, hochschulabschluss: 8, ungedeckterBedarf: 8, vermeidbareSterblichkeit: 8, digitalkompetenz: 8, einkommensverhaeltnis: 4, recycling: 6, feinstaubTode: 6, produktivitaet: 1, exporte: 1, verfahrensdauer: 3, kinderbetreuung: 4, wartezeitVerzicht: 8, verguenstigtesWohnen: 0,
   wachstum: 1, "wachstum-pro-kopf": 1, "wachstum-privat": 1, arbeitslosigkeit: 1, beschaeftigung: 1, insolvenzen: 1, insolvenzenEU: 1, einkommen: 1, durchschnittseinkommen: 1, kaufkraft: 1,
   teilzeit: 1, industrie: 1, unternehmen: 1,
   schulden: 2, defizit: 2, staatsquote: 2, abgabenquote: 2, vermoegenssteuern: 2, rating: 2,
@@ -53,6 +53,9 @@ const GRUPPE_VON = {
   bevoelkerung: 4, geburtenrate: 4, treibhausgase: 6, erneuerbare: 6, terror: 3, betrug: 3, diebstahl: 3, computerdelikte: 3, korruption: 3, bestechung: 3, geldwaesche: 3, aktionaersquote: 1, nettovermoegen: 1, nettovermoegenMedian: 1, vermoegenAlter: 1, eigentumsquote: 0, kapitalmarkt: 1, armut: 4, ausgrenzung: 4, wohnkosten: 0, mieten: 0, jugendarbeitslosigkeit: 1, neet: 1, forschung: 1, ausgabenBildung: 2, ausgabenGesundheit: 2, ausgabenVerteidigung: 2, ausgabenSoziales: 2, genderPayGap: 4, energieabhaengigkeit: 6, nettozuwanderung: 4, asyl: 4, asylOffen: 4, lebenszufriedenheit: 4, kapitalNichtBoerse: 1, kapitalGesamt: 1, religion: 4, durchschnittsalter: 5, lebenserwartung: 5, gesundeJahre: 5, abhaengigkeit: 5, pensionsantrittsalter: 5, marsh: 5, erwerbsdauer: 5, pensionsausgaben: 5, ersatzquote: 5, altersarmut: 5, beschaeftigung5564: 5, sicherheitsgefuehl: 3, toetung: 3, koerperverletzung: 3, sexualdelikte: 3, raub: 3, einbruch: 3, gefaengnis: 3, verurteilungen: 3 };
 // Kurze Erklärung je Kennzahl (wird auf der Detailseite gezeigt)
 const ERKLAERUNG = {
+  kinderbetreuung: "Wie viele von 100 Kindern unter 3 Jahren mindestens 25 Stunden pro Woche in formaler Betreuung sind, etwa in Krippe, Kindergruppe oder bei Tageseltern. Ein höherer Wert ist besser, weil Eltern leichter arbeiten können und Kinder früh gefördert werden. Befragung (EU-SILC).",
+  wartezeitVerzicht: "Wie viele von 100 Menschen ab 16 Jahren in den letzten zwölf Monaten auf nötige ärztliche Untersuchungen verzichtet haben, weil die Wartezeit zu lang war. Ohne Wertung, weil die Zahl bereits Teil von „Verzicht auf Arztbesuch“ ist und sonst doppelt zählen würde. Befragung (EU-SILC).",
+  verguenstigtesWohnen: "Wie viele von 100 Menschen zur Miete wohnen, aber nur einen reduzierten Preis zahlen oder mietfrei wohnen. Dazu zählen unter anderem Gemeinde- und geförderte Wohnungen, aber auch mietfreies Wohnen bei Verwandten. Ohne Wertung, weil es nur eine Näherung für „geförderte Wohnungen“ ist.",
   verfahrensdauer: "Wie viele Tage ein Zivil- oder Handelsstreit im Schnitt in erster Instanz bis zum Urteil braucht (Daten 2023, EU Justice Scoreboard). Kürzer ist besser, weil Betroffene schneller Rechtssicherheit haben. Zypern, Irland und die Niederlande melden keine Werte.",
   exporte: "Wie viel Euro an Waren und Dienstleistungen ein Land je 100 Euro Wirtschaftsleistung ins Ausland verkauft. Ohne Wertung, weil kleine Länder fast immer höhere Anteile haben und ein hoher Wert auch Abhängigkeit vom Ausland bedeuten kann.",
   schulabbrecher: "Wie viele von 100 jungen Menschen zwischen 18 und 24 Jahren höchstens die Pflichtschule abgeschlossen haben und nicht mehr in Aus- oder Weiterbildung sind. Ein niedriger Wert ist besser.",
@@ -576,6 +579,24 @@ const INDICATORS = [
     einheit: "Anteil der Personen ab 16 Jahren, die auf nötige ärztliche Untersuchungen verzichteten, weil sie zu teuer, zu weit entfernt oder die Wartezeit zu lang war",
     rangText: "Rang 1 = geringster Anteil", ausblenden2025: false, typ: "niedrig", schwelle: 0.3, schwelleFix: true,
     hinweis: "Grundlage ist eine Befragung (EU-SILC), die Angaben beruhen auf der Selbsteinschätzung der Befragten.", mock: { base: 2, step: 0.3 } }
+  ,{ id: "wartezeitVerzicht", name: "Verzicht wegen Wartezeit", takt: "jahr", dataset: "hlth_silc_08",
+    filter: "unit=PC&quant_inc=TOTAL&reason=WLIST&age=Y_GE16&sex=T", // Verzicht auf nötige ärztliche Untersuchung, Hauptgrund Warteliste
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
+    einheit: "Anteil der Personen ab 16 Jahren, die auf nötige ärztliche Untersuchungen verzichteten, weil die Wartezeit zu lang war",
+    rangText: "Rang 1 = geringster Anteil", ausblenden2025: false, typ: "neutral", rangNiedrigZuerst: true, schwelle: 0.3, schwelleFix: true,
+    hinweis: "Die Zahl ist ein Teil von „Verzicht auf Arztbesuch“ und wird deshalb nicht extra gewertet. Grundlage ist eine Befragung (EU-SILC), die Angaben beruhen auf der Selbsteinschätzung. Die Werte sind klein, kleine Unterschiede sind daher kaum aussagekräftig.", mock: { base: 0.5, step: 0.1 } }
+  ,{ id: "kinderbetreuung", name: "Kinderbetreuung unter 3 Jahren", takt: "jahr", dataset: "ilc_caindform25",
+    filter: "unit=PC&yn_arope=TOTAL&duration=H_GE25&age=Y_LT3", // Kinder unter 3 Jahren mit mindestens 25 Stunden formaler Betreuung pro Woche
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
+    einheit: "Anteil der Kinder unter 3 Jahren, die mindestens 25 Stunden pro Woche formal betreut werden (Krippe, Kindergruppe, Tageseltern)",
+    rangText: "Rang 1 = höchster Anteil", ausblenden2025: false, typ: "hoch", schwelle: 1, schwelleFix: true,
+    hinweis: "Grundlage ist eine Befragung (EU-SILC). Gezählt wird nur formale Betreuung ab 25 Wochenstunden, Betreuung durch Verwandte zählt nicht. Das ist ein Messwert für das Angebot und die Nutzung, nicht für die Qualität.", mock: { base: 25, step: 1 } }
+  ,{ id: "verguenstigtesWohnen", name: "Mieter mit reduzierter Miete", takt: "jahr", dataset: "ilc_lvho02",
+    filter: "unit=PC&tenure=RENT_FR&hhcomp=TOTAL&rskpovth=TOTAL", // Mieter zu reduziertem Preis oder mietfrei
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20,
+    einheit: "Anteil der Bevölkerung, der zur Miete zu einem reduzierten Preis oder mietfrei wohnt (Näherung für geförderte Wohnungen)",
+    rangText: "Rang 1 = höchster Anteil", ausblenden2025: false, typ: "neutral", schwelle: 0.5, schwelleFix: true,
+    hinweis: "Eurostat weist keinen eigenen Anteil geförderter Wohnungen aus. Gezeigt wird der nächstliegende Wert: Mieter, die weniger als den Marktpreis zahlen oder gar keine Miete. Dazu gehören Gemeinde-, Genossenschafts- und geförderte Wohnungen, aber auch mietfreies Wohnen etwa bei Verwandten. Gemeinnützige Wohnungen mit Marktmieten sind nicht enthalten.", mock: { base: 10, step: 1 } }
   ,{ id: "vermeidbareSterblichkeit", name: "Vermeidbare Sterbefälle", takt: "jahr", dataset: "hlth_cd_apr",
     filter: "mortalit=PRVT&sex=T&icd10=TOTAL&unit=RT", // durch Vorsorge und Gesundheitspolitik vermeidbare Todesfälle je 100.000 Einwohner (altersstandardisiert)
     maxAlter: 48, dez: 0, suffix: "", diffEinheit: "Fälle je 100.000 Einwohner", minLaender: 20,
