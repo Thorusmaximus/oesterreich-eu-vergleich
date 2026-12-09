@@ -1,6 +1,6 @@
 {
  "beispiel": false,
- "aktualisiert": "2026-12-07",
+ "aktualisiert": "2026-12-09",
  "quelle": "Eurostat",
  "regierung": {
   "name": "Regierung Stocker",
@@ -2182,13 +2182,13 @@
    "rangText": "Rang 1 = höchstes Wirtschaftswachstum",
    "periode": "2026-Q3",
    "vorherPeriode": "2026-Q2",
-   "anzahlLaender": 25,
+   "anzahlLaender": 27,
    "alter": 3,
    "warnung": null,
    "oesterreich": {
     "wert": 0.4,
-    "rang": 23,
-    "rangMid": 23,
+    "rang": 25,
+    "rangMid": 25.5,
     "wertVorher": 0.7,
     "rangVorher": 22,
     "schnitt": 0.4,
@@ -2216,8 +2216,8 @@
     "code": "FR",
     "name": "Frankreich",
     "value": -0.2,
-    "rank": 25,
-    "rankMid": 25,
+    "rank": 27,
+    "rankMid": 27,
     "richtung": "sinkend",
     "urteil": "schlechter",
     "wertJetzt": -0.2,
@@ -2323,8 +2323,8 @@
     },
     {
      "t": "2026-Q3",
-     "rang": 23,
-     "n": 25
+     "rang": 25,
+     "n": 27
     }
    ],
    "rangVergleich": [
@@ -2549,11 +2549,24 @@
      "rankStartMid": 12.5
     },
     {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 2,
+     "rank": 16,
+     "rankMid": 16,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 2,
+     "wertVorher": 1.8,
+     "rankStart": 11,
+     "rankStartMid": 11
+    },
+    {
      "code": "CZ",
      "name": "Tschechien",
      "value": 1.7,
-     "rank": 16,
-     "rankMid": 16,
+     "rank": 17,
+     "rankMid": 17,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 1.7,
@@ -2565,8 +2578,8 @@
      "code": "FI",
      "name": "Finnland",
      "value": 1.5,
-     "rank": 17,
-     "rankMid": 17,
+     "rank": 18,
+     "rankMid": 18,
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 1.5,
@@ -2578,8 +2591,8 @@
      "code": "HU",
      "name": "Ungarn",
      "value": 1.4,
-     "rank": 18,
-     "rankMid": 18,
+     "rank": 19,
+     "rankMid": 19,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 1.4,
@@ -2591,8 +2604,8 @@
      "code": "DE",
      "name": "Deutschland",
      "value": 1.1,
-     "rank": 19,
-     "rankMid": 19,
+     "rank": 20,
+     "rankMid": 20,
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 1.1,
@@ -2604,8 +2617,8 @@
      "code": "IT",
      "name": "Italien",
      "value": 0.9,
-     "rank": 20,
-     "rankMid": 20,
+     "rank": 21,
+     "rankMid": 21.5,
      "richtung": "sinkend",
      "urteil": "schlechter",
      "wertJetzt": 0.9,
@@ -2614,11 +2627,24 @@
      "rankStartMid": 18.5
     },
     {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 0.9,
+     "rank": 21,
+     "rankMid": 21.5,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 0.9,
+     "wertVorher": 2.2,
+     "rankStart": 27,
+     "rankStartMid": 27
+    },
+    {
      "code": "BE",
      "name": "Belgien",
      "value": 0.8,
-     "rank": 21,
-     "rankMid": 21,
+     "rank": 23,
+     "rankMid": 23,
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 0.8,
@@ -2630,8 +2656,8 @@
      "code": "SK",
      "name": "Slowakei",
      "value": 0.5,
-     "rank": 22,
-     "rankMid": 22,
+     "rank": 24,
+     "rankMid": 24,
      "richtung": "sinkend",
      "urteil": "schlechter",
      "wertJetzt": 0.5,
@@ -2643,8 +2669,8 @@
      "code": "AT",
      "name": "Österreich",
      "value": 0.4,
-     "rank": 23,
-     "rankMid": 23,
+     "rank": 25,
+     "rankMid": 25.5,
      "richtung": "sinkend",
      "urteil": "schlechter",
      "wertJetzt": 0.4,
@@ -2655,13 +2681,13 @@
     {
      "code": "RO",
      "name": "Rumänien",
-     "value": 0.3,
-     "rank": 24,
-     "rankMid": 24,
+     "value": 0.4,
+     "rank": 25,
+     "rankMid": 25.5,
      "richtung": "steigend",
      "urteil": "besser",
-     "wertJetzt": 0.3,
-     "wertVorher": -1.9,
+     "wertJetzt": 0.4,
+     "wertVorher": -1.8,
      "rankStart": 16,
      "rankStartMid": 16.5
     },
@@ -2669,8 +2695,8 @@
      "code": "FR",
      "name": "Frankreich",
      "value": -0.2,
-     "rank": 25,
-     "rankMid": 25,
+     "rank": 27,
+     "rankMid": 27,
      "richtung": "sinkend",
      "urteil": "schlechter",
      "wertJetzt": -0.2,
@@ -2816,23 +2842,23 @@
    "rangText": "Rang 1 = höchstes Industriewachstum",
    "periode": "2026-Q3",
    "vorherPeriode": "2026-Q2",
-   "anzahlLaender": 24,
+   "anzahlLaender": 27,
    "alter": 3,
    "warnung": null,
    "oesterreich": {
     "wert": 0.6,
-    "rang": 17,
-    "rangMid": 17,
+    "rang": 19,
+    "rangMid": 19,
     "wertVorher": 1.9,
-    "rangVorher": 13,
+    "rangVorher": 14,
     "schnitt": 0.6,
     "schnittVorher": 1.9,
     "veraenderung": -1.3,
     "richtung": "sinkend",
     "urteil": "schlechter"
    },
-   "eu": 2.4,
-   "euMittelwert": true,
+   "eu": 1.5,
+   "euMittelwert": false,
    "beste": {
     "code": "DK",
     "name": "Dänemark",
@@ -2850,8 +2876,8 @@
     "code": "IE",
     "name": "Irland",
     "value": -4,
-    "rank": 24,
-    "rankMid": 24,
+    "rank": 27,
+    "rankMid": 27,
     "richtung": "sinkend",
     "urteil": "schlechter",
     "wertJetzt": -4,
@@ -2952,13 +2978,13 @@
     },
     {
      "t": "2026-Q2",
-     "rang": 13,
+     "rang": 14,
      "n": 27
     },
     {
      "t": "2026-Q3",
-     "rang": 17,
-     "n": 24
+     "rang": 19,
+     "n": 27
     }
    ],
    "rangVergleich": [
@@ -2966,7 +2992,7 @@
      "label": "bei Regierungsantritt",
      "t": "2025-Q1",
      "rang": 23,
-     "rangMid": 23.5,
+     "rangMid": 23,
      "n": 27,
      "regierung": true
     }
@@ -2975,13 +3001,13 @@
     "t": "2025-Q1",
     "wert": -3.1,
     "rang": 23,
-    "rangMid": 23.5,
+    "rangMid": 23,
     "n": 27,
     "schnitt": -3.1,
     "veraenderung": 3.7,
     "richtung": "steigend",
     "urteil": "besser",
-    "euVeraenderung": -0.3,
+    "euVeraenderung": -1.2,
     "euUrteil": "besser"
    },
    "rueckblick": null,
@@ -3062,8 +3088,8 @@
      "urteil": "besser",
      "wertJetzt": 5.3,
      "wertVorher": 1.8,
-     "rankStart": 6,
-     "rankStartMid": 6
+     "rankStart": 7,
+     "rankStartMid": 7
     },
     {
      "code": "LT",
@@ -3075,8 +3101,8 @@
      "urteil": "besser",
      "wertJetzt": 4.3,
      "wertVorher": 4.1,
-     "rankStart": 4,
-     "rankStartMid": 4
+     "rankStart": 5,
+     "rankStartMid": 5
     },
     {
      "code": "SE",
@@ -3105,24 +3131,50 @@
      "rankStartMid": 13
     },
     {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 3.6,
+     "rank": 10,
+     "rankMid": 10.5,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 3.6,
+     "wertVorher": 2.2,
+     "rankStart": 4,
+     "rankStartMid": 4
+    },
+    {
      "code": "NL",
      "name": "Niederlande",
      "value": 3.6,
      "rank": 10,
-     "rankMid": 10,
+     "rankMid": 10.5,
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 3.6,
      "wertVorher": 0.3,
-     "rankStart": 5,
-     "rankStartMid": 5
+     "rankStart": 6,
+     "rankStartMid": 6
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 2.9,
+     "rank": 12,
+     "rankMid": 12,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 2.9,
+     "wertVorher": 3.5,
+     "rankStart": 24,
+     "rankStartMid": 24
     },
     {
      "code": "SI",
      "name": "Slowenien",
      "value": 2.5,
-     "rank": 11,
-     "rankMid": 11,
+     "rank": 13,
+     "rankMid": 13,
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 2.5,
@@ -3134,8 +3186,8 @@
      "code": "ES",
      "name": "Spanien",
      "value": 2.2,
-     "rank": 12,
-     "rankMid": 12,
+     "rank": 14,
+     "rankMid": 14,
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 2.2,
@@ -3147,8 +3199,8 @@
      "code": "DE",
      "name": "Deutschland",
      "value": 2,
-     "rank": 13,
-     "rankMid": 13,
+     "rank": 15,
+     "rankMid": 15,
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 2,
@@ -3160,8 +3212,8 @@
      "code": "PT",
      "name": "Portugal",
      "value": 1.8,
-     "rank": 14,
-     "rankMid": 14,
+     "rank": 16,
+     "rankMid": 16,
      "richtung": "sinkend",
      "urteil": "schlechter",
      "wertJetzt": 1.8,
@@ -3173,8 +3225,8 @@
      "code": "CZ",
      "name": "Tschechien",
      "value": 1.7,
-     "rank": 15,
-     "rankMid": 15,
+     "rank": 17,
+     "rankMid": 17,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 1.7,
@@ -3186,8 +3238,8 @@
      "code": "CY",
      "name": "Zypern",
      "value": 1.4,
-     "rank": 16,
-     "rankMid": 16,
+     "rank": 18,
+     "rankMid": 18,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 1.4,
@@ -3199,21 +3251,21 @@
      "code": "AT",
      "name": "Österreich",
      "value": 0.6,
-     "rank": 17,
-     "rankMid": 17,
+     "rank": 19,
+     "rankMid": 19,
      "richtung": "sinkend",
      "urteil": "schlechter",
      "wertJetzt": 0.6,
      "wertVorher": 1.9,
      "rankStart": 23,
-     "rankStartMid": 23.5
+     "rankStartMid": 23
     },
     {
      "code": "SK",
      "name": "Slowakei",
      "value": 0.2,
-     "rank": 18,
-     "rankMid": 18,
+     "rank": 20,
+     "rankMid": 20,
      "richtung": "sinkend",
      "urteil": "schlechter",
      "wertJetzt": 0.2,
@@ -3225,8 +3277,8 @@
      "code": "IT",
      "name": "Italien",
      "value": -0.5,
-     "rank": 19,
-     "rankMid": 19,
+     "rank": 21,
+     "rankMid": 21,
      "richtung": "sinkend",
      "urteil": "schlechter",
      "wertJetzt": -0.5,
@@ -3238,21 +3290,21 @@
      "code": "MT",
      "name": "Malta",
      "value": -0.8,
-     "rank": 20,
-     "rankMid": 20,
+     "rank": 22,
+     "rankMid": 22,
      "richtung": "sinkend",
      "urteil": "schlechter",
      "wertJetzt": -0.8,
      "wertVorher": 3.3,
-     "rankStart": 7,
-     "rankStartMid": 7
+     "rankStart": 8,
+     "rankStartMid": 8
     },
     {
      "code": "FR",
      "name": "Frankreich",
      "value": -0.9,
-     "rank": 21,
-     "rankMid": 21,
+     "rank": 23,
+     "rankMid": 23,
      "richtung": "sinkend",
      "urteil": "schlechter",
      "wertJetzt": -0.9,
@@ -3264,8 +3316,8 @@
      "code": "BE",
      "name": "Belgien",
      "value": -1.7,
-     "rank": 22,
-     "rankMid": 22,
+     "rank": 24,
+     "rankMid": 24,
      "richtung": "sinkend",
      "urteil": "schlechter",
      "wertJetzt": -1.7,
@@ -3277,8 +3329,8 @@
      "code": "BG",
      "name": "Bulgarien",
      "value": -1.9,
-     "rank": 23,
-     "rankMid": 23,
+     "rank": 25,
+     "rankMid": 25,
      "richtung": "sinkend",
      "urteil": "schlechter",
      "wertJetzt": -1.9,
@@ -3287,11 +3339,24 @@
      "rankStartMid": 25
     },
     {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": -3.6,
+     "rank": 26,
+     "rankMid": 26,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": -3.6,
+     "wertVorher": -6.4,
+     "rankStart": 26,
+     "rankStartMid": 26
+    },
+    {
      "code": "IE",
      "name": "Irland",
      "value": -4,
-     "rank": 24,
-     "rankMid": 24,
+     "rank": 27,
+     "rankMid": 27,
      "richtung": "sinkend",
      "urteil": "schlechter",
      "wertJetzt": -4,
@@ -3353,12 +3418,12 @@
     {
      "t": "2024-Q1",
      "at": -4.1,
-     "eu": 0.5
+     "eu": 0.4
     },
     {
      "t": "2024-Q2",
      "at": -2.8,
-     "eu": 1.4
+     "eu": 1.3
     },
     {
      "t": "2024-Q3",
@@ -3398,12 +3463,12 @@
     {
      "t": "2026-Q2",
      "at": 1.9,
-     "eu": 1.7
+     "eu": 1.8
     },
     {
      "t": "2026-Q3",
      "at": 0.6,
-     "eu": 2.4
+     "eu": 1.5
     }
    ],
    "geaendert": "2026-12-07",
@@ -5814,7 +5879,7 @@
     "richtung": "steigend",
     "urteil": "höher"
    },
-   "eu": 40.6441606345012,
+   "eu": 40.632357718832615,
    "euMittelwert": false,
    "beste": {
     "code": "IE",
@@ -6205,30 +6270,30 @@
      "rankStartMid": 19
     },
     {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 41.04633653478556,
+     "rank": 19,
+     "rankMid": 19,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 41.046,
+     "wertVorher": 41.389,
+     "rankStart": 20,
+     "rankStartMid": 20
+    },
+    {
      "code": "DE",
      "name": "Deutschland",
      "value": 41.09832518040521,
-     "rank": 19,
-     "rankMid": 19,
+     "rank": 20,
+     "rankMid": 20,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 41.098,
      "wertVorher": 41.04,
      "rankStart": 18,
      "rankStartMid": 18
-    },
-    {
-     "code": "EL",
-     "name": "Griechenland",
-     "value": 41.29522718085377,
-     "rank": 20,
-     "rankMid": 20,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 41.295,
-     "wertVorher": 41.587,
-     "rankStart": 20,
-     "rankStartMid": 20
     },
     {
      "code": "FI",
@@ -6248,7 +6313,7 @@
      "name": "Italien",
      "value": 42.95119175636868,
      "rank": 22,
-     "rankMid": 22,
+     "rankMid": 22.5,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 42.951,
@@ -6259,13 +6324,13 @@
     {
      "code": "LU",
      "name": "Luxemburg",
-     "value": 43.076983489362064,
-     "rank": 23,
-     "rankMid": 23,
+     "value": 42.95858125943283,
+     "rank": 22,
+     "rankMid": 22.5,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 43.077,
-     "wertVorher": 42.675,
+     "wertJetzt": 42.959,
+     "wertVorher": 42.681,
      "rankStart": 23,
      "rankStartMid": 23
     },
@@ -6330,102 +6395,102 @@
     {
      "t": "2021-Q3",
      "at": 43.49369944396708,
-     "eu": 40.78798585806132
+     "eu": 40.788452081346946
     },
     {
      "t": "2021-Q4",
      "at": 43.84455661365502,
-     "eu": 41.007873678651045
+     "eu": 41.00787395538514
     },
     {
      "t": "2022-Q1",
      "at": 43.58190297152531,
-     "eu": 40.88212376612473
+     "eu": 40.881775044098795
     },
     {
      "t": "2022-Q2",
      "at": 43.471444148184986,
-     "eu": 40.887879500019714
+     "eu": 40.887607042718
     },
     {
      "t": "2022-Q3",
      "at": 43.32885655390059,
-     "eu": 40.73500822900181
+     "eu": 40.73481606206255
     },
     {
      "t": "2022-Q4",
      "at": 43.18614834598249,
-     "eu": 40.40843841305104
+     "eu": 40.40843816349251
     },
     {
      "t": "2023-Q1",
      "at": 42.68190281796419,
-     "eu": 40.03123536203817
+     "eu": 40.031089200043674
     },
     {
      "t": "2023-Q2",
      "at": 42.455340946336484,
-     "eu": 39.83714592162445
+     "eu": 39.836738284895404
     },
     {
      "t": "2023-Q3",
      "at": 42.42226456741432,
-     "eu": 39.75470043991933
+     "eu": 39.754319291510335
     },
     {
      "t": "2023-Q4",
      "at": 42.68209435229017,
-     "eu": 39.69711873124703
+     "eu": 39.69707811456594
     },
     {
      "t": "2024-Q1",
      "at": 42.824821322599796,
-     "eu": 39.77346928042513
+     "eu": 39.77288918066695
     },
     {
      "t": "2024-Q2",
      "at": 42.9353978731004,
-     "eu": 39.89939785158807
+     "eu": 39.8989958494635
     },
     {
      "t": "2024-Q3",
      "at": 43.01176788487726,
-     "eu": 39.94351216189742
+     "eu": 39.94390327057179
     },
     {
      "t": "2024-Q4",
      "at": 43.1584444761365,
-     "eu": 40.06749954090199
+     "eu": 40.067460647330655
     },
     {
      "t": "2025-Q1",
      "at": 43.25624099062757,
-     "eu": 40.21350875286679
+     "eu": 40.213988335137145
     },
     {
      "t": "2025-Q2",
      "at": 43.435622174037945,
-     "eu": 40.31313817488312
+     "eu": 40.31277072993964
     },
     {
      "t": "2025-Q3",
      "at": 43.524950479458624,
-     "eu": 40.416242469281215
+     "eu": 40.41359512479207
     },
     {
      "t": "2025-Q4",
      "at": 43.74616940308301,
-     "eu": 40.592519723367964
+     "eu": 40.59117353137293
     },
     {
      "t": "2026-Q1",
      "at": 43.88162995033257,
-     "eu": 40.65482729955405
+     "eu": 40.650588100247
     },
     {
      "t": "2026-Q2",
      "at": 43.99283394916583,
-     "eu": 40.6441606345012
+     "eu": 40.632357718832615
     }
    ],
    "geaendert": "2026-12-07",
@@ -10906,23 +10971,23 @@
    "rangText": "Rang 1 = höchstes Wachstum ohne den Beitrag des Staates",
    "periode": "2026-Q3",
    "vorherPeriode": "2026-Q2",
-   "anzahlLaender": 24,
+   "anzahlLaender": 27,
    "alter": 3,
    "warnung": null,
    "oesterreich": {
     "wert": 0.048142115800659746,
-    "rang": 23,
-    "rangMid": 23,
+    "rang": 25,
+    "rangMid": 25.5,
     "wertVorher": 0.4821433877008997,
-    "rangVorher": 20,
+    "rangVorher": 21,
     "schnitt": 0,
     "schnittVorher": 0.5,
     "veraenderung": -0.4,
     "richtung": "sinkend",
     "urteil": "schlechter"
    },
-   "eu": 1.89,
-   "euMittelwert": true,
+   "eu": 1.17607254538956,
+   "euMittelwert": false,
    "beste": {
     "code": "IE",
     "name": "Irland",
@@ -10940,8 +11005,8 @@
     "code": "FR",
     "name": "Frankreich",
     "value": -0.4901412399091002,
-    "rank": 24,
-    "rankMid": 24,
+    "rank": 27,
+    "rankMid": 27,
     "richtung": "sinkend",
     "urteil": "schlechter",
     "wertJetzt": -0.49,
@@ -11007,7 +11072,7 @@
     },
     {
      "t": "2024-Q3",
-     "rang": 25,
+     "rang": 26,
      "n": 27
     },
     {
@@ -11042,13 +11107,13 @@
     },
     {
      "t": "2026-Q2",
-     "rang": 20,
+     "rang": 21,
      "n": 27
     },
     {
      "t": "2026-Q3",
-     "rang": 23,
-     "n": 24
+     "rang": 25,
+     "n": 27
     }
    ],
    "rangVergleich": [
@@ -11071,8 +11136,8 @@
     "veraenderung": 0.4,
     "richtung": "steigend",
     "urteil": "besser",
-    "euVeraenderung": 0.5,
-    "euUrteil": "schlechter"
+    "euVeraenderung": -0.2,
+    "euUrteil": "besser"
    },
    "rueckblick": null,
    "zaehltNicht": false,
@@ -11152,8 +11217,8 @@
      "urteil": "besser",
      "wertJetzt": 2.623,
      "wertVorher": 2.417,
-     "rankStart": 12,
-     "rankStartMid": 12
+     "rankStart": 11,
+     "rankStartMid": 11
     },
     {
      "code": "SE",
@@ -11312,11 +11377,37 @@
      "rankStartMid": 25
     },
     {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 0.9323691264219534,
+     "rank": 19,
+     "rankMid": 19.5,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 0.932,
+     "wertVorher": 1.19,
+     "rankStart": 12,
+     "rankStartMid": 12
+    },
+    {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": 0.8753012285569575,
+     "rank": 19,
+     "rankMid": 19.5,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 0.875,
+     "wertVorher": -1.183,
+     "rankStart": 15,
+     "rankStartMid": 15
+    },
+    {
      "code": "BE",
      "name": "Belgien",
      "value": 0.8,
-     "rank": 19,
-     "rankMid": 19.5,
+     "rank": 21,
+     "rankMid": 21.5,
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 0.8,
@@ -11328,8 +11419,8 @@
      "code": "IT",
      "name": "Italien",
      "value": 0.8096325471043394,
-     "rank": 19,
-     "rankMid": 19.5,
+     "rank": 21,
+     "rankMid": 21.5,
      "richtung": "sinkend",
      "urteil": "schlechter",
      "wertJetzt": 0.81,
@@ -11341,8 +11432,8 @@
      "code": "DE",
      "name": "Deutschland",
      "value": 0.7146539338068714,
-     "rank": 21,
-     "rankMid": 21,
+     "rank": 23,
+     "rankMid": 23,
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 0.715,
@@ -11354,8 +11445,8 @@
      "code": "SK",
      "name": "Slowakei",
      "value": 0.2876036094892001,
-     "rank": 22,
-     "rankMid": 22,
+     "rank": 24,
+     "rankMid": 24,
      "richtung": "sinkend",
      "urteil": "schlechter",
      "wertJetzt": 0.288,
@@ -11364,11 +11455,24 @@
      "rankStartMid": 18.5
     },
     {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": -0.02581722270546316,
+     "rank": 25,
+     "rankMid": 25.5,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": -0.026,
+     "wertVorher": 1.245,
+     "rankStart": 27,
+     "rankStartMid": 27
+    },
+    {
      "code": "AT",
      "name": "Österreich",
      "value": 0.048142115800659746,
-     "rank": 23,
-     "rankMid": 23,
+     "rank": 25,
+     "rankMid": 25.5,
      "richtung": "sinkend",
      "urteil": "schlechter",
      "wertJetzt": 0.048,
@@ -11380,8 +11484,8 @@
      "code": "FR",
      "name": "Frankreich",
      "value": -0.4901412399091002,
-     "rank": 24,
-     "rankMid": 24,
+     "rank": 27,
+     "rankMid": 27,
      "richtung": "sinkend",
      "urteil": "schlechter",
      "wertJetzt": -0.49,
@@ -11398,102 +11502,102 @@
     {
      "t": "2021-Q4",
      "at": 5.741320983291156,
-     "eu": 5.19306288787666
+     "eu": 5.171329330385982
     },
     {
      "t": "2022-Q1",
      "at": 8.758236524656033,
-     "eu": 5.062980524884434
+     "eu": 5.062971107481387
     },
     {
      "t": "2022-Q2",
      "at": 7.441251938783744,
-     "eu": 4.088144564679538
+     "eu": 4.088149336863196
     },
     {
      "t": "2022-Q3",
      "at": 3.681681401577081,
-     "eu": 2.9365059610248805
+     "eu": 2.9365040112068685
     },
     {
      "t": "2022-Q4",
      "at": 2.997594646539557,
-     "eu": 1.8788433419016262
+     "eu": 1.8788440353476972
     },
     {
      "t": "2023-Q1",
      "at": 2.2392424862318436,
-     "eu": 1.016560919368439
+     "eu": 1.0165631070551764
     },
     {
      "t": "2023-Q2",
      "at": -1.2409696548021545,
-     "eu": 0.17018635475423166
+     "eu": 0.17022394000733163
     },
     {
      "t": "2023-Q3",
      "at": -1.9472400372563368,
-     "eu": -0.1363530859412339
+     "eu": -0.1363527652016821
     },
     {
      "t": "2023-Q4",
      "at": -1.5727487718187254,
-     "eu": -0.06715064763895828
+     "eu": -0.088471531240702
     },
     {
      "t": "2024-Q1",
      "at": -2.2621359663321465,
-     "eu": 0.5290162209403028
+     "eu": 0.5290137382408305
     },
     {
      "t": "2024-Q2",
      "at": -1.3608866492744487,
-     "eu": 0.6017564837574051
+     "eu": 0.6018159343405202
     },
     {
      "t": "2024-Q3",
      "at": -0.9395817129236299,
-     "eu": 0.7577595516083939
+     "eu": 0.7576039088689958
     },
     {
      "t": "2024-Q4",
      "at": -0.7413158050993385,
-     "eu": 1.2219820243195272
+     "eu": 1.2434504550527201
     },
     {
      "t": "2025-Q1",
      "at": -0.3227162639483571,
-     "eu": 1.358706395942635
+     "eu": 1.3588112689943528
     },
     {
      "t": "2025-Q2",
      "at": -0.020416497004246414,
-     "eu": 1.155913787969102
+     "eu": 1.1561249289966107
     },
     {
      "t": "2025-Q3",
      "at": 0.6525837245972854,
-     "eu": 1.033212460960236
+     "eu": 1.0331199898579624
     },
     {
      "t": "2025-Q4",
      "at": 0.9493200865129592,
-     "eu": 0.9095061142359464
+     "eu": 0.9093297567180496
     },
     {
      "t": "2026-Q1",
      "at": 0.8064680540676072,
-     "eu": 0.335030446118157
+     "eu": 0.35613219184726663
     },
     {
      "t": "2026-Q2",
      "at": 0.4821433877008997,
-     "eu": 0.966640877217736
+     "eu": 1.010297521930367
     },
     {
      "t": "2026-Q3",
      "at": 0.048142115800659746,
-     "eu": 1.89
+     "eu": 1.17607254538956
     }
    ],
    "komponenten": {
@@ -13726,7 +13830,7 @@
     "wertVorher": 100,
     "rankStart": 8,
     "rankStartMid": 8,
-    "kontext": "Erdöl und Erdölprodukte machen 9 % des Energieverbrauchs der Haushalte aus (2024)"
+    "kontext": "Erdöl und Erdölprodukte machen 8 % des Energieverbrauchs der Haushalte aus (2025)"
    },
    "schlechteste": {
     "code": "DK",
@@ -13740,7 +13844,7 @@
     "wertVorher": 219.3,
     "rankStart": 24,
     "rankStartMid": 24,
-    "kontext": "Erdöl und Erdölprodukte machen 3 % des Energieverbrauchs der Haushalte aus (2024)"
+    "kontext": "Erdöl und Erdölprodukte machen 3 % des Energieverbrauchs der Haushalte aus (2025)"
    },
    "rangVerlauf": [
     {
@@ -14082,7 +14186,7 @@
      "wertVorher": 100,
      "rankStart": 8,
      "rankStartMid": 8,
-     "kontext": "Erdöl und Erdölprodukte machen 9 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 8 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "BE",
@@ -14096,7 +14200,7 @@
      "wertVorher": 118.233,
      "rankStart": 1,
      "rankStartMid": 1,
-     "kontext": "Erdöl und Erdölprodukte machen 26 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 26 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "ES",
@@ -14110,7 +14214,7 @@
      "wertVorher": 117.133,
      "rankStart": 6,
      "rankStartMid": 6,
-     "kontext": "Erdöl und Erdölprodukte machen 16 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 16 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "CZ",
@@ -14124,7 +14228,7 @@
      "wertVorher": 123.333,
      "rankStart": 3,
      "rankStartMid": 3,
-     "kontext": "Erdöl und Erdölprodukte machen 0,9 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 0,8 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "IE",
@@ -14138,7 +14242,7 @@
      "wertVorher": 127.7,
      "rankStart": 9,
      "rankStartMid": 9,
-     "kontext": "Erdöl und Erdölprodukte machen 42 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 41 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "LU",
@@ -14152,7 +14256,7 @@
      "wertVorher": 125.7,
      "rankStart": 4,
      "rankStartMid": 4.5,
-     "kontext": "Erdöl und Erdölprodukte machen 27 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 31 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "EL",
@@ -14163,7 +14267,7 @@
      "urteil": null,
      "rankStart": 17,
      "rankStartMid": 17,
-     "kontext": "Erdöl und Erdölprodukte machen 24 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 25 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "LT",
@@ -14177,7 +14281,7 @@
      "wertVorher": 127.333,
      "rankStart": 7,
      "rankStartMid": 7,
-     "kontext": "Erdöl und Erdölprodukte machen 4 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 4 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "CY",
@@ -14191,7 +14295,7 @@
      "wertVorher": 140,
      "rankStart": 12,
      "rankStartMid": 12,
-     "kontext": "Erdöl und Erdölprodukte machen 26 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 27 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "RO",
@@ -14205,7 +14309,7 @@
      "wertVorher": 124.3,
      "rankStart": 2,
      "rankStartMid": 2,
-     "kontext": "Erdöl und Erdölprodukte machen 4 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 3 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "SI",
@@ -14219,7 +14323,7 @@
      "wertVorher": 139.167,
      "rankStart": 16,
      "rankStartMid": 16,
-     "kontext": "Erdöl und Erdölprodukte machen 11 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 13 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "HR",
@@ -14233,7 +14337,7 @@
      "wertVorher": 125.9,
      "rankStart": 4,
      "rankStartMid": 4.5,
-     "kontext": "Erdöl und Erdölprodukte machen 4 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 3 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "PL",
@@ -14247,7 +14351,7 @@
      "wertVorher": 137.2,
      "rankStart": 10,
      "rankStartMid": 10,
-     "kontext": "Erdöl und Erdölprodukte machen 3 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 3 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "DE",
@@ -14261,7 +14365,7 @@
      "wertVorher": 125.867,
      "rankStart": 11,
      "rankStartMid": 11,
-     "kontext": "Erdöl und Erdölprodukte machen 19 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 16 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "EE",
@@ -14275,7 +14379,7 @@
      "wertVorher": 134.367,
      "rankStart": 13,
      "rankStartMid": 13,
-     "kontext": "Erdöl und Erdölprodukte machen 0,1 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 0,1 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "FR",
@@ -14289,7 +14393,7 @@
      "wertVorher": 158.467,
      "rankStart": 15,
      "rankStartMid": 15,
-     "kontext": "Erdöl und Erdölprodukte machen 9 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 9 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "AT",
@@ -14303,7 +14407,7 @@
      "wertVorher": 147.867,
      "rankStart": 14,
      "rankStartMid": 14,
-     "kontext": "Erdöl und Erdölprodukte machen 8 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 8 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "SE",
@@ -14317,7 +14421,7 @@
      "wertVorher": 154.7,
      "rankStart": 18,
      "rankStartMid": 18,
-     "kontext": "Erdöl und Erdölprodukte machen 2 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 2 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "LV",
@@ -14331,7 +14435,7 @@
      "wertVorher": 150.967,
      "rankStart": 19,
      "rankStartMid": 19,
-     "kontext": "Erdöl und Erdölprodukte machen 6 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 4 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "HU",
@@ -14345,7 +14449,7 @@
      "wertVorher": 175.233,
      "rankStart": 22,
      "rankStartMid": 22,
-     "kontext": "Erdöl und Erdölprodukte machen 1 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 1 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "FI",
@@ -14359,7 +14463,7 @@
      "wertVorher": 174.233,
      "rankStart": 20,
      "rankStartMid": 20,
-     "kontext": "Erdöl und Erdölprodukte machen 2 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 2 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "IT",
@@ -14373,7 +14477,7 @@
      "wertVorher": 175.833,
      "rankStart": 21,
      "rankStartMid": 21,
-     "kontext": "Erdöl und Erdölprodukte machen 5 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 6 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "PT",
@@ -14387,7 +14491,7 @@
      "wertVorher": 191.533,
      "rankStart": 23,
      "rankStartMid": 23,
-     "kontext": "Erdöl und Erdölprodukte machen 11 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 11 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "DK",
@@ -14401,7 +14505,7 @@
      "wertVorher": 219.3,
      "rankStart": 24,
      "rankStartMid": 24,
-     "kontext": "Erdöl und Erdölprodukte machen 3 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdöl und Erdölprodukte machen 3 % des Energieverbrauchs der Haushalte aus (2025)"
     }
    ],
    "schweiz": null,
@@ -14768,7 +14872,7 @@
     "wertVorher": 3.06,
     "rankStart": 1,
     "rankStartMid": 1,
-    "kontext": "Erdgas macht 46 % des Energieverbrauchs der Haushalte aus (2024)"
+    "kontext": "Erdgas macht 47 % des Energieverbrauchs der Haushalte aus (2025)"
    },
    "schlechteste": {
     "code": "SE",
@@ -14782,7 +14886,7 @@
     "wertVorher": 21.28,
     "rankStart": 23,
     "rankStartMid": 23,
-    "kontext": "Erdgas macht 0,3 % des Energieverbrauchs der Haushalte aus (2024)"
+    "kontext": "Erdgas macht 0,2 % des Energieverbrauchs der Haushalte aus (2025)"
    },
    "rangVerlauf": [
     {
@@ -14874,7 +14978,7 @@
      "wertVorher": 3.06,
      "rankStart": 1,
      "rankStartMid": 1,
-     "kontext": "Erdgas macht 46 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 47 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "HR",
@@ -14888,7 +14992,7 @@
      "wertVorher": 4.61,
      "rankStart": 2,
      "rankStartMid": 2,
-     "kontext": "Erdgas macht 21 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 24 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "RO",
@@ -14902,7 +15006,7 @@
      "wertVorher": 5.59,
      "rankStart": 3,
      "rankStartMid": 3,
-     "kontext": "Erdgas macht 35 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 36 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "LT",
@@ -14916,7 +15020,7 @@
      "wertVorher": 6.67,
      "rankStart": 5,
      "rankStartMid": 5,
-     "kontext": "Erdgas macht 11 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 11 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "SK",
@@ -14930,7 +15034,7 @@
      "wertVorher": 5.87,
      "rankStart": 4,
      "rankStartMid": 4,
-     "kontext": "Erdgas macht 43 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 43 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "BG",
@@ -14944,7 +15048,7 @@
      "wertVorher": 7.65,
      "rankStart": 6,
      "rankStartMid": 6,
-     "kontext": "Erdgas macht 4 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 5 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "EL",
@@ -14958,7 +15062,7 @@
      "wertVorher": 8.69,
      "rankStart": 10,
      "rankStartMid": 10.5,
-     "kontext": "Erdgas macht 9 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 10 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "ES",
@@ -14972,7 +15076,7 @@
      "wertVorher": 8.74,
      "rankStart": 10,
      "rankStartMid": 10.5,
-     "kontext": "Erdgas macht 21 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 21 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "EE",
@@ -14986,7 +15090,7 @@
      "wertVorher": 8.56,
      "rankStart": 9,
      "rankStartMid": 9,
-     "kontext": "Erdgas macht 6 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 6 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "LV",
@@ -15000,7 +15104,7 @@
      "wertVorher": 8.04,
      "rankStart": 7,
      "rankStartMid": 7,
-     "kontext": "Erdgas macht 8 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 7 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "BE",
@@ -15014,7 +15118,7 @@
      "wertVorher": 9.19,
      "rankStart": 12,
      "rankStartMid": 12,
-     "kontext": "Erdgas macht 41 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 40 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "LU",
@@ -15028,7 +15132,7 @@
      "wertVorher": 9.29,
      "rankStart": 13,
      "rankStartMid": 13,
-     "kontext": "Erdgas macht 46 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 44 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "SI",
@@ -15042,7 +15146,7 @@
      "wertVorher": 8.49,
      "rankStart": 8,
      "rankStartMid": 8,
-     "kontext": "Erdgas macht 7 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 8 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "CZ",
@@ -15056,7 +15160,7 @@
      "wertVorher": 9.67,
      "rankStart": 14,
      "rankStartMid": 14,
-     "kontext": "Erdgas macht 23 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 25 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "IT",
@@ -15070,7 +15174,7 @@
      "wertVorher": 12.4,
      "rankStart": 18,
      "rankStartMid": 18,
-     "kontext": "Erdgas macht 49 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 48 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "DE",
@@ -15084,7 +15188,7 @@
      "wertVorher": 12.16,
      "rankStart": 16,
      "rankStartMid": 16.5,
-     "kontext": "Erdgas macht 37 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 37 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "IE",
@@ -15098,7 +15202,7 @@
      "wertVorher": 11.95,
      "rankStart": 15,
      "rankStartMid": 15,
-     "kontext": "Erdgas macht 18 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 18 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "DK",
@@ -15112,7 +15216,7 @@
      "wertVorher": 13.06,
      "rankStart": 21,
      "rankStartMid": 21,
-     "kontext": "Erdgas macht 10 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 10 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "AT",
@@ -15126,7 +15230,7 @@
      "wertVorher": 12.2,
      "rankStart": 16,
      "rankStartMid": 16.5,
-     "kontext": "Erdgas macht 16 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 16 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "PT",
@@ -15140,7 +15244,7 @@
      "wertVorher": 12.65,
      "rankStart": 19,
      "rankStartMid": 19,
-     "kontext": "Erdgas macht 9 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 9 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "FR",
@@ -15154,7 +15258,7 @@
      "wertVorher": 12.99,
      "rankStart": 20,
      "rankStartMid": 20,
-     "kontext": "Erdgas macht 24 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 23 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "NL",
@@ -15168,7 +15272,7 @@
      "wertVorher": 16.14,
      "rankStart": 22,
      "rankStartMid": 22,
-     "kontext": "Erdgas macht 61 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 60 % des Energieverbrauchs der Haushalte aus (2025)"
     },
     {
      "code": "SE",
@@ -15182,7 +15286,7 @@
      "wertVorher": 21.28,
      "rankStart": 23,
      "rankStartMid": 23,
-     "kontext": "Erdgas macht 0,3 % des Energieverbrauchs der Haushalte aus (2024)"
+     "kontext": "Erdgas macht 0,2 % des Energieverbrauchs der Haushalte aus (2025)"
     }
    ],
    "schweiz": null,
@@ -38947,12 +39051,12 @@
     {
      "code": "LU",
      "name": "Luxemburg",
-     "value": 171.9,
+     "value": 172,
      "rank": 2,
      "rankMid": 2,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 171.9,
+     "wertJetzt": 172,
      "wertVorher": 172.9,
      "rankStart": 2,
      "rankStartMid": 2
@@ -39168,12 +39272,12 @@
     {
      "code": "EE",
      "name": "Estland",
-     "value": 73.5,
+     "value": 73.6,
      "rank": 19,
      "rankMid": 19,
      "richtung": "steigend",
      "urteil": "besser",
-     "wertJetzt": 73.5,
+     "wertJetzt": 73.6,
      "wertVorher": 72.4,
      "rankStart": 19,
      "rankStartMid": 19
@@ -40463,7 +40567,7 @@
    "umfrage": null,
    "umstritten": false,
    "trendNeutral": false,
-   "schwelle": 0.055,
+   "schwelle": 0.067,
    "schwelleArt": "relativ",
    "datensatz": "rd_e_gerdtot",
    "datensaetze": [
@@ -40478,23 +40582,23 @@
    "rangText": "Rang 1 = höchste Forschungsquote",
    "periode": "2025",
    "vorherPeriode": "2024",
-   "anzahlLaender": 26,
+   "anzahlLaender": 27,
    "alter": 12,
    "warnung": null,
    "oesterreich": {
     "wert": 3.36,
     "rang": 2,
     "rangMid": 2,
-    "wertVorher": 3.34,
+    "wertVorher": 3.3,
     "rangVorher": 2,
     "schnitt": 3.36,
-    "schnittVorher": 3.34,
-    "veraenderung": 0.02,
+    "schnittVorher": 3.3,
+    "veraenderung": 0.06,
     "richtung": "stabil",
     "urteil": "unverändert"
    },
-   "eu": 1.83,
-   "euMittelwert": true,
+   "eu": 2.23,
+   "euMittelwert": false,
    "beste": {
     "code": "SE",
     "name": "Schweden",
@@ -40507,21 +40611,21 @@
     "wertVorher": 3.53,
     "rankStart": 1,
     "rankStartMid": 1,
-    "zus": "21,2 Mrd. €"
+    "zus": "21,1 Mrd. €"
    },
    "schlechteste": {
     "code": "MT",
     "name": "Malta",
     "value": 0.46,
-    "rank": 26,
-    "rankMid": 26,
+    "rank": 27,
+    "rankMid": 27,
     "richtung": "sinkend",
     "urteil": "schlechter",
     "wertJetzt": 0.46,
     "wertVorher": 0.61,
-    "rankStart": 26,
-    "rankStartMid": 26,
-    "zus": "114 Mio. €"
+    "rankStart": 25,
+    "rankStartMid": 25.5,
+    "zus": "115 Mio. €"
    },
    "rangVerlauf": [
     {
@@ -40572,7 +40676,7 @@
     {
      "t": "2025",
      "rang": 2,
-     "n": 26
+     "n": 27
     }
    ],
    "rangVergleich": [
@@ -40587,15 +40691,15 @@
    ],
    "seitStart": {
     "t": "2024",
-    "wert": 3.34,
+    "wert": 3.3,
     "rang": 2,
     "rangMid": 2,
     "n": 27,
-    "schnitt": 3.34,
-    "veraenderung": 0.02,
+    "schnitt": 3.3,
+    "veraenderung": 0.06,
     "richtung": "stabil",
     "urteil": "unverändert",
-    "euVeraenderung": -0.43,
+    "euVeraenderung": -0.02,
     "euUrteil": "besser"
    },
    "rueckblick": null,
@@ -40613,7 +40717,7 @@
      "wertVorher": 3.53,
      "rankStart": 1,
      "rankStartMid": 1,
-     "zus": "21,2 Mrd. €"
+     "zus": "21,1 Mrd. €"
     },
     {
      "code": "AT",
@@ -40624,7 +40728,7 @@
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 3.36,
-     "wertVorher": 3.34,
+     "wertVorher": 3.3,
      "rankStart": 2,
      "rankStartMid": 2,
      "zus": "17,4 Mrd. €"
@@ -40638,7 +40742,7 @@
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 3.34,
-     "wertVorher": 3.25,
+     "wertVorher": 3.26,
      "rankStart": 3,
      "rankStartMid": 3,
      "zus": "21,4 Mrd. €"
@@ -40708,7 +40812,7 @@
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 2.37,
-     "wertVorher": 2.14,
+     "wertVorher": 2.13,
      "rankStart": 9,
      "rankStartMid": 9,
      "zus": "1,7 Mrd. €"
@@ -40739,7 +40843,7 @@
      "wertVorher": 1.98,
      "rankStart": 10,
      "rankStartMid": 10,
-     "zus": "871 Mio. €"
+     "zus": "869 Mio. €"
     },
     {
      "code": "CZ",
@@ -40764,7 +40868,7 @@
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 1.81,
-     "wertVorher": 1.73,
+     "wertVorher": 1.72,
      "rankStart": 12,
      "rankStartMid": 12,
      "zus": "5,6 Mrd. €"
@@ -40778,7 +40882,7 @@
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 1.63,
-     "wertVorher": 1.53,
+     "wertVorher": 1.52,
      "rankStart": 14,
      "rankStartMid": 14,
      "zus": "4,1 Mrd. €"
@@ -40788,28 +40892,28 @@
      "name": "Polen",
      "value": 1.5,
      "rank": 14,
-     "rankMid": 14,
+     "rankMid": 14.5,
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 1.5,
      "wertVorher": 1.4,
-     "rankStart": 18,
-     "rankStartMid": 18,
+     "rankStart": 16,
+     "rankStartMid": 16.5,
      "zus": "13,9 Mrd. €"
     },
     {
-     "code": "IE",
-     "name": "Irland",
-     "value": 1.49,
-     "rank": 15,
-     "rankMid": 15,
-     "richtung": "sinkend",
-     "urteil": "schlechter",
-     "wertJetzt": 1.49,
-     "wertVorher": 1.59,
-     "rankStart": 13,
-     "rankStartMid": 13,
-     "zus": "9 Mrd. €"
+     "code": "ES",
+     "name": "Spanien",
+     "value": 1.5,
+     "rank": 14,
+     "rankMid": 14.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 1.5,
+     "wertVorher": 1.5,
+     "rankStart": 15,
+     "rankStartMid": 15,
+     "zus": "25,3 Mrd. €"
     },
     {
      "code": "IT",
@@ -40820,10 +40924,10 @@
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 1.37,
-     "wertVorher": 1.41,
+     "wertVorher": 1.4,
      "rankStart": 16,
      "rankStartMid": 16.5,
-     "zus": "31 Mrd. €"
+     "zus": "31,1 Mrd. €"
     },
     {
      "code": "HR",
@@ -40834,9 +40938,9 @@
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 1.37,
-     "wertVorher": 1.41,
-     "rankStart": 16,
-     "rankStartMid": 16.5,
+     "wertVorher": 1.39,
+     "rankStart": 18,
+     "rankStartMid": 18,
      "zus": "1,3 Mrd. €"
     },
     {
@@ -40854,15 +40958,29 @@
      "zus": "2,9 Mrd. €"
     },
     {
+     "code": "IE",
+     "name": "Irland",
+     "value": 1.18,
+     "rank": 19,
+     "rankMid": 19,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 1.18,
+     "wertVorher": 1.59,
+     "rankStart": 13,
+     "rankStartMid": 13,
+     "zus": "7,1 Mrd. €"
+    },
+    {
      "code": "LT",
      "name": "Litauen",
      "value": 1.1,
-     "rank": 19,
-     "rankMid": 19,
+     "rank": 20,
+     "rankMid": 20,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 1.1,
-     "wertVorher": 1.12,
+     "wertVorher": 1.11,
      "rankStart": 20,
      "rankStartMid": 20,
      "zus": "936 Mio. €"
@@ -40871,12 +40989,12 @@
      "code": "SK",
      "name": "Slowakei",
      "value": 1.05,
-     "rank": 20,
-     "rankMid": 20,
+     "rank": 21,
+     "rankMid": 21,
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 1.05,
-     "wertVorher": 0.98,
+     "wertVorher": 0.97,
      "rankStart": 22,
      "rankStartMid": 22,
      "zus": "1,5 Mrd. €"
@@ -40885,26 +41003,26 @@
      "code": "LU",
      "name": "Luxemburg",
      "value": 1.04,
-     "rank": 21,
-     "rankMid": 21,
+     "rank": 22,
+     "rankMid": 22,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 1.04,
-     "wertVorher": 1.04,
+     "wertVorher": 1.02,
      "rankStart": 21,
      "rankStartMid": 21,
-     "zus": "950 Mio. €"
+     "zus": "946 Mio. €"
     },
     {
      "code": "LV",
      "name": "Lettland",
      "value": 1,
-     "rank": 22,
-     "rankMid": 22,
+     "rank": 23,
+     "rankMid": 23,
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 1,
-     "wertVorher": 0.94,
+     "wertVorher": 0.93,
      "rankStart": 23,
      "rankStartMid": 23,
      "zus": "436 Mio. €"
@@ -40913,38 +41031,38 @@
      "code": "BG",
      "name": "Bulgarien",
      "value": 0.74,
-     "rank": 23,
-     "rankMid": 23,
+     "rank": 24,
+     "rankMid": 24,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 0.74,
-     "wertVorher": 0.77,
+     "wertVorher": 0.76,
      "rankStart": 24,
      "rankStartMid": 24,
-     "zus": "862 Mio. €"
+     "zus": "868 Mio. €"
     },
     {
      "code": "CY",
      "name": "Zypern",
      "value": 0.58,
-     "rank": 24,
-     "rankMid": 24,
-     "richtung": "sinkend",
-     "urteil": "schlechter",
+     "rank": 25,
+     "rankMid": 25,
+     "richtung": "stabil",
+     "urteil": "unverändert",
      "wertJetzt": 0.58,
-     "wertVorher": 0.64,
+     "wertVorher": 0.61,
      "rankStart": 25,
-     "rankStartMid": 25,
-     "zus": "222 Mio. €"
+     "rankStartMid": 25.5,
+     "zus": "223 Mio. €"
     },
     {
      "code": "RO",
      "name": "Rumänien",
      "value": 0.52,
-     "rank": 25,
-     "rankMid": 25,
-     "richtung": "steigend",
-     "urteil": "besser",
+     "rank": 26,
+     "rankMid": 26,
+     "richtung": "stabil",
+     "urteil": "unverändert",
      "wertJetzt": 0.52,
      "wertVorher": 0.46,
      "rankStart": 27,
@@ -40955,15 +41073,15 @@
      "code": "MT",
      "name": "Malta",
      "value": 0.46,
-     "rank": 26,
-     "rankMid": 26,
+     "rank": 27,
+     "rankMid": 27,
      "richtung": "sinkend",
      "urteil": "schlechter",
      "wertJetzt": 0.46,
      "wertVorher": 0.61,
-     "rankStart": 26,
-     "rankStartMid": 26,
-     "zus": "114 Mio. €"
+     "rankStart": 25,
+     "rankStartMid": 25.5,
+     "zus": "115 Mio. €"
     }
    ],
    "schweiz": {
@@ -40989,7 +41107,7 @@
     {
      "t": "2019",
      "at": 3.14,
-     "eu": 2.21
+     "eu": 2.2
     },
     {
      "t": "2020",
@@ -40999,7 +41117,7 @@
     {
      "t": "2021",
      "at": 3.26,
-     "eu": 2.24
+     "eu": 2.23
     },
     {
      "t": "2022",
@@ -41008,23 +41126,22 @@
     },
     {
      "t": "2023",
-     "at": 3.22,
+     "at": 3.21,
      "eu": 2.25
     },
     {
      "t": "2024",
-     "at": 3.34,
-     "eu": 2.26
+     "at": 3.3,
+     "eu": 2.25
     },
     {
      "t": "2025",
      "at": 3.36,
-     "eu": 1.83
+     "eu": 2.23
     }
    ],
-   "absolutHochgerechnet": true,
    "geaendert": "2026-12-01",
-   "erklaerung": "Wie viel Geld in Forschung und Entwicklung fließt, in Prozent der gesamten Wirtschaftsleistung. Gezählt werden Ausgaben von Unternehmen, Hochschulen und Staat zusammen. Der EU-Zielwert liegt bei 3 % des BIP. Die Euro-Beträge in der Tabelle sind für 2025 hochgerechnet (Forschungsquote mal Wirtschaftsleistung), weil Eurostat die tatsächlichen Beträge erst später veröffentlicht.",
+   "erklaerung": "Wie viel Geld in Forschung und Entwicklung fließt, in Prozent der gesamten Wirtschaftsleistung. Gezählt werden Ausgaben von Unternehmen, Hochschulen und Staat zusammen. Der EU-Zielwert liegt bei 3 % des BIP.",
    "gruppe": "Wirtschaft und Arbeit"
   },
   {
@@ -43079,14 +43196,14 @@
    "id": "genderPayGap",
    "name": "Lohnunterschied Frauen und Männer",
    "pfeilModus": "wert",
-   "typ": "niedrig",
+   "typ": "neutral",
    "dez": 1,
    "suffix": " %",
    "diffEinheit": "Prozentpunkte",
    "hinweis": "Der unbereinigte Wert vergleicht alle Frauen mit allen Männern. Er vergleicht Stundenverdienste und rechnet Unterschiede bei Branche, Beruf, Position und Berufserfahrung nicht heraus.",
    "umfrage": null,
    "umstritten": false,
-   "trendNeutral": false,
+   "trendNeutral": true,
    "schwelle": 0.33,
    "schwelleArt": "relativ",
    "datensatz": "earn_gr_gpgr2",
@@ -43115,7 +43232,7 @@
     "schnittVorher": 18.3,
     "veraenderung": -0.7,
     "richtung": "sinkend",
-    "urteil": "besser"
+    "urteil": "niedriger"
    },
    "eu": 11.1,
    "euMittelwert": false,
@@ -43137,7 +43254,7 @@
     "rank": 27,
     "rankMid": 27,
     "richtung": "sinkend",
-    "urteil": "besser",
+    "urteil": "niedriger",
     "wertJetzt": 18.8,
     "wertVorher": 19.6
    },
@@ -43238,7 +43355,7 @@
      "rank": 4,
      "rankMid": 4,
      "richtung": "sinkend",
-     "urteil": "besser",
+     "urteil": "niedriger",
      "wertJetzt": 4,
      "wertVorher": 5.9
     },
@@ -43260,7 +43377,7 @@
      "rank": 6,
      "rankMid": 6,
      "richtung": "steigend",
-     "urteil": "schlechter",
+     "urteil": "höher",
      "wertJetzt": 5.3,
      "wertVorher": 2.2
     },
@@ -43271,7 +43388,7 @@
      "rank": 7,
      "rankMid": 7,
      "richtung": "sinkend",
-     "urteil": "besser",
+     "urteil": "niedriger",
      "wertJetzt": 6.6,
      "wertVorher": 7.4
     },
@@ -43282,7 +43399,7 @@
      "rank": 8,
      "rankMid": 8,
      "richtung": "sinkend",
-     "urteil": "besser",
+     "urteil": "niedriger",
      "wertJetzt": 7,
      "wertVorher": 8.6
     },
@@ -43304,7 +43421,7 @@
      "rank": 10,
      "rankMid": 10,
      "richtung": "steigend",
-     "urteil": "schlechter",
+     "urteil": "höher",
      "wertJetzt": 8,
      "wertVorher": 6
     },
@@ -43326,7 +43443,7 @@
      "rank": 12,
      "rankMid": 12,
      "richtung": "sinkend",
-     "urteil": "besser",
+     "urteil": "niedriger",
      "wertJetzt": 10,
      "wertVorher": 11.5
     },
@@ -43337,7 +43454,7 @@
      "rank": 13,
      "rankMid": 13.5,
      "richtung": "sinkend",
-     "urteil": "besser",
+     "urteil": "niedriger",
      "wertJetzt": 11.2,
      "wertVorher": 12.5
     },
@@ -43359,7 +43476,7 @@
      "rank": 15,
      "rankMid": 15.5,
      "richtung": "sinkend",
-     "urteil": "besser",
+     "urteil": "niedriger",
      "wertJetzt": 11.8,
      "wertVorher": 12.3
     },
@@ -43381,7 +43498,7 @@
      "rank": 17,
      "rankMid": 17,
      "richtung": "sinkend",
-     "urteil": "besser",
+     "urteil": "niedriger",
      "wertJetzt": 12,
      "wertVorher": 13.5
     },
@@ -43403,7 +43520,7 @@
      "rank": 19,
      "rankMid": 19,
      "richtung": "sinkend",
-     "urteil": "besser",
+     "urteil": "niedriger",
      "wertJetzt": 13.9,
      "wertVorher": 16.4
     },
@@ -43425,7 +43542,7 @@
      "rank": 21,
      "rankMid": 21,
      "richtung": "sinkend",
-     "urteil": "besser",
+     "urteil": "niedriger",
      "wertJetzt": 15.6,
      "wertVorher": 17.6
     },
@@ -43447,7 +43564,7 @@
      "rank": 23,
      "rankMid": 23,
      "richtung": "sinkend",
-     "urteil": "besser",
+     "urteil": "niedriger",
      "wertJetzt": 16.3,
      "wertVorher": 16.8
     },
@@ -43458,7 +43575,7 @@
      "rank": 24,
      "rankMid": 24,
      "richtung": "sinkend",
-     "urteil": "besser",
+     "urteil": "niedriger",
      "wertJetzt": 16.9,
      "wertVorher": 17.8
     },
@@ -43469,7 +43586,7 @@
      "rank": 25,
      "rankMid": 25,
      "richtung": "sinkend",
-     "urteil": "besser",
+     "urteil": "niedriger",
      "wertJetzt": 17.6,
      "wertVorher": 18.3
     },
@@ -43480,7 +43597,7 @@
      "rank": 26,
      "rankMid": 26,
      "richtung": "steigend",
-     "urteil": "schlechter",
+     "urteil": "höher",
      "wertJetzt": 18.5,
      "wertVorher": 18
     },
@@ -43491,7 +43608,7 @@
      "rank": 27,
      "rankMid": 27,
      "richtung": "sinkend",
-     "urteil": "besser",
+     "urteil": "niedriger",
      "wertJetzt": 18.8,
      "wertVorher": 19.6
     }
@@ -46244,7 +46361,7 @@
    "umfrage": null,
    "umstritten": false,
    "trendNeutral": true,
-   "schwelle": 8.3,
+   "schwelle": 8.1,
    "schwelleArt": "relativ",
    "datensatz": "migr_asypenctzm",
    "datensaetze": [
@@ -46259,59 +46376,54 @@
    "takt": "monat",
    "einheit": "Personen mit laufendem Asylverfahren je 100.000 Einwohner (Stand Monatsende)",
    "rangText": "Rang 1 = wenigste laufende Verfahren je Einwohner",
-   "periode": "2026-08",
-   "vorherPeriode": "2026-05",
-   "anzahlLaender": 24,
-   "alter": 4,
+   "periode": "2026-09",
+   "vorherPeriode": "2026-06",
+   "anzahlLaender": 22,
+   "alter": 3,
    "warnung": null,
    "oesterreich": {
-    "wert": 157.0614945715485,
-    "rang": 14,
-    "rangMid": 14,
-    "wertVorher": 184.053044641417,
-    "rangVorher": 17,
-    "schnitt": 161,
-    "schnittVorher": 198,
-    "veraenderung": -37,
+    "wert": 151.7392170929829,
+    "rang": 13,
+    "rangMid": 13,
+    "wertVorher": 165.9681630050665,
+    "rangVorher": 16,
+    "schnitt": 156,
+    "schnittVorher": 183,
+    "veraenderung": -27,
     "richtung": "sinkend",
     "urteil": "niedriger"
    },
-   "eu": 276.73,
+   "eu": 268.46,
    "euMittelwert": true,
    "beste": {
     "code": "HU",
     "name": "Ungarn",
-    "value": 0.36788026863668305,
+    "value": 0.5255432409095472,
     "rank": 1,
     "rankMid": 1,
     "richtung": "stabil",
     "urteil": "unverändert",
-    "wertJetzt": 0.333,
-    "wertVorher": 0.403,
+    "wertJetzt": 0.403,
+    "wertVorher": 0.368,
     "rankStart": 1,
     "rankStartMid": 1,
-    "zus": "35 Personen"
+    "zus": "50 Personen"
    },
    "schlechteste": {
     "code": "CY",
     "name": "Zypern",
-    "value": 2122.2123545999116,
-    "rank": 24,
-    "rankMid": 24,
+    "value": 2053.509455236525,
+    "rank": 22,
+    "rankMid": 22,
     "richtung": "sinkend",
     "urteil": "niedriger",
-    "wertJetzt": 2143.429,
-    "wertVorher": 2249.178,
+    "wertJetzt": 2106.047,
+    "wertVorher": 2209.606,
     "rankStart": 27,
     "rankStartMid": 27,
-    "zus": "21 005 Personen"
+    "zus": "20 325 Personen"
    },
    "rangVerlauf": [
-    {
-     "t": "2021-09",
-     "rang": 22,
-     "n": 27
-    },
     {
      "t": "2021-10",
      "rang": 22,
@@ -46600,12 +46712,17 @@
     {
      "t": "2026-07",
      "rang": 15,
-     "n": 25
+     "n": 26
     },
     {
      "t": "2026-08",
      "rang": 14,
-     "n": 24
+     "n": 25
+    },
+    {
+     "t": "2026-09",
+     "rang": 13,
+     "n": 22
     }
    ],
    "rangVergleich": [],
@@ -46616,10 +46733,10 @@
     "rangMid": 19,
     "n": 27,
     "schnitt": 311,
-    "veraenderung": -150,
+    "veraenderung": -154,
     "richtung": "sinkend",
     "urteil": "niedriger",
-    "euVeraenderung": -3,
+    "euVeraenderung": -12,
     "euUrteil": null
    },
    "rueckblick": null,
@@ -46628,86 +46745,86 @@
     {
      "code": "HU",
      "name": "Ungarn",
-     "value": 0.36788026863668305,
+     "value": 0.5255432409095472,
      "rank": 1,
      "rankMid": 1,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 0.333,
-     "wertVorher": 0.403,
+     "wertJetzt": 0.403,
+     "wertVorher": 0.368,
      "rankStart": 1,
      "rankStartMid": 1,
-     "zus": "35 Personen"
+     "zus": "50 Personen"
     },
     {
      "code": "RO",
      "name": "Rumänien",
-     "value": 1.9693064423050717,
+     "value": 1.8642767653821344,
      "rank": 2,
      "rankMid": 2.5,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 1.505,
-     "wertVorher": 1.348,
+     "wertJetzt": 1.689,
+     "wertVorher": 1.295,
      "rankStart": 2,
      "rankStartMid": 2.5,
-     "zus": "375 Personen"
+     "zus": "355 Personen"
     },
     {
      "code": "SK",
      "name": "Slowakei",
-     "value": 2.2163001860399314,
+     "value": 2.1239543449549343,
      "rank": 2,
      "rankMid": 2.5,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 1.908,
-     "wertVorher": 1.693,
+     "wertJetzt": 2.062,
+     "wertVorher": 1.662,
      "rankStart": 2,
      "rankStartMid": 2.5,
-     "zus": "120 Personen"
+     "zus": "115 Personen"
     },
     {
      "code": "LT",
      "name": "Litauen",
-     "value": 5.191877964562318,
+     "value": 7.441691749205988,
      "rank": 4,
      "rankMid": 4,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 4.442,
-     "wertVorher": 4.442,
+     "wertJetzt": 5.826,
+     "wertVorher": 3.923,
      "rankStart": 4,
      "rankStartMid": 4.5,
-     "zus": "150 Personen"
-    },
-    {
-     "code": "HR",
-     "name": "Kroatien",
-     "value": 15.225114936715132,
-     "rank": 5,
-     "rankMid": 5,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 14.967,
-     "wertVorher": 13.032,
-     "rankStart": 6,
-     "rankStartMid": 6,
-     "zus": "590 Personen"
+     "zus": "215 Personen"
     },
     {
      "code": "BG",
      "name": "Bulgarien",
-     "value": 15.862440912407601,
-     "rank": 6,
-     "rankMid": 6,
+     "value": 14.07402845659694,
+     "rank": 5,
+     "rankMid": 5.5,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 16.459,
-     "wertVorher": 17.78,
+     "wertJetzt": 15.448,
+     "wertVorher": 17.444,
      "rankStart": 11,
      "rankStartMid": 11.5,
-     "zus": "1 020 Personen"
+     "zus": "905 Personen"
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 14.450956550102498,
+     "rank": 5,
+     "rankMid": 5.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 14.967,
+     "wertVorher": 13.333,
+     "rankStart": 6,
+     "rankStartMid": 6,
+     "zus": "560 Personen"
     },
     {
      "code": "EE",
@@ -46717,8 +46834,8 @@
      "rankMid": 7,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 25.878,
-     "wertVorher": 23.559,
+     "wertJetzt": 26.244,
+     "wertVorher": 24.535,
      "rankStart": 7,
      "rankStartMid": 7,
      "zus": "350 Personen"
@@ -46726,58 +46843,58 @@
     {
      "code": "PL",
      "name": "Polen",
-     "value": 29.218624236684036,
+     "value": 36.523280295855045,
      "rank": 8,
      "rankMid": 8,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 30.28,
-     "wertVorher": 33.054,
+     "wertJetzt": 31.924,
+     "wertVorher": 32.427,
      "rankStart": 9,
      "rankStartMid": 9,
-     "zus": "10 640 Personen"
+     "zus": "13 300 Personen"
     },
     {
      "code": "FI",
      "name": "Finnland",
-     "value": 38.79933938366806,
+     "value": 38.887922350297444,
      "rank": 9,
-     "rankMid": 9.5,
+     "rankMid": 9,
      "richtung": "sinkend",
      "urteil": "niedriger",
-     "wertJetzt": 43.967,
-     "wertVorher": 59.262,
+     "wertJetzt": 38.917,
+     "wertVorher": 56.427,
      "rankStart": 15,
      "rankStartMid": 15,
-     "zus": "2 190 Personen"
-    },
-    {
-     "code": "LV",
-     "name": "Lettland",
-     "value": 38.859453452581484,
-     "rank": 9,
-     "rankMid": 9.5,
-     "richtung": "steigend",
-     "urteil": "höher",
-     "wertJetzt": 41.018,
-     "wertVorher": 26.626,
-     "rankStart": 8,
-     "rankStartMid": 8,
-     "zus": "720 Personen"
+     "zus": "2 195 Personen"
     },
     {
      "code": "DK",
      "name": "Dänemark",
-     "value": 42.6847705564613,
-     "rank": 11,
-     "rankMid": 11,
+     "value": 43.10080145857106,
+     "rank": 10,
+     "rankMid": 10.5,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 41.409,
-     "wertVorher": 38.524,
+     "wertJetzt": 43.156,
+     "wertVorher": 38.247,
      "rankStart": 10,
      "rankStartMid": 10,
-     "zus": "2 565 Personen"
+     "zus": "2 590 Personen"
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 42.63745587158246,
+     "rank": 10,
+     "rankMid": 10.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 41.018,
+     "wertVorher": 33.822,
+     "rankStart": 8,
+     "rankStartMid": 8,
+     "zus": "790 Personen"
     },
     {
      "code": "SE",
@@ -46787,191 +46904,158 @@
      "rankMid": 12,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 53.114,
-     "wertVorher": 49.277,
+     "wertJetzt": 54.593,
+     "wertVorher": 48.695,
      "rankStart": 14,
      "rankStartMid": 14,
      "zus": "5 835 Personen"
     },
     {
-     "code": "PT",
-     "name": "Portugal",
-     "value": 68.12426883677679,
-     "rank": 13,
-     "rankMid": 13,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 72.42,
-     "wertVorher": 75.84,
-     "rankStart": 13,
-     "rankStartMid": 13,
-     "zus": "7 770 Personen"
-    },
-    {
      "code": "AT",
      "name": "Österreich",
-     "value": 157.0614945715485,
-     "rank": 14,
-     "rankMid": 14,
+     "value": 151.7392170929829,
+     "rank": 13,
+     "rankMid": 13,
      "richtung": "sinkend",
      "urteil": "niedriger",
-     "wertJetzt": 160.936,
-     "wertVorher": 197.594,
+     "wertJetzt": 156.193,
+     "wertVorher": 182.822,
      "rankStart": 19,
      "rankStartMid": 19,
-     "zus": "14 460 Personen"
+     "zus": "13 970 Personen"
     },
     {
      "code": "MT",
      "name": "Malta",
-     "value": 176.34347924824345,
-     "rank": 15,
-     "rankMid": 15,
+     "value": 170.32199459098635,
+     "rank": 14,
+     "rankMid": 14,
      "richtung": "sinkend",
      "urteil": "niedriger",
-     "wertJetzt": 180.645,
-     "wertVorher": 208.745,
+     "wertJetzt": 175.77,
+     "wertVorher": 196.702,
      "rankStart": 17,
      "rankStartMid": 17,
-     "zus": "1 025 Personen"
+     "zus": "990 Personen"
     },
     {
      "code": "EL",
      "name": "Griechenland",
-     "value": 271.2291410324992,
-     "rank": 16,
-     "rankMid": 16,
-     "richtung": "sinkend",
-     "urteil": "niedriger",
-     "wertJetzt": 261.312,
-     "wertVorher": 278.542,
+     "value": 292.1559760917178,
+     "rank": 15,
+     "rankMid": 15,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 272.113,
+     "wertVorher": 267.661,
      "rankStart": 18,
      "rankStartMid": 18,
-     "zus": "28 125 Personen"
+     "zus": "30 295 Personen"
     },
     {
      "code": "DE",
      "name": "Deutschland",
-     "value": 317.7900314298741,
+     "value": 311.68985167990627,
+     "rank": 16,
+     "rankMid": 16,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 317.932,
+     "wertVorher": 328.773,
+     "rankStart": 22,
+     "rankStartMid": 22,
+     "zus": "260 330 Personen"
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 347.95482619176806,
      "rank": 17,
      "rankMid": 17,
      "richtung": "sinkend",
      "urteil": "niedriger",
-     "wertJetzt": 323.587,
-     "wertVorher": 332.549,
-     "rankStart": 22,
-     "rankStartMid": 22,
-     "zus": "265 425 Personen"
-    },
-    {
-     "code": "SI",
-     "name": "Slowenien",
-     "value": 360.76304548708634,
-     "rank": 18,
-     "rankMid": 18,
-     "richtung": "steigend",
-     "urteil": "höher",
-     "wertJetzt": 212.301,
-     "wertVorher": 51.493,
-     "rankStart": 11,
-     "rankStartMid": 11.5,
-     "zus": "7 695 Personen"
+     "wertJetzt": 344.859,
+     "wertVorher": 366.568,
+     "rankStart": 20,
+     "rankStartMid": 20,
+     "zus": "62 935 Personen"
     },
     {
      "code": "BE",
      "name": "Belgien",
-     "value": 483.16182305118997,
-     "rank": 19,
-     "rankMid": 19,
+     "value": 476.07254122312514,
+     "rank": 18,
+     "rankMid": 18,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 482.309,
-     "wertVorher": 486.462,
+     "wertJetzt": 480.17,
+     "wertVorher": 484.826,
      "rankStart": 23,
      "rankStartMid": 23,
-     "zus": "57 590 Personen"
-    },
-    {
-     "code": "ES",
-     "name": "Spanien",
-     "value": 574.6649287129827,
-     "rank": 20,
-     "rankMid": 20,
-     "richtung": "steigend",
-     "urteil": "höher",
-     "wertJetzt": 550.097,
-     "wertVorher": 501.865,
-     "rankStart": 24,
-     "rankStartMid": 24,
-     "zus": "283 650 Personen"
+     "zus": "56 745 Personen"
     },
     {
      "code": "LU",
      "name": "Luxemburg",
-     "value": 596.5335500957076,
-     "rank": 21,
-     "rankMid": 21,
-     "richtung": "sinkend",
-     "urteil": "niedriger",
-     "wertJetzt": 595.805,
-     "wertVorher": 608.916,
+     "value": 599.4470228678477,
+     "rank": 19,
+     "rankMid": 19,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 598.719,
+     "wertVorher": 602.846,
      "rankStart": 26,
      "rankStartMid": 26,
-     "zus": "4 095 Personen"
+     "zus": "4 115 Personen"
     },
     {
      "code": "IE",
      "name": "Irland",
-     "value": 615.2037231102918,
-     "rank": 22,
-     "rankMid": 22,
+     "value": 608.4462530924557,
+     "rank": 20,
+     "rankMid": 20,
      "richtung": "steigend",
      "urteil": "höher",
-     "wertJetzt": 608.051,
-     "wertVorher": 595.662,
+     "wertJetzt": 611.825,
+     "wertVorher": 596.149,
      "rankStart": 25,
      "rankStartMid": 25,
-     "zus": "33 685 Personen"
+     "zus": "33 315 Personen"
     },
     {
      "code": "IT",
      "name": "Italien",
-     "value": 627.4011909713811,
-     "rank": 23,
-     "rankMid": 23,
+     "value": 612.5054811292224,
+     "rank": 21,
+     "rankMid": 21,
      "richtung": "steigend",
      "urteil": "höher",
-     "wertJetzt": 618.585,
-     "wertVorher": 401.062,
+     "wertJetzt": 627.079,
+     "wertVorher": 464.527,
      "rankStart": 21,
      "rankStartMid": 21,
-     "zus": "369 810 Personen"
+     "zus": "361 030 Personen"
     },
     {
      "code": "CY",
      "name": "Zypern",
-     "value": 2122.2123545999116,
-     "rank": 24,
-     "rankMid": 24,
+     "value": 2053.509455236525,
+     "rank": 22,
+     "rankMid": 22,
      "richtung": "sinkend",
      "urteil": "niedriger",
-     "wertJetzt": 2143.429,
-     "wertVorher": 2249.178,
+     "wertJetzt": 2106.047,
+     "wertVorher": 2209.606,
      "rankStart": 27,
      "rankStartMid": 27,
-     "zus": "21 005 Personen"
+     "zus": "20 325 Personen"
     }
    ],
    "schweiz": {
-    "wert": 184.7560521361992,
-    "periode": "2026-06"
+    "wert": 180.8496555603594,
+    "periode": "2026-09"
    },
    "verlauf": [
-    {
-     "t": "2021-09",
-     "at": 241.6312026724143,
-     "eu": 159.23885183436656
-    },
     {
      "t": "2021-10",
      "at": 264.6888936852856,
@@ -47260,15 +47344,20 @@
     {
      "t": "2026-07",
      "at": 159.77694226469424,
-     "eu": 263.31
+     "eu": 266.21
     },
     {
      "t": "2026-08",
      "at": 157.0614945715485,
-     "eu": 276.73
+     "eu": 279.45
+    },
+    {
+     "t": "2026-09",
+     "at": 151.7392170929829,
+     "eu": 268.46
     }
    ],
-   "geaendert": "2026-12-01",
+   "geaendert": "2026-12-09",
    "erklaerung": "Wie viele Menschen pro 100.000 Einwohner am Monatsende auf eine Entscheidung über ihren Asylantrag im Land warten. Gezählt wird, wo der Antrag gestellt wurde. Wer schon Schutz erhalten hat oder abgelehnt wurde, zählt nicht mehr dazu.",
    "gruppe": "Gesellschaft"
   },

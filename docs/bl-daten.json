@@ -1,5 +1,5 @@
 {
- "aktualisiert": "2026-12-07",
+ "aktualisiert": "2026-12-09",
  "beispiel": false,
  "quelle": "Eurostat (Regionaldaten, NUTS 2)",
  "jahreTrend": 5,
@@ -3934,11 +3934,11 @@
    "trendInfo": null,
    "periode": "2023",
    "vorPeriode": "2019",
-   "schwelle": 0.097,
+   "schwelle": 0.096,
    "schwelleArt": "absolut",
    "dataset": "rd_e_gerdreg",
    "oesterreich": {
-    "wert": 3.22,
+    "wert": 3.21,
     "wertVor": 3.14
    },
    "anzahl": 9,
