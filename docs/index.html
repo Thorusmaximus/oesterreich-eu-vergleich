@@ -466,7 +466,10 @@ else {
       document.getElementById("fdot").hidden = !fGr;
     });
   });
-  document.getElementById("suche").addEventListener("input", function(){ zOff(); filtere(); });
+  var sInp=document.getElementById("suche");
+  sInp.addEventListener("input", function(){ zOff(); filtere(); try{ sessionStorage.setItem("suche", sInp.value); }catch(e){} });
+  // Rückkehr von einer Detailseite (Zurück-Button oder "Überblick"): letzte Suche wiederherstellen
+  try{ var sv=sessionStorage.getItem("suche"), ref=document.referrer||"", nv=(performance.getEntriesByType("navigation")[0]||{}).type; if(sv && (nv==="back_forward" || ref.indexOf(location.host)>=0) && !/\/(index\.html)?(\?|#|$)/.test(ref.replace(location.origin,""))){ sInp.value=sv; filtere(); } else sessionStorage.removeItem("suche"); }catch(e){}
   document.addEventListener("keydown", function(e){ if((e.key==="Enter"||e.key===" ") && e.target.classList && e.target.classList.contains("avgz")){ e.preventDefault(); e.target.click(); } });
   document.addEventListener("click", function(e){ var b=e.target.closest&&e.target.closest(".avgz"); if(!b) return; if(fZ){ zOff(); filtere(); return; } fZ={}; (window.AVGIDS||[]).forEach(function(x){ fZ[x]=1; }); b.classList.add("on"); b.setAttribute("aria-pressed","true"); filtere(); var fl=document.querySelector(".suche"); if(fl) fl.scrollIntoView({behavior:"smooth",block:"start"}); });
   app.addEventListener("click", function(e){
