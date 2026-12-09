@@ -54908,10 +54908,10 @@
    "name": "Kreditrating",
    "art": "rating",
    "typ": "niedrig",
-   "stand": "2026-11-18",
-   "quelle": "Zusammengestellt am 18.11.2026 aus Presseberichten zu Rating-Entscheidungen der Agenturen (S&P, Moody's, Fitch) und, für Österreich, der OeBFA. Die Werte sind nicht einzeln bei den Agenturen geprüft. Ratings werden von Hand gepflegt.",
+   "stand": "2026-12-09",
+   "quelle": "Von Hand gepflegt, Stand 9.12.2026. Gegen Veröffentlichungen der Agenturen und offizieller Stellen geprüft (Agenturberichte über die Österreichische Bundesfinanzierungsagentur und die deutsche Finanzagentur, Meldungen der Finanzministerien, Moody's-Pressemitteilungen, S&P-Research-Updates): S&P bei AT, BE, DE, FR, HU, PL, RO, CY, LV, LT, PT; Moody's bei AT, HU, RO, IT, PT, HR, LT; Fitch bei AT, BE, DE, FR, IT, RO, EE, LT, CY, PT; BG, CZ, HR, LV, PL und EE (Moody's) laut Übersicht des litauischen Finanzministeriums. Nicht einzeln geprüft: DK, FI, IE, LU, MT, NL, SE, SI, ES, GR sowie einzelne Werte bei SK und IT. Estland: S&P hat das Rating laut Medienbericht zurückgezogen, es zählen Moody's und Fitch.",
    "warnung": null,
-   "anzahlUnsicher": 2,
+   "anzahlUnsicher": 0,
    "einheit": "Durchschnitt der Ratings von S&P, Moody's und Fitch",
    "rangText": "Rang 1 = beste durchschnittliche Bonitätsnote. Gleichstand teilt den Platz",
    "hinweis": "Viele Länder haben dieselbe oder eine fast gleiche Note, deshalb gibt es viele Gleichstände. Ein Platz unterscheidet sich oft nur um eine Notenstufe.",
@@ -55201,21 +55201,37 @@
     {
      "code": "EE",
      "name": "Estland",
-     "sp": "A+",
+     "sp": null,
      "moodys": "A1",
      "fitch": "A+",
      "stufen": [
-      5,
+      null,
       5,
       5
      ],
      "schnitt": 5,
      "schnittText": "A+",
-     "unsicher": [
-      "sp"
-     ],
+     "unsicher": [],
      "rank": 13,
      "rankMid": 13,
+     "urteil": null
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "sp": "A+",
+     "moodys": "A2",
+     "fitch": "A+",
+     "stufen": [
+      5,
+      6,
+      5
+     ],
+     "schnitt": 5.33,
+     "schnittText": "A+",
+     "unsicher": [],
+     "rank": 14,
+     "rankMid": 14,
      "urteil": null
     },
     {
@@ -55223,17 +55239,17 @@
      "name": "Litauen",
      "sp": "A",
      "moodys": "A2",
-     "fitch": "A",
+     "fitch": "A+",
      "stufen": [
       6,
       6,
-      6
+      5
      ],
-     "schnitt": 6,
+     "schnitt": 5.67,
      "schnittText": "A",
      "unsicher": [],
-     "rank": 14,
-     "rankMid": 15.5,
+     "rank": 15,
+     "rankMid": 15,
      "urteil": null
     },
     {
@@ -55250,26 +55266,8 @@
      "schnitt": 6,
      "schnittText": "A",
      "unsicher": [],
-     "rank": 14,
-     "rankMid": 15.5,
-     "urteil": null
-    },
-    {
-     "code": "PT",
-     "name": "Portugal",
-     "sp": "A+",
-     "moodys": "A3",
-     "fitch": "A",
-     "stufen": [
-      5,
-      7,
-      6
-     ],
-     "schnitt": 6,
-     "schnittText": "A",
-     "unsicher": [],
-     "rank": 14,
-     "rankMid": 15.5,
+     "rank": 16,
+     "rankMid": 16.5,
      "urteil": null
     },
     {
@@ -55286,8 +55284,8 @@
      "schnitt": 6,
      "schnittText": "A",
      "unsicher": [],
-     "rank": 14,
-     "rankMid": 15.5,
+     "rank": 16,
+     "rankMid": 16.5,
      "urteil": null
     },
     {
@@ -55303,9 +55301,7 @@
      ],
      "schnitt": 6.33,
      "schnittText": "A",
-     "unsicher": [
-      "fitch"
-     ],
+     "unsicher": [],
      "rank": 18,
      "rankMid": 18,
      "schnittVorher": 8,
@@ -55494,7 +55490,7 @@
      "fitch"
     ]
    },
-   "geaendert": "2026-12-01",
+   "geaendert": "2026-12-09",
    "erklaerung": "Wie zuverlässig ein Staat nach Einschätzung der Ratingagenturen S&P, Moody's und Fitch seine Schulden zurückzahlt. AAA ist die beste Note. Je besser die Note, desto niedriger sind die Zinsen, die das Land für seine Schulden zahlen muss. Der Rang beruht auf dem Durchschnitt der drei Agenturen.",
    "gruppe": "Staatsfinanzen"
   },
