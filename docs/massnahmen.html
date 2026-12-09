@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Beschlüsse und Vorhaben der Bundesregierung im Überblick.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=7ee8bca5">
+<link rel="stylesheet" href="style.css?v=604c7453">
 </head>
 <body>
 <main>
@@ -212,11 +212,13 @@ function seite(){
 function kriterien(){
   var z=M.length;
   return '<div class="card krit"><h2 class="kh">So wurde ausgewählt</h2>'
-   +'<p><b>Umfang:</b> Der Nationalrat hat in der XXVIII. Gesetzgebungsperiode (seit 24.10.2024) bis zum 15.10.2026 insgesamt <b>206 Gesetzesbeschlüsse</b> gefasst (<a href="https://www.parlament.gv.at/dokument/unterlagen/Beschlussstatistik-NR-XXVIII.GP.pdf" rel="noopener">Beschlussstatistik der Parlamentsdirektion</a>, Stand 104. Sitzung). In der Tagung 2025/26 waren es 135 (<a href="https://www.parlament.gv.at/aktuelles/pk/jahr_2026/pk0730" rel="noopener">Tagungsbilanz, Parlamentskorrespondenz Nr. 730</a>). Die Gesetzgebungsperiode begann vor dem Amtsantritt der Regierung am 3.3.2025. Eine amtliche Zahl nur für die Zeit seit dem Amtsantritt gibt es nicht. Der SPÖ-Klub nannte 179 bis 12.7.2026 (<a href="https://orf.at/stories/3435970/" rel="noopener">ORF</a>). Diese Seite zeigt <b>'+z+'</b> Beschlüsse, also nur einen kleinen Teil.</p>'
+   +'<p>Diese Seite zeigt <b>'+z+'</b> von über 200 Gesetzesbeschlüssen seit Amtsantritt, ausgewählt nach Aufmerksamkeitsstufe (1 bis 3) oder Gegenstimmen, jeweils mit Quelle auf parlament.gv.at.</p>'
+   +'<details><summary>Kriterien im Detail</summary>'
+   +'<p><b>Umfang:</b> Der Nationalrat hat in der XXVIII. Gesetzgebungsperiode (seit 24.10.2024) bis zum 15.10.2026 insgesamt <b>206 Gesetzesbeschlüsse</b> gefasst (<a href="https://www.parlament.gv.at/dokument/unterlagen/Beschlussstatistik-NR-XXVIII.GP.pdf" rel="noopener">Beschlussstatistik der Parlamentsdirektion</a>, Stand 104. Sitzung). In der Tagung 2025/26 waren es 135 (<a href="https://www.parlament.gv.at/aktuelles/pk/jahr_2026/pk0730" rel="noopener">Tagungsbilanz, Parlamentskorrespondenz Nr. 730</a>). Die Gesetzgebungsperiode begann vor dem Amtsantritt der Regierung am 3.3.2025. Eine amtliche Zahl nur für die Zeit seit dem Amtsantritt gibt es nicht. Der SPÖ-Klub nannte 179 bis 12.7.2026 (<a href="https://orf.at/stories/3435970/" rel="noopener">ORF</a>).</p>'
    +'<p><b>Aufnahme:</b> Aufgenommen wird ein Beschluss, wenn er mindestens Stufe 2 hat oder wenn mindestens eine Fraktion laut Quelle dagegen oder nur teilweise dafür gestimmt hat. Stufe 1 ohne Gegenstimme kommt nicht vor. Jeder Eintrag muss sich mit Datum und Quelle auf parlament.gv.at belegen lassen.</p>'
    +'<p><b>Stufen (Aufmerksamkeit):</b> Stufe 3: Budgetwirkung von mindestens 1 Milliarde Euro im Jahr, oder mehr als eine Million betroffene Menschen oder Haushalte, oder ein zentrales, breit diskutiertes Thema. Stufe 2: Budgetwirkung von etwa 100 Millionen bis 1 Milliarde Euro, oder eine klar abgegrenzte große Gruppe (etwa 100.000 bis eine Million Menschen), oder sichtbar diskutiert. Stufe 1: darunter. Bei jedem Eintrag steht, auf welcher Zahl aus der Quelle die Stufe beruht. Wo die Quelle keine Zahl nennt, ist die Stufe eine redaktionelle Einschätzung und so gekennzeichnet.</p>'
    +'<p><b>Argumente:</b> Bei jedem Eintrag stehen die Argumente der Fraktionen dafür und dagegen, soweit die Parlamentskorrespondenz sie nennt, mit Namen der Abgeordneten. Es sind die Begründungen der Parteien, keine Bewertung durch diese Seite. Nennt die Quelle das Verhalten einer Fraktion nicht, steht das dort.</p>'
-   +'<p class="note">Die Auswahl ist eine Entscheidung dieser Seite, die Liste ist nicht vollständig und wird von Hand gepflegt. Hinweise auf fehlende Beschlüsse sind willkommen.</p></div>';
+   +'<p class="note">Die Auswahl ist eine Entscheidung dieser Seite, die Liste ist nicht vollständig und wird von Hand gepflegt. Hinweise auf fehlende Beschlüsse sind willkommen.</p></details></div>';
 }
 function stimmen(v){
   if(!v) return "";
