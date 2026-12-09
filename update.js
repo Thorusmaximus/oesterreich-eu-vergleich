@@ -436,17 +436,17 @@ const INDICATORS = [
   ,{ id: "alNat", name: "Arbeitslosenquote Inländer", takt: "jahr", dataset: "lfsa_urgan",
     filter: "sex=T&age=Y20-64&unit=PC&citizen=NAT", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 20, typ: "niedrig", zaehltNicht: true, rangNiedrigZuerst: true, schwelle: 0.3, schwelleFix: true,
     einheit: "Arbeitslose Inländer (Staatsbürger des Landes), 20 bis 64 Jahre, in % der Erwerbspersonen", rangText: "Rang 1 = niedrigste Arbeitslosenquote",
-    hinweis: "Aufschlüsselung der Arbeitslosenquote: Sie wird bewertet (weniger Arbeitslose sind besser), zählt aber nicht im Durchschnittsranking und bei den Stärken und Schwächen mit. Dort gilt nur die Arbeitslosenquote gesamt. Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stärker. Sie unterscheiden sich von der Arbeitslosenquote des AMS, weil anders gezählt wird.",
+    hinweis: "Aufschlüsselung der Arbeitslosenquote: Sie wird bewertet (weniger Arbeitslose sind besser), zählt aber nicht im Durchschnittsranking und bei den Stärken und Schwächen mit. Dort gilt nur die Arbeitslosenquote gesamt. Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stärker. Sie unterscheiden sich von der Arbeitslosenquote des AMS, weil anders gezählt wird. Die Gruppen sind unterschiedlich zusammengesetzt, etwa nach Bildung und Alter. Das beeinflusst die Quoten. Die Zusammensetzung steht auf der Detailseite, die Quote selbst ist nicht um diese Faktoren bereinigt.",
     mock: { base: 5, step: 0.3 } }
   ,{ id: "alEU", name: "Arbeitslosenquote EU-Ausländer", takt: "jahr", dataset: "lfsa_urgan",
     filter: "sex=T&age=Y20-64&unit=PC&citizen=EU27_2020_FOR", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 12, typ: "niedrig", zaehltNicht: true, rangNiedrigZuerst: true, schwelle: 0.5, schwelleFix: true,
     einheit: "Arbeitslose mit Staatsbürgerschaft eines anderen EU-Landes, 20 bis 64 Jahre, in % der Erwerbspersonen dieser Gruppe", rangText: "Rang 1 = niedrigste Arbeitslosenquote",
-    hinweis: "Aufschlüsselung der Arbeitslosenquote: Sie wird bewertet (weniger Arbeitslose sind besser), zählt aber nicht im Durchschnittsranking und bei den Stärken und Schwächen mit. Dort gilt nur die Arbeitslosenquote gesamt. Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stark. Länder mit wenigen Personen dieser Gruppe haben keine Werte, deshalb ist die Länderzahl kleiner. Die Gruppen unterscheiden sich in Alter, Ausbildung und Branche, die Zahl sagt nichts über die Ursachen.",
+    hinweis: "Aufschlüsselung der Arbeitslosenquote: Sie wird bewertet (weniger Arbeitslose sind besser), zählt aber nicht im Durchschnittsranking und bei den Stärken und Schwächen mit. Dort gilt nur die Arbeitslosenquote gesamt. Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stark. Länder mit wenigen Personen dieser Gruppe haben keine Werte, deshalb ist die Länderzahl kleiner. Die Gruppen unterscheiden sich in Alter, Ausbildung und Branche, die Zahl sagt nichts über die Ursachen. Die Gruppen sind unterschiedlich zusammengesetzt, etwa nach Bildung und Alter. Das beeinflusst die Quoten. Die Zusammensetzung steht auf der Detailseite, die Quote selbst ist nicht um diese Faktoren bereinigt.",
     mock: { base: 7, step: 0.4 } }
   ,{ id: "alNichtEU", name: "Arbeitslosenquote Nicht-EU-Ausländer", takt: "jahr", dataset: "lfsa_urgan",
     filter: "sex=T&age=Y20-64&unit=PC&citizen=NEU27_2020_FOR", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 15, typ: "niedrig", zaehltNicht: true, rangNiedrigZuerst: true, schwelle: 0.5, schwelleFix: true,
     einheit: "Arbeitslose mit Staatsbürgerschaft eines Nicht-EU-Landes, 20 bis 64 Jahre, in % der Erwerbspersonen dieser Gruppe", rangText: "Rang 1 = niedrigste Arbeitslosenquote",
-    hinweis: "Aufschlüsselung der Arbeitslosenquote: Sie wird bewertet (weniger Arbeitslose sind besser), zählt aber nicht im Durchschnittsranking und bei den Stärken und Schwächen mit. Dort gilt nur die Arbeitslosenquote gesamt. Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stark. Länder mit wenigen Personen dieser Gruppe haben keine Werte, deshalb ist die Länderzahl kleiner. Die Gruppe umfasst sehr unterschiedliche Personen, etwa Fachkräfte, Studierende und Schutzsuchende. Die Zahl sagt nichts über die Ursachen.",
+    hinweis: "Aufschlüsselung der Arbeitslosenquote: Sie wird bewertet (weniger Arbeitslose sind besser), zählt aber nicht im Durchschnittsranking und bei den Stärken und Schwächen mit. Dort gilt nur die Arbeitslosenquote gesamt. Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stark. Länder mit wenigen Personen dieser Gruppe haben keine Werte, deshalb ist die Länderzahl kleiner. Die Gruppe umfasst sehr unterschiedliche Personen, etwa Fachkräfte, Studierende und Schutzsuchende. Die Zahl sagt nichts über die Ursachen. Die Gruppen sind unterschiedlich zusammengesetzt, etwa nach Bildung und Alter. Das beeinflusst die Quoten. Die Zusammensetzung steht auf der Detailseite, die Quote selbst ist nicht um diese Faktoren bereinigt.",
     mock: { base: 11, step: 0.6 } }
   ,{ id: "investitionen", name: "Staatsinvestitionen", takt: "jahr", dataset: "gov_10a_main",
     filter: "unit=PC_GDP&sector=S13&na_item=P51G", absolut: { hochrechnen: true }, // Bruttoanlageinvestitionen des Staates (Straßen, Schienen, Gebäude, Netze, Ausrüstung)
@@ -1657,6 +1657,25 @@ async function summeJs(dataset, filter, items, seit) {
       r0.kontextHinweis = K.hinweis;
       console.log(`OK  Kontext ${K.id}: bei ${n} Ländern`);
     } catch (e) { console.error(`Hinweis: Kontext ${K.id} nicht berechnet: ${e.message}`); }
+  }
+  // Zusammensetzung der Gruppen (Bildung und Alter) neben den Arbeitslosenquoten nach Staatsbürgerschaft: nur Anzeige, geht nicht in Rang oder Trend ein
+  for (const [id, cz] of [["alNat", "NAT"], ["alEU", "EU27_2020_FOR"], ["alNichtEU", "NEU27_2020_FOR"]]) {
+    try {
+      const r0 = result.find(x => x.id === id && x.laender); if (!r0 || TEST) continue;
+      const bil = (isced) => eurostat("edat_lfs_9918", `unit=PC&sex=T&age=Y25-64&isced11=${isced}&citizen=${cz}`);
+      const alt = (age) => eurostat("migr_pop1ctz", `unit=NR&sex=T&age=${age}&citizen=${cz}`);
+      const [bn, bh, aT, a65, a1564] = await Promise.all([bil("ED0-2"), bil("ED5-8"), alt("TOTAL"), alt("Y_GE65"), alt("Y15-64")]);
+      const letzte = (o, c) => { const ys = Object.keys(o?.[c] || {}).sort(); const y = ys[ys.length - 1]; return y ? { y, v: o[c][y] } : null; };
+      let n = 0;
+      r0.laender.forEach(x => {
+        const m = {}, b1 = letzte(bn, x.code), b2 = letzte(bh, x.code), t = letzte(aT, x.code), g = letzte(a65, x.code), w = letzte(a1564, x.code);
+        if (b1 && b2) { m.bn = Math.round(b1.v); m.bh = Math.round(b2.v); m.jb = b1.y; }
+        if (t && g && w && t.v >= 1000 && t.y === g.y && t.y === w.y) { m.a65 = Math.round(1000 * g.v / t.v) / 10; m.a1564 = Math.round(1000 * w.v / t.v) / 10; m.ja = t.y; m.nPers = t.v; }
+        if (m.bn != null || m.a65 != null) { x.mix = m; n++; }
+      });
+      r0.mixHinweis = true;
+      console.log(`OK  Zusammensetzung ${id}: bei ${n} Ländern`);
+    } catch (e) { console.error(`Hinweis: Zusammensetzung ${id} nicht berechnet: ${e.message}`); }
   }
   if (!TEST && fehler >= INDICATORS.length) { console.error("Eurostat nicht erreichbar: Die bestehenden Daten bleiben unverändert."); process.exit(1); }
   const out = { beispiel: TEST, aktualisiert: new Date().toISOString().slice(0, 10), quelle: "Eurostat", regierung: REGIERUNG, gruppen: GRUPPEN, indikatoren: result };

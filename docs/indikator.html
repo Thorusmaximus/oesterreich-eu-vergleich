@@ -130,11 +130,22 @@ function detail(i){
        + '<p class="note">Der Staatskonsum macht in Österreich '+kp.anteil.toLocaleString("de-AT",{maximumFractionDigits:1})+' % des BIP aus. Sein Wachstum mal dieser Anteil ergibt den Beitrag des Staates. Zieht man ihn vom BIP-Wachstum ab, bleibt das Wachstum aus der Privatwirtschaft (Konsum der Haushalte, Investitionen der Firmen, Exporte).</p></div>';
   }
   h += '<div class="card"><h2>Alle EU-Länder'+infoIcon('Ein Tipp auf den Wert oder den Pfeil eines Landes zeigt den Vergleichswert, mit dem der Trend berechnet wird.'+(function(){ var m=/\b(je|pro)\s+([\d.]+\s*(Mio\.\s*)?)?(Einwohner|Person|Frau|Menschen)/.exec(i.einheit||''); var t = m ? (m[4]==='Menschen' ? ' Die Werte zeigen, wie viele Menschen ab 65 auf 100 Menschen im Erwerbsalter (15 bis 64 Jahre) kommen.' : ' Die Werte gelten '+m[0]+'.') : (i.einheit ? ' Einheit: '+String(i.einheit).replace(/\.\s*$/,'')+'.' : ''); if((i.laender||[]).some(function(x){ return x.zus && /(€|Personen)/.test(x.zus); })) t += ' Die kleine Zahl hinter dem Ländernamen ist der absolute Wert (Mrd. = Milliarden, Mio. = Millionen, Tsd. = Tausend).'+(i.absolutHochgerechnet ? ' Sie ist für '+periode(i.periode)+' hochgerechnet (Quote mal Wirtschaftsleistung).' : ''); return t + (i.kontextHinweis ? ' '+i.kontextHinweis : ''); })())+' <span class="note">(Datenstand: '+periode(i.periode)+')</span></h2>'+ranking(i)+'</div>';
+  if(i.laender && i.laender.some(function(x){ return !!x.mix; })) h += mixKarte(i);
   h += fussnote(true);
   app.innerHTML = h;
   bindChart();
 }
 
+function mixKarte(i){
+  var L = i.laender.filter(function(x){ return !!x.mix; }), p = function(v){ return v==null ? "–" : v.toLocaleString("de-AT",{maximumFractionDigits:1})+"\u00a0%"; };
+  var gr = i.id==="alNat" ? "Inländer" : i.id==="alEU" ? "EU-Ausländer" : "Nicht-EU-Ausländer";
+  var rows = L.map(function(x){ var m = x.mix;
+    return '<tr'+(x.code==="AT"?' class="at"':'')+'><td style="color:inherit;width:auto">'+x.name+'</td><td>'+p(m.bn)+'</td><td>'+p(m.bh)+'</td><td>'+p(m.a1564)+'</td><td>'+p(m.a65)+'</td></tr>'; }).join("");
+  return '<div class="card"><h2>Zusammensetzung der Gruppe'+infoIcon('Die Arbeitslosenquote hängt auch davon ab, wie die Gruppe zusammengesetzt ist, etwa nach Bildung und Alter. Die Zahlen zeigen nur diese Zusammensetzung. Sie bereinigen die Quote nicht: Wie hoch die Quote bei gleicher Bildung und gleichem Alter wäre, lässt sich aus den Eurostat-Daten nicht berechnen. Die Anteile gelten für die Gruppe '+gr+' im jeweiligen Land.')+'</h2>'
+    + '<p class="note">Gruppe: '+gr+'. Bildung: Personen von 25 bis 64 Jahren, niedrig = höchstens Pflichtschule (ISCED 0 bis 2), hoch = Hochschule (ISCED 5 bis 8). Alter: Bevölkerung am 1. Jänner.</p>'
+    + '<div style="overflow-x:auto"><table class="rt"><thead><tr><th>Land</th><th>Bildung niedrig</th><th>Bildung hoch</th><th>Alter 15 bis 64</th><th>Alter 65 und älter</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+    + '<p class="note">Länder ohne ausreichend Daten für diese Gruppe fehlen. Quelle: Eurostat (Arbeitskräfteerhebung, Bevölkerungsstatistik).</p></div>';
+}
 function pfeilSpan(u, sym, vgl){ var v = u && vgl ? ' vgl" tabindex="0" role="button" data-info="'+vgl.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;") : ''; return '<span class="ta '+urteilCls(u)+v+'" title="'+(u?trendWort(u):"")+'" aria-label="'+(u?trendWort(u):"kein Trend")+'">'+(u?(sym||trendPfeil(u)):"")+'</span>'; }
 function f2(x){ return x.toLocaleString("de-AT",{minimumFractionDigits:2,maximumFractionDigits:2}); }
 function mark(x, ag){ return x.unsicher && x.unsicher.indexOf(ag)>=0 ? '<span title="Quellen widersprachen sich oder nicht bestätigt">†</span>' : ""; }
