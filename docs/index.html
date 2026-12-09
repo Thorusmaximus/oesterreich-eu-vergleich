@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=fdba6e50">
+<link rel="stylesheet" href="style.css?v=0eb8d90c">
 </head>
 <body>
 <main>
@@ -118,6 +118,7 @@ else {
       + (i.art==="rating" ? '<div class="note">Durchschnitt: <strong>'+a.schnittText+'</strong> (S&amp;P, Moody\'s, Fitch)</div>' : '')
       + '<div class="note">Stand: '+(i.art==="rating" ? datum(i.stand) : periode(i.periode))+(i.veraltet ? ' (Aktualisierung fehlgeschlagen)' : '')+' '+amtsPille(i)+'</div>'
       + (i.umfrage ? '<div class="note"><span class="umfr">Umfragewerte</span></div>' : '')
+      + (!i.umfrage && i.art!=='rating' && /ilc_|lfsa_|lfsq_|une_rt_m|edat_lfs|lfst_|isoc_|hlth_ehis|hlth_silc|trng_lfse|une_ltu/.test(String(i.datensatz||'')+' '+(i.datensaetze||[]).join(' ')) ? '<div class="note"><span class="umfr stp" title="Hochrechnung aus einer Stichprobenbefragung. Kleine Unterschiede können im Rahmen der Fehlermarge liegen.">Stichprobe</span></div>' : '')
       + (function(){ var ss=i.seitStart, gew=i.typ && i.typ!=="neutral" && !i.trendNeutral && i.art!=="rating";
           if(gew && ss && ss.urteil){ setzeEinheit(i); var rv1=(i.rangVergleich||[]).filter(function(v){ return v && v.regierung; })[0], rt1=rv1 ? rangTrend(a.rang,rv1.rang) : null; gemischt=!!rt1; return (rt1 ? '<div class="rtrend '+(urteilCls(rt1.u)||'')+'"><span class="ar" aria-hidden="true">'+rt1.pfeil+'</span> Seit Amtsantritt: '+(rt1.u==='unverändert' ? 'Platz unverändert' : 'Platz '+rv1.rang+' → '+a.rang)+'</div>' : '')+'<div class="trend '+urteilCls(ss.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,ss.urteil,ss.richtung)+'</span> Seit Amtsantritt: '+trendWort(ss.urteil,i)+' <span class="note">('+sgn(ss.veraenderung)+' '+DIFF+')</span>'+'</div>'; }
           var rv2=(i.rangVergleich||[]).filter(function(v){ return v && v.regierung; })[0], rt2=rv2 ? rangTrend(a.rang,rv2.rang) : null, sp=startPlatz(i), zus='';

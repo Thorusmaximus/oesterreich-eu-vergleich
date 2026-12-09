@@ -15,7 +15,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=fdba6e50">
+<link rel="stylesheet" href="style.css?v=0eb8d90c">
 </head>
 <body>
 <main>
@@ -77,7 +77,7 @@ else {
   h += '<h2 class="mh">Alle Kennzahlen</h2>';
   D.gruppen.forEach(function(g){
     if(!rows[g].length) return;
-    h += '<div class="card"><h3>'+g+'</h3>';
+    h += '<details class="card mk"><summary><h3>'+g+' <small class="note">('+rows[g].length+' Kennzahlen)</small></h3></summary>';
     rows[g].forEach(function(i){
       var besser = i.typ==="niedrig" ? "Niedrigerer Wert" : i.typ==="hoch" ? "Höherer Wert" : "Ohne Wertung";
       var quelle = (i.art==="rating" ? "Presseberichte, Agenturen (von Hand)" : (i.quelle || D.quelle)) + (i.datensatz ? ' (Tabelle '+i.datensatz+')' : '');
@@ -91,10 +91,19 @@ else {
         + (i.rangText ? '. '+i.rangText : '')+'</div>'
         + '<div class="note">'+stand+(stand ? '. ' : '')+'<b>Quelle:</b> '+quelle+'</div></div>';
     });
-    h += '</div>';
+    h += '</details>';
   });
   h += fussnote();
   app.innerHTML = h;
+  (function(){ // Handy: Abschnitte zum Einklappen, Inhaltsverzeichnis oben
+    var cards=[].slice.call(app.querySelectorAll(".card")), toc=document.createElement("nav"); toc.className="toc"; toc.setAttribute("aria-label","Inhalt"); toc.innerHTML="<b>Inhalt</b>";
+    cards.forEach(function(c,k){ var h2=c.querySelector("h2"); if(!h2) return;
+      var det=document.createElement("details"); det.className="card mk"; det.id="m"+k; var sm=document.createElement("summary"); sm.appendChild(h2); det.appendChild(sm);
+      while(c.firstChild) det.appendChild(c.firstChild); c.parentNode.replaceChild(det,c); if(k===0) det.open=true;
+      var a=document.createElement("a"); a.href="#m"+k; a.textContent=h2.textContent; a.addEventListener("click",function(e){ e.preventDefault(); det.open=true; det.scrollIntoView({behavior:"smooth",block:"start"}); }); toc.appendChild(a); });
+    var first=app.querySelector("details.mk"); if(first) first.parentNode.insertBefore(toc, first);
+    if(location.hash && /^#m\d+$/.test(location.hash)){ var t=document.querySelector(location.hash); if(t) t.open=true; }
+  })();
 }
 </script>
 </body>

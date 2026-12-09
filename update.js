@@ -1744,8 +1744,9 @@ async function summeJs(dataset, filter, items, seit) {
   if (!TEST && fehler >= INDICATORS.length) { console.error("Eurostat nicht erreichbar: Die bestehenden Daten bleiben unverändert."); process.exit(1); }
   const out = { beispiel: TEST, aktualisiert: new Date().toISOString().slice(0, 10), quelle: "Eurostat", regierung: REGIERUNG, gruppen: GRUPPEN, indikatoren: result };
   fs.mkdirSync("docs", { recursive: true });
-  fs.writeFileSync("docs/daten.json", JSON.stringify(out, null, 1));
-  fs.writeFileSync("docs/daten.js", "window.DATEN = " + JSON.stringify(out) + ";\n");
+  const runde = (k, v) => (typeof v === "number" && !Number.isInteger(v)) ? Math.round(v * 1e4) / 1e4 : v; // Gleitkomma-Reste (16,9199999) entfernen
+  fs.writeFileSync("docs/daten.json", JSON.stringify(out, runde, 1));
+  fs.writeFileSync("docs/daten.js", "window.DATEN = " + JSON.stringify(out, runde) + ";\n");
   try { // Bundesländer-Vergleich (eigenes Modul); ein Fehler hier darf die EU-Daten nicht beeinträchtigen
     const bl = await require("./bundeslaender.js").berechneBundeslaender({ TEST, BASE, parse });
     if (bl.indikatoren.length) { fs.writeFileSync("docs/bl-daten.json", JSON.stringify(bl, null, 1)); fs.writeFileSync("docs/bl-daten.js", "window.BL = " + JSON.stringify(bl) + ";\n"); }
