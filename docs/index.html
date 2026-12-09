@@ -188,16 +188,17 @@ else {
       {id:"bip",name:"Wirtschaftswachstum (BIP)",ids:["wachstum","wachstum-pro-kopf"]},
       {id:"eigentum",name:"Eigentumsdelikte",ids:["raub","einbruch"]},
       {id:"wirtschaftskrim",name:"Wirtschaftskriminalität",ids:["korruption","bestechung","geldwaesche"]},
-      {id:"arbeitsmarkt",name:"Arbeitsmarkt",ids:["arbeitslosigkeit","alNat","alEU","alNichtEU","beschaeftigung","beschaeftigung5564","jugendarbeitslosigkeit","neet"]},
-      {id:"gesundheit",name:"Lebenserwartung und Gesundheit",ids:["lebenserwartung","gesundeJahre"]},
-      {id:"wohnen",name:"Wohnen",ids:["mieten","wohnkosten"]},
+      {id:"arbeitsmarkt",name:"Arbeitsmarkt",ids:["arbeitslosigkeit","alNat","alEU","alNichtEU","beschaeftigung","beschaeftigung5564","jugendarbeitslosigkeit","neet","langzeitAL"]},
+      {id:"gesundheit",name:"Lebenserwartung und Gesundheit",ids:["lebenserwartung","gesundeJahre","vermeidbareSterblichkeit"]},
+      {id:"wohnen",name:"Wohnen",ids:["mieten","wohnkosten","ueberbelegung"]},
       {id:"pension",name:"Pensionssystem",ids:["pensionsausgaben","marsh"]},
       {id:"asyl",name:"Asyl",ids:["asyl","asylOffen"]},
       {id:"bevoelkerung",name:"Bevölkerungsentwicklung",ids:["bevoelkerung","nettozuwanderung"]},
       {id:"staatsgroesse",name:"Staatsquote und Abgabenquote",ids:["staatsquote","abgabenquote"]},
       {id:"gewalt",name:"Gewaltdelikte",ids:["koerperverletzung","sexualdelikte"]},
       {id:"sektoren",name:"Wachstum von Industrie und Privatwirtschaft",ids:["industrie","wachstum-privat"]},
-      {id:"arztverzicht",name:"Verzicht auf Arztbesuch",ids:["ungedeckterBedarf","wartezeitVerzicht"]}
+      {id:"arztverzicht",name:"Verzicht auf Arztbesuch",ids:["ungedeckterBedarf","wartezeitVerzicht"]},
+      {id:"bildung",name:"Bildungsniveau",ids:["schulabbrecher","sekundarabschluss"]}
     ];
     window.gruppeVon=function(id){ return GR.filter(function(g){ return g.ids.indexOf(id)>=0; })[0] || null; };
     var mean=function(a){ return a.reduce(function(x,y){return x+y;},0)/a.length; };
