@@ -1,6 +1,6 @@
 {
  "stand": "2026-11-18",
- "quelle": "Zusammengestellt am 18.11.2026 aus Presseberichten zu Rating-Entscheidungen der Agenturen, Wikipedia (List of countries by credit rating) und der OeBFA (Österreich). Ratings werden von Hand gepflegt.",
+ "quelle": "Zusammengestellt am 18.11.2026 aus Presseberichten zu Rating-Entscheidungen der Agenturen (S&P, Moody's, Fitch) und, für Österreich, der OeBFA. Die Werte sind nicht einzeln bei den Agenturen geprüft. Ratings werden von Hand gepflegt.",
  "hinweis": "Ratings werden von Hand gepflegt. Nach Prüfung bei den Agenturen \"geprueft\" auf true setzen und \"stand\" aktualisieren. Skala: S&P und Fitch AAA bis D, Moody's Aaa bis C. unsicher = Quellen widersprachen sich.",
  "laender": {
   "AT": {
