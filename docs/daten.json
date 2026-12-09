@@ -54900,7 +54900,7 @@
    "art": "rating",
    "typ": "niedrig",
    "stand": "2026-11-18",
-   "quelle": "Zusammengestellt am 18.11.2026 aus Presseberichten zu Rating-Entscheidungen der Agenturen, Wikipedia (List of countries by credit rating) und der OeBFA (Österreich). Ratings werden von Hand gepflegt.",
+   "quelle": "Zusammengestellt am 18.11.2026 aus Presseberichten zu Rating-Entscheidungen der Agenturen (S&P, Moody's, Fitch) und, für Österreich, der OeBFA. Die Werte sind nicht einzeln bei den Agenturen geprüft. Ratings werden von Hand gepflegt.",
    "warnung": null,
    "anzahlUnsicher": 2,
    "einheit": "Durchschnitt der Ratings von S&P, Moody's und Fitch",
@@ -55499,12 +55499,12 @@
    "ohneTrend": true,
    "umstritten": true,
    "einheit": "Anteil in %",
-   "periode": "Schuljahr 2024/25",
+   "periode": "Schuljahr 2025/26",
    "stand": "2026-11-23",
-   "quelle": "Österreichischer Integrationsfonds (ÖIF), Factsheet „Schule und Integration“, berichtet von oe24 am 30.08.2025",
-   "quelleUrl": "https://www.oe24.at/oesterreich/politik/neue-zahlen-zeigen-mehr-muslime-als-christen-an-wiener-pflichtschulen/646703383",
+   "quelle": "Österreichischer Integrationsfonds (ÖIF), Factsheet „Schule und Integration“ (2026), Kapitel 3.4.1, Seite 17",
+   "quelleUrl": "https://www.integrationsfonds.at/fileadmin/user_upload/Factsheet_Schule_und_Integration_2026-09-02_WEB_optimiert.pdf",
    "oesterreich": {
-    "wert": 41.2,
+    "wert": 42,
     "rang": null,
     "urteil": null,
     "richtung": null
@@ -55513,71 +55513,55 @@
    "anteile": [
     {
      "name": "Islamisch",
-     "wert": 41.2
+     "wert": 42
     },
     {
      "name": "Ohne Bekenntnis",
-     "wert": 23
+     "wert": 23.2
     },
     {
      "name": "Römisch-katholisch",
-     "wert": 17.5
+     "wert": 16.7
     },
     {
      "name": "Orthodox",
-     "wert": 14.5
+     "wert": 14.4
     },
     {
      "name": "Evangelisch",
      "wert": 1.7
-    },
-    {
-     "name": "Buddhistisch",
-     "wert": 0.2
-    },
-    {
-     "name": "Jüdisch",
-     "wert": 0.1
     }
    ],
    "bloecke": [
     {
      "titel": "Schülerinnen und Schüler in Wien",
-     "periode": "Schuljahr 2024/25",
-     "scope": "Die Religion wird nur an den Schulen erhoben (Bildungsdokumentation). Die Zahlen gelten nur für die öffentlichen Volks-, Mittel-, Sonder- und Polytechnischen Schulen in Wien (rund 112.600 Kinder), nicht für Österreich insgesamt.",
+     "periode": "Schuljahr 2025/26",
+     "scope": "Die Religion wird nur an den Schulen erhoben (Bildungsdokumentation). Die Zahlen gelten nur für die öffentlichen Pflichtschulen in Wien (Volks-, Mittel-, Sonder- und Polytechnische Schulen), nicht für Österreich insgesamt.",
      "anteile": [
       {
        "name": "Islamisch",
-       "wert": 41.2
+       "wert": 42
       },
       {
        "name": "Ohne Bekenntnis",
-       "wert": 23
+       "wert": 23.2
       },
       {
        "name": "Römisch-katholisch",
-       "wert": 17.5
+       "wert": 16.7
       },
       {
        "name": "Orthodox",
-       "wert": 14.5
+       "wert": 14.4
       },
       {
        "name": "Evangelisch",
        "wert": 1.7
-      },
-      {
-       "name": "Buddhistisch",
-       "wert": 0.2
-      },
-      {
-       "name": "Jüdisch",
-       "wert": 0.1
       }
      ],
-     "quelle": "Österreichischer Integrationsfonds (ÖIF), Factsheet „Schule und Integration“, berichtet von oe24 am 30.08.2025",
-     "url": "https://www.oe24.at/oesterreich/politik/neue-zahlen-zeigen-mehr-muslime-als-christen-an-wiener-pflichtschulen/646703383",
-     "hinweis": "Bundesweite Schulzahlen nach Religion sind nicht veröffentlicht. Die Summe der Angaben ergibt 99 %, die christlichen Teilgruppen weichen vom Gesamtwert der Quelle (34,5 %) leicht ab."
+     "quelle": "Österreichischer Integrationsfonds (ÖIF), Factsheet „Schule und Integration“ (2026), Kapitel 3.4.1, Seite 17",
+     "url": "https://www.integrationsfonds.at/fileadmin/user_upload/Factsheet_Schule_und_Integration_2026-09-02_WEB_optimiert.pdf",
+     "hinweis": "Bundesweite Schulzahlen nach Religion sind nicht veröffentlicht. Die Quelle nennt für alle christlichen Bekenntnisse zusammen 33,3 %, die drei genannten Teilgruppen ergeben 32,8 %. Weitere Bekenntnisse nennt die Quelle nicht, die Summe der Angaben ergibt deshalb nicht 100 %. Zum Vergleich: 2021/22 lagen islamisch bei 38,5 %, christlich bei 38,7 % und ohne Bekenntnis bei 21,4 %."
     },
     {
      "titel": "Gesamtbevölkerung Österreich",
@@ -55618,7 +55602,7 @@
      "hinweis": "Seit der Volkszählung 2001 wird die Religion nicht mehr bei Volkszählungen erhoben. Die Zahlen für 2021 stammen aus einer freiwilligen Befragung. Angaben zu Muslimen und Orthodoxen gelten laut Quelle nur eingeschränkt als verlässlich. Nur Österreich, kein EU-Vergleich."
     }
    ],
-   "geaendert": "2026-12-01",
+   "geaendert": "2026-12-09",
    "erklaerung": "Wie sich Schülerinnen und Schüler (Wiener Pflichtschulen) und die Bevölkerung Österreichs auf Religionen und Konfessionen verteilen. Die Religion wird in Österreich nur an den Schulen laufend erfasst. Bundesweit gibt es nur eine Befragung von 2021. Die Zahlen sind eine reine Übersicht.",
    "gruppe": "Gesellschaft"
   },
