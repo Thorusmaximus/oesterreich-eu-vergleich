@@ -610,3 +610,5 @@ tr.svsub td.svn a{color:inherit}
 .toc{margin:0 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:.92rem}.toc b{display:block;margin-bottom:4px}.toc a{display:block;padding:4px 0;color:var(--eu);text-decoration:none}
 details.card.mk>summary{cursor:pointer;list-style:none}details.card.mk>summary::-webkit-details-marker{display:none}details.card.mk>summary h2{display:inline;margin:0}details.card.mk>summary::after{content:" ▾";color:var(--mut)}details.card.mk[open]>summary::after{content:" ▴"}details.card.mk[open]>summary{margin-bottom:8px}
 details.card.mk>summary h3{display:inline;margin:0}
+
+.avgl li.bgk{cursor:pointer}.avgl li.bgk:hover .n{text-decoration:underline}.avgl li.bgk:focus-visible{outline:2px solid var(--mut);outline-offset:2px;border-radius:6px}

@@ -288,6 +288,7 @@
   EINH.unshift([/\bFälle\b/g,"cases"],[/pro 100\.000 Einwohner/g,"per 100,000 inhabitants"],[/\bdes BIP\b/g,"of GDP"],[/je 100\.000 Einwohner/g,"per 100,000 inhabitants"]);
   SP.unshift([/^(\d+) Kennzahlen · antippen für alle Plätze$/, function(m){ return m[1] + " indicators · tap for all ranks"; }]);
   SP.unshift([/^Der Gesamtwert für (\d{4}) beträgt laut Statistik Austria ([\d,]+)\. Es zählt die Staatsangehörigkeit, nicht die Herkunft: Eingebürgerte Frauen zählen zu den österreichischen Staatsangehörigen$/, function(m){ return "According to Statistics Austria the overall value for " + m[1] + " is " + m[2] + ". What counts is nationality, not origin: naturalised women count as Austrian nationals"; }]);
+  sd({"Kennzahlen dieses Bereichs anzeigen":"Show the indicators of this area"});
   var SENT = function(s){
     var tail = /[.]$/.test(s) ? "." : "", c = tail ? s.slice(0, -1) : s, o = null;
     if(X_SD[c] !== undefined) return X_SD[c] + tail;
