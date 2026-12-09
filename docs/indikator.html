@@ -15,7 +15,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=6ec85932">
+<link rel="stylesheet" href="style.css?v=3f5fa281">
 </head>
 <body>
 <main>
@@ -52,7 +52,7 @@ function einkommenTabs(i){
   if(ids.length<2) return '';
   return '<div class="tabs" role="tablist">'+ids.map(function(id){ var on = i.id===id; return '<a role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" href="indikator.html?id='+encodeURIComponent(id)+'">'+p.labels[p.ids.indexOf(id)]+'</a>'; }).join('')+'</div>';
 }
-function detail(i){
+function detail(i){ window.__ind = i;
   setzeEinheit(i);
   var a = i.oesterreich, q = i.takt==="quartal", j = i.takt==="jahr", hb = i.takt==="halbjahr";
   var rangDiff = a.rangVorher==null ? "" : a.rang===a.rangVorher ? "unverändert" : (a.rang<a.rangVorher ? "verbessert um " : "verschlechtert um ") + Math.abs(a.rang-a.rangVorher);
@@ -131,11 +131,20 @@ function detail(i){
   }
   h += '<div class="card"><h2>Alle EU-Länder'+infoIcon('Ein Tipp auf den Wert oder den Pfeil eines Landes zeigt den Vergleichswert, mit dem der Trend berechnet wird.'+(function(){ var m=/\b(je|pro)\s+([\d.]+\s*(Mio\.\s*)?)?(Einwohner|Person|Frau|Menschen)/.exec(i.einheit||''); var t = m ? (m[4]==='Menschen' ? ' Die Werte zeigen, wie viele Menschen ab 65 auf 100 Menschen im Erwerbsalter (15 bis 64 Jahre) kommen.' : ' Die Werte gelten '+m[0]+'.') : (i.einheit ? ' Einheit: '+String(i.einheit).replace(/\.\s*$/,'')+'.' : ''); if((i.laender||[]).some(function(x){ return x.zus && /(€|Personen)/.test(x.zus); })) t += ' Die kleine Zahl hinter dem Ländernamen ist der absolute Wert (Mrd. = Milliarden, Mio. = Millionen, Tsd. = Tausend).'+(i.absolutHochgerechnet ? ' Sie ist für '+periode(i.periode)+' hochgerechnet (Quote mal Wirtschaftsleistung).' : ''); return t + (i.kontextHinweis ? ' '+i.kontextHinweis : ''); })())+' <span class="note">(Datenstand: '+periode(i.periode)+')</span></h2>'+ranking(i)+'</div>';
   if(i.laender && i.laender.some(function(x){ return !!x.mix; })) h += mixKarte(i);
+  if(i.laender && i.laender.length && i.art!=='rating') h += '<p class="csvl"><button type="button" onclick="csvLaden()">Daten als CSV herunterladen</button> <span class="note">(alle Länder dieser Kennzahl mit Rang, Wert und Quelle; Gesamtdaten: <a href="daten.json">daten.json</a>)</span></p>';
   h += fussnote(true);
   app.innerHTML = h;
   bindChart();
 }
 
+function csvLaden(){
+  var i = window.__ind; if(!i) return;
+  var q = function(v){ v = v==null ? "" : String(v); return /[;"\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; };
+  var rows = [["Land","Code","Rang","Wert","Einheit","Periode","Kennzahl","Quelle","Stand der Daten"]];
+  i.laender.forEach(function(x){ rows.push([x.name,x.code,x.rank,x.value==null?"":String(x.value).replace(".",","),(i.suffix||"").trim(),i.periode||"",i.name,i.quelleName||"Eurostat",(window.DATEN&&window.DATEN.aktualisiert)||""]); });
+  var csv = "\ufeff"+rows.map(function(r){ return r.map(q).join(";"); }).join("\r\n");
+  var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download = i.id+".csv"; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500);
+}
 function mixKarte(i){
   var L = i.laender.filter(function(x){ return !!x.mix; }), p = function(v){ return v==null ? "–" : v.toLocaleString("de-AT",{maximumFractionDigits:1})+"\u00a0%"; };
   var gr = i.id==="alNat" ? "Inländer" : i.id==="alEU" ? "EU-Ausländer" : "Nicht-EU-Ausländer";

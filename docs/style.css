@@ -598,3 +598,5 @@ tr.svsub td.svn a{color:inherit}
 .rtw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}.rtw .rt{min-width:max-content}
 @media(max-width:480px){.rt{font-size:.8rem}.rt th,.rt td{padding:4px 4px}}
 @media(max-width:480px){.tabs:not(.seg){gap:5px;flex-wrap:wrap}.tabs:not(.seg) a{padding:6px 11px;font-size:.85rem}}
+.avgl .p.good{color:var(--good);font-weight:700}.avgl .p.bad{color:var(--bad);font-weight:700}
+.csvl{margin:10px 0 0;font-size:.85rem}.csvl button{font:inherit;color:var(--eu);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
