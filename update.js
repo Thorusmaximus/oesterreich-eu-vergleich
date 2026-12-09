@@ -669,7 +669,7 @@ const INDICATORS = [
     einheit: "% Unterschied im durchschnittlichen Stundenverdienst (unbereinigt), Frauen im Vergleich zu Männern", rangText: "Rang 1 = geringster Lohnunterschied",
     hinweis: "Der unbereinigte Wert vergleicht alle Frauen mit allen Männern. Er vergleicht Stundenverdienste und rechnet Unterschiede bei Branche, Beruf, Position und Berufserfahrung nicht heraus.",
     ausblenden2025: true,
-    typ: "niedrig", schwelle: 0.5, mock: { base: 10, step: 1 } }
+    typ: "neutral", rangNiedrigZuerst: true, schwelle: 0.5, mock: { base: 10, step: 1 } }
   ,{ id: "erneuerbare", name: "Anteil erneuerbarer Energie", takt: "jahr", dataset: "nrg_ind_ren",
     filter: "nrg_bal=REN&unit=PC",
     alternativen: [ { dataset: "nrg_ind_ren", filter: "nrg_bal=REN" }, { dataset: "nrg_ind_ren", filter: "nrg_bal=REN&unit=PC&freq=A" } ],
