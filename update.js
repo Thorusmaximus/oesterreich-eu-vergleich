@@ -658,24 +658,24 @@ const INDICATORS = [
   ,{ id: "pisaLesen", name: "Schwache Leseleistung (PISA)", takt: "jahr", dataset: "educ_outc_pisa",
     filter: "levels=LOW&field=READ&sex=T&unit=PC", alternativen: [ { dataset: "educ_outc_pisa", filter: "levels=LOW&field=READ&sex=T&unit=PC" } ], // Anteil der 15-Jährigen unter der Mindestkompetenz
     umfrage: "Stichprobenwert aus dem PISA-Test der OECD, der alle drei Jahre an einer Auswahl von 15-Jährigen durchgeführt wird. Kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
-    maxAlter: 60, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
+    fuellen: true, maxAlter: 60, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
     einheit: "% der 15-Jährigen mit schwachen Leistungen in Lesen (unter Kompetenzstufe 2, PISA)", rangText: "Rang 1 = geringster Anteil",
     typ: "niedrig", schwelle: 1, schwelleFix: true, ausblenden2025: false,
-    hinweis: "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Lesen nicht erreichen. Die Daten kommen alle drei Jahre, der Trend zeigt den Vergleich mit der vorigen Erhebung.", mock: { base: 22, step: 1 } }
+    hinweis: "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Lesen nicht erreichen. Die Daten kommen alle drei Jahre. Zwischen zwei Erhebungen bleibt der Wert der letzten Erhebung stehen, der Trend zeigt deshalb den Vergleich mit der vorigen Erhebung.", mock: { base: 22, step: 1 } }
   ,{ id: "pisaMathe", name: "Schwache Mathematikleistung (PISA)", takt: "jahr", dataset: "educ_outc_pisa",
     filter: "levels=LOW&field=EF461&sex=T&unit=PC", alternativen: [ { dataset: "educ_outc_pisa", filter: "levels=LOW&field=EF461&sex=T&unit=PC" } ], // Anteil der 15-Jährigen unter der Mindestkompetenz
     umfrage: "Stichprobenwert aus dem PISA-Test der OECD, der alle drei Jahre an einer Auswahl von 15-Jährigen durchgeführt wird. Kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
-    maxAlter: 60, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
+    fuellen: true, maxAlter: 60, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
     einheit: "% der 15-Jährigen mit schwachen Leistungen in Mathematik (unter Kompetenzstufe 2, PISA)", rangText: "Rang 1 = geringster Anteil",
     typ: "niedrig", schwelle: 1, schwelleFix: true, ausblenden2025: false,
-    hinweis: "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Mathematik nicht erreichen. Die Daten kommen alle drei Jahre, der Trend zeigt den Vergleich mit der vorigen Erhebung.", mock: { base: 23, step: 1 } }
+    hinweis: "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Mathematik nicht erreichen. Die Daten kommen alle drei Jahre. Zwischen zwei Erhebungen bleibt der Wert der letzten Erhebung stehen, der Trend zeigt deshalb den Vergleich mit der vorigen Erhebung.", mock: { base: 23, step: 1 } }
   ,{ id: "pisaNaturwissenschaft", name: "Schwache Leistung in Naturwissenschaft (PISA)", takt: "jahr", dataset: "educ_outc_pisa",
     filter: "levels=LOW&field=SCI&sex=T&unit=PC", alternativen: [ { dataset: "educ_outc_pisa", filter: "levels=LOW&field=SCI&sex=T&unit=PC" } ], // Anteil der 15-Jährigen unter der Mindestkompetenz
     umfrage: "Stichprobenwert aus dem PISA-Test der OECD, der alle drei Jahre an einer Auswahl von 15-Jährigen durchgeführt wird. Kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
-    maxAlter: 60, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
+    fuellen: true, maxAlter: 60, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
     einheit: "% der 15-Jährigen mit schwachen Leistungen in Naturwissenschaft (unter Kompetenzstufe 2, PISA)", rangText: "Rang 1 = geringster Anteil",
     typ: "niedrig", schwelle: 1, schwelleFix: true, ausblenden2025: false,
-    hinweis: "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Naturwissenschaft nicht erreichen. Die Daten kommen alle drei Jahre, der Trend zeigt den Vergleich mit der vorigen Erhebung.", mock: { base: 20, step: 1 } }
+    hinweis: "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Naturwissenschaft nicht erreichen. Die Daten kommen alle drei Jahre. Zwischen zwei Erhebungen bleibt der Wert der letzten Erhebung stehen, der Trend zeigt deshalb den Vergleich mit der vorigen Erhebung.", mock: { base: 20, step: 1 } }
   ,{ id: "korruptionswahrnehmung", name: "Korruptionswahrnehmung", takt: "jahr", dataset: "sdg_16_50",
     filter: "unit=SC", alternativen: [ { dataset: "sdg_16_50", filter: "unit=SC" } ], // Korruptionswahrnehmungsindex von Transparency International
     umfrage: "Der Index misst nicht Korruption selbst, sondern wie Fachleute und Führungskräfte sie einschätzen. Grundlage sind mehrere Befragungen und Expertenbewertungen.",
@@ -1065,6 +1065,11 @@ function berechne(ind0, js) {
   DEZ = ind.dez != null ? ind.dez : 1; MIN_LAENDER = ind.minLaender || 24; // manche Datensätze (z. B. Gefängnisse) haben weniger Länder
   const takt = ind.takt, cfg = TAKT[takt], data = parse(js), sc = scoreOf(ind);
   if (ind.faktor) for (const c in data) for (const t in data[c]) data[c][t] = data[c][t] * ind.faktor; // z. B. EUR/kWh in Cent/kWh
+  if (ind.fuellen) { // Erhebung nur alle paar Jahre (z. B. PISA): der Wert der letzten Erhebung gilt bis zur nächsten, damit der Vorjahresvergleich läuft
+    const alle = new Set(); for (const c in data) for (const t in data[c]) alle.add(t);
+    const ys = [...alle].map(Number).sort((x, y) => x - y), von = ys[0], bis = ys[ys.length - 1];
+    for (const c in data) { let last; for (let y = von; y <= bis; y++) { const k = String(y); if (data[c][k] !== undefined) last = data[c][k]; else if (last !== undefined) data[c][k] = last; } }
+  }
   const urt = (ds, dv) => (ind.typ === "neutral" || ind.trendNeutral)
     ? (dv > ind.schwelle ? "höher" : dv < -ind.schwelle ? "niedriger" : "unverändert")
     : (ds < -ind.schwelle ? "besser" : ds > ind.schwelle ? "schlechter" : "unverändert");
