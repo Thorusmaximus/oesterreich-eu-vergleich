@@ -594,3 +594,7 @@ tr.svsub td.svn a{color:inherit}
 .tile .spanne{margin-top:auto;padding-top:8px}
 .tile .spanne+.more{margin-top:6px}
 .mb{margin:6px 0}.mb ul{margin:4px 0 6px;padding-left:18px;font-size:.88rem}.mb li{margin:0 0 4px}
+
+.rtw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}.rtw .rt{min-width:max-content}
+@media(max-width:480px){.rt{font-size:.8rem}.rt th,.rt td{padding:4px 4px}}
+@media(max-width:480px){.tabs:not(.seg){gap:5px;flex-wrap:wrap}.tabs:not(.seg) a{padding:6px 11px;font-size:.85rem}}

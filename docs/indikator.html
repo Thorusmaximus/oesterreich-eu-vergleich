@@ -15,7 +15,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=af2b229a">
+<link rel="stylesheet" href="style.css?v=6ec85932">
 </head>
 <body>
 <main>
@@ -143,7 +143,7 @@ function mixKarte(i){
     return '<tr'+(x.code==="AT"?' class="at"':'')+'><td style="color:inherit;width:auto">'+x.name+'</td><td>'+p(m.bn)+'</td><td>'+p(m.bh)+'</td><td>'+p(m.a65!=null&&m.a1564!=null?Math.max(0,Math.round((100-m.a1564-m.a65)*10)/10):null)+'</td><td>'+p(m.a1564)+'</td><td>'+p(m.a65)+'</td></tr>'; }).join("");
   return '<div class="card"><h2>Zusammensetzung der Gruppe'+infoIcon('Die Arbeitslosenquote hängt auch davon ab, wie die Gruppe zusammengesetzt ist, etwa nach Bildung und Alter. Die Zahlen zeigen nur diese Zusammensetzung. Sie bereinigen die Quote nicht: Wie hoch die Quote bei gleicher Bildung und gleichem Alter wäre, lässt sich aus den Eurostat-Daten nicht berechnen. Die Anteile gelten für die Gruppe '+gr+' im jeweiligen Land.')+'</h2>'
     + '<p class="note">Gruppe: '+gr+'. Bildung: Personen von 25 bis 64 Jahren, niedrig = höchstens Pflichtschule (ISCED 0 bis 2), hoch = Hochschule (ISCED 5 bis 8). Alter: Anteil an der Gruppe am 1. Jänner, die drei Alterswerte ergeben zusammen 100 %. Die Bildungsanteile gelten nur für 25- bis 64-Jährige, der Rest hat mittlere Bildung.</p>'
-    + '<div style="overflow-x:auto"><table class="rt"><thead><tr><th>Land</th><th>Bildung niedrig</th><th>Bildung hoch</th><th>Alter unter 15</th><th>Alter 15 bis 64</th><th>Alter 65 und älter</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+    + '<div class="rtw"><table class="rt"><thead><tr><th>Land</th><th>Bildung niedrig</th><th>Bildung hoch</th><th>Alter unter 15</th><th>Alter 15 bis 64</th><th>Alter 65 und älter</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
     + '<p class="note">Länder ohne ausreichend Daten für diese Gruppe fehlen. Quelle: Eurostat (Arbeitskräfteerhebung, Bevölkerungsstatistik).</p></div>';
 }
 function pfeilSpan(u, sym, vgl){ var v = u && vgl ? ' vgl" tabindex="0" role="button" data-info="'+vgl.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;") : ''; return '<span class="ta '+urteilCls(u)+v+'" title="'+(u?trendWort(u):"")+'" aria-label="'+(u?trendWort(u):"kein Trend")+'">'+(u?(sym||trendPfeil(u)):"")+'</span>'; }
@@ -296,9 +296,9 @@ function ratingTabelle(i){
       + '<td>'+(x.sp||"–")+mark(x,"sp")+'</td><td>'+(x.moodys||"–")+mark(x,"moodys")+'</td><td>'+(x.fitch||"–")+mark(x,"fitch")+'</td>'
       + '<td><strong>'+x.schnittText+'</strong></td><td>'+pfeilSpan(x.urteil)+'</td></tr>';
   };
-  var s = '<table class="rt"><thead><tr><th></th><th>Land</th><th>S&amp;P</th><th>Moody\'s</th><th>Fitch</th><th>Ø</th><th title="seit Regierungsantritt">Trend</th></tr></thead><tbody>'
+  var s = '<div class="rtw"><table class="rt"><thead><tr><th></th><th>Land</th><th>S&amp;P</th><th>Moody\'s</th><th>Fitch</th><th>Ø</th><th title="seit Regierungsantritt">Trend</th></tr></thead><tbody>'
         + i.laender.map(function(x){return zeilen(x);}).join("")
-        + (i.schweiz ? zeilen(i.schweiz,"ch") : "") + '</tbody></table>';
+        + (i.schweiz ? zeilen(i.schweiz,"ch") : "") + '</tbody></table></div>';
   s += '<p class="note">† Die Quellen widersprachen sich oder der Wert ließ sich nicht bestätigen. Bitte bei der Agentur prüfen.</p>';
   return s;
 }
