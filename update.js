@@ -226,7 +226,7 @@ const INDICATORS = [
     typ: "neutral", trendNeutral: true, // Trend und Ranking ohne Wertung
     umstritten: true, // Wertung ist politisch umstritten: Hinweis wird angezeigt. typ "neutral" statt "niedrig" schaltet die Wertung ab.
     hinweis: "Der Trend wird neutral als höher oder niedriger angezeigt. Andere sehen einen hohen Staatsanteil als Vorteil, etwa für soziale Absicherung, Gesundheit und Bildung. Die Staatsquote zeigt, welcher Anteil der Wirtschaftsleistung (BIP) über den Staat ausgegeben wird.",
-    maxAlter: 26, typ: "niedrig", schwelle: 0.5, schwelleFix: true, mock: { base: 42, step: 1.6 } }
+    maxAlter: 26, schwelle: 0.5, schwelleFix: true, mock: { base: 42, step: 1.6 } }
   ,{ id: "abgabenquote", name: "Steuer- und Abgabenquote", takt: "jahr", dataset: "gov_10a_taxag",
     filter: "unit=PC_GDP&sector=S13_S212&na_item=D2_D5_D91_D61_M_D995", // Steuern und Sozialbeiträge in % des BIP (Staat inklusive EU-Institutionen)
     alternativen: [ // falls Eurostat die Codes anders benennt, werden diese der Reihe nach probiert
@@ -243,7 +243,7 @@ const INDICATORS = [
     typ: "neutral", trendNeutral: true, // Trend und Ranking ohne Wertung
     umstritten: true,
     hinweis: "Der Trend wird neutral als höher oder niedriger angezeigt. Andere sehen hohe Abgaben als Voraussetzung für Leistungen wie Pensionen, Gesundheit und Bildung. Die Quote zeigt, welcher Anteil der Wirtschaftsleistung (BIP) als Steuern und Sozialbeiträge an den Staat geht.",
-    maxAlter: 26, typ: "niedrig", schwelle: 0.5, schwelleFix: true, mock: { base: 33, step: 1.1, ohneCH: true } }
+    maxAlter: 26, schwelle: 0.5, schwelleFix: true, mock: { base: 33, step: 1.1, ohneCH: true } }
   ,{ id: "beschaeftigung", name: "Beschäftigungsquote", takt: "quartal", dataset: "lfsi_emp_q",
     filter: "indic_em=EMP_LFS&sex=T&age=Y20-64&unit=PC_POP&s_adj=SA", // Erwerbstätige 20 bis 64 Jahre in % der Bevölkerung, saisonbereinigt
     alternativen: [
