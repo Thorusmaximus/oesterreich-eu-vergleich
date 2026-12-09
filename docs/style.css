@@ -614,3 +614,5 @@ details.card.mk>summary h3{display:inline;margin:0}
 .avgl li.bgk{cursor:pointer}.avgl li.bgk:hover .n{text-decoration:underline}.avgl li.bgk:focus-visible{outline:2px solid var(--mut);outline-offset:2px;border-radius:6px}
 .krit .kh{font-size:1.05rem;margin:0 0 8px}.krit p{font-size:.9rem;margin:0 0 8px}.krit p:last-child{margin-bottom:0}.mn .stufe{font-size:.86rem}
 .krit details summary{cursor:pointer;font-size:.9rem;color:var(--link,#0b5cad);margin:0 0 8px}.krit details[open] summary{margin-bottom:10px}
+
+html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[open]>summary .auf::before{content:"Collapse"}
