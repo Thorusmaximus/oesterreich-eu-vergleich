@@ -222,8 +222,8 @@ const INDICATORS = [
     alternativen: [ { dataset: "gov_10a_exp", filter: "unit=PC_GDP&sector=S13&cofog99=TOTAL&na_item=TE" } ],
     filter: "unit=PC_GDP&sector=S13&na_item=TE", // Gesamtausgaben des Staates in % des BIP (gov_10a_main ist aktueller als gov_10a_exp)
     einheit: "% des BIP: gesamte Staatsausgaben", diffEinheit: "%",
-    rangText: "Rang 1 = niedrigste Staatsquote",
-    trendNeutral: true, // Trend wird ohne Wertung als höher/niedriger gezeigt, das Ranking bleibt gewertet
+    rangText: "Rang 1 = niedrigste Staatsquote (ohne Wertung, ob eine höhere oder niedrigere Quote besser ist)",
+    typ: "neutral", trendNeutral: true, // Trend und Ranking ohne Wertung
     umstritten: true, // Wertung ist politisch umstritten: Hinweis wird angezeigt. typ "neutral" statt "niedrig" schaltet die Wertung ab.
     hinweis: "Der Trend wird neutral als höher oder niedriger angezeigt. Andere sehen einen hohen Staatsanteil als Vorteil, etwa für soziale Absicherung, Gesundheit und Bildung. Die Staatsquote zeigt, welcher Anteil der Wirtschaftsleistung (BIP) über den Staat ausgegeben wird.",
     maxAlter: 26, typ: "niedrig", schwelle: 0.5, schwelleFix: true, mock: { base: 42, step: 1.6 } }
@@ -239,8 +239,8 @@ const INDICATORS = [
     entdecke: { basis: "unit=PC_GDP", sektoren: ["S13_S212", "S13"], // Notlösung: Codes bei Eurostat nachschlagen (Summe aus Steuern D2, D5 und Sozialbeiträgen D61)
       passt: c => /D2/.test(c) && /D5/.test(c) && /D61/.test(c) } ,
     einheit: "% des BIP: Steuern und Sozialbeiträge (Quartalswerte: Summe der letzten 4 Quartale, ohne EU-Steuern)",
-    rangText: "Rang 1 = niedrigste Steuer- und Abgabenquote",
-    trendNeutral: true, // Trend wird ohne Wertung als höher/niedriger gezeigt, das Ranking bleibt gewertet
+    rangText: "Rang 1 = niedrigste Steuer- und Abgabenquote (ohne Wertung, ob eine höhere oder niedrigere Quote besser ist)",
+    typ: "neutral", trendNeutral: true, // Trend und Ranking ohne Wertung
     umstritten: true,
     hinweis: "Der Trend wird neutral als höher oder niedriger angezeigt. Andere sehen hohe Abgaben als Voraussetzung für Leistungen wie Pensionen, Gesundheit und Bildung. Die Quote zeigt, welcher Anteil der Wirtschaftsleistung (BIP) als Steuern und Sozialbeiträge an den Staat geht.",
     maxAlter: 26, typ: "niedrig", schwelle: 0.5, schwelleFix: true, mock: { base: 33, step: 1.1, ohneCH: true } }
