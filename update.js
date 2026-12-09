@@ -611,13 +611,13 @@ const INDICATORS = [
     filter: "unit=P_HTHAB&wstatus=PRACT&med_spec=NRS", // praktizierende Pflegefachkräfte je 100.000 Einwohner
     maxAlter: 30, dez: 0, suffix: "", diffEinheit: "je 100.000 Einwohner", minLaender: 15,
     einheit: "Praktizierende Pflegefachkräfte je 100.000 Einwohner", rangText: "Rang 1 = meiste Pflegekräfte je Einwohner",
-    typ: "neutral", ausblenden2025: false,
+    typ: "neutral", schwelle: 10, schwelleFix: true, ausblenden2025: false,
     hinweis: "Die Länder melden unterschiedliche Gruppen (zum Beispiel nur Spitalspersonal oder auch Pflege in Heimen und zu Hause). Der Vergleich ist deshalb nur grob, die Kennzahl steht ohne Wertung. Sie zeigt nicht, wie hoch der Pflegebedarf ist.", mock: { base: 800, step: 40 } }
   ,{ id: "krankenhausbetten", name: "Krankenhausbetten", takt: "jahr", dataset: "hlth_rs_bds1",
     filter: "unit=P_HTHAB&facility=HBEDT&hlthcare=TOTAL", // Krankenhausbetten je 100.000 Einwohner
     maxAlter: 30, dez: 0, suffix: "", diffEinheit: "je 100.000 Einwohner", minLaender: 20,
     einheit: "Krankenhausbetten je 100.000 Einwohner", rangText: "Rang 1 = meiste Betten je Einwohner",
-    typ: "neutral", ausblenden2025: false,
+    typ: "neutral", schwelle: 5, schwelleFix: true, ausblenden2025: false,
     hinweis: "Viele Betten können für guten Zugang zur Versorgung stehen, aber auch für viele und teure Spitalsaufenthalte. Deshalb steht die Kennzahl ohne Wertung.", mock: { base: 500, step: 20 } }
   ,{ id: "ueberbelegung", name: "Überbelegte Wohnungen", takt: "jahr", dataset: "ilc_lvho05a",
     filter: "unit=PC&rskpovth=TOTAL&age=TOTAL&sex=T", // Anteil der Bevölkerung in überbelegten Wohnungen
