@@ -5868,10 +5868,10 @@
    "alter": 6,
    "warnung": null,
    "oesterreich": {
-    "wert": 43.99283394916583,
+    "wert": 43.9928,
     "rang": 24,
     "rangMid": 24.5,
-    "wertVorher": 43.435622174037945,
+    "wertVorher": 43.4356,
     "rangVorher": 24,
     "schnitt": 44,
     "schnittVorher": 43.4,
@@ -5879,12 +5879,12 @@
     "richtung": "steigend",
     "urteil": "höher"
    },
-   "eu": 40.632357718832615,
+   "eu": 40.6324,
    "euMittelwert": false,
    "beste": {
     "code": "IE",
     "name": "Irland",
-    "value": 23.93964459227,
+    "value": 23.9396,
     "rank": 1,
     "rankMid": 1,
     "richtung": "steigend",
@@ -5897,7 +5897,7 @@
    "schlechteste": {
     "code": "FR",
     "name": "Frankreich",
-    "value": 46.34686448579134,
+    "value": 46.3469,
     "rank": 27,
     "rankMid": 27,
     "richtung": "steigend",
@@ -6021,7 +6021,7 @@
    ],
    "seitStart": {
     "t": "2025-Q1",
-    "wert": 43.25624099062757,
+    "wert": 43.2562,
     "rang": 24,
     "rangMid": 24,
     "n": 27,
@@ -6038,7 +6038,7 @@
     {
      "code": "IE",
      "name": "Irland",
-     "value": 23.93964459227,
+     "value": 23.9396,
      "rank": 1,
      "rankMid": 1,
      "richtung": "steigend",
@@ -6051,7 +6051,7 @@
     {
      "code": "RO",
      "name": "Rumänien",
-     "value": 29.067830393186533,
+     "value": 29.0678,
      "rank": 2,
      "rankMid": 2,
      "richtung": "stabil",
@@ -6064,7 +6064,7 @@
     {
      "code": "MT",
      "name": "Malta",
-     "value": 29.822740182156494,
+     "value": 29.8227,
      "rank": 3,
      "rankMid": 3,
      "richtung": "steigend",
@@ -6077,7 +6077,7 @@
     {
      "code": "BG",
      "name": "Bulgarien",
-     "value": 30.060770045371083,
+     "value": 30.0608,
      "rank": 4,
      "rankMid": 4,
      "richtung": "sinkend",
@@ -6090,7 +6090,7 @@
     {
      "code": "LV",
      "name": "Lettland",
-     "value": 33.83516537159239,
+     "value": 33.8352,
      "rank": 5,
      "rankMid": 5,
      "richtung": "sinkend",
@@ -6103,7 +6103,7 @@
     {
      "code": "LT",
      "name": "Litauen",
-     "value": 34.022467496848165,
+     "value": 34.0225,
      "rank": 6,
      "rankMid": 6,
      "richtung": "stabil",
@@ -6116,7 +6116,7 @@
     {
      "code": "CZ",
      "name": "Tschechien",
-     "value": 35.12539934638018,
+     "value": 35.1254,
      "rank": 7,
      "rankMid": 7,
      "richtung": "stabil",
@@ -6129,7 +6129,7 @@
     {
      "code": "HU",
      "name": "Ungarn",
-     "value": 35.404959085083306,
+     "value": 35.405,
      "rank": 8,
      "rankMid": 8,
      "richtung": "stabil",
@@ -6142,7 +6142,7 @@
     {
      "code": "SK",
      "name": "Slowakei",
-     "value": 36.09533736577324,
+     "value": 36.0953,
      "rank": 9,
      "rankMid": 9,
      "richtung": "stabil",
@@ -6155,7 +6155,7 @@
     {
      "code": "EE",
      "name": "Estland",
-     "value": 36.17856819390482,
+     "value": 36.1786,
      "rank": 10,
      "rankMid": 10,
      "richtung": "stabil",
@@ -6168,7 +6168,7 @@
     {
      "code": "CY",
      "name": "Zypern",
-     "value": 36.51441486023886,
+     "value": 36.5144,
      "rank": 11,
      "rankMid": 11,
      "richtung": "steigend",
@@ -6181,7 +6181,7 @@
     {
      "code": "PT",
      "name": "Portugal",
-     "value": 36.66090424862432,
+     "value": 36.6609,
      "rank": 12,
      "rankMid": 12,
      "richtung": "stabil",
@@ -6194,7 +6194,7 @@
     {
      "code": "PL",
      "name": "Polen",
-     "value": 37.643895008943076,
+     "value": 37.6439,
      "rank": 13,
      "rankMid": 13,
      "richtung": "stabil",
@@ -6207,7 +6207,7 @@
     {
      "code": "ES",
      "name": "Spanien",
-     "value": 38.1377079960929,
+     "value": 38.1377,
      "rank": 14,
      "rankMid": 14,
      "richtung": "steigend",
@@ -6220,7 +6220,7 @@
     {
      "code": "HR",
      "name": "Kroatien",
-     "value": 39.08767296850246,
+     "value": 39.0877,
      "rank": 15,
      "rankMid": 15.5,
      "richtung": "stabil",
@@ -6233,7 +6233,7 @@
     {
      "code": "NL",
      "name": "Niederlande",
-     "value": 39.10521021591322,
+     "value": 39.1052,
      "rank": 15,
      "rankMid": 15.5,
      "richtung": "stabil",
@@ -6246,7 +6246,7 @@
     {
      "code": "SI",
      "name": "Slowenien",
-     "value": 39.33143399810067,
+     "value": 39.3314,
      "rank": 17,
      "rankMid": 17,
      "richtung": "steigend",
@@ -6259,7 +6259,7 @@
     {
      "code": "SE",
      "name": "Schweden",
-     "value": 40.93501978549809,
+     "value": 40.935,
      "rank": 18,
      "rankMid": 18,
      "richtung": "stabil",
@@ -6272,7 +6272,7 @@
     {
      "code": "EL",
      "name": "Griechenland",
-     "value": 41.04633653478556,
+     "value": 41.0463,
      "rank": 19,
      "rankMid": 19,
      "richtung": "stabil",
@@ -6285,7 +6285,7 @@
     {
      "code": "DE",
      "name": "Deutschland",
-     "value": 41.09832518040521,
+     "value": 41.0983,
      "rank": 20,
      "rankMid": 20,
      "richtung": "stabil",
@@ -6298,7 +6298,7 @@
     {
      "code": "FI",
      "name": "Finnland",
-     "value": 42.21003516835544,
+     "value": 42.21,
      "rank": 21,
      "rankMid": 21,
      "richtung": "stabil",
@@ -6311,7 +6311,7 @@
     {
      "code": "IT",
      "name": "Italien",
-     "value": 42.95119175636868,
+     "value": 42.9512,
      "rank": 22,
      "rankMid": 22.5,
      "richtung": "stabil",
@@ -6324,7 +6324,7 @@
     {
      "code": "LU",
      "name": "Luxemburg",
-     "value": 42.95858125943283,
+     "value": 42.9586,
      "rank": 22,
      "rankMid": 22.5,
      "richtung": "stabil",
@@ -6337,7 +6337,7 @@
     {
      "code": "BE",
      "name": "Belgien",
-     "value": 44.03454486534689,
+     "value": 44.0345,
      "rank": 24,
      "rankMid": 24.5,
      "richtung": "stabil",
@@ -6350,7 +6350,7 @@
     {
      "code": "AT",
      "name": "Österreich",
-     "value": 43.99283394916583,
+     "value": 43.9928,
      "rank": 24,
      "rankMid": 24.5,
      "richtung": "steigend",
@@ -6363,7 +6363,7 @@
     {
      "code": "DK",
      "name": "Dänemark",
-     "value": 44.88053846471487,
+     "value": 44.8805,
      "rank": 26,
      "rankMid": 26,
      "richtung": "steigend",
@@ -6376,7 +6376,7 @@
     {
      "code": "FR",
      "name": "Frankreich",
-     "value": 46.34686448579134,
+     "value": 46.3469,
      "rank": 27,
      "rankMid": 27,
      "richtung": "steigend",
@@ -6388,109 +6388,109 @@
     }
    ],
    "schweiz": {
-    "wert": 27.163673084300477,
+    "wert": 27.1637,
     "periode": "2026-Q2"
    },
    "verlauf": [
     {
      "t": "2021-Q3",
-     "at": 43.49369944396708,
-     "eu": 40.788452081346946
+     "at": 43.4937,
+     "eu": 40.7885
     },
     {
      "t": "2021-Q4",
-     "at": 43.84455661365502,
-     "eu": 41.00787395538514
+     "at": 43.8446,
+     "eu": 41.0079
     },
     {
      "t": "2022-Q1",
-     "at": 43.58190297152531,
-     "eu": 40.881775044098795
+     "at": 43.5819,
+     "eu": 40.8818
     },
     {
      "t": "2022-Q2",
-     "at": 43.471444148184986,
-     "eu": 40.887607042718
+     "at": 43.4714,
+     "eu": 40.8876
     },
     {
      "t": "2022-Q3",
-     "at": 43.32885655390059,
-     "eu": 40.73481606206255
+     "at": 43.3289,
+     "eu": 40.7348
     },
     {
      "t": "2022-Q4",
-     "at": 43.18614834598249,
-     "eu": 40.40843816349251
+     "at": 43.1861,
+     "eu": 40.4084
     },
     {
      "t": "2023-Q1",
-     "at": 42.68190281796419,
-     "eu": 40.031089200043674
+     "at": 42.6819,
+     "eu": 40.0311
     },
     {
      "t": "2023-Q2",
-     "at": 42.455340946336484,
-     "eu": 39.836738284895404
+     "at": 42.4553,
+     "eu": 39.8367
     },
     {
      "t": "2023-Q3",
-     "at": 42.42226456741432,
-     "eu": 39.754319291510335
+     "at": 42.4223,
+     "eu": 39.7543
     },
     {
      "t": "2023-Q4",
-     "at": 42.68209435229017,
-     "eu": 39.69707811456594
+     "at": 42.6821,
+     "eu": 39.6971
     },
     {
      "t": "2024-Q1",
-     "at": 42.824821322599796,
-     "eu": 39.77288918066695
+     "at": 42.8248,
+     "eu": 39.7729
     },
     {
      "t": "2024-Q2",
-     "at": 42.9353978731004,
-     "eu": 39.8989958494635
+     "at": 42.9354,
+     "eu": 39.899
     },
     {
      "t": "2024-Q3",
-     "at": 43.01176788487726,
-     "eu": 39.94390327057179
+     "at": 43.0118,
+     "eu": 39.9439
     },
     {
      "t": "2024-Q4",
-     "at": 43.1584444761365,
-     "eu": 40.067460647330655
+     "at": 43.1584,
+     "eu": 40.0675
     },
     {
      "t": "2025-Q1",
-     "at": 43.25624099062757,
-     "eu": 40.213988335137145
+     "at": 43.2562,
+     "eu": 40.214
     },
     {
      "t": "2025-Q2",
-     "at": 43.435622174037945,
-     "eu": 40.31277072993964
+     "at": 43.4356,
+     "eu": 40.3128
     },
     {
      "t": "2025-Q3",
-     "at": 43.524950479458624,
-     "eu": 40.41359512479207
+     "at": 43.525,
+     "eu": 40.4136
     },
     {
      "t": "2025-Q4",
-     "at": 43.74616940308301,
-     "eu": 40.59117353137293
+     "at": 43.7462,
+     "eu": 40.5912
     },
     {
      "t": "2026-Q1",
-     "at": 43.88162995033257,
-     "eu": 40.650588100247
+     "at": 43.8816,
+     "eu": 40.6506
     },
     {
      "t": "2026-Q2",
-     "at": 43.99283394916583,
-     "eu": 40.632357718832615
+     "at": 43.9928,
+     "eu": 40.6324
     }
    ],
    "geaendert": "2026-12-07",
@@ -7188,10 +7188,10 @@
    "alter": 0,
    "warnung": null,
    "oesterreich": {
-    "wert": 0.20378999594767855,
+    "wert": 0.2038,
     "rang": 12,
     "rangMid": 12.5,
-    "wertVorher": 0.4199590555479693,
+    "wertVorher": 0.42,
     "rangVorher": 11,
     "schnitt": 0.2,
     "schnittVorher": 0.42,
@@ -7201,12 +7201,12 @@
     "bestand": 9.216,
     "bestandVorher": 9.197
    },
-   "eu": 0.15638824495298742,
+   "eu": 0.1564,
    "euMittelwert": false,
    "beste": {
     "code": "MT",
     "name": "Malta",
-    "value": 2.4386591205920682,
+    "value": 2.4387,
     "rank": 1,
     "rankMid": 1,
     "richtung": "steigend",
@@ -7220,7 +7220,7 @@
    "schlechteste": {
     "code": "LV",
     "name": "Lettland",
-    "value": -0.831414113454787,
+    "value": -0.8314,
     "rank": 27,
     "rankMid": 27,
     "richtung": "steigend",
@@ -7286,7 +7286,7 @@
    "rangVergleich": [],
    "seitStart": {
     "t": "2024",
-    "wert": 0.592853945161953,
+    "wert": 0.5929,
     "rang": 13,
     "rangMid": 13,
     "n": 27,
@@ -7303,7 +7303,7 @@
     {
      "code": "MT",
      "name": "Malta",
-     "value": 2.4386591205920682,
+     "value": 2.4387,
      "rank": 1,
      "rankMid": 1,
      "richtung": "steigend",
@@ -7317,7 +7317,7 @@
     {
      "code": "CY",
      "name": "Zypern",
-     "value": 1.3840763566593361,
+     "value": 1.3841,
      "rank": 2,
      "rankMid": 2,
      "richtung": "sinkend",
@@ -7331,7 +7331,7 @@
     {
      "code": "LU",
      "name": "Luxemburg",
-     "value": 1.317647472847172,
+     "value": 1.3176,
      "rank": 3,
      "rankMid": 3,
      "richtung": "sinkend",
@@ -7345,7 +7345,7 @@
     {
      "code": "IE",
      "name": "Irland",
-     "value": 1.29197441748381,
+     "value": 1.292,
      "rank": 4,
      "rankMid": 4,
      "richtung": "sinkend",
@@ -7359,7 +7359,7 @@
     {
      "code": "ES",
      "name": "Spanien",
-     "value": 0.9399918747438063,
+     "value": 0.94,
      "rank": 5,
      "rankMid": 5,
      "richtung": "sinkend",
@@ -7373,7 +7373,7 @@
     {
      "code": "BE",
      "name": "Belgien",
-     "value": 0.6043087492358046,
+     "value": 0.6043,
      "rank": 6,
      "rankMid": 6,
      "richtung": "steigend",
@@ -7387,7 +7387,7 @@
     {
      "code": "DK",
      "name": "Dänemark",
-     "value": 0.5484808770087168,
+     "value": 0.5485,
      "rank": 7,
      "rankMid": 7,
      "richtung": "steigend",
@@ -7401,7 +7401,7 @@
     {
      "code": "NL",
      "name": "Niederlande",
-     "value": 0.4776151133003781,
+     "value": 0.4776,
      "rank": 8,
      "rankMid": 8,
      "richtung": "sinkend",
@@ -7415,7 +7415,7 @@
     {
      "code": "FR",
      "name": "Frankreich",
-     "value": 0.3334789917918357,
+     "value": 0.3335,
      "rank": 9,
      "rankMid": 9,
      "richtung": "steigend",
@@ -7429,7 +7429,7 @@
     {
      "code": "PT",
      "name": "Portugal",
-     "value": 0.3232482865443309,
+     "value": 0.3232,
      "rank": 10,
      "rankMid": 10,
      "richtung": "sinkend",
@@ -7443,7 +7443,7 @@
     {
      "code": "FI",
      "name": "Finnland",
-     "value": 0.300037029998923,
+     "value": 0.3,
      "rank": 11,
      "rankMid": 11,
      "richtung": "sinkend",
@@ -7457,7 +7457,7 @@
     {
      "code": "AT",
      "name": "Österreich",
-     "value": 0.20378999594767855,
+     "value": 0.2038,
      "rank": 12,
      "rankMid": 12.5,
      "richtung": "sinkend",
@@ -7471,7 +7471,7 @@
     {
      "code": "SI",
      "name": "Slowenien",
-     "value": 0.19977943074360738,
+     "value": 0.1998,
      "rank": 12,
      "rankMid": 12.5,
      "richtung": "sinkend",
@@ -7485,7 +7485,7 @@
     {
      "code": "SE",
      "name": "Schweden",
-     "value": 0.16829890505123402,
+     "value": 0.1683,
      "rank": 14,
      "rankMid": 14,
      "richtung": "sinkend",
@@ -7499,7 +7499,7 @@
     {
      "code": "CZ",
      "name": "Tschechien",
-     "value": 0.05810532105046118,
+     "value": 0.0581,
      "rank": 15,
      "rankMid": 15,
      "richtung": "sinkend",
@@ -7513,7 +7513,7 @@
     {
      "code": "HR",
      "name": "Kroatien",
-     "value": 0.04263941048174846,
+     "value": 0.0426,
      "rank": 16,
      "rankMid": 16,
      "richtung": "sinkend",
@@ -7527,7 +7527,7 @@
     {
      "code": "IT",
      "name": "Italien",
-     "value": -0.0010790000397720156,
+     "value": -0.0011,
      "rank": 17,
      "rankMid": 17,
      "richtung": "steigend",
@@ -7541,7 +7541,7 @@
     {
      "code": "RO",
      "name": "Rumänien",
-     "value": -0.009604502952265115,
+     "value": -0.0096,
      "rank": 18,
      "rankMid": 18,
      "richtung": "steigend",
@@ -7555,7 +7555,7 @@
     {
      "code": "EL",
      "name": "Griechenland",
-     "value": -0.05542628540247119,
+     "value": -0.0554,
      "rank": 19,
      "rankMid": 19,
      "richtung": "sinkend",
@@ -7569,7 +7569,7 @@
     {
      "code": "LT",
      "name": "Litauen",
-     "value": -0.1062731607685996,
+     "value": -0.1063,
      "rank": 20,
      "rankMid": 20,
      "richtung": "sinkend",
@@ -7583,7 +7583,7 @@
     {
      "code": "DE",
      "name": "Deutschland",
-     "value": -0.13164245629845306,
+     "value": -0.1316,
      "rank": 21,
      "rankMid": 21,
      "richtung": "sinkend",
@@ -7597,7 +7597,7 @@
     {
      "code": "SK",
      "name": "Slowakei",
-     "value": -0.1853324257383271,
+     "value": -0.1853,
      "rank": 22,
      "rankMid": 22,
      "richtung": "sinkend",
@@ -7611,7 +7611,7 @@
     {
      "code": "BG",
      "name": "Bulgarien",
-     "value": -0.2198572085451156,
+     "value": -0.2199,
      "rank": 23,
      "rankMid": 23,
      "richtung": "sinkend",
@@ -7625,7 +7625,7 @@
     {
      "code": "PL",
      "name": "Polen",
-     "value": -0.45134604443400894,
+     "value": -0.4513,
      "rank": 24,
      "rankMid": 24,
      "richtung": "sinkend",
@@ -7639,7 +7639,7 @@
     {
      "code": "HU",
      "name": "Ungarn",
-     "value": -0.5353948245935714,
+     "value": -0.5354,
      "rank": 25,
      "rankMid": 25,
      "richtung": "sinkend",
@@ -7653,7 +7653,7 @@
     {
      "code": "EE",
      "name": "Estland",
-     "value": -0.6751849459304626,
+     "value": -0.6752,
      "rank": 26,
      "rankMid": 26,
      "richtung": "sinkend",
@@ -7667,7 +7667,7 @@
     {
      "code": "LV",
      "name": "Lettland",
-     "value": -0.831414113454787,
+     "value": -0.8314,
      "rank": 27,
      "rankMid": 27,
      "richtung": "steigend",
@@ -7680,60 +7680,60 @@
     }
    ],
    "schweiz": {
-    "wert": 0.8093996826217253,
+    "wert": 0.8094,
     "periode": "2026",
     "bestand": 9.124
    },
    "verlauf": [
     {
      "t": "2017",
-     "at": 0.8320698959860984,
-     "eu": 0.14753839823855586
+     "at": 0.8321,
+     "eu": 0.1475
     },
     {
      "t": "2018",
-     "at": 0.5631227654819826,
-     "eu": 0.13891007506243724
+     "at": 0.5631,
+     "eu": 0.1389
     },
     {
      "t": "2019",
-     "at": 0.41381653944501107,
-     "eu": 0.18709332017139424
+     "at": 0.4138,
+     "eu": 0.1871
     },
     {
      "t": "2020",
-     "at": 0.47736848492032635,
-     "eu": 0.1935667754586312
+     "at": 0.4774,
+     "eu": 0.1936
     },
     {
      "t": "2021",
-     "at": 0.3550137376834961,
-     "eu": -0.2587106746836043
+     "at": 0.355,
+     "eu": -0.2587
     },
     {
      "t": "2022",
-     "at": 0.5179305971880321,
-     "eu": 0.09194205386646725
+     "at": 0.5179,
+     "eu": 0.0919
     },
     {
      "t": "2023",
-     "at": 1.4015368648087057,
-     "eu": 0.468524671761239
+     "at": 1.4015,
+     "eu": 0.4685
     },
     {
      "t": "2024",
-     "at": 0.592853945161953,
-     "eu": 0.3985249690674486
+     "at": 0.5929,
+     "eu": 0.3985
     },
     {
      "t": "2025",
-     "at": 0.4199590555479693,
-     "eu": 0.27331690861081004
+     "at": 0.42,
+     "eu": 0.2733
     },
     {
      "t": "2026",
-     "at": 0.20378999594767855,
-     "eu": 0.15638824495298742
+     "at": 0.2038,
+     "eu": 0.1564
     }
    ],
    "bestandVerlauf": [
@@ -8841,10 +8841,10 @@
    "alter": 6,
    "warnung": null,
    "oesterreich": {
-    "wert": 6.205727432342445,
+    "wert": 6.2057,
     "rang": 9,
     "rangMid": 9,
-    "wertVorher": 2.803172488950789,
+    "wertVorher": 2.8032,
     "rangVorher": 7,
     "schnitt": 6.2,
     "schnittVorher": 2.8,
@@ -8852,12 +8852,12 @@
     "richtung": "steigend",
     "urteil": "höher"
    },
-   "eu": 6.3805616913853,
+   "eu": 6.3806,
    "euMittelwert": false,
    "beste": {
     "code": "FI",
     "name": "Finnland",
-    "value": -1.7038007863695914,
+    "value": -1.7038,
     "rank": 1,
     "rankMid": 1,
     "richtung": "steigend",
@@ -8869,7 +8869,7 @@
    "schlechteste": {
     "code": "PT",
     "name": "Portugal",
-    "value": 22.011738514470757,
+    "value": 22.0117,
     "rank": 26,
     "rankMid": 26,
     "richtung": "steigend",
@@ -8913,7 +8913,7 @@
     {
      "code": "FI",
      "name": "Finnland",
-     "value": -1.7038007863695914,
+     "value": -1.7038,
      "rank": 1,
      "rankMid": 1,
      "richtung": "steigend",
@@ -8925,7 +8925,7 @@
     {
      "code": "FR",
      "name": "Frankreich",
-     "value": -0.7902639481586871,
+     "value": -0.7903,
      "rank": 2,
      "rankMid": 2,
      "richtung": "sinkend",
@@ -8937,7 +8937,7 @@
     {
      "code": "DE",
      "name": "Deutschland",
-     "value": 1.4540647719762045,
+     "value": 1.4541,
      "rank": 3,
      "rankMid": 3,
      "richtung": "steigend",
@@ -8949,7 +8949,7 @@
     {
      "code": "BE",
      "name": "Belgien",
-     "value": 2.033827229521945,
+     "value": 2.0338,
      "rank": 4,
      "rankMid": 4,
      "richtung": "stabil",
@@ -8961,7 +8961,7 @@
     {
      "code": "LU",
      "name": "Luxemburg",
-     "value": 2.4315173899661646,
+     "value": 2.4315,
      "rank": 5,
      "rankMid": 5,
      "richtung": "steigend",
@@ -8973,7 +8973,7 @@
     {
      "code": "SE",
      "name": "Schweden",
-     "value": 4.554321728691479,
+     "value": 4.5543,
      "rank": 6,
      "rankMid": 6,
      "richtung": "steigend",
@@ -8985,7 +8985,7 @@
     {
      "code": "NL",
      "name": "Niederlande",
-     "value": 5.873400865553813,
+     "value": 5.8734,
      "rank": 7,
      "rankMid": 7.5,
      "richtung": "steigend",
@@ -8997,7 +8997,7 @@
     {
      "code": "CY",
      "name": "Zypern",
-     "value": 5.910149750415972,
+     "value": 5.9101,
      "rank": 7,
      "rankMid": 7.5,
      "richtung": "steigend",
@@ -9009,7 +9009,7 @@
     {
      "code": "AT",
      "name": "Österreich",
-     "value": 6.205727432342445,
+     "value": 6.2057,
      "rank": 9,
      "rankMid": 9,
      "richtung": "steigend",
@@ -9021,7 +9021,7 @@
     {
      "code": "IT",
      "name": "Italien",
-     "value": 6.796116504854366,
+     "value": 6.7961,
      "rank": 10,
      "rankMid": 10,
      "richtung": "steigend",
@@ -9033,7 +9033,7 @@
     {
      "code": "IE",
      "name": "Irland",
-     "value": 7.355470989939006,
+     "value": 7.3555,
      "rank": 11,
      "rankMid": 11,
      "richtung": "steigend",
@@ -9045,7 +9045,7 @@
     {
      "code": "PL",
      "name": "Polen",
-     "value": 7.514071294559099,
+     "value": 7.5141,
      "rank": 12,
      "rankMid": 12,
      "richtung": "steigend",
@@ -9057,7 +9057,7 @@
     {
      "code": "MT",
      "name": "Malta",
-     "value": 8.49758054998231,
+     "value": 8.4976,
      "rank": 13,
      "rankMid": 13,
      "richtung": "steigend",
@@ -9069,7 +9069,7 @@
     {
      "code": "EE",
      "name": "Estland",
-     "value": 9.64335340435387,
+     "value": 9.6434,
      "rank": 14,
      "rankMid": 14,
      "richtung": "steigend",
@@ -9081,7 +9081,7 @@
     {
      "code": "DK",
      "name": "Dänemark",
-     "value": 11.278397634090599,
+     "value": 11.2784,
      "rank": 15,
      "rankMid": 15,
      "richtung": "steigend",
@@ -9093,7 +9093,7 @@
     {
      "code": "CZ",
      "name": "Tschechien",
-     "value": 12.011884550084883,
+     "value": 12.0119,
      "rank": 16,
      "rankMid": 16,
      "richtung": "steigend",
@@ -9105,7 +9105,7 @@
     {
      "code": "RO",
      "name": "Rumänien",
-     "value": 12.544049459041728,
+     "value": 12.544,
      "rank": 17,
      "rankMid": 17,
      "richtung": "steigend",
@@ -9117,7 +9117,7 @@
     {
      "code": "SI",
      "name": "Slowenien",
-     "value": 12.551054730671263,
+     "value": 12.5511,
      "rank": 18,
      "rankMid": 18.5,
      "richtung": "steigend",
@@ -9129,7 +9129,7 @@
     {
      "code": "HU",
      "name": "Ungarn",
-     "value": 12.574763789765676,
+     "value": 12.5748,
      "rank": 18,
      "rankMid": 18.5,
      "richtung": "sinkend",
@@ -9141,7 +9141,7 @@
     {
      "code": "LV",
      "name": "Lettland",
-     "value": 14.658220388921638,
+     "value": 14.6582,
      "rank": 20,
      "rankMid": 20,
      "richtung": "steigend",
@@ -9153,7 +9153,7 @@
     {
      "code": "SK",
      "name": "Slowakei",
-     "value": 16.089414182939365,
+     "value": 16.0894,
      "rank": 21,
      "rankMid": 21,
      "richtung": "steigend",
@@ -9165,7 +9165,7 @@
     {
      "code": "ES",
      "name": "Spanien",
-     "value": 16.62790697674419,
+     "value": 16.6279,
      "rank": 22,
      "rankMid": 22,
      "richtung": "steigend",
@@ -9177,7 +9177,7 @@
     {
      "code": "HR",
      "name": "Kroatien",
-     "value": 17.35030426905746,
+     "value": 17.3503,
      "rank": 23,
      "rankMid": 23,
      "richtung": "steigend",
@@ -9189,7 +9189,7 @@
     {
      "code": "LT",
      "name": "Litauen",
-     "value": 17.49364124510475,
+     "value": 17.4936,
      "rank": 24,
      "rankMid": 24,
      "richtung": "steigend",
@@ -9201,7 +9201,7 @@
     {
      "code": "BG",
      "name": "Bulgarien",
-     "value": 19.890549358029897,
+     "value": 19.8905,
      "rank": 25,
      "rankMid": 25,
      "richtung": "steigend",
@@ -9213,7 +9213,7 @@
     {
      "code": "PT",
      "name": "Portugal",
-     "value": 22.011738514470757,
+     "value": 22.0117,
      "rank": 26,
      "rankMid": 26,
      "richtung": "steigend",
@@ -9232,28 +9232,28 @@
     },
     {
      "t": "2025-Q2",
-     "at": 1.0776775443482434,
-     "eu": 1.5777847901546238
+     "at": 1.0777,
+     "eu": 1.5778
     },
     {
      "t": "2025-Q3",
-     "at": 1.6346794212024118,
-     "eu": 3.2123698327548134
+     "at": 1.6347,
+     "eu": 3.2124
     },
     {
      "t": "2025-Q4",
-     "at": 1.8586910455894001,
-     "eu": 3.8939728621016245
+     "at": 1.8587,
+     "eu": 3.894
     },
     {
      "t": "2026-Q1",
-     "at": 2.803172488950789,
-     "eu": 5.086778163458505
+     "at": 2.8032,
+     "eu": 5.0868
     },
     {
      "t": "2026-Q2",
-     "at": 6.205727432342445,
-     "eu": 6.3805616913853
+     "at": 6.2057,
+     "eu": 6.3806
     }
    ],
    "geaendert": "2026-12-01",
@@ -10975,10 +10975,10 @@
    "alter": 3,
    "warnung": null,
    "oesterreich": {
-    "wert": 0.048142115800659746,
+    "wert": 0.0481,
     "rang": 25,
     "rangMid": 25.5,
-    "wertVorher": 0.4821433877008997,
+    "wertVorher": 0.4821,
     "rangVorher": 21,
     "schnitt": 0,
     "schnittVorher": 0.5,
@@ -10986,12 +10986,12 @@
     "richtung": "sinkend",
     "urteil": "schlechter"
    },
-   "eu": 1.17607254538956,
+   "eu": 1.1761,
    "euMittelwert": false,
    "beste": {
     "code": "IE",
     "name": "Irland",
-    "value": 4.595113391867786,
+    "value": 4.5951,
     "rank": 1,
     "rankMid": 1,
     "richtung": "steigend",
@@ -11004,7 +11004,7 @@
    "schlechteste": {
     "code": "FR",
     "name": "Frankreich",
-    "value": -0.4901412399091002,
+    "value": -0.4901,
     "rank": 27,
     "rankMid": 27,
     "richtung": "sinkend",
@@ -11128,7 +11128,7 @@
    ],
    "seitStart": {
     "t": "2025-Q1",
-    "wert": -0.3227162639483571,
+    "wert": -0.3227,
     "rang": 24,
     "rangMid": 24,
     "n": 27,
@@ -11145,7 +11145,7 @@
     {
      "code": "IE",
      "name": "Irland",
-     "value": 4.595113391867786,
+     "value": 4.5951,
      "rank": 1,
      "rankMid": 1,
      "richtung": "steigend",
@@ -11158,7 +11158,7 @@
     {
      "code": "MT",
      "name": "Malta",
-     "value": 3.37590757105326,
+     "value": 3.3759,
      "rank": 2,
      "rankMid": 2,
      "richtung": "steigend",
@@ -11171,7 +11171,7 @@
     {
      "code": "PL",
      "name": "Polen",
-     "value": 3.0224923585005095,
+     "value": 3.0225,
      "rank": 3,
      "rankMid": 3,
      "richtung": "stabil",
@@ -11184,7 +11184,7 @@
     {
      "code": "EE",
      "name": "Estland",
-     "value": 2.6609176286441008,
+     "value": 2.6609,
      "rank": 4,
      "rankMid": 4.5,
      "richtung": "steigend",
@@ -11197,7 +11197,7 @@
     {
      "code": "CY",
      "name": "Zypern",
-     "value": 2.6970533870809166,
+     "value": 2.6971,
      "rank": 4,
      "rankMid": 4.5,
      "richtung": "steigend",
@@ -11210,7 +11210,7 @@
     {
      "code": "BG",
      "name": "Bulgarien",
-     "value": 2.623499641095069,
+     "value": 2.6235,
      "rank": 6,
      "rankMid": 6,
      "richtung": "steigend",
@@ -11223,7 +11223,7 @@
     {
      "code": "SE",
      "name": "Schweden",
-     "value": 2.5149566453843364,
+     "value": 2.515,
      "rank": 7,
      "rankMid": 7.5,
      "richtung": "sinkend",
@@ -11236,7 +11236,7 @@
     {
      "code": "SI",
      "name": "Slowenien",
-     "value": 2.529015667858033,
+     "value": 2.529,
      "rank": 7,
      "rankMid": 7.5,
      "richtung": "sinkend",
@@ -11249,7 +11249,7 @@
     {
      "code": "LT",
      "name": "Litauen",
-     "value": 2.4201041998936734,
+     "value": 2.4201,
      "rank": 9,
      "rankMid": 9,
      "richtung": "sinkend",
@@ -11262,7 +11262,7 @@
     {
      "code": "DK",
      "name": "Dänemark",
-     "value": 2.33458791382839,
+     "value": 2.3346,
      "rank": 10,
      "rankMid": 10,
      "richtung": "sinkend",
@@ -11275,7 +11275,7 @@
     {
      "code": "ES",
      "name": "Spanien",
-     "value": 2.2225358017313277,
+     "value": 2.2225,
      "rank": 11,
      "rankMid": 11,
      "richtung": "steigend",
@@ -11288,7 +11288,7 @@
     {
      "code": "PT",
      "name": "Portugal",
-     "value": 2.1278268450962066,
+     "value": 2.1278,
      "rank": 12,
      "rankMid": 12,
      "richtung": "sinkend",
@@ -11301,7 +11301,7 @@
     {
      "code": "HR",
      "name": "Kroatien",
-     "value": 2.000781574269134,
+     "value": 2.0008,
      "rank": 13,
      "rankMid": 13.5,
      "richtung": "steigend",
@@ -11314,7 +11314,7 @@
     {
      "code": "LV",
      "name": "Lettland",
-     "value": 2.0211163724819725,
+     "value": 2.0211,
      "rank": 13,
      "rankMid": 13.5,
      "richtung": "sinkend",
@@ -11327,7 +11327,7 @@
     {
      "code": "CZ",
      "name": "Tschechien",
-     "value": 1.5581553962119072,
+     "value": 1.5582,
      "rank": 15,
      "rankMid": 15,
      "richtung": "steigend",
@@ -11353,7 +11353,7 @@
     {
      "code": "NL",
      "name": "Niederlande",
-     "value": 1.5251476265266566,
+     "value": 1.5251,
      "rank": 16,
      "rankMid": 16.5,
      "richtung": "steigend",
@@ -11366,7 +11366,7 @@
     {
      "code": "HU",
      "name": "Ungarn",
-     "value": 1.3795835615050789,
+     "value": 1.3796,
      "rank": 18,
      "rankMid": 18,
      "richtung": "steigend",
@@ -11379,7 +11379,7 @@
     {
      "code": "EL",
      "name": "Griechenland",
-     "value": 0.9323691264219534,
+     "value": 0.9324,
      "rank": 19,
      "rankMid": 19.5,
      "richtung": "sinkend",
@@ -11392,7 +11392,7 @@
     {
      "code": "RO",
      "name": "Rumänien",
-     "value": 0.8753012285569575,
+     "value": 0.8753,
      "rank": 19,
      "rankMid": 19.5,
      "richtung": "steigend",
@@ -11418,7 +11418,7 @@
     {
      "code": "IT",
      "name": "Italien",
-     "value": 0.8096325471043394,
+     "value": 0.8096,
      "rank": 21,
      "rankMid": 21.5,
      "richtung": "sinkend",
@@ -11431,7 +11431,7 @@
     {
      "code": "DE",
      "name": "Deutschland",
-     "value": 0.7146539338068714,
+     "value": 0.7147,
      "rank": 23,
      "rankMid": 23,
      "richtung": "steigend",
@@ -11444,7 +11444,7 @@
     {
      "code": "SK",
      "name": "Slowakei",
-     "value": 0.2876036094892001,
+     "value": 0.2876,
      "rank": 24,
      "rankMid": 24,
      "richtung": "sinkend",
@@ -11457,7 +11457,7 @@
     {
      "code": "LU",
      "name": "Luxemburg",
-     "value": -0.02581722270546316,
+     "value": -0.0258,
      "rank": 25,
      "rankMid": 25.5,
      "richtung": "sinkend",
@@ -11470,7 +11470,7 @@
     {
      "code": "AT",
      "name": "Österreich",
-     "value": 0.048142115800659746,
+     "value": 0.0481,
      "rank": 25,
      "rankMid": 25.5,
      "richtung": "sinkend",
@@ -11483,7 +11483,7 @@
     {
      "code": "FR",
      "name": "Frankreich",
-     "value": -0.4901412399091002,
+     "value": -0.4901,
      "rank": 27,
      "rankMid": 27,
      "richtung": "sinkend",
@@ -11495,109 +11495,109 @@
     }
    ],
    "schweiz": {
-    "wert": 2.348864485812758,
+    "wert": 2.3489,
     "periode": "2026-Q3"
    },
    "verlauf": [
     {
      "t": "2021-Q4",
-     "at": 5.741320983291156,
-     "eu": 5.171329330385982
+     "at": 5.7413,
+     "eu": 5.1713
     },
     {
      "t": "2022-Q1",
-     "at": 8.758236524656033,
-     "eu": 5.062971107481387
+     "at": 8.7582,
+     "eu": 5.063
     },
     {
      "t": "2022-Q2",
-     "at": 7.441251938783744,
-     "eu": 4.088149336863196
+     "at": 7.4413,
+     "eu": 4.0881
     },
     {
      "t": "2022-Q3",
-     "at": 3.681681401577081,
-     "eu": 2.9365040112068685
+     "at": 3.6817,
+     "eu": 2.9365
     },
     {
      "t": "2022-Q4",
-     "at": 2.997594646539557,
-     "eu": 1.8788440353476972
+     "at": 2.9976,
+     "eu": 1.8788
     },
     {
      "t": "2023-Q1",
-     "at": 2.2392424862318436,
-     "eu": 1.0165631070551764
+     "at": 2.2392,
+     "eu": 1.0166
     },
     {
      "t": "2023-Q2",
-     "at": -1.2409696548021545,
-     "eu": 0.17022394000733163
+     "at": -1.241,
+     "eu": 0.1702
     },
     {
      "t": "2023-Q3",
-     "at": -1.9472400372563368,
-     "eu": -0.1363527652016821
+     "at": -1.9472,
+     "eu": -0.1364
     },
     {
      "t": "2023-Q4",
-     "at": -1.5727487718187254,
-     "eu": -0.088471531240702
+     "at": -1.5727,
+     "eu": -0.0885
     },
     {
      "t": "2024-Q1",
-     "at": -2.2621359663321465,
-     "eu": 0.5290137382408305
+     "at": -2.2621,
+     "eu": 0.529
     },
     {
      "t": "2024-Q2",
-     "at": -1.3608866492744487,
-     "eu": 0.6018159343405202
+     "at": -1.3609,
+     "eu": 0.6018
     },
     {
      "t": "2024-Q3",
-     "at": -0.9395817129236299,
-     "eu": 0.7576039088689958
+     "at": -0.9396,
+     "eu": 0.7576
     },
     {
      "t": "2024-Q4",
-     "at": -0.7413158050993385,
-     "eu": 1.2434504550527201
+     "at": -0.7413,
+     "eu": 1.2435
     },
     {
      "t": "2025-Q1",
-     "at": -0.3227162639483571,
-     "eu": 1.3588112689943528
+     "at": -0.3227,
+     "eu": 1.3588
     },
     {
      "t": "2025-Q2",
-     "at": -0.020416497004246414,
-     "eu": 1.1561249289966107
+     "at": -0.0204,
+     "eu": 1.1561
     },
     {
      "t": "2025-Q3",
-     "at": 0.6525837245972854,
-     "eu": 1.0331199898579624
+     "at": 0.6526,
+     "eu": 1.0331
     },
     {
      "t": "2025-Q4",
-     "at": 0.9493200865129592,
-     "eu": 0.9093297567180496
+     "at": 0.9493,
+     "eu": 0.9093
     },
     {
      "t": "2026-Q1",
-     "at": 0.8064680540676072,
-     "eu": 0.35613219184726663
+     "at": 0.8065,
+     "eu": 0.3561
     },
     {
      "t": "2026-Q2",
-     "at": 0.4821433877008997,
-     "eu": 1.010297521930367
+     "at": 0.4821,
+     "eu": 1.0103
     },
     {
      "t": "2026-Q3",
-     "at": 0.048142115800659746,
-     "eu": 1.17607254538956
+     "at": 0.0481,
+     "eu": 1.1761
     }
    ],
    "komponenten": {
@@ -14863,7 +14863,7 @@
    "beste": {
     "code": "HU",
     "name": "Ungarn",
-    "value": 3.3000000000000003,
+    "value": 3.3,
     "rank": 1,
     "rankMid": 1,
     "richtung": "stabil",
@@ -14877,7 +14877,7 @@
    "schlechteste": {
     "code": "SE",
     "name": "Schweden",
-    "value": 22.009999999999998,
+    "value": 22.01,
     "rank": 23,
     "rankMid": 23,
     "richtung": "steigend",
@@ -14969,7 +14969,7 @@
     {
      "code": "HU",
      "name": "Ungarn",
-     "value": 3.3000000000000003,
+     "value": 3.3,
      "rank": 1,
      "rankMid": 1,
      "richtung": "stabil",
@@ -14983,7 +14983,7 @@
     {
      "code": "HR",
      "name": "Kroatien",
-     "value": 5.0200000000000005,
+     "value": 5.02,
      "rank": 2,
      "rankMid": 2,
      "richtung": "steigend",
@@ -15025,7 +15025,7 @@
     {
      "code": "SK",
      "name": "Slowakei",
-     "value": 6.260000000000001,
+     "value": 6.26,
      "rank": 4,
      "rankMid": 4.5,
      "richtung": "steigend",
@@ -15067,7 +15067,7 @@
     {
      "code": "ES",
      "name": "Spanien",
-     "value": 7.870000000000001,
+     "value": 7.87,
      "rank": 8,
      "rankMid": 8,
      "richtung": "sinkend",
@@ -15081,7 +15081,7 @@
     {
      "code": "EE",
      "name": "Estland",
-     "value": 7.960000000000001,
+     "value": 7.96,
      "rank": 9,
      "rankMid": 9,
      "richtung": "sinkend",
@@ -15109,7 +15109,7 @@
     {
      "code": "BE",
      "name": "Belgien",
-     "value": 8.459999999999999,
+     "value": 8.46,
      "rank": 11,
      "rankMid": 11,
      "richtung": "sinkend",
@@ -15179,7 +15179,7 @@
     {
      "code": "DE",
      "name": "Deutschland",
-     "value": 11.559999999999999,
+     "value": 11.56,
      "rank": 16,
      "rankMid": 16,
      "richtung": "sinkend",
@@ -15235,7 +15235,7 @@
     {
      "code": "PT",
      "name": "Portugal",
-     "value": 12.559999999999999,
+     "value": 12.56,
      "rank": 20,
      "rankMid": 20,
      "richtung": "stabil",
@@ -15249,7 +15249,7 @@
     {
      "code": "FR",
      "name": "Frankreich",
-     "value": 13.469999999999999,
+     "value": 13.47,
      "rank": 21,
      "rankMid": 21,
      "richtung": "steigend",
@@ -15263,7 +15263,7 @@
     {
      "code": "NL",
      "name": "Niederlande",
-     "value": 16.220000000000002,
+     "value": 16.22,
      "rank": 22,
      "rankMid": 22,
      "richtung": "stabil",
@@ -15277,7 +15277,7 @@
     {
      "code": "SE",
      "name": "Schweden",
-     "value": 22.009999999999998,
+     "value": 22.01,
      "rank": 23,
      "rankMid": 23,
      "richtung": "steigend",
@@ -15293,13 +15293,13 @@
    "verlauf": [
     {
      "t": "2021-S2",
-     "at": 6.950000000000001,
+     "at": 6.95,
      "eu": 7.84
     },
     {
      "t": "2022-S1",
-     "at": 7.670000000000001,
-     "eu": 8.469999999999999
+     "at": 7.67,
+     "eu": 8.47
     },
     {
      "t": "2022-S2",
@@ -15323,7 +15323,7 @@
     },
     {
      "t": "2024-S2",
-     "at": 12.370000000000001,
+     "at": 12.37,
      "eu": 12.44
     },
     {
@@ -15334,7 +15334,7 @@
     {
      "t": "2025-S2",
      "at": 12.21,
-     "eu": 12.280000000000001
+     "eu": 12.28
     },
     {
      "t": "2026-S1",
@@ -17562,10 +17562,10 @@
    "alter": 12,
    "warnung": null,
    "oesterreich": {
-    "wert": 56.00000000000001,
+    "wert": 56,
     "rang": 10,
     "rangMid": 10.5,
-    "wertVorher": 55.00000000000001,
+    "wertVorher": 55,
     "rangVorher": 12,
     "schnitt": 56,
     "schnittVorher": 55,
@@ -17665,7 +17665,7 @@
    ],
    "seitStart": {
     "t": "2024",
-    "wert": 55.00000000000001,
+    "wert": 55,
     "rang": 12,
     "rangMid": 12,
     "n": 27,
@@ -17799,7 +17799,7 @@
     {
      "code": "NL",
      "name": "Niederlande",
-     "value": 56.00000000000001,
+     "value": 56,
      "rank": 10,
      "rankMid": 10.5,
      "richtung": "stabil",
@@ -17812,7 +17812,7 @@
     {
      "code": "AT",
      "name": "Österreich",
-     "value": 56.00000000000001,
+     "value": 56,
      "rank": 10,
      "rankMid": 10.5,
      "richtung": "stabil",
@@ -18054,36 +18054,36 @@
     {
      "t": "2019",
      "at": 60,
-     "eu": 57.99999999999999
+     "eu": 58
     },
     {
      "t": "2020",
      "at": 60,
-     "eu": 56.99999999999999
+     "eu": 57
     },
     {
      "t": "2021",
      "at": 61,
-     "eu": 57.99999999999999
+     "eu": 58
     },
     {
      "t": "2022",
-     "at": 56.99999999999999,
-     "eu": 57.99999999999999
+     "at": 57,
+     "eu": 58
     },
     {
      "t": "2023",
-     "at": 56.00000000000001,
+     "at": 56,
      "eu": 59
     },
     {
      "t": "2024",
-     "at": 55.00000000000001,
+     "at": 55,
      "eu": 60
     },
     {
      "t": "2025",
-     "at": 56.00000000000001,
+     "at": 56,
      "eu": 60
     }
    ],
@@ -23314,10 +23314,10 @@
    "alter": 24,
    "warnung": null,
    "oesterreich": {
-    "wert": 68.4309470208157,
+    "wert": 68.4309,
     "rang": 22,
     "rangMid": 22,
-    "wertVorher": 66.00731228073096,
+    "wertVorher": 66.0073,
     "rangVorher": 22,
     "schnitt": 68,
     "schnittVorher": 66,
@@ -23325,12 +23325,12 @@
     "richtung": "steigend",
     "urteil": "besser"
    },
-   "eu": 75.86171774860276,
+   "eu": 75.8617,
    "euMittelwert": false,
    "beste": {
     "code": "NL",
     "name": "Niederlande",
-    "value": 134.73193214099436,
+    "value": 134.7319,
     "rank": 1,
     "rankMid": 1,
     "richtung": "steigend",
@@ -23341,7 +23341,7 @@
    "schlechteste": {
     "code": "DE",
     "name": "Deutschland",
-    "value": 38.80592926006931,
+    "value": 38.8059,
     "rank": 27,
     "rankMid": 27,
     "richtung": "stabil",
@@ -23379,7 +23379,7 @@
     {
      "code": "NL",
      "name": "Niederlande",
-     "value": 134.73193214099436,
+     "value": 134.7319,
      "rank": 1,
      "rankMid": 1,
      "richtung": "steigend",
@@ -23390,7 +23390,7 @@
     {
      "code": "PT",
      "name": "Portugal",
-     "value": 130.21998913754112,
+     "value": 130.22,
      "rank": 2,
      "rankMid": 2,
      "richtung": "steigend",
@@ -23401,7 +23401,7 @@
     {
      "code": "LT",
      "name": "Litauen",
-     "value": 128.54752901209648,
+     "value": 128.5475,
      "rank": 3,
      "rankMid": 3,
      "richtung": "steigend",
@@ -23412,7 +23412,7 @@
     {
      "code": "SK",
      "name": "Slowakei",
-     "value": 125.78759141574923,
+     "value": 125.7876,
      "rank": 4,
      "rankMid": 4,
      "richtung": "steigend",
@@ -23423,7 +23423,7 @@
     {
      "code": "CZ",
      "name": "Tschechien",
-     "value": 125.34832556138325,
+     "value": 125.3483,
      "rank": 5,
      "rankMid": 5,
      "richtung": "steigend",
@@ -23434,7 +23434,7 @@
     {
      "code": "EE",
      "name": "Estland",
-     "value": 122.7960106125227,
+     "value": 122.796,
      "rank": 6,
      "rankMid": 6,
      "richtung": "stabil",
@@ -23445,7 +23445,7 @@
     {
      "code": "MT",
      "name": "Malta",
-     "value": 104.59051379369144,
+     "value": 104.5905,
      "rank": 7,
      "rankMid": 7,
      "richtung": "steigend",
@@ -23456,7 +23456,7 @@
     {
      "code": "SI",
      "name": "Slowenien",
-     "value": 97.80436213218013,
+     "value": 97.8044,
      "rank": 8,
      "rankMid": 8,
      "richtung": "steigend",
@@ -23467,7 +23467,7 @@
     {
      "code": "CY",
      "name": "Zypern",
-     "value": 96.83419756101064,
+     "value": 96.8342,
      "rank": 9,
      "rankMid": 9,
      "richtung": "stabil",
@@ -23478,7 +23478,7 @@
     {
      "code": "HU",
      "name": "Ungarn",
-     "value": 94.67871218193979,
+     "value": 94.6787,
      "rank": 10,
      "rankMid": 10,
      "richtung": "stabil",
@@ -23489,7 +23489,7 @@
     {
      "code": "EL",
      "name": "Griechenland",
-     "value": 93.00620297762205,
+     "value": 93.0062,
      "rank": 11,
      "rankMid": 11,
      "richtung": "steigend",
@@ -23500,7 +23500,7 @@
     {
      "code": "FI",
      "name": "Finnland",
-     "value": 85.18070837776612,
+     "value": 85.1807,
      "rank": 12,
      "rankMid": 12,
      "richtung": "steigend",
@@ -23511,7 +23511,7 @@
     {
      "code": "SE",
      "name": "Schweden",
-     "value": 82.67758364965393,
+     "value": 82.6776,
      "rank": 13,
      "rankMid": 13,
      "richtung": "stabil",
@@ -23522,7 +23522,7 @@
     {
      "code": "FR",
      "name": "Frankreich",
-     "value": 81.65303186206714,
+     "value": 81.653,
      "rank": 14,
      "rankMid": 14.5,
      "richtung": "steigend",
@@ -23533,7 +23533,7 @@
     {
      "code": "LV",
      "name": "Lettland",
-     "value": 81.67974454018838,
+     "value": 81.6797,
      "rank": 14,
      "rankMid": 14.5,
      "richtung": "steigend",
@@ -23544,7 +23544,7 @@
     {
      "code": "BE",
      "name": "Belgien",
-     "value": 78.59761477687984,
+     "value": 78.5976,
      "rank": 16,
      "rankMid": 16.5,
      "richtung": "stabil",
@@ -23555,7 +23555,7 @@
     {
      "code": "IT",
      "name": "Italien",
-     "value": 78.69909750179227,
+     "value": 78.6991,
      "rank": 16,
      "rankMid": 16.5,
      "richtung": "stabil",
@@ -23566,7 +23566,7 @@
     {
      "code": "PL",
      "name": "Polen",
-     "value": 77.16710030541395,
+     "value": 77.1671,
      "rank": 18,
      "rankMid": 18,
      "richtung": "steigend",
@@ -23577,7 +23577,7 @@
     {
      "code": "IE",
      "name": "Irland",
-     "value": 76.02048191431399,
+     "value": 76.0205,
      "rank": 19,
      "rankMid": 19,
      "richtung": "stabil",
@@ -23588,7 +23588,7 @@
     {
      "code": "LU",
      "name": "Luxemburg",
-     "value": 73.46546294600391,
+     "value": 73.4655,
      "rank": 20,
      "rankMid": 20.5,
      "richtung": "stabil",
@@ -23599,7 +23599,7 @@
     {
      "code": "ES",
      "name": "Spanien",
-     "value": 72.69452655354803,
+     "value": 72.6945,
      "rank": 20,
      "rankMid": 20.5,
      "richtung": "stabil",
@@ -23610,7 +23610,7 @@
     {
      "code": "AT",
      "name": "Österreich",
-     "value": 68.4309470208157,
+     "value": 68.4309,
      "rank": 22,
      "rankMid": 22,
      "richtung": "steigend",
@@ -23621,7 +23621,7 @@
     {
      "code": "HR",
      "name": "Kroatien",
-     "value": 65.17958543069196,
+     "value": 65.1796,
      "rank": 23,
      "rankMid": 23,
      "richtung": "steigend",
@@ -23632,7 +23632,7 @@
     {
      "code": "BG",
      "name": "Bulgarien",
-     "value": 64.44028421679005,
+     "value": 64.4403,
      "rank": 24,
      "rankMid": 24,
      "richtung": "stabil",
@@ -23643,7 +23643,7 @@
     {
      "code": "DK",
      "name": "Dänemark",
-     "value": 63.461018519014246,
+     "value": 63.461,
      "rank": 25,
      "rankMid": 25,
      "richtung": "stabil",
@@ -23654,7 +23654,7 @@
     {
      "code": "RO",
      "name": "Rumänien",
-     "value": 54.08466613390329,
+     "value": 54.0847,
      "rank": 26,
      "rankMid": 26,
      "richtung": "stabil",
@@ -23665,7 +23665,7 @@
     {
      "code": "DE",
      "name": "Deutschland",
-     "value": 38.80592926006931,
+     "value": 38.8059,
      "rank": 27,
      "rankMid": 27,
      "richtung": "stabil",
@@ -23678,23 +23678,23 @@
    "verlauf": [
     {
      "t": "2021",
-     "at": 65.83612826418464,
-     "eu": 70.66125930382013
+     "at": 65.8361,
+     "eu": 70.6613
     },
     {
      "t": "2022",
-     "at": 64.58268334658467,
-     "eu": 72.86888339836369
+     "at": 64.5827,
+     "eu": 72.8689
     },
     {
      "t": "2023",
-     "at": 66.00731228073096,
-     "eu": 74.16397068426559
+     "at": 66.0073,
+     "eu": 74.164
     },
     {
      "t": "2024",
-     "at": 68.4309470208157,
-     "eu": 75.86171774860276
+     "at": 68.4309,
+     "eu": 75.8617
     }
    ],
    "geaendert": "2026-12-01",
@@ -26801,10 +26801,10 @@
    "alter": 12,
    "warnung": null,
    "oesterreich": {
-    "wert": 1626.8790219174646,
+    "wert": 1626.879,
     "rang": 2,
     "rangMid": 2,
-    "wertVorher": 1617.131086114573,
+    "wertVorher": 1617.1311,
     "rangVorher": 1,
     "schnitt": 1627,
     "schnittVorher": 1617,
@@ -26817,7 +26817,7 @@
    "beste": {
     "code": "HU",
     "name": "Ungarn",
-    "value": 1696.979124896928,
+    "value": 1696.9791,
     "rank": 1,
     "rankMid": 1,
     "richtung": "steigend",
@@ -26831,7 +26831,7 @@
    "schlechteste": {
     "code": "EL",
     "name": "Griechenland",
-    "value": 69.24178604847445,
+    "value": 69.2418,
     "rank": 24,
     "rankMid": 24,
     "richtung": "stabil",
@@ -26906,7 +26906,7 @@
    ],
    "seitStart": {
     "t": "2024",
-    "wert": 1617.131086114573,
+    "wert": 1617.1311,
     "rang": 1,
     "rangMid": 1,
     "n": 23,
@@ -26923,7 +26923,7 @@
     {
      "code": "HU",
      "name": "Ungarn",
-     "value": 1696.979124896928,
+     "value": 1696.9791,
      "rank": 1,
      "rankMid": 1,
      "richtung": "steigend",
@@ -26937,7 +26937,7 @@
     {
      "code": "AT",
      "name": "Österreich",
-     "value": 1626.8790219174646,
+     "value": 1626.879,
      "rank": 2,
      "rankMid": 2,
      "richtung": "stabil",
@@ -26951,7 +26951,7 @@
     {
      "code": "FR",
      "name": "Frankreich",
-     "value": 1603.2185534959224,
+     "value": 1603.2186,
      "rank": 3,
      "rankMid": 3,
      "richtung": "stabil",
@@ -26965,7 +26965,7 @@
     {
      "code": "DE",
      "name": "Deutschland",
-     "value": 1338.1363877829313,
+     "value": 1338.1364,
      "rank": 4,
      "rankMid": 4,
      "richtung": "stabil",
@@ -26979,7 +26979,7 @@
     {
      "code": "SE",
      "name": "Schweden",
-     "value": 1311.4559170754449,
+     "value": 1311.4559,
      "rank": 5,
      "rankMid": 5,
      "richtung": "stabil",
@@ -26993,7 +26993,7 @@
     {
      "code": "DK",
      "name": "Dänemark",
-     "value": 1123.6162604180379,
+     "value": 1123.6163,
      "rank": 6,
      "rankMid": 6,
      "richtung": "stabil",
@@ -27007,7 +27007,7 @@
     {
      "code": "NL",
      "name": "Niederlande",
-     "value": 980.2003834994608,
+     "value": 980.2004,
      "rank": 7,
      "rankMid": 7,
      "richtung": "stabil",
@@ -27021,7 +27021,7 @@
     {
      "code": "CZ",
      "name": "Tschechien",
-     "value": 968.507248913419,
+     "value": 968.5072,
      "rank": 8,
      "rankMid": 8,
      "richtung": "stabil",
@@ -27035,7 +27035,7 @@
     {
      "code": "FI",
      "name": "Finnland",
-     "value": 961.65668572854,
+     "value": 961.6567,
      "rank": 9,
      "rankMid": 9,
      "richtung": "stabil",
@@ -27049,7 +27049,7 @@
     {
      "code": "IT",
      "name": "Italien",
-     "value": 942.7050262977141,
+     "value": 942.705,
      "rank": 10,
      "rankMid": 10,
      "richtung": "stabil",
@@ -27063,7 +27063,7 @@
     {
      "code": "PL",
      "name": "Polen",
-     "value": 841.6556524719258,
+     "value": 841.6557,
      "rank": 11,
      "rankMid": 11,
      "urteil": null,
@@ -27074,7 +27074,7 @@
     {
      "code": "LU",
      "name": "Luxemburg",
-     "value": 796.8348031803469,
+     "value": 796.8348,
      "rank": 12,
      "rankMid": 12,
      "richtung": "stabil",
@@ -27088,7 +27088,7 @@
     {
      "code": "ES",
      "name": "Spanien",
-     "value": 775.4177853538058,
+     "value": 775.4178,
      "rank": 13,
      "rankMid": 13,
      "richtung": "stabil",
@@ -27102,7 +27102,7 @@
     {
      "code": "SK",
      "name": "Slowakei",
-     "value": 664.7053641298095,
+     "value": 664.7054,
      "rank": 14,
      "rankMid": 14,
      "richtung": "stabil",
@@ -27116,7 +27116,7 @@
     {
      "code": "PT",
      "name": "Portugal",
-     "value": 600.4053963889929,
+     "value": 600.4054,
      "rank": 15,
      "rankMid": 15,
      "richtung": "steigend",
@@ -27130,7 +27130,7 @@
     {
      "code": "IE",
      "name": "Irland",
-     "value": 513.5677213555412,
+     "value": 513.5677,
      "rank": 16,
      "rankMid": 16,
      "richtung": "stabil",
@@ -27144,7 +27144,7 @@
     {
      "code": "SI",
      "name": "Slowenien",
-     "value": 430.38398408985745,
+     "value": 430.384,
      "rank": 17,
      "rankMid": 17,
      "richtung": "stabil",
@@ -27158,7 +27158,7 @@
     {
      "code": "LV",
      "name": "Lettland",
-     "value": 402.627114939247,
+     "value": 402.6271,
      "rank": 18,
      "rankMid": 18,
      "richtung": "stabil",
@@ -27172,7 +27172,7 @@
     {
      "code": "HR",
      "name": "Kroatien",
-     "value": 317.1468857156423,
+     "value": 317.1469,
      "rank": 19,
      "rankMid": 19,
      "richtung": "stabil",
@@ -27186,7 +27186,7 @@
     {
      "code": "RO",
      "name": "Rumänien",
-     "value": 279.85157416116607,
+     "value": 279.8516,
      "rank": 20,
      "rankMid": 20,
      "richtung": "stabil",
@@ -27200,7 +27200,7 @@
     {
      "code": "EE",
      "name": "Estland",
-     "value": 251.21395665643746,
+     "value": 251.214,
      "rank": 21,
      "rankMid": 21,
      "richtung": "stabil",
@@ -27214,7 +27214,7 @@
     {
      "code": "BG",
      "name": "Bulgarien",
-     "value": 226.4285683182889,
+     "value": 226.4286,
      "rank": 22,
      "rankMid": 22,
      "richtung": "stabil",
@@ -27228,7 +27228,7 @@
     {
      "code": "LT",
      "name": "Litauen",
-     "value": 164.40946887780672,
+     "value": 164.4095,
      "rank": 23,
      "rankMid": 23,
      "richtung": "stabil",
@@ -27242,7 +27242,7 @@
     {
      "code": "EL",
      "name": "Griechenland",
-     "value": 69.24178604847445,
+     "value": 69.2418,
      "rank": 24,
      "rankMid": 24,
      "richtung": "stabil",
@@ -27255,58 +27255,58 @@
     }
    ],
    "schweiz": {
-    "wert": 2588.345359349421,
+    "wert": 2588.3454,
     "periode": "2025"
    },
    "verlauf": [
     {
      "t": "2016",
-     "at": 1430.4080228297562,
+     "at": 1430.408,
      "eu": 644.36
     },
     {
      "t": "2017",
-     "at": 1427.8949427603043,
+     "at": 1427.8949,
      "eu": 660.23
     },
     {
      "t": "2018",
-     "at": 1484.301660501683,
-     "eu": 895.3872631480457
+     "at": 1484.3017,
+     "eu": 895.3873
     },
     {
      "t": "2019",
-     "at": 1492.355786989072,
-     "eu": 923.2007925709779
+     "at": 1492.3558,
+     "eu": 923.2008
     },
     {
      "t": "2020",
-     "at": 827.0844996626616,
-     "eu": 496.9021732526226
+     "at": 827.0845,
+     "eu": 496.9022
     },
     {
      "t": "2021",
-     "at": 943.1879708751773,
-     "eu": 574.6117888014852
+     "at": 943.188,
+     "eu": 574.6118
     },
     {
      "t": "2022",
-     "at": 1421.7221672863222,
-     "eu": 864.6882959348936
+     "at": 1421.7222,
+     "eu": 864.6883
     },
     {
      "t": "2023",
-     "at": 1580.746583271288,
-     "eu": 956.393716356473
+     "at": 1580.7466,
+     "eu": 956.3937
     },
     {
      "t": "2024",
-     "at": 1617.131086114573,
+     "at": 1617.1311,
      "eu": 765.98
     },
     {
      "t": "2025",
-     "at": 1626.8790219174646,
+     "at": 1626.879,
      "eu": 786.97
     }
    ],
@@ -27829,10 +27829,10 @@
    "alter": 24,
    "warnung": null,
    "oesterreich": {
-    "wert": 19.056476685179813,
+    "wert": 19.0565,
     "rang": 8,
     "rangMid": 8,
-    "wertVorher": 19.152932276698877,
+    "wertVorher": 19.1529,
     "rangVorher": 11,
     "schnitt": 19,
     "schnittVorher": 19,
@@ -27845,7 +27845,7 @@
    "beste": {
     "code": "HR",
     "name": "Kroatien",
-    "value": 35.05543593218376,
+    "value": 35.0554,
     "rank": 1,
     "rankMid": 1,
     "richtung": "stabil",
@@ -27926,7 +27926,7 @@
     {
      "code": "HR",
      "name": "Kroatien",
-     "value": 35.05543593218376,
+     "value": 35.0554,
      "rank": 1,
      "rankMid": 1,
      "richtung": "stabil",
@@ -27938,7 +27938,7 @@
     {
      "code": "ES",
      "name": "Spanien",
-     "value": 32.50399251168249,
+     "value": 32.504,
      "rank": 2,
      "rankMid": 2,
      "richtung": "stabil",
@@ -27950,7 +27950,7 @@
     {
      "code": "SI",
      "name": "Slowenien",
-     "value": 28.95661370687224,
+     "value": 28.9566,
      "rank": 3,
      "rankMid": 3,
      "richtung": "stabil",
@@ -27962,7 +27962,7 @@
     {
      "code": "PT",
      "name": "Portugal",
-     "value": 27.558952299463915,
+     "value": 27.559,
      "rank": 4,
      "rankMid": 4,
      "richtung": "stabil",
@@ -27974,7 +27974,7 @@
     {
      "code": "LU",
      "name": "Luxemburg",
-     "value": 24.66721417050215,
+     "value": 24.6672,
      "rank": 5,
      "rankMid": 5,
      "richtung": "stabil",
@@ -27986,7 +27986,7 @@
     {
      "code": "SE",
      "name": "Schweden",
-     "value": 20.984494464322527,
+     "value": 20.9845,
      "rank": 6,
      "rankMid": 6,
      "richtung": "stabil",
@@ -27998,7 +27998,7 @@
     {
      "code": "HU",
      "name": "Ungarn",
-     "value": 19.83881096813293,
+     "value": 19.8388,
      "rank": 7,
      "rankMid": 7,
      "richtung": "stabil",
@@ -28010,7 +28010,7 @@
     {
      "code": "AT",
      "name": "Österreich",
-     "value": 19.056476685179813,
+     "value": 19.0565,
      "rank": 8,
      "rankMid": 8,
      "richtung": "stabil",
@@ -28022,7 +28022,7 @@
     {
      "code": "IE",
      "name": "Irland",
-     "value": 18.439653223325514,
+     "value": 18.4397,
      "rank": 9,
      "rankMid": 9,
      "richtung": "stabil",
@@ -28034,7 +28034,7 @@
     {
      "code": "EE",
      "name": "Estland",
-     "value": 16.97828746645331,
+     "value": 16.9783,
      "rank": 10,
      "rankMid": 11,
      "richtung": "stabil",
@@ -28046,7 +28046,7 @@
     {
      "code": "FI",
      "name": "Finnland",
-     "value": 16.86859453824091,
+     "value": 16.8686,
      "rank": 10,
      "rankMid": 11,
      "richtung": "stabil",
@@ -28058,7 +28058,7 @@
     {
      "code": "FR",
      "name": "Frankreich",
-     "value": 17.085660988015114,
+     "value": 17.0857,
      "rank": 10,
      "rankMid": 11,
      "richtung": "stabil",
@@ -28070,7 +28070,7 @@
     {
      "code": "LT",
      "name": "Litauen",
-     "value": 15.995690165558855,
+     "value": 15.9957,
      "rank": 13,
      "rankMid": 14,
      "richtung": "stabil",
@@ -28082,7 +28082,7 @@
     {
      "code": "NL",
      "name": "Niederlande",
-     "value": 15.5945332435601,
+     "value": 15.5945,
      "rank": 13,
      "rankMid": 14,
      "richtung": "stabil",
@@ -28094,7 +28094,7 @@
     {
      "code": "SK",
      "name": "Slowakei",
-     "value": 15.968074179801105,
+     "value": 15.9681,
      "rank": 13,
      "rankMid": 14,
      "richtung": "stabil",
@@ -28106,7 +28106,7 @@
     {
      "code": "BE",
      "name": "Belgien",
-     "value": 14.877265513030222,
+     "value": 14.8773,
      "rank": 16,
      "rankMid": 16,
      "richtung": "stabil",
@@ -28118,7 +28118,7 @@
     {
      "code": "CZ",
      "name": "Tschechien",
-     "value": 13.626741719507736,
+     "value": 13.6267,
      "rank": 17,
      "rankMid": 17,
      "richtung": "stabil",
@@ -28130,7 +28130,7 @@
     {
      "code": "BG",
      "name": "Bulgarien",
-     "value": 13.118223447900704,
+     "value": 13.1182,
      "rank": 18,
      "rankMid": 18,
      "richtung": "stabil",
@@ -28142,7 +28142,7 @@
     {
      "code": "RO",
      "name": "Rumänien",
-     "value": 5.96682382976258,
+     "value": 5.9668,
      "rank": 19,
      "rankMid": 19,
      "richtung": "stabil",
@@ -28154,7 +28154,7 @@
     {
      "code": "PL",
      "name": "Polen",
-     "value": 5.165042713013153,
+     "value": 5.165,
      "rank": 20,
      "rankMid": 20,
      "richtung": "stabil",
@@ -28189,58 +28189,58 @@
     }
    ],
    "schweiz": {
-    "wert": 17.198414859075147,
+    "wert": 17.1984,
     "periode": "2024"
    },
    "verlauf": [
     {
      "t": "2015",
-     "at": 19.889620129082363,
-     "eu": 16.145603800676955
+     "at": 19.8896,
+     "eu": 16.1456
     },
     {
      "t": "2016",
-     "at": 19.67569329634593,
-     "eu": 16.337112805543768
+     "at": 19.6757,
+     "eu": 16.3371
     },
     {
      "t": "2017",
-     "at": 19.539495355874568,
-     "eu": 16.437433160688403
+     "at": 19.5395,
+     "eu": 16.4374
     },
     {
      "t": "2018",
-     "at": 19.716032573193367,
-     "eu": 16.509933691630202
+     "at": 19.716,
+     "eu": 16.5099
     },
     {
      "t": "2019",
-     "at": 19.62855521220912,
-     "eu": 16.61764383006056
+     "at": 19.6286,
+     "eu": 16.6176
     },
     {
      "t": "2020",
-     "at": 19.614519185220274,
-     "eu": 16.771834430079565
+     "at": 19.6145,
+     "eu": 16.7718
     },
     {
      "t": "2021",
-     "at": 19.529250160538474,
-     "eu": 16.991616424990802
+     "at": 19.5293,
+     "eu": 16.9916
     },
     {
      "t": "2022",
-     "at": 19.34338444639267,
-     "eu": 17.02231231446764
+     "at": 19.3434,
+     "eu": 17.0223
     },
     {
      "t": "2023",
-     "at": 19.152932276698877,
-     "eu": 17.035194930316038
+     "at": 19.1529,
+     "eu": 17.0352
     },
     {
      "t": "2024",
-     "at": 19.056476685179813,
+     "at": 19.0565,
      "eu": 17.2
     }
    ],
@@ -28282,10 +28282,10 @@
    "alter": 12,
    "warnung": null,
    "oesterreich": {
-    "wert": 20804.836972666846,
+    "wert": 20804.837,
     "rang": 12,
     "rangMid": 12,
-    "wertVorher": 15159.094885999993,
+    "wertVorher": 15159.0949,
     "rangVorher": 12,
     "schnitt": 20805,
     "schnittVorher": 15159,
@@ -28293,12 +28293,12 @@
     "richtung": "steigend",
     "urteil": "besser"
    },
-   "eu": 29565.435758075648,
+   "eu": 29565.4358,
    "euMittelwert": false,
    "beste": {
     "code": "IE",
     "name": "Irland",
-    "value": 185455.47722166436,
+    "value": 185455.4772,
     "rank": 1,
     "rankMid": 1,
     "richtung": "sinkend",
@@ -28311,7 +28311,7 @@
    "schlechteste": {
     "code": "LV",
     "name": "Lettland",
-    "value": 136.54780171532104,
+    "value": 136.5478,
     "rank": 27,
     "rankMid": 27,
     "richtung": "stabil",
@@ -28385,7 +28385,7 @@
    ],
    "seitStart": {
     "t": "2024",
-    "wert": 15159.094885999993,
+    "wert": 15159.0949,
     "rang": 12,
     "rangMid": 12,
     "n": 27,
@@ -28402,7 +28402,7 @@
     {
      "code": "IE",
      "name": "Irland",
-     "value": 185455.47722166436,
+     "value": 185455.4772,
      "rank": 1,
      "rankMid": 1,
      "richtung": "sinkend",
@@ -28415,7 +28415,7 @@
     {
      "code": "LU",
      "name": "Luxemburg",
-     "value": 162631.36120361387,
+     "value": 162631.3612,
      "rank": 2,
      "rankMid": 2,
      "richtung": "steigend",
@@ -28428,7 +28428,7 @@
     {
      "code": "SE",
      "name": "Schweden",
-     "value": 103796.43697707383,
+     "value": 103796.437,
      "rank": 3,
      "rankMid": 3,
      "richtung": "steigend",
@@ -28441,7 +28441,7 @@
     {
      "code": "DK",
      "name": "Dänemark",
-     "value": 86041.08155387209,
+     "value": 86041.0816,
      "rank": 4,
      "rankMid": 4,
      "richtung": "sinkend",
@@ -28454,7 +28454,7 @@
     {
      "code": "NL",
      "name": "Niederlande",
-     "value": 85732.67449242051,
+     "value": 85732.6745,
      "rank": 5,
      "rankMid": 5,
      "richtung": "steigend",
@@ -28467,7 +28467,7 @@
     {
      "code": "FI",
      "name": "Finnland",
-     "value": 56632.685059561416,
+     "value": 56632.6851,
      "rank": 6,
      "rankMid": 6,
      "richtung": "steigend",
@@ -28480,7 +28480,7 @@
     {
      "code": "FR",
      "name": "Frankreich",
-     "value": 41787.947106165004,
+     "value": 41787.9471,
      "rank": 7,
      "rankMid": 7,
      "richtung": "steigend",
@@ -28493,7 +28493,7 @@
     {
      "code": "BE",
      "name": "Belgien",
-     "value": 31704.9630509987,
+     "value": 31704.9631,
      "rank": 8,
      "rankMid": 8,
      "richtung": "steigend",
@@ -28506,7 +28506,7 @@
     {
      "code": "DE",
      "name": "Deutschland",
-     "value": 30663.669983795553,
+     "value": 30663.67,
      "rank": 9,
      "rankMid": 9,
      "richtung": "steigend",
@@ -28519,7 +28519,7 @@
     {
      "code": "MT",
      "name": "Malta",
-     "value": 30633.701045329737,
+     "value": 30633.701,
      "rank": 10,
      "rankMid": 10,
      "richtung": "steigend",
@@ -28532,7 +28532,7 @@
     {
      "code": "ES",
      "name": "Spanien",
-     "value": 22404.49692881963,
+     "value": 22404.4969,
      "rank": 11,
      "rankMid": 11,
      "richtung": "steigend",
@@ -28545,7 +28545,7 @@
     {
      "code": "AT",
      "name": "Österreich",
-     "value": 20804.836972666846,
+     "value": 20804.837,
      "rank": 12,
      "rankMid": 12,
      "richtung": "steigend",
@@ -28558,7 +28558,7 @@
     {
      "code": "IT",
      "name": "Italien",
-     "value": 16077.170363454981,
+     "value": 16077.1704,
      "rank": 13,
      "rankMid": 13,
      "richtung": "steigend",
@@ -28571,7 +28571,7 @@
     {
      "code": "CY",
      "name": "Zypern",
-     "value": 15499.576163731133,
+     "value": 15499.5762,
      "rank": 14,
      "rankMid": 14,
      "richtung": "steigend",
@@ -28584,7 +28584,7 @@
     {
      "code": "EL",
      "name": "Griechenland",
-     "value": 10289.194394964212,
+     "value": 10289.1944,
      "rank": 15,
      "rankMid": 15,
      "richtung": "steigend",
@@ -28597,7 +28597,7 @@
     {
      "code": "HR",
      "name": "Kroatien",
-     "value": 8375.92924811673,
+     "value": 8375.9292,
      "rank": 16,
      "rankMid": 16,
      "richtung": "stabil",
@@ -28610,7 +28610,7 @@
     {
      "code": "SI",
      "name": "Slowenien",
-     "value": 8272.936583060593,
+     "value": 8272.9366,
      "rank": 17,
      "rankMid": 17,
      "richtung": "steigend",
@@ -28623,7 +28623,7 @@
     {
      "code": "PL",
      "name": "Polen",
-     "value": 6359.268798436255,
+     "value": 6359.2688,
      "rank": 18,
      "rankMid": 18,
      "richtung": "steigend",
@@ -28636,7 +28636,7 @@
     {
      "code": "PT",
      "name": "Portugal",
-     "value": 6347.568616788889,
+     "value": 6347.5686,
      "rank": 19,
      "rankMid": 19,
      "richtung": "steigend",
@@ -28649,7 +28649,7 @@
     {
      "code": "HU",
      "name": "Ungarn",
-     "value": 5320.757433940528,
+     "value": 5320.7574,
      "rank": 20,
      "rankMid": 20,
      "richtung": "steigend",
@@ -28662,7 +28662,7 @@
     {
      "code": "CZ",
      "name": "Tschechien",
-     "value": 4288.565493137793,
+     "value": 4288.5655,
      "rank": 21,
      "rankMid": 21,
      "richtung": "steigend",
@@ -28675,7 +28675,7 @@
     {
      "code": "EE",
      "name": "Estland",
-     "value": 3487.4063440679083,
+     "value": 3487.4063,
      "rank": 22,
      "rankMid": 22,
      "richtung": "stabil",
@@ -28688,7 +28688,7 @@
     {
      "code": "RO",
      "name": "Rumänien",
-     "value": 3069.9386841997607,
+     "value": 3069.9387,
      "rank": 23,
      "rankMid": 23,
      "richtung": "stabil",
@@ -28701,7 +28701,7 @@
     {
      "code": "LT",
      "name": "Litauen",
-     "value": 1941.1393333905594,
+     "value": 1941.1393,
      "rank": 24,
      "rankMid": 24,
      "richtung": "stabil",
@@ -28714,7 +28714,7 @@
     {
      "code": "BG",
      "name": "Bulgarien",
-     "value": 1372.9253637941963,
+     "value": 1372.9254,
      "rank": 25,
      "rankMid": 25,
      "richtung": "stabil",
@@ -28727,7 +28727,7 @@
     {
      "code": "SK",
      "name": "Slowakei",
-     "value": 363.9164905477567,
+     "value": 363.9165,
      "rank": 26,
      "rankMid": 26,
      "richtung": "stabil",
@@ -28740,7 +28740,7 @@
     {
      "code": "LV",
      "name": "Lettland",
-     "value": 136.54780171532104,
+     "value": 136.5478,
      "rank": 27,
      "rankMid": 27,
      "richtung": "stabil",
@@ -28755,53 +28755,53 @@
    "verlauf": [
     {
      "t": "2016",
-     "at": 11354.466027551922,
-     "eu": 18754.84869099498
+     "at": 11354.466,
+     "eu": 18754.8487
     },
     {
      "t": "2017",
-     "at": 15401.282582023254,
-     "eu": 20731.752584314032
+     "at": 15401.2826,
+     "eu": 20731.7526
     },
     {
      "t": "2018",
-     "at": 12763.12787447708,
-     "eu": 18022.408076932377
+     "at": 12763.1279,
+     "eu": 18022.4081
     },
     {
      "t": "2019",
-     "at": 14237.718357823043,
-     "eu": 21988.149353122815
+     "at": 14237.7184,
+     "eu": 21988.1494
     },
     {
      "t": "2020",
-     "at": 13555.707477427042,
-     "eu": 22040.22742464953
+     "at": 13555.7075,
+     "eu": 22040.2274
     },
     {
      "t": "2021",
-     "at": 18031.47168253144,
-     "eu": 27358.386615152092
+     "at": 18031.4717,
+     "eu": 27358.3866
     },
     {
      "t": "2022",
-     "at": 14405.590182806596,
-     "eu": 22500.909218264173
+     "at": 14405.5902,
+     "eu": 22500.9092
     },
     {
      "t": "2023",
-     "at": 15857.138617622602,
-     "eu": 25144.11455700521
+     "at": 15857.1386,
+     "eu": 25144.1146
     },
     {
      "t": "2024",
-     "at": 15159.094885999993,
-     "eu": 26038.97191441087
+     "at": 15159.0949,
+     "eu": 26038.9719
     },
     {
      "t": "2025",
-     "at": 20804.836972666846,
-     "eu": 29565.435758075648
+     "at": 20804.837,
+     "eu": 29565.4358
     }
    ],
    "geaendert": "2026-12-01",
@@ -28841,10 +28841,10 @@
    "alter": 12,
    "warnung": null,
    "oesterreich": {
-    "wert": 18294.91608451994,
+    "wert": 18294.9161,
     "rang": 18,
     "rangMid": 18,
-    "wertVorher": 16135.910922466395,
+    "wertVorher": 16135.9109,
     "rangVorher": 17,
     "schnitt": 18295,
     "schnittVorher": 16136,
@@ -28852,12 +28852,12 @@
     "richtung": "stabil",
     "urteil": "unverändert"
    },
-   "eu": 74733.76586966544,
+   "eu": 74733.7659,
    "euMittelwert": false,
    "beste": {
     "code": "LU",
     "name": "Luxemburg",
-    "value": 9709675.351729,
+    "value": 9709675.3517,
     "rank": 1,
     "rankMid": 1,
     "richtung": "sinkend",
@@ -28870,7 +28870,7 @@
    "schlechteste": {
     "code": "RO",
     "name": "Rumänien",
-    "value": 3408.291788407003,
+    "value": 3408.2918,
     "rank": 27,
     "rankMid": 27,
     "richtung": "stabil",
@@ -28944,7 +28944,7 @@
    ],
    "seitStart": {
     "t": "2024",
-    "wert": 16135.910922466395,
+    "wert": 16135.9109,
     "rang": 17,
     "rangMid": 17,
     "n": 27,
@@ -28961,7 +28961,7 @@
     {
      "code": "LU",
      "name": "Luxemburg",
-     "value": 9709675.351729,
+     "value": 9709675.3517,
      "rank": 1,
      "rankMid": 1,
      "richtung": "sinkend",
@@ -28974,7 +28974,7 @@
     {
      "code": "MT",
      "name": "Malta",
-     "value": 877711.2164775347,
+     "value": 877711.2165,
      "rank": 2,
      "rankMid": 2,
      "richtung": "steigend",
@@ -28987,7 +28987,7 @@
     {
      "code": "CY",
      "name": "Zypern",
-     "value": 377807.3469668175,
+     "value": 377807.347,
      "rank": 3,
      "rankMid": 3,
      "richtung": "steigend",
@@ -29000,7 +29000,7 @@
     {
      "code": "IE",
      "name": "Irland",
-     "value": 280027.0006585794,
+     "value": 280027.0007,
      "rank": 4,
      "rankMid": 4,
      "richtung": "sinkend",
@@ -29013,7 +29013,7 @@
     {
      "code": "NL",
      "name": "Niederlande",
-     "value": 279642.89280359645,
+     "value": 279642.8928,
      "rank": 5,
      "rankMid": 5,
      "richtung": "stabil",
@@ -29026,7 +29026,7 @@
     {
      "code": "DK",
      "name": "Dänemark",
-     "value": 260978.7143613368,
+     "value": 260978.7144,
      "rank": 6,
      "rankMid": 6,
      "richtung": "steigend",
@@ -29039,7 +29039,7 @@
     {
      "code": "SE",
      "name": "Schweden",
-     "value": 190981.47333772466,
+     "value": 190981.4733,
      "rank": 7,
      "rankMid": 7,
      "richtung": "steigend",
@@ -29052,7 +29052,7 @@
     {
      "code": "FR",
      "name": "Frankreich",
-     "value": 122344.2082030417,
+     "value": 122344.2082,
      "rank": 8,
      "rankMid": 8,
      "richtung": "steigend",
@@ -29065,7 +29065,7 @@
     {
      "code": "BE",
      "name": "Belgien",
-     "value": 82026.15366106454,
+     "value": 82026.1537,
      "rank": 9,
      "rankMid": 9,
      "richtung": "stabil",
@@ -29078,7 +29078,7 @@
     {
      "code": "EE",
      "name": "Estland",
-     "value": 69908.81592535357,
+     "value": 69908.8159,
      "rank": 10,
      "rankMid": 10,
      "richtung": "steigend",
@@ -29091,7 +29091,7 @@
     {
      "code": "FI",
      "name": "Finnland",
-     "value": 49611.06762671705,
+     "value": 49611.0676,
      "rank": 11,
      "rankMid": 11,
      "richtung": "stabil",
@@ -29104,7 +29104,7 @@
     {
      "code": "IT",
      "name": "Italien",
-     "value": 34265.76518328357,
+     "value": 34265.7652,
      "rank": 12,
      "rankMid": 12,
      "richtung": "steigend",
@@ -29117,7 +29117,7 @@
     {
      "code": "LT",
      "name": "Litauen",
-     "value": 32532.030425789373,
+     "value": 32532.0304,
      "rank": 13,
      "rankMid": 13,
      "richtung": "steigend",
@@ -29130,7 +29130,7 @@
     {
      "code": "ES",
      "name": "Spanien",
-     "value": 31772.193705416365,
+     "value": 31772.1937,
      "rank": 14,
      "rankMid": 14,
      "richtung": "steigend",
@@ -29143,7 +29143,7 @@
     {
      "code": "PT",
      "name": "Portugal",
-     "value": 27745.857373733157,
+     "value": 27745.8574,
      "rank": 15,
      "rankMid": 15,
      "richtung": "stabil",
@@ -29156,7 +29156,7 @@
     {
      "code": "CZ",
      "name": "Tschechien",
-     "value": 24108.48124244571,
+     "value": 24108.4812,
      "rank": 16,
      "rankMid": 16,
      "richtung": "steigend",
@@ -29169,7 +29169,7 @@
     {
      "code": "EL",
      "name": "Griechenland",
-     "value": 19698.584140487146,
+     "value": 19698.5841,
      "rank": 17,
      "rankMid": 17,
      "richtung": "steigend",
@@ -29182,7 +29182,7 @@
     {
      "code": "AT",
      "name": "Österreich",
-     "value": 18294.91608451994,
+     "value": 18294.9161,
      "rank": 18,
      "rankMid": 18,
      "richtung": "stabil",
@@ -29195,7 +29195,7 @@
     {
      "code": "SK",
      "name": "Slowakei",
-     "value": 14334.752565783021,
+     "value": 14334.7526,
      "rank": 19,
      "rankMid": 19,
      "richtung": "stabil",
@@ -29208,7 +29208,7 @@
     {
      "code": "DE",
      "name": "Deutschland",
-     "value": 12360.879833415165,
+     "value": 12360.8798,
      "rank": 20,
      "rankMid": 20,
      "richtung": "stabil",
@@ -29221,7 +29221,7 @@
     {
      "code": "BG",
      "name": "Bulgarien",
-     "value": 11821.701809748994,
+     "value": 11821.7018,
      "rank": 21,
      "rankMid": 21,
      "richtung": "stabil",
@@ -29234,7 +29234,7 @@
     {
      "code": "LV",
      "name": "Lettland",
-     "value": 10614.567653498889,
+     "value": 10614.5677,
      "rank": 22,
      "rankMid": 22,
      "richtung": "stabil",
@@ -29247,7 +29247,7 @@
     {
      "code": "HU",
      "name": "Ungarn",
-     "value": 10280.929139428199,
+     "value": 10280.9291,
      "rank": 23,
      "rankMid": 23,
      "richtung": "stabil",
@@ -29260,7 +29260,7 @@
     {
      "code": "SI",
      "name": "Slowenien",
-     "value": 7586.572582289839,
+     "value": 7586.5726,
      "rank": 24,
      "rankMid": 24,
      "richtung": "stabil",
@@ -29273,7 +29273,7 @@
     {
      "code": "PL",
      "name": "Polen",
-     "value": 5127.039227925316,
+     "value": 5127.0392,
      "rank": 25,
      "rankMid": 25,
      "richtung": "stabil",
@@ -29286,7 +29286,7 @@
     {
      "code": "HR",
      "name": "Kroatien",
-     "value": 5091.433266514863,
+     "value": 5091.4333,
      "rank": 26,
      "rankMid": 26,
      "richtung": "stabil",
@@ -29299,7 +29299,7 @@
     {
      "code": "RO",
      "name": "Rumänien",
-     "value": 3408.291788407003,
+     "value": 3408.2918,
      "rank": 27,
      "rankMid": 27,
      "richtung": "stabil",
@@ -29314,53 +29314,53 @@
    "verlauf": [
     {
      "t": "2016",
-     "at": 12025.270961423737,
-     "eu": 50467.53215481356
+     "at": 12025.271,
+     "eu": 50467.5322
     },
     {
      "t": "2017",
-     "at": 10999.337771379038,
-     "eu": 53432.396306127295
+     "at": 10999.3378,
+     "eu": 53432.3963
     },
     {
      "t": "2018",
-     "at": 11207.461641683785,
-     "eu": 52220.844787551665
+     "at": 11207.4616,
+     "eu": 52220.8448
     },
     {
      "t": "2019",
-     "at": 11834.363372642998,
-     "eu": 57168.881974616845
+     "at": 11834.3634,
+     "eu": 57168.882
     },
     {
      "t": "2020",
-     "at": 11539.67358927982,
-     "eu": 57413.307190097345
+     "at": 11539.6736,
+     "eu": 57413.3072
     },
     {
      "t": "2021",
-     "at": 13168.811218030065,
-     "eu": 66583.67962079578
+     "at": 13168.8112,
+     "eu": 66583.6796
     },
     {
      "t": "2022",
-     "at": 13209.684609932192,
-     "eu": 65999.77253082074
+     "at": 13209.6846,
+     "eu": 65999.7725
     },
     {
      "t": "2023",
-     "at": 14986.660294766803,
-     "eu": 67575.35049444703
+     "at": 14986.6603,
+     "eu": 67575.3505
     },
     {
      "t": "2024",
-     "at": 16135.910922466395,
-     "eu": 71566.76055756609
+     "at": 16135.9109,
+     "eu": 71566.7606
     },
     {
      "t": "2025",
-     "at": 18294.91608451994,
-     "eu": 74733.76586966544
+     "at": 18294.9161,
+     "eu": 74733.7659
     }
    ],
    "geaendert": "2026-12-01",
@@ -29400,10 +29400,10 @@
    "alter": 12,
    "warnung": null,
    "oesterreich": {
-    "wert": 39099.75305718678,
+    "wert": 39099.7531,
     "rang": 15,
     "rangMid": 15,
-    "wertVorher": 31295.005808466394,
+    "wertVorher": 31295.0058,
     "rangVorher": 17,
     "schnitt": 39100,
     "schnittVorher": 31295,
@@ -29411,12 +29411,12 @@
     "richtung": "steigend",
     "urteil": "besser"
    },
-   "eu": 104299.20162774106,
+   "eu": 104299.2016,
    "euMittelwert": false,
    "beste": {
     "code": "LU",
     "name": "Luxemburg",
-    "value": 9872306.712932615,
+    "value": 9872306.7129,
     "rank": 1,
     "rankMid": 1,
     "richtung": "sinkend",
@@ -29429,7 +29429,7 @@
    "schlechteste": {
     "code": "RO",
     "name": "Rumänien",
-    "value": 6478.230472606763,
+    "value": 6478.2305,
     "rank": 27,
     "rankMid": 27,
     "richtung": "stabil",
@@ -29503,7 +29503,7 @@
    ],
    "seitStart": {
     "t": "2024",
-    "wert": 31295.005808466394,
+    "wert": 31295.0058,
     "rang": 17,
     "rangMid": 17,
     "n": 27,
@@ -29520,7 +29520,7 @@
     {
      "code": "LU",
      "name": "Luxemburg",
-     "value": 9872306.712932615,
+     "value": 9872306.7129,
      "rank": 1,
      "rankMid": 1,
      "richtung": "sinkend",
@@ -29533,7 +29533,7 @@
     {
      "code": "MT",
      "name": "Malta",
-     "value": 908344.9175228645,
+     "value": 908344.9175,
      "rank": 2,
      "rankMid": 2,
      "richtung": "steigend",
@@ -29546,7 +29546,7 @@
     {
      "code": "IE",
      "name": "Irland",
-     "value": 465482.47788024374,
+     "value": 465482.4779,
      "rank": 3,
      "rankMid": 3,
      "richtung": "sinkend",
@@ -29559,7 +29559,7 @@
     {
      "code": "CY",
      "name": "Zypern",
-     "value": 393306.9231305486,
+     "value": 393306.9231,
      "rank": 4,
      "rankMid": 4,
      "richtung": "steigend",
@@ -29572,7 +29572,7 @@
     {
      "code": "NL",
      "name": "Niederlande",
-     "value": 365375.56729601696,
+     "value": 365375.5673,
      "rank": 5,
      "rankMid": 5,
      "richtung": "steigend",
@@ -29585,7 +29585,7 @@
     {
      "code": "DK",
      "name": "Dänemark",
-     "value": 347019.79591520893,
+     "value": 347019.7959,
      "rank": 6,
      "rankMid": 6,
      "richtung": "sinkend",
@@ -29598,7 +29598,7 @@
     {
      "code": "SE",
      "name": "Schweden",
-     "value": 294777.9103147985,
+     "value": 294777.9103,
      "rank": 7,
      "rankMid": 7,
      "richtung": "steigend",
@@ -29611,7 +29611,7 @@
     {
      "code": "FR",
      "name": "Frankreich",
-     "value": 164132.1553092067,
+     "value": 164132.1553,
      "rank": 8,
      "rankMid": 8,
      "richtung": "steigend",
@@ -29624,7 +29624,7 @@
     {
      "code": "BE",
      "name": "Belgien",
-     "value": 113731.11671206326,
+     "value": 113731.1167,
      "rank": 9,
      "rankMid": 9,
      "richtung": "steigend",
@@ -29637,7 +29637,7 @@
     {
      "code": "FI",
      "name": "Finnland",
-     "value": 106243.75268627846,
+     "value": 106243.7527,
      "rank": 10,
      "rankMid": 10,
      "richtung": "steigend",
@@ -29650,7 +29650,7 @@
     {
      "code": "EE",
      "name": "Estland",
-     "value": 73396.22226942147,
+     "value": 73396.2223,
      "rank": 11,
      "rankMid": 11,
      "richtung": "stabil",
@@ -29663,7 +29663,7 @@
     {
      "code": "ES",
      "name": "Spanien",
-     "value": 54176.690634235994,
+     "value": 54176.6906,
      "rank": 12,
      "rankMid": 12,
      "richtung": "steigend",
@@ -29676,7 +29676,7 @@
     {
      "code": "IT",
      "name": "Italien",
-     "value": 50342.93554673855,
+     "value": 50342.9355,
      "rank": 13,
      "rankMid": 13,
      "richtung": "steigend",
@@ -29689,7 +29689,7 @@
     {
      "code": "DE",
      "name": "Deutschland",
-     "value": 43024.54981721072,
+     "value": 43024.5498,
      "rank": 14,
      "rankMid": 14,
      "richtung": "steigend",
@@ -29702,7 +29702,7 @@
     {
      "code": "AT",
      "name": "Österreich",
-     "value": 39099.75305718678,
+     "value": 39099.7531,
      "rank": 15,
      "rankMid": 15,
      "richtung": "steigend",
@@ -29715,7 +29715,7 @@
     {
      "code": "LT",
      "name": "Litauen",
-     "value": 34473.16975917993,
+     "value": 34473.1698,
      "rank": 16,
      "rankMid": 16,
      "richtung": "stabil",
@@ -29728,7 +29728,7 @@
     {
      "code": "PT",
      "name": "Portugal",
-     "value": 34093.42599052204,
+     "value": 34093.426,
      "rank": 17,
      "rankMid": 17,
      "richtung": "stabil",
@@ -29741,7 +29741,7 @@
     {
      "code": "EL",
      "name": "Griechenland",
-     "value": 29987.778535451365,
+     "value": 29987.7785,
      "rank": 18,
      "rankMid": 18,
      "richtung": "steigend",
@@ -29754,7 +29754,7 @@
     {
      "code": "CZ",
      "name": "Tschechien",
-     "value": 28397.0467355835,
+     "value": 28397.0467,
      "rank": 19,
      "rankMid": 19,
      "richtung": "steigend",
@@ -29767,7 +29767,7 @@
     {
      "code": "SI",
      "name": "Slowenien",
-     "value": 15859.509165350433,
+     "value": 15859.5092,
      "rank": 20,
      "rankMid": 20,
      "richtung": "stabil",
@@ -29780,7 +29780,7 @@
     {
      "code": "HU",
      "name": "Ungarn",
-     "value": 15601.686573368726,
+     "value": 15601.6866,
      "rank": 21,
      "rankMid": 21,
      "richtung": "steigend",
@@ -29793,7 +29793,7 @@
     {
      "code": "SK",
      "name": "Slowakei",
-     "value": 14698.669056330778,
+     "value": 14698.6691,
      "rank": 22,
      "rankMid": 22,
      "richtung": "stabil",
@@ -29806,7 +29806,7 @@
     {
      "code": "HR",
      "name": "Kroatien",
-     "value": 13467.362514631594,
+     "value": 13467.3625,
      "rank": 23,
      "rankMid": 23,
      "richtung": "stabil",
@@ -29819,7 +29819,7 @@
     {
      "code": "BG",
      "name": "Bulgarien",
-     "value": 13194.627173543191,
+     "value": 13194.6272,
      "rank": 24,
      "rankMid": 24,
      "richtung": "stabil",
@@ -29832,7 +29832,7 @@
     {
      "code": "PL",
      "name": "Polen",
-     "value": 11486.30802636157,
+     "value": 11486.308,
      "rank": 25,
      "rankMid": 25,
      "richtung": "stabil",
@@ -29845,7 +29845,7 @@
     {
      "code": "LV",
      "name": "Lettland",
-     "value": 10751.11545521421,
+     "value": 10751.1155,
      "rank": 26,
      "rankMid": 26,
      "richtung": "stabil",
@@ -29858,7 +29858,7 @@
     {
      "code": "RO",
      "name": "Rumänien",
-     "value": 6478.230472606763,
+     "value": 6478.2305,
      "rank": 27,
      "rankMid": 27,
      "richtung": "stabil",
@@ -29873,53 +29873,53 @@
    "verlauf": [
     {
      "t": "2016",
-     "at": 23379.73698897566,
-     "eu": 69222.38084580854
+     "at": 23379.737,
+     "eu": 69222.3808
     },
     {
      "t": "2017",
-     "at": 26400.62035340229,
-     "eu": 74164.14889044133
+     "at": 26400.6204,
+     "eu": 74164.1489
     },
     {
      "t": "2018",
-     "at": 23970.589516160868,
-     "eu": 70243.25286448405
+     "at": 23970.5895,
+     "eu": 70243.2529
     },
     {
      "t": "2019",
-     "at": 26072.08173046604,
-     "eu": 79157.03132773966
+     "at": 26072.0817,
+     "eu": 79157.0313
     },
     {
      "t": "2020",
-     "at": 25095.381066706857,
-     "eu": 79453.53461474688
+     "at": 25095.3811,
+     "eu": 79453.5346
     },
     {
      "t": "2021",
-     "at": 31200.282900561502,
-     "eu": 93942.06623594787
+     "at": 31200.2829,
+     "eu": 93942.0662
     },
     {
      "t": "2022",
-     "at": 27615.274792738786,
-     "eu": 88500.68174908492
+     "at": 27615.2748,
+     "eu": 88500.6817
     },
     {
      "t": "2023",
-     "at": 30843.798912389408,
-     "eu": 92719.46505145225
+     "at": 30843.7989,
+     "eu": 92719.4651
     },
     {
      "t": "2024",
-     "at": 31295.005808466394,
-     "eu": 97605.73247197695
+     "at": 31295.0058,
+     "eu": 97605.7325
     },
     {
      "t": "2025",
-     "at": 39099.75305718678,
-     "eu": 104299.20162774106
+     "at": 39099.7531,
+     "eu": 104299.2016
     }
    ],
    "geaendert": "2026-12-01",
@@ -40733,7 +40733,7 @@
     "richtung": "steigend",
     "urteil": "schlechter"
    },
-   "eu": 4.33137,
+   "eu": 4.3314,
    "euMittelwert": false,
    "beste": {
     "code": "SE",
@@ -41300,7 +41300,7 @@
     {
      "code": "SK",
      "name": "Slowakei",
-     "value": 4.31004,
+     "value": 4.31,
      "rank": 17,
      "rankMid": 17,
      "richtung": "steigend",
@@ -41636,112 +41636,112 @@
     {
      "t": "2025-01",
      "at": 2.9085,
-     "eu": 3.42228
+     "eu": 3.4223
     },
     {
      "t": "2025-02",
      "at": 2.8587,
-     "eu": 3.31834
+     "eu": 3.3183
     },
     {
      "t": "2025-03",
      "at": 3.149,
-     "eu": 3.57543
+     "eu": 3.5754
     },
     {
      "t": "2025-04",
      "at": 2.98,
-     "eu": 3.38736
+     "eu": 3.3874
     },
     {
      "t": "2025-05",
      "at": 2.98,
-     "eu": 3.40141
+     "eu": 3.4014
     },
     {
      "t": "2025-06",
      "at": 2.94,
-     "eu": 3.38666
+     "eu": 3.3867
     },
     {
      "t": "2025-07",
      "at": 3.01,
-     "eu": 3.43967
+     "eu": 3.4397
     },
     {
      "t": "2025-08",
      "at": 3.03,
-     "eu": 3.47267
+     "eu": 3.4727
     },
     {
      "t": "2025-09",
      "at": 3.02,
-     "eu": 3.50733
+     "eu": 3.5073
     },
     {
      "t": "2025-10",
      "at": 2.9352,
-     "eu": 3.42436
+     "eu": 3.4244
     },
     {
      "t": "2025-11",
      "at": 2.9705,
-     "eu": 3.43533
+     "eu": 3.4353
     },
     {
      "t": "2025-12",
      "at": 3.0974,
-     "eu": 3.53786
+     "eu": 3.5379
     },
     {
      "t": "2026-01",
      "at": 3.0763,
-     "eu": 3.50771
+     "eu": 3.5077
     },
     {
      "t": "2026-02",
      "at": 3.0654,
-     "eu": 3.40118
+     "eu": 3.4012
     },
     {
      "t": "2026-03",
      "at": 3.2399,
-     "eu": 3.66277
+     "eu": 3.6628
     },
     {
      "t": "2026-04",
      "at": 3.3033,
-     "eu": 3.70738
+     "eu": 3.7074
     },
     {
      "t": "2026-05",
      "at": 3.2979,
-     "eu": 3.73066
+     "eu": 3.7307
     },
     {
      "t": "2026-06",
      "at": 3.2074,
-     "eu": 3.63404
+     "eu": 3.634
     },
     {
      "t": "2026-07",
      "at": 3.3239,
-     "eu": 3.74651
+     "eu": 3.7465
     },
     {
      "t": "2026-08",
      "at": 3.4125,
-     "eu": 3.87879
+     "eu": 3.8788
     },
     {
      "t": "2026-09",
      "at": 3.6867,
-     "eu": 4.20228
+     "eu": 4.2023
     },
     {
      "t": "2026-10",
      "at": 3.6898,
-     "eu": 4.33137
+     "eu": 4.3314
     }
    ],
    "geaendert": "2026-12-09",
@@ -53219,10 +53219,10 @@
    "alter": 12,
    "warnung": null,
    "oesterreich": {
-    "wert": 181.06605217895668,
+    "wert": 181.0661,
     "rang": 17,
     "rangMid": 17,
-    "wertVorher": 276.3134641144426,
+    "wertVorher": 276.3135,
     "rangVorher": 20,
     "schnitt": 181,
     "schnittVorher": 276,
@@ -53230,12 +53230,12 @@
     "richtung": "sinkend",
     "urteil": "niedriger"
    },
-   "eu": 177.77755695167838,
+   "eu": 177.7776,
    "euMittelwert": false,
    "beste": {
     "code": "HU",
     "name": "Ungarn",
-    "value": 1.2087494540919586,
+    "value": 1.2087,
     "rank": 1,
     "rankMid": 1,
     "richtung": "stabil",
@@ -53249,7 +53249,7 @@
    "schlechteste": {
     "code": "EL",
     "name": "Griechenland",
-    "value": 594.3414030873929,
+    "value": 594.3414,
     "rank": 27,
     "rankMid": 27,
     "richtung": "sinkend",
@@ -53315,7 +53315,7 @@
    "rangVergleich": [],
    "seitStart": {
     "t": "2024",
-    "wert": 276.3134641144426,
+    "wert": 276.3135,
     "rang": 20,
     "rangMid": 20,
     "n": 27,
@@ -53332,7 +53332,7 @@
     {
      "code": "HU",
      "name": "Ungarn",
-     "value": 1.2087494540919586,
+     "value": 1.2087,
      "rank": 1,
      "rankMid": 1,
      "richtung": "stabil",
@@ -53346,7 +53346,7 @@
     {
      "code": "SK",
      "name": "Slowakei",
-     "value": 3.047412755804906,
+     "value": 3.0474,
      "rank": 2,
      "rankMid": 2,
      "richtung": "stabil",
@@ -53360,7 +53360,7 @@
     {
      "code": "RO",
      "name": "Rumänien",
-     "value": 6.24926577691476,
+     "value": 6.2493,
      "rank": 3,
      "rankMid": 3,
      "richtung": "sinkend",
@@ -53374,7 +53374,7 @@
     {
      "code": "CZ",
      "name": "Tschechien",
-     "value": 10.950573965858034,
+     "value": 10.9506,
      "rank": 4,
      "rankMid": 4,
      "richtung": "stabil",
@@ -53388,7 +53388,7 @@
     {
      "code": "LT",
      "name": "Litauen",
-     "value": 13.152757510224538,
+     "value": 13.1528,
      "rank": 5,
      "rankMid": 5,
      "richtung": "stabil",
@@ -53402,7 +53402,7 @@
     {
      "code": "PT",
      "name": "Portugal",
-     "value": 15.474817824570275,
+     "value": 15.4748,
      "rank": 6,
      "rankMid": 6,
      "richtung": "sinkend",
@@ -53416,7 +53416,7 @@
     {
      "code": "HR",
      "name": "Kroatien",
-     "value": 30.450229873430263,
+     "value": 30.4502,
      "rank": 7,
      "rankMid": 7,
      "richtung": "stabil",
@@ -53430,7 +53430,7 @@
     {
      "code": "DK",
      "name": "Dänemark",
-     "value": 32.45041036456122,
+     "value": 32.4504,
      "rank": 8,
      "rankMid": 8,
      "richtung": "sinkend",
@@ -53444,7 +53444,7 @@
     {
      "code": "PL",
      "name": "Polen",
-     "value": 36.33105250482423,
+     "value": 36.3311,
      "rank": 9,
      "rankMid": 9,
      "richtung": "sinkend",
@@ -53458,7 +53458,7 @@
     {
      "code": "FI",
      "name": "Finnland",
-     "value": 44.91156408109523,
+     "value": 44.9116,
      "rank": 10,
      "rankMid": 10,
      "richtung": "sinkend",
@@ -53472,7 +53472,7 @@
     {
      "code": "BG",
      "name": "Bulgarien",
-     "value": 60.57275230767412,
+     "value": 60.5728,
      "rank": 11,
      "rankMid": 11,
      "richtung": "sinkend",
@@ -53486,7 +53486,7 @@
     {
      "code": "EE",
      "name": "Estland",
-     "value": 74.3388239085376,
+     "value": 74.3388,
      "rank": 12,
      "rankMid": 12,
      "richtung": "sinkend",
@@ -53500,7 +53500,7 @@
     {
      "code": "LV",
      "name": "Lettland",
-     "value": 79.60790811466346,
+     "value": 79.6079,
      "rank": 13,
      "rankMid": 13,
      "richtung": "steigend",
@@ -53514,7 +53514,7 @@
     {
      "code": "MT",
      "name": "Malta",
-     "value": 93.76311823443189,
+     "value": 93.7631,
      "rank": 14,
      "rankMid": 14,
      "richtung": "sinkend",
@@ -53528,7 +53528,7 @@
     {
      "code": "SE",
      "name": "Schweden",
-     "value": 100.22063639160412,
+     "value": 100.2206,
      "rank": 15,
      "rankMid": 15,
      "richtung": "stabil",
@@ -53542,7 +53542,7 @@
     {
      "code": "NL",
      "name": "Niederlande",
-     "value": 142.97468507697025,
+     "value": 142.9747,
      "rank": 16,
      "rankMid": 16,
      "richtung": "sinkend",
@@ -53556,7 +53556,7 @@
     {
      "code": "AT",
      "name": "Österreich",
-     "value": 181.06605217895668,
+     "value": 181.0661,
      "rank": 17,
      "rankMid": 17,
      "richtung": "sinkend",
@@ -53570,7 +53570,7 @@
     {
      "code": "SI",
      "name": "Slowenien",
-     "value": 195.50122153101367,
+     "value": 195.5012,
      "rank": 18,
      "rankMid": 18,
      "richtung": "sinkend",
@@ -53584,7 +53584,7 @@
     {
      "code": "DE",
      "name": "Deutschland",
-     "value": 201.68307730757198,
+     "value": 201.6831,
      "rank": 19,
      "rankMid": 19,
      "richtung": "sinkend",
@@ -53598,7 +53598,7 @@
     {
      "code": "FR",
      "name": "Frankreich",
-     "value": 219.81245540143473,
+     "value": 219.8125,
      "rank": 20,
      "rankMid": 20,
      "richtung": "sinkend",
@@ -53612,7 +53612,7 @@
     {
      "code": "IT",
      "name": "Italien",
-     "value": 229.85708974543027,
+     "value": 229.8571,
      "rank": 21,
      "rankMid": 21,
      "richtung": "sinkend",
@@ -53626,7 +53626,7 @@
     {
      "code": "IE",
      "name": "Irland",
-     "value": 240.34677144519637,
+     "value": 240.3468,
      "rank": 22,
      "rankMid": 22,
      "richtung": "sinkend",
@@ -53640,7 +53640,7 @@
     {
      "code": "LU",
      "name": "Luxemburg",
-     "value": 268.03949503689915,
+     "value": 268.0395,
      "rank": 23,
      "rankMid": 23,
      "richtung": "sinkend",
@@ -53654,7 +53654,7 @@
     {
      "code": "BE",
      "name": "Belgien",
-     "value": 288.64703111783626,
+     "value": 288.647,
      "rank": 24,
      "rankMid": 24,
      "richtung": "sinkend",
@@ -53668,7 +53668,7 @@
     {
      "code": "ES",
      "name": "Spanien",
-     "value": 291.16153791639806,
+     "value": 291.1615,
      "rank": 25,
      "rankMid": 25,
      "richtung": "sinkend",
@@ -53682,7 +53682,7 @@
     {
      "code": "CY",
      "name": "Zypern",
-     "value": 465.76524421354884,
+     "value": 465.7652,
      "rank": 26,
      "rankMid": 26,
      "richtung": "sinkend",
@@ -53696,7 +53696,7 @@
     {
      "code": "EL",
      "name": "Griechenland",
-     "value": 594.3414030873929,
+     "value": 594.3414,
      "rank": 27,
      "rankMid": 27,
      "richtung": "sinkend",
@@ -53709,59 +53709,59 @@
     }
    ],
    "schweiz": {
-    "wert": 283.3513009235932,
+    "wert": 283.3513,
     "periode": "2025"
    },
    "verlauf": [
     {
      "t": "2016",
-     "at": 483.99458466316906,
-     "eu": 274.93411134966107
+     "at": 483.9946,
+     "eu": 274.9341
     },
     {
      "t": "2017",
-     "at": 281.15731101079547,
-     "eu": 152.32107225476
+     "at": 281.1573,
+     "eu": 152.3211
     },
     {
      "t": "2018",
-     "at": 155.47726203014506,
-     "eu": 142.01468861550563
+     "at": 155.4773,
+     "eu": 142.0147
     },
     {
      "t": "2019",
-     "at": 145.10265858250975,
-     "eu": 157.48873545400008
+     "at": 145.1027,
+     "eu": 157.4887
     },
     {
      "t": "2020",
-     "at": 165.6972675595366,
-     "eu": 106.7651110996998
+     "at": 165.6973,
+     "eu": 106.7651
     },
     {
      "t": "2021",
-     "at": 445.85646592927463,
-     "eu": 143.25598265325036
+     "at": 445.8565,
+     "eu": 143.256
     },
     {
      "t": "2022",
-     "at": 1241.6705384771326,
-     "eu": 214.89709020709543
+     "at": 1241.6705,
+     "eu": 214.8971
     },
     {
      "t": "2023",
-     "at": 648.6153108912947,
-     "eu": 251.77372100705222
+     "at": 648.6153,
+     "eu": 251.7737
     },
     {
      "t": "2024",
-     "at": 276.3134641144426,
-     "eu": 221.58476521424222
+     "at": 276.3135,
+     "eu": 221.5848
     },
     {
      "t": "2025",
-     "at": 181.06605217895668,
-     "eu": 177.77755695167838
+     "at": 181.0661,
+     "eu": 177.7776
     }
    ],
    "geaendert": "2026-12-01",
@@ -53801,10 +53801,10 @@
    "alter": 3,
    "warnung": null,
    "oesterreich": {
-    "wert": 151.7392170929829,
+    "wert": 151.7392,
     "rang": 13,
     "rangMid": 13,
-    "wertVorher": 165.9681630050665,
+    "wertVorher": 165.9682,
     "rangVorher": 16,
     "schnitt": 156,
     "schnittVorher": 183,
@@ -53817,7 +53817,7 @@
    "beste": {
     "code": "HU",
     "name": "Ungarn",
-    "value": 0.5255432409095472,
+    "value": 0.5255,
     "rank": 1,
     "rankMid": 1,
     "richtung": "stabil",
@@ -53831,7 +53831,7 @@
    "schlechteste": {
     "code": "CY",
     "name": "Zypern",
-    "value": 2053.509455236525,
+    "value": 2053.5095,
     "rank": 22,
     "rankMid": 22,
     "richtung": "sinkend",
@@ -54147,7 +54147,7 @@
    "rangVergleich": [],
    "seitStart": {
     "t": "2025-03",
-    "wert": 301.41469393917504,
+    "wert": 301.4147,
     "rang": 19,
     "rangMid": 19,
     "n": 27,
@@ -54164,7 +54164,7 @@
     {
      "code": "HU",
      "name": "Ungarn",
-     "value": 0.5255432409095472,
+     "value": 0.5255,
      "rank": 1,
      "rankMid": 1,
      "richtung": "stabil",
@@ -54178,7 +54178,7 @@
     {
      "code": "RO",
      "name": "Rumänien",
-     "value": 1.8642767653821344,
+     "value": 1.8643,
      "rank": 2,
      "rankMid": 2.5,
      "richtung": "stabil",
@@ -54192,7 +54192,7 @@
     {
      "code": "SK",
      "name": "Slowakei",
-     "value": 2.1239543449549343,
+     "value": 2.124,
      "rank": 2,
      "rankMid": 2.5,
      "richtung": "stabil",
@@ -54206,7 +54206,7 @@
     {
      "code": "LT",
      "name": "Litauen",
-     "value": 7.441691749205988,
+     "value": 7.4417,
      "rank": 4,
      "rankMid": 4,
      "richtung": "stabil",
@@ -54220,7 +54220,7 @@
     {
      "code": "BG",
      "name": "Bulgarien",
-     "value": 14.07402845659694,
+     "value": 14.074,
      "rank": 5,
      "rankMid": 5.5,
      "richtung": "stabil",
@@ -54234,7 +54234,7 @@
     {
      "code": "HR",
      "name": "Kroatien",
-     "value": 14.450956550102498,
+     "value": 14.451,
      "rank": 5,
      "rankMid": 5.5,
      "richtung": "stabil",
@@ -54248,7 +54248,7 @@
     {
      "code": "EE",
      "name": "Estland",
-     "value": 25.634077209840555,
+     "value": 25.6341,
      "rank": 7,
      "rankMid": 7,
      "richtung": "stabil",
@@ -54262,7 +54262,7 @@
     {
      "code": "PL",
      "name": "Polen",
-     "value": 36.523280295855045,
+     "value": 36.5233,
      "rank": 8,
      "rankMid": 8,
      "richtung": "stabil",
@@ -54276,7 +54276,7 @@
     {
      "code": "FI",
      "name": "Finnland",
-     "value": 38.887922350297444,
+     "value": 38.8879,
      "rank": 9,
      "rankMid": 9,
      "richtung": "sinkend",
@@ -54290,7 +54290,7 @@
     {
      "code": "DK",
      "name": "Dänemark",
-     "value": 43.10080145857106,
+     "value": 43.1008,
      "rank": 10,
      "rankMid": 10.5,
      "richtung": "stabil",
@@ -54304,7 +54304,7 @@
     {
      "code": "LV",
      "name": "Lettland",
-     "value": 42.63745587158246,
+     "value": 42.6375,
      "rank": 10,
      "rankMid": 10.5,
      "richtung": "stabil",
@@ -54318,7 +54318,7 @@
     {
      "code": "SE",
      "name": "Schweden",
-     "value": 55.06472818691243,
+     "value": 55.0647,
      "rank": 12,
      "rankMid": 12,
      "richtung": "stabil",
@@ -54332,7 +54332,7 @@
     {
      "code": "AT",
      "name": "Österreich",
-     "value": 151.7392170929829,
+     "value": 151.7392,
      "rank": 13,
      "rankMid": 13,
      "richtung": "sinkend",
@@ -54346,7 +54346,7 @@
     {
      "code": "MT",
      "name": "Malta",
-     "value": 170.32199459098635,
+     "value": 170.322,
      "rank": 14,
      "rankMid": 14,
      "richtung": "sinkend",
@@ -54360,7 +54360,7 @@
     {
      "code": "EL",
      "name": "Griechenland",
-     "value": 292.1559760917178,
+     "value": 292.156,
      "rank": 15,
      "rankMid": 15,
      "richtung": "stabil",
@@ -54374,7 +54374,7 @@
     {
      "code": "DE",
      "name": "Deutschland",
-     "value": 311.68985167990627,
+     "value": 311.6899,
      "rank": 16,
      "rankMid": 16,
      "richtung": "sinkend",
@@ -54388,7 +54388,7 @@
     {
      "code": "NL",
      "name": "Niederlande",
-     "value": 347.95482619176806,
+     "value": 347.9548,
      "rank": 17,
      "rankMid": 17,
      "richtung": "sinkend",
@@ -54402,7 +54402,7 @@
     {
      "code": "BE",
      "name": "Belgien",
-     "value": 476.07254122312514,
+     "value": 476.0725,
      "rank": 18,
      "rankMid": 18,
      "richtung": "stabil",
@@ -54416,7 +54416,7 @@
     {
      "code": "LU",
      "name": "Luxemburg",
-     "value": 599.4470228678477,
+     "value": 599.447,
      "rank": 19,
      "rankMid": 19,
      "richtung": "stabil",
@@ -54430,7 +54430,7 @@
     {
      "code": "IE",
      "name": "Irland",
-     "value": 608.4462530924557,
+     "value": 608.4463,
      "rank": 20,
      "rankMid": 20,
      "richtung": "steigend",
@@ -54444,7 +54444,7 @@
     {
      "code": "IT",
      "name": "Italien",
-     "value": 612.5054811292224,
+     "value": 612.5055,
      "rank": 21,
      "rankMid": 21,
      "richtung": "steigend",
@@ -54458,7 +54458,7 @@
     {
      "code": "CY",
      "name": "Zypern",
-     "value": 2053.509455236525,
+     "value": 2053.5095,
      "rank": 22,
      "rankMid": 22,
      "richtung": "sinkend",
@@ -54471,308 +54471,308 @@
     }
    ],
    "schweiz": {
-    "wert": 180.8496555603594,
+    "wert": 180.8497,
     "periode": "2026-09"
    },
    "verlauf": [
     {
      "t": "2021-10",
-     "at": 264.6888936852856,
-     "eu": 161.9727489131262
+     "at": 264.6889,
+     "eu": 161.9727
     },
     {
      "t": "2021-11",
-     "at": 281.2703325008372,
-     "eu": 165.36825357042082
+     "at": 281.2703,
+     "eu": 165.3683
     },
     {
      "t": "2021-12",
-     "at": 312.1441899587496,
-     "eu": 168.52602804695368
+     "at": 312.1442,
+     "eu": 168.526
     },
     {
      "t": "2022-01",
-     "at": 303.75417599781287,
-     "eu": 168.34704684121365
+     "at": 303.7542,
+     "eu": 168.347
     },
     {
      "t": "2022-02",
-     "at": 296.6206808760728,
-     "eu": 172.27093378199766
+     "at": 296.6207,
+     "eu": 172.2709
     },
     {
      "t": "2022-03",
-     "at": 299.88328717206247,
-     "eu": 172.6376103964071
+     "at": 299.8833,
+     "eu": 172.6376
     },
     {
      "t": "2022-04",
-     "at": 318.68474718285006,
-     "eu": 173.99364311981762
+     "at": 318.6847,
+     "eu": 173.9936
     },
     {
      "t": "2022-05",
-     "at": 334.9977786627981,
-     "eu": 174.0909018559567
+     "at": 334.9978,
+     "eu": 174.0909
     },
     {
      "t": "2022-06",
-     "at": 381.22725092461707,
-     "eu": 173.41344445250513
+     "at": 381.2273,
+     "eu": 173.4134
     },
     {
      "t": "2022-07",
-     "at": 438.0740182513514,
-     "eu": 171.78911176733158
+     "at": 438.074,
+     "eu": 171.7891
     },
     {
      "t": "2022-08",
-     "at": 505.2615885840189,
-     "eu": 175.16969128554547
+     "at": 505.2616,
+     "eu": 175.1697
     },
     {
      "t": "2022-09",
-     "at": 567.804092325786,
-     "eu": 180.63071342393002
+     "at": 567.8041,
+     "eu": 180.6307
     },
     {
      "t": "2022-10",
-     "at": 647.2679100772618,
-     "eu": 187.3136183048436
+     "at": 647.2679,
+     "eu": 187.3136
     },
     {
      "t": "2022-11",
-     "at": 628.68764371366,
-     "eu": 193.1759724693653
+     "at": 628.6876,
+     "eu": 193.176
     },
     {
      "t": "2022-12",
-     "at": 600.0430664031071,
-     "eu": 197.58838892385944
+     "at": 600.0431,
+     "eu": 197.5884
     },
     {
      "t": "2023-01",
-     "at": 525.7474434558679,
-     "eu": 198.50220695684095
+     "at": 525.7474,
+     "eu": 198.5022
     },
     {
      "t": "2023-02",
-     "at": 467.8725165934588,
-     "eu": 201.04249731443332
+     "at": 467.8725,
+     "eu": 201.0425
     },
     {
      "t": "2023-03",
-     "at": 419.2510075548407,
-     "eu": 200.64397674124396
+     "at": 419.251,
+     "eu": 200.644
     },
     {
      "t": "2023-04",
-     "at": 406.055305214405,
-     "eu": 203.9011588561937
+     "at": 406.0553,
+     "eu": 203.9012
     },
     {
      "t": "2023-05",
-     "at": 389.13633416380475,
-     "eu": 206.14200219091472
+     "at": 389.1363,
+     "eu": 206.142
     },
     {
      "t": "2023-06",
-     "at": 391.6550159383278,
-     "eu": 209.8366663876058
+     "at": 391.655,
+     "eu": 209.8367
     },
     {
      "t": "2023-07",
-     "at": 401.1274495685991,
-     "eu": 213.7940424705334
+     "at": 401.1274,
+     "eu": 213.794
     },
     {
      "t": "2023-08",
-     "at": 419.85330102266147,
-     "eu": 221.26240706697823
+     "at": 419.8533,
+     "eu": 221.2624
     },
     {
      "t": "2023-09",
-     "at": 447.3397847359343,
-     "eu": 229.59126440944362
+     "at": 447.3398,
+     "eu": 229.5913
     },
     {
      "t": "2023-10",
-     "at": 500.1773480492974,
-     "eu": 239.9483465685318
+     "at": 500.1773,
+     "eu": 239.9483
     },
     {
      "t": "2023-11",
-     "at": 452.92468780118094,
-     "eu": 249.68204459078754
+     "at": 452.9247,
+     "eu": 249.682
     },
     {
      "t": "2023-12",
-     "at": 426.204759410589,
-     "eu": 255.08656241993341
+     "at": 426.2048,
+     "eu": 255.0866
     },
     {
      "t": "2024-01",
-     "at": 398.39912521074893,
-     "eu": 257.3515505167699
+     "at": 398.3991,
+     "eu": 257.3516
     },
     {
      "t": "2024-02",
-     "at": 382.27357604318684,
-     "eu": 259.476167237855
+     "at": 382.2736,
+     "eu": 259.4762
     },
     {
      "t": "2024-03",
-     "at": 373.17571553310955,
-     "eu": 261.05271050713014
+     "at": 373.1757,
+     "eu": 261.0527
     },
     {
      "t": "2024-04",
-     "at": 366.3114614955662,
-     "eu": 261.7583273398247
+     "at": 366.3115,
+     "eu": 261.7583
     },
     {
      "t": "2024-05",
-     "at": 362.17111779038135,
-     "eu": 263.5767329825706
+     "at": 362.1711,
+     "eu": 263.5767
     },
     {
      "t": "2024-06",
-     "at": 351.765780320772,
-     "eu": 266.4180611406379
+     "at": 351.7658,
+     "eu": 266.4181
     },
     {
      "t": "2024-07",
-     "at": 339.34474920521745,
-     "eu": 268.7989632207677
+     "at": 339.3447,
+     "eu": 268.799
     },
     {
      "t": "2024-08",
-     "at": 332.3715387543798,
-     "eu": 272.4268988228294
+     "at": 332.3715,
+     "eu": 272.4269
     },
     {
      "t": "2024-09",
-     "at": 325.9431103700138,
-     "eu": 273.8980433513719
+     "at": 325.9431,
+     "eu": 273.898
     },
     {
      "t": "2024-10",
-     "at": 327.5774565694289,
-     "eu": 276.7504661137268
+     "at": 327.5775,
+     "eu": 276.7505
     },
     {
      "t": "2024-11",
-     "at": 321.0945499784157,
-     "eu": 277.78781161462217
+     "at": 321.0945,
+     "eu": 277.7878
     },
     {
      "t": "2024-12",
-     "at": 319.9505076388252,
-     "eu": 277.43278427741734
+     "at": 319.9505,
+     "eu": 277.4328
     },
     {
      "t": "2025-01",
-     "at": 318.9564860368964,
-     "eu": 279.2272959409857
+     "at": 318.9565,
+     "eu": 279.2273
     },
     {
      "t": "2025-02",
-     "at": 311.2989235422255,
-     "eu": 276.8260335265919
+     "at": 311.2989,
+     "eu": 276.826
     },
     {
      "t": "2025-03",
-     "at": 301.41469393917504,
-     "eu": 280.10853378416573
+     "at": 301.4147,
+     "eu": 280.1085
     },
     {
      "t": "2025-04",
-     "at": 295.4950179681174,
-     "eu": 277.38068196809087
+     "at": 295.495,
+     "eu": 277.3807
     },
     {
      "t": "2025-05",
-     "at": 289.41241513547095,
-     "eu": 279.1409434890158
+     "at": 289.4124,
+     "eu": 279.1409
     },
     {
      "t": "2025-06",
-     "at": 283.27550334896165,
-     "eu": 278.527619663486
+     "at": 283.2755,
+     "eu": 278.5276
     },
     {
      "t": "2025-07",
-     "at": 275.6722498081536,
-     "eu": 272.29031563273685
+     "at": 275.6722,
+     "eu": 272.2903
     },
     {
      "t": "2025-08",
-     "at": 271.4361514068463,
-     "eu": 274.13692960563174
+     "at": 271.4362,
+     "eu": 274.1369
     },
     {
      "t": "2025-09",
-     "at": 265.24493066647403,
-     "eu": 275.3204010307064
+     "at": 265.2449,
+     "eu": 275.3204
     },
     {
      "t": "2025-10",
-     "at": 259.10801887996473,
-     "eu": 273.14166224254274
+     "at": 259.108,
+     "eu": 273.1417
     },
     {
      "t": "2025-11",
-     "at": 251.99354592392294,
-     "eu": 271.6692422281841
+     "at": 251.9935,
+     "eu": 271.6692
     },
     {
      "t": "2025-12",
-     "at": 244.98769087560697,
-     "eu": 270.3318863053682
+     "at": 244.9877,
+     "eu": 270.3319
     },
     {
      "t": "2026-01",
-     "at": 234.5060627800645,
-     "eu": 264.1798276438714
+     "at": 234.5061,
+     "eu": 264.1798
     },
     {
      "t": "2026-02",
-     "at": 223.42703619202993,
-     "eu": 266.7881145264495
+     "at": 223.427,
+     "eu": 266.7881
     },
     {
      "t": "2026-03",
-     "at": 210.28426935720466,
-     "eu": 262.9122179322619
+     "at": 210.2843,
+     "eu": 262.9122
     },
     {
      "t": "2026-04",
-     "at": 198.44491741508932,
-     "eu": 262.01990926190626
+     "at": 198.4449,
+     "eu": 262.0199
     },
     {
      "t": "2026-05",
-     "at": 184.053044641417,
-     "eu": 257.1221753194082
+     "at": 184.053,
+     "eu": 257.1222
     },
     {
      "t": "2026-06",
-     "at": 165.9681630050665,
-     "eu": 279.9214368048976
+     "at": 165.9682,
+     "eu": 279.9214
     },
     {
      "t": "2026-07",
-     "at": 159.77694226469424,
+     "at": 159.7769,
      "eu": 266.21
     },
     {
      "t": "2026-08",
-     "at": 157.0614945715485,
+     "at": 157.0615,
      "eu": 279.45
     },
     {
      "t": "2026-09",
-     "at": 151.7392170929829,
+     "at": 151.7392,
      "eu": 268.46
     }
    ],
@@ -55351,10 +55351,10 @@
    "alter": 24,
    "warnung": null,
    "oesterreich": {
-    "wert": 116.65861319159217,
+    "wert": 116.6586,
     "rang": 21,
     "rangMid": 21,
-    "wertVorher": 107.44768885211018,
+    "wertVorher": 107.4477,
     "rangVorher": 19,
     "schnitt": 117,
     "schnittVorher": 107,
@@ -55367,7 +55367,7 @@
    "beste": {
     "code": "EE",
     "name": "Estland",
-    "value": 49.93898718730934,
+    "value": 49.939,
     "rank": 1,
     "rankMid": 1,
     "richtung": "sinkend",
@@ -55378,7 +55378,7 @@
    "schlechteste": {
     "code": "CY",
     "name": "Zypern",
-    "value": 227.5943396226415,
+    "value": 227.5943,
     "rank": 27,
     "rankMid": 27,
     "richtung": "stabil",
@@ -55446,7 +55446,7 @@
     {
      "code": "EE",
      "name": "Estland",
-     "value": 49.93898718730934,
+     "value": 49.939,
      "rank": 1,
      "rankMid": 1,
      "richtung": "sinkend",
@@ -55457,7 +55457,7 @@
     {
      "code": "LT",
      "name": "Litauen",
-     "value": 67.0457946722538,
+     "value": 67.0458,
      "rank": 2,
      "rankMid": 2.5,
      "richtung": "stabil",
@@ -55468,7 +55468,7 @@
     {
      "code": "LU",
      "name": "Luxemburg",
-     "value": 67.38197424892704,
+     "value": 67.382,
      "rank": 2,
      "rankMid": 2.5,
      "richtung": "steigend",
@@ -55479,7 +55479,7 @@
     {
      "code": "BG",
      "name": "Bulgarien",
-     "value": 67.66169154228857,
+     "value": 67.6617,
      "rank": 4,
      "rankMid": 4,
      "richtung": "stabil",
@@ -55490,7 +55490,7 @@
     {
      "code": "SK",
      "name": "Slowakei",
-     "value": 70.80696888272514,
+     "value": 70.807,
      "rank": 5,
      "rankMid": 5,
      "richtung": "sinkend",
@@ -55501,7 +55501,7 @@
     {
      "code": "LV",
      "name": "Lettland",
-     "value": 76.79666958808063,
+     "value": 76.7967,
      "rank": 6,
      "rankMid": 6,
      "richtung": "steigend",
@@ -55512,7 +55512,7 @@
     {
      "code": "PL",
      "name": "Polen",
-     "value": 78.40122119582908,
+     "value": 78.4012,
      "rank": 7,
      "rankMid": 7,
      "richtung": "sinkend",
@@ -55523,7 +55523,7 @@
     {
      "code": "ES",
      "name": "Spanien",
-     "value": 80.08275190653902,
+     "value": 80.0828,
      "rank": 8,
      "rankMid": 8,
      "richtung": "steigend",
@@ -55534,7 +55534,7 @@
     {
      "code": "DE",
      "name": "Deutschland",
-     "value": 81.55514869063471,
+     "value": 81.5551,
      "rank": 9,
      "rankMid": 9,
      "richtung": "stabil",
@@ -55545,7 +55545,7 @@
     {
      "code": "MT",
      "name": "Malta",
-     "value": 86.04938271604938,
+     "value": 86.0494,
      "rank": 10,
      "rankMid": 10,
      "richtung": "steigend",
@@ -55556,7 +55556,7 @@
     {
      "code": "NL",
      "name": "Niederlande",
-     "value": 94.72015221182812,
+     "value": 94.7202,
      "rank": 11,
      "rankMid": 11.5,
      "richtung": "stabil",
@@ -55567,7 +55567,7 @@
     {
      "code": "CZ",
      "name": "Tschechien",
-     "value": 95.30583214793741,
+     "value": 95.3058,
      "rank": 11,
      "rankMid": 11.5,
      "richtung": "stabil",
@@ -55578,7 +55578,7 @@
     {
      "code": "PT",
      "name": "Portugal",
-     "value": 99.19892131979695,
+     "value": 99.1989,
      "rank": 13,
      "rankMid": 13,
      "richtung": "stabil",
@@ -55589,7 +55589,7 @@
     {
      "code": "DK",
      "name": "Dänemark",
-     "value": 100.96922704143445,
+     "value": 100.9692,
      "rank": 14,
      "rankMid": 14,
      "richtung": "stabil",
@@ -55600,7 +55600,7 @@
     {
      "code": "HU",
      "name": "Ungarn",
-     "value": 103.12203295168946,
+     "value": 103.122,
      "rank": 15,
      "rankMid": 15,
      "richtung": "steigend",
@@ -55611,7 +55611,7 @@
     {
      "code": "FI",
      "name": "Finnland",
-     "value": 107.0181329751511,
+     "value": 107.0181,
      "rank": 16,
      "rankMid": 16.5,
      "richtung": "steigend",
@@ -55622,7 +55622,7 @@
     {
      "code": "EL",
      "name": "Griechenland",
-     "value": 106.5800464037123,
+     "value": 106.58,
      "rank": 16,
      "rankMid": 16.5,
      "richtung": "steigend",
@@ -55633,7 +55633,7 @@
     {
      "code": "IE",
      "name": "Irland",
-     "value": 111.88551452916758,
+     "value": 111.8855,
      "rank": 18,
      "rankMid": 18.5,
      "richtung": "steigend",
@@ -55644,7 +55644,7 @@
     {
      "code": "SE",
      "name": "Schweden",
-     "value": 111.74656852993834,
+     "value": 111.7466,
      "rank": 18,
      "rankMid": 18.5,
      "richtung": "stabil",
@@ -55655,7 +55655,7 @@
     {
      "code": "BE",
      "name": "Belgien",
-     "value": 113.95833333333334,
+     "value": 113.9583,
      "rank": 20,
      "rankMid": 20,
      "richtung": "stabil",
@@ -55666,7 +55666,7 @@
     {
      "code": "AT",
      "name": "Österreich",
-     "value": 116.65861319159217,
+     "value": 116.6586,
      "rank": 21,
      "rankMid": 21,
      "richtung": "steigend",
@@ -55677,7 +55677,7 @@
     {
      "code": "RO",
      "name": "Rumänien",
-     "value": 118.32652079826882,
+     "value": 118.3265,
      "rank": 22,
      "rankMid": 22,
      "richtung": "steigend",
@@ -55688,7 +55688,7 @@
     {
      "code": "IT",
      "name": "Italien",
-     "value": 122.39455887169804,
+     "value": 122.3946,
      "rank": 23,
      "rankMid": 23,
      "richtung": "steigend",
@@ -55699,7 +55699,7 @@
     {
      "code": "HR",
      "name": "Kroatien",
-     "value": 122.53208292201383,
+     "value": 122.5321,
      "rank": 24,
      "rankMid": 24,
      "richtung": "steigend",
@@ -55710,7 +55710,7 @@
     {
      "code": "FR",
      "name": "Frankreich",
-     "value": 129.308327322273,
+     "value": 129.3083,
      "rank": 25,
      "rankMid": 25,
      "richtung": "steigend",
@@ -55721,7 +55721,7 @@
     {
      "code": "SI",
      "name": "Slowenien",
-     "value": 134.17533432392273,
+     "value": 134.1753,
      "rank": 26,
      "rankMid": 26,
      "richtung": "steigend",
@@ -55732,7 +55732,7 @@
     {
      "code": "CY",
      "name": "Zypern",
-     "value": 227.5943396226415,
+     "value": 227.5943,
      "rank": 27,
      "rankMid": 27,
      "richtung": "stabil",
@@ -55742,58 +55742,58 @@
     }
    ],
    "schweiz": {
-    "wert": 90.78876283090221,
+    "wert": 90.7888,
     "periode": "2024"
    },
    "verlauf": [
     {
      "t": "2015",
-     "at": 98.64526411657559,
+     "at": 98.6453,
      "eu": 96.41
     },
     {
      "t": "2016",
-     "at": 97.66572237960341,
+     "at": 97.6657,
      "eu": 98.26
     },
     {
      "t": "2017",
-     "at": 101.21198262062656,
+     "at": 101.212,
      "eu": 97.25
     },
     {
      "t": "2018",
-     "at": 103.61868144294924,
+     "at": 103.6187,
      "eu": 94.7
     },
     {
      "t": "2019",
-     "at": 102.12765957446808,
+     "at": 102.1277,
      "eu": 98.05
     },
     {
      "t": "2020",
-     "at": 95.70413800879469,
+     "at": 95.7041,
      "eu": 92.41
     },
     {
      "t": "2021",
-     "at": 97.95633999071065,
+     "at": 97.9563,
      "eu": 92.76
     },
     {
      "t": "2022",
-     "at": 106.13714150832054,
+     "at": 106.1371,
      "eu": 96.53
     },
     {
      "t": "2023",
-     "at": 107.44768885211018,
+     "at": 107.4477,
      "eu": 97.62
     },
     {
      "t": "2024",
-     "at": 116.65861319159217,
+     "at": 116.6586,
      "eu": 101.53
     }
    ],
@@ -59571,7 +59571,7 @@
     "wert": 32.6,
     "rang": 24,
     "rangMid": 24,
-    "wertVorher": 29.049999999999997,
+    "wertVorher": 29.05,
     "rangVorher": 20,
     "schnitt": 32.6,
     "schnittVorher": 29.1,
@@ -59671,7 +59671,7 @@
    ],
    "seitStart": {
     "t": "2025-S1",
-    "wert": 29.049999999999997,
+    "wert": 29.05,
     "rang": 20,
     "rangMid": 20,
     "n": 27,
@@ -59805,7 +59805,7 @@
     {
      "code": "PT",
      "name": "Portugal",
-     "value": 23.669999999999998,
+     "value": 23.67,
      "rank": 10,
      "rankMid": 10,
      "richtung": "stabil",
@@ -59896,7 +59896,7 @@
     {
      "code": "FI",
      "name": "Finnland",
-     "value": 26.939999999999998,
+     "value": 26.94,
      "rank": 17,
      "rankMid": 17.5,
      "richtung": "steigend",
@@ -59922,7 +59922,7 @@
     {
      "code": "RO",
      "name": "Rumänien",
-     "value": 28.360000000000003,
+     "value": 28.36,
      "rank": 19,
      "rankMid": 19,
      "richtung": "steigend",
@@ -59961,7 +59961,7 @@
     {
      "code": "SE",
      "name": "Schweden",
-     "value": 30.620000000000005,
+     "value": 30.62,
      "rank": 22,
      "rankMid": 22,
      "richtung": "steigend",
@@ -59974,7 +59974,7 @@
     {
      "code": "IT",
      "name": "Italien",
-     "value": 31.419999999999998,
+     "value": 31.42,
      "rank": 23,
      "rankMid": 23,
      "richtung": "sinkend",
@@ -60056,18 +60056,18 @@
     },
     {
      "t": "2023-S1",
-     "at": 26.529999999999998,
+     "at": 26.53,
      "eu": 28.87
     },
     {
      "t": "2023-S2",
      "at": 27.48,
-     "eu": 28.470000000000002
+     "eu": 28.47
     },
     {
      "t": "2024-S1",
-     "at": 27.310000000000002,
-     "eu": 29.160000000000004
+     "at": 27.31,
+     "eu": 29.16
     },
     {
      "t": "2024-S2",
@@ -60076,7 +60076,7 @@
     },
     {
      "t": "2025-S1",
-     "at": 29.049999999999997,
+     "at": 29.05,
      "eu": 28.79
     },
     {
@@ -60125,10 +60125,10 @@
    "alter": 6,
    "warnung": null,
    "oesterreich": {
-    "wert": 16.919999999999998,
+    "wert": 16.92,
     "rang": 18,
     "rangMid": 18,
-    "wertVorher": 18.029999999999998,
+    "wertVorher": 18.03,
     "rangVorher": 20,
     "schnitt": 16.9,
     "schnittVorher": 18,
@@ -60136,7 +60136,7 @@
     "richtung": "sinkend",
     "urteil": "besser"
    },
-   "eu": 15.590000000000002,
+   "eu": 15.59,
    "euMittelwert": false,
    "beste": {
     "code": "FI",
@@ -60228,7 +60228,7 @@
    ],
    "seitStart": {
     "t": "2025-S1",
-    "wert": 18.029999999999998,
+    "wert": 18.03,
     "rang": 20,
     "rangMid": 20,
     "n": 27,
@@ -60336,7 +60336,7 @@
     {
      "code": "FR",
      "name": "Frankreich",
-     "value": 12.389999999999999,
+     "value": 12.39,
      "rank": 8,
      "rankMid": 8,
      "richtung": "sinkend",
@@ -60375,7 +60375,7 @@
     {
      "code": "BG",
      "name": "Bulgarien",
-     "value": 13.700000000000001,
+     "value": 13.7,
      "rank": 11,
      "rankMid": 11,
      "richtung": "steigend",
@@ -60388,7 +60388,7 @@
     {
      "code": "SI",
      "name": "Slowenien",
-     "value": 13.969999999999999,
+     "value": 13.97,
      "rank": 12,
      "rankMid": 12,
      "richtung": "sinkend",
@@ -60414,7 +60414,7 @@
     {
      "code": "LT",
      "name": "Litauen",
-     "value": 14.530000000000001,
+     "value": 14.53,
      "rank": 14,
      "rankMid": 14,
      "richtung": "steigend",
@@ -60427,7 +60427,7 @@
     {
      "code": "CZ",
      "name": "Tschechien",
-     "value": 14.580000000000002,
+     "value": 14.58,
      "rank": 15,
      "rankMid": 15,
      "richtung": "sinkend",
@@ -60466,7 +60466,7 @@
     {
      "code": "AT",
      "name": "Österreich",
-     "value": 16.919999999999998,
+     "value": 16.92,
      "rank": 18,
      "rankMid": 18,
      "richtung": "sinkend",
@@ -60492,7 +60492,7 @@
     {
      "code": "DE",
      "name": "Deutschland",
-     "value": 17.419999999999998,
+     "value": 17.42,
      "rank": 20,
      "rankMid": 20,
      "richtung": "sinkend",
@@ -60531,7 +60531,7 @@
     {
      "code": "NL",
      "name": "Niederlande",
-     "value": 18.240000000000002,
+     "value": 18.24,
      "rank": 23,
      "rankMid": 23,
      "richtung": "sinkend",
@@ -60570,7 +60570,7 @@
     {
      "code": "CY",
      "name": "Zypern",
-     "value": 22.439999999999998,
+     "value": 22.44,
      "rank": 26,
      "rankMid": 26,
      "richtung": "stabil",
@@ -60604,21 +60604,21 @@
     {
      "t": "2022-S1",
      "at": 17.4,
-     "eu": 17.419999999999998
+     "eu": 17.42
     },
     {
      "t": "2022-S2",
-     "at": 19.439999999999998,
+     "at": 19.44,
      "eu": 20.16
     },
     {
      "t": "2023-S1",
      "at": 23.23,
-     "eu": 20.150000000000002
+     "eu": 20.15
     },
     {
      "t": "2023-S2",
-     "at": 22.189999999999998,
+     "at": 22.19,
      "eu": 18.66
     },
     {
@@ -60629,22 +60629,22 @@
     {
      "t": "2024-S2",
      "at": 17.9,
-     "eu": 17.119999999999997
+     "eu": 17.12
     },
     {
      "t": "2025-S1",
-     "at": 18.029999999999998,
-     "eu": 16.400000000000002
+     "at": 18.03,
+     "eu": 16.4
     },
     {
      "t": "2025-S2",
-     "at": 17.990000000000002,
-     "eu": 15.959999999999999
+     "at": 17.99,
+     "eu": 15.96
     },
     {
      "t": "2026-S1",
-     "at": 16.919999999999998,
-     "eu": 15.590000000000002
+     "at": 16.92,
+     "eu": 15.59
     }
    ],
    "geaendert": "2026-12-01",
@@ -63444,10 +63444,10 @@
    "alter": 12,
    "warnung": null,
    "oesterreich": {
-    "wert": 7.595486111111112,
+    "wert": 7.5955,
     "rang": 26,
     "rangMid": 26,
-    "wertVorher": 3.255208333333334,
+    "wertVorher": 3.2552,
     "rangVorher": 23,
     "schnitt": 7.6,
     "schnittVorher": 3.3,
@@ -63476,7 +63476,7 @@
    "schlechteste": {
     "code": "MT",
     "name": "Malta",
-    "value": 17.006802721088437,
+    "value": 17.0068,
     "rank": 27,
     "rankMid": 27,
     "richtung": "stabil",
@@ -63502,7 +63502,7 @@
    "rangVergleich": [],
    "seitStart": {
     "t": "2024",
-    "wert": 3.255208333333334,
+    "wert": 3.2552,
     "rang": 23,
     "rangMid": 23.5,
     "n": 27,
@@ -63757,7 +63757,7 @@
     {
      "code": "ES",
      "name": "Spanien",
-     "value": 0.20165355918531963,
+     "value": 0.2017,
      "rank": 18,
      "rankMid": 18,
      "richtung": "stabil",
@@ -63771,7 +63771,7 @@
     {
      "code": "DE",
      "name": "Deutschland",
-     "value": 0.47923131297398974,
+     "value": 0.4792,
      "rank": 19,
      "rankMid": 19,
      "richtung": "stabil",
@@ -63785,7 +63785,7 @@
     {
      "code": "NL",
      "name": "Niederlande",
-     "value": 0.5515719801434087,
+     "value": 0.5516,
      "rank": 20,
      "rankMid": 20,
      "richtung": "stabil",
@@ -63799,7 +63799,7 @@
     {
      "code": "BE",
      "name": "Belgien",
-     "value": 1.672940192388122,
+     "value": 1.6729,
      "rank": 21,
      "rankMid": 21,
      "richtung": "steigend",
@@ -63813,7 +63813,7 @@
     {
      "code": "EL",
      "name": "Griechenland",
-     "value": 1.9291984180572972,
+     "value": 1.9292,
      "rank": 22,
      "rankMid": 22.5,
      "richtung": "sinkend",
@@ -63827,7 +63827,7 @@
     {
      "code": "IT",
      "name": "Italien",
-     "value": 1.8662097280423462,
+     "value": 1.8662,
      "rank": 22,
      "rankMid": 22.5,
      "richtung": "sinkend",
@@ -63841,7 +63841,7 @@
     {
      "code": "FR",
      "name": "Frankreich",
-     "value": 2.025697418682718,
+     "value": 2.0257,
      "rank": 24,
      "rankMid": 24,
      "richtung": "stabil",
@@ -63855,7 +63855,7 @@
     {
      "code": "IE",
      "name": "Irland",
-     "value": 3.629105425512611,
+     "value": 3.6291,
      "rank": 25,
      "rankMid": 25,
      "richtung": "steigend",
@@ -63869,7 +63869,7 @@
     {
      "code": "AT",
      "name": "Österreich",
-     "value": 7.595486111111112,
+     "value": 7.5955,
      "rank": 26,
      "rankMid": 26,
      "richtung": "steigend",
@@ -63883,7 +63883,7 @@
     {
      "code": "MT",
      "name": "Malta",
-     "value": 17.006802721088437,
+     "value": 17.0068,
      "rank": 27,
      "rankMid": 27,
      "richtung": "stabil",
@@ -63899,12 +63899,12 @@
    "verlauf": [
     {
      "t": "2024",
-     "at": 3.255208333333334,
+     "at": 3.2552,
      "eu": 1.73
     },
     {
      "t": "2025",
-     "at": 7.595486111111112,
+     "at": 7.5955,
      "eu": 1.37
     }
    ],
