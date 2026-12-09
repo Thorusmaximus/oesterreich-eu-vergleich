@@ -259,9 +259,9 @@ function detailRating(i){
      + (i.veraltet ? '<p class="warn">Aktualisierung fehlgeschlagen ('+i.fehler+'). Es werden die letzten Daten gezeigt.</p>' : '')
      + '<div class="grid">'
      + '<div><div class="k">Durchschnitt Österreich</div><div class="v">'+a.schnittText+'</div><div class="k">Notenstufe '+f2(a.schnitt)+'</div></div>'
-     + '<div><div class="k">S&amp;P</div><div class="v">'+a.sp+mark(a,"sp")+'</div></div>'
-     + '<div><div class="k">Moody\'s</div><div class="v">'+a.moodys+mark(a,"moodys")+'</div></div>'
-     + '<div><div class="k">Fitch</div><div class="v">'+a.fitch+mark(a,"fitch")+'</div></div>'
+     + '<div><div class="k">S&amp;P</div><div class="v">'+(a.sp||"–")+mark(a,"sp")+'</div></div>'
+     + '<div><div class="k">Moody\'s</div><div class="v">'+(a.moodys||"–")+mark(a,"moodys")+'</div></div>'
+     + '<div><div class="k">Fitch</div><div class="v">'+(a.fitch||"–")+mark(a,"fitch")+'</div></div>'
      + '</div></div>';
   if(a.urteil){
     h += '<div class="card"><h2>Trend seit Regierungsantritt</h2><div class="v '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+trendPfeil(a.urteil)+'</span> '+trendWort(a.urteil,i)+' <span class="k">(Notenstufe '+f2(a.schnittVorher)+' auf '+f2(a.schnitt)+')</span></div>'
@@ -275,14 +275,14 @@ function detailRating(i){
      + '<p class="note">Die Skala von S&amp;P und Fitch: AAA, AA+, AA, AA-, A+, A, A-, BBB+, BBB, BBB-, dann BB+ bis B- und CCC bis C, am Ende D. Bei Moody\'s: Aaa, Aa1 bis Aa3, A1 bis A3, Baa1 bis Baa3, dann Ba, B, Caa, Ca, C. Ab BBB- (Moody\'s Baa3) gilt ein Staat als „Investment Grade“, also als solide. Alles darunter heißt „Ramschniveau“. Alle EU-Länder liegen derzeit im Investment-Grade-Bereich.</p></div>';
   h += '<div class="card"><h2>Alle EU-Länder'+infoIcon('Alle Länder sortiert nach der durchschnittlichen Note der Ratingagenturen. Der Pfeil in der Spalte Trend zeigt die Veränderung seit dem Regierungsantritt.')+' <span class="note">(Datenstand: '+datum(i.stand)+')</span></h2>'+ratingTabelle(i)+'</div>';
   h += '<div class="card"><h2>So wird gerechnet</h2><p class="note">Jede Note wird in eine Stufe von 1 (AAA bzw. Aaa) abwärts umgerechnet: AA+ ist 2, AA ist 3, AA- ist 4 und so weiter. Daraus wird der Mittelwert der drei Agenturen S&amp;P, Moody\'s und Fitch gebildet, und nach diesem Mittelwert werden die Länder gereiht. Wer denselben Mittelwert hat, teilt sich den Platz. Beispiel Österreich: '
-     + a.sp+' ('+a.stufen[0]+'), '+a.moodys+' ('+a.stufen[1]+'), '+a.fitch+' ('+a.stufen[2]+') ergeben im Schnitt '+f2(a.schnitt)+', also etwa '+a.schnittText+'.</p></div>';
+     + [["S&P",a.sp,0],["Moody\'s",a.moodys,1],["Fitch",a.fitch,2]].filter(function(t){return t[1];}).map(function(t){return t[1]+' ('+a.stufen[t[2]]+')';}).join(', ')+' ergeben im Schnitt '+f2(a.schnitt)+', also etwa '+a.schnittText+'.'+((a.sp&&a.moodys&&a.fitch)?'':' Eine Agentur bewertet das Land derzeit nicht, der Schnitt stützt sich auf die übrigen.')+'</p></div>';
   h += '<p class="note">Ratings ändern sich nur gelegentlich und werden von Hand gepflegt, nicht automatisch aktualisiert. Quelle: '+i.quelle+'</p>';
   app.innerHTML = h;
 }
 function ratingTabelle(i){
   var zeilen = function(x, extra){
     return '<tr class="'+(extra||(x.code==="AT"?"at":""))+'"><td>'+(x.rank!=null ? x.rank+'.' : '*')+'</td><td>'+x.name+'</td>'
-      + '<td>'+x.sp+mark(x,"sp")+'</td><td>'+x.moodys+mark(x,"moodys")+'</td><td>'+x.fitch+mark(x,"fitch")+'</td>'
+      + '<td>'+(x.sp||"–")+mark(x,"sp")+'</td><td>'+(x.moodys||"–")+mark(x,"moodys")+'</td><td>'+(x.fitch||"–")+mark(x,"fitch")+'</td>'
       + '<td><strong>'+x.schnittText+'</strong></td><td>'+pfeilSpan(x.urteil)+'</td></tr>';
   };
   var s = '<table class="rt"><thead><tr><th></th><th>Land</th><th>S&amp;P</th><th>Moody\'s</th><th>Fitch</th><th>Ø</th><th title="seit Regierungsantritt">Trend</th></tr></thead><tbody>'

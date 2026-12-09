@@ -1,7 +1,7 @@
 {
- "stand": "2026-11-18",
- "quelle": "Zusammengestellt am 18.11.2026 aus Presseberichten zu Rating-Entscheidungen der Agenturen (S&P, Moody's, Fitch) und, für Österreich, der OeBFA. Die Werte sind nicht einzeln bei den Agenturen geprüft. Ratings werden von Hand gepflegt.",
- "hinweis": "Ratings werden von Hand gepflegt. Nach Prüfung bei den Agenturen \"geprueft\" auf true setzen und \"stand\" aktualisieren. Skala: S&P und Fitch AAA bis D, Moody's Aaa bis C. unsicher = Quellen widersprachen sich.",
+ "stand": "2026-12-09",
+ "quelle": "Von Hand gepflegt, Stand 9.12.2026. Gegen Veröffentlichungen der Agenturen und offizieller Stellen geprüft (Agenturberichte über die Österreichische Bundesfinanzierungsagentur und die deutsche Finanzagentur, Meldungen der Finanzministerien, Moody's-Pressemitteilungen, S&P-Research-Updates): S&P bei AT, BE, DE, FR, HU, PL, RO, CY, LV, LT, PT; Moody's bei AT, HU, RO, IT, PT, HR, LT; Fitch bei AT, BE, DE, FR, IT, RO, EE, LT, CY, PT; BG, CZ, HR, LV, PL und EE (Moody's) laut Übersicht des litauischen Finanzministeriums. Nicht einzeln geprüft: DK, FI, IE, LU, MT, NL, SE, SI, ES, GR sowie einzelne Werte bei SK und IT. Estland: S&P hat das Rating laut Medienbericht zurückgezogen, es zählen Moody's und Fitch.",
+ "hinweis": "Ratings werden von Hand gepflegt. Nach Prüfung bei den Agenturen \"geprueft\" auf true setzen und \"stand\" aktualisieren. Skala: S&P und Fitch AAA bis D, Moody's Aaa bis C. unsicher = Quellen widersprachen sich. Estland ohne S&P (Rating laut biallo.de vom 10.2.2026 auf Wunsch des Emittenten zurückgezogen, nur eine Quelle).",
  "laender": {
   "AT": {
    "sp": "AA+",
@@ -25,9 +25,7 @@
    "sp": "A",
    "moodys": "A3",
    "fitch": "A",
-   "unsicher": [
-    "fitch"
-   ]
+   "unsicher": []
   },
   "CZ": {
    "sp": "AA-",
@@ -48,12 +46,10 @@
    "unsicher": []
   },
   "EE": {
-   "sp": "A+",
+   "sp": null,
    "moodys": "A1",
    "fitch": "A+",
-   "unsicher": [
-    "sp"
-   ]
+   "unsicher": []
   },
   "EL": {
    "sp": "BBB",
@@ -106,7 +102,7 @@
   "LT": {
    "sp": "A",
    "moodys": "A2",
-   "fitch": "A",
+   "fitch": "A+",
    "unsicher": []
   },
   "LU": {
@@ -141,8 +137,8 @@
   },
   "PT": {
    "sp": "A+",
-   "moodys": "A3",
-   "fitch": "A",
+   "moodys": "A2",
+   "fitch": "A+",
    "unsicher": []
   },
   "RO": {

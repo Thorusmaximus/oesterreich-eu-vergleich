@@ -1032,8 +1032,9 @@ function stufe(agentur, r, land) {
   return i + 1;
 }
 function zeile(code, name, r) {
-  const stufen = [stufe("sp", r.sp, code), stufe("moodys", r.moodys, code), stufe("fitch", r.fitch, code)];
-  const schnitt = Math.round(stufen.reduce((a, b) => a + b, 0) / 3 * 100) / 100;
+  const stufen = [["sp", r.sp], ["moodys", r.moodys], ["fitch", r.fitch]].map(([k, v]) => v == null ? null : stufe(k, v, code)); // null = Agentur bewertet das Land nicht (mehr)
+  const vor = stufen.filter(x => x != null);
+  const schnitt = Math.round(vor.reduce((a, b) => a + b, 0) / vor.length * 100) / 100;
   const text = SKALA_SP[Math.min(SKALA_SP.length, Math.max(1, Math.round(schnitt))) - 1];
   return { code, name, sp: r.sp, moodys: r.moodys, fitch: r.fitch, stufen, schnitt, schnittText: text, unsicher: r.unsicher || [] };
 }
