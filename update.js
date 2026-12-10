@@ -375,9 +375,9 @@ const INDICATORS = [
   ,{ id: "pensionsausgaben", name: "Pensionsausgaben", takt: "jahr", dataset: "spr_exp_pens",
     filter: "unit=PC_GDP&spdepb=TOTAL&spdepm=TOTAL", absolut: { hochrechnen: true }, alternativen: [ { dataset: "spr_exp_pens", filter: "unit=PC_GDP&spdepb=TOTAL&spdepm=TOTAL" } ],
     maxAlter: 36, dez: 1, suffix: " %", diffEinheit: "% des BIP", minLaender: 20,
-    einheit: "Pensionsausgaben in % des BIP", rangText: "Rang 1 = niedrigste Pensionsausgaben",
-    hinweis: "Gewertet wird: Niedrigere Ausgaben gelten als besser, weil sie den Staatshaushalt weniger belasten. Die Ausgaben hängen aber vom Altersaufbau der Bevölkerung ab, und hohe Ausgaben bedeuten nicht automatisch hohe Pensionen.",
-    typ: "niedrig", schwelle: 0.2, mock: { base: 11, step: 0.4 } }
+    einheit: "Pensionsausgaben in % des BIP", rangText: "Rang 1 = niedrigste Pensionsausgaben (ohne Wertung, ob höhere oder niedrigere Ausgaben besser sind)",
+    hinweis: "Der Trend wird neutral als höher oder niedriger angezeigt. Niedrigere Ausgaben entlasten den Staatshaushalt, höhere Ausgaben können aber auch höhere Pensionen bedeuten. Die Ausgaben hängen außerdem vom Altersaufbau der Bevölkerung ab, und hohe Ausgaben bedeuten nicht automatisch hohe Pensionen.",
+    typ: "neutral", trendNeutral: true, umstritten: true, schwelleFix: true, schwelle: 0.2, mock: { base: 11, step: 0.4 } }
   ,{ id: "ersatzquote", name: "Pensionshöhe (Ersatzquote)", takt: "jahr", dataset: "ilc_pnp3", faktor: 100,
     filter: "sex=T", alternativen: [ { dataset: "ilc_pnp3", filter: "sex=T&indic_il=AGG_RR" }, { dataset: "ilc_pnp3", filter: "sex=T&unit=PC" } ],
     maxAlter: 26, dez: 0, suffix: " %", diffEinheit: "%", minLaender: 20,

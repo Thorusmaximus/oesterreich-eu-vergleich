@@ -346,6 +346,7 @@
     "Ob mehr Staatsinvestitionen besser sind, hängt auch von der Finanzierung ab, deshalb steht die Kennzahl ohne Wertung":"Whether more government investment is better also depends on how it is financed, so the indicator is not rated",
     "Rang 1 = höchste Ersatzquote (ohne Wertung)":"Rank 1 = highest replacement rate (not rated)",
     "Rang 1 = höchste Staatsinvestitionen im Verhältnis zur Wirtschaftsleistung (ohne Wertung)":"Rank 1 = highest government investment relative to economic output (not rated)",
+    "Rang 1 = niedrigste Pensionsausgaben (ohne Wertung, ob höhere oder niedrigere Ausgaben besser sind)":"Rank 1 = lowest pension spending (not rated: whether higher or lower spending is better)",
     "Rang 1 = niedrigste Staatsquote (ohne Wertung, ob eine höhere oder niedrigere Quote besser ist)":"Rank 1 = lowest government spending ratio (not rated: whether a higher or lower ratio is better is left open)",
     "Rang 1 = niedrigste Steuer- und Abgabenquote (ohne Wertung, ob eine höhere oder niedrigere Quote besser ist)":"Rank 1 = lowest tax and contribution ratio (not rated: whether a higher or lower ratio is better is left open)",
     "Mittelwert aller Plätze Österreichs bei den 26 Kennzahlen mit Wertung, für die es einen Platz bei Amtsantritt und heute gibt":"Average of all Austrian ranks across the 26 rated indicators that have a rank both when taking office and today"
