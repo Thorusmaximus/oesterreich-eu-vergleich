@@ -593,9 +593,10 @@ else {
     var gut=function(x){ return i.typ==="niedrig" ? x<0 : x>0; }; return {i:i,davorGut:gut(d),jetztGut:gut(jetzt)}; };
   var W=L.map(wende).filter(Boolean).filter(function(w){ return eins(w.i); }); seen={};
   var zumB=W.filter(function(w){ return !w.davorGut&&w.jetztGut; }), zumS=W.filter(function(w){ return w.davorGut&&!w.jetztGut; });
+  var zo={direkt:0,teils:1,kaum:2}, zsort=function(x,y){ return (zo[x.i.zustaendig]||0)-(zo[y.i.zustaendig]||0); }; zumB.sort(zsort); zumS.sort(zsort); // Kehrtwenden: zuerst Kennzahlen, bei denen der Bund mehr Spielraum hat
   var A=L.map(function(i){ return {i:i,d:dR(i)}; }).filter(function(x){ return eins(x.i); }); seen={};
   A.sort(function(a,b){ return b.d-a.d; });
-  var auf=A.filter(function(x){ return x.d>=1; }).slice(0,3), ab=A.slice().reverse().filter(function(x){ return x.d<=-1; }).slice(0,3);
+  var auf=A.filter(function(x){ return x.d>=3; }).slice(0,6), ab=A.slice().reverse().filter(function(x){ return x.d<=-3; }).slice(0,6);
   var li=function(i,extra){ return '<li><a href="indikator.html?id='+encodeURIComponent(i.id)+'">'+i.name+'</a>'+window.zstBadge(i)+(extra?' <small>'+extra+'</small>':'')+'</li>'; };
   var pl=function(x){ var d=Math.round(Math.abs(x.d)); return 'Platz '+x.i.seitStart.rang+' → '+x.i.oesterreich.rang+' ('+d+(d===1?' Platz':' Plätze')+')'; };
   // Rätsel des Monats
@@ -604,8 +605,8 @@ else {
   var html='';
   if(zumB.length||zumS.length||auf.length||ab.length){
     html+='<div class="bwg">';
-    if(zumB.length) html+='<div><h3 class="good">Kehrtwende zum Besseren</h3><p class="note">Davor schlechter geworden, seit dem Amtsantritt besser.</p><ul>'+zumB.slice(0,4).map(function(w){ return li(w.i); }).join('')+'</ul></div>';
-    if(zumS.length) html+='<div><h3 class="bad">Kehrtwende zum Schlechteren</h3><p class="note">Davor besser geworden, seit dem Amtsantritt schlechter.</p><ul>'+zumS.slice(0,4).map(function(w){ return li(w.i); }).join('')+'</ul></div>';
+    if(zumB.length) html+='<div><h3 class="good">Kehrtwende zum Besseren</h3><p class="note">Davor schlechter geworden, seit dem Amtsantritt besser.</p><ul>'+zumB.slice(0,6).map(function(w){ return li(w.i); }).join('')+'</ul></div>';
+    if(zumS.length) html+='<div><h3 class="bad">Kehrtwende zum Schlechteren</h3><p class="note">Davor besser geworden, seit dem Amtsantritt schlechter.</p><ul>'+zumS.slice(0,6).map(function(w){ return li(w.i); }).join('')+'</ul></div>';
     if(auf.length) html+='<div><h3 class="good">🏆 Größte Aufsteiger im EU-Ranking</h3><ul>'+auf.map(function(x){ return li(x.i,pl(x)); }).join('')+'</ul></div>';
     if(ab.length) html+='<div><h3 class="bad">Größte Absteiger im EU-Ranking</h3><ul>'+ab.map(function(x){ return li(x.i,pl(x)); }).join('')+'</ul></div>';
     html+='</div>'; }
