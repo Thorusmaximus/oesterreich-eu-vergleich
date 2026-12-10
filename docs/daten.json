@@ -60842,6 +60842,1003 @@
    "gruppe": "Gesellschaft"
   },
   {
+   "id": "asylRueckstau",
+   "name": "Asylverfahren: Rückstau",
+   "pfeilModus": "wert",
+   "typ": "niedrig",
+   "dez": 1,
+   "suffix": " Monate",
+   "diffEinheit": "Monate",
+   "hinweis": "Gezählt wird, wie viele Monate es dauern würde, alle laufenden Verfahren zu entscheiden, wenn weiter so viele Anträge pro Monat eingehen wie im jeweiligen Monat. Das ist ein Maß dafür, wie schnell ein Land Anträge abarbeitet, unabhängig davon, wie viele Menschen Anträge stellen. Es ist keine genaue Verfahrensdauer: Nach einem starken Anstieg der Anträge steigt der Wert vorübergehend, auch wenn die Behörden schnell arbeiten. Bewertet wird nur die Abarbeitung, nicht die Zahl der Anträge.",
+   "umfrage": null,
+   "umstritten": false,
+   "trendNeutral": false,
+   "schwelle": 0.61,
+   "schwelleArt": "relativ",
+   "datensatz": "migr_asypenctzm",
+   "datensaetze": [
+    "migr_asypenctzm",
+    "migr_asyappctzm"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": "Der Wert wird aus zwei Eurostat-Zahlen berechnet: der Gesamtmenge im Land geteilt durch die Einwohnerzahl (Durchschnittsbevölkerung des Jahres), damit große und kleine Länder vergleichbar sind.",
+   "zusatz": null,
+   "takt": "monat",
+   "einheit": "Laufende Asylverfahren im Verhältnis zu den neuen Anträgen pro Monat (Monate, die es bei gleichbleibenden Anträgen dauern würde, den Rückstau abzubauen)",
+   "rangText": "Rang 1 = kleinster Rückstau",
+   "periode": "2026-09",
+   "vorherPeriode": "2026-06",
+   "anzahlLaender": 22,
+   "alter": 3,
+   "warnung": null,
+   "oesterreich": {
+    "wert": 15.7853,
+    "rang": 12,
+    "rangMid": 12,
+    "wertVorher": 20.7891,
+    "rangVorher": 17,
+    "schnitt": 17.4,
+    "schnittVorher": 21.9,
+    "veraenderung": -4.5,
+    "richtung": "sinkend",
+    "urteil": "besser"
+   },
+   "eu": 20.48,
+   "euMittelwert": true,
+   "beste": {
+    "code": "RO",
+    "name": "Rumänien",
+    "value": 0.8161,
+    "rank": 1,
+    "rankMid": 1,
+    "richtung": "sinkend",
+    "urteil": "besser",
+    "wertJetzt": 3.121,
+    "wertVorher": 4.16,
+    "rankStart": 2,
+    "rankStartMid": 2
+   },
+   "schlechteste": {
+    "code": "IT",
+    "name": "Italien",
+    "value": 66.488,
+    "rank": 22,
+    "rankMid": 22,
+    "richtung": "steigend",
+    "urteil": "schlechter",
+    "wertJetzt": 69.323,
+    "wertVorher": 25.979,
+    "rankStart": 13,
+    "rankStartMid": 13
+   },
+   "rangVerlauf": [
+    {
+     "t": "2021-10",
+     "rang": 10,
+     "n": 27
+    },
+    {
+     "t": "2021-11",
+     "rang": 8,
+     "n": 27
+    },
+    {
+     "t": "2021-12",
+     "rang": 11,
+     "n": 27
+    },
+    {
+     "t": "2022-01",
+     "rang": 12,
+     "n": 27
+    },
+    {
+     "t": "2022-02",
+     "rang": 14,
+     "n": 27
+    },
+    {
+     "t": "2022-03",
+     "rang": 16,
+     "n": 27
+    },
+    {
+     "t": "2022-04",
+     "rang": 8,
+     "n": 27
+    },
+    {
+     "t": "2022-05",
+     "rang": 9,
+     "n": 27
+    },
+    {
+     "t": "2022-06",
+     "rang": 6,
+     "n": 27
+    },
+    {
+     "t": "2022-07",
+     "rang": 4,
+     "n": 27
+    },
+    {
+     "t": "2022-08",
+     "rang": 6,
+     "n": 27
+    },
+    {
+     "t": "2022-09",
+     "rang": 5,
+     "n": 27
+    },
+    {
+     "t": "2022-10",
+     "rang": 6,
+     "n": 27
+    },
+    {
+     "t": "2022-11",
+     "rang": 6,
+     "n": 27
+    },
+    {
+     "t": "2022-12",
+     "rang": 11,
+     "n": 27
+    },
+    {
+     "t": "2023-01",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2023-02",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2023-03",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2023-04",
+     "rang": 14,
+     "n": 27
+    },
+    {
+     "t": "2023-05",
+     "rang": 12,
+     "n": 27
+    },
+    {
+     "t": "2023-06",
+     "rang": 10,
+     "n": 27
+    },
+    {
+     "t": "2023-07",
+     "rang": 11,
+     "n": 27
+    },
+    {
+     "t": "2023-08",
+     "rang": 10,
+     "n": 27
+    },
+    {
+     "t": "2023-09",
+     "rang": 9,
+     "n": 27
+    },
+    {
+     "t": "2023-10",
+     "rang": 10,
+     "n": 27
+    },
+    {
+     "t": "2023-11",
+     "rang": 25,
+     "n": 27
+    },
+    {
+     "t": "2023-12",
+     "rang": 21,
+     "n": 27
+    },
+    {
+     "t": "2024-01",
+     "rang": 20,
+     "n": 27
+    },
+    {
+     "t": "2024-02",
+     "rang": 18,
+     "n": 27
+    },
+    {
+     "t": "2024-03",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2024-04",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2024-05",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2024-06",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2024-07",
+     "rang": 21,
+     "n": 27
+    },
+    {
+     "t": "2024-08",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2024-09",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2024-10",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2024-11",
+     "rang": 16,
+     "n": 27
+    },
+    {
+     "t": "2024-12",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2025-01",
+     "rang": 16,
+     "n": 27
+    },
+    {
+     "t": "2025-02",
+     "rang": 18,
+     "n": 27
+    },
+    {
+     "t": "2025-03",
+     "rang": 16,
+     "n": 27
+    },
+    {
+     "t": "2025-04",
+     "rang": 16,
+     "n": 27
+    },
+    {
+     "t": "2025-05",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2025-06",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2025-07",
+     "rang": 16,
+     "n": 27
+    },
+    {
+     "t": "2025-08",
+     "rang": 15,
+     "n": 27
+    },
+    {
+     "t": "2025-09",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2025-10",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2025-11",
+     "rang": 18,
+     "n": 27
+    },
+    {
+     "t": "2025-12",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2026-01",
+     "rang": 18,
+     "n": 27
+    },
+    {
+     "t": "2026-02",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2026-03",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2026-04",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2026-05",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2026-06",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2026-07",
+     "rang": 15,
+     "n": 26
+    },
+    {
+     "t": "2026-08",
+     "rang": 13,
+     "n": 25
+    },
+    {
+     "t": "2026-09",
+     "rang": 12,
+     "n": 22
+    }
+   ],
+   "rangVergleich": [
+    {
+     "label": "bei Regierungsantritt",
+     "t": "2025-03",
+     "rang": 16,
+     "rangMid": 16,
+     "n": 27,
+     "regierung": true
+    }
+   ],
+   "seitStart": {
+    "t": "2025-03",
+    "wert": 20.4044,
+    "rang": 16,
+    "rangMid": 16,
+    "n": 27,
+    "schnitt": 18.4,
+    "veraenderung": -1.1,
+    "richtung": "sinkend",
+    "urteil": "besser",
+    "euVeraenderung": 1.4,
+    "euUrteil": "besser"
+   },
+   "rueckblick": null,
+   "zaehltNicht": false,
+   "laender": [
+    {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": 0.8161,
+     "rank": 1,
+     "rankMid": 1,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 3.121,
+     "wertVorher": 4.16,
+     "rankStart": 2,
+     "rankStartMid": 2
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 1.3333,
+     "rank": 2,
+     "rankMid": 2,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 1.466,
+     "wertVorher": 5.974,
+     "rankStart": 3,
+     "rankStartMid": 3
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 2.15,
+     "rank": 3,
+     "rankMid": 3,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 2.334,
+     "wertVorher": 4.917,
+     "rankStart": 10,
+     "rankStartMid": 10
+    },
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": 2.2581,
+     "rank": 4,
+     "rankMid": 4,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 3.548,
+     "wertVorher": 7.258,
+     "rankStart": 1,
+     "rankStartMid": 1
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": 2.5,
+     "rank": 5,
+     "rankMid": 5,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 4.167,
+     "wertVorher": 5.833,
+     "rankStart": 7,
+     "rankStartMid": 7.5
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 4.4584,
+     "rank": 6,
+     "rankMid": 6.5,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 5.59,
+     "wertVorher": 7.48,
+     "rankStart": 6,
+     "rankStartMid": 6
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 4.5143,
+     "rank": 6,
+     "rankMid": 6.5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 4.052,
+     "wertVorher": 2.668,
+     "rankStart": 12,
+     "rankStartMid": 12
+    },
+    {
+     "code": "BG",
+     "name": "Bulgarien",
+     "value": 4.641,
+     "rank": 8,
+     "rankMid": 8,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 4.712,
+     "wertVorher": 5.254,
+     "rankStart": 19,
+     "rankStartMid": 19
+    },
+    {
+     "code": "SK",
+     "name": "Slowakei",
+     "value": 7.6667,
+     "rank": 9,
+     "rankMid": 9,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 5.489,
+     "wertVorher": 11.833,
+     "rankStart": 15,
+     "rankStartMid": 15
+    },
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": 9.336,
+     "rank": 10,
+     "rankMid": 10,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 12.201,
+     "wertVorher": 9.053,
+     "rankStart": 9,
+     "rankStartMid": 9
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 9.5435,
+     "rank": 11,
+     "rankMid": 11,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 11.066,
+     "wertVorher": 18.66,
+     "rankStart": 22,
+     "rankStartMid": 22
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 15.7853,
+     "rank": 12,
+     "rankMid": 12,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 17.359,
+     "wertVorher": 21.878,
+     "rankStart": 16,
+     "rankStartMid": 16
+    },
+    {
+     "code": "DK",
+     "name": "Dänemark",
+     "value": 16.7097,
+     "rank": 13,
+     "rankMid": 13,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 21.004,
+     "wertVorher": 18.621,
+     "rankStart": 14,
+     "rankStartMid": 14
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 27.413,
+     "rank": 14,
+     "rankMid": 14,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 27.574,
+     "wertVorher": 28.48,
+     "rankStart": 18,
+     "rankStartMid": 18
+    },
+    {
+     "code": "MT",
+     "name": "Malta",
+     "value": 28.2857,
+     "rank": 15,
+     "rankMid": 15,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 21.647,
+     "wertVorher": 21.593,
+     "rankStart": 25,
+     "rankStartMid": 25
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 30.2572,
+     "rank": 16,
+     "rankMid": 16,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 31.754,
+     "wertVorher": 30.487,
+     "rankStart": 24,
+     "rankStartMid": 24
+    },
+    {
+     "code": "PL",
+     "name": "Polen",
+     "value": 35,
+     "rank": 17,
+     "rankMid": 17,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 29.668,
+     "wertVorher": 23.787,
+     "rankStart": 7,
+     "rankStartMid": 7.5
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 37.2966,
+     "rank": 18,
+     "rankMid": 18,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 40.785,
+     "wertVorher": 36.776,
+     "rankStart": 20,
+     "rankStartMid": 20
+    },
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 43.549,
+     "rank": 19,
+     "rankMid": 19,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 39.258,
+     "wertVorher": 31.023,
+     "rankStart": 23,
+     "rankStartMid": 23
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 45.7222,
+     "rank": 20,
+     "rankMid": 20,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 42.286,
+     "wertVorher": 41.023,
+     "rankStart": 21,
+     "rankStartMid": 21
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 54.9324,
+     "rank": 21,
+     "rankMid": 21,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 68.904,
+     "wertVorher": 78.746,
+     "rankStart": 26,
+     "rankStartMid": 26
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 66.488,
+     "rank": 22,
+     "rankMid": 22,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 69.323,
+     "wertVorher": 25.979,
+     "rankStart": 13,
+     "rankStartMid": 13
+    }
+   ],
+   "schweiz": {
+    "wert": 7.7524,
+    "periode": "2026-09"
+   },
+   "verlauf": [
+    {
+     "t": "2021-10",
+     "at": 4.4226,
+     "eu": 10.7248
+    },
+    {
+     "t": "2021-11",
+     "at": 4.2301,
+     "eu": 10.0402
+    },
+    {
+     "t": "2021-12",
+     "at": 6.0183,
+     "eu": 12.0508
+    },
+    {
+     "t": "2022-01",
+     "at": 7.9493,
+     "eu": 12.3698
+    },
+    {
+     "t": "2022-02",
+     "at": 7.8999,
+     "eu": 12.4697
+    },
+    {
+     "t": "2022-03",
+     "at": 5.9268,
+     "eu": 9.4032
+    },
+    {
+     "t": "2022-04",
+     "at": 5.5843,
+     "eu": 12.8395
+    },
+    {
+     "t": "2022-05",
+     "at": 5.0232,
+     "eu": 11.0563
+    },
+    {
+     "t": "2022-06",
+     "at": 3.5408,
+     "eu": 10.5289
+    },
+    {
+     "t": "2022-07",
+     "at": 3.4324,
+     "eu": 10.4972
+    },
+    {
+     "t": "2022-08",
+     "at": 3.1004,
+     "eu": 9.317
+    },
+    {
+     "t": "2022-09",
+     "at": 3.174,
+     "eu": 8.3331
+    },
+    {
+     "t": "2022-10",
+     "at": 3.1721,
+     "eu": 7.9667
+    },
+    {
+     "t": "2022-11",
+     "at": 4.749,
+     "eu": 8.238
+    },
+    {
+     "t": "2022-12",
+     "at": 7.6957,
+     "eu": 10.112
+    },
+    {
+     "t": "2023-01",
+     "at": 11.1911,
+     "eu": 9.7999
+    },
+    {
+     "t": "2023-02",
+     "at": 15.9125,
+     "eu": 11.0257
+    },
+    {
+     "t": "2023-03",
+     "at": 11.8164,
+     "eu": 9.8134
+    },
+    {
+     "t": "2023-04",
+     "at": 10.6705,
+     "eu": 12.2644
+    },
+    {
+     "t": "2023-05",
+     "at": 8.0487,
+     "eu": 10.6856
+    },
+    {
+     "t": "2023-06",
+     "at": 7.1033,
+     "eu": 10.3249
+    },
+    {
+     "t": "2023-07",
+     "at": 6.5881,
+     "eu": 11.0644
+    },
+    {
+     "t": "2023-08",
+     "at": 5.4422,
+     "eu": 10.0351
+    },
+    {
+     "t": "2023-09",
+     "at": 4.9158,
+     "eu": 9.7364
+    },
+    {
+     "t": "2023-10",
+     "at": 4.5448,
+     "eu": 8.8373
+    },
+    {
+     "t": "2023-11",
+     "at": 16.0621,
+     "eu": 9.6629
+    },
+    {
+     "t": "2023-12",
+     "at": 15.2627,
+     "eu": 13.6749
+    },
+    {
+     "t": "2024-01",
+     "at": 16.0725,
+     "eu": 12.1325
+    },
+    {
+     "t": "2024-02",
+     "at": 15.8397,
+     "eu": 13.8102
+    },
+    {
+     "t": "2024-03",
+     "at": 13.8105,
+     "eu": 14.2596
+    },
+    {
+     "t": "2024-04",
+     "at": 14.6812,
+     "eu": 13.9111
+    },
+    {
+     "t": "2024-05",
+     "at": 13.2695,
+     "eu": 14.0783
+    },
+    {
+     "t": "2024-06",
+     "at": 17.2647,
+     "eu": 15.3744
+    },
+    {
+     "t": "2024-07",
+     "at": 17.3028,
+     "eu": 14.5907
+    },
+    {
+     "t": "2024-08",
+     "at": 17.5316,
+     "eu": 15.9842
+    },
+    {
+     "t": "2024-09",
+     "at": 15.7034,
+     "eu": 14.782
+    },
+    {
+     "t": "2024-10",
+     "at": 11.9543,
+     "eu": 13.1731
+    },
+    {
+     "t": "2024-11",
+     "at": 15.5926,
+     "eu": 15.3166
+    },
+    {
+     "t": "2024-12",
+     "at": 15.6613,
+     "eu": 18.1691
+    },
+    {
+     "t": "2025-01",
+     "at": 14.944,
+     "eu": 16.6065
+    },
+    {
+     "t": "2025-02",
+     "at": 19.9721,
+     "eu": 18.4689
+    },
+    {
+     "t": "2025-03",
+     "at": 20.4044,
+     "eu": 19.0681
+    },
+    {
+     "t": "2025-04",
+     "at": 18.827,
+     "eu": 22.1433
+    },
+    {
+     "t": "2025-05",
+     "at": 18.25,
+     "eu": 19.9684
+    },
+    {
+     "t": "2025-06",
+     "at": 22.2906,
+     "eu": 20.4925
+    },
+    {
+     "t": "2025-07",
+     "at": 15.7152,
+     "eu": 18.1061
+    },
+    {
+     "t": "2025-08",
+     "at": 17.1753,
+     "eu": 18.6997
+    },
+    {
+     "t": "2025-09",
+     "at": 16.8414,
+     "eu": 16.3979
+    },
+    {
+     "t": "2025-10",
+     "at": 18.1407,
+     "eu": 15.8602
+    },
+    {
+     "t": "2025-11",
+     "at": 22.4155,
+     "eu": 18.38
+    },
+    {
+     "t": "2025-12",
+     "at": 23.1333,
+     "eu": 21.2926
+    },
+    {
+     "t": "2026-01",
+     "at": 22.8466,
+     "eu": 19.4164
+    },
+    {
+     "t": "2026-02",
+     "at": 24.2,
+     "eu": 21.4589
+    },
+    {
+     "t": "2026-03",
+     "at": 24.0497,
+     "eu": 20.5701
+    },
+    {
+     "t": "2026-04",
+     "at": 22.8375,
+     "eu": 22.4721
+    },
+    {
+     "t": "2026-05",
+     "at": 22.0065,
+     "eu": 22.9181
+    },
+    {
+     "t": "2026-06",
+     "at": 20.7891,
+     "eu": 29.3189
+    },
+    {
+     "t": "2026-07",
+     "at": 17.5119,
+     "eu": 24.88
+    },
+    {
+     "t": "2026-08",
+     "at": 18.7792,
+     "eu": 27.35
+    },
+    {
+     "t": "2026-09",
+     "at": 15.7853,
+     "eu": 20.48
+    }
+   ],
+   "geaendert": "2026-12-10",
+   "zustaendig": "direkt",
+   "erklaerung": "Wie viele Monate es dauern würde, alle laufenden Asylverfahren zu entscheiden, wenn pro Monat so viele neue Anträge eingehen wie im aktuellen Monat. Das zeigt, wie schnell die Behörden Anträge abarbeiten, unabhängig davon, wie viele Menschen Anträge stellen. Nach einem plötzlichen Anstieg der Anträge steigt der Wert vorübergehend.",
+   "gruppe": "Gesellschaft"
+  },
+  {
    "id": "lebenszufriedenheit",
    "name": "Lebenszufriedenheit",
    "pfeilModus": "wert",
