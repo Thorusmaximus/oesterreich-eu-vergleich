@@ -250,7 +250,6 @@ function startPlatz(i){ var s=i.seitStart; return (i.typ==="neutral" && !(i.rang
   } catch(e){}
 })();
 
-window.platzWort=function(p,n){ var d=Math.ceil(n/3); return p<=d ? "oberes Drittel" : p>n-d ? "unteres Drittel" : "Mittelfeld"; };
 
 // Auswahl-Chips mit drei Optionen: steht die längste Beschriftung an erster Stelle, bekommt sie die ganze erste Zeile, die anderen zwei teilen sich die zweite
 (function(){
