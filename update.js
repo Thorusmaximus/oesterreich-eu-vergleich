@@ -232,7 +232,7 @@ const INDICATORS = [
     filter: "unit=PC_GDP&sector=S13&na_item=TE", // Gesamtausgaben des Staates in % des BIP (gov_10a_main ist aktueller als gov_10a_exp)
     einheit: "% des BIP: gesamte Staatsausgaben", diffEinheit: "%",
     rangText: "Rang 1 = niedrigste Staatsquote (ohne Wertung, ob eine höhere oder niedrigere Quote besser ist)",
-    typ: "neutral", trendNeutral: true, // Trend und Ranking ohne Wertung
+    typ: "neutral", rangNiedrigZuerst: true, trendNeutral: true, // Trend und Ranking ohne Wertung
     umstritten: true, // Wertung ist politisch umstritten: Hinweis wird angezeigt. typ "neutral" statt "niedrig" schaltet die Wertung ab.
     hinweis: "Der Trend wird neutral als höher oder niedriger angezeigt. Andere sehen einen hohen Staatsanteil als Vorteil, etwa für soziale Absicherung, Gesundheit und Bildung. Die Staatsquote zeigt, welcher Anteil der Wirtschaftsleistung (BIP) über den Staat ausgegeben wird.",
     maxAlter: 26, schwelle: 0.5, schwelleFix: true, mock: { base: 42, step: 1.6 } }
@@ -249,7 +249,7 @@ const INDICATORS = [
       passt: c => /D2/.test(c) && /D5/.test(c) && /D61/.test(c) } ,
     einheit: "% des BIP: Steuern und Sozialbeiträge (Quartalswerte: Summe der letzten 4 Quartale, ohne EU-Steuern)",
     rangText: "Rang 1 = niedrigste Steuer- und Abgabenquote (ohne Wertung, ob eine höhere oder niedrigere Quote besser ist)",
-    typ: "neutral", trendNeutral: true, // Trend und Ranking ohne Wertung
+    typ: "neutral", rangNiedrigZuerst: true, trendNeutral: true, // Trend und Ranking ohne Wertung
     umstritten: true,
     hinweis: "Der Trend wird neutral als höher oder niedriger angezeigt. Andere sehen hohe Abgaben als Voraussetzung für Leistungen wie Pensionen, Gesundheit und Bildung. Die Quote zeigt, welcher Anteil der Wirtschaftsleistung (BIP) als Steuern und Sozialbeiträge an den Staat geht.",
     maxAlter: 26, schwelle: 0.5, schwelleFix: true, mock: { base: 33, step: 1.1, ohneCH: true } }
@@ -377,7 +377,7 @@ const INDICATORS = [
     maxAlter: 36, dez: 1, suffix: " %", diffEinheit: "% des BIP", minLaender: 20,
     einheit: "Pensionsausgaben in % des BIP", rangText: "Rang 1 = niedrigste Pensionsausgaben (ohne Wertung, ob höhere oder niedrigere Ausgaben besser sind)",
     hinweis: "Der Trend wird neutral als höher oder niedriger angezeigt. Niedrigere Ausgaben entlasten den Staatshaushalt, höhere Ausgaben können aber auch höhere Pensionen bedeuten. Die Ausgaben hängen außerdem vom Altersaufbau der Bevölkerung ab, und hohe Ausgaben bedeuten nicht automatisch hohe Pensionen.",
-    typ: "neutral", trendNeutral: true, umstritten: true, schwelleFix: true, schwelle: 0.2, mock: { base: 11, step: 0.4 } }
+    typ: "neutral", rangNiedrigZuerst: true, trendNeutral: true, umstritten: true, schwelleFix: true, schwelle: 0.2, mock: { base: 11, step: 0.4 } }
   ,{ id: "ersatzquote", name: "Pensionshöhe (Ersatzquote)", takt: "jahr", dataset: "ilc_pnp3", faktor: 100,
     filter: "sex=T", alternativen: [ { dataset: "ilc_pnp3", filter: "sex=T&indic_il=AGG_RR" }, { dataset: "ilc_pnp3", filter: "sex=T&unit=PC" } ],
     maxAlter: 26, dez: 0, suffix: " %", diffEinheit: "%", minLaender: 20,
