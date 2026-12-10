@@ -634,7 +634,7 @@ else {
       var n=A.length, h=head;
       if(n<5){
         var i=Q[n]; setzeEinheit(i); var N=i.anzahlLaender;
-        h+='<p class="note">'+T('Frage '+(n+1)+' von 5 · bis zu 5 Punkte','Question '+(n+1)+' of 5 · up to 5 points')+'</p><p class="rf">'+T('Auf welchem Platz liegt Österreich bei ','Where does Austria rank on ')+'<b>'+esc(i.name)+'</b>?</p><p class="note">'+esc(i.rangText||'')+' · '+N+T(' Länder',' countries')+(i.periode?' · '+T('Stand ','as of ')+esc(i.periode):'')+'</p>'
+        h+='<p class="note">'+T('Frage '+(n+1)+' von 5 · bis zu 5 Punkte','Question '+(n+1)+' of 5 · up to 5 points')+'</p><p class="rf">'+T('Auf welchem Platz liegt Österreich bei ','Where does Austria rank on ')+'<b>'+esc(i.name)+'</b>?</p><p class="note">'+(i.einheit?T('Gemessen wird: ','Measured: ')+esc(i.einheit)+'<br>':'')+'<b>'+T('Platz 1 = ','Rank 1 = ')+esc((i.rangText||'').replace(/^Rang 1 = /,''))+'</b>'+(i.typ!=="neutral"&&!/^best/.test((i.rangText||'').replace(/^Rang 1 = /,''))?T(' (der beste Wert)',' (the best value)'):'')+T(', Platz ',', rank ')+N+T(' = das Gegenteil',' = the opposite')+'<br>'+N+T(' Länder',' countries')+(i.periode?' · '+T('Stand ','as of ')+esc(i.periode):'')+'</p>'
           +'<div class="rs"><span class="rw" id="rw">'+T('Platz ','Rank ')+Math.ceil(N/2)+'</span><input type="range" id="rr" min="1" max="'+N+'" value="'+Math.ceil(N/2)+'" aria-label="Rank"></div><p><button type="button" class="rb" id="rok">'+T('Antworten','Answer')+'</button></p>';
         body.innerHTML=h; var r=card.querySelector("#rr"), w=card.querySelector("#rw");
         r.oninput=function(){ w.textContent=T("Platz ","Rank ")+r.value; };
