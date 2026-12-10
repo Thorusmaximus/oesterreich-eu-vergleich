@@ -41671,7 +41671,7 @@
   },
   {
    "id": "pisaLesen",
-   "name": "PISA Lesen: unter Mindestniveau",
+   "name": "PISA Lesen",
    "pfeilModus": "wert",
    "typ": "niedrig",
    "dez": 1,
@@ -42232,7 +42232,7 @@
   },
   {
    "id": "pisaMathe",
-   "name": "PISA Mathematik: unter Mindestniveau",
+   "name": "PISA Mathematik",
    "pfeilModus": "wert",
    "typ": "niedrig",
    "dez": 1,
@@ -42793,7 +42793,7 @@
   },
   {
    "id": "pisaNaturwissenschaft",
-   "name": "PISA Naturwissenschaft: unter Mindestniveau",
+   "name": "PISA Naturwissenschaft",
    "pfeilModus": "wert",
    "typ": "niedrig",
    "dez": 1,
