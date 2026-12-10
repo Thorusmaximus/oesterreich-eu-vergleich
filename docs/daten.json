@@ -41671,7 +41671,7 @@
   },
   {
    "id": "pisaLesen",
-   "name": "Schwache Leseleistung (PISA)",
+   "name": "PISA Lesen: unter Mindestniveau",
    "pfeilModus": "wert",
    "typ": "niedrig",
    "dez": 1,
@@ -42232,7 +42232,7 @@
   },
   {
    "id": "pisaMathe",
-   "name": "Schwache Mathematikleistung (PISA)",
+   "name": "PISA Mathematik: unter Mindestniveau",
    "pfeilModus": "wert",
    "typ": "niedrig",
    "dez": 1,
@@ -42793,7 +42793,7 @@
   },
   {
    "id": "pisaNaturwissenschaft",
-   "name": "Schwache Leistung in Naturwissenschaft (PISA)",
+   "name": "PISA Naturwissenschaft: unter Mindestniveau",
    "pfeilModus": "wert",
    "typ": "niedrig",
    "dez": 1,
