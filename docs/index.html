@@ -602,12 +602,8 @@ else {
   var R=L.filter(function(i){ return i.anzahlLaender>=24; }), now=new Date(), idx=R.length?Math.floor((now.getTime()-now.getTimezoneOffset()*60000)/864e5)%R.length:0, ri=R[idx];
   var MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"][now.getMonth()];
   var html='';
-  var DI=D.indikatoren.filter(function(i){ return i.zustaendig==="direkt" && i.oesterreich && i.anzahlLaender && i.seitStart && i.seitStart.rang!=null && i.seitStart.n; }).map(function(i){ var rated=gew(i), d=dR(i); return {i:i,d:d,rated:rated}; }).sort(function(x,y){ return y.d-x.d; });
-  var urt=function(x){ var u=x.i.seitStart.urteil; return x.rated ? (u==="besser"?"besser geworden":u==="schlechter"?"schlechter geworden":"unverändert") : "ohne Wertung"; };
-  var plz=function(x){ var r=Math.round(x.d); return 'Platz '+x.i.seitStart.rang+' → '+x.i.oesterreich.rang+(r?' ('+Math.abs(r)+(Math.abs(r)===1?' Platz ':' Plätze ')+(r>0?'besser':'schlechter')+')':' (unverändert)'); };
-  if(zumB.length||zumS.length||auf.length||ab.length||DI.length){
+  if(zumB.length||zumS.length||auf.length||ab.length){
     html+='<div class="bwg">';
-    if(DI.length) html+='<div class="bwd"><h3>Bei Kennzahlen mit „Bund: direkt“</h3><p class="note">Hier legt der Bund die Größe selbst fest. Gezeigt wird die Veränderung seit dem Amtsantritt.</p><ul>'+DI.map(function(x){ return li(x.i,urt(x)+', '+plz(x)); }).join('')+'</ul></div>';
     if(zumB.length) html+='<div><h3 class="good">Kehrtwende zum Besseren</h3><p class="note">Davor schlechter geworden, seit dem Amtsantritt besser.</p><ul>'+zumB.slice(0,4).map(function(w){ return li(w.i); }).join('')+'</ul></div>';
     if(zumS.length) html+='<div><h3 class="bad">Kehrtwende zum Schlechteren</h3><p class="note">Davor besser geworden, seit dem Amtsantritt schlechter.</p><ul>'+zumS.slice(0,4).map(function(w){ return li(w.i); }).join('')+'</ul></div>';
     if(auf.length) html+='<div><h3 class="good">🏆 Größte Aufsteiger im EU-Ranking</h3><ul>'+auf.map(function(x){ return li(x.i,pl(x)); }).join('')+'</ul></div>';
