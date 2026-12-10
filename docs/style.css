@@ -653,3 +653,7 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .tile .more.zrow .zst-b{margin-left:0}
 
 @media(max-width:480px){.zst{flex-wrap:nowrap;gap:5px}.zst .zl,.zst .zn{display:none}.zst button{font-size:.76rem;padding:4px 9px;white-space:nowrap}.zst .info{flex:none}}
+
+.rtl{margin:0 0 14px}.rtl .gh{margin:0 0 6px}.rtl .rf{font-size:1.05rem;margin:4px 0}.rtl .rs{display:flex;align-items:center;gap:12px;margin:10px 0}.rtl .rw{flex:none;min-width:5.6em;font-weight:700;font-size:1.05rem}.rtl input[type=range]{flex:1;min-width:0}
+.rtl .rb{font:inherit;font-weight:600;padding:8px 18px;border:1px solid var(--eu);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.rtl .rl{list-style:none;margin:6px 0 12px;padding:0}.rtl .rl li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line);font-size:.9rem}.rtl .rl small{font-weight:400;color:var(--mut)}
