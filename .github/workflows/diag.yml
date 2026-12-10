@@ -1,5 +1,7 @@
 name: diag
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   d:
     runs-on: ubuntu-latest
@@ -7,7 +9,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           sudo apt-get install -y poppler-utils >/dev/null 2>&1
-          curl -sL -o av.pdf "https://www.parlament.gv.at/dokument/unterlagen/Gesetzesbeschluesse-NR-Abstimmungsverhalten-XXVIII.GP.pdf"; ls -l av.pdf; file av.pdf
-          pdftotext -layout av.pdf av.txt; wc -l av.txt; head -80 av.txt; echo ====; sed -n 400,440p av.txt; echo ====; tail -30 av.txt
-          echo ==== API
-          curl -s -X POST -H 'Content-Type: application/json' -d '{"NRBR":["NR"],"GP_CODE":["XXVIII"],"VHG":["BNR"]}' "https://www.parlament.gv.at/Filter/api/filter/data/101?js=eval&showAll=true" | head -c 3000
+          mkdir -p diagdata
+          curl -sL -o diagdata/av.pdf "https://www.parlament.gv.at/dokument/unterlagen/Gesetzesbeschluesse-NR-Abstimmungsverhalten-XXVIII.GP.pdf"
+          pdftotext -bbox-layout diagdata/av.pdf diagdata/av.xml
+          pdftoppm -r 70 -f 1 -l 1 -png diagdata/av.pdf diagdata/p
+          git config user.name bot; git config user.email bot@x; git add diagdata; git commit -qm "diagdata"; git pull -q --rebase; git push -q
