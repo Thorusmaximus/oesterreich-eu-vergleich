@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=8079fa42">
+<link rel="stylesheet" href="style.css?v=da60136b">
 </head>
 <body>
 <main>
@@ -627,7 +627,7 @@ else {
     var EN=false; try{ EN=localStorage.getItem("lang")==="en"; }catch(e){} var T=function(d,e){ return EN?e:d; };
     var pkt=function(i,g){ return Math.max(0,5-Math.abs(g-i.oesterreich.rang)); };
     var esc=function(x){ return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;"); };
-    var titel='<h2 class="gh">🧩 <span style="white-space:nowrap">Schätzspiel'+infoIcon("Fünf Fragen pro Runde: Wo liegt Österreich im EU-Vergleich? Du schätzt den Platz. Genau richtig gibt 5 Punkte, jeder Platz daneben einen Punkt weniger, ab 5 Plätzen daneben 0. Ein reines Spiel: Es fließt nirgends in die Wertung der Seite ein. Die Fragen sind jedes Mal zufällig, du kannst so oft spielen, wie du willst.")+'</span></h2>', head='';
+    var titel='<h2 class="gh">🧩 <span style="white-space:nowrap">Wo steht Österreich? <small class="note" style="font-weight:400">(Spiel)</small>'+infoIcon("Fünf Fragen pro Runde: Wo liegt Österreich im EU-Vergleich? Du schätzt den Platz. Genau richtig gibt 5 Punkte, jeder Platz daneben einen Punkt weniger, ab 5 Plätzen daneben 0. Ein reines Spiel: Es fließt nirgends in die Wertung der Seite ein. Die Fragen sind jedes Mal zufällig, du kannst so oft spielen, wie du willst.")+'</span></h2>', head='';
     card.innerHTML='<summary><div class="stt">'+titel+'</div><span class="auf" aria-hidden="true"></span></summary>'; card.appendChild(body);
     card.querySelector("summary").addEventListener("click",function(e){ if(e.target.closest(".info")) e.preventDefault(); });
     var draw=function(){
@@ -644,8 +644,8 @@ else {
           card.querySelector("#rnx").onclick=draw; };
       } else {
         var sum=0, rows=Q.map(function(i,k){ var p=pkt(i,A[k]); sum+=p; return '<li><span>'+esc(i.name)+'</span><b>'+T('Platz ','Rank ')+i.oesterreich.rang+' <small>('+T('Tipp ','guess ')+A[k]+', '+p+' '+T('P.','pts')+')</small></b></li>'; }).join("");
-        var txt=T("Schätzspiel: "+sum+" von 25 Punkten. Wo liegt Österreich im EU-Vergleich? ","Guessing game: "+sum+" of 25 points. Where does Austria rank in the EU? ")+location.origin+location.pathname;
-        body.innerHTML=head+'<p class="rf"><b>'+T(sum+' von 25 Punkten',sum+' of 25 points')+'</b></p><ul class="rl">'+rows+'</ul><p><button type="button" class="rb" id="rcp">'+T('Ergebnis kopieren','Copy result')+'</button> <span class="note" id="rcm"></span></p><p><button type="button" class="rb" id="rnw">'+T('Nochmal spielen','Play again')+'</button></p>';
+        var txt=T("Wo steht Österreich? Ich habe "+sum+" von 25 Punkten. ","Where does Austria stand? I scored "+sum+" of 25 points. ")+location.origin+location.pathname;
+        body.innerHTML=head+'<p class="rf"><b>'+T(sum+' von 25 Punkten',sum+' of 25 points')+'</b></p><ul class="rl">'+rows+'</ul><p class="rbs"><button type="button" class="rb" id="rcp">'+T('Ergebnis kopieren','Copy result')+'</button> <button type="button" class="rb" id="rnw">'+T('Nochmal spielen','Play again')+'</button></p><p class="note" id="rcm"></p>';
         card.querySelector("#rnw").onclick=function(){ neu(); draw(); };
         card.querySelector("#rcp").onclick=function(){ var m=card.querySelector("#rcm"); try{ navigator.clipboard.writeText(txt).then(function(){ m.textContent=T("Kopiert.","Copied."); },function(){ m.textContent=txt; }); }catch(e){ m.textContent=txt; } };
       }
