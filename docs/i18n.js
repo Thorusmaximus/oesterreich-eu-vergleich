@@ -414,6 +414,18 @@
     "Ob mehr Wohnbauinvestitionen besser sind, hängt vom Bedarf ab, deshalb steht die Kennzahl ohne Wertung":"Whether more housing investment is better depends on need, so the indicator is not rated",
     "Wie viel Prozent der Wirtschaftsleistung in Neubau, Umbau und größere Sanierungen von Wohnungen investiert werden":"How many percent of economic output is invested in new construction, conversion and major renovation of dwellings"
   });
+
+  sd({
+    "Die Entwicklung läuft also schon seit vor dem Amtsantritt in dieselbe Richtung":"So the development has been going in the same direction since before taking office",
+    "Die Entwicklung hat sich also gedreht":"So the development has reversed"
+  });
+  var DSC = function(x){ x = x.trim(); if(x === "unverändert geblieben") return "stayed unchanged";
+    var m = /^(gestiegen|gesunken) \((.+?)(?:, (besser|schlechter) geworden)?\)$/.exec(x); if(!m) return x;
+    return (m[1] === "gestiegen" ? "risen" : "fallen") + " (" + gen(m[2]) + (m[3] ? ", got " + (m[3] === "besser" ? "better" : "worse") : "") + ")"; };
+  SP.unshift(
+    [/^Zum Einordnen: Davor \((.+) bis (.+)\) ist die Kennzahl (.+)$/, function(m){ return "For context: before (" + per(m[1]) + " to " + per(m[2]) + ") the indicator has " + DSC(m[3]); }],
+    [/^Seit dem Amtsantritt ist sie (.+)$/, function(m){ return "Since taking office it has " + DSC(m[1]); }]
+  );
   var nm = function(x){ x = x.trim(); return NAMEN[x] || ALLE[x] || x; };
   SP.unshift(
     [/^\((oberes Drittel|unteres Drittel|Mittelfeld)\)$/, function(m){ return "(" + NAMEN[m[1]] + ")"; }],
