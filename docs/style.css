@@ -651,3 +651,5 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 
 .tile .more.zrow{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .tile .more.zrow .zst-b{margin-left:0}
+
+@media(max-width:480px){.zst{flex-wrap:nowrap;gap:5px}.zst .zl,.zst .zn{display:none}.zst button{font-size:.76rem;padding:4px 9px;white-space:nowrap}.zst .info{flex:none}}
