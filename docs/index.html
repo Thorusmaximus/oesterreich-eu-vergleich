@@ -597,7 +597,7 @@ else {
   var li=function(i,extra){ return '<li><a href="indikator.html?id='+encodeURIComponent(i.id)+'">'+i.name+'</a>'+window.zstBadge(i)+(extra?' <small>'+extra+'</small>':'')+'</li>'; };
   var pl=function(x){ var d=Math.round(Math.abs(x.d)); return 'Platz '+x.i.seitStart.rang+' → '+x.i.oesterreich.rang+' ('+d+(d===1?' Platz':' Plätze')+')'; };
   // Rätsel des Monats
-  var R=L.filter(function(i){ return i.anzahlLaender>=24; }), now=new Date(), idx=R.length?(now.getFullYear()*12+now.getMonth())%R.length:0, ri=R[idx];
+  var R=L.filter(function(i){ return i.anzahlLaender>=24; }), now=new Date(), idx=R.length?Math.floor((now.getTime()-now.getTimezoneOffset()*60000)/864e5)%R.length:0, ri=R[idx];
   var MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"][now.getMonth()];
   var html='';
   if(zumB.length||zumS.length||auf.length||ab.length){
@@ -607,7 +607,7 @@ else {
     if(auf.length) html+='<div><h3 class="good">🏆 Größte Aufsteiger im EU-Ranking</h3><ul>'+auf.map(function(x){ return li(x.i,pl(x)); }).join('')+'</ul></div>';
     if(ab.length) html+='<div><h3 class="bad">Größte Absteiger im EU-Ranking</h3><ul>'+ab.map(function(x){ return li(x.i,pl(x)); }).join('')+'</ul></div>';
     html+='</div>'; }
-  if(ri){ html+='<h3 class="rh">Rätsel des Monats ('+MON+')</h3><p>Wo liegt Österreich bei <b>'+ri.name+'</b>? <small class="note">'+(ri.rangText||'')+'</small></p><div class="rq" role="group"><button type="button" data-b="0">Platz 1–9</button><button type="button" data-b="1">Platz 10–18</button><button type="button" data-b="2">Platz 19–27</button></div><p class="ra" hidden></p>'; }
+  if(ri){ html+='<h3 class="rh">Rätsel des Tages</h3><p>Wo liegt Österreich bei <b>'+ri.name+'</b>? <small class="note">'+(ri.rangText||'')+'</small></p><div class="rq" role="group"><button type="button" data-b="0">Platz 1–9</button><button type="button" data-b="1">Platz 10–18</button><button type="button" data-b="2">Platz 19–27</button></div><p class="ra" hidden></p>'; }
   if(!html) return;
   var sec=document.createElement("section"); sec.className="bew card"; sec.id="bewegt"; sec.innerHTML=html;
   var ziel=document.querySelector("details.sust")||document.getElementById("app"); ziel.parentNode.insertBefore(sec,ziel);
