@@ -1,6 +1,6 @@
 {
  "beispiel": false,
- "aktualisiert": "2026-12-09",
+ "aktualisiert": "2026-12-10",
  "quelle": "Eurostat",
  "regierung": {
   "name": "Regierung Stocker",
@@ -6475,7 +6475,7 @@
      "eu": 40.6324
     }
    ],
-   "geaendert": "2026-12-09",
+   "geaendert": "2026-12-10",
    "erklaerung": "Wie viel von der Wirtschaftsleistung als Steuern und Sozialversicherungsbeiträge beim Staat landet. 43 % heißt: Von je 100 Euro, die im Land erwirtschaftet werden, gehen 43 Euro als Abgaben an Staat und Sozialversicherung. Gebühren für bestimmte Leistungen zählen nicht dazu.",
    "gruppe": "Staatsfinanzen"
   },
@@ -7745,7 +7745,7 @@
     }
    ],
    "bestandEU": 451.99,
-   "geaendert": "2026-12-09",
+   "geaendert": "2026-12-10",
    "erklaerung": "Um wie viel Prozent die Einwohnerzahl im Vergleich zum Vorjahr (jeweils zum 1. Jänner) gewachsen oder geschrumpft ist. Das Wachstum entsteht aus Geburten, Sterbefällen und der Zuwanderung abzüglich der Abwanderung. Die Einwohnerzahl selbst steht darunter.",
    "gruppe": "Gesellschaft"
   },
@@ -9238,7 +9238,7 @@
      "eu": 6.3806
     }
    ],
-   "geaendert": "2026-12-09",
+   "geaendert": "2026-12-10",
    "erklaerung": "Wie stark sich die Preise für gekaufte Wohnungen und Häuser (neu und gebraucht) seit dem Amtsantritt der Regierung verändert haben. Gezeigt wird die Veränderung, nicht der Preis pro Quadratmeter. 10 % heißt: Eine Immobilie kostet im Schnitt 10 % mehr als zu Beginn. Die Preise sind nicht um die Inflation bereinigt.",
    "gruppe": "Preise und Kosten",
    "kontextHinweis": "Ein Tipp auf den Wert eines Landes zeigt zusätzlich, wie viel Prozent der Bevölkerung dort im Eigentum wohnen. So sieht man, wie viele Menschen steigende oder fallende Kaufpreise betreffen. Quelle: Eurostat."
@@ -11588,7 +11588,7 @@
     "privat": 0,
     "anteil": 22
    },
-   "geaendert": "2026-12-09",
+   "geaendert": "2026-12-10",
    "erklaerung": "Wie stark die Wirtschaft ohne den Beitrag des Staates gewachsen wäre. Vom Wirtschaftswachstum wird abgezogen, was der Staat selbst durch seine Ausgaben für Verwaltung, Gesundheit und Bildung dazu beigetragen hat. Spart der Staat, steigt der Wert. Das ist eine eigene Berechnung auf Basis von Eurostat-Daten und keine amtliche Kennzahl.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -18060,7 +18060,7 @@
      "eu": 60
     }
    ],
-   "geaendert": "2026-12-09",
+   "geaendert": "2026-12-10",
    "erklaerung": "Wie hoch die Pensionen der 65- bis 74-Jährigen im Vergleich zu den Einkommen der 50- bis 59-Jährigen sind (Ersatzquote). 60 % heißt: Die Pension beträgt im Schnitt 60 % des Einkommens, das man vor der Pension hatte, vor Steuern.",
    "gruppe": "Pensionen und Alter"
   },
@@ -23670,7 +23670,7 @@
      "eu": 75.8617
     }
    ],
-   "geaendert": "2026-12-09",
+   "geaendert": "2026-12-10",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "erklaerung": "Wie viele aktive Unternehmen es im Land je 1.000 Einwohner gibt, einschließlich Einzelunternehmen und Selbständigen ohne Beschäftigte (ohne Landwirtschaft). Ein höherer Wert gilt hier als besser, weil er für viel unternehmerische Aktivität steht. Er kann aber auch bedeuten, dass viele Menschen selbständig arbeiten, weil es wenige Angestelltenstellen gibt.",
    "gruppe": "Wirtschaft und Arbeit"
@@ -27274,7 +27274,7 @@
      "eu": 786.97
     }
    ],
-   "geaendert": "2026-12-09",
+   "geaendert": "2026-12-10",
    "erklaerung": "Wie viele Kilometer jeder Einwohner im Schnitt pro Jahr mit der Bahn fährt (alle Fahrgäste im Land, geteilt durch die Einwohnerzahl). Ein Fahrgast, der 100 km fährt, zählt 100 Kilometer.",
    "gruppe": "Infrastruktur"
   },
@@ -28208,7 +28208,7 @@
      "eu": 17.2
     }
    ],
-   "geaendert": "2026-12-09",
+   "geaendert": "2026-12-10",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "erklaerung": "Wie viele Kilometer Autobahn es im Land je 100.000 Einwohner gibt. Die Zahl sagt nichts über Zustand und Auslastung.",
    "gruppe": "Infrastruktur"
@@ -28768,7 +28768,7 @@
      "eu": 29565.4358
     }
    ],
-   "geaendert": "2026-12-09",
+   "geaendert": "2026-12-10",
    "erklaerung": "Wie viel die börsennotierten Unternehmen eines Landes an der Börse zusammen wert sind (Börsenwert aller ihrer Aktien), geteilt durch die Zahl der Einwohner. Gezählt werden Unternehmen mit Sitz im Land, einschließlich Banken und Versicherungen. Die Zahl sagt nicht, wie viel davon den Einwohnern gehört, denn viele Aktien halten Anleger aus dem Ausland.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -29327,7 +29327,7 @@
      "eu": 74733.7659
     }
    ],
-   "geaendert": "2026-12-09",
+   "geaendert": "2026-12-10",
    "erklaerung": "Wie viel Unternehmen wert sind, die nicht an der Börse gehandelt werden (zum Beispiel Familienunternehmen, GmbHs und Firmen im Staatsbesitz), geteilt durch die Zahl der Einwohner. Weil diese Firmen keinen Börsenkurs haben, schätzen die Statistikämter den Wert nach eigenen Verfahren. Der Vergleich zwischen den Ländern ist deshalb weniger genau als beim Börsenwert.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -29886,7 +29886,7 @@
      "eu": 104299.2016
     }
    ],
-   "geaendert": "2026-12-09",
+   "geaendert": "2026-12-10",
    "erklaerung": "Der Wert aller Kapitalgesellschaften eines Landes, börsennotiert und nicht börsennotiert zusammen, geteilt durch die Zahl der Einwohner. Der nicht börsennotierte Teil beruht auf Schätzungen der Statistikämter und ist weniger genau als der Börsenwert.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -43848,6 +43848,1136 @@
    "geaendert": "2026-12-09",
    "erklaerung": "Wie sauber ein Land laut Transparency International wahrgenommen wird, auf einer Skala von 0 (sehr korrupt) bis 100 (sehr sauber). Der Index beruht auf Einschätzungen von Fachleuten und Führungskräften, nicht auf gezählten Fällen.",
    "gruppe": "Gesellschaft"
+  },
+  {
+   "id": "neubau",
+   "name": "Baugenehmigungen für Wohngebäude",
+   "pfeilModus": "wert",
+   "typ": "neutral",
+   "dez": 0,
+   "suffix": "",
+   "diffEinheit": "m² je 1.000 Einwohner",
+   "hinweis": "Gezählt wird die Nutzfläche der Wohngebäude, für die im Jahr eine Baugenehmigung erteilt wurde. Genehmigt ist nicht gebaut, und die Zahl der Wohnungen liegt bei Eurostat nicht vor. Wie viel Neubau nötig ist, hängt von Bevölkerungswachstum, Leerstand und Bestand ab, deshalb steht die Kennzahl ohne Wertung.",
+   "umfrage": null,
+   "umstritten": false,
+   "trendNeutral": true,
+   "schwelle": 15,
+   "schwelleArt": "fest",
+   "datensatz": "sts_cobp_a",
+   "datensaetze": [
+    "sts_cobp_a",
+    "demo_gind",
+    "demo_pjan"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": "Der Wert wird aus zwei Eurostat-Zahlen berechnet: der Gesamtmenge im Land geteilt durch die Einwohnerzahl (Durchschnittsbevölkerung des Jahres), damit große und kleine Länder vergleichbar sind.",
+   "zusatz": null,
+   "takt": "jahr",
+   "einheit": "Genehmigte Nutzfläche neuer Wohngebäude in m² je 1.000 Einwohner",
+   "rangText": "Rang 1 = meiste genehmigte Wohnfläche je Einwohner (ohne Wertung)",
+   "periode": "2025",
+   "vorherPeriode": "2024",
+   "anzahlLaender": 27,
+   "alter": 12,
+   "warnung": null,
+   "oesterreich": {
+    "wert": 412.748,
+    "rang": 17,
+    "rangMid": 17,
+    "wertVorher": 446.7213,
+    "rangVorher": 13,
+    "schnitt": 413,
+    "schnittVorher": 447,
+    "veraenderung": -34,
+    "richtung": "sinkend",
+    "urteil": "niedriger"
+   },
+   "eu": 377.958,
+   "euMittelwert": false,
+   "beste": {
+    "code": "MT",
+    "name": "Malta",
+    "value": 3096.7635,
+    "rank": 1,
+    "rankMid": 1,
+    "richtung": "steigend",
+    "urteil": "höher",
+    "wertJetzt": 3096.764,
+    "wertVorher": 2285.325,
+    "rankStart": 1,
+    "rankStartMid": 1,
+    "zus": "2 Mio. m²"
+   },
+   "schlechteste": {
+    "code": "IT",
+    "name": "Italien",
+    "value": 76.3448,
+    "rank": 27,
+    "rankMid": 27,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 76.345,
+    "wertVorher": 79.719,
+    "rankStart": 27,
+    "rankStartMid": 27,
+    "zus": "5 Mio. m²"
+   },
+   "rangVerlauf": [
+    {
+     "t": "2016",
+     "rang": 4,
+     "n": 27
+    },
+    {
+     "t": "2017",
+     "rang": 4,
+     "n": 27
+    },
+    {
+     "t": "2018",
+     "rang": 4,
+     "n": 27
+    },
+    {
+     "t": "2019",
+     "rang": 4,
+     "n": 27
+    },
+    {
+     "t": "2020",
+     "rang": 5,
+     "n": 27
+    },
+    {
+     "t": "2021",
+     "rang": 5,
+     "n": 27
+    },
+    {
+     "t": "2022",
+     "rang": 6,
+     "n": 27
+    },
+    {
+     "t": "2023",
+     "rang": 10,
+     "n": 27
+    },
+    {
+     "t": "2024",
+     "rang": 13,
+     "n": 27
+    },
+    {
+     "t": "2025",
+     "rang": 17,
+     "n": 27
+    }
+   ],
+   "rangVergleich": [],
+   "seitStart": {
+    "t": "2024",
+    "wert": 446.7213,
+    "rang": 13,
+    "rangMid": 13,
+    "n": 27,
+    "schnitt": 447,
+    "veraenderung": -34,
+    "richtung": "sinkend",
+    "urteil": "niedriger",
+    "euVeraenderung": 16,
+    "euUrteil": null
+   },
+   "rueckblick": null,
+   "zaehltNicht": false,
+   "laender": [
+    {
+     "code": "MT",
+     "name": "Malta",
+     "value": 3096.7635,
+     "rank": 1,
+     "rankMid": 1,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 3096.764,
+     "wertVorher": 2285.325,
+     "rankStart": 1,
+     "rankStartMid": 1,
+     "zus": "2 Mio. m²"
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 2828.9429,
+     "rank": 2,
+     "rankMid": 2,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 2828.943,
+     "wertVorher": 1949.386,
+     "rankStart": 2,
+     "rankStartMid": 2,
+     "zus": "3 Mio. m²"
+    },
+    {
+     "code": "BG",
+     "name": "Bulgarien",
+     "value": 917.5333,
+     "rank": 3,
+     "rankMid": 3,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 917.533,
+     "wertVorher": 714.128,
+     "rankStart": 5,
+     "rankStartMid": 5,
+     "zus": "6 Mio. m²"
+    },
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 767.0642,
+     "rank": 4,
+     "rankMid": 4,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 767.064,
+     "wertVorher": 741.293,
+     "rankStart": 3,
+     "rankStartMid": 3,
+     "zus": "4 Mio. m²"
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 728.3682,
+     "rank": 5,
+     "rankMid": 5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 728.368,
+     "wertVorher": 738.539,
+     "rankStart": 4,
+     "rankStartMid": 4,
+     "zus": "1 Mio. m²"
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": 710.1758,
+     "rank": 6,
+     "rankMid": 6,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 710.176,
+     "wertVorher": 619.7,
+     "rankStart": 7,
+     "rankStartMid": 7,
+     "zus": "8 Mio. m²"
+    },
+    {
+     "code": "PL",
+     "name": "Polen",
+     "value": 639.8439,
+     "rank": 7,
+     "rankMid": 7,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 639.844,
+     "wertVorher": 653.734,
+     "rankStart": 6,
+     "rankStartMid": 6,
+     "zus": "23 Mio. m²"
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 593.5214,
+     "rank": 8,
+     "rankMid": 8,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 593.521,
+     "wertVorher": 568.746,
+     "rankStart": 9,
+     "rankStartMid": 9,
+     "zus": "2 Mio. m²"
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 545.3294,
+     "rank": 9,
+     "rankMid": 9,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 545.329,
+     "wertVorher": 582.264,
+     "rankStart": 8,
+     "rankStartMid": 8,
+     "zus": "7 Mio. m²"
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 519.1878,
+     "rank": 10,
+     "rankMid": 10,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 519.188,
+     "wertVorher": 450.095,
+     "rankStart": 12,
+     "rankStartMid": 12,
+     "zus": "2 Mio. m²"
+    },
+    {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": 509.3939,
+     "rank": 11,
+     "rankMid": 11,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 509.394,
+     "wertVorher": 461.812,
+     "rankStart": 11,
+     "rankStartMid": 11,
+     "zus": "10 Mio. m²"
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 485.7432,
+     "rank": 12,
+     "rankMid": 12,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 485.743,
+     "wertVorher": 374.418,
+     "rankStart": 16,
+     "rankStartMid": 16,
+     "zus": "1 Mio. m²"
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 464.4189,
+     "rank": 13,
+     "rankMid": 13,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 464.419,
+     "wertVorher": 544.642,
+     "rankStart": 10,
+     "rankStartMid": 10,
+     "zus": "8 Mio. m²"
+    },
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": 439.4413,
+     "rank": 14,
+     "rankMid": 14,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 439.441,
+     "wertVorher": 364.341,
+     "rankStart": 17,
+     "rankStartMid": 17,
+     "zus": "1 Mio. m²"
+    },
+    {
+     "code": "DK",
+     "name": "Dänemark",
+     "value": 432.6721,
+     "rank": 15,
+     "rankMid": 15,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 432.672,
+     "wertVorher": 384.809,
+     "rankStart": 15,
+     "rankStartMid": 15,
+     "zus": "3 Mio. m²"
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 421.9451,
+     "rank": 16,
+     "rankMid": 16,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 421.945,
+     "wertVorher": 423.052,
+     "rankStart": 14,
+     "rankStartMid": 14,
+     "zus": "1 Mio. m²"
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 412.748,
+     "rank": 17,
+     "rankMid": 17,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 412.748,
+     "wertVorher": 446.721,
+     "rankStart": 13,
+     "rankStartMid": 13,
+     "zus": "4 Mio. m²"
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": 401.4641,
+     "rank": 18,
+     "rankMid": 18,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 401.464,
+     "wertVorher": 359.137,
+     "rankStart": 18,
+     "rankStartMid": 18,
+     "zus": "28 Mio. m²"
+    },
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": 368.0419,
+     "rank": 19,
+     "rankMid": 19,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 368.042,
+     "wertVorher": 340.596,
+     "rankStart": 20,
+     "rankStartMid": 20,
+     "zus": "4 Mio. m²"
+    },
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 329.8918,
+     "rank": 20,
+     "rankMid": 20,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 329.892,
+     "wertVorher": 330.123,
+     "rankStart": 22,
+     "rankStartMid": 22,
+     "zus": "4 Mio. m²"
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": 325.8368,
+     "rank": 21,
+     "rankMid": 21,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 325.837,
+     "wertVorher": 240.534,
+     "rankStart": 25,
+     "rankStartMid": 25.5,
+     "zus": "3 Mio. m²"
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 322.1284,
+     "rank": 22,
+     "rankMid": 22,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 322.128,
+     "wertVorher": 335.557,
+     "rankStart": 21,
+     "rankStartMid": 21,
+     "zus": "16 Mio. m²"
+    },
+    {
+     "code": "SK",
+     "name": "Slowakei",
+     "value": 313.9759,
+     "rank": 23,
+     "rankMid": 23,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 313.976,
+     "wertVorher": 295.09,
+     "rankStart": 24,
+     "rankStartMid": 24,
+     "zus": "2 Mio. m²"
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 301.1821,
+     "rank": 24,
+     "rankMid": 24,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 301.182,
+     "wertVorher": 302.496,
+     "rankStart": 23,
+     "rankStartMid": 23,
+     "zus": "2 Mio. m²"
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 270.0237,
+     "rank": 25,
+     "rankMid": 25,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 270.024,
+     "wertVorher": 347.02,
+     "rankStart": 19,
+     "rankStartMid": 19,
+     "zus": "3 Mio. m²"
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 266.9951,
+     "rank": 26,
+     "rankMid": 26,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 266.995,
+     "wertVorher": 240.671,
+     "rankStart": 25,
+     "rankStartMid": 25.5,
+     "zus": "22 Mio. m²"
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 76.3448,
+     "rank": 27,
+     "rankMid": 27,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 76.345,
+     "wertVorher": 79.719,
+     "rankStart": 27,
+     "rankStartMid": 27,
+     "zus": "5 Mio. m²"
+    }
+   ],
+   "schweiz": null,
+   "verlauf": [
+    {
+     "t": "2016",
+     "at": 915.6809,
+     "eu": 418.2038
+    },
+    {
+     "t": "2017",
+     "at": 1000.2767,
+     "eu": 452.4422
+    },
+    {
+     "t": "2018",
+     "at": 870.9894,
+     "eu": 470.5549
+    },
+    {
+     "t": "2019",
+     "at": 957.2158,
+     "eu": 473.9164
+    },
+    {
+     "t": "2020",
+     "at": 919.6058,
+     "eu": 463.2222
+    },
+    {
+     "t": "2021",
+     "at": 949.1059,
+     "eu": 528.389
+    },
+    {
+     "t": "2022",
+     "at": 752.0584,
+     "eu": 485.1758
+    },
+    {
+     "t": "2023",
+     "at": 503.7364,
+     "eu": 376.7021
+    },
+    {
+     "t": "2024",
+     "at": 446.7213,
+     "eu": 361.906
+    },
+    {
+     "t": "2025",
+     "at": 412.748,
+     "eu": 377.958
+    }
+   ],
+   "geaendert": "2026-12-10",
+   "erklaerung": "Wie viel Wohnfläche in neuen Wohngebäuden im Jahr je 1.000 Einwohner genehmigt wurde. Genehmigt ist nicht gebaut. Ohne Wertung, weil der Bedarf von Land zu Land verschieden ist.",
+   "gruppe": "Preise und Kosten"
+  },
+  {
+   "id": "wohnbauinvestitionen",
+   "name": "Investitionen in Wohnbauten",
+   "pfeilModus": "wert",
+   "typ": "neutral",
+   "dez": 1,
+   "suffix": " %",
+   "diffEinheit": "% des BIP",
+   "hinweis": "Gezählt werden Neubau, Umbau und größere Sanierungen von Wohnungen im Verhältnis zur Wirtschaftsleistung. Ob mehr Wohnbauinvestitionen besser sind, hängt vom Bedarf ab, deshalb steht die Kennzahl ohne Wertung.",
+   "umfrage": null,
+   "umstritten": false,
+   "trendNeutral": true,
+   "schwelle": 0.2,
+   "schwelleArt": "fest",
+   "datensatz": "nama_10_an6",
+   "datensaetze": [
+    "nama_10_an6"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
+   "zusatz": null,
+   "takt": "jahr",
+   "einheit": "Bruttoanlageinvestitionen in Wohnbauten in % der Wirtschaftsleistung",
+   "rangText": "Rang 1 = höchste Wohnbauinvestitionen (ohne Wertung)",
+   "periode": "2025",
+   "vorherPeriode": "2024",
+   "anzahlLaender": 27,
+   "alter": 12,
+   "warnung": null,
+   "oesterreich": {
+    "wert": 4.9,
+    "rang": 8,
+    "rangMid": 8,
+    "wertVorher": 5.5,
+    "rangVorher": 6,
+    "schnitt": 4.9,
+    "schnittVorher": 5.5,
+    "veraenderung": -0.6,
+    "richtung": "sinkend",
+    "urteil": "niedriger"
+   },
+   "eu": 5.1,
+   "euMittelwert": false,
+   "beste": {
+    "code": "CY",
+    "name": "Zypern",
+    "value": 8.3,
+    "rank": 1,
+    "rankMid": 1,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 8.3,
+    "wertVorher": 8.2,
+    "rankStart": 1,
+    "rankStartMid": 1
+   },
+   "schlechteste": {
+    "code": "PL",
+    "name": "Polen",
+    "value": 2.2,
+    "rank": 27,
+    "rankMid": 27,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 2.2,
+    "wertVorher": 2.1,
+    "rankStart": 27,
+    "rankStartMid": 27
+   },
+   "rangVerlauf": [
+    {
+     "t": "2016",
+     "rang": 5,
+     "n": 27
+    },
+    {
+     "t": "2017",
+     "rang": 6,
+     "n": 27
+    },
+    {
+     "t": "2018",
+     "rang": 7,
+     "n": 27
+    },
+    {
+     "t": "2019",
+     "rang": 7,
+     "n": 27
+    },
+    {
+     "t": "2020",
+     "rang": 6,
+     "n": 27
+    },
+    {
+     "t": "2021",
+     "rang": 5,
+     "n": 27
+    },
+    {
+     "t": "2022",
+     "rang": 6,
+     "n": 27
+    },
+    {
+     "t": "2023",
+     "rang": 5,
+     "n": 27
+    },
+    {
+     "t": "2024",
+     "rang": 6,
+     "n": 27
+    },
+    {
+     "t": "2025",
+     "rang": 8,
+     "n": 27
+    }
+   ],
+   "rangVergleich": [],
+   "seitStart": {
+    "t": "2024",
+    "wert": 5.5,
+    "rang": 6,
+    "rangMid": 6,
+    "n": 27,
+    "schnitt": 5.5,
+    "veraenderung": -0.6,
+    "richtung": "sinkend",
+    "urteil": "niedriger",
+    "euVeraenderung": 0,
+    "euUrteil": null
+   },
+   "rueckblick": null,
+   "zaehltNicht": false,
+   "laender": [
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 8.3,
+     "rank": 1,
+     "rankMid": 1,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 8.3,
+     "wertVorher": 8.2,
+     "rankStart": 1,
+     "rankStartMid": 1
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 6,
+     "rank": 2,
+     "rankMid": 2,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 6,
+     "wertVorher": 6.2,
+     "rankStart": 2,
+     "rankStartMid": 2
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 5.9,
+     "rank": 3,
+     "rankMid": 3,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 5.9,
+     "wertVorher": 5.7,
+     "rankStart": 4,
+     "rankStartMid": 4.5
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": 5.8,
+     "rank": 4,
+     "rankMid": 4.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 5.8,
+     "wertVorher": 5.9,
+     "rankStart": 3,
+     "rankStartMid": 3
+    },
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 5.8,
+     "rank": 4,
+     "rankMid": 4.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 5.8,
+     "wertVorher": 5.7,
+     "rankStart": 4,
+     "rankStartMid": 4.5
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 5.4,
+     "rank": 6,
+     "rankMid": 6,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 5.4,
+     "wertVorher": 5.2,
+     "rankStart": 8,
+     "rankStartMid": 8
+    },
+    {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": 5,
+     "rank": 7,
+     "rankMid": 7,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 5,
+     "wertVorher": 5,
+     "rankStart": 9,
+     "rankStartMid": 9
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 4.9,
+     "rank": 8,
+     "rankMid": 8,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 4.9,
+     "wertVorher": 5.5,
+     "rankStart": 6,
+     "rankStartMid": 6
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 4.8,
+     "rank": 9,
+     "rankMid": 9.5,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 4.8,
+     "wertVorher": 5.3,
+     "rankStart": 7,
+     "rankStartMid": 7
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": 4.8,
+     "rank": 9,
+     "rankMid": 9.5,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 4.8,
+     "wertVorher": 4.3,
+     "rankStart": 12,
+     "rankStartMid": 12
+    },
+    {
+     "code": "BG",
+     "name": "Bulgarien",
+     "value": 4.5,
+     "rank": 11,
+     "rankMid": 11,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 4.5,
+     "wertVorher": 3.8,
+     "rankStart": 15,
+     "rankStartMid": 15
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 4.4,
+     "rank": 12,
+     "rankMid": 12,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 4.4,
+     "wertVorher": 4.7,
+     "rankStart": 10,
+     "rankStartMid": 10
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 4.3,
+     "rank": 13,
+     "rankMid": 13,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 4.3,
+     "wertVorher": 4.4,
+     "rankStart": 11,
+     "rankStartMid": 11
+    },
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": 4.1,
+     "rank": 14,
+     "rankMid": 14.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 4.1,
+     "wertVorher": 4,
+     "rankStart": 14,
+     "rankStartMid": 14
+    },
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 4.1,
+     "rank": 14,
+     "rankMid": 14.5,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 4.1,
+     "wertVorher": 3.6,
+     "rankStart": 17,
+     "rankStartMid": 17
+    },
+    {
+     "code": "DK",
+     "name": "Dänemark",
+     "value": 3.8,
+     "rank": 16,
+     "rankMid": 16,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 3.8,
+     "wertVorher": 4.2,
+     "rankStart": 13,
+     "rankStartMid": 13
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 3.7,
+     "rank": 17,
+     "rankMid": 17,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 3.7,
+     "wertVorher": 3.4,
+     "rankStart": 21,
+     "rankStartMid": 21
+    },
+    {
+     "code": "MT",
+     "name": "Malta",
+     "value": 3.6,
+     "rank": 18,
+     "rankMid": 18,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 3.6,
+     "wertVorher": 3.7,
+     "rankStart": 16,
+     "rankStartMid": 16
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 3.2,
+     "rank": 19,
+     "rankMid": 19,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 3.2,
+     "wertVorher": 3.5,
+     "rankStart": 18,
+     "rankStartMid": 19
+    },
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": 3.1,
+     "rank": 20,
+     "rankMid": 20,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 3.1,
+     "wertVorher": 3.2,
+     "rankStart": 22,
+     "rankStartMid": 22.5
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 3,
+     "rank": 21,
+     "rankMid": 22,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 3,
+     "wertVorher": 2.6,
+     "rankStart": 26,
+     "rankStartMid": 26
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 3,
+     "rank": 21,
+     "rankMid": 22,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 3,
+     "wertVorher": 3.5,
+     "rankStart": 18,
+     "rankStartMid": 19
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": 3,
+     "rank": 21,
+     "rankMid": 22,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 3,
+     "wertVorher": 3.2,
+     "rankStart": 22,
+     "rankStartMid": 22.5
+    },
+    {
+     "code": "SK",
+     "name": "Slowakei",
+     "value": 2.8,
+     "rank": 24,
+     "rankMid": 24,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 2.8,
+     "wertVorher": 3.5,
+     "rankStart": 18,
+     "rankStartMid": 19
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 2.7,
+     "rank": 25,
+     "rankMid": 25,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 2.7,
+     "wertVorher": 2.7,
+     "rankStart": 25,
+     "rankStartMid": 25
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 2.6,
+     "rank": 26,
+     "rankMid": 26,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 2.6,
+     "wertVorher": 2.8,
+     "rankStart": 24,
+     "rankStartMid": 24
+    },
+    {
+     "code": "PL",
+     "name": "Polen",
+     "value": 2.2,
+     "rank": 27,
+     "rankMid": 27,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 2.2,
+     "wertVorher": 2.1,
+     "rankStart": 27,
+     "rankStartMid": 27
+    }
+   ],
+   "schweiz": {
+    "wert": 3.8,
+    "periode": "2025"
+   },
+   "verlauf": [
+    {
+     "t": "2016",
+     "at": 5.3,
+     "eu": 4.9
+    },
+    {
+     "t": "2017",
+     "at": 5.5,
+     "eu": 5
+    },
+    {
+     "t": "2018",
+     "at": 5.7,
+     "eu": 5.2
+    },
+    {
+     "t": "2019",
+     "at": 5.8,
+     "eu": 5.3
+    },
+    {
+     "t": "2020",
+     "at": 6,
+     "eu": 5.5
+    },
+    {
+     "t": "2021",
+     "at": 6.3,
+     "eu": 5.9
+    },
+    {
+     "t": "2022",
+     "at": 6.4,
+     "eu": 6
+    },
+    {
+     "t": "2023",
+     "at": 6.1,
+     "eu": 5.8
+    },
+    {
+     "t": "2024",
+     "at": 5.5,
+     "eu": 5.1
+    },
+    {
+     "t": "2025",
+     "at": 4.9,
+     "eu": 5.1
+    }
+   ],
+   "geaendert": "2026-12-10",
+   "erklaerung": "Wie viel Prozent der Wirtschaftsleistung in Neubau, Umbau und größere Sanierungen von Wohnungen investiert werden. Ohne Wertung, weil der Bedarf von Land zu Land verschieden ist.",
+   "gruppe": "Preise und Kosten"
   },
   {
    "id": "krankenhausbetten",
@@ -58601,7 +59731,7 @@
      "eu": 177.7776
     }
    ],
-   "geaendert": "2026-12-09",
+   "geaendert": "2026-12-10",
    "erklaerung": "Wie viele Menschen pro 100.000 Einwohner in einem Jahr erstmals oder wiederholt einen Antrag auf Asyl stellen. Das zählt Anträge, nicht Entscheidungen und nicht, wie viele Menschen tatsächlich bleiben.",
    "gruppe": "Gesellschaft"
   },
@@ -59613,7 +60743,7 @@
      "eu": 268.46
     }
    ],
-   "geaendert": "2026-12-09",
+   "geaendert": "2026-12-10",
    "erklaerung": "Wie viele Menschen pro 100.000 Einwohner am Monatsende auf eine Entscheidung über ihren Asylantrag im Land warten. Gezählt wird, wo der Antrag gestellt wurde. Wer schon Schutz erhalten hat oder abgelehnt wurde, zählt nicht mehr dazu.",
    "gruppe": "Gesellschaft"
   },
@@ -60634,7 +61764,7 @@
      "eu": 101.53
     }
    ],
-   "geaendert": "2026-12-09",
+   "geaendert": "2026-12-10",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "nachtrag": {
     "jahr": 2026,
@@ -65484,7 +66614,7 @@
      "eu": 15.59
     }
    ],
-   "geaendert": "2026-12-09",
+   "geaendert": "2026-12-10",
    "erklaerung": "Was ein mittelgroßer Industriebetrieb (2 bis 20 Millionen kWh pro Jahr) ohne Mehrwertsteuer für eine Kilowattstunde Strom bezahlt, in Cent. Die Werte kommen halbjährlich. Verglichen wird mit dem gleichen Halbjahr des Vorjahres. Der Preis ist ein Kostenfaktor für die Unternehmen im Land.",
    "gruppe": "Preise und Kosten"
   },
@@ -68803,7 +69933,7 @@
      "eu": 1.05
     }
    ],
-   "geaendert": "2026-12-09",
+   "geaendert": "2026-12-10",
    "erklaerung": "Wie stark Menschen und Fachleute Regeln, Verträgen, Polizei und Gerichten eines Landes vertrauen (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung aus vielen Umfragen.",
    "gruppe": "Gesellschaft"
   },
@@ -69358,7 +70488,7 @@
      "eu": 1.14
     }
    ],
-   "geaendert": "2026-12-09",
+   "geaendert": "2026-12-10",
    "erklaerung": "Wie gut Verwaltung, öffentliche Dienste und die Umsetzung von Politik laut Umfragen und Expertenbewertungen funktionieren (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung.",
    "gruppe": "Gesellschaft"
   },
@@ -69913,7 +71043,7 @@
      "eu": 1.14
     }
    ],
-   "geaendert": "2026-12-09",
+   "geaendert": "2026-12-10",
    "erklaerung": "Wie stark Menschen laut Umfragen und Expertenbewertungen bei Wahlen mitbestimmen können und Meinungs-, Vereinigungs- und Medienfreiheit genießen (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung.",
    "gruppe": "Gesellschaft"
   },
@@ -70414,7 +71544,7 @@
    "quelle": "Europol, EU Terrorism Situation and Trend Report (TE-SAT) 2025 und 2026",
    "hinweisDaten": "Anzahl der von den Mitgliedstaaten an Europol gemeldeten Anschläge (vollendet, gescheitert und vereitelt) pro Jahr. Länder, die nicht aufgeführt sind, haben keine Anschläge gemeldet (Wert 0).",
    "euGesamt": 45,
-   "geaendert": "2026-12-09",
+   "geaendert": "2026-12-10",
    "erklaerung": "Wie viele Terroranschläge (vollendete, gescheiterte und von den Behörden vereitelte) ein Land pro Jahr an Europol gemeldet hat, umgerechnet auf 10 Millionen Einwohner. Die Zahlen stammen aus dem jährlichen EU-Lagebericht zum Terrorismus (TE-SAT) und werden von Hand eingetragen. Die Zahlen sind klein, einzelne Anschläge verändern den Rang stark.",
    "gruppe": "Sicherheit"
   },
