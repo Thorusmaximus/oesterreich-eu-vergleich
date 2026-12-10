@@ -1092,6 +1092,7 @@
     }
    ],
    "geaendert": "2026-12-02",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Menschen, die arbeiten könnten und wollen, keine Arbeit haben, obwohl sie aktiv suchen. Gezählt werden Beschäftigte und Arbeitssuchende zusammen. Die Zahl folgt der internationalen ILO-Definition und ist damit in allen EU-Ländern gleich berechnet. Deshalb weicht sie von der AMS-Arbeitslosenquote ab, die auch Menschen in Schulungen und andere Gruppen anders zählt.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -2152,6 +2153,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Wie viel mehr man heute für einen typischen Einkauf bezahlt als vor einem Jahr. Gemessen wird der Preisanstieg im Vergleich zum gleichen Monat des Vorjahres, über Lebensmittel, Wohnen, Verkehr und Dienstleistungen hinweg (harmonisierter Verbraucherpreisindex). 3 % bedeutet: Was letztes Jahr 100 Euro gekostet hat, kostet jetzt im Schnitt 103 Euro.",
    "gruppe": "Preise und Kosten"
   },
@@ -2812,6 +2814,7 @@
     }
    ],
    "geaendert": "2026-12-07",
+   "zustaendig": "kaum",
    "erklaerung": "Um wie viel Prozent die gesamte Wirtschaft (alles, was im Land an Waren und Dienstleistungen hergestellt wird, das BIP) im Vergleich zum gleichen Quartal des Vorjahres gewachsen ist. Preissteigerungen sind herausgerechnet, es zählt also die echte Mehrleistung. Ein Minus bedeutet, dass die Wirtschaft schrumpft.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -3472,6 +3475,7 @@
     }
    ],
    "geaendert": "2026-12-07",
+   "zustaendig": "kaum",
    "erklaerung": "Wie stark die Industrie (Produktion, Bergbau, Energie- und Wasserversorgung, ohne Bau) real gewachsen ist, verglichen mit dem gleichen Quartal des Vorjahres. Die Inflation ist schon herausgerechnet. Die Industrie ist ein Teil der gesamten Wirtschaft und reagiert stärker auf Konjunktur und Exporte.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -4158,6 +4162,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "direkt",
    "erklaerung": "Wie hoch die Schulden des Staates (Bund, Länder, Gemeinden und Sozialversicherung) im Verhältnis zur Wirtschaftsleistung eines ganzen Jahres sind. 80 % heißt: Die Schulden entsprechen 80 % dessen, was das Land in einem Jahr erwirtschaftet. In den EU-Verträgen steht 60 % als Richtwert.",
    "gruppe": "Staatsfinanzen"
   },
@@ -4744,6 +4749,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "direkt",
    "erklaerung": "Wie viel mehr der Staat in einem Jahr ausgibt als er einnimmt, im Verhältnis zur Wirtschaftsleistung. Ein Minus bedeutet ein Defizit, das mit neuen Schulden bezahlt wird. Ein Plus wäre ein Überschuss. Die EU-Regeln sehen höchstens 3 % Defizit vor.",
    "gruppe": "Staatsfinanzen"
   },
@@ -5274,6 +5280,7 @@
     "stand": "2026-11-24",
     "gesamtAufklaerung": null
    },
+   "zustaendig": "kaum",
    "erklaerung": "Wie viele Kinder eine Frau im Schnitt bekommt (Gesamtfertilitätsrate). Etwa 2,1 Kinder wären nötig, damit die Bevölkerung ohne Zuwanderung gleich groß bleibt. Liegt der Wert darunter, wird sie ohne Zuwanderung kleiner.",
    "gruppe": "Gesellschaft"
   },
@@ -5825,6 +5832,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "direkt",
    "erklaerung": "Wie groß der Anteil des Staates an der gesamten Wirtschaft ist: Alle Staatsausgaben (Verwaltung, Pensionen, Gesundheit, Bildung, Soziales, Zinsen) im Verhältnis zur Wirtschaftsleistung. 50 % heißt: Von jedem erwirtschafteten Euro gibt der Staat 50 Cent aus.",
    "gruppe": "Staatsfinanzen"
   },
@@ -6476,6 +6484,7 @@
     }
    ],
    "geaendert": "2026-12-10",
+   "zustaendig": "direkt",
    "erklaerung": "Wie viel von der Wirtschaftsleistung als Steuern und Sozialversicherungsbeiträge beim Staat landet. 43 % heißt: Von je 100 Euro, die im Land erwirtschaftet werden, gehen 43 Euro als Abgaben an Staat und Sozialversicherung. Gebühren für bestimmte Leistungen zählen nicht dazu.",
    "gruppe": "Staatsfinanzen"
   },
@@ -7136,6 +7145,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Menschen zwischen 20 und 64 Jahren erwerbstätig sind. Teilzeit zählt wie Vollzeit. Die Quote sagt also nichts darüber, wie viele Stunden gearbeitet werden. Länder mit vielen Teilzeitjobs können eine hohe Quote haben, obwohl insgesamt weniger Stunden gearbeitet wird.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -7746,6 +7756,7 @@
    ],
    "bestandEU": 451.99,
    "geaendert": "2026-12-10",
+   "zustaendig": "kaum",
    "erklaerung": "Um wie viel Prozent die Einwohnerzahl im Vergleich zum Vorjahr (jeweils zum 1. Jänner) gewachsen oder geschrumpft ist. Das Wachstum entsteht aus Geburten, Sterbefällen und der Zuwanderung abzüglich der Abwanderung. Die Einwohnerzahl selbst steht darunter.",
    "gruppe": "Gesellschaft"
   },
@@ -8306,6 +8317,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "kaum",
    "erklaerung": "Wie viel die Wirtschaft pro Einwohner gewachsen ist, ohne Preissteigerungen. Das zeigt, ob jeder Einzelne im Durchschnitt mehr erwirtschaftet. Das ist ein anderes Bild als das Gesamtwachstum: Wächst die Wirtschaft um 1 %, die Bevölkerung aber um 1,5 %, ist es pro Kopf ein Rückgang.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -8789,6 +8801,7 @@
    "geaendert": "2026-12-01",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
+   "zustaendig": "teils",
    "erklaerung": "Wie teuer das Leben in einem Land im Vergleich zum EU-Durchschnitt ist. Der EU-Durchschnitt ist 100. Bei 120 sind die Preise für einen typischen Warenkorb um 20 % höher als im EU-Schnitt, bei 80 um 20 % niedriger. Der Wert zeigt das Preisniveau und nicht, wie schnell die Preise steigen. Das zeigt die Inflation.",
    "gruppe": "Preise und Kosten"
   },
@@ -9239,6 +9252,7 @@
     }
    ],
    "geaendert": "2026-12-10",
+   "zustaendig": "teils",
    "erklaerung": "Wie stark sich die Preise für gekaufte Wohnungen und Häuser (neu und gebraucht) seit dem Amtsantritt der Regierung verändert haben. Gezeigt wird die Veränderung, nicht der Preis pro Quadratmeter. 10 % heißt: Eine Immobilie kostet im Schnitt 10 % mehr als zu Beginn. Die Preise sind nicht um die Inflation bereinigt.",
    "gruppe": "Preise und Kosten",
    "kontextHinweis": "Ein Tipp auf den Wert eines Landes zeigt zusätzlich, wie viel Prozent der Bevölkerung dort im Eigentum wohnen. So sieht man, wie viele Menschen steigende oder fallende Kaufpreise betreffen. Quelle: Eurostat."
@@ -9801,6 +9815,7 @@
    ],
    "realText": "Inflationsbereinigt: Das Einkommen ist nominal um 10 % gestiegen, die Verbraucherpreise sind im Einkommensjahr 2024 um 2.9 % gestiegen. Real ergibt das +6.9 %. Als besser gilt, wenn das Einkommen stärker steigt als die Preise.",
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Das mittlere Einkommen: Die eine Hälfte der Menschen im Land hat weniger, die andere mehr als diesen Betrag. Gemeint ist das Nettoeinkommen nach Steuern und Abgaben, einschließlich Pensionen und Sozialleistungen, je Person. Haushalte werden nach ihrer Größe gewichtet. Es ist kein reiner Lohn. Die Erhebung beschreibt das Einkommen des Vorjahres. Der Trend wird um die Inflation bereinigt: Das Einkommen muss stärker steigen als die Preise, damit er als besser gilt.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -10362,6 +10377,7 @@
    ],
    "realText": "Inflationsbereinigt: Das Einkommen ist nominal um 6.7 % gestiegen, die Verbraucherpreise sind im Einkommensjahr 2024 um 2.9 % gestiegen. Real ergibt das +3.7 %. Als besser gilt, wenn das Einkommen stärker steigt als die Preise.",
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Das durchschnittliche Nettoeinkommen je Person nach Steuern und Abgaben, einschließlich Pensionen und Sozialleistungen. Sehr hohe Einkommen ziehen den Durchschnitt nach oben, deshalb liegt er über dem mittleren Einkommen (Median). Der Trend wird um die Inflation bereinigt: Das Einkommen muss stärker steigen als die Preise, damit er als besser gilt.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -10923,6 +10939,7 @@
    ],
    "realText": "Inflationsbereinigt: Das Einkommen ist nominal um 8.8 % gestiegen, die Verbraucherpreise im EU-Durchschnitt sind im Einkommensjahr 2024 um 2.6 % gestiegen. Real ergibt das +6.1 %. Als besser gilt, wenn das Einkommen stärker steigt als die Preise.",
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Das mittlere Nettoeinkommen, umgerechnet in Kaufkraftstandards. Ein Euro ist nicht überall gleich viel wert: In einem teuren Land kauft man dafür weniger als in einem günstigen. Kaufkraftstandards rechnen das heraus und zeigen, was man sich mit dem Einkommen tatsächlich leisten kann, gemessen an einem EU-weiten Warenkorb. Der Trend wird um die EU-Inflation bereinigt.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -11589,6 +11606,7 @@
     "anteil": 22
    },
    "geaendert": "2026-12-10",
+   "zustaendig": "kaum",
    "erklaerung": "Wie stark die Wirtschaft ohne den Beitrag des Staates gewachsen wäre. Vom Wirtschaftswachstum wird abgezogen, was der Staat selbst durch seine Ausgaben für Verwaltung, Gesundheit und Bildung dazu beigetragen hat. Spart der Staat, steigt der Wert. Das ist eine eigene Berechnung auf Basis von Eurostat-Daten und keine amtliche Kennzahl.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -12671,6 +12689,7 @@
     }
    ],
    "geaendert": "2026-12-09",
+   "zustaendig": "teils",
    "erklaerung": "Was ein Liter Eurosuper 95 durchschnittlich an der Tankstelle kostet, inklusive Mineralölsteuer, CO2-Abgaben und Mehrwertsteuer, in Cent. Grundlage sind die wöchentlichen Preise des Ölbulletins der EU-Kommission, hier als Monatsdurchschnitt. Der Preis hängt vom Ölpreis und von den Steuern des jeweiligen Landes ab.",
    "gruppe": "Preise und Kosten",
    "kontextHinweis": "Ein Tipp auf den Wert eines Landes zeigt zusätzlich, wie viel Prozent aller Pkw dort mit Benzin fahren (ohne Hybridfahrzeuge). So sieht man, wie viele Autos der Preis betrifft. Quelle: Eurostat."
@@ -13754,6 +13773,7 @@
     }
    ],
    "geaendert": "2026-12-09",
+   "zustaendig": "teils",
    "erklaerung": "Was ein Liter Diesel durchschnittlich an der Tankstelle kostet, inklusive Mineralölsteuer, CO2-Abgaben und Mehrwertsteuer, in Cent. Grundlage sind die wöchentlichen Preise des Ölbulletins der EU-Kommission, hier als Monatsdurchschnitt. Der Preis hängt vom Ölpreis und von den Steuern des jeweiligen Landes ab.",
    "gruppe": "Preise und Kosten",
    "kontextHinweis": "Ein Tipp auf den Wert eines Landes zeigt zusätzlich, wie viel Prozent aller Pkw dort mit Diesel fahren (ohne Hybridfahrzeuge). So sieht man, wie viele Autos der Preis betrifft. Quelle: Eurostat."
@@ -14794,6 +14814,7 @@
     }
    ],
    "geaendert": "2026-12-09",
+   "zustaendig": "teils",
    "erklaerung": "Was ein Liter Heizöl im Schnitt kostet, in Cent, inklusive Steuern. Die Werte kommen aus dem Weekly Oil Bulletin der EU-Kommission und sind der Monatsdurchschnitt der gemeldeten Wochenpreise. Ein niedrigerer Preis ist besser.",
    "gruppe": "Preise und Kosten",
    "kontextHinweis": "Ein Tipp auf den Wert eines Landes zeigt zusätzlich, wie viel Prozent des Energieverbrauchs der Haushalte dort auf Erdöl und Erdölprodukte (überwiegend Heizöl) entfallen. So sieht man, wie viele Haushalte der Preis betrifft. Quelle: Eurostat."
@@ -15325,6 +15346,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Was eine Kilowattstunde Erdgas für einen Haushalt mit durchschnittlichem Verbrauch inklusive Steuern und Abgaben kostet, in Cent (Halbjahreswerte). Fernwärme ist nicht erfasst. Ein niedrigerer Preis ist besser.",
    "gruppe": "Preise und Kosten",
    "kontextHinweis": "Ein Tipp auf den Wert eines Landes zeigt zusätzlich, wie viel Prozent des Energieverbrauchs der Haushalte dort auf Erdgas entfallen. So sieht man, wie viele Haushalte der Preis betrifft. Quelle: Eurostat."
@@ -15816,6 +15838,7 @@
     "stand": "2026-11-24",
     "gesamtAufklaerung": null
    },
+   "zustaendig": "kaum",
    "erklaerung": "Wie viele von 100 Menschen in einer Befragung (EU-SILC) angeben, dass es in ihrer Wohngegend Kriminalität, Gewalt oder Vandalismus gibt. Es ist ein Empfinden und sagt nichts darüber, wie viele Straftaten tatsächlich passieren. Es hängt zum Beispiel davon ab, ob jemand in der Stadt oder auf dem Land lebt.",
    "gruppe": "Sicherheit"
   },
@@ -16447,6 +16470,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "kaum",
    "erklaerung": "Wie stark sich die Zahl der Unternehmensinsolvenzen seit 2015 verändert hat (Index, 2015 = 100). Bei 200 gibt es doppelt so viele Insolvenzen wie 2015. Der Index zeigt nur die Entwicklung, keine absoluten Zahlen, denn die sind wegen unterschiedlicher Insolvenzrechte nicht vergleichbar. Als Startpunkt dient 2015, ein Jahr vor Corona-Hilfen und Zinswende. Jeder Startpunkt beeinflusst den Vergleich.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -16998,6 +17022,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Jahre ein heute 15-Jähriger nach der Statistik im Lauf seines Lebens voraussichtlich am Arbeitsmarkt aktiv ist, also erwerbstätig oder arbeitssuchend. Das Ergebnis hängt vom Pensionsantritt, vom Berufseinstieg und von Unterbrechungen ab. Es ist nicht das gesetzliche Pensionsantrittsalter. Ob ein längeres Erwerbsleben besser ist, ist politisch umstritten: Es entlastet die Pensionskassen, bedeutet aber mehr Arbeitsjahre für den Einzelnen.",
    "gruppe": "Pensionen und Alter"
   },
@@ -17510,6 +17535,7 @@
    "geaendert": "2026-12-01",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
+   "zustaendig": "direkt",
    "erklaerung": "Wie viel Prozent der Wirtschaftsleistung ein Land für Pensionen und ähnliche Alters- und Hinterbliebenenleistungen ausgibt. 15 % heißt: Von jedem erwirtschafteten Euro gehen 15 Cent in Pensionen. Der Wert hängt davon ab, wie alt die Bevölkerung ist und wie hoch die Pensionen sind.",
    "gruppe": "Pensionen und Alter"
   },
@@ -18061,6 +18087,7 @@
     }
    ],
    "geaendert": "2026-12-10",
+   "zustaendig": "direkt",
    "erklaerung": "Wie hoch die Pensionen der 65- bis 74-Jährigen im Vergleich zu den Einkommen der 50- bis 59-Jährigen sind (Ersatzquote). 60 % heißt: Die Pension beträgt im Schnitt 60 % des Einkommens, das man vor der Pension hatte, vor Steuern.",
    "gruppe": "Pensionen und Alter"
   },
@@ -18621,6 +18648,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Menschen ab 65 weniger als 60 % des mittleren Einkommens im Land zur Verfügung haben und deshalb nach EU-Definition armutsgefährdet sind. Das ist ein Maß dafür, wie weit Pensionen am unteren Rand vom Rest des Landes entfernt sind, nicht für absolute Armut.",
    "gruppe": "Pensionen und Alter"
   },
@@ -19172,6 +19200,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Erwerbstätigen zwischen 20 und 64 Jahren in Teilzeit arbeiten. Teilzeit heißt hier weniger als die übliche volle Wochenarbeitszeit. Eine hohe Quote kann freiwillig gewählt sein, etwa wegen Kinderbetreuung oder Work-Life-Balance, oder aus Mangel an Vollzeitstellen. Die Statistik unterscheidet das nicht, deshalb gibt es keine Wertung, nur den Vergleich.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -19732,6 +19761,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Menschen zwischen 55 und 64 Jahren erwerbstätig sind. Der Wert zeigt, wie viele Ältere bis zur Pension im Arbeitsleben bleiben. Er hängt unter anderem davon ab, ab wann man in Pension gehen kann, ob die Arbeit gesundheitlich bis ins höhere Alter machbar ist und ob Betriebe ältere Beschäftigte einstellen und halten.",
    "gruppe": "Pensionen und Alter"
   },
@@ -20283,6 +20313,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "kaum",
    "erklaerung": "Das Alter, das die Bevölkerung in zwei gleich große Hälften teilt (Medianalter, zum 1. Jänner): Die eine Hälfte der Menschen ist jünger, die andere älter. Ein höherer Wert heißt: Die Bevölkerung ist im Schnitt älter.",
    "gruppe": "Pensionen und Alter"
   },
@@ -20776,6 +20807,7 @@
     "stand": "2026-11-24",
     "gesamtAufklaerung": null
    },
+   "zustaendig": "kaum",
    "erklaerung": "Wie alt ein heute geborenes Kind im Durchschnitt wird, wenn die Sterberaten des Jahres sein Leben lang gelten würden. Frauen und Männer werden zusammen betrachtet. Frauen leben statistisch länger als Männer, das hebt den gemeinsamen Wert.",
    "gruppe": "Pensionen und Alter"
   },
@@ -21248,6 +21280,7 @@
    "geaendert": "2026-12-01",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
+   "zustaendig": "kaum",
    "erklaerung": "Wie viele Jahre ein neugeborenes Kind im Durchschnitt ohne gesundheitliche Einschränkungen im Alltag leben wird (Healthy Life Years). Beruht auf Umfrageantworten in einer EU-Befragung. Das sind meist deutlich weniger Jahre als die Lebenserwartung insgesamt.",
    "gruppe": "Pensionen und Alter"
   },
@@ -21808,6 +21841,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "kaum",
    "erklaerung": "Wie viele Menschen ab 65 auf 100 Menschen zwischen 15 und 64 Jahren kommen. 30 heißt: Auf 100 Menschen im erwerbsfähigen Alter kommen 30 über 65. Je höher der Wert, desto mehr Ältere müssen von den Jüngeren mitgetragen werden, etwa über das Pensionssystem.",
    "gruppe": "Pensionen und Alter"
   },
@@ -22308,6 +22342,7 @@
      "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025"
     }
    },
+   "zustaendig": "teils",
    "erklaerung": "Wie viele vorsätzliche Tötungen (Mord, Totschlag) die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Bei kleinen Ländern können einzelne Fälle den Wert stark verändern.",
    "gruppe": "Sicherheit"
   },
@@ -22797,6 +22832,7 @@
      "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025"
     }
    },
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Raubdelikte (Wegnahme von Sachen mit Gewalt oder Drohung) die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Gezählt werden angezeigte Fälle. Wie leicht jemand Anzeige erstattet, ist in den Ländern unterschiedlich.",
    "gruppe": "Sicherheit"
   },
@@ -23251,6 +23287,7 @@
      "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025"
     }
    },
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Einbrüche in Privatwohnungen die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Gezählt werden angezeigte Fälle.",
    "gruppe": "Sicherheit"
   },
@@ -23672,6 +23709,7 @@
    ],
    "geaendert": "2026-12-10",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele aktive Unternehmen es im Land je 1.000 Einwohner gibt, einschließlich Einzelunternehmen und Selbständigen ohne Beschäftigte (ohne Landwirtschaft). Ein höherer Wert gilt hier als besser, weil er für viel unternehmerische Aktivität steht. Er kann aber auch bedeuten, dass viele Menschen selbständig arbeiten, weil es wenige Angestelltenstellen gibt.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -24449,6 +24487,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Erwerbspersonen mit der Staatsbürgerschaft des Landes (20 bis 64 Jahre) arbeitslos sind. Gemessen wird nach internationaler Definition (Arbeitskräfteerhebung), nicht nach der Zahl der beim AMS Gemeldeten.",
    "gruppe": "Wirtschaft und Arbeit",
    "mixHinweis": true
@@ -24963,6 +25002,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Erwerbspersonen mit der Staatsbürgerschaft eines anderen EU-Landes (20 bis 64 Jahre), die im jeweiligen Land leben, arbeitslos sind. Gemessen wird nach internationaler Definition (Arbeitskräfteerhebung).",
    "gruppe": "Wirtschaft und Arbeit",
    "mixHinweis": true
@@ -25631,6 +25671,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Erwerbspersonen mit der Staatsbürgerschaft eines Landes außerhalb der EU (20 bis 64 Jahre), die im jeweiligen Land leben, arbeitslos sind. Gemessen wird nach internationaler Definition (Arbeitskräfteerhebung).",
    "gruppe": "Wirtschaft und Arbeit",
    "mixHinweis": true
@@ -26212,6 +26253,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "direkt",
    "erklaerung": "Wie viel der Staat (Bund, Länder, Gemeinden, Sozialversicherung) in einem Jahr in Bauten und Anlagen investiert, etwa Straßen, Schienen, Schulen, Spitäler und Netze, im Verhältnis zur Wirtschaftsleistung. 3 % heißt: Von je 100 Euro, die im Land erwirtschaftet werden, gehen 3 Euro in neue Anlagen des Staates. Nicht enthalten sind Instandhaltung und laufende Kosten.",
    "gruppe": "Infrastruktur"
   },
@@ -26729,6 +26771,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Unternehmen (ab 10 Beschäftigten) einen Festnetz-Internetanschluss mit mindestens 1 Gigabit pro Sekunde gebucht haben. Das zeigt, wie weit sehr schnelle Netze bei Betrieben ankommen.",
    "gruppe": "Infrastruktur"
   },
@@ -27275,6 +27318,7 @@
     }
    ],
    "geaendert": "2026-12-10",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Kilometer jeder Einwohner im Schnitt pro Jahr mit der Bahn fährt (alle Fahrgäste im Land, geteilt durch die Einwohnerzahl). Ein Fahrgast, der 100 km fährt, zählt 100 Kilometer.",
    "gruppe": "Infrastruktur"
   },
@@ -27757,6 +27801,7 @@
    ],
    "geaendert": "2026-12-01",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
+   "zustaendig": "teils",
    "erklaerung": "Welcher Anteil der Personenkilometer im Inland (Pkw, Bus, Bahn) auf Bahn und Bus entfällt. 20 % heißt: Von 100 gefahrenen Personenkilometern entfallen 20 auf Bahn oder Bus und 80 auf das Auto.",
    "gruppe": "Infrastruktur"
   },
@@ -28210,6 +28255,7 @@
    ],
    "geaendert": "2026-12-10",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Kilometer Autobahn es im Land je 100.000 Einwohner gibt. Die Zahl sagt nichts über Zustand und Auslastung.",
    "gruppe": "Infrastruktur"
   },
@@ -28769,6 +28815,7 @@
     }
    ],
    "geaendert": "2026-12-10",
+   "zustaendig": "kaum",
    "erklaerung": "Wie viel die börsennotierten Unternehmen eines Landes an der Börse zusammen wert sind (Börsenwert aller ihrer Aktien), geteilt durch die Zahl der Einwohner. Gezählt werden Unternehmen mit Sitz im Land, einschließlich Banken und Versicherungen. Die Zahl sagt nicht, wie viel davon den Einwohnern gehört, denn viele Aktien halten Anleger aus dem Ausland.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -29328,6 +29375,7 @@
     }
    ],
    "geaendert": "2026-12-10",
+   "zustaendig": "kaum",
    "erklaerung": "Wie viel Unternehmen wert sind, die nicht an der Börse gehandelt werden (zum Beispiel Familienunternehmen, GmbHs und Firmen im Staatsbesitz), geteilt durch die Zahl der Einwohner. Weil diese Firmen keinen Börsenkurs haben, schätzen die Statistikämter den Wert nach eigenen Verfahren. Der Vergleich zwischen den Ländern ist deshalb weniger genau als beim Börsenwert.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -29887,6 +29935,7 @@
     }
    ],
    "geaendert": "2026-12-10",
+   "zustaendig": "kaum",
    "erklaerung": "Der Wert aller Kapitalgesellschaften eines Landes, börsennotiert und nicht börsennotiert zusammen, geteilt durch die Zahl der Einwohner. Der nicht börsennotierte Teil beruht auf Schätzungen der Statistikämter und ist weniger genau als der Börsenwert.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -30447,6 +30496,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Menschen weniger als 60 % des mittleren Einkommens im eigenen Land zur Verfügung haben und deshalb als armutsgefährdet gelten (nach Sozialleistungen). Das misst vor allem Ungleichheit im Land, nicht den absoluten Lebensstandard: In einem reichen Land mit großen Einkommensunterschieden kann die Quote hoch sein.",
    "gruppe": "Gesellschaft"
   },
@@ -31036,6 +31086,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Menschen von Armut oder sozialer Ausgrenzung bedroht sind. Dazu zählt, wer armutsgefährdet ist, wer sich grundlegende Dinge nicht leisten kann (zum Beispiel eine Woche Urlaub oder unerwartete Ausgaben) oder wer in einem Haushalt mit sehr wenig Erwerbsarbeit lebt. Die Zahl ist weiter gefasst als die Armutsgefährdung allein.",
    "gruppe": "Gesellschaft"
   },
@@ -31596,6 +31647,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Menschen in Haushalten leben, die mehr als 40 % ihres verfügbaren Einkommens für Wohnen ausgeben (Miete oder Kredit, Betriebskosten, Heizung und Strom). Der Wert zeigt, wie stark das Wohnen das Haushaltsbudget belastet.",
    "gruppe": "Preise und Kosten"
   },
@@ -32156,6 +32208,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Menschen in der eigenen Wohnung oder im eigenen Haus leben (Eigentum, auch mit laufendem Kredit). Der Rest wohnt zur Miete oder mietfrei. Gemessen wird der Anteil der Personen, nicht der Haushalte.",
    "gruppe": "Preise und Kosten"
   },
@@ -32707,6 +32760,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "direkt",
    "erklaerung": "Wie viel der Staat über Vermögenssteuern im weiteren Sinn einnimmt: Grundsteuern, Steuern auf Vermögen und Kapitalsteuern wie die Erbschafts- und Schenkungssteuer, gemessen an der Wirtschaftsleistung (BIP). Rang 1 hat die höchsten Steuern auf Vermögen. Ob das gut oder schlecht ist, hängt von der politischen Sicht ab.",
    "gruppe": "Staatsfinanzen"
   },
@@ -33796,6 +33850,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Wie stark die tatsächlich gezahlten Mieten im Vergleich zum gleichen Monat des Vorjahres gestiegen sind (harmonisierter Verbraucherpreisindex, Position tatsächliche Mieten). Das ist die Preisentwicklung bestehender Mietverhältnisse, nicht die Höhe der Miete.",
    "gruppe": "Preise und Kosten",
    "kontextHinweis": "Ein Tipp auf den Wert eines Landes zeigt zusätzlich, wie viel Prozent der Bevölkerung dort zur Miete wohnen. So sieht man, wie viele Menschen die Mieten betreffen. Quelle: Eurostat."
@@ -34779,6 +34834,7 @@
     }
    ],
    "geaendert": "2026-12-02",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 jungen Menschen unter 25, die arbeiten könnten und wollen, keine Arbeit haben, obwohl sie aktiv suchen. Schüler und Studierende, die nicht arbeiten wollen, zählen nicht mit. Die Quote schwankt stärker als die allgemeine Arbeitslosenquote, weil die Gruppe kleiner ist.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -35339,6 +35395,7 @@
     }
    ],
    "geaendert": "2026-12-02",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 jungen Menschen zwischen 18 und 24 Jahren höchstens die Pflichtschule abgeschlossen haben und nicht mehr in Aus- oder Weiterbildung sind. Ein niedriger Wert ist besser.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -35899,6 +35956,7 @@
     }
    ],
    "geaendert": "2026-12-02",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Menschen zwischen 25 und 64 Jahren mindestens einen Abschluss der Sekundarstufe II haben, etwa Lehre, Matura, Fachschule oder höher. Gezählt wird also alles über der Pflichtschule, nicht nur die Matura.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -36450,6 +36508,7 @@
     }
    ],
    "geaendert": "2026-12-02",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Menschen zwischen 25 und 34 Jahren einen Hochschulabschluss haben. Ohne Wertung, weil ein höherer Akademikeranteil nicht automatisch besser ist, etwa wenn Berufsbildung wie die Lehre viele Fachkräfte ausbildet.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -37010,6 +37069,7 @@
     }
    ],
    "geaendert": "2026-12-02",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Menschen ab 16 Jahren in den letzten zwölf Monaten auf nötige ärztliche Untersuchungen verzichtet haben, weil sie zu teuer waren, zu weit entfernt lagen oder die Wartezeit zu lang war. Befragung (EU-SILC).",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -37570,6 +37630,7 @@
     }
    ],
    "geaendert": "2026-12-09",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Menschen ab 16 Jahren in den letzten zwölf Monaten auf nötige ärztliche Untersuchungen verzichtet haben, weil die Wartezeit zu lang war. Ein niedriger Wert ist besser. Die Zahl ist ein Teil von „Verzicht auf Arztbesuch“, im Durchschnittsranking zählen beide zusammen als eine Kennzahl. Befragung (EU-SILC).",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -38130,6 +38191,7 @@
     }
    ],
    "geaendert": "2026-12-09",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Erwerbspersonen seit mindestens zwölf Monaten arbeitslos sind. Eine hohe Langzeitarbeitslosigkeit ist für die Betroffenen besonders belastend, weil der Wiedereinstieg mit der Dauer schwerer wird.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -38601,6 +38663,7 @@
    ],
    "geaendert": "2026-12-09",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele praktizierende Ärztinnen und Ärzte es je 100.000 Einwohner gibt. Die Zahl sagt etwas über das Angebot, nicht über die Qualität der Versorgung oder die Wartezeiten.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -39050,6 +39113,7 @@
    ],
    "geaendert": "2026-12-09",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele praktizierende Pflegefachkräfte es je 100.000 Einwohner gibt. Die Länder zählen unterschiedlich, zum Beispiel nur Spitalspersonal oder auch Pflege außerhalb des Spitals, deshalb ist der Vergleich nur grob.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -39532,6 +39596,7 @@
    ],
    "geaendert": "2026-12-09",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Menschen je 100.000 Einwohner im Jahr bei Unfällen im Straßenverkehr ums Leben kommen (Tod innerhalb von 30 Tagen). Weniger ist besser. Die Zahl hängt auch von Verkehrsmenge und Straßennetz ab.",
    "gruppe": "Infrastruktur"
   },
@@ -40080,6 +40145,7 @@
     }
    ],
    "geaendert": "2026-12-09",
+   "zustaendig": "kaum",
    "erklaerung": "Der Saldo aus Waren, Dienstleistungen und Einkommen mit dem Ausland in Prozent der Wirtschaftsleistung. Plus heißt Überschuss, minus Defizit. Ohne Wertung, weil beides je nach Lage des Landes sinnvoll sein kann.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -40627,6 +40693,7 @@
     }
    ],
    "geaendert": "2026-12-09",
+   "zustaendig": "teils",
    "erklaerung": "Wie viel Prozent der Wirtschaftsleistung die Unternehmen in Maschinen, Gebäude und Ausrüstung investieren. Mehr Investitionen können künftiges Wachstum stärken, die Quote hängt aber stark von der Branchenstruktur ab.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -41124,6 +41191,7 @@
     }
    ],
    "geaendert": "2026-12-09",
+   "zustaendig": "direkt",
    "erklaerung": "Wie viele von 100 Menschen zwischen 16 und 74 Jahren in den letzten zwölf Monaten Behörden im Internet genutzt haben, etwa für Informationen, Formulare oder Anträge. Befragung, sagt nichts über die Qualität der Angebote.",
    "gruppe": "Infrastruktur"
   },
@@ -41606,6 +41674,7 @@
    ],
    "geaendert": "2026-12-09",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
+   "zustaendig": "teils",
    "erklaerung": "Wie viel Geld je Einwohner für Gesundheit ausgegeben wird, öffentlich und privat, bereinigt um Preisunterschiede. Ohne Wertung, weil hohe Ausgaben sowohl gute Versorgung als auch hohe Kosten bedeuten können.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -42166,6 +42235,7 @@
     }
    ],
    "geaendert": "2026-12-09",
+   "zustaendig": "kaum",
    "erklaerung": "Wie viele von 100 15-Jährigen beim PISA-Test der OECD im Lesen unter der Mindestkompetenz (Stufe 2) bleiben. Weniger ist besser. Stichprobe alle drei Jahre, kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -42726,6 +42796,7 @@
     }
    ],
    "geaendert": "2026-12-09",
+   "zustaendig": "kaum",
    "erklaerung": "Wie viele von 100 15-Jährigen beim PISA-Test der OECD in Mathematik unter der Mindestkompetenz (Stufe 2) bleiben. Weniger ist besser. Stichprobe alle drei Jahre, kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -43286,6 +43357,7 @@
     }
    ],
    "geaendert": "2026-12-09",
+   "zustaendig": "kaum",
    "erklaerung": "Wie viele von 100 15-Jährigen beim PISA-Test der OECD in Naturwissenschaft unter der Mindestkompetenz (Stufe 2) bleiben. Weniger ist besser. Stichprobe alle drei Jahre, kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -43846,6 +43918,7 @@
     }
    ],
    "geaendert": "2026-12-09",
+   "zustaendig": "kaum",
    "erklaerung": "Wie sauber ein Land laut Transparency International wahrgenommen wird, auf einer Skala von 0 (sehr korrupt) bis 100 (sehr sauber). Der Index beruht auf Einschätzungen von Fachleuten und Führungskräften, nicht auf gezählten Fällen.",
    "gruppe": "Gesellschaft"
   },
@@ -44425,6 +44498,7 @@
     }
    ],
    "geaendert": "2026-12-10",
+   "zustaendig": "teils",
    "erklaerung": "Wie viel Wohnfläche in neuen Wohngebäuden im Jahr je 1.000 Einwohner genehmigt wurde. Genehmigt ist nicht gebaut. Ohne Wertung, weil der Bedarf von Land zu Land verschieden ist.",
    "gruppe": "Preise und Kosten"
   },
@@ -44976,6 +45050,7 @@
     }
    ],
    "geaendert": "2026-12-10",
+   "zustaendig": "teils",
    "erklaerung": "Wie viel Prozent der Wirtschaftsleistung in Neubau, Umbau und größere Sanierungen von Wohnungen investiert werden. Ohne Wertung, weil der Bedarf von Land zu Land verschieden ist.",
    "gruppe": "Preise und Kosten"
   },
@@ -45458,6 +45533,7 @@
    ],
    "geaendert": "2026-12-09",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Betten die Krankenhäuser je 100.000 Einwohner haben. Viele Betten können gute Versorgung heißen, aber auch hohe Kosten und viele Spitalsaufenthalte, deshalb steht die Kennzahl ohne Wertung.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -46018,6 +46094,7 @@
     }
    ],
    "geaendert": "2026-12-09",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Menschen in einer überbelegten Wohnung leben, also in einer Wohnung mit zu wenigen Räumen für die Haushaltsmitglieder. Die Zahl zeigt, wie knapp Wohnraum für den Einzelnen ist.",
    "gruppe": "Preise und Kosten"
   },
@@ -46578,6 +46655,7 @@
     }
    ],
    "geaendert": "2026-12-09",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Menschen zwischen 25 und 64 Jahren in den letzten vier Wochen an einer Aus- oder Weiterbildung teilgenommen haben. Dazu zählen auch kurze Kurse und Weiterbildung im Betrieb.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -47635,6 +47713,7 @@
     }
    ],
    "geaendert": "2026-12-09",
+   "zustaendig": "kaum",
    "erklaerung": "Welche Zinsen ein Staat am Markt für zehnjährige Anleihen zahlen muss. Höhere Zinsen heißen, dass Geldgeber mehr Risiko sehen, und sie verteuern neue Schulden.",
    "gruppe": "Staatsfinanzen"
   },
@@ -48186,6 +48265,7 @@
     }
    ],
    "geaendert": "2026-12-09",
+   "zustaendig": "teils",
    "erklaerung": "Um wie viel Prozent die Beschäftigungsquote der Männer (20 bis 64 Jahre) über der der Frauen liegt. Hinter der Lücke stehen viele Gründe, zum Beispiel Kinderbetreuung, Teilzeit und persönliche Entscheidungen, deshalb steht sie ohne Wertung.",
    "gruppe": "Gesellschaft"
   },
@@ -48665,6 +48745,7 @@
    ],
    "geaendert": "2026-12-09",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
+   "zustaendig": "teils",
    "erklaerung": "Wie viel Energie eine Volkswirtschaft für einen Euro Wirtschaftsleistung braucht (kaufkraftbereinigt). Weniger ist effizienter. Länder mit viel Schwerindustrie haben es dabei strukturell schwerer.",
    "gruppe": "Energie und Klima"
   },
@@ -49225,6 +49306,7 @@
     }
    ],
    "geaendert": "2026-12-09",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Kindern unter 3 Jahren mindestens 25 Stunden pro Woche in formaler Betreuung sind, etwa in Krippe, Kindergruppe oder bei Tageseltern. Ein höherer Wert ist besser, weil Eltern leichter arbeiten können und Kinder früh gefördert werden. Befragung (EU-SILC).",
    "gruppe": "Gesellschaft"
   },
@@ -49776,6 +49858,7 @@
     }
    ],
    "geaendert": "2026-12-09",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Menschen zur Miete wohnen, aber nur einen reduzierten Preis zahlen oder mietfrei wohnen. Dazu zählen unter anderem Gemeinde- und geförderte Wohnungen, aber auch mietfreies Wohnen bei Verwandten. Ohne Wertung, weil es nur eine Näherung für „geförderte Wohnungen“ ist.",
    "gruppe": "Preise und Kosten"
   },
@@ -50258,6 +50341,7 @@
    ],
    "geaendert": "2026-12-02",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2023).",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Menschen je 100.000 Einwohner an Ursachen sterben, die sich durch Vorsorge, Impfungen, Gesundheitspolitik und gesündere Lebensweise vermeiden lassen. Altersstandardisiert, damit Länder mit unterschiedlicher Altersstruktur vergleichbar sind.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -50689,6 +50773,7 @@
     }
    ],
    "geaendert": "2026-12-02",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Menschen zwischen 16 und 74 Jahren mindestens grundlegende digitale Fähigkeiten haben, etwa Informationen finden, kommunizieren, Inhalte erstellen und sicher im Netz unterwegs sein. Erhebung alle zwei Jahre.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -51240,6 +51325,7 @@
     }
    ],
    "geaendert": "2026-12-02",
+   "zustaendig": "teils",
    "erklaerung": "Wie viel mehr die reichsten 20 % der Bevölkerung im Vergleich zu den ärmsten 20 % verdienen (verfügbares Einkommen nach Steuern und Sozialleistungen). Ein Wert von 4 heißt: viermal so viel. Ohne Wertung.",
    "gruppe": "Gesellschaft"
   },
@@ -51711,6 +51797,7 @@
    ],
    "geaendert": "2026-12-02",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
+   "zustaendig": "teils",
    "erklaerung": "Welcher Anteil des Siedlungsabfalls (Haushalts- und ähnlicher Abfall) recycelt oder kompostiert wird statt verbrannt oder deponiert. Die Länder messen nicht ganz einheitlich.",
    "gruppe": "Energie und Klima"
   },
@@ -52193,6 +52280,7 @@
    ],
    "geaendert": "2026-12-02",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2023).",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Menschen je 100.000 Einwohner vorzeitig an den Folgen von Feinstaub (PM2,5) in der Luft sterben. Berechnet aus Messdaten der Europäischen Umweltagentur, ein Maß für die Luftqualität.",
    "gruppe": "Energie und Klima"
   },
@@ -52750,6 +52838,7 @@
     }
    ],
    "geaendert": "2026-12-02",
+   "zustaendig": "kaum",
    "erklaerung": "Wie viel Wirtschaftsleistung in einer Arbeitsstunde entsteht, bereinigt um Preisunterschiede (EU-27 = 100). Zeigt, wie effizient Arbeit eingesetzt wird, sagt aber nichts über die Arbeitsbedingungen.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -53301,6 +53390,7 @@
     }
    ],
    "geaendert": "2026-12-02",
+   "zustaendig": "kaum",
    "erklaerung": "Wie viel Euro an Waren und Dienstleistungen ein Land je 100 Euro Wirtschaftsleistung ins Ausland verkauft. Ohne Wertung, weil kleine Länder fast immer höhere Anteile haben und ein hoher Wert auch Abhängigkeit vom Ausland bedeuten kann.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -53861,6 +53951,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 jungen Menschen zwischen 15 und 29 weder in einem Job noch in Schule, Lehre oder Studium sind (NEET steht für „not in employment, education or training“). Das zeigt, wie viele junge Menschen am Übergang in den Beruf nicht ankommen.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -54450,6 +54541,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Wie viel Geld in Forschung und Entwicklung fließt, in Prozent der gesamten Wirtschaftsleistung. Gezählt werden Ausgaben von Unternehmen, Hochschulen und Staat zusammen. Der EU-Zielwert liegt bei 3 % des BIP.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -54962,6 +55054,7 @@
    "geaendert": "2026-12-01",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
+   "zustaendig": "direkt",
    "erklaerung": "Wie viel der Staat für Bildung ausgibt (Schulen, Hochschulen, Kindergärten, Verwaltung), in Prozent der Wirtschaftsleistung. Bund, Länder und Gemeinden sind zusammengezählt. Die Zahl sagt nichts über die Qualität.",
    "gruppe": "Staatsfinanzen"
   },
@@ -55474,6 +55567,7 @@
    "geaendert": "2026-12-01",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
+   "zustaendig": "direkt",
    "erklaerung": "Wie viel der Staat für Gesundheit ausgibt (Spitäler, Ärzte, Medikamente, Prävention), in Prozent der Wirtschaftsleistung. Ausgaben der Sozialversicherung zählen dazu, private Zahlungen der Patienten nicht.",
    "gruppe": "Staatsfinanzen"
   },
@@ -55986,6 +56080,7 @@
    "geaendert": "2026-12-01",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
+   "zustaendig": "direkt",
    "erklaerung": "Wie viel der Staat für Verteidigung ausgibt (Militär, Rüstung, militärische Hilfe), in Prozent der Wirtschaftsleistung. Das ist nach der internationalen Staatsausgaben-Gliederung (COFOG) berechnet und kann von NATO-Angaben abweichen.",
    "gruppe": "Staatsfinanzen"
   },
@@ -56498,6 +56593,7 @@
    "geaendert": "2026-12-01",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
+   "zustaendig": "direkt",
    "erklaerung": "Wie viel der Staat für soziale Sicherung ausgibt (Pensionen, Arbeitslosengeld, Familienleistungen, Pflege), in Prozent der Wirtschaftsleistung. Das ist meist der größte Ausgabenblock des Staates.",
    "gruppe": "Staatsfinanzen"
   },
@@ -56981,6 +57077,7 @@
    "geaendert": "2026-12-01",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
+   "zustaendig": "teils",
    "erklaerung": "Um wie viel Prozent der durchschnittliche Brutto-Stundenverdienst von Frauen unter dem der Männer liegt (unbereinigt, Unternehmen ab 10 Beschäftigten). Weil Stundenverdienste verglichen werden, wirken unterschiedliche Arbeitszeiten nicht direkt auf den Wert. Nicht herausgerechnet sind aber Unterschiede bei Branche, Beruf, Position und Berufserfahrung. Auch die Teilzeit hängt damit zusammen, denn Teilzeit ist häufiger in Branchen und Positionen mit niedrigerem Stundenlohn. Der Wert sagt daher nicht, ob für gleiche Arbeit unterschiedlich bezahlt wird.",
    "gruppe": "Gesellschaft"
   },
@@ -57529,6 +57626,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Wie groß der Anteil von Strom, Wärme und Treibstoff aus erneuerbaren Quellen (Wasser, Wind, Sonne, Biomasse) am gesamten Energieverbrauch ist. Wasserkraft macht in Österreich einen großen Teil aus. Ohne Wertung: Ob ein höherer Anteil besser ist, hängt davon ab, wie man Klimaschutz, Kosten und Versorgungssicherheit gewichtet. Dazu gibt es eigene Kennzahlen: Treibhausgasemissionen, Strompreise und Energieabhängigkeit.",
    "gruppe": "Energie und Klima"
   },
@@ -58119,6 +58217,7 @@
     }
    ],
    "geaendert": "2026-12-09",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Treibhausgase (vor allem CO2, Methan und Lachgas, umgerechnet in CO2-Äquivalent) im Land im Jahr pro Einwohner ausgestoßen werden, in Tonnen. Ein niedrigerer Wert ist besser. Gezählt wird, was im Land entsteht, nicht was in importierten Waren steckt.",
    "gruppe": "Energie und Klima"
   },
@@ -58599,6 +58698,7 @@
    "geaendert": "2026-12-01",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
+   "zustaendig": "teils",
    "erklaerung": "Wie viel Prozent des Energiebedarfs eines Landes aus dem Ausland eingeführt werden müssen. Ein hoher Wert heißt: Das Land hängt stark von Importen ab, und Preise und Lieferungen liegen zum Teil in fremder Hand. Deshalb gilt ein niedrigerer Wert als besser. Ein Wert über 100 % ist möglich, wenn Vorräte aufgebaut werden.",
    "gruppe": "Energie und Klima"
   },
@@ -59150,6 +59250,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Menschen pro 1.000 Einwohner mehr zu- als wegziehen (Zuzüge minus Wegzüge, einschließlich statistischer Korrekturen). Ein negativer Wert heißt: Es ziehen mehr Menschen weg, als zuziehen.",
    "gruppe": "Gesellschaft"
   },
@@ -59732,6 +59833,7 @@
     }
    ],
    "geaendert": "2026-12-10",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Menschen pro 100.000 Einwohner in einem Jahr erstmals oder wiederholt einen Antrag auf Asyl stellen. Das zählt Anträge, nicht Entscheidungen und nicht, wie viele Menschen tatsächlich bleiben.",
    "gruppe": "Gesellschaft"
   },
@@ -60744,6 +60846,7 @@
     }
    ],
    "geaendert": "2026-12-10",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Menschen pro 100.000 Einwohner am Monatsende auf eine Entscheidung über ihren Asylantrag im Land warten. Gezählt wird, wo der Antrag gestellt wurde. Wer schon Schutz erhalten hat oder abgelehnt wurde, zählt nicht mehr dazu.",
    "gruppe": "Gesellschaft"
   },
@@ -61284,6 +61387,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "kaum",
    "erklaerung": "Wie zufrieden Menschen ab 16 mit ihrem Leben insgesamt sind, auf einer Skala von 0 (gar nicht zufrieden) bis 10 (völlig zufrieden), laut Befragung. Die Erhebung findet nur alle paar Jahre statt.",
    "gruppe": "Gesellschaft"
   },
@@ -61777,6 +61881,7 @@
     "stand": "2026-11-24",
     "gesamtAufklaerung": null
    },
+   "zustaendig": "direkt",
    "erklaerung": "Wie viel Prozent der vorhandenen Haftplätze belegt sind. Über 100 % heißt, dass mehr Menschen inhaftiert sind, als Plätze vorhanden sind (Überbelegung). Das zeigt, wie ausgelastet das Strafvollzugssystem ist.",
    "gruppe": "Sicherheit"
   },
@@ -62261,6 +62366,7 @@
     "stand": "2026-11-24",
     "gesamtAufklaerung": null
    },
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Fälle schwerer Körperverletzung die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Der Vergleich zwischen den Ländern ist schwierig: Die Zählweise und die Bereitschaft, Anzeige zu erstatten, unterscheiden sich stark. Die Zahl zeigt also nur bedingt, wo mehr Gewalt passiert.",
    "gruppe": "Sicherheit"
   },
@@ -62761,6 +62867,7 @@
      "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025"
     }
    },
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Fälle sexueller Gewalt (zum Beispiel Vergewaltigung und sexuelle Übergriffe) die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Definitionen, Zählweise und Anzeigebereitschaft unterscheiden sich zwischen den Ländern stark, und viele Fälle werden nie angezeigt. Ein hoher Wert kann daher auch bedeuten, dass mehr angezeigt wird.",
    "gruppe": "Sicherheit"
   },
@@ -63220,6 +63327,7 @@
    "geaendert": "2026-12-01",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Betrugsfälle die Polizei pro 100.000 Einwohner und Jahr erfasst hat, gleich ob Privatpersonen, Unternehmen oder der Staat betroffen sind. Die Länder definieren und zählen Betrug unterschiedlich, und gerade bei Internetbetrug ist die Anzeigebereitschaft verschieden. Ein höherer Wert heißt nicht automatisch mehr Taten.",
    "gruppe": "Sicherheit"
   },
@@ -63693,6 +63801,7 @@
    "geaendert": "2026-12-01",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Korruptionsdelikte die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Die Länder fassen Korruption unterschiedlich weit, und Taten werden oft nur durch Ermittlungen entdeckt, nicht durch Anzeigen. Ein höherer Wert kann auch heißen, dass intensiver ermittelt wird.",
    "gruppe": "Sicherheit"
   },
@@ -64144,6 +64253,7 @@
    "geaendert": "2026-12-01",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Fälle von Bestechung und Bestechlichkeit die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Es ist ein Teil der Korruptionsdelikte. Die Zahlen sind klein und schwanken stark, ein höherer Wert kann auch heißen, dass intensiver ermittelt wird.",
    "gruppe": "Sicherheit"
   },
@@ -64592,6 +64702,7 @@
    "geaendert": "2026-12-01",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Fälle von Geldwäsche die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Die Zahlen hängen stark davon ab, wie intensiv kontrolliert und ermittelt wird und wie Banken Verdachtsfälle melden. Ein höherer Wert heißt nicht automatisch mehr Geldwäsche.",
    "gruppe": "Sicherheit"
   },
@@ -65075,6 +65186,7 @@
    "geaendert": "2026-12-01",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Diebstähle ohne Gewalt und ohne Einbruch (zum Beispiel Taschen-, Fahrrad-, Laden- und Autodiebstahl) die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Das ist die häufigste Deliktart. Länder zählen unterschiedlich, und bei kleinen Diebstählen entscheidet oft die Anzeigebereitschaft. Ein höherer Wert heißt nicht automatisch mehr Taten.",
    "gruppe": "Sicherheit"
   },
@@ -65501,6 +65613,7 @@
    "geaendert": "2026-12-01",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Delikte gegen Computersysteme (zum Beispiel unbefugter Zugriff, Hacking und Schadsoftware) die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Länder fassen den Begriff unterschiedlich weit, und viele Taten werden nicht angezeigt. Ein höherer Wert heißt nicht automatisch mehr Taten.",
    "gruppe": "Sicherheit"
   },
@@ -66058,6 +66171,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Was ein normaler Haushalt (2.500 bis 5.000 kWh Verbrauch pro Jahr) inklusive Steuern und Abgaben für eine Kilowattstunde Strom bezahlt, in Cent. Die Werte kommen halbjährlich. Verglichen wird mit dem gleichen Halbjahr des Vorjahres, damit Jahreszeiten den Vergleich nicht verzerren.",
    "gruppe": "Preise und Kosten"
   },
@@ -66615,6 +66729,7 @@
     }
    ],
    "geaendert": "2026-12-10",
+   "zustaendig": "teils",
    "erklaerung": "Was ein mittelgroßer Industriebetrieb (2 bis 20 Millionen kWh pro Jahr) ohne Mehrwertsteuer für eine Kilowattstunde Strom bezahlt, in Cent. Die Werte kommen halbjährlich. Verglichen wird mit dem gleichen Halbjahr des Vorjahres. Der Preis ist ein Kostenfaktor für die Unternehmen im Land.",
    "gruppe": "Preise und Kosten"
   },
@@ -67206,6 +67321,7 @@
     ]
    },
    "geaendert": "2026-12-09",
+   "zustaendig": "teils",
    "erklaerung": "Wie zuverlässig ein Staat nach Einschätzung der Ratingagenturen S&P, Moody's und Fitch seine Schulden zurückzahlt. AAA ist die beste Note. Je besser die Note, desto niedriger sind die Zinsen, die das Land für seine Schulden zahlen muss. Der Rang beruht auf dem Durchschnitt der drei Agenturen.",
    "gruppe": "Staatsfinanzen"
   },
@@ -67323,6 +67439,7 @@
     }
    ],
    "geaendert": "2026-12-09",
+   "zustaendig": "kaum",
    "erklaerung": "Wie sich Schülerinnen und Schüler (Wiener Pflichtschulen) und die Bevölkerung Österreichs auf Religionen und Konfessionen verteilen. Die Religion wird in Österreich nur an den Schulen laufend erfasst. Bundesweit gibt es nur eine Befragung von 2021. Die Zahlen sind eine reine Übersicht.",
    "gruppe": "Gesellschaft"
   },
@@ -67417,6 +67534,7 @@
    ],
    "geaendert": "2026-12-01",
    "ausgeblendet": true,
+   "zustaendig": "kaum",
    "erklaerung": "Wie sich das Nettovermögen (Besitz minus Schulden) eines Haushalts mit dem Alter der Referenzperson unterscheidet. Meist steigt es bis zur Pension und sinkt danach wieder. Es sind Momentaufnahmen verschiedener Jahrgänge, nicht der Lebensweg einzelner Menschen.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -67795,6 +67913,7 @@
    "quelle": "Finnish Centre for Pensions (ETK), Retirement Ages (Stand 2026)",
    "hinweisDaten": "",
    "geaendert": "2026-12-01",
+   "zustaendig": "direkt",
    "erklaerung": "Ab welchem Alter man in dem jeweiligen Land nach dem Gesetz die reguläre Alterspension bekommt, hier für Männer. Das tatsächliche Antrittsalter liegt häufig darunter. Für Frauen gilt in Österreich, Polen, Kroatien und Rumänien noch ein niedrigeres Alter. In Österreich steigt es bis 2033 schrittweise auf 65.",
    "gruppe": "Pensionen und Alter"
   },
@@ -68130,6 +68249,7 @@
     "stand": "2026-11-24",
     "gesamtAufklaerung": null
    },
+   "zustaendig": "kaum",
    "erklaerung": "Wie viele von 100 Haushalten börsennotierte Aktien besitzen (direkt gehalten, ohne Fonds), laut der Haushaltsbefragung der EZB und der Notenbanken. Die Erhebung gibt es nur alle paar Jahre und nicht für alle EU-Länder. Der Wert zeigt, wie verbreitet das Investieren in Aktien ist.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -68455,6 +68575,7 @@
    "hinweisDaten": "Durchschnitt (Mittelwert) des Nettovermögens je Haushalt, in Euro. Nettovermögen = alles, was ein Haushalt besitzt (Immobilien, Konten, Wertpapiere, Fahrzeuge, Firmenanteile), abzüglich aller Schulden. Die Erhebung gibt es nur für 22 EU-Länder, Bulgarien, Dänemark, Polen, Rumänien und Schweden fehlen. Die Werte stammen aus einer Befragung, der Vergleich zwischen Ländern ist wegen unterschiedlicher Erhebung und Preisniveaus nur eingeschränkt aussagekräftig. Pensionsansprüche sind nicht enthalten, das drückt Länder mit starker staatlicher Pension. Von Hand gepflegt.",
    "geaendert": "2026-12-01",
    "ausgeblendet": true,
+   "zustaendig": "kaum",
    "erklaerung": "Was ein Haushalt im Schnitt besitzt, nachdem alle Schulden abgezogen sind: Immobilien, Konten, Wertpapiere, Fahrzeuge und Firmenanteile. Der Durchschnitt wird von sehr reichen Haushalten stark nach oben gezogen und liegt deshalb deutlich über dem Median. Die Zahlen stammen aus der Haushaltsbefragung der EZB und der Notenbanken (22 EU-Länder, Welle 2023).",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -68780,6 +68901,7 @@
    "hinweisDaten": "Median des Nettovermögens je Haushalt, in Euro: Die Hälfte der Haushalte hat weniger, die Hälfte mehr. Nettovermögen = alles, was ein Haushalt besitzt (Immobilien, Konten, Wertpapiere, Fahrzeuge, Firmenanteile), abzüglich aller Schulden. Die Erhebung gibt es nur für 22 EU-Länder, Bulgarien, Dänemark, Polen, Rumänien und Schweden fehlen. Die Werte stammen aus einer Befragung, der Vergleich zwischen Ländern ist wegen unterschiedlicher Erhebung und Preisniveaus nur eingeschränkt aussagekräftig. Pensionsansprüche sind nicht enthalten, das drückt Länder mit starker staatlicher Pension. Von Hand gepflegt.",
    "geaendert": "2026-12-01",
    "ausgeblendet": true,
+   "zustaendig": "kaum",
    "erklaerung": "Das Nettovermögen (Besitz minus Schulden) des mittleren Haushalts: Die Hälfte der Haushalte hat weniger, die Hälfte mehr. Der Median zeigt die typische Lage besser als der Durchschnitt, weil sehr reiche Haushalte ihn nicht verzerren. Quelle ist die Haushaltsbefragung der EZB und der Notenbanken (22 EU-Länder, Welle 2023).",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -69127,6 +69249,7 @@
    "hinweisDaten": "Für Zypern, Irland und die Niederlande liegen keine Werte vor.",
    "geaendert": "2026-12-02",
    "ausgeblendet": true,
+   "zustaendig": "direkt",
    "erklaerung": "Wie viele Tage ein Zivil- oder Handelsstreit im Schnitt in erster Instanz bis zum Urteil braucht (Daten 2023, EU Justice Scoreboard). Kürzer ist besser, weil Betroffene schneller Rechtssicherheit haben. Zypern, Irland und die Niederlande melden keine Werte.",
    "gruppe": "Sicherheit"
   },
@@ -69379,6 +69502,7 @@
    "quelle": "Marsh CFA Institute Global Pension Index 2026, Teilindex Nachhaltigkeit",
    "hinweisDaten": "Der Weltrang bezieht sich auf alle 55 untersuchten Systeme. Der Index misst die langfristige Finanzierbarkeit und ist eine Einschätzung der Studie, keine amtliche Statistik.",
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Wie gut ein Pensionssystem langfristig bezahlbar ist, laut dem Marsh CFA Institute Global Pension Index (Teilindex Nachhaltigkeit). Berücksichtigt werden unter anderem angespartes Pensionsvermögen, Altersstruktur, Staatsschulden und die Erwerbsquote Älterer. Der Index ist eine Bewertung einer Studie, keine amtliche Statistik, und enthält nur 14 der 27 EU-Länder.",
    "gruppe": "Pensionen und Alter"
   },
@@ -69934,6 +70058,7 @@
     }
    ],
    "geaendert": "2026-12-10",
+   "zustaendig": "kaum",
    "erklaerung": "Wie stark Menschen und Fachleute Regeln, Verträgen, Polizei und Gerichten eines Landes vertrauen (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung aus vielen Umfragen.",
    "gruppe": "Gesellschaft"
   },
@@ -70489,6 +70614,7 @@
     }
    ],
    "geaendert": "2026-12-10",
+   "zustaendig": "kaum",
    "erklaerung": "Wie gut Verwaltung, öffentliche Dienste und die Umsetzung von Politik laut Umfragen und Expertenbewertungen funktionieren (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung.",
    "gruppe": "Gesellschaft"
   },
@@ -71044,6 +71170,7 @@
     }
    ],
    "geaendert": "2026-12-10",
+   "zustaendig": "kaum",
    "erklaerung": "Wie stark Menschen laut Umfragen und Expertenbewertungen bei Wahlen mitbestimmen können und Meinungs-, Vereinigungs- und Medienfreiheit genießen (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung.",
    "gruppe": "Gesellschaft"
   },
@@ -71545,6 +71672,7 @@
    "hinweisDaten": "Anzahl der von den Mitgliedstaaten an Europol gemeldeten Anschläge (vollendet, gescheitert und vereitelt) pro Jahr. Länder, die nicht aufgeführt sind, haben keine Anschläge gemeldet (Wert 0).",
    "euGesamt": 45,
    "geaendert": "2026-12-10",
+   "zustaendig": "kaum",
    "erklaerung": "Wie viele Terroranschläge (vollendete, gescheiterte und von den Behörden vereitelte) ein Land pro Jahr an Europol gemeldet hat, umgerechnet auf 10 Millionen Einwohner. Die Zahlen stammen aus dem jährlichen EU-Lagebericht zum Terrorismus (TE-SAT) und werden von Hand eingetragen. Die Zahlen sind klein, einzelne Anschläge verändern den Rang stark.",
    "gruppe": "Sicherheit"
   },
@@ -71760,6 +71888,7 @@
     }
    ],
    "geaendert": "2026-12-01",
+   "zustaendig": "kaum",
    "erklaerung": "Wie viele Unternehmen in Österreich pro Jahr insolvent werden, laut KSV1870. Ein Vergleich mit anderen Ländern ist hier nicht möglich.",
    "gruppe": "Wirtschaft und Arbeit"
   },
@@ -71829,6 +71958,7 @@
     "richtung": null
    },
    "geaendert": "2026-12-01",
+   "zustaendig": "teils",
    "erklaerung": "Wie viele Delikte in Österreich pro Jahr zu einer rechtskräftigen Verurteilung geführt haben, getrennt nach Mord, Körperverletzung, Sexualdelikten und Raub. Weniger Verurteilungen gelten hier als besser, in der Gesamtbilanz auf der Startseite zählt das Fenster aber nicht mit.",
    "gruppe": "Sicherheit"
   }
