@@ -251,3 +251,14 @@ function startPlatz(i){ var s=i.seitStart; return (i.typ==="neutral" && !(i.rang
 })();
 
 window.platzWort=function(p,n){ var d=Math.ceil(n/3); return p<=d ? "oberes Drittel" : p>n-d ? "unteres Drittel" : "Mittelfeld"; };
+
+// Auswahl-Chips mit drei Optionen: steht die längste Beschriftung an erster Stelle, bekommt sie die ganze erste Zeile, die anderen zwei teilen sich die zweite
+(function(){
+  var t=null;
+  function mark(){ t=null; document.querySelectorAll(".umsch").forEach(function(u){
+    var b=u.children, v=""; if(b.length===3){ var l=[].map.call(b,function(x){ return x.textContent.trim().length; }); if(l[0]>l[1] && l[0]>l[2]) v="1"; }
+    if((u.getAttribute("data-l")||"")!==v){ if(v) u.setAttribute("data-l",v); else u.removeAttribute("data-l"); } }); }
+  function plan(){ if(!t) t=requestAnimationFrame(mark); }
+  function start(){ mark(); try{ new MutationObserver(plan).observe(document.body,{childList:true,subtree:true,characterData:true}); }catch(e){} }
+  if(document.body) start(); else document.addEventListener("DOMContentLoaded",start);
+})();
