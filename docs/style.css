@@ -628,7 +628,7 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .umsch.umsch.umsch[data-l="1"]:has(>:nth-child(3))>:nth-child(3):last-child{grid-column:auto}
 
 .zst-b{display:inline-block;font-size:.66rem;font-weight:600;line-height:1.2;padding:1px 7px;margin-left:6px;border-radius:999px;border:1px solid var(--line);color:var(--mut);vertical-align:middle;white-space:nowrap}
-.zst-b.z-direkt{border-color:var(--at);color:var(--ink)}
+.zst-b.z-direkt{border-color:var(--eu);color:var(--ink)}
 .zst-b.z-kaum{opacity:.75;border-style:dashed}
 .zst{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px}
 .zst .zl{font-size:.8rem;color:#a9b6d8;margin-right:2px}
