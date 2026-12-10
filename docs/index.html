@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=f811e519">
+<link rel="stylesheet" href="style.css?v=84c1c534">
 </head>
 <body>
 <main>
@@ -609,8 +609,8 @@ else {
     html+='</div>'; }
   if(ri){ html+='<h3 class="rh">Rätsel des Tages</h3><p>Wo liegt Österreich bei <b>'+ri.name+'</b>? <small class="note">'+(ri.rangText||'')+'</small></p><div class="rq" role="group"><button type="button" data-b="0">Platz 1–9</button><button type="button" data-b="1">Platz 10–18</button><button type="button" data-b="2">Platz 19–27</button></div><p class="ra" hidden></p>'; }
   if(!html) return;
-  var sec=document.createElement("details"); sec.className="bew card"; sec.id="bewegt"; sec.open=true;
-  sec.innerHTML='<summary><h2 class="gh">Was sich seit dem Amtsantritt <span style="white-space:nowrap">bewegt hat'+infoIcon('Nur Kennzahlen mit Wertung. „Kehrtwende“: Die Kennzahl hat sich im gleich langen Zeitraum vor dem Amtsantritt in die eine Richtung entwickelt und seitdem in die andere. Das heißt nicht, dass die Regierung der Grund ist. Das Kennzeichen „Bund: …“ zeigt, wie viel Spielraum der Bund bei dieser Kennzahl überhaupt hat. Pokale: die größten Platzgewinne und -verluste im EU-Ranking seit dem Amtsantritt (Plätze auf 27 Länder umgerechnet, zusammengehörige Kennzahlen zählen als eine).')+'</span></h2></summary>'+html;
+  var sec=document.createElement("details"); sec.className="sust bew"; sec.id="bewegt";
+  sec.innerHTML='<summary><div class="stt"><h2 class="gh">Was sich seit dem Amtsantritt <span style="white-space:nowrap">bewegt hat'+infoIcon('Nur Kennzahlen mit Wertung. „Kehrtwende“: Die Kennzahl hat sich im gleich langen Zeitraum vor dem Amtsantritt in die eine Richtung entwickelt und seitdem in die andere. Das heißt nicht, dass die Regierung der Grund ist. Das Kennzeichen „Bund: …“ zeigt, wie viel Spielraum der Bund bei dieser Kennzahl überhaupt hat. Pokale: die größten Platzgewinne und -verluste im EU-Ranking seit dem Amtsantritt (Plätze auf 27 Länder umgerechnet, zusammengehörige Kennzahlen zählen als eine).')+'</span></h2></div><span class="auf" aria-hidden="true"></span></summary><div class="bwb card">'+html+'</div>';
   sec.querySelector("summary").addEventListener("click",function(e){ if(e.target.closest(".info")) e.preventDefault(); });
   var ziel=document.querySelector("details.sust")||document.getElementById("app"); ziel.parentNode.insertBefore(sec,ziel);
   var rq=sec.querySelector(".rq"); if(rq&&ri) rq.addEventListener("click",function(e){ var b=e.target.closest("button[data-b]"); if(!b) return; var rel=ri.oesterreich.rang/ri.anzahlLaender*27, r=rel<=9.5?0:rel<=18.5?1:2, ok=+b.getAttribute("data-b")===r; setzeEinheit(ri);

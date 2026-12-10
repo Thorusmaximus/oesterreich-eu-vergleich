@@ -645,8 +645,4 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .bew .rq button{font:inherit;font-size:.85rem;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
 .bew .ra{margin:6px 0 0}
 
-.bew>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.bew>summary::-webkit-details-marker{display:none}
-.bew>summary h2{margin:0}
-.bew>summary::after{content:"▾";color:var(--mut);flex:none}
-.bew:not([open])>summary::after{content:"▸"}
+.bew .bwb{margin:0 0 8px}
