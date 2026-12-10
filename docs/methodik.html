@@ -15,7 +15,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=61c957c9">
+<link rel="stylesheet" href="style.css?v=29932e66">
 </head>
 <body>
 <main>
@@ -24,7 +24,7 @@
 </main>
 <script src="daten.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=2d40907a"></script>
+<script src="common.js?v=c1631b3b"></script>
 <script>
 var app = document.getElementById("app");
 if(!D){ app.innerHTML = '<p class="warn">Keine Daten gefunden.</p>'; }
@@ -81,6 +81,13 @@ else {
       + '<p><b>Ohne Wertung, zählen nicht im Ranking ('+ohne.length+'):</b></p>'+li(ohne)
       + '<p><b>Mit Wertung, zählen im Ranking mit ('+mit.length+'):</b> Hier ist die Richtung eine Entscheidung dieser Seite. Wer sie anders sieht, kann das Ranking im Kopf ohne diese Kennzahlen lesen.</p>'+li(mit); })();
   h += '</div>';
+  (function(){ var Z=D.indikatoren.filter(function(i){ return i.zustaendig; }), g=function(z){ return Z.filter(function(i){ return i.zustaendig===z; }); };
+    var li=function(a){ return '<ul>'+a.map(function(i){ return '<li><a href="indikator.html?id='+encodeURIComponent(i.id)+'">'+i.name+'</a></li>'; }).join('')+'</ul>'; };
+    h += '<div class="card" id="zustaendigkeit"><h2>Zuständigkeit des Bundes</h2>'
+      + '<p>Der Name „Regierungstracker“ verspricht keine Schuldzuweisung. Viele Kennzahlen bewegen sich unabhängig von der Regierung, andere hängen direkt an ihren Entscheidungen. Damit das klar ist, hat jede Kennzahl ein Kennzeichen. Es folgt einer festen Regel und wird nicht je nach Ergebnis angepasst.</p>'
+      + '<p><b>Bund: direkt:</b> Der Bund legt die Größe selbst fest, etwa über Budget, Steuern, Pensionssystem oder die Bundesjustiz. <b>Bund: teils:</b> Der Bund setzt den Rahmen, aber Länder, EU, Wirtschaft und Gesellschaft wirken wesentlich mit (zum Beispiel Arbeitsmarkt, Wohnen, Bildung, Gesundheit, Sicherheit, Energie). <b>Bund: kaum:</b> Die Kennzahl wird überwiegend von Weltwirtschaft, Demografie oder Verhalten bestimmt oder zeigt Wirkungen erst nach vielen Jahren (zum Beispiel Wirtschaftswachstum, Zinsen, Lebenserwartung, PISA, Vermögen).</p>'
+      + '<p>Die Einordnung ist eine Entscheidung dieser Seite und kann strittig sein. Sie sagt nur, wie viel Spielraum der Bund hat, nicht, ob eine Entwicklung gut oder schlecht für die Regierung ist. Auf der Startseite lässt sich die Ansicht „Nur mit Zuständigkeit des Bundes“ einschalten, dann fehlen die Kennzahlen mit „kaum“ überall, auch im Ranking.</p>'
+      + '<p><b>Bund: direkt ('+g('direkt').length+'):</b></p>'+li(g('direkt'))+'<p><b>Bund: teils ('+g('teils').length+'):</b></p>'+li(g('teils'))+'<p><b>Bund: kaum ('+g('kaum').length+'):</b></p>'+li(g('kaum'))+'</div>'; })();
 
   var rows = {};
   D.gruppen.forEach(function(g){ rows[g]=[]; });

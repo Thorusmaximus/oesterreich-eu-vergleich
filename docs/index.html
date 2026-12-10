@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=61c957c9">
+<link rel="stylesheet" href="style.css?v=29932e66">
 </head>
 <body>
 <main>
@@ -28,7 +28,9 @@
 </header>
 <section class="hero">
 <p class="frage" id="frage">Wie steht Österreich seit dem Regierungswechsel da?</p>
+<p class="sub" id="sub2">Was sich seit dem Regierungswechsel verändert hat, und wie viel davon der Bund beeinflussen kann.</p>
 <p class="sub" id="sub">Platz unter den EU-Ländern, pro Kennzahl.</p>
+<div class="zst" id="zst" role="group" aria-label="Ansicht"></div>
 <div class="zahlen" id="zahlen" hidden></div>
 </section>
 <div id="app"><p>Lade Daten …</p></div>
@@ -36,12 +38,15 @@
 <script src="daten.js"></script>
 <script src="deko.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=2d40907a"></script>
+<script src="common.js?v=c1631b3b"></script>
 <script>
 var app = document.getElementById("app");
 // Kennzahlen ohne Daten ab 2025 sind ausgeblendet (sie erscheinen automatisch wieder, sobald es neuere Daten gibt)
 var versteckt = [];
-if(D && D.indikatoren){ versteckt = D.indikatoren.filter(function(i){ return i.ausgeblendet; }); D.indikatoren = D.indikatoren.filter(function(i){ return !i.ausgeblendet; }); window.VERSTECKT = versteckt; }
+if(D && D.indikatoren){ versteckt = D.indikatoren.filter(function(i){ return i.ausgeblendet; }); D.indikatoren = D.indikatoren.filter(function(i){ return !i.ausgeblendet; });
+  window.ZST = new URLSearchParams(location.search).get("zst")==="bund" ? "bund" : ""; window.ZST_ALLE = D.indikatoren.length; // Ansicht "nur mit Bund-Zuständigkeit": ohne Kennzahlen, auf die der Bund kaum Einfluss hat
+  if(window.ZST){ var nk=function(i){ return i.zustaendig!=="kaum"; }; versteckt = versteckt.filter(nk); D.indikatoren = D.indikatoren.filter(nk); }
+  window.VERSTECKT = versteckt; }
 if(D && D.regierung){
   (function(){
     var n = D.indikatoren.filter(function(i){ return i.oesterreich; }).length;
@@ -564,6 +569,51 @@ else {
   (function(){ var nurAT=D.indikatoren.filter(function(i){ return i.oesterreich && i.id!=="insolvenzen" && !(i.laender && i.laender.length); }).map(function(i){ return i.id; });
     var kennz=function(){ nurAT.forEach(function(id){ [].slice.call(document.querySelectorAll('a.tile[href$="id='+encodeURIComponent(id)+'"]')).forEach(function(a){ var t=a.querySelector(".t"); if(t && !t.querySelector(".nurat") && !t.querySelector(".umsch")) t.insertAdjacentHTML("beforeend",' <span class="nurat">nur Österreich</span>');}); }); };
     var ap2=document.getElementById("app"); if(ap2){ kennz(); new MutationObserver(kennz).observe(ap2,{childList:true,subtree:true}); } })();
+
+// Zuständigkeit (Ansicht + Kennzeichen), "Was sich bewegt hat" und Rätsel des Monats
+(function(){
+  var ALLE=D.indikatoren.concat(versteckt), M={}; ALLE.forEach(function(i){ M[i.id]=i; });
+  var zs=document.getElementById("zst");
+  if(zs){ var ein=!!window.ZST, n=D.indikatoren.length;
+    var setz=function(v){ var u=new URL(location.href); if(v) u.searchParams.set("zst",v); else u.searchParams.delete("zst"); location.href=u.toString(); };
+    zs.innerHTML='<span class="zl">Ansicht:</span><button type="button" data-z=""'+(ein?'':' class="on"')+'>Alle Kennzahlen</button><button type="button" data-z="bund"'+(ein?' class="on"':'')+'>Nur mit Zuständigkeit des Bundes</button>'+infoIcon('Jede Kennzahl hat eine Zuständigkeit: „Bund: direkt“ (der Bund legt die Größe selbst fest, etwa Budget, Steuern, Pensionen), „Bund: teils“ (der Bund setzt den Rahmen, Länder, EU, Wirtschaft und Gesellschaft wirken mit) oder „Bund: kaum“ (bestimmt überwiegend von Weltwirtschaft, Demografie oder Verhalten, oder wirkt erst nach Jahren). Die Ansicht „Nur mit Zuständigkeit des Bundes“ blendet die Kennzahlen mit „kaum“ überall aus, auch im Ranking. Die Einordnung folgt einer festen Regel und steht mit allen Kennzahlen auf der Methodik-Seite. Sie sagt nichts darüber, ob eine Entwicklung gut oder schlecht für die Regierung ist.')+(ein?' <span class="zl">'+n+' von '+(window.ZST_ALLE||n)+' Kennzahlen</span>':'');
+    zs.addEventListener("click",function(e){ var b=e.target.closest("button[data-z]"); if(b) setz(b.getAttribute("data-z")); }); }
+  var badges=function(){ [].slice.call(document.querySelectorAll("a.tile")).forEach(function(a){ var t=a.querySelector(".t"); if(!t||t.querySelector(".zst-b")) return; var m=(a.getAttribute("href")||"").match(/id=([^&]+)/); var i=m&&M[decodeURIComponent(m[1])]; if(i&&i.zustaendig) t.insertAdjacentHTML("beforeend",window.zstBadge(i)); }); };
+  var ap=document.getElementById("app"); if(ap){ badges(); new MutationObserver(badges).observe(ap,{childList:true,subtree:true}); }
+
+  // Was sich seit dem Amtsantritt bewegt hat
+  var gew=function(i){ return i.oesterreich && i.typ && i.typ!=="neutral" && !i.trendNeutral && !i.zaehltNicht && i.anzahlLaender && i.seitStart && i.seitStart.rang!=null && i.seitStart.n; };
+  var L=D.indikatoren.filter(gew), seen={}, eins=function(i){ var g=window.gruppeVon&&window.gruppeVon(i.id), k=g?"g"+g.id:i.id; if(seen[k]) return false; seen[k]=1; return true; };
+  var dR=function(i){ return (i.seitStart.rang/i.seitStart.n-i.oesterreich.rang/i.anzahlLaender)*27; }; // positiv = Platz verbessert
+  var wende=function(i){ var v=(i.verlauf||[]).filter(function(x){ return x.at!=null; }), ss=i.seitStart; if(v.length<3||!ss||!ss.t||ss.urteil!=="besser"&&ss.urteil!=="schlechter") return null;
+    var s=-1; v.forEach(function(x,k){ if(x.t===ss.t) s=k; }); var k=v.length-1-s; if(s>=0&&i.takt==="jahr") k=Math.max(k,3); if(s<0||k<1||s-k<0) return null;
+    var d=v[s].at-v[s-k].at, jetzt=v[v.length-1].at-v[s].at; if(!d||!jetzt||(d>0)===(jetzt>0)) return null;
+    var gut=function(x){ return i.typ==="niedrig" ? x<0 : x>0; }; return {i:i,davorGut:gut(d),jetztGut:gut(jetzt)}; };
+  var W=L.map(wende).filter(Boolean).filter(function(w){ return eins(w.i); }); seen={};
+  var zumB=W.filter(function(w){ return !w.davorGut&&w.jetztGut; }), zumS=W.filter(function(w){ return w.davorGut&&!w.jetztGut; });
+  var A=L.map(function(i){ return {i:i,d:dR(i)}; }).filter(function(x){ return eins(x.i); }); seen={};
+  A.sort(function(a,b){ return b.d-a.d; });
+  var auf=A.filter(function(x){ return x.d>=1; }).slice(0,3), ab=A.slice().reverse().filter(function(x){ return x.d<=-1; }).slice(0,3);
+  var li=function(i,extra){ return '<li><a href="indikator.html?id='+encodeURIComponent(i.id)+'">'+i.name+'</a>'+window.zstBadge(i)+(extra?' <small>'+extra+'</small>':'')+'</li>'; };
+  var pl=function(x){ var d=Math.round(Math.abs(x.d)); return 'Platz '+x.i.seitStart.rang+' → '+x.i.oesterreich.rang+' ('+d+(d===1?' Platz':' Plätze')+')'; };
+  // Rätsel des Monats
+  var R=L.filter(function(i){ return i.anzahlLaender>=24; }), now=new Date(), idx=R.length?(now.getFullYear()*12+now.getMonth())%R.length:0, ri=R[idx];
+  var MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"][now.getMonth()];
+  var html='';
+  if(zumB.length||zumS.length||auf.length||ab.length){
+    html+='<h2 class="gh">Was sich seit dem Amtsantritt bewegt hat'+infoIcon('Nur Kennzahlen mit Wertung. „Kehrtwende“: Die Kennzahl hat sich im gleich langen Zeitraum vor dem Amtsantritt in die eine Richtung entwickelt und seitdem in die andere. Das heißt nicht, dass die Regierung der Grund ist. Das Kennzeichen „Bund: …“ zeigt, wie viel Spielraum der Bund bei dieser Kennzahl überhaupt hat. Pokale: die größten Platzgewinne und -verluste im EU-Ranking seit dem Amtsantritt (Plätze auf 27 Länder umgerechnet, zusammengehörige Kennzahlen zählen als eine).')+'</h2><div class="bwg">';
+    if(zumB.length) html+='<div><h3 class="good">Kehrtwende zum Besseren</h3><p class="note">Davor schlechter geworden, seit dem Amtsantritt besser.</p><ul>'+zumB.slice(0,4).map(function(w){ return li(w.i); }).join('')+'</ul></div>';
+    if(zumS.length) html+='<div><h3 class="bad">Kehrtwende zum Schlechteren</h3><p class="note">Davor besser geworden, seit dem Amtsantritt schlechter.</p><ul>'+zumS.slice(0,4).map(function(w){ return li(w.i); }).join('')+'</ul></div>';
+    if(auf.length) html+='<div><h3 class="good">🏆 Größte Aufsteiger im EU-Ranking</h3><ul>'+auf.map(function(x){ return li(x.i,pl(x)); }).join('')+'</ul></div>';
+    if(ab.length) html+='<div><h3 class="bad">Größte Absteiger im EU-Ranking</h3><ul>'+ab.map(function(x){ return li(x.i,pl(x)); }).join('')+'</ul></div>';
+    html+='</div>'; }
+  if(ri){ html+='<h3 class="rh">Rätsel des Monats ('+MON+')</h3><p>Wo liegt Österreich bei <b>'+ri.name+'</b>? <small class="note">'+(ri.rangText||'')+'</small></p><div class="rq" role="group"><button type="button" data-b="0">Platz 1–9</button><button type="button" data-b="1">Platz 10–18</button><button type="button" data-b="2">Platz 19–27</button></div><p class="ra" hidden></p>'; }
+  if(!html) return;
+  var sec=document.createElement("section"); sec.className="bew card"; sec.id="bewegt"; sec.innerHTML=html;
+  var ziel=document.querySelector("details.sust")||document.getElementById("app"); ziel.parentNode.insertBefore(sec,ziel);
+  var rq=sec.querySelector(".rq"); if(rq&&ri) rq.addEventListener("click",function(e){ var b=e.target.closest("button[data-b]"); if(!b) return; var rel=ri.oesterreich.rang/ri.anzahlLaender*27, r=rel<=9.5?0:rel<=18.5?1:2, ok=+b.getAttribute("data-b")===r; setzeEinheit(ri);
+    var a=sec.querySelector(".ra"); a.hidden=false; a.innerHTML=(ok?'<b class="good">Richtig.</b> ':'<b class="bad">Knapp daneben.</b> ')+'Österreich liegt auf Platz '+ri.oesterreich.rang+' von '+ri.anzahlLaender+' (Wert: '+window.f(ri.oesterreich.wert)+SUF+'). <a href="indikator.html?id='+encodeURIComponent(ri.id)+'">Zur Kennzahl →</a>'; });
+})();
 </script>
 </body>
 </html>

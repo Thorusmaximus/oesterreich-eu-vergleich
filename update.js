@@ -556,10 +556,10 @@ const INDICATORS = [
   ,{ id: "eigentumsquote", name: "Eigentumsquote", takt: "jahr", dataset: "ilc_lvho02",
     filter: "unit=PC&tenure=OWN&hhcomp=TOTAL&rskpovth=TOTAL",
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
-    einheit: "Anteil der Bevölkerung, der in der eigenen Wohnung oder im eigenen Haus wohnt", rangText: "Rang 1 = höchste Eigentumsquote",
+    einheit: "Anteil der Bevölkerung, der in der eigenen Wohnung oder im eigenen Haus wohnt", rangText: "Rang 1 = höchste Eigentumsquote (ohne Wertung)",
     hinweis: "Eigentum schafft Vermögen und Sicherheit, ein großer Mietmarkt bietet dagegen mehr Flexibilität. Österreich liegt mit seinem großen Miet- und Genossenschaftssektor weit unten. Die Quote bezieht sich auf Personen, die Befragung der EZB zum Nettovermögen (Haushalte) kommt auf andere Werte.",
     ausblenden2025: true,
-    typ: "hoch", schwelle: 0.5, mock: { base: 70, step: 1 } }
+    typ: "neutral", umstritten: true, trendNeutral: true, schwelleFix: true, schwelle: 0.5, mock: { base: 70, step: 1 } }
   ,{ id: "vermoegenssteuern", name: "Vermögensbezogene Steuern", takt: "jahr", dataset: "gov_10a_taxag",
     filter: "unit=PC_GDP&sector=S13", summeItems: ["D29A", "D59A", "D91"], // Steuern auf Grund und Gebäude (D29A), laufende Steuern auf Vermögen (D59A) und Kapitalsteuern wie Erbschafts- und Schenkungssteuer (D91)
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,

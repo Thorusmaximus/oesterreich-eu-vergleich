@@ -261,3 +261,7 @@ function startPlatz(i){ var s=i.seitStart; return (i.typ==="neutral" && !(i.rang
   function start(){ mark(); try{ new MutationObserver(plan).observe(document.body,{childList:true,subtree:true,characterData:true}); }catch(e){} }
   if(document.body) start(); else document.addEventListener("DOMContentLoaded",start);
 })();
+
+// Zuständigkeit des Bundes je Kennzahl (Feld "zustaendig" aus update.js, Regel siehe Methodik)
+window.ZST_TEXT={direkt:["Bund: direkt","Der Bund legt diese Größe selbst fest (Budget, Steuern, Pensionssystem, Bundesjustiz)."],teils:["Bund: teils","Der Bund setzt den Rahmen. Länder, EU, Wirtschaft und Gesellschaft wirken wesentlich mit."],kaum:["Bund: kaum","Bestimmt überwiegend von Weltwirtschaft, Demografie, Verhalten oder wirkt erst nach Jahren."]};
+window.zstBadge=function(i){ var z=i&&i.zustaendig, t=window.ZST_TEXT[z]; return t ? '<span class="zst-b z-'+z+'" title="'+t[1]+'">'+t[0]+'</span>' : ''; };
