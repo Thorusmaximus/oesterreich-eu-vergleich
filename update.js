@@ -658,21 +658,21 @@ const INDICATORS = [
     einheit: "Gesundheitsausgaben je Einwohner in Kaufkraftstandards", rangText: "Rang 1 = höchste Ausgaben je Einwohner",
     typ: "neutral", schwelle: 50, schwelleFix: true, ausblenden2025: false,
     hinweis: "Gezählt werden öffentliche und private Ausgaben für Gesundheit je Einwohner, bereinigt um Preisunterschiede. Hohe Ausgaben können gute Versorgung heißen, aber auch hohe Kosten, deshalb steht die Kennzahl ohne Wertung.", mock: { base: 3500, step: 100 } }
-  ,{ id: "pisaLesen", name: "Schwache Leseleistung (PISA)", takt: "jahr", dataset: "educ_outc_pisa",
+  ,{ id: "pisaLesen", name: "PISA Lesen: unter Mindestniveau", takt: "jahr", dataset: "educ_outc_pisa",
     filter: "levels=LOW&field=READ&sex=T&unit=PC", alternativen: [ { dataset: "educ_outc_pisa", filter: "levels=LOW&field=READ&sex=T&unit=PC" } ], // Anteil der 15-Jährigen unter der Mindestkompetenz
     umfrage: "Stichprobenwert aus dem PISA-Test der OECD, der alle drei Jahre an einer Auswahl von 15-Jährigen durchgeführt wird. Kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
     fuellen: true, maxAlter: 60, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
     einheit: "% der 15-Jährigen mit schwachen Leistungen in Lesen (unter Kompetenzstufe 2, PISA)", rangText: "Rang 1 = geringster Anteil",
     typ: "niedrig", schwelle: 1, schwelleFix: true, ausblenden2025: false,
     hinweis: "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Lesen nicht erreichen. Die Daten kommen alle drei Jahre. Zwischen zwei Erhebungen bleibt der Wert der letzten Erhebung stehen, der Trend zeigt deshalb den Vergleich mit der vorigen Erhebung.", mock: { base: 22, step: 1 } }
-  ,{ id: "pisaMathe", name: "Schwache Mathematikleistung (PISA)", takt: "jahr", dataset: "educ_outc_pisa",
+  ,{ id: "pisaMathe", name: "PISA Mathematik: unter Mindestniveau", takt: "jahr", dataset: "educ_outc_pisa",
     filter: "levels=LOW&field=EF461&sex=T&unit=PC", alternativen: [ { dataset: "educ_outc_pisa", filter: "levels=LOW&field=EF461&sex=T&unit=PC" } ], // Anteil der 15-Jährigen unter der Mindestkompetenz
     umfrage: "Stichprobenwert aus dem PISA-Test der OECD, der alle drei Jahre an einer Auswahl von 15-Jährigen durchgeführt wird. Kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
     fuellen: true, maxAlter: 60, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
     einheit: "% der 15-Jährigen mit schwachen Leistungen in Mathematik (unter Kompetenzstufe 2, PISA)", rangText: "Rang 1 = geringster Anteil",
     typ: "niedrig", schwelle: 1, schwelleFix: true, ausblenden2025: false,
     hinweis: "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Mathematik nicht erreichen. Die Daten kommen alle drei Jahre. Zwischen zwei Erhebungen bleibt der Wert der letzten Erhebung stehen, der Trend zeigt deshalb den Vergleich mit der vorigen Erhebung.", mock: { base: 23, step: 1 } }
-  ,{ id: "pisaNaturwissenschaft", name: "Schwache Leistung in Naturwissenschaft (PISA)", takt: "jahr", dataset: "educ_outc_pisa",
+  ,{ id: "pisaNaturwissenschaft", name: "PISA Naturwissenschaft: unter Mindestniveau", takt: "jahr", dataset: "educ_outc_pisa",
     filter: "levels=LOW&field=SCI&sex=T&unit=PC", alternativen: [ { dataset: "educ_outc_pisa", filter: "levels=LOW&field=SCI&sex=T&unit=PC" } ], // Anteil der 15-Jährigen unter der Mindestkompetenz
     umfrage: "Stichprobenwert aus dem PISA-Test der OECD, der alle drei Jahre an einer Auswahl von 15-Jährigen durchgeführt wird. Kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
     fuellen: true, maxAlter: 60, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,

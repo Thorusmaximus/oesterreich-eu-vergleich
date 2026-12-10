@@ -356,7 +356,7 @@
   });
 
   Object.assign(NAMEN, {
-    "Schwache Leseleistung (PISA)":"Weak reading performance (PISA)", "Schwache Mathematikleistung (PISA)":"Weak maths performance (PISA)", "Schwache Leistung in Naturwissenschaft (PISA)":"Weak science performance (PISA)",
+    "PISA Lesen: unter Mindestniveau":"PISA reading: below minimum level", "PISA Mathematik: unter Mindestniveau":"PISA maths: below minimum level", "PISA Naturwissenschaft: unter Mindestniveau":"PISA science: below minimum level",
     "Korruptionswahrnehmung":"Perceived corruption", "Rechtsstaatlichkeit":"Rule of law", "Qualität der Verwaltung":"Quality of public administration", "Mitsprache und Medienfreiheit":"Voice and media freedom",
     "PISA-Leistungen":"PISA performance", "Rechtsstaat und Verwaltung":"Rule of law and administration"
   });
