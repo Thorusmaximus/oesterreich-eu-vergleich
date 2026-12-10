@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=214e4da6">
+<link rel="stylesheet" href="style.css?v=f811e519">
 </head>
 <body>
 <main>
@@ -601,7 +601,7 @@ else {
   var MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"][now.getMonth()];
   var html='';
   if(zumB.length||zumS.length||auf.length||ab.length){
-    html+='<h2 class="gh">Was sich seit dem Amtsantritt bewegt hat'+infoIcon('Nur Kennzahlen mit Wertung. „Kehrtwende“: Die Kennzahl hat sich im gleich langen Zeitraum vor dem Amtsantritt in die eine Richtung entwickelt und seitdem in die andere. Das heißt nicht, dass die Regierung der Grund ist. Das Kennzeichen „Bund: …“ zeigt, wie viel Spielraum der Bund bei dieser Kennzahl überhaupt hat. Pokale: die größten Platzgewinne und -verluste im EU-Ranking seit dem Amtsantritt (Plätze auf 27 Länder umgerechnet, zusammengehörige Kennzahlen zählen als eine).')+'</h2><div class="bwg">';
+    html+='<div class="bwg">';
     if(zumB.length) html+='<div><h3 class="good">Kehrtwende zum Besseren</h3><p class="note">Davor schlechter geworden, seit dem Amtsantritt besser.</p><ul>'+zumB.slice(0,4).map(function(w){ return li(w.i); }).join('')+'</ul></div>';
     if(zumS.length) html+='<div><h3 class="bad">Kehrtwende zum Schlechteren</h3><p class="note">Davor besser geworden, seit dem Amtsantritt schlechter.</p><ul>'+zumS.slice(0,4).map(function(w){ return li(w.i); }).join('')+'</ul></div>';
     if(auf.length) html+='<div><h3 class="good">🏆 Größte Aufsteiger im EU-Ranking</h3><ul>'+auf.map(function(x){ return li(x.i,pl(x)); }).join('')+'</ul></div>';
@@ -609,7 +609,9 @@ else {
     html+='</div>'; }
   if(ri){ html+='<h3 class="rh">Rätsel des Tages</h3><p>Wo liegt Österreich bei <b>'+ri.name+'</b>? <small class="note">'+(ri.rangText||'')+'</small></p><div class="rq" role="group"><button type="button" data-b="0">Platz 1–9</button><button type="button" data-b="1">Platz 10–18</button><button type="button" data-b="2">Platz 19–27</button></div><p class="ra" hidden></p>'; }
   if(!html) return;
-  var sec=document.createElement("section"); sec.className="bew card"; sec.id="bewegt"; sec.innerHTML=html;
+  var sec=document.createElement("details"); sec.className="bew card"; sec.id="bewegt"; sec.open=true;
+  sec.innerHTML='<summary><h2 class="gh">Was sich seit dem Amtsantritt <span style="white-space:nowrap">bewegt hat'+infoIcon('Nur Kennzahlen mit Wertung. „Kehrtwende“: Die Kennzahl hat sich im gleich langen Zeitraum vor dem Amtsantritt in die eine Richtung entwickelt und seitdem in die andere. Das heißt nicht, dass die Regierung der Grund ist. Das Kennzeichen „Bund: …“ zeigt, wie viel Spielraum der Bund bei dieser Kennzahl überhaupt hat. Pokale: die größten Platzgewinne und -verluste im EU-Ranking seit dem Amtsantritt (Plätze auf 27 Länder umgerechnet, zusammengehörige Kennzahlen zählen als eine).')+'</span></h2></summary>'+html;
+  sec.querySelector("summary").addEventListener("click",function(e){ if(e.target.closest(".info")) e.preventDefault(); });
   var ziel=document.querySelector("details.sust")||document.getElementById("app"); ziel.parentNode.insertBefore(sec,ziel);
   var rq=sec.querySelector(".rq"); if(rq&&ri) rq.addEventListener("click",function(e){ var b=e.target.closest("button[data-b]"); if(!b) return; var rel=ri.oesterreich.rang/ri.anzahlLaender*27, r=rel<=9.5?0:rel<=18.5?1:2, ok=+b.getAttribute("data-b")===r; setzeEinheit(ri);
     var a=sec.querySelector(".ra"); a.hidden=false; a.innerHTML=(ok?'<b class="good">Richtig.</b> ':'<b class="bad">Knapp daneben.</b> ')+'Österreich liegt auf Platz '+ri.oesterreich.rang+' von '+ri.anzahlLaender+' (Wert: '+window.f(ri.oesterreich.wert)+SUF+'). <a href="indikator.html?id='+encodeURIComponent(ri.id)+'">Zur Kennzahl →</a>'; });
