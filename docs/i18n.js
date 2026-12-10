@@ -397,6 +397,23 @@
     "Der Wert ist eine Schätzung":"The value is an estimate",
     "Wie stark Menschen laut Umfragen und Expertenbewertungen bei Wahlen mitbestimmen können und Meinungs-, Vereinigungs- und Medienfreiheit genießen (Weltbank, ca. -2,5 bis +2,5)":"How much people can take part in elections and enjoy freedom of expression, association and media, according to surveys and expert assessments (World Bank, approx. -2.5 to +2.5)"
   });
+
+  Object.assign(NAMEN, { "Baugenehmigungen für Wohngebäude":"Building permits for residential buildings", "Investitionen in Wohnbauten":"Investment in housing construction" });
+  sd({
+    "Genehmigte Nutzfläche neuer Wohngebäude in m² je 1.000 Einwohner":"Permitted floor area of new residential buildings in m² per 1,000 inhabitants",
+    "Rang 1 = meiste genehmigte Wohnfläche je Einwohner (ohne Wertung)":"Rank 1 = most permitted floor area per inhabitant (not rated)",
+    "Gezählt wird die Nutzfläche der Wohngebäude, für die im Jahr eine Baugenehmigung erteilt wurde":"Counted is the floor area of residential buildings for which a building permit was issued in the year",
+    "Genehmigt ist nicht gebaut, und die Zahl der Wohnungen liegt bei Eurostat nicht vor":"A permit is not a completed building, and Eurostat has no figure for the number of dwellings",
+    "Wie viel Neubau nötig ist, hängt von Bevölkerungswachstum, Leerstand und Bestand ab, deshalb steht die Kennzahl ohne Wertung":"How much new construction is needed depends on population growth, vacancies and existing stock, so the indicator is not rated",
+    "Wie viel Wohnfläche in neuen Wohngebäuden im Jahr je 1.000 Einwohner genehmigt wurde":"How much floor area in new residential buildings was permitted in the year per 1,000 inhabitants",
+    "Genehmigt ist nicht gebaut":"A permit is not a completed building",
+    "Ohne Wertung, weil der Bedarf von Land zu Land verschieden ist":"Not rated, because the need differs from country to country",
+    "Bruttoanlageinvestitionen in Wohnbauten in % der Wirtschaftsleistung":"Gross fixed capital formation in housing in % of economic output",
+    "Rang 1 = höchste Wohnbauinvestitionen (ohne Wertung)":"Rank 1 = highest housing investment (not rated)",
+    "Gezählt werden Neubau, Umbau und größere Sanierungen von Wohnungen im Verhältnis zur Wirtschaftsleistung":"Counted are new construction, conversion and major renovation of dwellings relative to economic output",
+    "Ob mehr Wohnbauinvestitionen besser sind, hängt vom Bedarf ab, deshalb steht die Kennzahl ohne Wertung":"Whether more housing investment is better depends on need, so the indicator is not rated",
+    "Wie viel Prozent der Wirtschaftsleistung in Neubau, Umbau und größere Sanierungen von Wohnungen investiert werden":"How many percent of economic output is invested in new construction, conversion and major renovation of dwellings"
+  });
   var nm = function(x){ x = x.trim(); return NAMEN[x] || ALLE[x] || x; };
   SP.unshift(
     [/^\((oberes Drittel|unteres Drittel|Mittelfeld)\)$/, function(m){ return "(" + NAMEN[m[1]] + ")"; }],

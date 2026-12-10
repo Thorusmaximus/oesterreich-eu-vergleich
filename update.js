@@ -44,7 +44,7 @@ const TAKT = {
 // Themengruppen der Startseite (Reihenfolge = Reihenfolge auf der Seite)
 const GRUPPEN = ["Preise und Kosten", "Wirtschaft und Arbeit", "Staatsfinanzen", "Sicherheit", "Gesellschaft", "Pensionen und Alter", "Energie und Klima", "Infrastruktur", "Bildung und Gesundheit"]; // Reihenfolge: zuerst die Gruppen, deren Zahlen sich am häufigsten ändern (monatlich, quartalsweise, jährlich)
 const GRUPPE_VON = {
-  langzeitAL: 1, pisaLesen: 8, pisaMathe: 8, pisaNaturwissenschaft: 8, korruptionswahrnehmung: 4, rechtsstaat: 4, regierungswirksamkeit: 4, mitsprache: 4, verkehrstote: 7, leistungsbilanz: 1, unternehmensinvestitionen: 1, egovernment: 7, gesundheitsausgaben: 8, aerzte: 8, pflegekraefte: 8, krankenhausbetten: 8, ueberbelegung: 0, weiterbildung: 8, zinsen: 2, beschaeftigungsluecke: 4, energieintensitaet: 6,
+  langzeitAL: 1, pisaLesen: 8, pisaMathe: 8, pisaNaturwissenschaft: 8, korruptionswahrnehmung: 4, rechtsstaat: 4, regierungswirksamkeit: 4, mitsprache: 4, neubau: 0, wohnbauinvestitionen: 0, verkehrstote: 7, leistungsbilanz: 1, unternehmensinvestitionen: 1, egovernment: 7, gesundheitsausgaben: 8, aerzte: 8, pflegekraefte: 8, krankenhausbetten: 8, ueberbelegung: 0, weiterbildung: 8, zinsen: 2, beschaeftigungsluecke: 4, energieintensitaet: 6,
   schulabbrecher: 8, sekundarabschluss: 8, hochschulabschluss: 8, ungedeckterBedarf: 8, vermeidbareSterblichkeit: 8, digitalkompetenz: 8, einkommensverhaeltnis: 4, recycling: 6, feinstaubTode: 6, produktivitaet: 1, exporte: 1, verfahrensdauer: 3, kinderbetreuung: 4, wartezeitVerzicht: 8, verguenstigtesWohnen: 0,
   wachstum: 1, "wachstum-pro-kopf": 1, "wachstum-privat": 1, arbeitslosigkeit: 1, beschaeftigung: 1, insolvenzen: 1, insolvenzenEU: 1, einkommen: 1, durchschnittseinkommen: 1, kaufkraft: 1,
   teilzeit: 1, industrie: 1, unternehmen: 1,
@@ -54,6 +54,8 @@ const GRUPPE_VON = {
   bevoelkerung: 4, geburtenrate: 4, treibhausgase: 6, erneuerbare: 6, terror: 3, betrug: 3, diebstahl: 3, computerdelikte: 3, korruption: 3, bestechung: 3, geldwaesche: 3, aktionaersquote: 1, nettovermoegen: 1, nettovermoegenMedian: 1, vermoegenAlter: 1, eigentumsquote: 0, kapitalmarkt: 1, armut: 4, ausgrenzung: 4, wohnkosten: 0, mieten: 0, jugendarbeitslosigkeit: 1, neet: 1, forschung: 1, ausgabenBildung: 2, ausgabenGesundheit: 2, ausgabenVerteidigung: 2, ausgabenSoziales: 2, genderPayGap: 4, energieabhaengigkeit: 6, nettozuwanderung: 4, asyl: 4, asylOffen: 4, lebenszufriedenheit: 4, kapitalNichtBoerse: 1, kapitalGesamt: 1, religion: 4, durchschnittsalter: 5, lebenserwartung: 5, gesundeJahre: 5, abhaengigkeit: 5, pensionsantrittsalter: 5, marsh: 5, erwerbsdauer: 5, pensionsausgaben: 5, ersatzquote: 5, altersarmut: 5, beschaeftigung5564: 5, sicherheitsgefuehl: 3, toetung: 3, koerperverletzung: 3, sexualdelikte: 3, raub: 3, einbruch: 3, gefaengnis: 3, verurteilungen: 3 };
 // Kurze Erklärung je Kennzahl (wird auf der Detailseite gezeigt)
 const ERKLAERUNG = {
+  neubau: "Wie viel Wohnfläche in neuen Wohngebäuden im Jahr je 1.000 Einwohner genehmigt wurde. Genehmigt ist nicht gebaut. Ohne Wertung, weil der Bedarf von Land zu Land verschieden ist.",
+  wohnbauinvestitionen: "Wie viel Prozent der Wirtschaftsleistung in Neubau, Umbau und größere Sanierungen von Wohnungen investiert werden. Ohne Wertung, weil der Bedarf von Land zu Land verschieden ist.",
   pisaLesen: "Wie viele von 100 15-Jährigen beim PISA-Test der OECD im Lesen unter der Mindestkompetenz (Stufe 2) bleiben. Weniger ist besser. Stichprobe alle drei Jahre, kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
   pisaMathe: "Wie viele von 100 15-Jährigen beim PISA-Test der OECD in Mathematik unter der Mindestkompetenz (Stufe 2) bleiben. Weniger ist besser. Stichprobe alle drei Jahre, kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
   pisaNaturwissenschaft: "Wie viele von 100 15-Jährigen beim PISA-Test der OECD in Naturwissenschaft unter der Mindestkompetenz (Stufe 2) bleiben. Weniger ist besser. Stichprobe alle drei Jahre, kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
@@ -683,6 +685,19 @@ const INDICATORS = [
     einheit: "Korruptionswahrnehmungsindex von Transparency International (0 = sehr korrupt, 100 = sehr sauber)", rangText: "Rang 1 = geringste wahrgenommene Korruption",
     typ: "hoch", schwelle: 1, schwelleFix: true, ausblenden2025: false,
     hinweis: "Eurostat übernimmt die Werte von Transparency International. Der Wert beruht auf Einschätzungen, nicht auf gezählten Fällen. Die tatsächlich erfassten Korruptionsdelikte stehen bei „Korruption“ unter Sicherheit.", mock: { base: 70, step: 1 } }
+  ,{ id: "neubau", name: "Baugenehmigungen für Wohngebäude", takt: "jahr", dataset: "sts_cobp_a",
+    filter: "indic_bt=BPRM_SQM&cpa2_1=CPA_F41001&unit=MIO_M2&s_adj=NSA", // Platzhalter (im Test); echte Berechnung: berechneProKopf()
+    proKopf: { zaehler: ["indic_bt=BPRM_SQM&cpa2_1=CPA_F41001&unit=MIO_M2&s_adj=NSA"], nenner: [ { dataset: "demo_gind", filter: "indic_de=AVG" }, { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ], faktor: 1e9, plausibel: [20, 3000], minLaender: 20 },
+    absolut: { art: "anzahl", einheit: "Mio. m²", filter: "indic_bt=BPRM_SQM&cpa2_1=CPA_F41001&unit=MIO_M2&s_adj=NSA" },
+    maxAlter: 30, dez: 0, suffix: "", diffEinheit: "m² je 1.000 Einwohner", minLaender: 20, typ: "neutral", schwelle: 15, schwelleFix: true, ausblenden2025: false,
+    einheit: "Genehmigte Nutzfläche neuer Wohngebäude in m² je 1.000 Einwohner", rangText: "Rang 1 = meiste genehmigte Wohnfläche je Einwohner (ohne Wertung)",
+    hinweis: "Gezählt wird die Nutzfläche der Wohngebäude, für die im Jahr eine Baugenehmigung erteilt wurde. Genehmigt ist nicht gebaut, und die Zahl der Wohnungen liegt bei Eurostat nicht vor. Wie viel Neubau nötig ist, hängt von Bevölkerungswachstum, Leerstand und Bestand ab, deshalb steht die Kennzahl ohne Wertung.",
+    mock: { base: 400, step: 20 } }
+  ,{ id: "wohnbauinvestitionen", name: "Investitionen in Wohnbauten", takt: "jahr", dataset: "nama_10_an6",
+    filter: "asset10=N111G&unit=PC_GDP", // Investitionen in Wohnbauten in % des BIP
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "% des BIP", minLaender: 22, typ: "neutral", schwelle: 0.2, schwelleFix: true, ausblenden2025: false,
+    einheit: "Bruttoanlageinvestitionen in Wohnbauten in % der Wirtschaftsleistung", rangText: "Rang 1 = höchste Wohnbauinvestitionen (ohne Wertung)",
+    hinweis: "Gezählt werden Neubau, Umbau und größere Sanierungen von Wohnungen im Verhältnis zur Wirtschaftsleistung. Ob mehr Wohnbauinvestitionen besser sind, hängt vom Bedarf ab, deshalb steht die Kennzahl ohne Wertung.", mock: { base: 5, step: 0.2 } }
   ,{ id: "krankenhausbetten", name: "Krankenhausbetten", takt: "jahr", dataset: "hlth_rs_bds1",
     filter: "unit=P_HTHAB&facility=HBEDT&hlthcare=TOTAL", // Krankenhausbetten je 100.000 Einwohner
     maxAlter: 30, dez: 0, suffix: "", diffEinheit: "je 100.000 Einwohner", minLaender: 20,
