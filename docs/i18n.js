@@ -246,6 +246,7 @@
     [/^Österreichische Staatsangehörige, (\d{4}): ([\d,]+)$/, function(m){ return "Austrian nationals, " + m[1] + ": " + m[2]; }],
     [/^Nichtösterreichische Staatsangehörige, (\d{4}): ([\d,]+)$/, function(m){ return "Non-Austrian nationals, " + m[1] + ": " + m[2]; }],
     [/^Aufklärungsquote(?: aller Straftaten)?: (.+)$/, function(m){ return "Clear-up rate" + (/aller/.test(m.input) ? " of all offences" : "") + ": " + m[1]; }],
+    [/^Platz (\d+) von (\d+) Ländern · (\d+) gewertet, (\d+) ohne Wertung · Platz 1: (.+)$/, function(m){ return "Rank " + m[1] + " of " + m[2] + " countries · " + m[3] + " rated, " + m[4] + " not rated · Rank 1: " + (LAND[m[5]] || m[5]); }],
     [/^Platz (\d+) von (\d+) Ländern · (\d+) Kennzahlen · Platz 1: (.+)$/, function(m){ return "Rank " + m[1] + " of " + m[2] + " countries · " + m[3] + " indicators · Rank 1: " + (LAND[m[4]] || m[4]); }],
     [/^Alle (\d+) Kennzahlen zeigen ▾$/, function(m){ return "Show all " + m[1] + " indicators ▾"; }],
     [/^\((\d+) Kennzahlen\)$/, function(m){ return "(" + m[1] + " indicators)"; }]
