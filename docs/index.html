@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=d2709b10">
+<link rel="stylesheet" href="style.css?v=8079fa42">
 </head>
 <body>
 <main>
@@ -622,27 +622,29 @@ else {
     if(Q.length<5) return;
     var A=[]; try{ A=JSON.parse(localStorage.getItem(KEY)||"[]")||[]; }catch(e){ A=[]; }
     var sp=function(){ try{ localStorage.setItem(KEY,JSON.stringify(A)); }catch(e){} };
-    var card=document.createElement("section"); card.className="card rtl"; card.id="raetsel";
+    var card=document.createElement("details"); card.className="sust bew rtl"; card.id="raetsel"; var body=document.createElement("div"); body.className="bwb card";
     var EN=false; try{ EN=localStorage.getItem("lang")==="en"; }catch(e){} var T=function(d,e){ return EN?e:d; };
     var pkt=function(i,g){ return Math.max(0,5-Math.abs(g-i.oesterreich.rang)); };
     var esc=function(x){ return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;"); };
-    var head='<h2 class="gh">🧩 <span style="white-space:nowrap">Rätsel des Tages'+infoIcon("Fünf Fragen pro Tag: Wo liegt Österreich im EU-Vergleich? Du schätzt den Platz. Genau richtig gibt 5 Punkte, jeder Platz daneben einen Punkt weniger, ab 5 Plätzen daneben 0. Ein reines Spiel: Es fließt nirgends in die Wertung der Seite ein. Neue Fragen jeden Tag, dein Stand bleibt nur in deinem Browser.")+'</span></h2>';
+    var titel='<h2 class="gh">🧩 <span style="white-space:nowrap">Rätsel des Tages'+infoIcon("Fünf Fragen pro Tag: Wo liegt Österreich im EU-Vergleich? Du schätzt den Platz. Genau richtig gibt 5 Punkte, jeder Platz daneben einen Punkt weniger, ab 5 Plätzen daneben 0. Ein reines Spiel: Es fließt nirgends in die Wertung der Seite ein. Neue Fragen jeden Tag, dein Stand bleibt nur in deinem Browser.")+'</span></h2>', head='';
+    card.innerHTML='<summary><div class="stt">'+titel+'</div><span class="auf" aria-hidden="true"></span></summary>'; card.appendChild(body);
+    card.querySelector("summary").addEventListener("click",function(e){ if(e.target.closest(".info")) e.preventDefault(); });
     var draw=function(){
       var n=A.length, h=head;
       if(n<5){
         var i=Q[n]; setzeEinheit(i); var N=i.anzahlLaender;
         h+='<p class="note">'+T('Frage '+(n+1)+' von 5 · bis zu 5 Punkte','Question '+(n+1)+' of 5 · up to 5 points')+'</p><p class="rf">'+T('Auf welchem Platz liegt Österreich bei ','Where does Austria rank on ')+'<b>'+esc(i.name)+'</b>?</p><p class="note">'+esc(i.rangText||'')+' · '+N+T(' Länder',' countries')+(i.periode?' · '+T('Stand ','as of ')+esc(i.periode):'')+'</p>'
           +'<div class="rs"><span class="rw" id="rw">'+T('Platz ','Rank ')+Math.ceil(N/2)+'</span><input type="range" id="rr" min="1" max="'+N+'" value="'+Math.ceil(N/2)+'" aria-label="Rank"></div><p><button type="button" class="rb" id="rok">'+T('Antworten','Answer')+'</button></p>';
-        card.innerHTML=h; var r=card.querySelector("#rr"), w=card.querySelector("#rw");
+        body.innerHTML=h; var r=card.querySelector("#rr"), w=card.querySelector("#rw");
         r.oninput=function(){ w.textContent=T("Platz ","Rank ")+r.value; };
         card.querySelector("#rok").onclick=function(){ var g=+r.value, p=pkt(i,g); A.push(g); sp();
           var ok=g===i.oesterreich.rang;
-          card.innerHTML=head+'<p class="note">'+T('Frage '+(n+1)+' von 5','Question '+(n+1)+' of 5')+'</p><p class="rf"><b>'+esc(i.name)+'</b></p><p>'+(ok?'<b class="good">'+T('Genau richtig.','Exactly right.')+'</b> ':p>0?'<b>'+T('Knapp daneben.','Close.')+'</b> ':'<b class="bad">'+T('Daneben.','Off.')+'</b> ')+T('Österreich liegt auf ','Austria ranks ')+'<b>'+T('Platz '+i.oesterreich.rang+' von '+N,i.oesterreich.rang+' of '+N)+'</b> ('+window.f(i.oesterreich.wert)+SUF+'). '+T('Dein Tipp: Platz '+g+' = ','Your guess: rank '+g+' = ')+'<b>'+p+' '+T(p===1?'Punkt':'Punkte',p===1?'point':'points')+'</b>. <a href="indikator.html?id='+encodeURIComponent(i.id)+'">'+T('Zur Kennzahl →','To the indicator →')+'</a></p><p><button type="button" class="rb" id="rnx">'+T(n<4?'Nächste Frage':'Ergebnis ansehen',n<4?'Next question':'See result')+'</button></p>';
+          body.innerHTML=head+'<p class="note">'+T('Frage '+(n+1)+' von 5','Question '+(n+1)+' of 5')+'</p><p class="rf"><b>'+esc(i.name)+'</b></p><p>'+(ok?'<b class="good">'+T('Genau richtig.','Exactly right.')+'</b> ':p>0?'<b>'+T('Knapp daneben.','Close.')+'</b> ':'<b class="bad">'+T('Daneben.','Off.')+'</b> ')+T('Österreich liegt auf ','Austria ranks ')+'<b>'+T('Platz '+i.oesterreich.rang+' von '+N,i.oesterreich.rang+' of '+N)+'</b> ('+window.f(i.oesterreich.wert)+SUF+'). '+T('Dein Tipp: Platz '+g+' = ','Your guess: rank '+g+' = ')+'<b>'+p+' '+T(p===1?'Punkt':'Punkte',p===1?'point':'points')+'</b>. <a href="indikator.html?id='+encodeURIComponent(i.id)+'">'+T('Zur Kennzahl →','To the indicator →')+'</a></p><p><button type="button" class="rb" id="rnx">'+T(n<4?'Nächste Frage':'Ergebnis ansehen',n<4?'Next question':'See result')+'</button></p>';
           card.querySelector("#rnx").onclick=draw; };
       } else {
         var sum=0, rows=Q.map(function(i,k){ var p=pkt(i,A[k]); sum+=p; return '<li><span>'+esc(i.name)+'</span><b>'+T('Platz ','Rank ')+i.oesterreich.rang+' <small>('+T('Tipp ','guess ')+A[k]+', '+p+' '+T('P.','pts')+')</small></b></li>'; }).join("");
         var txt=T("Rätsel des Tages: "+sum+" von 25 Punkten. Wo liegt Österreich im EU-Vergleich? ","Puzzle of the day: "+sum+" of 25 points. Where does Austria rank in the EU? ")+location.origin+location.pathname;
-        card.innerHTML=head+'<p class="rf"><b>'+T(sum+' von 25 Punkten',sum+' of 25 points')+'</b></p><ul class="rl">'+rows+'</ul><p><button type="button" class="rb" id="rcp">'+T('Ergebnis kopieren','Copy result')+'</button> <span class="note" id="rcm"></span></p><p class="note">'+T('Morgen gibt es fünf neue Fragen.','Five new questions tomorrow.')+'</p>';
+        body.innerHTML=head+'<p class="rf"><b>'+T(sum+' von 25 Punkten',sum+' of 25 points')+'</b></p><ul class="rl">'+rows+'</ul><p><button type="button" class="rb" id="rcp">'+T('Ergebnis kopieren','Copy result')+'</button> <span class="note" id="rcm"></span></p><p class="note">'+T('Morgen gibt es fünf neue Fragen.','Five new questions tomorrow.')+'</p>';
         card.querySelector("#rcp").onclick=function(){ var m=card.querySelector("#rcm"); try{ navigator.clipboard.writeText(txt).then(function(){ m.textContent=T("Kopiert.","Copied."); },function(){ m.textContent=txt; }); }catch(e){ m.textContent=txt; } };
       }
       if(window.__uebersetze) try{ window.__uebersetze(card); }catch(e){}
