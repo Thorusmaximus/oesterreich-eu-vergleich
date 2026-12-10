@@ -1511,6 +1511,11 @@ async function berechneWGI(w) {
   r.datensatz = null; r.datensaetze = []; r.umfrage = "Schätzwert aus vielen Umfragen und Expertenbewertungen, keine gezählten Fälle.";
   return r;
 }
+// Zuständigkeit je Kennzahl (feste Regel, siehe Methodik): "direkt" = der Bund legt die Größe selbst fest (Budget, Steuern, Pensionssystem, Bundesjustiz),
+// "kaum" = bestimmt überwiegend von Weltwirtschaft, Demografie, Verhalten oder wirkt erst nach Jahren, "teils" = alles dazwischen (Bund setzt Rahmen, Länder, EU, Wirtschaft oder Gesellschaft wirken wesentlich mit)
+const ZUSTAENDIG_DIREKT = ["schulden", "defizit", "staatsquote", "abgabenquote", "vermoegenssteuern", "pensionsausgaben", "ersatzquote", "pensionsantrittsalter", "investitionen", "ausgabenBildung", "ausgabenGesundheit", "ausgabenVerteidigung", "ausgabenSoziales", "gefaengnis", "verfahrensdauer", "egovernment"];
+const ZUSTAENDIG_KAUM = ["wachstum", "wachstum-pro-kopf", "wachstum-privat", "produktivitaet", "industrie", "exporte", "leistungsbilanz", "zinsen", "kapitalmarkt", "kapitalNichtBoerse", "kapitalGesamt", "aktionaersquote", "nettovermoegen", "nettovermoegenMedian", "vermoegenAlter", "insolvenzenEU", "insolvenzen", "geburtenrate", "bevoelkerung", "durchschnittsalter", "abhaengigkeit", "lebenserwartung", "gesundeJahre", "religion", "pisaLesen", "pisaMathe", "pisaNaturwissenschaft", "rechtsstaat", "regierungswirksamkeit", "mitsprache", "korruptionswahrnehmung", "lebenszufriedenheit", "terror", "sicherheitsgefuehl"];
+const zustaendigVon = id => ZUSTAENDIG_DIREKT.includes(id) ? "direkt" : ZUSTAENDIG_KAUM.includes(id) ? "kaum" : "teils";
 const HAND_IND = {
   pensionsantrittsalter: { id: "pensionsantrittsalter", name: "Gesetzliches Pensionsantrittsalter", takt: "jahr", pfeilModus: "wert", dez: 1, suffix: " Jahre", diffEinheit: "Jahre",
     einheit: "Gesetzliches Regelpensionsalter in Jahren (Männer, Stand 2026)", rangText: "Rang 1 = höchstes Pensionsalter",
@@ -1804,6 +1809,7 @@ async function summeJs(dataset, filter, items, seit) {
       for (const r of [pa, eq]) r.hinweis = ((r.hinweis || "") + t).trim();
     }
   }
+  for (const r of result) r.zustaendig = zustaendigVon(r.id);
   for (const r of result) { if (ERKLAERUNG[r.id]) r.erklaerung = ERKLAERUNG[r.id]; if (r.absolutHochgerechnet && r.erklaerung) r.erklaerung += " Die Euro-Beträge in der Tabelle sind für " + r.periode + " hochgerechnet (Forschungsquote mal Wirtschaftsleistung), weil Eurostat die tatsächlichen Beträge erst später veröffentlicht."; if (GRUPPE_VON[r.id] !== undefined) r.gruppe = GRUPPEN[GRUPPE_VON[r.id]]; }
   // Kennzahlen ohne Wertung: einheitlicher Hinweis im Info-Text, sofern nicht schon vorhanden
   // Kontext je Land (nur Anzeige im Tipp auf den Wert, geht nicht in Rang oder Trend ein): Wie viele Menschen eine Preis-Kennzahl überhaupt betrifft
