@@ -626,7 +626,7 @@ else {
     var EN=false; try{ EN=localStorage.getItem("lang")==="en"; }catch(e){} var T=function(d,e){ return EN?e:d; };
     var pkt=function(i,g){ return Math.max(0,5-Math.abs(g-i.oesterreich.rang)); };
     var esc=function(x){ return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;"); };
-    var head='<h2 class="gh">🧩 Rätsel des Tages'+infoIcon("Fünf Fragen pro Tag: Wo liegt Österreich im EU-Vergleich? Du schätzt den Platz. Genau richtig gibt 5 Punkte, jeder Platz daneben einen Punkt weniger, ab 5 Plätzen daneben 0. Ein reines Spiel: Es fließt nirgends in die Wertung der Seite ein. Neue Fragen jeden Tag, dein Stand bleibt nur in deinem Browser.")+'</h2>';
+    var head='<h2 class="gh">🧩 <span style="white-space:nowrap">Rätsel des Tages'+infoIcon("Fünf Fragen pro Tag: Wo liegt Österreich im EU-Vergleich? Du schätzt den Platz. Genau richtig gibt 5 Punkte, jeder Platz daneben einen Punkt weniger, ab 5 Plätzen daneben 0. Ein reines Spiel: Es fließt nirgends in die Wertung der Seite ein. Neue Fragen jeden Tag, dein Stand bleibt nur in deinem Browser.")+'</span></h2>';
     var draw=function(){
       var n=A.length, h=head;
       if(n<5){
