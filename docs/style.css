@@ -646,3 +646,5 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .bew .ra{margin:6px 0 0}
 
 .bew .bwb{margin:0 0 8px}
+
+.bew .bwd{grid-column:1/-1}
