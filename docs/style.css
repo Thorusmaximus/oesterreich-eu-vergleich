@@ -659,3 +659,4 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .rtl .rl{list-style:none;margin:6px 0 12px;padding:0}.rtl .rl li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line);font-size:.9rem}.rtl .rl small{font-weight:400;color:var(--mut)}
 .rtl .rbs{display:flex;gap:8px;flex-wrap:nowrap}.rtl .rbs .rb{padding:8px 10px;font-size:.88rem;white-space:nowrap;flex:1 1 auto}
 .avgm{display:inline-block;color:var(--mut);font-size:.78rem;font-weight:400;line-height:1.35;margin-top:2px}
+.hero .avgm{color:rgba(255,255,255,.82)}
