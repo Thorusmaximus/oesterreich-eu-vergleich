@@ -11,7 +11,9 @@
  "gruppen": [
   "Preise und Kosten",
   "Wohnen",
-  "Wirtschaft und Arbeit",
+  "Wirtschaft",
+  "Arbeitsmarkt",
+  "Einkommen und Vermögen",
   "Staatsfinanzen",
   "Sicherheit und Recht",
   "Gesellschaft",
@@ -1095,7 +1097,7 @@
    "geaendert": "2026-12-02",
    "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Menschen, die arbeiten könnten und wollen, keine Arbeit haben, obwohl sie aktiv suchen. Gezählt werden Beschäftigte und Arbeitssuchende zusammen. Die Zahl folgt der internationalen ILO-Definition und ist damit in allen EU-Ländern gleich berechnet. Deshalb weicht sie von der AMS-Arbeitslosenquote ab, die auch Menschen in Schulungen und andere Gruppen anders zählt.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Arbeitsmarkt"
   },
   {
    "id": "inflation",
@@ -2817,7 +2819,7 @@
    "geaendert": "2026-12-07",
    "zustaendig": "kaum",
    "erklaerung": "Um wie viel Prozent die gesamte Wirtschaft (alles, was im Land an Waren und Dienstleistungen hergestellt wird, das BIP) im Vergleich zum gleichen Quartal des Vorjahres gewachsen ist. Preissteigerungen sind herausgerechnet, es zählt also die echte Mehrleistung. Ein Minus bedeutet, dass die Wirtschaft schrumpft.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Wirtschaft"
   },
   {
    "id": "industrie",
@@ -3478,7 +3480,7 @@
    "geaendert": "2026-12-07",
    "zustaendig": "kaum",
    "erklaerung": "Wie stark die Industrie (Produktion, Bergbau, Energie- und Wasserversorgung, ohne Bau) real gewachsen ist, verglichen mit dem gleichen Quartal des Vorjahres. Die Inflation ist schon herausgerechnet. Die Industrie ist ein Teil der gesamten Wirtschaft und reagiert stärker auf Konjunktur und Exporte.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Wirtschaft"
   },
   {
    "id": "schulden",
@@ -7148,7 +7150,7 @@
    "geaendert": "2026-12-11",
    "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Menschen zwischen 20 und 64 Jahren erwerbstätig sind. Teilzeit zählt wie Vollzeit. Die Quote sagt also nichts darüber, wie viele Stunden gearbeitet werden. Länder mit vielen Teilzeitjobs können eine hohe Quote haben, obwohl insgesamt weniger Stunden gearbeitet wird.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Arbeitsmarkt"
   },
   {
    "id": "bevoelkerung",
@@ -8320,7 +8322,7 @@
    "geaendert": "2026-12-01",
    "zustaendig": "kaum",
    "erklaerung": "Wie viel die Wirtschaft pro Einwohner gewachsen ist, ohne Preissteigerungen. Das zeigt, ob jeder Einzelne im Durchschnitt mehr erwirtschaftet. Das ist ein anderes Bild als das Gesamtwachstum: Wächst die Wirtschaft um 1 %, die Bevölkerung aber um 1,5 %, ist es pro Kopf ein Rückgang.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Wirtschaft"
   },
   {
    "id": "lebenshaltung",
@@ -9818,7 +9820,7 @@
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
    "erklaerung": "Das mittlere Einkommen: Die eine Hälfte der Menschen im Land hat weniger, die andere mehr als diesen Betrag. Gemeint ist das Nettoeinkommen nach Steuern und Abgaben, einschließlich Pensionen und Sozialleistungen, je Person. Haushalte werden nach ihrer Größe gewichtet. Es ist kein reiner Lohn. Die Erhebung beschreibt das Einkommen des Vorjahres. Der Trend wird um die Inflation bereinigt: Das Einkommen muss stärker steigen als die Preise, damit er als besser gilt.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Einkommen und Vermögen"
   },
   {
    "id": "durchschnittseinkommen",
@@ -10380,7 +10382,7 @@
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
    "erklaerung": "Das durchschnittliche Nettoeinkommen je Person nach Steuern und Abgaben, einschließlich Pensionen und Sozialleistungen. Sehr hohe Einkommen ziehen den Durchschnitt nach oben, deshalb liegt er über dem mittleren Einkommen (Median). Der Trend wird um die Inflation bereinigt: Das Einkommen muss stärker steigen als die Preise, damit er als besser gilt.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Einkommen und Vermögen"
   },
   {
    "id": "kaufkraft",
@@ -10942,7 +10944,7 @@
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
    "erklaerung": "Das mittlere Nettoeinkommen, umgerechnet in Kaufkraftstandards. Ein Euro ist nicht überall gleich viel wert: In einem teuren Land kauft man dafür weniger als in einem günstigen. Kaufkraftstandards rechnen das heraus und zeigen, was man sich mit dem Einkommen tatsächlich leisten kann, gemessen an einem EU-weiten Warenkorb. Der Trend wird um die EU-Inflation bereinigt.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Einkommen und Vermögen"
   },
   {
    "id": "wachstum-privat",
@@ -11609,7 +11611,7 @@
    "geaendert": "2026-12-11",
    "zustaendig": "kaum",
    "erklaerung": "Wie stark die Wirtschaft ohne den Beitrag des Staates gewachsen wäre. Vom Wirtschaftswachstum wird abgezogen, was der Staat selbst durch seine Ausgaben für Verwaltung, Gesundheit und Bildung dazu beigetragen hat. Spart der Staat, steigt der Wert. Das ist eine eigene Berechnung auf Basis von Eurostat-Daten und keine amtliche Kennzahl.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Wirtschaft"
   },
   {
    "id": "benzin",
@@ -16473,7 +16475,7 @@
    "geaendert": "2026-12-01",
    "zustaendig": "kaum",
    "erklaerung": "Wie stark sich die Zahl der Unternehmensinsolvenzen seit 2015 verändert hat (Index, 2015 = 100). Bei 200 gibt es doppelt so viele Insolvenzen wie 2015. Der Index zeigt nur die Entwicklung, keine absoluten Zahlen, denn die sind wegen unterschiedlicher Insolvenzrechte nicht vergleichbar. Als Startpunkt dient 2015, ein Jahr vor Corona-Hilfen und Zinswende. Jeder Startpunkt beeinflusst den Vergleich.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Wirtschaft"
   },
   {
    "id": "erwerbsdauer",
@@ -19203,7 +19205,7 @@
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Erwerbstätigen zwischen 20 und 64 Jahren in Teilzeit arbeiten. Teilzeit heißt hier weniger als die übliche volle Wochenarbeitszeit. Eine hohe Quote kann freiwillig gewählt sein, etwa wegen Kinderbetreuung oder Work-Life-Balance, oder aus Mangel an Vollzeitstellen. Die Statistik unterscheidet das nicht, deshalb gibt es keine Wertung, nur den Vergleich.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Arbeitsmarkt"
   },
   {
    "id": "beschaeftigung5564",
@@ -23712,7 +23714,7 @@
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "zustaendig": "teils",
    "erklaerung": "Wie viele aktive Unternehmen es im Land je 1.000 Einwohner gibt, einschließlich Einzelunternehmen und Selbständigen ohne Beschäftigte (ohne Landwirtschaft). Ein höherer Wert gilt hier als besser, weil er für viel unternehmerische Aktivität steht. Er kann aber auch bedeuten, dass viele Menschen selbständig arbeiten, weil es wenige Angestelltenstellen gibt.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Wirtschaft"
   },
   {
    "id": "alNat",
@@ -24512,7 +24514,7 @@
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Erwerbspersonen mit der Staatsbürgerschaft des Landes (20 bis 64 Jahre) arbeitslos sind. Gemessen wird nach internationaler Definition (Arbeitskräfteerhebung), nicht nach der Zahl der beim AMS Gemeldeten.",
-   "gruppe": "Wirtschaft und Arbeit",
+   "gruppe": "Arbeitsmarkt",
    "mixHinweis": true
   },
   {
@@ -25049,7 +25051,7 @@
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Erwerbspersonen mit der Staatsbürgerschaft eines anderen EU-Landes (20 bis 64 Jahre), die im jeweiligen Land leben, arbeitslos sind. Gemessen wird nach internationaler Definition (Arbeitskräfteerhebung).",
-   "gruppe": "Wirtschaft und Arbeit",
+   "gruppe": "Arbeitsmarkt",
    "mixHinweis": true
   },
   {
@@ -25740,7 +25742,7 @@
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Erwerbspersonen mit der Staatsbürgerschaft eines Landes außerhalb der EU (20 bis 64 Jahre), die im jeweiligen Land leben, arbeitslos sind. Gemessen wird nach internationaler Definition (Arbeitskräfteerhebung).",
-   "gruppe": "Wirtschaft und Arbeit",
+   "gruppe": "Arbeitsmarkt",
    "mixHinweis": true
   },
   {
@@ -28884,7 +28886,7 @@
    "geaendert": "2026-12-11",
    "zustaendig": "kaum",
    "erklaerung": "Wie viel die börsennotierten Unternehmen eines Landes an der Börse zusammen wert sind (Börsenwert aller ihrer Aktien), geteilt durch die Zahl der Einwohner. Gezählt werden Unternehmen mit Sitz im Land, einschließlich Banken und Versicherungen. Die Zahl sagt nicht, wie viel davon den Einwohnern gehört, denn viele Aktien halten Anleger aus dem Ausland.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Wirtschaft"
   },
   {
    "id": "kapitalNichtBoerse",
@@ -29444,7 +29446,7 @@
    "geaendert": "2026-12-11",
    "zustaendig": "kaum",
    "erklaerung": "Wie viel Unternehmen wert sind, die nicht an der Börse gehandelt werden (zum Beispiel Familienunternehmen, GmbHs und Firmen im Staatsbesitz), geteilt durch die Zahl der Einwohner. Weil diese Firmen keinen Börsenkurs haben, schätzen die Statistikämter den Wert nach eigenen Verfahren. Der Vergleich zwischen den Ländern ist deshalb weniger genau als beim Börsenwert.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Wirtschaft"
   },
   {
    "id": "kapitalGesamt",
@@ -30004,7 +30006,7 @@
    "geaendert": "2026-12-11",
    "zustaendig": "kaum",
    "erklaerung": "Der Wert aller Kapitalgesellschaften eines Landes, börsennotiert und nicht börsennotiert zusammen, geteilt durch die Zahl der Einwohner. Der nicht börsennotierte Teil beruht auf Schätzungen der Statistikämter und ist weniger genau als der Börsenwert.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Wirtschaft"
   },
   {
    "id": "armut",
@@ -34894,7 +34896,7 @@
    "geaendert": "2026-12-02",
    "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 jungen Menschen unter 25, die arbeiten könnten und wollen, keine Arbeit haben, obwohl sie aktiv suchen. Schüler und Studierende, die nicht arbeiten wollen, zählen nicht mit. Die Quote schwankt stärker als die allgemeine Arbeitslosenquote, weil die Gruppe kleiner ist.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Arbeitsmarkt"
   },
   {
    "id": "schulabbrecher",
@@ -38251,7 +38253,7 @@
    "geaendert": "2026-12-09",
    "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 Erwerbspersonen seit mindestens zwölf Monaten arbeitslos sind. Eine hohe Langzeitarbeitslosigkeit ist für die Betroffenen besonders belastend, weil der Wiedereinstieg mit der Dauer schwerer wird.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Arbeitsmarkt"
   },
   {
    "id": "aerzte",
@@ -40205,7 +40207,7 @@
    "geaendert": "2026-12-09",
    "zustaendig": "kaum",
    "erklaerung": "Der Saldo aus Waren, Dienstleistungen und Einkommen mit dem Ausland in Prozent der Wirtschaftsleistung. Plus heißt Überschuss, minus Defizit. Ohne Wertung, weil beides je nach Lage des Landes sinnvoll sein kann.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Wirtschaft"
   },
   {
    "id": "unternehmensinvestitionen",
@@ -40753,7 +40755,7 @@
    "geaendert": "2026-12-09",
    "zustaendig": "teils",
    "erklaerung": "Wie viel Prozent der Wirtschaftsleistung die Unternehmen in Maschinen, Gebäude und Ausrüstung investieren. Mehr Investitionen können künftiges Wachstum stärken, die Quote hängt aber stark von der Branchenstruktur ab.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Wirtschaft"
   },
   {
    "id": "egovernment",
@@ -52898,7 +52900,7 @@
    "geaendert": "2026-12-02",
    "zustaendig": "kaum",
    "erklaerung": "Wie viel Wirtschaftsleistung in einer Arbeitsstunde entsteht, bereinigt um Preisunterschiede (EU-27 = 100). Zeigt, wie effizient Arbeit eingesetzt wird, sagt aber nichts über die Arbeitsbedingungen.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Wirtschaft"
   },
   {
    "id": "exporte",
@@ -53450,7 +53452,7 @@
    "geaendert": "2026-12-02",
    "zustaendig": "kaum",
    "erklaerung": "Wie viel Euro an Waren und Dienstleistungen ein Land je 100 Euro Wirtschaftsleistung ins Ausland verkauft. Ohne Wertung, weil kleine Länder fast immer höhere Anteile haben und ein hoher Wert auch Abhängigkeit vom Ausland bedeuten kann.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Wirtschaft"
   },
   {
    "id": "neet",
@@ -54011,7 +54013,7 @@
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
    "erklaerung": "Wie viele von 100 jungen Menschen zwischen 15 und 29 weder in einem Job noch in Schule, Lehre oder Studium sind (NEET steht für „not in employment, education or training“). Das zeigt, wie viele junge Menschen am Übergang in den Beruf nicht ankommen.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Arbeitsmarkt"
   },
   {
    "id": "forschung",
@@ -54601,7 +54603,7 @@
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
    "erklaerung": "Wie viel Geld in Forschung und Entwicklung fließt, in Prozent der gesamten Wirtschaftsleistung. Gezählt werden Ausgaben von Unternehmen, Hochschulen und Staat zusammen. Der EU-Zielwert liegt bei 3 % des BIP.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Wirtschaft"
   },
   {
    "id": "ausgabenBildung",
@@ -68618,7 +68620,7 @@
    "ausgeblendet": true,
    "zustaendig": "kaum",
    "erklaerung": "Wie sich das Nettovermögen (Besitz minus Schulden) eines Haushalts mit dem Alter der Referenzperson unterscheidet. Meist steigt es bis zur Pension und sinkt danach wieder. Es sind Momentaufnahmen verschiedener Jahrgänge, nicht der Lebensweg einzelner Menschen.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Einkommen und Vermögen"
   },
   {
    "id": "pensionsantrittsalter",
@@ -69333,7 +69335,7 @@
    },
    "zustaendig": "kaum",
    "erklaerung": "Wie viele von 100 Haushalten börsennotierte Aktien besitzen (direkt gehalten, ohne Fonds), laut der Haushaltsbefragung der EZB und der Notenbanken. Die Erhebung gibt es nur alle paar Jahre und nicht für alle EU-Länder. Der Wert zeigt, wie verbreitet das Investieren in Aktien ist.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Einkommen und Vermögen"
   },
   {
    "id": "nettovermoegen",
@@ -69659,7 +69661,7 @@
    "ausgeblendet": true,
    "zustaendig": "kaum",
    "erklaerung": "Was ein Haushalt im Schnitt besitzt, nachdem alle Schulden abgezogen sind: Immobilien, Konten, Wertpapiere, Fahrzeuge und Firmenanteile. Der Durchschnitt wird von sehr reichen Haushalten stark nach oben gezogen und liegt deshalb deutlich über dem Median. Die Zahlen stammen aus der Haushaltsbefragung der EZB und der Notenbanken (22 EU-Länder, Welle 2023).",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Einkommen und Vermögen"
   },
   {
    "id": "nettovermoegenMedian",
@@ -69985,7 +69987,7 @@
    "ausgeblendet": true,
    "zustaendig": "kaum",
    "erklaerung": "Das Nettovermögen (Besitz minus Schulden) des mittleren Haushalts: Die Hälfte der Haushalte hat weniger, die Hälfte mehr. Der Median zeigt die typische Lage besser als der Durchschnitt, weil sehr reiche Haushalte ihn nicht verzerren. Quelle ist die Haushaltsbefragung der EZB und der Notenbanken (22 EU-Länder, Welle 2023).",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Einkommen und Vermögen"
   },
   {
    "id": "verfahrensdauer",
@@ -72972,7 +72974,7 @@
    "geaendert": "2026-12-01",
    "zustaendig": "kaum",
    "erklaerung": "Wie viele Unternehmen in Österreich pro Jahr insolvent werden, laut KSV1870. Ein Vergleich mit anderen Ländern ist hier nicht möglich.",
-   "gruppe": "Wirtschaft und Arbeit"
+   "gruppe": "Wirtschaft"
   },
   {
    "id": "verurteilungen",
