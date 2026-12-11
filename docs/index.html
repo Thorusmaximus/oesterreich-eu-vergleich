@@ -350,8 +350,8 @@ else {
           +'<li class="at"><span class="p">≈'+pa+'</span><span class="n">Österreich <small class="inl">auf denselben '+ch.length+' Kennzahlen</small></span><b>Ø '+f(aA)+'</b><small>zum Vergleich mit der Schweiz, nicht mit der Liste oben</small></li></ul></div>'; })();
       var bhHtml=""; (function(){ // Bereichs-Score: derselbe Durchschnittsplatz wie oben, aber getrennt nach Bereich
         var cnt=function(gn){ var m=0,o=0; D.indikatoren.forEach(function(i){ if(i.gruppe!==gn||!i.oesterreich) return; if((i.typ==="niedrig"||i.typ==="hoch")&&!i.zaehltNicht) m++; else o++; }); return m+' gewertet, '+o+' ohne Wertung'; };
-        var rows=(D.gruppen||[]).map(function(gn){ var g=SG[gn]; if(!g||g.N<3) return null;
-          var l=Object.keys(g.c).map(function(k){ var q=g.c[k]; return {code:k,avg:q.sum/q.n*27,n:q.n}; }).filter(function(x){ return x.n>=Math.max(3,Math.ceil(g.N*0.6)); }).sort(function(a,b){ return a.avg-b.avg; });
+        var rows=(D.gruppen||[]).map(function(gn){ var g=SG[gn]; if(!g||g.N<1) return null;
+          var l=Object.keys(g.c).map(function(k){ var q=g.c[k]; return {code:k,avg:q.sum/q.n*27,n:q.n}; }).filter(function(x){ return x.n>=Math.max(1,Math.ceil(g.N*0.6)); }).sort(function(a,b){ return a.avg-b.avg; });
           var ix=l.map(function(x){return x.code;}).indexOf("AT"); if(ix<0) return null;
           var best=l[0], nm=function(c){ return (S[c]&&S[c].name)||c; };
           return {gn:gn,p:l.filter(function(x){ return r1(x.avg)<r1(l[ix].avg); }).length+1,n:l.length,avg:l[ix].avg,k:l[ix].n,N:g.N,best:nm(best.code)}; }).filter(Boolean);
