@@ -675,3 +675,5 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .qstart .qi{width:34px;height:34px;flex:none;fill:currentColor}.qstart .qc{width:20px;height:20px;flex:none}
 .qstart .qt{flex:0 1 auto}
 @media(max-width:480px){.qstart{font-size:1.05rem;padding:12px 14px;gap:10px}.qstart .qi{width:30px;height:30px}}
+.rtl .qi2{width:1.25em;height:1.25em;vertical-align:-.25em;fill:var(--eu,#2c4fe0);margin-right:2px}
+.rtl .gh .qi2{display:inline-block!important;width:1.25em;height:1.25em;vertical-align:-.25em}
