@@ -280,6 +280,7 @@
   );
   sd({"Ein Tipp auf den Wert oder den Pfeil eines Landes zeigt den Vergleichswert, mit dem der Trend berechnet wird":"A tap on a country’s value or arrow shows the comparison value used to calculate the trend","(zum Vorjahresquartal)":"(vs. same quarter last year)","Um wie viel Prozent die Beschäftigungsquote der Männer (20 bis 64 Jahre) über der der Frauen liegt":"By how many percent the employment rate of men (aged 20 to 64) is above that of women"});
   X_U["Pensionsausgaben in % des BIP"] = "pension spending in % of GDP";
+  X_U["Einkommensteuer (einschließlich Steuern auf Pensionen und Kapitalerträge der Haushalte), Sozialversicherungsbeiträge und Lohnsummenabgaben zusammen, in % des BIP"] = "income tax (including tax on pensions and household capital income), social security contributions and payroll taxes combined, in % of GDP";
   FR.push([/\bdes BIP\b/g,"of GDP"]);
   SP.unshift(
     [/^Weltrang (\d+) von (\d+)$/, function(m){ return "World rank " + m[1] + " of " + m[2]; }],
@@ -432,7 +433,7 @@
   );
   SP.unshift([/^Zuständigkeit des Bundes: (direkt|teils|kaum)\.$/, function(m){ return "Federal responsibility: " + ({direkt:"direct",teils:"partly",kaum:"hardly"})[m[1]] + "."; }]);
   SP.unshift([/^Wo liegt Österreich bei (.+)\?$/, function(m){ return "Where does Austria rank on " + nm(m[1]) + "?"; }]);
-    sd({"Abgaben auf Arbeit":"Taxes on labour","Die Ansicht „Neu“ zeigt nur Kennzahlen, die in den letzten 45 Tagen hinzugekommen sind.":"The view “New” shows only indicators added in the last 45 days.","Staatsquote und Abgaben":"Government spending and taxes",
+    sd({"Abgaben auf Arbeit":"Taxes on labour","Die Zahlen stammen von der OECD und gelten nur für OECD-Mitglieder: Bulgarien, Kroatien, Zypern, Malta und Rumänien fehlen":"The figures come from the OECD and cover OECD members only: Bulgaria, Croatia, Cyprus, Malta and Romania are missing","Die Einkommensteuer enthält auch Steuern auf Kapitalerträge und Pensionen der Haushalte, nicht nur auf Löhne":"Income tax also includes tax on capital income and pensions of households, not only on wages","Das jüngste Jahr ist teils noch vorläufig":"The latest year is partly still provisional","Die Ansicht „Neu“ zeigt nur Kennzahlen, die in den letzten 45 Tagen hinzugekommen sind.":"The view “New” shows only indicators added in the last 45 days.","Staatsquote und Abgaben":"Government spending and taxes",
   "Einkommensteuer (einschließlich Steuern auf Pensionen und Kapitalerträge der Haushalte), Sozialversicherungsbeiträge und Lohnsummenabgaben zusammen, in % des BIP":"Income tax (including tax on pensions and household capital income), social security contributions and payroll taxes combined, in % of GDP",
   "Rang 1 = niedrigste Abgaben":"Rank 1 = lowest charges",
   "Die Zahlen stammen von der OECD und gelten nur für OECD-Mitglieder: Bulgarien, Kroatien, Zypern, Malta und Rumänien fehlen. Die Einkommensteuer enthält auch Steuern auf Kapitalerträge und Pensionen der Haushalte, nicht nur auf Löhne. Das jüngste Jahr ist teils noch vorläufig.":"The figures come from the OECD and cover OECD members only: Bulgaria, Croatia, Cyprus, Malta and Romania are missing. Income tax also includes tax on capital income and pensions of households, not only on wages. The latest year is partly still provisional.",
