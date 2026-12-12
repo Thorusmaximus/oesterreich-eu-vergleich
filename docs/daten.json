@@ -70945,7 +70945,8 @@
    "zustaendig": "direkt",
    "seit": "2026-12-12",
    "erklaerung": "Wie stark Arbeit mit Abgaben belastet wird: Einkommensteuer, Sozialversicherungsbeiträge (Arbeitnehmer und Arbeitgeber) und Lohnsummenabgaben zusammen, im Verhältnis zur gesamten Wirtschaftsleistung. 28 % heißt: Von je 100 Euro Wirtschaftsleistung gehen 28 Euro als Abgaben auf Arbeit an Staat und Sozialversicherung. Das ist nicht der Steuersatz, den ein einzelner Beschäftigter zahlt.",
-   "gruppe": "Staatsfinanzen"
+   "gruppe": "Staatsfinanzen",
+   "veraltet": true
   },
   {
    "id": "rechtsstaat",
