@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=408d2bea">
+<link rel="stylesheet" href="style.css?v=b515aec8">
 </head>
 <body>
 <main>
@@ -43,8 +43,9 @@ var app = document.getElementById("app");
 // Kennzahlen ohne Daten ab 2025 sind ausgeblendet (sie erscheinen automatisch wieder, sobald es neuere Daten gibt)
 var versteckt = [];
 if(D && D.indikatoren){ versteckt = D.indikatoren.filter(function(i){ return i.ausgeblendet; }); D.indikatoren = D.indikatoren.filter(function(i){ return !i.ausgeblendet; });
-  window.ZST = new URLSearchParams(location.search).get("zst")==="bund" ? "bund" : ""; window.ZST_ALLE = D.indikatoren.length; // Ansicht "nur mit Bund-Zuständigkeit": ohne Kennzahlen, auf die der Bund kaum Einfluss hat
-  if(window.ZST){ var nk=function(i){ return i.zustaendig!=="kaum"; }; versteckt = versteckt.filter(nk); D.indikatoren = D.indikatoren.filter(nk); }
+  var zq=new URLSearchParams(location.search).get("zst"); window.ZST = zq==="bund"||zq==="neu" ? zq : "";
+  window.NEU_TAGE=45; window.istNeu=function(i){ if(!i||!i.seit) return false; return (Date.now()-new Date(i.seit+"T12:00:00Z").getTime())<=window.NEU_TAGE*864e5; }; window.ZST_ALLE = D.indikatoren.length; // Ansicht "nur mit Bund-Zuständigkeit": ohne Kennzahlen, auf die der Bund kaum Einfluss hat
+  if(window.ZST){ var nk=window.ZST==="neu" ? window.istNeu : function(i){ return i.zustaendig!=="kaum"; }; versteckt = versteckt.filter(nk); D.indikatoren = D.indikatoren.filter(nk); }
   window.VERSTECKT = versteckt; }
 if(D && D.regierung){
   (function(){
@@ -198,7 +199,7 @@ else {
       {id:"pension",name:"Pensionssystem",ids:["pensionsausgaben","marsh"]},
       {id:"asyl",name:"Asyl",ids:["asyl","asylOffen","asylRueckstau"]},
       {id:"bevoelkerung",name:"Bevölkerungsentwicklung",ids:["bevoelkerung","nettozuwanderung"]},
-      {id:"staatsgroesse",name:"Staatsquote und Abgabenquote",ids:["staatsquote","abgabenquote"]},
+      {id:"staatsgroesse",name:"Staatsquote und Abgaben",ids:["staatsquote","abgabenquote","abgabenArbeit"]},
       {id:"pisa",name:"PISA-Leistungen",ids:["pisaLesen","pisaMathe","pisaNaturwissenschaft"]},
       {id:"regierungsfuehrung",name:"Rechtsstaat und Verwaltung",ids:["rechtsstaat","regierungswirksamkeit","mitsprache","korruptionswahrnehmung"]},
       {id:"gewalt",name:"Gewaltdelikte",ids:["koerperverletzung","sexualdelikte"]},
@@ -570,12 +571,12 @@ else {
 (function(){
   var ALLE=D.indikatoren.concat(versteckt), M={}; ALLE.forEach(function(i){ M[i.id]=i; });
   var zs=document.getElementById("zst");
-  if(zs){ var ein=!!window.ZST, n=D.indikatoren.length;
+  if(zs){ var ein=window.ZST==="bund", neuA=window.ZST==="neu", alleA=!window.ZST, n=D.indikatoren.length;
     var setz=function(v){ var u=new URL(location.href); if(v) u.searchParams.set("zst",v); else u.searchParams.delete("zst"); location.href=u.toString(); };
-    zs.innerHTML='<span class="zl">Ansicht:</span><button type="button" data-z=""'+(ein?'':' class="on"')+'>Alle Kennzahlen</button><button type="button" data-z="bund"'+(ein?' class="on"':'')+'><span class="zn">Nur mit </span>Zuständigkeit des Bundes</button>'+infoIcon('Jede Kennzahl hat eine Zuständigkeit: „Bund: direkt“ (der Bund legt die Größe selbst fest, etwa Budget, Steuern, Pensionen), „Bund: teils“ (der Bund setzt den Rahmen, Länder, EU, Wirtschaft und Gesellschaft wirken mit) oder „Bund: kaum“ (bestimmt überwiegend von Weltwirtschaft, Demografie oder Verhalten, oder wirkt erst nach Jahren). Die Ansicht „Nur mit Zuständigkeit des Bundes“ blendet die Kennzahlen mit „kaum“ überall aus, auch im Ranking. Die Einordnung folgt einer festen Regel und steht mit allen Kennzahlen auf der Methodik-Seite. Sie sagt nichts darüber, ob eine Entwicklung gut oder schlecht für die Regierung ist.')+(ein?' <span class="zl">'+n+' von '+(window.ZST_ALLE||n)+' Kennzahlen</span>':'');
+    zs.innerHTML='<span class="zl">Ansicht:</span><button type="button" data-z=""'+(alleA?' class="on"':'')+'>Alle Kennzahlen</button><button type="button" data-z="bund"'+(ein?' class="on"':'')+'><span class="zn">Nur mit </span>Zuständigkeit <span class="zd">des </span>Bundes</button><button type="button" data-z="neu"'+(neuA?' class="on"':'')+'>Neu</button>'+infoIcon('Jede Kennzahl hat eine Zuständigkeit: „Bund: direkt“ (der Bund legt die Größe selbst fest, etwa Budget, Steuern, Pensionen), „Bund: teils“ (der Bund setzt den Rahmen, Länder, EU, Wirtschaft und Gesellschaft wirken mit) oder „Bund: kaum“ (bestimmt überwiegend von Weltwirtschaft, Demografie oder Verhalten, oder wirkt erst nach Jahren). Die Ansicht „Neu“ zeigt nur Kennzahlen, die in den letzten 45 Tagen hinzugekommen sind. Die Ansicht „Nur mit Zuständigkeit des Bundes“ blendet die Kennzahlen mit „kaum“ überall aus, auch im Ranking. Die Einordnung folgt einer festen Regel und steht mit allen Kennzahlen auf der Methodik-Seite. Sie sagt nichts darüber, ob eine Entwicklung gut oder schlecht für die Regierung ist.')+(ein?' <span class="zl">'+n+' von '+(window.ZST_ALLE||n)+' Kennzahlen</span>':'');
     zs.addEventListener("click",function(e){ var b=e.target.closest("button[data-z]"); if(b) setz(b.getAttribute("data-z")); }); }
   var ausricht=function(a){ var b=a.querySelector(".more .zst-b"), u=a.querySelector(".umsch"); if(!b) return; var m=u?parseFloat(getComputedStyle(u).marginLeft)||0:0; b.style.marginLeft=m+"px"; };
-  var badges=function(){ [].slice.call(document.querySelectorAll("a.tile")).forEach(function(a){ var mo=a.querySelector(".more"); if(!mo||mo.querySelector(".zst-b")) return; var m=(a.getAttribute("href")||"").match(/id=([^&]+)/); var i=m&&M[decodeURIComponent(m[1])]; if(i&&i.zustaendig){ mo.classList.add("zrow"); mo.insertAdjacentHTML("afterbegin",window.zstBadge(i)); ausricht(a); } }); };
+  var badges=function(){ [].slice.call(document.querySelectorAll("a.tile")).forEach(function(a){ var mo=a.querySelector(".more"); if(!mo||mo.querySelector(".zst-b")) return; var m=(a.getAttribute("href")||"").match(/id=([^&]+)/); var i=m&&M[decodeURIComponent(m[1])]; if(i&&i.zustaendig){ mo.classList.add("zrow"); mo.insertAdjacentHTML("afterbegin",window.zstBadge(i)+(window.istNeu(i)?'<span class="zst-b z-neu">Neu</span>':"")); ausricht(a); } }); };
   window.addEventListener("resize",function(){ [].slice.call(document.querySelectorAll("a.tile")).forEach(ausricht); });
   var ap=document.getElementById("app"); if(ap){ badges(); new MutationObserver(badges).observe(ap,{childList:true,subtree:true}); }
 

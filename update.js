@@ -50,7 +50,7 @@ const GRUPPE_VON = {
   schulabbrecher: 8, sekundarabschluss: 8, hochschulabschluss: 8, ungedeckterBedarf: 8, vermeidbareSterblichkeit: 8, digitalkompetenz: 8, einkommensverhaeltnis: 4, recycling: 6, feinstaubTode: 6, produktivitaet: 1, exporte: 1, verfahrensdauer: 3, kinderbetreuung: 4, wartezeitVerzicht: 8, verguenstigtesWohnen: 9,
   wachstum: 1, "wachstum-pro-kopf": 1, "wachstum-privat": 1, arbeitslosigkeit: 10, beschaeftigung: 10, insolvenzen: 1, insolvenzenEU: 1, einkommen: 11, durchschnittseinkommen: 11, kaufkraft: 11,
   teilzeit: 10, industrie: 1, unternehmen: 1,
-  schulden: 2, defizit: 2, staatsquote: 2, abgabenquote: 2, vermoegenssteuern: 2, rating: 2,
+  schulden: 2, defizit: 2, staatsquote: 2, abgabenquote: 2, abgabenArbeit: 2, vermoegenssteuern: 2, rating: 2,
   inflation: 0, benzin: 0, diesel: 0, lebenshaltung: 0, immobilien: 9, strompreis: 0, "strompreis-industrie": 0, heizoel: 0, gaspreis: 0,
   alNat: 10, alEU: 10, alNichtEU: 10, investitionen: 7, breitband: 7, bahn: 7, oepnv: 7, autobahn: 7,
   bevoelkerung: 4, geburtenrate: 4, treibhausgase: 6, erneuerbare: 6, terror: 3, betrug: 3, diebstahl: 3, computerdelikte: 3, korruption: 3, bestechung: 3, geldwaesche: 3, aktionaersquote: 11, nettovermoegen: 11, nettovermoegenMedian: 11, vermoegenAlter: 11, eigentumsquote: 9, kapitalmarkt: 1, armut: 4, ausgrenzung: 4, wohnkosten: 9, mieten: 9, jugendarbeitslosigkeit: 10, neet: 10, forschung: 1, ausgabenBildung: 2, ausgabenGesundheit: 2, ausgabenVerteidigung: 2, ausgabenSoziales: 2, genderPayGap: 4, energieabhaengigkeit: 6, nettozuwanderung: 4, asyl: 4, asylOffen: 4, asylRueckstau: 4, lebenszufriedenheit: 4, kapitalNichtBoerse: 1, kapitalGesamt: 1, religion: 4, durchschnittsalter: 5, lebenserwartung: 5, gesundeJahre: 5, abhaengigkeit: 5, pensionsantrittsalter: 5, marsh: 5, erwerbsdauer: 5, pensionsausgaben: 5, ersatzquote: 5, altersarmut: 5, beschaeftigung5564: 5, sicherheitsgefuehl: 3, toetung: 3, koerperverletzung: 3, sexualdelikte: 3, raub: 3, einbruch: 3, gefaengnis: 3, verurteilungen: 3 };
@@ -109,6 +109,7 @@ const ERKLAERUNG = {
   defizit: "Wie viel mehr der Staat in einem Jahr ausgibt als er einnimmt, im Verhältnis zur Wirtschaftsleistung. Ein Minus bedeutet ein Defizit, das mit neuen Schulden bezahlt wird. Ein Plus wäre ein Überschuss. Die EU-Regeln sehen höchstens 3 % Defizit vor.",
   geburtenrate: "Wie viele Kinder eine Frau im Schnitt bekommt (Gesamtfertilitätsrate). Etwa 2,1 Kinder wären nötig, damit die Bevölkerung ohne Zuwanderung gleich groß bleibt. Liegt der Wert darunter, wird sie ohne Zuwanderung kleiner.",
   staatsquote: "Wie groß der Anteil des Staates an der gesamten Wirtschaft ist: Alle Staatsausgaben (Verwaltung, Pensionen, Gesundheit, Bildung, Soziales, Zinsen) im Verhältnis zur Wirtschaftsleistung. 50 % heißt: Von jedem erwirtschafteten Euro gibt der Staat 50 Cent aus.",
+  abgabenArbeit: "Wie stark Arbeit mit Abgaben belastet wird: Einkommensteuer, Sozialversicherungsbeiträge (Arbeitnehmer und Arbeitgeber) und Lohnsummenabgaben zusammen, im Verhältnis zur gesamten Wirtschaftsleistung. 28 % heißt: Von je 100 Euro Wirtschaftsleistung gehen 28 Euro als Abgaben auf Arbeit an Staat und Sozialversicherung. Das ist nicht der Steuersatz, den ein einzelner Beschäftigter zahlt.",
   abgabenquote: "Wie viel von der Wirtschaftsleistung als Steuern und Sozialversicherungsbeiträge beim Staat landet. 43 % heißt: Von je 100 Euro, die im Land erwirtschaftet werden, gehen 43 Euro als Abgaben an Staat und Sozialversicherung. Gebühren für bestimmte Leistungen zählen nicht dazu.",
   beschaeftigung: "Wie viele von 100 Menschen zwischen 20 und 64 Jahren erwerbstätig sind. Teilzeit zählt wie Vollzeit. Die Quote sagt also nichts darüber, wie viele Stunden gearbeitet werden. Länder mit vielen Teilzeitjobs können eine hohe Quote haben, obwohl insgesamt weniger Stunden gearbeitet wird.",
   bevoelkerung: "Um wie viel Prozent die Einwohnerzahl im Vergleich zum Vorjahr (jeweils zum 1. Jänner) gewachsen oder geschrumpft ist. Das Wachstum entsteht aus Geburten, Sterbefällen und der Zuwanderung abzüglich der Abwanderung. Die Einwohnerzahl selbst steht darunter.",
@@ -1521,9 +1522,29 @@ async function berechneWGI(w) {
   r.datensatz = null; r.datensaetze = []; r.umfrage = "Schätzwert aus vielen Umfragen und Expertenbewertungen, keine gezählten Fälle.";
   return r;
 }
+// ===== Abgaben auf Arbeit: OECD Revenue Statistics (nur OECD-Mitglieder, also 22 der 27 EU-Länder) =====
+const OECD_IND = { abgabenArbeit: { id: "abgabenArbeit", name: "Abgaben auf Arbeit", takt: "jahr", pfeilModus: "wert", dez: 1, suffix: " % des BIP", diffEinheit: "Prozentpunkte",
+  einheit: "Einkommensteuer (einschließlich Steuern auf Pensionen und Kapitalerträge der Haushalte), Sozialversicherungsbeiträge und Lohnsummenabgaben zusammen, in % des BIP",
+  rangText: "Rang 1 = niedrigste Abgaben", hinweis: "Die Zahlen stammen von der OECD und gelten nur für OECD-Mitglieder: Bulgarien, Kroatien, Zypern, Malta und Rumänien fehlen. Die Einkommensteuer enthält auch Steuern auf Kapitalerträge und Pensionen der Haushalte, nicht nur auf Löhne. Das jüngste Jahr ist teils noch vorläufig.",
+  typ: "neutral", rangNiedrigZuerst: true, trendNeutral: true, umstritten: true, schwelle: 0.2, schwelleFix: true, maxAlter: 30, minLaender: 20 } };
+async function berechneOECD(ind) {
+  const codes = Object.keys(NAMES), rev = Object.fromEntries(Object.entries(WGI_ISO).map(([a, b]) => [b, a]));
+  const url = "https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_COMP_OECD@DF_RSOECD/.TAX_REV.S13.T_1100+T_2000+T_3000._T.PT_B1GQ.A?startPeriod=2014";
+  const res = await fetch(url, { headers: { Accept: "application/vnd.sdmx.data+csv" } }); if (!res.ok) throw new Error("OECD HTTP " + res.status);
+  const zeilen = (await res.text()).trim().split("\n"), kopf = zeilen[0].split(","), ix = n => kopf.indexOf(n);
+  const sum = {}, teile = {};
+  zeilen.slice(1).forEach(z => { const f = z.split(","), c = rev[f[ix("REF_AREA")]]; if (!c) return; const y = f[ix("TIME_PERIOD")], k = c + "|" + y; (teile[k] = teile[k] || {})[f[ix("STANDARD_REVENUE")]] = +f[ix("OBS_VALUE")]; });
+  Object.keys(teile).forEach(k => { if (Object.keys(teile[k]).length === 3) sum[k] = Object.values(teile[k]).reduce((a, b) => a + b, 0); });
+  const ys = [...new Set(Object.keys(sum).map(k => k.split("|")[1]))].sort(), idx = arr => Object.fromEntries(arr.map((x, i) => [x, i]));
+  const js = { id: ["geo", "time"], size: [codes.length, ys.length], dimension: { geo: { category: { index: idx(codes) } }, time: { category: { index: idx(ys) } } },
+    value: codes.flatMap(c => ys.map(y => sum[c + "|" + y] ?? null)) };
+  const r = berechne(ind, js);
+  r.quelleName = "OECD, Revenue Statistics"; r.quelleUrl = "https://www.oecd.org/en/topics/policy-areas/tax-policy.html"; r.datensatz = null; r.datensaetze = [];
+  return r;
+}
 // Zuständigkeit je Kennzahl (feste Regel, siehe Methodik): "direkt" = der Bund legt die Größe selbst fest (Budget, Steuern, Pensionssystem, Bundesjustiz),
 // "kaum" = bestimmt überwiegend von Weltwirtschaft, Demografie, Verhalten oder wirkt erst nach Jahren, "teils" = alles dazwischen (Bund setzt Rahmen, Länder, EU, Wirtschaft oder Gesellschaft wirken wesentlich mit)
-const ZUSTAENDIG_DIREKT = ["asylRueckstau", "schulden", "defizit", "staatsquote", "abgabenquote", "vermoegenssteuern", "pensionsausgaben", "ersatzquote", "pensionsantrittsalter", "investitionen", "ausgabenBildung", "ausgabenGesundheit", "ausgabenVerteidigung", "ausgabenSoziales", "gefaengnis", "verfahrensdauer", "egovernment"];
+const ZUSTAENDIG_DIREKT = ["abgabenArbeit", "asylRueckstau", "schulden", "defizit", "staatsquote", "abgabenquote", "vermoegenssteuern", "pensionsausgaben", "ersatzquote", "pensionsantrittsalter", "investitionen", "ausgabenBildung", "ausgabenGesundheit", "ausgabenVerteidigung", "ausgabenSoziales", "gefaengnis", "verfahrensdauer", "egovernment"];
 const ZUSTAENDIG_KAUM = ["wachstum", "wachstum-pro-kopf", "wachstum-privat", "produktivitaet", "industrie", "exporte", "leistungsbilanz", "zinsen", "kapitalmarkt", "kapitalNichtBoerse", "kapitalGesamt", "aktionaersquote", "nettovermoegen", "nettovermoegenMedian", "vermoegenAlter", "insolvenzenEU", "insolvenzen", "geburtenrate", "bevoelkerung", "durchschnittsalter", "abhaengigkeit", "lebenserwartung", "gesundeJahre", "religion", "pisaLesen", "pisaMathe", "pisaNaturwissenschaft", "rechtsstaat", "regierungswirksamkeit", "mitsprache", "korruptionswahrnehmung", "lebenszufriedenheit", "terror", "sicherheitsgefuehl"];
 const zustaendigVon = id => ZUSTAENDIG_DIREKT.includes(id) ? "direkt" : ZUSTAENDIG_KAUM.includes(id) ? "kaum" : "teils";
 const HAND_IND = {
@@ -1764,6 +1785,10 @@ async function summeJs(dataset, filter, items, seit) {
     try { const r = berechneHand(id, HAND_IND[id]); result.push(r); console.log(`OK  ${r.name}: ${r.periode}, Österreich ${r.oesterreich.wert}, Platz ${r.oesterreich.rang}/${r.anzahlLaender}`); }
     catch (e) { fehler++; console.error(`FEHLER ${HAND_IND[id].name}: ${e.message}`); result.push(prev[id] ? { ...prev[id], veraltet: true, fehler: e.message } : { id, name: HAND_IND[id].name, fehler: e.message }); }
   }
+  for (const id of Object.keys(OECD_IND)) {
+    try { const r = await berechneOECD(OECD_IND[id]); result.push(r); console.log(`OK  ${r.name}: ${r.periode}, Österreich ${r.oesterreich.wert}, Platz ${r.oesterreich.rang}/${r.anzahlLaender}`); }
+    catch (e) { fehler++; console.error(`FEHLER ${OECD_IND[id].name}: ${e.message}`); result.push(prev[id] ? { ...prev[id], veraltet: true, fehler: e.message } : { id, name: OECD_IND[id].name, fehler: e.message }); }
+  }
   for (const id of Object.keys(WGI_IND)) {
     try { const r = await berechneWGI(WGI_IND[id]); result.push(r); console.log(`OK  ${r.name}: ${r.periode}, Österreich ${r.oesterreich.wert}, Platz ${r.oesterreich.rang}/${r.anzahlLaender}`); }
     catch (e) { fehler++; console.error(`FEHLER ${WGI_IND[id].ind.name}: ${e.message}`); result.push(prev[id] ? { ...prev[id], veraltet: true, fehler: e.message } : { id, name: WGI_IND[id].ind.name, fehler: e.message }); }
@@ -1820,6 +1845,11 @@ async function summeJs(dataset, filter, items, seit) {
     }
   }
   for (const r of result) r.zustaendig = zustaendigVon(r.id);
+  // Wann eine Kennzahl erstmals auf der Seite stand (für den Filter "Neu"): docs/erstmals.json, null = schon vor dem 9.12.2026 da
+  { let reg = {}; try { reg = JSON.parse(fs.readFileSync("docs/erstmals.json", "utf8")); } catch (e) {}
+    const heute = new Date().toISOString().slice(0, 10); let geaendert = false;
+    for (const r of result) { if (!(r.id in reg)) { reg[r.id] = heute; geaendert = true; } r.seit = reg[r.id]; }
+    if (geaendert) fs.writeFileSync("docs/erstmals.json", JSON.stringify(reg, null, 0).replace(/,"/g, ',\n"')); }
   for (const r of result) { if (ERKLAERUNG[r.id]) r.erklaerung = ERKLAERUNG[r.id]; if (r.absolutHochgerechnet && r.erklaerung) r.erklaerung += " Die Euro-Beträge in der Tabelle sind für " + r.periode + " hochgerechnet (Forschungsquote mal Wirtschaftsleistung), weil Eurostat die tatsächlichen Beträge erst später veröffentlicht."; if (GRUPPE_VON[r.id] !== undefined) r.gruppe = GRUPPEN[GRUPPE_VON[r.id]]; }
   // Kennzahlen ohne Wertung: einheitlicher Hinweis im Info-Text, sofern nicht schon vorhanden
   // Kontext je Land (nur Anzeige im Tipp auf den Wert, geht nicht in Rang oder Trend ein): Wie viele Menschen eine Preis-Kennzahl überhaupt betrifft

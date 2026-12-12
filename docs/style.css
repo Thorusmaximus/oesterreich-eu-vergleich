@@ -665,3 +665,6 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .bewrap>.bew[open]>summary{margin-bottom:0}
 .bewrap>.bew>.bwb{border:0;border-radius:0;box-shadow:none;background:transparent;border-top:1px solid var(--line);margin:0;padding:12px 14px}
 .bewrap>.pgbox{margin:0;border:0;border-top:1px solid var(--line);border-radius:0;padding:0 14px}
+
+.zst-b.z-neu{border-color:var(--ok,#4cc38a);color:var(--ink);margin-left:4px}
+@media(max-width:480px){.zst{gap:4px}.zst .zd{display:none}.zst button{font-size:.72rem;padding:4px 7px}}
