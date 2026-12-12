@@ -51,7 +51,7 @@ if(D && D.regierung){
   (function(){
     var n = D.indikatoren.filter(function(i){ return i.oesterreich; }).length;
     var f = document.getElementById("frage");
-    f.innerHTML = "Wie steht Österreich seit dem Regierungswechsel ("+datum(D.regierung.start)+") da?"+infoIcon("Amtsantritt der "+D.regierung.name+" am "+datum(D.regierung.start)+" ("+D.regierung.parteien+"). "+n+" Kennzahlen im Vergleich mit den 27 EU-Ländern. Bei einigen Kennzahlen liefern nicht alle Länder Daten, dann steht „von …“ mit der tatsächlichen Zahl der Länder. Manche gibt es nur für Österreich (etwa Insolvenzen und Verurteilungen), sie lassen sich nicht mit anderen EU-Ländern vergleichen.");
+    f.innerHTML = "Wie steht Österreich seit dem Regierungswechsel ("+datum(D.regierung.start)+") da?";
     var m = D.indikatoren.filter(function(i){ return i.oesterreich && i.laender && i.laender.length; }).length;
     document.getElementById("sub").textContent = n+" Kennzahlen, davon "+m+" im Vergleich mit den 27 EU-Ländern";
   })();
