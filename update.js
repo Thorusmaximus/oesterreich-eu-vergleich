@@ -1529,11 +1529,14 @@ const OECD_IND = { abgabenArbeit: { id: "abgabenArbeit", name: "Abgaben auf Arbe
   typ: "neutral", rangNiedrigZuerst: true, trendNeutral: true, umstritten: true, schwelle: 0.2, schwelleFix: true, maxAlter: 30, minLaender: 20 } };
 async function berechneOECD(ind) {
   const codes = Object.keys(NAMES), rev = Object.fromEntries(Object.entries(WGI_ISO).map(([a, b]) => [b, a]));
-  const url = "https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_COMP_OECD@DF_RSOECD/.TAX_REV.S13.T_1100+T_2000+T_3000._T.PT_B1GQ.A?startPeriod=2020";
-  let res, text; // OECD-Server antwortet gelegentlich mit 500: bis zu 4 Versuche
-  for (let v = 0; v < 4; v++) { res = await fetch(url, { headers: { Accept: "application/vnd.sdmx.data+csv" } }); if (res.ok) break; await new Promise(r => setTimeout(r, 4000 * (v + 1))); }
-  if (!res.ok) throw new Error("OECD HTTP " + res.status);
-  text = await res.text();
+  const url = "https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_COMP_OECD@DF_RSOECD/.TAX_REV.S13.T_1100+T_2000+T_3000._T.PT_B1GQ.A?startPeriod=2022";
+  // Der OECD-Server antwortet auf Node-fetch mit HTTP 500, auf curl mit 200: deshalb curl, bis zu 4 Versuche
+  let text = null, letzter = "";
+  for (let v = 0; v < 4 && !text; v++) {
+    try { text = require("child_process").execFileSync("curl", ["-sS", "-f", "-m", "90", "-H", "Accept: application/vnd.sdmx.data+csv", url], { encoding: "utf8", maxBuffer: 64e6 }); }
+    catch (e) { letzter = String(e.message).split("\n")[0]; await new Promise(r => setTimeout(r, 4000 * (v + 1))); }
+  }
+  if (!text) throw new Error("OECD nicht erreichbar: " + letzter);
   const zeilen = text.trim().split("\n"), kopf = zeilen[0].split(","), ix = n => kopf.indexOf(n);
   const sum = {}, teile = {};
   zeilen.slice(1).forEach(z => { const f = z.split(","), c = rev[f[ix("REF_AREA")]]; if (!c) return; const y = f[ix("TIME_PERIOD")], k = c + "|" + y; (teile[k] = teile[k] || {})[f[ix("STANDARD_REVENUE")]] = +f[ix("OBS_VALUE")]; });
