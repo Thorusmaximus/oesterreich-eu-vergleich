@@ -621,6 +621,11 @@ else {
     };
     neu(); if(Q.length<5) return;
     var sp=function(){};
+    // Spielstand je Sitzung merken: nach „Zur Kennzahl“ und Zurück geht es dort weiter, wo man aufgehört hat
+    var KEY="rq1", save=function(){ try{ sessionStorage.setItem(KEY,JSON.stringify({q:Q.map(function(i){ return i.id; }),a:A})); }catch(e){} };
+    sp=save;
+    try{ var sv=JSON.parse(sessionStorage.getItem(KEY)||"null"); if(sv&&sv.q&&sv.q.length===5){ var qq=sv.q.map(function(id){ return L.filter(function(i){ return i.id===id; })[0]; });
+      if(qq.every(function(i){ return i&&i.oesterreich&&i.oesterreich.rang!=null&&i.anzahlLaender; })){ Q=qq; A=(sv.a||[]).slice(0,5); } } }catch(e){}
     var card=document.createElement("details"); card.className="sust bew rtl"; card.id="raetsel"; var body=document.createElement("div"); body.className="bwb card";
     var EN=false; try{ EN=localStorage.getItem("lang")==="en"; }catch(e){} var T=function(d,e){ return EN?e:d; };
     var pkt=function(i,g){ return Math.max(0,5-Math.abs(g-i.oesterreich.rang)); };
@@ -629,7 +634,7 @@ else {
     card.innerHTML='<summary><div class="stt">'+titel+'</div><span class="auf" aria-hidden="true"></span></summary>'; card.appendChild(body);
     card.querySelector("summary").addEventListener("click",function(e){ if(e.target.closest(".info")) e.preventDefault(); });
     var draw=function(){
-      var n=A.length, h=head;
+      save(); var n=A.length, h=head;
       if(n<5){
         var i=Q[n]; setzeEinheit(i); var N=i.anzahlLaender;
         h+='<p class="note">'+T('Frage '+(n+1)+' von 5 · bis zu 5 Punkte','Question '+(n+1)+' of 5 · up to 5 points')+'</p><p class="rf">'+T('Auf welchem Platz liegt Österreich bei ','Where does Austria rank on ')+'<b>'+esc(i.name)+'</b>?</p><p class="note">'+(i.einheit?T('Gemessen wird: ','Measured: ')+esc(i.einheit)+'<br>':'')+'<b>'+T('Platz 1 = ','Rank 1 = ')+esc((i.rangText||'').replace(/^Rang 1 = /,''))+'</b>'+(i.typ!=="neutral"&&!/^best/.test((i.rangText||'').replace(/^Rang 1 = /,''))?T(' (der beste Wert)',' (the best value)'):'')+T(', Platz ',', rank ')+N+T(' = das Gegenteil',' = the opposite')+'<br>'+N+T(' Länder',' countries')+(i.periode?' · '+T('Stand ','as of ')+esc(i.periode):'')+'</p>'
@@ -654,8 +659,9 @@ else {
     var qb=document.createElement("button"); qb.type="button"; qb.className="qstart"; qb.id="qstart";
     qb.innerHTML='<svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.5 5.5h9A5.5 5.5 0 0 1 22 11v2.4a3.9 3.9 0 0 1-6.8 2.6l-1-1.2H9.8l-1 1.2A3.9 3.9 0 0 1 2 13.4V11a5.5 5.5 0 0 1 5.5-5.5zM6.9 8.6v1.5H5.4v1.5h1.5v1.5h1.5v-1.5h1.5v-1.5H8.4V8.6zM16.6 9.4a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm2.4 2.4a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg><span class="qt">'+T("Jetzt Quiz starten","Start the quiz now")+'</span><svg class="qc" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     card.hidden=true;
-    qb.onclick=function(){ neu(); draw(); qb.hidden=true; card.hidden=false; card.open=true; };
-    card.addEventListener("toggle",function(){ if(!card.open){ card.hidden=true; qb.hidden=false; } });
+    qb.onclick=function(){ neu(); draw(); qb.hidden=true; card.hidden=false; card.open=true; try{ sessionStorage.setItem(KEY+"o","1"); }catch(e){} };
+    card.addEventListener("toggle",function(){ if(!card.open){ card.hidden=true; qb.hidden=false; try{ sessionStorage.setItem(KEY+"o","0"); }catch(e){} } });
+    try{ if(sessionStorage.getItem(KEY+"o")==="1"){ qb.hidden=true; card.hidden=false; card.open=true; } }catch(e){}
     bz.parentNode.insertBefore(qb,bz); bz.parentNode.insertBefore(card,bz);
   })();
 })();
