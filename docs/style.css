@@ -677,3 +677,12 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 @media(max-width:480px){.qstart{font-size:1.05rem;padding:12px 14px;gap:10px}.qstart .qi{width:30px;height:30px}}
 .rtl .qi2{width:1.25em;height:1.25em;vertical-align:-.25em;fill:var(--eu,#2c4fe0);margin-right:2px}
 .rtl .gh .qi2{display:inline-block!important;width:1.25em;height:1.25em;vertical-align:-.25em}
+.rtl>summary{border:1px solid rgba(140,170,255,.55);border-radius:999px;background:linear-gradient(180deg,#2c4fe0 0%,#14279c 55%,#0c1a74 100%);box-shadow:0 0 18px rgba(60,100,255,.45),inset 0 1px 0 rgba(255,255,255,.28);color:#fff;padding:12px 18px;margin-bottom:10px}
+.rtl>summary .gh,.rtl>summary h2,.rtl>summary .auf,.rtl>summary .info{color:#fff}
+.rtl>summary .gh{font-size:1.2rem;font-weight:700}
+.rtl>summary .qi2{fill:#fff;width:1.6em;height:1.6em}
+.rtl>summary .info{border-color:rgba(255,255,255,.7)}
+.rtl>summary{padding-right:44px;text-align:left}
+.rtl>summary .auf,.sust.rtl>summary .auf{top:50%;bottom:auto;right:18px;transform:translateY(-50%)}
+.rtl>summary .auf::before,.sust.rtl[open]>summary .auf::before{content:none}
+.rtl>summary .auf::after{font-size:1.3rem}
