@@ -1,6 +1,6 @@
 {
  "beispiel": false,
- "aktualisiert": "2026-12-11",
+ "aktualisiert": "2026-12-12",
  "quelle": "Eurostat",
  "regierung": {
   "name": "Regierung Stocker",
@@ -1096,6 +1096,7 @@
    ],
    "geaendert": "2026-12-02",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele von 100 Menschen, die arbeiten könnten und wollen, keine Arbeit haben, obwohl sie aktiv suchen. Gezählt werden Beschäftigte und Arbeitssuchende zusammen. Die Zahl folgt der internationalen ILO-Definition und ist damit in allen EU-Ländern gleich berechnet. Deshalb weicht sie von der AMS-Arbeitslosenquote ab, die auch Menschen in Schulungen und andere Gruppen anders zählt.",
    "gruppe": "Arbeitsmarkt"
   },
@@ -2157,6 +2158,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viel mehr man heute für einen typischen Einkauf bezahlt als vor einem Jahr. Gemessen wird der Preisanstieg im Vergleich zum gleichen Monat des Vorjahres, über Lebensmittel, Wohnen, Verkehr und Dienstleistungen hinweg (harmonisierter Verbraucherpreisindex). 3 % bedeutet: Was letztes Jahr 100 Euro gekostet hat, kostet jetzt im Schnitt 103 Euro.",
    "gruppe": "Preise und Kosten"
   },
@@ -2818,6 +2820,7 @@
    ],
    "geaendert": "2026-12-07",
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Um wie viel Prozent die gesamte Wirtschaft (alles, was im Land an Waren und Dienstleistungen hergestellt wird, das BIP) im Vergleich zum gleichen Quartal des Vorjahres gewachsen ist. Preissteigerungen sind herausgerechnet, es zählt also die echte Mehrleistung. Ein Minus bedeutet, dass die Wirtschaft schrumpft.",
    "gruppe": "Wirtschaft"
   },
@@ -3479,6 +3482,7 @@
    ],
    "geaendert": "2026-12-07",
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Wie stark die Industrie (Produktion, Bergbau, Energie- und Wasserversorgung, ohne Bau) real gewachsen ist, verglichen mit dem gleichen Quartal des Vorjahres. Die Inflation ist schon herausgerechnet. Die Industrie ist ein Teil der gesamten Wirtschaft und reagiert stärker auf Konjunktur und Exporte.",
    "gruppe": "Wirtschaft"
   },
@@ -4166,6 +4170,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "direkt",
+   "seit": null,
    "erklaerung": "Wie hoch die Schulden des Staates (Bund, Länder, Gemeinden und Sozialversicherung) im Verhältnis zur Wirtschaftsleistung eines ganzen Jahres sind. 80 % heißt: Die Schulden entsprechen 80 % dessen, was das Land in einem Jahr erwirtschaftet. In den EU-Verträgen steht 60 % als Richtwert.",
    "gruppe": "Staatsfinanzen"
   },
@@ -4753,6 +4758,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "direkt",
+   "seit": null,
    "erklaerung": "Wie viel mehr der Staat in einem Jahr ausgibt als er einnimmt, im Verhältnis zur Wirtschaftsleistung. Ein Minus bedeutet ein Defizit, das mit neuen Schulden bezahlt wird. Ein Plus wäre ein Überschuss. Die EU-Regeln sehen höchstens 3 % Defizit vor.",
    "gruppe": "Staatsfinanzen"
   },
@@ -5284,6 +5290,7 @@
     "gesamtAufklaerung": null
    },
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Wie viele Kinder eine Frau im Schnitt bekommt (Gesamtfertilitätsrate). Etwa 2,1 Kinder wären nötig, damit die Bevölkerung ohne Zuwanderung gleich groß bleibt. Liegt der Wert darunter, wird sie ohne Zuwanderung kleiner.",
    "gruppe": "Gesellschaft"
   },
@@ -5836,6 +5843,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "direkt",
+   "seit": null,
    "erklaerung": "Wie groß der Anteil des Staates an der gesamten Wirtschaft ist: Alle Staatsausgaben (Verwaltung, Pensionen, Gesundheit, Bildung, Soziales, Zinsen) im Verhältnis zur Wirtschaftsleistung. 50 % heißt: Von jedem erwirtschafteten Euro gibt der Staat 50 Cent aus.",
    "gruppe": "Staatsfinanzen"
   },
@@ -6486,8 +6494,9 @@
      "eu": 40.6324
     }
    ],
-   "geaendert": "2026-12-11",
+   "geaendert": "2026-12-12",
    "zustaendig": "direkt",
+   "seit": null,
    "erklaerung": "Wie viel von der Wirtschaftsleistung als Steuern und Sozialversicherungsbeiträge beim Staat landet. 43 % heißt: Von je 100 Euro, die im Land erwirtschaftet werden, gehen 43 Euro als Abgaben an Staat und Sozialversicherung. Gebühren für bestimmte Leistungen zählen nicht dazu.",
    "gruppe": "Staatsfinanzen"
   },
@@ -7149,6 +7158,7 @@
    ],
    "geaendert": "2026-12-11",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele von 100 Menschen zwischen 20 und 64 Jahren erwerbstätig sind. Teilzeit zählt wie Vollzeit. Die Quote sagt also nichts darüber, wie viele Stunden gearbeitet werden. Länder mit vielen Teilzeitjobs können eine hohe Quote haben, obwohl insgesamt weniger Stunden gearbeitet wird.",
    "gruppe": "Arbeitsmarkt"
   },
@@ -7758,8 +7768,9 @@
     }
    ],
    "bestandEU": 451.99,
-   "geaendert": "2026-12-11",
+   "geaendert": "2026-12-12",
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Um wie viel Prozent die Einwohnerzahl im Vergleich zum Vorjahr (jeweils zum 1. Jänner) gewachsen oder geschrumpft ist. Das Wachstum entsteht aus Geburten, Sterbefällen und der Zuwanderung abzüglich der Abwanderung. Die Einwohnerzahl selbst steht darunter.",
    "gruppe": "Gesellschaft"
   },
@@ -8321,6 +8332,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Wie viel die Wirtschaft pro Einwohner gewachsen ist, ohne Preissteigerungen. Das zeigt, ob jeder Einzelne im Durchschnitt mehr erwirtschaftet. Das ist ein anderes Bild als das Gesamtwachstum: Wächst die Wirtschaft um 1 %, die Bevölkerung aber um 1,5 %, ist es pro Kopf ein Rückgang.",
    "gruppe": "Wirtschaft"
   },
@@ -8805,6 +8817,7 @@
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie teuer das Leben in einem Land im Vergleich zum EU-Durchschnitt ist. Der EU-Durchschnitt ist 100. Bei 120 sind die Preise für einen typischen Warenkorb um 20 % höher als im EU-Schnitt, bei 80 um 20 % niedriger. Der Wert zeigt das Preisniveau und nicht, wie schnell die Preise steigen. Das zeigt die Inflation.",
    "gruppe": "Preise und Kosten"
   },
@@ -9254,8 +9267,9 @@
      "eu": 6.3806
     }
    ],
-   "geaendert": "2026-12-11",
+   "geaendert": "2026-12-12",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie stark sich die Preise für gekaufte Wohnungen und Häuser (neu und gebraucht) seit dem Amtsantritt der Regierung verändert haben. Gezeigt wird die Veränderung, nicht der Preis pro Quadratmeter. 10 % heißt: Eine Immobilie kostet im Schnitt 10 % mehr als zu Beginn. Die Preise sind nicht um die Inflation bereinigt.",
    "gruppe": "Wohnen",
    "kontextHinweis": "Ein Tipp auf den Wert eines Landes zeigt zusätzlich, wie viel Prozent der Bevölkerung dort im Eigentum wohnen. So sieht man, wie viele Menschen steigende oder fallende Kaufpreise betreffen. Quelle: Eurostat."
@@ -9819,6 +9833,7 @@
    "realText": "Inflationsbereinigt: Das Einkommen ist nominal um 10 % gestiegen, die Verbraucherpreise sind im Einkommensjahr 2024 um 2.9 % gestiegen. Real ergibt das +6.9 %. Als besser gilt, wenn das Einkommen stärker steigt als die Preise.",
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Das mittlere Einkommen: Die eine Hälfte der Menschen im Land hat weniger, die andere mehr als diesen Betrag. Gemeint ist das Nettoeinkommen nach Steuern und Abgaben, einschließlich Pensionen und Sozialleistungen, je Person. Haushalte werden nach ihrer Größe gewichtet. Es ist kein reiner Lohn. Die Erhebung beschreibt das Einkommen des Vorjahres. Der Trend wird um die Inflation bereinigt: Das Einkommen muss stärker steigen als die Preise, damit er als besser gilt.",
    "gruppe": "Einkommen und Vermögen"
   },
@@ -10381,6 +10396,7 @@
    "realText": "Inflationsbereinigt: Das Einkommen ist nominal um 6.7 % gestiegen, die Verbraucherpreise sind im Einkommensjahr 2024 um 2.9 % gestiegen. Real ergibt das +3.7 %. Als besser gilt, wenn das Einkommen stärker steigt als die Preise.",
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Das durchschnittliche Nettoeinkommen je Person nach Steuern und Abgaben, einschließlich Pensionen und Sozialleistungen. Sehr hohe Einkommen ziehen den Durchschnitt nach oben, deshalb liegt er über dem mittleren Einkommen (Median). Der Trend wird um die Inflation bereinigt: Das Einkommen muss stärker steigen als die Preise, damit er als besser gilt.",
    "gruppe": "Einkommen und Vermögen"
   },
@@ -10943,6 +10959,7 @@
    "realText": "Inflationsbereinigt: Das Einkommen ist nominal um 8.8 % gestiegen, die Verbraucherpreise im EU-Durchschnitt sind im Einkommensjahr 2024 um 2.6 % gestiegen. Real ergibt das +6.1 %. Als besser gilt, wenn das Einkommen stärker steigt als die Preise.",
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Das mittlere Nettoeinkommen, umgerechnet in Kaufkraftstandards. Ein Euro ist nicht überall gleich viel wert: In einem teuren Land kauft man dafür weniger als in einem günstigen. Kaufkraftstandards rechnen das heraus und zeigen, was man sich mit dem Einkommen tatsächlich leisten kann, gemessen an einem EU-weiten Warenkorb. Der Trend wird um die EU-Inflation bereinigt.",
    "gruppe": "Einkommen und Vermögen"
   },
@@ -11608,8 +11625,9 @@
     "privat": 0,
     "anteil": 22
    },
-   "geaendert": "2026-12-11",
+   "geaendert": "2026-12-12",
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Wie stark die Wirtschaft ohne den Beitrag des Staates gewachsen wäre. Vom Wirtschaftswachstum wird abgezogen, was der Staat selbst durch seine Ausgaben für Verwaltung, Gesundheit und Bildung dazu beigetragen hat. Spart der Staat, steigt der Wert. Das ist eine eigene Berechnung auf Basis von Eurostat-Daten und keine amtliche Kennzahl.",
    "gruppe": "Wirtschaft"
   },
@@ -12693,6 +12711,7 @@
    ],
    "geaendert": "2026-12-09",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Was ein Liter Eurosuper 95 durchschnittlich an der Tankstelle kostet, inklusive Mineralölsteuer, CO2-Abgaben und Mehrwertsteuer, in Cent. Grundlage sind die wöchentlichen Preise des Ölbulletins der EU-Kommission, hier als Monatsdurchschnitt. Der Preis hängt vom Ölpreis und von den Steuern des jeweiligen Landes ab.",
    "gruppe": "Preise und Kosten",
    "kontextHinweis": "Ein Tipp auf den Wert eines Landes zeigt zusätzlich, wie viel Prozent aller Pkw dort mit Benzin fahren (ohne Hybridfahrzeuge). So sieht man, wie viele Autos der Preis betrifft. Quelle: Eurostat."
@@ -13777,6 +13796,7 @@
    ],
    "geaendert": "2026-12-09",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Was ein Liter Diesel durchschnittlich an der Tankstelle kostet, inklusive Mineralölsteuer, CO2-Abgaben und Mehrwertsteuer, in Cent. Grundlage sind die wöchentlichen Preise des Ölbulletins der EU-Kommission, hier als Monatsdurchschnitt. Der Preis hängt vom Ölpreis und von den Steuern des jeweiligen Landes ab.",
    "gruppe": "Preise und Kosten",
    "kontextHinweis": "Ein Tipp auf den Wert eines Landes zeigt zusätzlich, wie viel Prozent aller Pkw dort mit Diesel fahren (ohne Hybridfahrzeuge). So sieht man, wie viele Autos der Preis betrifft. Quelle: Eurostat."
@@ -14818,6 +14838,7 @@
    ],
    "geaendert": "2026-12-09",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Was ein Liter Heizöl im Schnitt kostet, in Cent, inklusive Steuern. Die Werte kommen aus dem Weekly Oil Bulletin der EU-Kommission und sind der Monatsdurchschnitt der gemeldeten Wochenpreise. Ein niedrigerer Preis ist besser.",
    "gruppe": "Preise und Kosten",
    "kontextHinweis": "Ein Tipp auf den Wert eines Landes zeigt zusätzlich, wie viel Prozent des Energieverbrauchs der Haushalte dort auf Erdöl und Erdölprodukte (überwiegend Heizöl) entfallen. So sieht man, wie viele Haushalte der Preis betrifft. Quelle: Eurostat."
@@ -15350,6 +15371,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Was eine Kilowattstunde Erdgas für einen Haushalt mit durchschnittlichem Verbrauch inklusive Steuern und Abgaben kostet, in Cent (Halbjahreswerte). Fernwärme ist nicht erfasst. Ein niedrigerer Preis ist besser.",
    "gruppe": "Preise und Kosten",
    "kontextHinweis": "Ein Tipp auf den Wert eines Landes zeigt zusätzlich, wie viel Prozent des Energieverbrauchs der Haushalte dort auf Erdgas entfallen. So sieht man, wie viele Haushalte der Preis betrifft. Quelle: Eurostat."
@@ -15842,6 +15864,7 @@
     "gesamtAufklaerung": null
    },
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Wie viele von 100 Menschen in einer Befragung (EU-SILC) angeben, dass es in ihrer Wohngegend Kriminalität, Gewalt oder Vandalismus gibt. Es ist ein Empfinden und sagt nichts darüber, wie viele Straftaten tatsächlich passieren. Es hängt zum Beispiel davon ab, ob jemand in der Stadt oder auf dem Land lebt.",
    "gruppe": "Sicherheit und Recht"
   },
@@ -15872,13 +15895,13 @@
    "rangText": "Rang 1 = niedrigster Index (geringster Anstieg der Insolvenzen seit 2015)",
    "periode": "2026-Q3",
    "vorherPeriode": "2026-Q2",
-   "anzahlLaender": 25,
+   "anzahlLaender": 26,
    "alter": 3,
    "warnung": null,
    "oesterreich": {
     "wert": 224.1,
-    "rang": 23,
-    "rangMid": 23,
+    "rang": 24,
+    "rangMid": 24,
     "wertVorher": 221.6,
     "rangVorher": 23,
     "schnitt": 224,
@@ -15906,8 +15929,8 @@
     "code": "EL",
     "name": "Griechenland",
     "value": 1053.8,
-    "rank": 25,
-    "rankMid": 25,
+    "rank": 26,
+    "rankMid": 26,
     "richtung": "sinkend",
     "urteil": "besser",
     "wertJetzt": 1053.8,
@@ -16013,8 +16036,8 @@
     },
     {
      "t": "2026-Q3",
-     "rang": 23,
-     "n": 25
+     "rang": 24,
+     "n": 26
     }
    ],
    "rangVergleich": [
@@ -16304,11 +16327,24 @@
      "rankStartMid": 22
     },
     {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 190.6,
+     "rank": 21,
+     "rankMid": 21,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 190.6,
+     "wertVorher": 187.1,
+     "rankStart": 16,
+     "rankStartMid": 16
+    },
+    {
      "code": "NL",
      "name": "Niederlande",
      "value": 200.5,
-     "rank": 21,
-     "rankMid": 21,
+     "rank": 22,
+     "rankMid": 22,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 200.5,
@@ -16320,8 +16356,8 @@
      "code": "FR",
      "name": "Frankreich",
      "value": 217.5,
-     "rank": 22,
-     "rankMid": 22,
+     "rank": 23,
+     "rankMid": 23,
      "richtung": "sinkend",
      "urteil": "besser",
      "wertJetzt": 217.5,
@@ -16333,8 +16369,8 @@
      "code": "AT",
      "name": "Österreich",
      "value": 224.1,
-     "rank": 23,
-     "rankMid": 23,
+     "rank": 24,
+     "rankMid": 24,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 224.1,
@@ -16346,8 +16382,8 @@
      "code": "HU",
      "name": "Ungarn",
      "value": 250.2,
-     "rank": 24,
-     "rankMid": 24,
+     "rank": 25,
+     "rankMid": 25,
      "richtung": "sinkend",
      "urteil": "besser",
      "wertJetzt": 250.2,
@@ -16359,8 +16395,8 @@
      "code": "EL",
      "name": "Griechenland",
      "value": 1053.8,
-     "rank": 25,
-     "rankMid": 25,
+     "rank": 26,
+     "rankMid": 26,
      "richtung": "sinkend",
      "urteil": "besser",
      "wertJetzt": 1053.8,
@@ -16474,6 +16510,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Wie stark sich die Zahl der Unternehmensinsolvenzen seit 2015 verändert hat (Index, 2015 = 100). Bei 200 gibt es doppelt so viele Insolvenzen wie 2015. Der Index zeigt nur die Entwicklung, keine absoluten Zahlen, denn die sind wegen unterschiedlicher Insolvenzrechte nicht vergleichbar. Als Startpunkt dient 2015, ein Jahr vor Corona-Hilfen und Zinswende. Jeder Startpunkt beeinflusst den Vergleich.",
    "gruppe": "Wirtschaft"
   },
@@ -17026,6 +17063,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele Jahre ein heute 15-Jähriger nach der Statistik im Lauf seines Lebens voraussichtlich am Arbeitsmarkt aktiv ist, also erwerbstätig oder arbeitssuchend. Das Ergebnis hängt vom Pensionsantritt, vom Berufseinstieg und von Unterbrechungen ab. Es ist nicht das gesetzliche Pensionsantrittsalter. Ob ein längeres Erwerbsleben besser ist, ist politisch umstritten: Es entlastet die Pensionskassen, bedeutet aber mehr Arbeitsjahre für den Einzelnen.",
    "gruppe": "Pensionen und Alter"
   },
@@ -17539,6 +17577,7 @@
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
    "zustaendig": "direkt",
+   "seit": null,
    "erklaerung": "Wie viel Prozent der Wirtschaftsleistung ein Land für Pensionen und ähnliche Alters- und Hinterbliebenenleistungen ausgibt. 15 % heißt: Von jedem erwirtschafteten Euro gehen 15 Cent in Pensionen. Der Wert hängt davon ab, wie alt die Bevölkerung ist und wie hoch die Pensionen sind.",
    "gruppe": "Pensionen und Alter"
   },
@@ -18089,8 +18128,9 @@
      "eu": 60
     }
    ],
-   "geaendert": "2026-12-11",
+   "geaendert": "2026-12-12",
    "zustaendig": "direkt",
+   "seit": null,
    "erklaerung": "Wie hoch die Pensionen der 65- bis 74-Jährigen im Vergleich zu den Einkommen der 50- bis 59-Jährigen sind (Ersatzquote). 60 % heißt: Die Pension beträgt im Schnitt 60 % des Einkommens, das man vor der Pension hatte, vor Steuern.",
    "gruppe": "Pensionen und Alter"
   },
@@ -18652,6 +18692,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele von 100 Menschen ab 65 weniger als 60 % des mittleren Einkommens im Land zur Verfügung haben und deshalb nach EU-Definition armutsgefährdet sind. Das ist ein Maß dafür, wie weit Pensionen am unteren Rand vom Rest des Landes entfernt sind, nicht für absolute Armut.",
    "gruppe": "Pensionen und Alter"
   },
@@ -19204,6 +19245,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele von 100 Erwerbstätigen zwischen 20 und 64 Jahren in Teilzeit arbeiten. Teilzeit heißt hier weniger als die übliche volle Wochenarbeitszeit. Eine hohe Quote kann freiwillig gewählt sein, etwa wegen Kinderbetreuung oder Work-Life-Balance, oder aus Mangel an Vollzeitstellen. Die Statistik unterscheidet das nicht, deshalb gibt es keine Wertung, nur den Vergleich.",
    "gruppe": "Arbeitsmarkt"
   },
@@ -19765,6 +19807,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele von 100 Menschen zwischen 55 und 64 Jahren erwerbstätig sind. Der Wert zeigt, wie viele Ältere bis zur Pension im Arbeitsleben bleiben. Er hängt unter anderem davon ab, ab wann man in Pension gehen kann, ob die Arbeit gesundheitlich bis ins höhere Alter machbar ist und ob Betriebe ältere Beschäftigte einstellen und halten.",
    "gruppe": "Pensionen und Alter"
   },
@@ -20317,6 +20360,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Das Alter, das die Bevölkerung in zwei gleich große Hälften teilt (Medianalter, zum 1. Jänner): Die eine Hälfte der Menschen ist jünger, die andere älter. Ein höherer Wert heißt: Die Bevölkerung ist im Schnitt älter.",
    "gruppe": "Pensionen und Alter"
   },
@@ -20811,6 +20855,7 @@
     "gesamtAufklaerung": null
    },
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Wie alt ein heute geborenes Kind im Durchschnitt wird, wenn die Sterberaten des Jahres sein Leben lang gelten würden. Frauen und Männer werden zusammen betrachtet. Frauen leben statistisch länger als Männer, das hebt den gemeinsamen Wert.",
    "gruppe": "Pensionen und Alter"
   },
@@ -21284,6 +21329,7 @@
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Wie viele Jahre ein neugeborenes Kind im Durchschnitt ohne gesundheitliche Einschränkungen im Alltag leben wird (Healthy Life Years). Beruht auf Umfrageantworten in einer EU-Befragung. Das sind meist deutlich weniger Jahre als die Lebenserwartung insgesamt.",
    "gruppe": "Pensionen und Alter"
   },
@@ -21845,6 +21891,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Wie viele Menschen ab 65 auf 100 Menschen zwischen 15 und 64 Jahren kommen. 30 heißt: Auf 100 Menschen im erwerbsfähigen Alter kommen 30 über 65. Je höher der Wert, desto mehr Ältere müssen von den Jüngeren mitgetragen werden, etwa über das Pensionssystem.",
    "gruppe": "Pensionen und Alter"
   },
@@ -22346,6 +22393,7 @@
     }
    },
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele vorsätzliche Tötungen (Mord, Totschlag) die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Bei kleinen Ländern können einzelne Fälle den Wert stark verändern.",
    "gruppe": "Sicherheit und Recht"
   },
@@ -22836,6 +22884,7 @@
     }
    },
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele Raubdelikte (Wegnahme von Sachen mit Gewalt oder Drohung) die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Gezählt werden angezeigte Fälle. Wie leicht jemand Anzeige erstattet, ist in den Ländern unterschiedlich.",
    "gruppe": "Sicherheit und Recht"
   },
@@ -23291,6 +23340,7 @@
     }
    },
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele Einbrüche in Privatwohnungen die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Gezählt werden angezeigte Fälle.",
    "gruppe": "Sicherheit und Recht"
   },
@@ -23710,9 +23760,10 @@
      "eu": 75.8617
     }
    ],
-   "geaendert": "2026-12-11",
+   "geaendert": "2026-12-12",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele aktive Unternehmen es im Land je 1.000 Einwohner gibt, einschließlich Einzelunternehmen und Selbständigen ohne Beschäftigte (ohne Landwirtschaft). Ein höherer Wert gilt hier als besser, weil er für viel unternehmerische Aktivität steht. Er kann aber auch bedeuten, dass viele Menschen selbständig arbeiten, weil es wenige Angestelltenstellen gibt.",
    "gruppe": "Wirtschaft"
   },
@@ -24513,6 +24564,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele von 100 Erwerbspersonen mit der Staatsbürgerschaft des Landes (20 bis 64 Jahre) arbeitslos sind. Gemessen wird nach internationaler Definition (Arbeitskräfteerhebung), nicht nach der Zahl der beim AMS Gemeldeten.",
    "gruppe": "Arbeitsmarkt",
    "mixHinweis": true
@@ -25050,6 +25102,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele von 100 Erwerbspersonen mit der Staatsbürgerschaft eines anderen EU-Landes (20 bis 64 Jahre), die im jeweiligen Land leben, arbeitslos sind. Gemessen wird nach internationaler Definition (Arbeitskräfteerhebung).",
    "gruppe": "Arbeitsmarkt",
    "mixHinweis": true
@@ -25741,6 +25794,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele von 100 Erwerbspersonen mit der Staatsbürgerschaft eines Landes außerhalb der EU (20 bis 64 Jahre), die im jeweiligen Land leben, arbeitslos sind. Gemessen wird nach internationaler Definition (Arbeitskräfteerhebung).",
    "gruppe": "Arbeitsmarkt",
    "mixHinweis": true
@@ -26323,6 +26377,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "direkt",
+   "seit": null,
    "erklaerung": "Wie viel der Staat (Bund, Länder, Gemeinden, Sozialversicherung) in einem Jahr in Bauten und Anlagen investiert, etwa Straßen, Schienen, Schulen, Spitäler und Netze, im Verhältnis zur Wirtschaftsleistung. 3 % heißt: Von je 100 Euro, die im Land erwirtschaftet werden, gehen 3 Euro in neue Anlagen des Staates. Nicht enthalten sind Instandhaltung und laufende Kosten.",
    "gruppe": "Infrastruktur"
   },
@@ -26841,6 +26896,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele von 100 Unternehmen (ab 10 Beschäftigten) einen Festnetz-Internetanschluss mit mindestens 1 Gigabit pro Sekunde gebucht haben. Das zeigt, wie weit sehr schnelle Netze bei Betrieben ankommen.",
    "gruppe": "Infrastruktur"
   },
@@ -27386,8 +27442,9 @@
      "eu": 786.97
     }
    ],
-   "geaendert": "2026-12-11",
+   "geaendert": "2026-12-12",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele Kilometer jeder Einwohner im Schnitt pro Jahr mit der Bahn fährt (alle Fahrgäste im Land, geteilt durch die Einwohnerzahl). Ein Fahrgast, der 100 km fährt, zählt 100 Kilometer.",
    "gruppe": "Infrastruktur"
   },
@@ -27871,6 +27928,7 @@
    "geaendert": "2026-12-01",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Welcher Anteil der Personenkilometer im Inland (Pkw, Bus, Bahn) auf Bahn und Bus entfällt. 20 % heißt: Von 100 gefahrenen Personenkilometern entfallen 20 auf Bahn oder Bus und 80 auf das Auto.",
    "gruppe": "Infrastruktur"
   },
@@ -28322,9 +28380,10 @@
      "eu": 17.2
     }
    ],
-   "geaendert": "2026-12-11",
+   "geaendert": "2026-12-12",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele Kilometer Autobahn es im Land je 100.000 Einwohner gibt. Die Zahl sagt nichts über Zustand und Auslastung.",
    "gruppe": "Infrastruktur"
   },
@@ -28883,8 +28942,9 @@
      "eu": 29565.4358
     }
    ],
-   "geaendert": "2026-12-11",
+   "geaendert": "2026-12-12",
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Wie viel die börsennotierten Unternehmen eines Landes an der Börse zusammen wert sind (Börsenwert aller ihrer Aktien), geteilt durch die Zahl der Einwohner. Gezählt werden Unternehmen mit Sitz im Land, einschließlich Banken und Versicherungen. Die Zahl sagt nicht, wie viel davon den Einwohnern gehört, denn viele Aktien halten Anleger aus dem Ausland.",
    "gruppe": "Wirtschaft"
   },
@@ -29443,8 +29503,9 @@
      "eu": 74733.7659
     }
    ],
-   "geaendert": "2026-12-11",
+   "geaendert": "2026-12-12",
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Wie viel Unternehmen wert sind, die nicht an der Börse gehandelt werden (zum Beispiel Familienunternehmen, GmbHs und Firmen im Staatsbesitz), geteilt durch die Zahl der Einwohner. Weil diese Firmen keinen Börsenkurs haben, schätzen die Statistikämter den Wert nach eigenen Verfahren. Der Vergleich zwischen den Ländern ist deshalb weniger genau als beim Börsenwert.",
    "gruppe": "Wirtschaft"
   },
@@ -30003,8 +30064,9 @@
      "eu": 104299.2016
     }
    ],
-   "geaendert": "2026-12-11",
+   "geaendert": "2026-12-12",
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Der Wert aller Kapitalgesellschaften eines Landes, börsennotiert und nicht börsennotiert zusammen, geteilt durch die Zahl der Einwohner. Der nicht börsennotierte Teil beruht auf Schätzungen der Statistikämter und ist weniger genau als der Börsenwert.",
    "gruppe": "Wirtschaft"
   },
@@ -30566,6 +30628,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele von 100 Menschen weniger als 60 % des mittleren Einkommens im eigenen Land zur Verfügung haben und deshalb als armutsgefährdet gelten (nach Sozialleistungen). Das misst vor allem Ungleichheit im Land, nicht den absoluten Lebensstandard: In einem reichen Land mit großen Einkommensunterschieden kann die Quote hoch sein.",
    "gruppe": "Gesellschaft"
   },
@@ -31156,6 +31219,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele von 100 Menschen von Armut oder sozialer Ausgrenzung bedroht sind. Dazu zählt, wer armutsgefährdet ist, wer sich grundlegende Dinge nicht leisten kann (zum Beispiel eine Woche Urlaub oder unerwartete Ausgaben) oder wer in einem Haushalt mit sehr wenig Erwerbsarbeit lebt. Die Zahl ist weiter gefasst als die Armutsgefährdung allein.",
    "gruppe": "Gesellschaft"
   },
@@ -31717,6 +31781,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele von 100 Menschen in Haushalten leben, die mehr als 40 % ihres verfügbaren Einkommens für Wohnen ausgeben (Miete oder Kredit, Betriebskosten, Heizung und Strom). Der Wert zeigt, wie stark das Wohnen das Haushaltsbudget belastet.",
    "gruppe": "Wohnen"
   },
@@ -32269,6 +32334,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele von 100 Menschen in der eigenen Wohnung oder im eigenen Haus leben (Eigentum, auch mit laufendem Kredit). Der Rest wohnt zur Miete oder mietfrei. Gemessen wird der Anteil der Personen, nicht der Haushalte.",
    "gruppe": "Wohnen"
   },
@@ -32821,6 +32887,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "direkt",
+   "seit": null,
    "erklaerung": "Wie viel der Staat über Vermögenssteuern im weiteren Sinn einnimmt: Grundsteuern, Steuern auf Vermögen und Kapitalsteuern wie die Erbschafts- und Schenkungssteuer, gemessen an der Wirtschaftsleistung (BIP). Rang 1 hat die höchsten Steuern auf Vermögen. Ob das gut oder schlecht ist, hängt von der politischen Sicht ab.",
    "gruppe": "Staatsfinanzen"
   },
@@ -33911,6 +33978,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie stark die tatsächlich gezahlten Mieten im Vergleich zum gleichen Monat des Vorjahres gestiegen sind (harmonisierter Verbraucherpreisindex, Position tatsächliche Mieten). Das ist die Preisentwicklung bestehender Mietverhältnisse, nicht die Höhe der Miete.",
    "gruppe": "Wohnen",
    "kontextHinweis": "Ein Tipp auf den Wert eines Landes zeigt zusätzlich, wie viel Prozent der Bevölkerung dort zur Miete wohnen. So sieht man, wie viele Menschen die Mieten betreffen. Quelle: Eurostat."
@@ -34895,6 +34963,7 @@
    ],
    "geaendert": "2026-12-02",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele von 100 jungen Menschen unter 25, die arbeiten könnten und wollen, keine Arbeit haben, obwohl sie aktiv suchen. Schüler und Studierende, die nicht arbeiten wollen, zählen nicht mit. Die Quote schwankt stärker als die allgemeine Arbeitslosenquote, weil die Gruppe kleiner ist.",
    "gruppe": "Arbeitsmarkt"
   },
@@ -35456,6 +35525,7 @@
    ],
    "geaendert": "2026-12-02",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele von 100 jungen Menschen zwischen 18 und 24 Jahren höchstens die Pflichtschule abgeschlossen haben und nicht mehr in Aus- oder Weiterbildung sind. Ein niedriger Wert ist besser.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -36017,6 +36087,7 @@
    ],
    "geaendert": "2026-12-02",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele von 100 Menschen zwischen 25 und 64 Jahren mindestens einen Abschluss der Sekundarstufe II haben, etwa Lehre, Matura, Fachschule oder höher. Gezählt wird also alles über der Pflichtschule, nicht nur die Matura.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -36569,6 +36640,7 @@
    ],
    "geaendert": "2026-12-02",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele von 100 Menschen zwischen 25 und 34 Jahren einen Hochschulabschluss haben. Ohne Wertung, weil ein höherer Akademikeranteil nicht automatisch besser ist, etwa wenn Berufsbildung wie die Lehre viele Fachkräfte ausbildet.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -37130,6 +37202,7 @@
    ],
    "geaendert": "2026-12-02",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele von 100 Menschen ab 16 Jahren in den letzten zwölf Monaten auf nötige ärztliche Untersuchungen verzichtet haben, weil sie zu teuer waren, zu weit entfernt lagen oder die Wartezeit zu lang war. Befragung (EU-SILC).",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -37691,6 +37764,7 @@
    ],
    "geaendert": "2026-12-09",
    "zustaendig": "teils",
+   "seit": "2026-12-09",
    "erklaerung": "Wie viele von 100 Menschen ab 16 Jahren in den letzten zwölf Monaten auf nötige ärztliche Untersuchungen verzichtet haben, weil die Wartezeit zu lang war. Ein niedriger Wert ist besser. Die Zahl ist ein Teil von „Verzicht auf Arztbesuch“, im Durchschnittsranking zählen beide zusammen als eine Kennzahl. Befragung (EU-SILC).",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -38252,6 +38326,7 @@
    ],
    "geaendert": "2026-12-09",
    "zustaendig": "teils",
+   "seit": "2026-12-09",
    "erklaerung": "Wie viele von 100 Erwerbspersonen seit mindestens zwölf Monaten arbeitslos sind. Eine hohe Langzeitarbeitslosigkeit ist für die Betroffenen besonders belastend, weil der Wiedereinstieg mit der Dauer schwerer wird.",
    "gruppe": "Arbeitsmarkt"
   },
@@ -38724,6 +38799,7 @@
    "geaendert": "2026-12-09",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "zustaendig": "teils",
+   "seit": "2026-12-09",
    "erklaerung": "Wie viele praktizierende Ärztinnen und Ärzte es je 100.000 Einwohner gibt. Die Zahl sagt etwas über das Angebot, nicht über die Qualität der Versorgung oder die Wartezeiten.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -39174,6 +39250,7 @@
    "geaendert": "2026-12-09",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "zustaendig": "teils",
+   "seit": "2026-12-09",
    "erklaerung": "Wie viele praktizierende Pflegefachkräfte es je 100.000 Einwohner gibt. Die Länder zählen unterschiedlich, zum Beispiel nur Spitalspersonal oder auch Pflege außerhalb des Spitals, deshalb ist der Vergleich nur grob.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -39657,6 +39734,7 @@
    "geaendert": "2026-12-09",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "zustaendig": "teils",
+   "seit": "2026-12-09",
    "erklaerung": "Wie viele Menschen je 100.000 Einwohner im Jahr bei Unfällen im Straßenverkehr ums Leben kommen (Tod innerhalb von 30 Tagen). Weniger ist besser. Die Zahl hängt auch von Verkehrsmenge und Straßennetz ab.",
    "gruppe": "Infrastruktur"
   },
@@ -40206,6 +40284,7 @@
    ],
    "geaendert": "2026-12-09",
    "zustaendig": "kaum",
+   "seit": "2026-12-09",
    "erklaerung": "Der Saldo aus Waren, Dienstleistungen und Einkommen mit dem Ausland in Prozent der Wirtschaftsleistung. Plus heißt Überschuss, minus Defizit. Ohne Wertung, weil beides je nach Lage des Landes sinnvoll sein kann.",
    "gruppe": "Wirtschaft"
   },
@@ -40754,6 +40833,7 @@
    ],
    "geaendert": "2026-12-09",
    "zustaendig": "teils",
+   "seit": "2026-12-09",
    "erklaerung": "Wie viel Prozent der Wirtschaftsleistung die Unternehmen in Maschinen, Gebäude und Ausrüstung investieren. Mehr Investitionen können künftiges Wachstum stärken, die Quote hängt aber stark von der Branchenstruktur ab.",
    "gruppe": "Wirtschaft"
   },
@@ -41252,6 +41332,7 @@
    ],
    "geaendert": "2026-12-09",
    "zustaendig": "direkt",
+   "seit": "2026-12-09",
    "erklaerung": "Wie viele von 100 Menschen zwischen 16 und 74 Jahren in den letzten zwölf Monaten Behörden im Internet genutzt haben, etwa für Informationen, Formulare oder Anträge. Befragung, sagt nichts über die Qualität der Angebote.",
    "gruppe": "Infrastruktur"
   },
@@ -41735,6 +41816,7 @@
    "geaendert": "2026-12-09",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "zustaendig": "teils",
+   "seit": "2026-12-09",
    "erklaerung": "Wie viel Geld je Einwohner für Gesundheit ausgegeben wird, öffentlich und privat, bereinigt um Preisunterschiede. Ohne Wertung, weil hohe Ausgaben sowohl gute Versorgung als auch hohe Kosten bedeuten können.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -42296,6 +42378,7 @@
    ],
    "geaendert": "2026-12-09",
    "zustaendig": "kaum",
+   "seit": "2026-12-09",
    "erklaerung": "Wie viele von 100 15-Jährigen beim PISA-Test der OECD im Lesen unter der Mindestkompetenz (Stufe 2) bleiben. Weniger ist besser. Stichprobe alle drei Jahre, kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -42857,6 +42940,7 @@
    ],
    "geaendert": "2026-12-09",
    "zustaendig": "kaum",
+   "seit": "2026-12-09",
    "erklaerung": "Wie viele von 100 15-Jährigen beim PISA-Test der OECD in Mathematik unter der Mindestkompetenz (Stufe 2) bleiben. Weniger ist besser. Stichprobe alle drei Jahre, kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -43418,6 +43502,7 @@
    ],
    "geaendert": "2026-12-09",
    "zustaendig": "kaum",
+   "seit": "2026-12-09",
    "erklaerung": "Wie viele von 100 15-Jährigen beim PISA-Test der OECD in Naturwissenschaft unter der Mindestkompetenz (Stufe 2) bleiben. Weniger ist besser. Stichprobe alle drei Jahre, kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -43979,6 +44064,7 @@
    ],
    "geaendert": "2026-12-09",
    "zustaendig": "kaum",
+   "seit": "2026-12-09",
    "erklaerung": "Wie sauber ein Land laut Transparency International wahrgenommen wird, auf einer Skala von 0 (sehr korrupt) bis 100 (sehr sauber). Der Index beruht auf Einschätzungen von Fachleuten und Führungskräften, nicht auf gezählten Fällen.",
    "gruppe": "Sicherheit und Recht"
   },
@@ -44557,8 +44643,9 @@
      "eu": 377.958
     }
    ],
-   "geaendert": "2026-12-11",
+   "geaendert": "2026-12-12",
    "zustaendig": "teils",
+   "seit": "2026-12-10",
    "erklaerung": "Wie viel Wohnfläche in neuen Wohngebäuden im Jahr je 1.000 Einwohner genehmigt wurde. Genehmigt ist nicht gebaut. Ohne Wertung, weil der Bedarf von Land zu Land verschieden ist.",
    "gruppe": "Wohnen"
   },
@@ -45111,6 +45198,7 @@
    ],
    "geaendert": "2026-12-10",
    "zustaendig": "teils",
+   "seit": "2026-12-10",
    "erklaerung": "Wie viel Prozent der Wirtschaftsleistung in Neubau, Umbau und größere Sanierungen von Wohnungen investiert werden. Ohne Wertung, weil der Bedarf von Land zu Land verschieden ist.",
    "gruppe": "Wohnen"
   },
@@ -45594,6 +45682,7 @@
    "geaendert": "2026-12-09",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "zustaendig": "teils",
+   "seit": "2026-12-09",
    "erklaerung": "Wie viele Betten die Krankenhäuser je 100.000 Einwohner haben. Viele Betten können gute Versorgung heißen, aber auch hohe Kosten und viele Spitalsaufenthalte, deshalb steht die Kennzahl ohne Wertung.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -46155,6 +46244,7 @@
    ],
    "geaendert": "2026-12-09",
    "zustaendig": "teils",
+   "seit": "2026-12-09",
    "erklaerung": "Wie viele von 100 Menschen in einer überbelegten Wohnung leben, also in einer Wohnung mit zu wenigen Räumen für die Haushaltsmitglieder. Die Zahl zeigt, wie knapp Wohnraum für den Einzelnen ist.",
    "gruppe": "Wohnen"
   },
@@ -46716,6 +46806,7 @@
    ],
    "geaendert": "2026-12-09",
    "zustaendig": "teils",
+   "seit": "2026-12-09",
    "erklaerung": "Wie viele von 100 Menschen zwischen 25 und 64 Jahren in den letzten vier Wochen an einer Aus- oder Weiterbildung teilgenommen haben. Dazu zählen auch kurze Kurse und Weiterbildung im Betrieb.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -46744,57 +46835,52 @@
    "takt": "monat",
    "einheit": "% Rendite zehnjähriger Staatsanleihen",
    "rangText": "Rang 1 = niedrigste Zinsen",
-   "periode": "2026-10",
-   "vorherPeriode": "2026-07",
+   "periode": "2026-11",
+   "vorherPeriode": "2026-08",
    "anzahlLaender": 27,
-   "alter": 2,
+   "alter": 1,
    "warnung": null,
    "oesterreich": {
-    "wert": 3.6898,
-    "rang": 7,
-    "rangMid": 7,
-    "wertVorher": 3.3239,
+    "wert": 3.5525,
+    "rang": 6,
+    "rangMid": 6.5,
+    "wertVorher": 3.4125,
     "rangVorher": 7,
-    "schnitt": 3.6,
-    "schnittVorher": 3.28,
-    "veraenderung": 0.32,
+    "schnitt": 3.64,
+    "schnittVorher": 3.31,
+    "veraenderung": 0.33,
     "richtung": "steigend",
     "urteil": "schlechter"
    },
-   "eu": 4.3314,
+   "eu": 4.2009,
    "euMittelwert": false,
    "beste": {
     "code": "SE",
     "name": "Schweden",
-    "value": 3.17,
+    "value": 3.03,
     "rank": 1,
     "rankMid": 1,
     "richtung": "steigend",
     "urteil": "schlechter",
-    "wertJetzt": 3.127,
-    "wertVorher": 2.81,
+    "wertJetzt": 3.13,
+    "wertVorher": 2.903,
     "rankStart": 2,
     "rankStartMid": 2
    },
    "schlechteste": {
     "code": "RO",
     "name": "Rumänien",
-    "value": 6.77,
+    "value": 6.42,
     "rank": 27,
     "rankMid": 27,
     "richtung": "steigend",
     "urteil": "schlechter",
-    "wertJetzt": 6.637,
-    "wertVorher": 6.08,
+    "wertJetzt": 6.633,
+    "wertVorher": 6.167,
     "rankStart": 26,
     "rankStartMid": 26
    },
    "rangVerlauf": [
-    {
-     "t": "2021-11",
-     "rang": 4,
-     "n": 27
-    },
     {
      "t": "2021-12",
      "rang": 6,
@@ -47089,6 +47175,11 @@
      "t": "2026-10",
      "rang": 7,
      "n": 27
+    },
+    {
+     "t": "2026-11",
+     "rang": 6,
+     "n": 27
     }
    ],
    "rangVergleich": [
@@ -47108,11 +47199,11 @@
     "rangMid": 11,
     "n": 27,
     "schnitt": 2.97,
-    "veraenderung": 0.62,
+    "veraenderung": 0.67,
     "richtung": "steigend",
     "urteil": "schlechter",
-    "euVeraenderung": 0.76,
-    "euUrteil": "besser"
+    "euVeraenderung": 0.63,
+    "euUrteil": "unverändert"
    },
    "rueckblick": null,
    "zaehltNicht": false,
@@ -47120,169 +47211,169 @@
     {
      "code": "SE",
      "name": "Schweden",
-     "value": 3.17,
+     "value": 3.03,
      "rank": 1,
      "rankMid": 1,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 3.127,
-     "wertVorher": 2.81,
+     "wertJetzt": 3.13,
+     "wertVorher": 2.903,
      "rankStart": 2,
      "rankStartMid": 2
     },
     {
      "code": "DK",
      "name": "Dänemark",
-     "value": 3.228,
+     "value": 3.093,
      "rank": 2,
      "rankMid": 2,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 3.175,
-     "wertVorher": 2.872,
+     "wertJetzt": 3.203,
+     "wertVorher": 2.915,
      "rankStart": 1,
      "rankStartMid": 1
     },
     {
      "code": "DE",
      "name": "Deutschland",
-     "value": 3.416,
+     "value": 3.293,
      "rank": 3,
      "rankMid": 3,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 3.358,
-     "wertVorher": 3.026,
+     "wertJetzt": 3.394,
+     "wertVorher": 3.073,
      "rankStart": 3,
      "rankStartMid": 3
     },
     {
      "code": "NL",
      "name": "Niederlande",
-     "value": 3.535,
+     "value": 3.392,
      "rank": 4,
      "rankMid": 4,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 3.461,
-     "wertVorher": 3.146,
+     "wertJetzt": 3.497,
+     "wertVorher": 3.186,
      "rankStart": 5,
      "rankStartMid": 5
     },
     {
      "code": "IE",
      "name": "Irland",
-     "value": 3.5525,
+     "value": 3.4293,
      "rank": 5,
      "rankMid": 5,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 3.498,
-     "wertVorher": 3.209,
+     "wertJetzt": 3.524,
+     "wertVorher": 3.244,
      "rankStart": 7,
      "rankStartMid": 7.5
-    },
-    {
-     "code": "HR",
-     "name": "Kroatien",
-     "value": 3.59,
-     "rank": 6,
-     "rankMid": 6,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 3.587,
-     "wertVorher": 3.573,
-     "rankStart": 7,
-     "rankStartMid": 7.5
-    },
-    {
-     "code": "AT",
-     "name": "Österreich",
-     "value": 3.6898,
-     "rank": 7,
-     "rankMid": 7,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 3.596,
-     "wertVorher": 3.276,
-     "rankStart": 11,
-     "rankStartMid": 11
     },
     {
      "code": "LU",
      "name": "Luxemburg",
-     "value": 3.695,
-     "rank": 8,
-     "rankMid": 8,
+     "value": 3.545,
+     "rank": 6,
+     "rankMid": 6.5,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 3.598,
-     "wertVorher": 3.253,
+     "wertJetzt": 3.646,
+     "wertVorher": 3.298,
      "rankStart": 6,
      "rankStartMid": 6
     },
     {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 3.5525,
+     "rank": 6,
+     "rankMid": 6.5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 3.643,
+     "wertVorher": 3.315,
+     "rankStart": 11,
+     "rankStartMid": 11
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 3.6,
+     "rank": 8,
+     "rankMid": 8,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 3.593,
+     "wertVorher": 3.577,
+     "rankStart": 7,
+     "rankStartMid": 7.5
+    },
+    {
      "code": "FI",
      "name": "Finnland",
-     "value": 3.821,
+     "value": 3.696,
      "rank": 9,
      "rankMid": 9,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 3.714,
-     "wertVorher": 3.378,
+     "wertJetzt": 3.772,
+     "wertVorher": 3.419,
      "rankStart": 10,
      "rankStartMid": 10
     },
     {
      "code": "PT",
      "name": "Portugal",
-     "value": 3.917,
+     "value": 3.739,
      "rank": 10,
      "rankMid": 10,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 3.767,
-     "wertVorher": 3.396,
+     "wertJetzt": 3.834,
+     "wertVorher": 3.436,
      "rankStart": 13,
      "rankStartMid": 13
     },
     {
-     "code": "SI",
-     "name": "Slowenien",
-     "value": 3.99,
+     "code": "CY",
+     "name": "Zypern",
+     "value": 3.83,
      "rank": 11,
      "rankMid": 11,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 3.797,
-     "wertVorher": 3.4,
-     "rankStart": 12,
-     "rankStartMid": 12
-    },
-    {
-     "code": "CY",
-     "name": "Zypern",
-     "value": 4.04,
-     "rank": 12,
-     "rankMid": 12,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 3.86,
-     "wertVorher": 3.457,
+     "wertJetzt": 3.93,
+     "wertVorher": 3.513,
      "rankStart": 9,
      "rankStartMid": 9
     },
     {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 3.88,
+     "rank": 12,
+     "rankMid": 12,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 3.91,
+     "wertVorher": 3.423,
+     "rankStart": 12,
+     "rankStartMid": 12
+    },
+    {
      "code": "ES",
      "name": "Spanien",
-     "value": 4.066,
+     "value": 3.888,
      "rank": 13,
      "rankMid": 13,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 3.879,
-     "wertVorher": 3.478,
+     "wertJetzt": 3.963,
+     "wertVorher": 3.527,
      "rankStart": 16,
      "rankStartMid": 16
     },
@@ -47302,180 +47393,175 @@
     {
      "code": "EE",
      "name": "Estland",
-     "value": 4.27,
+     "value": 4.14,
      "rank": 15,
-     "rankMid": 15,
+     "rankMid": 16,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 4.063,
-     "wertVorher": 3.587,
+     "wertJetzt": 4.167,
+     "wertVorher": 3.727,
      "rankStart": 18,
      "rankStartMid": 18.5
     },
     {
      "code": "LV",
      "name": "Lettland",
-     "value": 4.28,
-     "rank": 16,
+     "value": 4.14,
+     "rank": 15,
      "rankMid": 16,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 4.083,
-     "wertVorher": 3.737,
+     "wertJetzt": 4.19,
+     "wertVorher": 3.75,
      "rankStart": 15,
      "rankStartMid": 15
     },
     {
      "code": "SK",
      "name": "Slowakei",
-     "value": 4.31,
-     "rank": 17,
-     "rankMid": 17,
+     "value": 4.1362,
+     "rank": 15,
+     "rankMid": 16,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 4.108,
-     "wertVorher": 3.622,
+     "wertJetzt": 4.203,
+     "wertVorher": 3.734,
      "rankStart": 18,
      "rankStartMid": 18.5
     },
     {
-     "code": "BE",
-     "name": "Belgien",
-     "value": 4.38,
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 4.19,
      "rank": 18,
      "rankMid": 18,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 4.087,
-     "wertVorher": 3.583,
-     "rankStart": 14,
-     "rankStartMid": 14
-    },
-    {
-     "code": "MT",
-     "name": "Malta",
-     "value": 4.39,
-     "rank": 19,
-     "rankMid": 19,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 4.16,
-     "wertVorher": 3.923,
-     "rankStart": 20,
-     "rankStartMid": 20
-    },
-    {
-     "code": "EL",
-     "name": "Griechenland",
-     "value": 4.41,
-     "rank": 20,
-     "rankMid": 20,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 4.167,
-     "wertVorher": 3.727,
+     "wertJetzt": 4.273,
+     "wertVorher": 3.767,
      "rankStart": 21,
      "rankStartMid": 21
     },
     {
+     "code": "MT",
+     "name": "Malta",
+     "value": 4.29,
+     "rank": 19,
+     "rankMid": 19,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 4.29,
+     "wertVorher": 3.917,
+     "rankStart": 20,
+     "rankStartMid": 20
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 4.34,
+     "rank": 20,
+     "rankMid": 20,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 4.28,
+     "wertVorher": 3.637,
+     "rankStart": 14,
+     "rankStartMid": 14
+    },
+    {
      "code": "LT",
      "name": "Litauen",
-     "value": 4.57,
+     "value": 4.36,
      "rank": 21,
      "rankMid": 21,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 3.983,
-     "wertVorher": 3.453,
+     "wertJetzt": 4.207,
+     "wertVorher": 3.723,
      "rankStart": 4,
      "rankStartMid": 4
     },
     {
      "code": "IT",
      "name": "Italien",
-     "value": 4.68,
+     "value": 4.497,
      "rank": 22,
      "rankMid": 22,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 4.343,
-     "wertVorher": 3.818,
+     "wertJetzt": 4.513,
+     "wertVorher": 3.867,
      "rankStart": 22,
      "rankStartMid": 22
     },
     {
      "code": "FR",
      "name": "Frankreich",
-     "value": 4.89,
+     "value": 4.81,
      "rank": 23,
      "rankMid": 23,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 4.443,
-     "wertVorher": 3.757,
+     "wertJetzt": 4.713,
+     "wertVorher": 3.843,
      "rankStart": 17,
      "rankStartMid": 17
     },
     {
      "code": "CZ",
      "name": "Tschechien",
-     "value": 5.37,
+     "value": 5.24,
      "rank": 24,
      "rankMid": 24,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 5.173,
-     "wertVorher": 4.793,
+     "wertJetzt": 5.283,
+     "wertVorher": 4.8,
      "rankStart": 24,
      "rankStartMid": 24
     },
     {
      "code": "HU",
      "name": "Ungarn",
-     "value": 5.57,
+     "value": 5.44,
      "rank": 25,
      "rankMid": 25,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 5.571,
-     "wertVorher": 5.403,
+     "wertJetzt": 5.565,
+     "wertVorher": 5.339,
      "rankStart": 27,
      "rankStartMid": 27
     },
     {
      "code": "PL",
      "name": "Polen",
-     "value": 6.32,
+     "value": 6.18,
      "rank": 26,
      "rankMid": 26,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 6.12,
-     "wertVorher": 5.583,
+     "wertJetzt": 6.243,
+     "wertVorher": 5.607,
      "rankStart": 25,
      "rankStartMid": 25
     },
     {
      "code": "RO",
      "name": "Rumänien",
-     "value": 6.77,
+     "value": 6.42,
      "rank": 27,
      "rankMid": 27,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 6.637,
-     "wertVorher": 6.08,
+     "wertJetzt": 6.633,
+     "wertVorher": 6.167,
      "rankStart": 26,
      "rankStartMid": 26
     }
    ],
    "schweiz": null,
    "verlauf": [
-    {
-     "t": "2021-11",
-     "at": -0.01,
-     "eu": 0.64
-    },
     {
      "t": "2021-12",
      "at": -0.05,
@@ -47770,10 +47856,16 @@
      "t": "2026-10",
      "at": 3.6898,
      "eu": 4.3314
+    },
+    {
+     "t": "2026-11",
+     "at": 3.5525,
+     "eu": 4.2009
     }
    ],
-   "geaendert": "2026-12-09",
+   "geaendert": "2026-12-12",
    "zustaendig": "kaum",
+   "seit": "2026-12-09",
    "erklaerung": "Welche Zinsen ein Staat am Markt für zehnjährige Anleihen zahlen muss. Höhere Zinsen heißen, dass Geldgeber mehr Risiko sehen, und sie verteuern neue Schulden.",
    "gruppe": "Staatsfinanzen"
   },
@@ -48326,6 +48418,7 @@
    ],
    "geaendert": "2026-12-09",
    "zustaendig": "teils",
+   "seit": "2026-12-09",
    "erklaerung": "Um wie viel Prozent die Beschäftigungsquote der Männer (20 bis 64 Jahre) über der der Frauen liegt. Hinter der Lücke stehen viele Gründe, zum Beispiel Kinderbetreuung, Teilzeit und persönliche Entscheidungen, deshalb steht sie ohne Wertung.",
    "gruppe": "Gesellschaft"
   },
@@ -48354,53 +48447,52 @@
    "takt": "jahr",
    "einheit": "Kilogramm Öläquivalent je 1.000 Euro BIP (kaufkraftbereinigt)",
    "rangText": "Rang 1 = geringster Energieeinsatz je Euro",
-   "periode": "2024",
-   "vorherPeriode": "2023",
+   "periode": "2025",
+   "vorherPeriode": "2024",
    "anzahlLaender": 27,
-   "alter": 24,
+   "alter": 12,
    "warnung": null,
    "oesterreich": {
-    "wert": 72.86,
+    "wert": 71.42,
     "rang": 9,
-    "rangMid": 9,
-    "wertVorher": 75.61,
-    "rangVorher": 9,
-    "schnitt": 73,
-    "schnittVorher": 76,
-    "veraenderung": -3,
-    "richtung": "sinkend",
-    "urteil": "besser"
+    "rangMid": 9.5,
+    "wertVorher": 71.81,
+    "rangVorher": 8,
+    "schnitt": 71,
+    "schnittVorher": 72,
+    "veraenderung": 0,
+    "richtung": "stabil",
+    "urteil": "unverändert"
    },
-   "eu": 73.96,
+   "eu": 71.36,
    "euMittelwert": false,
    "beste": {
     "code": "IE",
     "name": "Irland",
-    "value": 30.93,
+    "value": 28.06,
     "rank": 1,
     "rankMid": 1,
     "richtung": "sinkend",
     "urteil": "besser",
-    "wertJetzt": 30.93,
-    "wertVorher": 32.8
+    "wertJetzt": 28.06,
+    "wertVorher": 30.77,
+    "rankStart": 1,
+    "rankStartMid": 1
    },
    "schlechteste": {
     "code": "FI",
     "name": "Finnland",
-    "value": 142.3,
+    "value": 136.45,
     "rank": 27,
     "rankMid": 27,
     "richtung": "sinkend",
     "urteil": "besser",
-    "wertJetzt": 142.3,
-    "wertVorher": 150.99
+    "wertJetzt": 136.45,
+    "wertVorher": 141.9,
+    "rankStart": 27,
+    "rankStartMid": 27
    },
    "rangVerlauf": [
-    {
-     "t": "2015",
-     "rang": 6,
-     "n": 27
-    },
     {
      "t": "2016",
      "rang": 7,
@@ -48413,7 +48505,7 @@
     },
     {
      "t": "2018",
-     "rang": 6,
+     "rang": 7,
      "n": 27
     },
     {
@@ -48438,374 +48530,454 @@
     },
     {
      "t": "2023",
-     "rang": 9,
+     "rang": 8,
      "n": 27
     },
     {
      "t": "2024",
+     "rang": 8,
+     "n": 27
+    },
+    {
+     "t": "2025",
      "rang": 9,
      "n": 27
     }
    ],
-   "rangVergleich": [],
-   "seitStart": null,
+   "rangVergleich": [
+    {
+     "label": "bei Regierungsantritt",
+     "t": "2024",
+     "rang": 8,
+     "rangMid": 8.5,
+     "n": 27,
+     "regierung": true
+    }
+   ],
+   "seitStart": {
+    "t": "2024",
+    "wert": 71.81,
+    "rang": 8,
+    "rangMid": 8.5,
+    "n": 27,
+    "schnitt": 72,
+    "veraenderung": 0,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "euVeraenderung": -3,
+    "euUrteil": "schlechter"
+   },
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
     {
      "code": "IE",
      "name": "Irland",
-     "value": 30.93,
+     "value": 28.06,
      "rank": 1,
      "rankMid": 1,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 30.93,
-     "wertVorher": 32.8
+     "wertJetzt": 28.06,
+     "wertVorher": 30.77,
+     "rankStart": 1,
+     "rankStartMid": 1
     },
     {
      "code": "RO",
      "name": "Rumänien",
-     "value": 52.28,
+     "value": 49.14,
      "rank": 2,
      "rankMid": 2,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 52.28,
-     "wertVorher": 56.25
-    },
-    {
-     "code": "LU",
-     "name": "Luxemburg",
-     "value": 55.2,
-     "rank": 3,
-     "rankMid": 3,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 55.2,
-     "wertVorher": 57.57
+     "wertJetzt": 49.14,
+     "wertVorher": 52.59,
+     "rankStart": 2,
+     "rankStartMid": 2
     },
     {
      "code": "DK",
      "name": "Dänemark",
-     "value": 57.19,
-     "rank": 4,
-     "rankMid": 4,
+     "value": 51.51,
+     "rank": 3,
+     "rankMid": 3.5,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 57.19,
-     "wertVorher": 58.43
+     "wertJetzt": 51.51,
+     "wertVorher": 56.5,
+     "rankStart": 4,
+     "rankStartMid": 4
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 52.2,
+     "rank": 3,
+     "rankMid": 3.5,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 52.2,
+     "wertVorher": 54.89,
+     "rankStart": 3,
+     "rankStartMid": 3
     },
     {
      "code": "IT",
      "name": "Italien",
-     "value": 61.79,
+     "value": 60.21,
      "rank": 5,
      "rankMid": 5,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 61.79,
-     "wertVorher": 64.49
+     "wertJetzt": 60.21,
+     "wertVorher": 61.51,
+     "rankStart": 5,
+     "rankStartMid": 5
     },
     {
      "code": "PT",
      "name": "Portugal",
-     "value": 63.59,
+     "value": 61.33,
      "rank": 6,
      "rankMid": 6,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 63.59,
-     "wertVorher": 68.92
+     "wertJetzt": 61.33,
+     "wertVorher": 63.27,
+     "rankStart": 6,
+     "rankStartMid": 6
     },
     {
      "code": "DE",
      "name": "Deutschland",
-     "value": 65.2,
+     "value": 62.92,
      "rank": 7,
      "rankMid": 7,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 65.2,
-     "wertVorher": 68.26
+     "wertJetzt": 62.92,
+     "wertVorher": 64.87,
+     "rankStart": 7,
+     "rankStartMid": 7
     },
     {
      "code": "ES",
      "name": "Spanien",
-     "value": 72.08,
+     "value": 69.08,
      "rank": 8,
      "rankMid": 8,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 72.08,
-     "wertVorher": 74.37
+     "wertJetzt": 69.08,
+     "wertVorher": 72.08,
+     "rankStart": 8,
+     "rankStartMid": 8.5
     },
     {
      "code": "AT",
      "name": "Österreich",
-     "value": 72.86,
+     "value": 71.42,
      "rank": 9,
-     "rankMid": 9,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 72.86,
-     "wertVorher": 75.61
-    },
-    {
-     "code": "HR",
-     "name": "Kroatien",
-     "value": 75.14,
-     "rank": 10,
-     "rankMid": 10,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 75.14,
-     "wertVorher": 77
-    },
-    {
-     "code": "LT",
-     "name": "Litauen",
-     "value": 76.01,
-     "rank": 11,
-     "rankMid": 11.5,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 76.01,
-     "wertVorher": 77.41
+     "rankMid": 9.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 71.42,
+     "wertVorher": 71.81,
+     "rankStart": 8,
+     "rankStartMid": 8.5
     },
     {
      "code": "CY",
      "name": "Zypern",
-     "value": 76.17,
+     "value": 70.99,
+     "rank": 9,
+     "rankMid": 9.5,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 70.99,
+     "wertVorher": 72.96,
+     "rankStart": 10,
+     "rankStartMid": 10
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 71.96,
      "rank": 11,
      "rankMid": 11.5,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 76.17,
-     "wertVorher": 79.42
+     "wertJetzt": 71.96,
+     "wertVorher": 73.97,
+     "rankStart": 11,
+     "rankStartMid": 11
     },
     {
-     "code": "NL",
-     "name": "Niederlande",
-     "value": 80.4,
-     "rank": 13,
-     "rankMid": 13,
+     "code": "LT",
+     "name": "Litauen",
+     "value": 72.21,
+     "rank": 11,
+     "rankMid": 11.5,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 80.4,
-     "wertVorher": 84.54
-    },
-    {
-     "code": "FR",
-     "name": "Frankreich",
-     "value": 81.45,
-     "rank": 14,
-     "rankMid": 14,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 81.45,
-     "wertVorher": 86.71
+     "wertJetzt": 72.21,
+     "wertVorher": 75.08,
+     "rankStart": 12,
+     "rankStartMid": 12
     },
     {
      "code": "SI",
      "name": "Slowenien",
-     "value": 82.2,
-     "rank": 15,
-     "rankMid": 15,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 82.2,
-     "wertVorher": 81.76
+     "value": 74.77,
+     "rank": 13,
+     "rankMid": 13,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 74.77,
+     "wertVorher": 81.88,
+     "rankStart": 14,
+     "rankStartMid": 14
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 76.78,
+     "rank": 14,
+     "rankMid": 14,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 76.78,
+     "wertVorher": 80.97,
+     "rankStart": 13,
+     "rankStartMid": 13
     },
     {
      "code": "PL",
      "name": "Polen",
-     "value": 83.59,
-     "rank": 16,
-     "rankMid": 16.5,
+     "value": 78.85,
+     "rank": 15,
+     "rankMid": 15,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 83.59,
-     "wertVorher": 88.71
-    },
-    {
-     "code": "HU",
-     "name": "Ungarn",
-     "value": 83.82,
-     "rank": 16,
-     "rankMid": 16.5,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 83.82,
-     "wertVorher": 87.36
+     "wertJetzt": 78.85,
+     "wertVorher": 83.23,
+     "rankStart": 15,
+     "rankStartMid": 15
     },
     {
      "code": "EL",
      "name": "Griechenland",
-     "value": 84.69,
-     "rank": 18,
-     "rankMid": 18,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 84.69,
-     "wertVorher": 83.04
+     "value": 81.38,
+     "rank": 16,
+     "rankMid": 16,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 81.38,
+     "wertVorher": 84.22,
+     "rankStart": 16,
+     "rankStartMid": 17
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": 81.64,
+     "rank": 17,
+     "rankMid": 17.5,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 81.64,
+     "wertVorher": 85.03,
+     "rankStart": 19,
+     "rankStartMid": 19
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": 82.35,
+     "rank": 17,
+     "rankMid": 17.5,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 82.35,
+     "wertVorher": 83.75,
+     "rankStart": 16,
+     "rankStartMid": 17
     },
     {
      "code": "LV",
      "name": "Lettland",
-     "value": 85.64,
+     "value": 83.03,
      "rank": 19,
      "rankMid": 19,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 85.64,
-     "wertVorher": 87.84
+     "wertJetzt": 83.03,
+     "wertVorher": 84.22,
+     "rankStart": 16,
+     "rankStartMid": 17
     },
     {
      "code": "CZ",
      "name": "Tschechien",
-     "value": 96.22,
+     "value": 89.58,
      "rank": 20,
      "rankMid": 20,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 96.22,
-     "wertVorher": 101.04
+     "wertJetzt": 89.58,
+     "wertVorher": 95.83,
+     "rankStart": 21,
+     "rankStartMid": 21
     },
     {
      "code": "SK",
      "name": "Slowakei",
-     "value": 96.67,
+     "value": 93.33,
      "rank": 21,
      "rankMid": 21,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 96.67,
-     "wertVorher": 105.74
+     "wertJetzt": 93.33,
+     "wertVorher": 95.33,
+     "rankStart": 20,
+     "rankStartMid": 20
     },
     {
      "code": "SE",
      "name": "Schweden",
-     "value": 100.01,
+     "value": 94.48,
      "rank": 22,
      "rankMid": 22,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 100.01,
-     "wertVorher": 104.21
+     "wertJetzt": 94.48,
+     "wertVorher": 101.27,
+     "rankStart": 22,
+     "rankStartMid": 22
     },
     {
      "code": "BG",
      "name": "Bulgarien",
-     "value": 102.23,
+     "value": 95.61,
      "rank": 23,
      "rankMid": 23,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 102.23,
-     "wertVorher": 111.24
+     "wertJetzt": 95.61,
+     "wertVorher": 101.71,
+     "rankStart": 23,
+     "rankStartMid": 23
     },
     {
      "code": "BE",
      "name": "Belgien",
-     "value": 102.83,
+     "value": 98.82,
      "rank": 24,
-     "rankMid": 24,
+     "rankMid": 24.5,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 102.83,
-     "wertVorher": 104.52
+     "wertJetzt": 98.82,
+     "wertVorher": 102.91,
+     "rankStart": 24,
+     "rankStartMid": 24
     },
     {
      "code": "EE",
      "name": "Estland",
-     "value": 103.93,
-     "rank": 25,
-     "rankMid": 25,
+     "value": 99.32,
+     "rank": 24,
+     "rankMid": 24.5,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 103.93,
-     "wertVorher": 107.38
+     "wertJetzt": 99.32,
+     "wertVorher": 103.83,
+     "rankStart": 25,
+     "rankStartMid": 25
     },
     {
      "code": "MT",
      "name": "Malta",
-     "value": 122.66,
+     "value": 115.08,
      "rank": 26,
      "rankMid": 26,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 122.66,
-     "wertVorher": 137.8
+     "wertJetzt": 115.08,
+     "wertVorher": 122.83,
+     "rankStart": 26,
+     "rankStartMid": 26
     },
     {
      "code": "FI",
      "name": "Finnland",
-     "value": 142.3,
+     "value": 136.45,
      "rank": 27,
      "rankMid": 27,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 142.3,
-     "wertVorher": 150.99
+     "wertJetzt": 136.45,
+     "wertVorher": 141.9,
+     "rankStart": 27,
+     "rankStartMid": 27
     }
    ],
    "schweiz": null,
    "verlauf": [
     {
-     "t": "2015",
-     "at": 109.58,
-     "eu": 120.94
-    },
-    {
      "t": "2016",
-     "at": 107.58,
-     "eu": 118.9
+     "at": 107.67,
+     "eu": 118.8
     },
     {
      "t": "2017",
-     "at": 106.98,
-     "eu": 116.53
+     "at": 107.06,
+     "eu": 116.41
     },
     {
      "t": "2018",
-     "at": 100.22,
-     "eu": 111.97
+     "at": 100.28,
+     "eu": 111.83
     },
     {
      "t": "2019",
-     "at": 99.79,
-     "eu": 106.34
+     "at": 99.84,
+     "eu": 106.19
     },
     {
      "t": "2020",
      "at": 96.9,
-     "eu": 101.57
+     "eu": 101.37
     },
     {
      "t": "2021",
      "at": 94.99,
-     "eu": 98.88
+     "eu": 98.69
     },
     {
      "t": "2022",
      "at": 81.14,
-     "eu": 86.36
+     "eu": 86.26
     },
     {
      "t": "2023",
-     "at": 75.61,
-     "eu": 77.57
+     "at": 74.89,
+     "eu": 77.47
     },
     {
      "t": "2024",
-     "at": 72.86,
-     "eu": 73.96
+     "at": 71.81,
+     "eu": 74.29
+    },
+    {
+     "t": "2025",
+     "at": 71.42,
+     "eu": 71.36
     }
    ],
-   "geaendert": "2026-12-09",
-   "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
+   "geaendert": "2026-12-12",
    "zustaendig": "teils",
+   "seit": "2026-12-09",
    "erklaerung": "Wie viel Energie eine Volkswirtschaft für einen Euro Wirtschaftsleistung braucht (kaufkraftbereinigt). Weniger ist effizienter. Länder mit viel Schwerindustrie haben es dabei strukturell schwerer.",
    "gruppe": "Energie und Klima"
   },
@@ -49367,6 +49539,7 @@
    ],
    "geaendert": "2026-12-09",
    "zustaendig": "teils",
+   "seit": "2026-12-09",
    "erklaerung": "Wie viele von 100 Kindern unter 3 Jahren mindestens 25 Stunden pro Woche in formaler Betreuung sind, etwa in Krippe, Kindergruppe oder bei Tageseltern. Ein höherer Wert ist besser, weil Eltern leichter arbeiten können und Kinder früh gefördert werden. Befragung (EU-SILC).",
    "gruppe": "Gesellschaft"
   },
@@ -49919,6 +50092,7 @@
    ],
    "geaendert": "2026-12-09",
    "zustaendig": "teils",
+   "seit": "2026-12-09",
    "erklaerung": "Wie viele von 100 Menschen zur Miete wohnen, aber nur einen reduzierten Preis zahlen oder mietfrei wohnen. Dazu zählen unter anderem Gemeinde- und geförderte Wohnungen, aber auch mietfreies Wohnen bei Verwandten. Ohne Wertung, weil es nur eine Näherung für „geförderte Wohnungen“ ist.",
    "gruppe": "Wohnen"
   },
@@ -50402,6 +50576,7 @@
    "geaendert": "2026-12-02",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2023).",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele Menschen je 100.000 Einwohner an Ursachen sterben, die sich durch Vorsorge, Impfungen, Gesundheitspolitik und gesündere Lebensweise vermeiden lassen. Altersstandardisiert, damit Länder mit unterschiedlicher Altersstruktur vergleichbar sind.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -50834,6 +51009,7 @@
    ],
    "geaendert": "2026-12-02",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele von 100 Menschen zwischen 16 und 74 Jahren mindestens grundlegende digitale Fähigkeiten haben, etwa Informationen finden, kommunizieren, Inhalte erstellen und sicher im Netz unterwegs sein. Erhebung alle zwei Jahre.",
    "gruppe": "Bildung und Gesundheit"
   },
@@ -51386,6 +51562,7 @@
    ],
    "geaendert": "2026-12-02",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viel mehr die reichsten 20 % der Bevölkerung im Vergleich zu den ärmsten 20 % verdienen (verfügbares Einkommen nach Steuern und Sozialleistungen). Ein Wert von 4 heißt: viermal so viel. Ohne Wertung.",
    "gruppe": "Gesellschaft"
   },
@@ -51858,6 +52035,7 @@
    "geaendert": "2026-12-02",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Welcher Anteil des Siedlungsabfalls (Haushalts- und ähnlicher Abfall) recycelt oder kompostiert wird statt verbrannt oder deponiert. Die Länder messen nicht ganz einheitlich.",
    "gruppe": "Energie und Klima"
   },
@@ -52341,6 +52519,7 @@
    "geaendert": "2026-12-02",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2023).",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele Menschen je 100.000 Einwohner vorzeitig an den Folgen von Feinstaub (PM2,5) in der Luft sterben. Berechnet aus Messdaten der Europäischen Umweltagentur, ein Maß für die Luftqualität.",
    "gruppe": "Energie und Klima"
   },
@@ -52899,6 +53078,7 @@
    ],
    "geaendert": "2026-12-02",
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Wie viel Wirtschaftsleistung in einer Arbeitsstunde entsteht, bereinigt um Preisunterschiede (EU-27 = 100). Zeigt, wie effizient Arbeit eingesetzt wird, sagt aber nichts über die Arbeitsbedingungen.",
    "gruppe": "Wirtschaft"
   },
@@ -53451,6 +53631,7 @@
    ],
    "geaendert": "2026-12-02",
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Wie viel Euro an Waren und Dienstleistungen ein Land je 100 Euro Wirtschaftsleistung ins Ausland verkauft. Ohne Wertung, weil kleine Länder fast immer höhere Anteile haben und ein hoher Wert auch Abhängigkeit vom Ausland bedeuten kann.",
    "gruppe": "Wirtschaft"
   },
@@ -54012,6 +54193,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele von 100 jungen Menschen zwischen 15 und 29 weder in einem Job noch in Schule, Lehre oder Studium sind (NEET steht für „not in employment, education or training“). Das zeigt, wie viele junge Menschen am Übergang in den Beruf nicht ankommen.",
    "gruppe": "Arbeitsmarkt"
   },
@@ -54602,6 +54784,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viel Geld in Forschung und Entwicklung fließt, in Prozent der gesamten Wirtschaftsleistung. Gezählt werden Ausgaben von Unternehmen, Hochschulen und Staat zusammen. Der EU-Zielwert liegt bei 3 % des BIP.",
    "gruppe": "Wirtschaft"
   },
@@ -55115,6 +55298,7 @@
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
    "zustaendig": "direkt",
+   "seit": null,
    "erklaerung": "Wie viel der Staat für Bildung ausgibt (Schulen, Hochschulen, Kindergärten, Verwaltung), in Prozent der Wirtschaftsleistung. Bund, Länder und Gemeinden sind zusammengezählt. Die Zahl sagt nichts über die Qualität.",
    "gruppe": "Staatsfinanzen"
   },
@@ -55628,6 +55812,7 @@
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
    "zustaendig": "direkt",
+   "seit": null,
    "erklaerung": "Wie viel der Staat für Gesundheit ausgibt (Spitäler, Ärzte, Medikamente, Prävention), in Prozent der Wirtschaftsleistung. Ausgaben der Sozialversicherung zählen dazu, private Zahlungen der Patienten nicht.",
    "gruppe": "Staatsfinanzen"
   },
@@ -56141,6 +56326,7 @@
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
    "zustaendig": "direkt",
+   "seit": null,
    "erklaerung": "Wie viel der Staat für Verteidigung ausgibt (Militär, Rüstung, militärische Hilfe), in Prozent der Wirtschaftsleistung. Das ist nach der internationalen Staatsausgaben-Gliederung (COFOG) berechnet und kann von NATO-Angaben abweichen.",
    "gruppe": "Staatsfinanzen"
   },
@@ -56654,6 +56840,7 @@
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
    "zustaendig": "direkt",
+   "seit": null,
    "erklaerung": "Wie viel der Staat für soziale Sicherung ausgibt (Pensionen, Arbeitslosengeld, Familienleistungen, Pflege), in Prozent der Wirtschaftsleistung. Das ist meist der größte Ausgabenblock des Staates.",
    "gruppe": "Staatsfinanzen"
   },
@@ -57138,6 +57325,7 @@
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Um wie viel Prozent der durchschnittliche Brutto-Stundenverdienst von Frauen unter dem der Männer liegt (unbereinigt, Unternehmen ab 10 Beschäftigten). Weil Stundenverdienste verglichen werden, wirken unterschiedliche Arbeitszeiten nicht direkt auf den Wert. Nicht herausgerechnet sind aber Unterschiede bei Branche, Beruf, Position und Berufserfahrung. Auch die Teilzeit hängt damit zusammen, denn Teilzeit ist häufiger in Branchen und Positionen mit niedrigerem Stundenlohn. Der Wert sagt daher nicht, ob für gleiche Arbeit unterschiedlich bezahlt wird.",
    "gruppe": "Gesellschaft"
   },
@@ -57153,7 +57341,7 @@
    "umfrage": null,
    "umstritten": false,
    "trendNeutral": true,
-   "schwelle": 0.79,
+   "schwelle": 0.8,
    "schwelleArt": "relativ",
    "datensatz": "nrg_ind_ren",
    "datensaetze": [
@@ -57172,28 +57360,28 @@
    "alter": 12,
    "warnung": null,
    "oesterreich": {
-    "wert": 44.2,
+    "wert": 43.998,
     "rang": 5,
     "rangMid": 5,
     "wertVorher": 42.951,
     "rangVorher": 5,
-    "schnitt": 44.2,
+    "schnitt": 44,
     "schnittVorher": 43,
-    "veraenderung": 1.2,
+    "veraenderung": 1,
     "richtung": "steigend",
     "urteil": "höher"
    },
-   "eu": 26.2,
+   "eu": 26.697,
    "euMittelwert": false,
    "beste": {
     "code": "SE",
     "name": "Schweden",
-    "value": 65.4,
+    "value": 67.369,
     "rank": 1,
     "rankMid": 1,
     "richtung": "steigend",
     "urteil": "höher",
-    "wertJetzt": 65.4,
+    "wertJetzt": 67.369,
     "wertVorher": 62.846,
     "rankStart": 1,
     "rankStartMid": 1
@@ -57201,12 +57389,12 @@
    "schlechteste": {
     "code": "BE",
     "name": "Belgien",
-    "value": 14.9,
+    "value": 14.852,
     "rank": 27,
     "rankMid": 27,
     "richtung": "stabil",
     "urteil": "unverändert",
-    "wertJetzt": 14.9,
+    "wertJetzt": 14.852,
     "wertVorher": 14.336,
     "rankStart": 27,
     "rankStartMid": 27
@@ -57271,10 +57459,10 @@
     "rangMid": 5,
     "n": 27,
     "schnitt": 43,
-    "veraenderung": 1.2,
+    "veraenderung": 1,
     "richtung": "steigend",
     "urteil": "höher",
-    "euVeraenderung": 1,
+    "euVeraenderung": 1.5,
     "euUrteil": null
    },
    "rueckblick": null,
@@ -57283,12 +57471,12 @@
     {
      "code": "SE",
      "name": "Schweden",
-     "value": 65.4,
+     "value": 67.369,
      "rank": 1,
      "rankMid": 1,
      "richtung": "steigend",
      "urteil": "höher",
-     "wertJetzt": 65.4,
+     "wertJetzt": 67.369,
      "wertVorher": 62.846,
      "rankStart": 1,
      "rankStartMid": 1
@@ -57296,51 +57484,51 @@
     {
      "code": "FI",
      "name": "Finnland",
-     "value": 53,
+     "value": 54.151,
      "rank": 2,
      "rankMid": 2,
      "richtung": "steigend",
      "urteil": "höher",
-     "wertJetzt": 53,
+     "wertJetzt": 54.151,
      "wertVorher": 52.124,
      "rankStart": 2,
      "rankStartMid": 2
     },
     {
-     "code": "DK",
-     "name": "Dänemark",
-     "value": 48.2,
+     "code": "LV",
+     "name": "Lettland",
+     "value": 48.243,
      "rank": 3,
      "rankMid": 3,
      "richtung": "steigend",
      "urteil": "höher",
-     "wertJetzt": 48.2,
-     "wertVorher": 46.461,
-     "rankStart": 3,
-     "rankStartMid": 3
-    },
-    {
-     "code": "LV",
-     "name": "Lettland",
-     "value": 46.3,
-     "rank": 4,
-     "rankMid": 4,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 46.3,
+     "wertJetzt": 48.243,
      "wertVorher": 45.535,
      "rankStart": 4,
      "rankStartMid": 4
     },
     {
+     "code": "DK",
+     "name": "Dänemark",
+     "value": 47.461,
+     "rank": 4,
+     "rankMid": 4,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 47.461,
+     "wertVorher": 46.461,
+     "rankStart": 3,
+     "rankStartMid": 3
+    },
+    {
      "code": "AT",
      "name": "Österreich",
-     "value": 44.2,
+     "value": 43.998,
      "rank": 5,
      "rankMid": 5,
      "richtung": "steigend",
      "urteil": "höher",
-     "wertJetzt": 44.2,
+     "wertJetzt": 43.998,
      "wertVorher": 42.951,
      "rankStart": 5,
      "rankStartMid": 5
@@ -57348,12 +57536,12 @@
     {
      "code": "EE",
      "name": "Estland",
-     "value": 42.3,
+     "value": 40.578,
      "rank": 6,
      "rankMid": 6,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 42.3,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 40.578,
      "wertVorher": 42.232,
      "rankStart": 6,
      "rankStartMid": 6
@@ -57361,12 +57549,12 @@
     {
      "code": "LT",
      "name": "Litauen",
-     "value": 38.5,
+     "value": 40.279,
      "rank": 7,
      "rankMid": 7,
      "richtung": "steigend",
      "urteil": "höher",
-     "wertJetzt": 38.5,
+     "wertJetzt": 40.279,
      "wertVorher": 35.408,
      "rankStart": 8,
      "rankStartMid": 8
@@ -57374,12 +57562,12 @@
     {
      "code": "PT",
      "name": "Portugal",
-     "value": 36.7,
+     "value": 36.78,
      "rank": 8,
      "rankMid": 8,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 36.7,
+     "wertJetzt": 36.78,
      "wertVorher": 36.319,
      "rankStart": 7,
      "rankStartMid": 7
@@ -57387,38 +57575,25 @@
     {
      "code": "HR",
      "name": "Kroatien",
-     "value": 28.5,
+     "value": 27.902,
      "rank": 9,
      "rankMid": 9,
      "richtung": "steigend",
      "urteil": "höher",
-     "wertJetzt": 28.5,
+     "wertJetzt": 27.902,
      "wertVorher": 26.477,
      "rankStart": 9,
      "rankStartMid": 9
     },
     {
-     "code": "EL",
-     "name": "Griechenland",
-     "value": 26.9,
+     "code": "ES",
+     "name": "Spanien",
+     "value": 27.042,
      "rank": 10,
      "rankMid": 10,
      "richtung": "steigend",
      "urteil": "höher",
-     "wertJetzt": 26.9,
-     "wertVorher": 25.364,
-     "rankStart": 10,
-     "rankStartMid": 11
-    },
-    {
-     "code": "ES",
-     "name": "Spanien",
-     "value": 26,
-     "rank": 11,
-     "rankMid": 11,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 26,
+     "wertJetzt": 27.042,
      "wertVorher": 25.417,
      "rankStart": 10,
      "rankStartMid": 11
@@ -57426,12 +57601,12 @@
     {
      "code": "RO",
      "name": "Rumänien",
-     "value": 25.6,
-     "rank": 12,
-     "rankMid": 12,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 25.6,
+     "value": 26.566,
+     "rank": 11,
+     "rankMid": 11,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 26.566,
      "wertVorher": 25.378,
      "rankStart": 10,
      "rankStartMid": 11
@@ -57439,12 +57614,12 @@
     {
      "code": "SI",
      "name": "Slowenien",
-     "value": 25.4,
-     "rank": 13,
-     "rankMid": 13,
+     "value": 25.5,
+     "rank": 12,
+     "rankMid": 12,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 25.4,
+     "wertJetzt": 25.5,
      "wertVorher": 25.001,
      "rankStart": 13,
      "rankStartMid": 13
@@ -57452,12 +57627,12 @@
     {
      "code": "DE",
      "name": "Deutschland",
-     "value": 23.9,
-     "rank": 14,
-     "rankMid": 14.5,
+     "value": 24.357,
+     "rank": 13,
+     "rankMid": 13,
      "richtung": "steigend",
      "urteil": "höher",
-     "wertJetzt": 23.9,
+     "wertJetzt": 24.357,
      "wertVorher": 22.474,
      "rankStart": 16,
      "rankStartMid": 16
@@ -57465,25 +57640,38 @@
     {
      "code": "FR",
      "name": "Frankreich",
-     "value": 23.9,
+     "value": 23.926,
      "rank": 14,
-     "rankMid": 14.5,
+     "rankMid": 14,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 23.9,
+     "wertJetzt": 23.926,
      "wertVorher": 23.229,
      "rankStart": 14,
      "rankStartMid": 14.5
     },
     {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 23.671,
+     "rank": 15,
+     "rankMid": 15,
+     "richtung": "sinkend",
+     "urteil": "niedriger",
+     "wertJetzt": 23.671,
+     "wertVorher": 25.364,
+     "rankStart": 10,
+     "rankStartMid": 11
+    },
+    {
      "code": "BG",
      "name": "Bulgarien",
-     "value": 22.7,
+     "value": 23.258,
      "rank": 16,
-     "rankMid": 16.5,
+     "rankMid": 16,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 22.7,
+     "wertJetzt": 23.258,
      "wertVorher": 23.21,
      "rankStart": 14,
      "rankStartMid": 14.5
@@ -57491,12 +57679,12 @@
     {
      "code": "NL",
      "name": "Niederlande",
-     "value": 22.7,
-     "rank": 16,
-     "rankMid": 16.5,
+     "value": 22.865,
+     "rank": 17,
+     "rankMid": 17,
      "richtung": "steigend",
      "urteil": "höher",
-     "wertJetzt": 22.7,
+     "wertJetzt": 22.865,
      "wertVorher": 20.18,
      "rankStart": 18,
      "rankStartMid": 18
@@ -57504,12 +57692,12 @@
     {
      "code": "CY",
      "name": "Zypern",
-     "value": 21.5,
+     "value": 21.998,
      "rank": 18,
      "rankMid": 18,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 21.5,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 21.998,
      "wertVorher": 20.844,
      "rankStart": 17,
      "rankStartMid": 17
@@ -57517,12 +57705,12 @@
     {
      "code": "IT",
      "name": "Italien",
-     "value": 20.5,
+     "value": 21.058,
      "rank": 19,
      "rankMid": 19,
      "richtung": "steigend",
      "urteil": "höher",
-     "wertJetzt": 20.5,
+     "wertJetzt": 21.058,
      "wertVorher": 19.385,
      "rankStart": 19,
      "rankStartMid": 19
@@ -57530,12 +57718,12 @@
     {
      "code": "LU",
      "name": "Luxemburg",
-     "value": 20.2,
+     "value": 20.588,
      "rank": 20,
      "rankMid": 20,
      "richtung": "steigend",
      "urteil": "höher",
-     "wertJetzt": 20.2,
+     "wertJetzt": 20.588,
      "wertVorher": 14.742,
      "rankStart": 26,
      "rankStartMid": 26
@@ -57543,51 +57731,51 @@
     {
      "code": "HU",
      "name": "Ungarn",
-     "value": 19.6,
+     "value": 19.186,
      "rank": 21,
      "rankMid": 21,
      "richtung": "steigend",
      "urteil": "höher",
-     "wertJetzt": 19.6,
+     "wertJetzt": 19.186,
      "wertVorher": 18.264,
      "rankStart": 21,
      "rankStartMid": 21
     },
     {
-     "code": "CZ",
-     "name": "Tschechien",
-     "value": 19.1,
-     "rank": 22,
-     "rankMid": 22,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 19.1,
-     "wertVorher": 19.211,
-     "rankStart": 20,
-     "rankStartMid": 20
-    },
-    {
      "code": "MT",
      "name": "Malta",
-     "value": 18.8,
-     "rank": 23,
-     "rankMid": 23,
+     "value": 18.828,
+     "rank": 22,
+     "rankMid": 22.5,
      "richtung": "steigend",
      "urteil": "höher",
-     "wertJetzt": 18.8,
+     "wertJetzt": 18.828,
      "wertVorher": 17.21,
      "rankStart": 24,
      "rankStartMid": 24
     },
     {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 18.758,
+     "rank": 22,
+     "rankMid": 22.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 18.758,
+     "wertVorher": 19.211,
+     "rankStart": 20,
+     "rankStartMid": 20
+    },
+    {
      "code": "PL",
      "name": "Polen",
-     "value": 18.7,
+     "value": 18.677,
      "rank": 24,
      "rankMid": 24,
      "richtung": "steigend",
      "urteil": "höher",
-     "wertJetzt": 18.7,
+     "wertJetzt": 18.677,
      "wertVorher": 17.77,
      "rankStart": 23,
      "rankStartMid": 23
@@ -57595,12 +57783,12 @@
     {
      "code": "IE",
      "name": "Irland",
-     "value": 17.2,
+     "value": 17.259,
      "rank": 25,
      "rankMid": 25,
      "richtung": "steigend",
      "urteil": "höher",
-     "wertJetzt": 17.2,
+     "wertJetzt": 17.259,
      "wertVorher": 16.064,
      "rankStart": 25,
      "rankStartMid": 25
@@ -57608,12 +57796,12 @@
     {
      "code": "SK",
      "name": "Slowakei",
-     "value": 16.3,
+     "value": 16.934,
      "rank": 26,
      "rankMid": 26,
      "richtung": "sinkend",
      "urteil": "niedriger",
-     "wertJetzt": 16.3,
+     "wertJetzt": 16.934,
      "wertVorher": 18.092,
      "rankStart": 22,
      "rankStartMid": 22
@@ -57621,12 +57809,12 @@
     {
      "code": "BE",
      "name": "Belgien",
-     "value": 14.9,
+     "value": 14.852,
      "rank": 27,
      "rankMid": 27,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 14.9,
+     "wertJetzt": 14.852,
      "wertVorher": 14.336,
      "rankStart": 27,
      "rankStartMid": 27
@@ -57681,12 +57869,13 @@
     },
     {
      "t": "2025",
-     "at": 44.2,
-     "eu": 26.2
+     "at": 43.998,
+     "eu": 26.697
     }
    ],
-   "geaendert": "2026-12-01",
+   "geaendert": "2026-12-12",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie groß der Anteil von Strom, Wärme und Treibstoff aus erneuerbaren Quellen (Wasser, Wind, Sonne, Biomasse) am gesamten Energieverbrauch ist. Wasserkraft macht in Österreich einen großen Teil aus. Ohne Wertung: Ob ein höherer Anteil besser ist, hängt davon ab, wie man Klimaschutz, Kosten und Versorgungssicherheit gewichtet. Dazu gibt es eigene Kennzahlen: Treibhausgasemissionen, Strompreise und Energieabhängigkeit.",
    "gruppe": "Energie und Klima"
   },
@@ -58278,6 +58467,7 @@
    ],
    "geaendert": "2026-12-09",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele Treibhausgase (vor allem CO2, Methan und Lachgas, umgerechnet in CO2-Äquivalent) im Land im Jahr pro Einwohner ausgestoßen werden, in Tonnen. Ein niedrigerer Wert ist besser. Gezählt wird, was im Land entsteht, nicht was in importierten Waren steckt.",
    "gruppe": "Energie und Klima"
   },
@@ -58306,53 +58496,52 @@
    "takt": "jahr",
    "einheit": "% des Energiebedarfs, die aus dem Ausland importiert werden",
    "rangText": "Rang 1 = niedrigste Importabhängigkeit",
-   "periode": "2024",
-   "vorherPeriode": "2023",
+   "periode": "2025",
+   "vorherPeriode": "2024",
    "anzahlLaender": 27,
-   "alter": 24,
+   "alter": 12,
    "warnung": null,
    "oesterreich": {
-    "wert": 53.325,
-    "rang": 13,
-    "rangMid": 13,
-    "wertVorher": 60.317,
-    "rangVorher": 14,
-    "schnitt": 53.3,
-    "schnittVorher": 60.3,
-    "veraenderung": -7,
-    "richtung": "sinkend",
-    "urteil": "besser"
+    "wert": 54.728,
+    "rang": 14,
+    "rangMid": 14,
+    "wertVorher": 53.19,
+    "rangVorher": 13,
+    "schnitt": 54.7,
+    "schnittVorher": 53.2,
+    "veraenderung": 1.5,
+    "richtung": "stabil",
+    "urteil": "unverändert"
    },
-   "eu": 57.286,
+   "eu": 56.711,
    "euMittelwert": false,
    "beste": {
     "code": "EE",
     "name": "Estland",
-    "value": 4.622,
+    "value": 2.858,
     "rank": 1,
     "rankMid": 1,
-    "richtung": "stabil",
-    "urteil": "unverändert",
-    "wertJetzt": 4.622,
-    "wertVorher": 3.471
+    "richtung": "sinkend",
+    "urteil": "besser",
+    "wertJetzt": 2.858,
+    "wertVorher": 4.622,
+    "rankStart": 1,
+    "rankStartMid": 1
    },
    "schlechteste": {
     "code": "MT",
     "name": "Malta",
-    "value": 98.388,
+    "value": 99.945,
     "rank": 27,
     "rankMid": 27,
     "richtung": "stabil",
     "urteil": "unverändert",
-    "wertJetzt": 98.388,
-    "wertVorher": 97.553
+    "wertJetzt": 99.945,
+    "wertVorher": 98.388,
+    "rankStart": 27,
+    "rankStartMid": 27
    },
    "rangVerlauf": [
-    {
-     "t": "2015",
-     "rang": 16,
-     "n": 27
-    },
     {
      "t": "2016",
      "rang": 16,
@@ -58397,368 +58586,447 @@
      "t": "2024",
      "rang": 13,
      "n": 27
+    },
+    {
+     "t": "2025",
+     "rang": 14,
+     "n": 27
     }
    ],
-   "rangVergleich": [],
-   "seitStart": null,
+   "rangVergleich": [
+    {
+     "label": "bei Regierungsantritt",
+     "t": "2024",
+     "rang": 13,
+     "rangMid": 13,
+     "n": 27,
+     "regierung": true
+    }
+   ],
+   "seitStart": {
+    "t": "2024",
+    "wert": 53.19,
+    "rang": 13,
+    "rangMid": 13,
+    "n": 27,
+    "schnitt": 53.2,
+    "veraenderung": 1.5,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "euVeraenderung": -0.1,
+    "euUrteil": "unverändert"
+   },
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
     {
      "code": "EE",
      "name": "Estland",
-     "value": 4.622,
+     "value": 2.858,
      "rank": 1,
      "rankMid": 1,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 4.622,
-     "wertVorher": 3.471
-    },
-    {
-     "code": "SE",
-     "name": "Schweden",
-     "value": 26.504,
-     "rank": 2,
-     "rankMid": 2,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 26.504,
-     "wertVorher": 26.388
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 2.858,
+     "wertVorher": 4.622,
+     "rankStart": 1,
+     "rankStartMid": 1
     },
     {
      "code": "LV",
      "name": "Lettland",
-     "value": 29.26,
-     "rank": 3,
-     "rankMid": 3,
+     "value": 21.132,
+     "rank": 2,
+     "rankMid": 2,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 29.26,
-     "wertVorher": 32.716
+     "wertJetzt": 21.132,
+     "wertVorher": 29.31,
+     "rankStart": 3,
+     "rankStartMid": 3
     },
     {
-     "code": "RO",
-     "name": "Rumänien",
-     "value": 30.356,
-     "rank": 4,
-     "rankMid": 4,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 30.356,
-     "wertVorher": 27.863
-    },
-    {
-     "code": "FI",
-     "name": "Finnland",
-     "value": 32.973,
-     "rank": 5,
-     "rankMid": 5,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 32.973,
-     "wertVorher": 29.709
+     "code": "SE",
+     "name": "Schweden",
+     "value": 25.376,
+     "rank": 3,
+     "rankMid": 3,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 25.376,
+     "wertVorher": 25.936,
+     "rankStart": 2,
+     "rankStartMid": 2
     },
     {
      "code": "DK",
      "name": "Dänemark",
-     "value": 38.229,
+     "value": 25.696,
+     "rank": 4,
+     "rankMid": 4,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 25.696,
+     "wertVorher": 38.74,
+     "rankStart": 6,
+     "rankStartMid": 6
+    },
+    {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": 30.589,
+     "rank": 5,
+     "rankMid": 5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 30.589,
+     "wertVorher": 30.035,
+     "rankStart": 4,
+     "rankStartMid": 4
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 32.372,
      "rank": 6,
      "rankMid": 6,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 38.229,
-     "wertVorher": 39.705
-    },
-    {
-     "code": "CZ",
-     "name": "Tschechien",
-     "value": 39.32,
-     "rank": 7,
-     "rankMid": 7,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 39.32,
-     "wertVorher": 41.679
+     "wertJetzt": 32.372,
+     "wertVorher": 33.018,
+     "rankStart": 5,
+     "rankStartMid": 5
     },
     {
      "code": "FR",
      "name": "Frankreich",
-     "value": 41.672,
-     "rank": 8,
-     "rankMid": 8,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 41.672,
-     "wertVorher": 44.773
+     "value": 38.211,
+     "rank": 7,
+     "rankMid": 7,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 38.211,
+     "wertVorher": 39.651,
+     "rankStart": 8,
+     "rankStartMid": 8
     },
     {
      "code": "BG",
      "name": "Bulgarien",
-     "value": 41.936,
-     "rank": 9,
-     "rankMid": 9,
+     "value": 42.572,
+     "rank": 8,
+     "rankMid": 8.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 42.572,
+     "wertVorher": 41.946,
+     "rankStart": 9,
+     "rankStartMid": 9
+    },
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 42.554,
+     "rank": 8,
+     "rankMid": 8.5,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 41.936,
-     "wertVorher": 39.512
+     "wertJetzt": 42.554,
+     "wertVorher": 39.394,
+     "rankStart": 7,
+     "rankStartMid": 7
     },
     {
      "code": "PL",
      "name": "Polen",
-     "value": 45.669,
+     "value": 45.366,
      "rank": 10,
      "rankMid": 10,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 45.669,
-     "wertVorher": 47.996
-    },
-    {
-     "code": "SI",
-     "name": "Slowenien",
-     "value": 46.382,
-     "rank": 11,
-     "rankMid": 11,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 46.382,
-     "wertVorher": 49.26
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 45.366,
+     "wertVorher": 45.67,
+     "rankStart": 10,
+     "rankStartMid": 10
     },
     {
      "code": "HU",
      "name": "Ungarn",
-     "value": 48.943,
-     "rank": 12,
-     "rankMid": 12,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 48.943,
-     "wertVorher": 62.087
-    },
-    {
-     "code": "AT",
-     "name": "Österreich",
-     "value": 53.325,
-     "rank": 13,
-     "rankMid": 13,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 53.325,
-     "wertVorher": 60.317
+     "value": 51.049,
+     "rank": 11,
+     "rankMid": 11,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 51.049,
+     "wertVorher": 48.941,
+     "rankStart": 12,
+     "rankStartMid": 12
     },
     {
      "code": "SK",
      "name": "Slowakei",
-     "value": 53.501,
-     "rank": 14,
-     "rankMid": 14,
+     "value": 51.119,
+     "rank": 12,
+     "rankMid": 12,
      "richtung": "sinkend",
      "urteil": "besser",
-     "wertJetzt": 53.501,
-     "wertVorher": 58.41
+     "wertJetzt": 51.119,
+     "wertVorher": 53.501,
+     "rankStart": 14,
+     "rankStartMid": 14
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 54.107,
+     "rank": 13,
+     "rankMid": 13,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 54.107,
+     "wertVorher": 46.52,
+     "rankStart": 11,
+     "rankStartMid": 11
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 54.728,
+     "rank": 14,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 54.728,
+     "wertVorher": 53.19,
+     "rankStart": 13,
+     "rankStartMid": 13
     },
     {
      "code": "HR",
      "name": "Kroatien",
-     "value": 59.929,
+     "value": 60.101,
      "rank": 15,
      "rankMid": 15,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 59.929,
-     "wertVorher": 55.721
-    },
-    {
-     "code": "PT",
-     "name": "Portugal",
-     "value": 64.524,
-     "rank": 16,
-     "rankMid": 16,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 64.524,
-     "wertVorher": 66.866
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 60.101,
+     "wertVorher": 59.929,
+     "rankStart": 15,
+     "rankStartMid": 15
     },
     {
      "code": "LT",
      "name": "Litauen",
-     "value": 66.014,
+     "value": 64.506,
+     "rank": 16,
+     "rankMid": 16,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 64.506,
+     "wertVorher": 66.163,
+     "rankStart": 17,
+     "rankStartMid": 17
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": 65.404,
      "rank": 17,
      "rankMid": 17,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 66.014,
-     "wertVorher": 69.498
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 65.404,
+     "wertVorher": 64.465,
+     "rankStart": 16,
+     "rankStartMid": 16
     },
     {
      "code": "DE",
      "name": "Deutschland",
-     "value": 66.812,
+     "value": 66.319,
      "rank": 18,
      "rankMid": 18,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 66.812,
-     "wertVorher": 66.831
+     "wertJetzt": 66.319,
+     "wertVorher": 66.788,
+     "rankStart": 18,
+     "rankStartMid": 18
     },
     {
      "code": "ES",
      "name": "Spanien",
-     "value": 68.871,
+     "value": 69.673,
      "rank": 19,
      "rankMid": 19,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 68.871,
-     "wertVorher": 68.261
+     "wertJetzt": 69.673,
+     "wertVorher": 68.694,
+     "rankStart": 19,
+     "rankStartMid": 19
     },
     {
      "code": "NL",
      "name": "Niederlande",
-     "value": 70.564,
+     "value": 72.903,
      "rank": 20,
      "rankMid": 20,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 70.564,
-     "wertVorher": 70.411
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 72.903,
+     "wertVorher": 70.59,
+     "rankStart": 20,
+     "rankStartMid": 20
     },
     {
      "code": "IT",
      "name": "Italien",
-     "value": 73.884,
+     "value": 73.491,
      "rank": 21,
      "rankMid": 21,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 73.884,
-     "wertVorher": 75.356
-    },
-    {
-     "code": "BE",
-     "name": "Belgien",
-     "value": 75.448,
-     "rank": 22,
-     "rankMid": 22,
-     "richtung": "stabil",
-     "urteil": "unverändert",
-     "wertJetzt": 75.448,
-     "wertVorher": 75.763
+     "wertJetzt": 73.491,
+     "wertVorher": 73.896,
+     "rankStart": 21,
+     "rankStartMid": 21
     },
     {
      "code": "EL",
      "name": "Griechenland",
-     "value": 77.714,
-     "rank": 23,
-     "rankMid": 23,
-     "richtung": "steigend",
-     "urteil": "schlechter",
-     "wertJetzt": 77.714,
-     "wertVorher": 75.447
+     "value": 76.891,
+     "rank": 22,
+     "rankMid": 22,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 76.891,
+     "wertVorher": 77.769,
+     "rankStart": 23,
+     "rankStartMid": 23
     },
     {
      "code": "IE",
      "name": "Irland",
-     "value": 79.533,
+     "value": 78.139,
+     "rank": 23,
+     "rankMid": 23,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 78.139,
+     "wertVorher": 79.482,
+     "rankStart": 24,
+     "rankStartMid": 24
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 78.828,
      "rank": 24,
      "rankMid": 24,
      "richtung": "steigend",
      "urteil": "schlechter",
-     "wertJetzt": 79.533,
-     "wertVorher": 77.761
-    },
-    {
-     "code": "CY",
-     "name": "Zypern",
-     "value": 87.706,
-     "rank": 25,
-     "rankMid": 25,
-     "richtung": "sinkend",
-     "urteil": "besser",
-     "wertJetzt": 87.706,
-     "wertVorher": 92.205
+     "wertJetzt": 78.828,
+     "wertVorher": 75.452,
+     "rankStart": 22,
+     "rankStartMid": 22
     },
     {
      "code": "LU",
      "name": "Luxemburg",
-     "value": 91.034,
+     "value": 88.278,
+     "rank": 25,
+     "rankMid": 25,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 88.278,
+     "wertVorher": 90.991,
+     "rankStart": 26,
+     "rankStartMid": 26
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 89.374,
      "rank": 26,
      "rankMid": 26,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 91.034,
-     "wertVorher": 91.448
+     "wertJetzt": 89.374,
+     "wertVorher": 87.706,
+     "rankStart": 25,
+     "rankStartMid": 25
     },
     {
      "code": "MT",
      "name": "Malta",
-     "value": 98.388,
+     "value": 99.945,
      "rank": 27,
      "rankMid": 27,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 98.388,
-     "wertVorher": 97.553
+     "wertJetzt": 99.945,
+     "wertVorher": 98.388,
+     "rankStart": 27,
+     "rankStartMid": 27
     }
    ],
    "schweiz": null,
    "verlauf": [
     {
-     "t": "2015",
-     "at": 60.379,
-     "eu": 55.999
-    },
-    {
      "t": "2016",
-     "at": 62.102,
-     "eu": 56.12
+     "at": 62.047,
+     "eu": 56.139
     },
     {
      "t": "2017",
-     "at": 63.93,
-     "eu": 57.494
+     "at": 63.881,
+     "eu": 57.511
     },
     {
      "t": "2018",
-     "at": 64.223,
-     "eu": 58.112
+     "at": 64.185,
+     "eu": 58.129
     },
     {
      "t": "2019",
-     "at": 71.601,
-     "eu": 60.49
+     "at": 71.56,
+     "eu": 60.501
     },
     {
      "t": "2020",
      "at": 58.281,
-     "eu": 57.459
+     "eu": 57.489
     },
     {
      "t": "2021",
      "at": 51.952,
-     "eu": 55.501
+     "eu": 55.512
     },
     {
      "t": "2022",
      "at": 73.986,
-     "eu": 62.513
+     "eu": 62.511
     },
     {
      "t": "2023",
-     "at": 60.317,
-     "eu": 58.342
+     "at": 60.302,
+     "eu": 58.357
     },
     {
      "t": "2024",
-     "at": 53.325,
-     "eu": 57.286
+     "at": 53.19,
+     "eu": 56.765
+    },
+    {
+     "t": "2025",
+     "at": 54.728,
+     "eu": 56.711
     }
    ],
-   "geaendert": "2026-12-01",
-   "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
-   "ausgeblendet": true,
+   "geaendert": "2026-12-12",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viel Prozent des Energiebedarfs eines Landes aus dem Ausland eingeführt werden müssen. Ein hoher Wert heißt: Das Land hängt stark von Importen ab, und Preise und Lieferungen liegen zum Teil in fremder Hand. Deshalb gilt ein niedrigerer Wert als besser. Ein Wert über 100 % ist möglich, wenn Vorräte aufgebaut werden.",
    "gruppe": "Energie und Klima"
   },
@@ -59311,6 +59579,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele Menschen pro 1.000 Einwohner mehr zu- als wegziehen (Zuzüge minus Wegzüge, einschließlich statistischer Korrekturen). Ein negativer Wert heißt: Es ziehen mehr Menschen weg, als zuziehen.",
    "gruppe": "Gesellschaft"
   },
@@ -59892,8 +60161,9 @@
      "eu": 177.7776
     }
    ],
-   "geaendert": "2026-12-11",
+   "geaendert": "2026-12-12",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele Menschen pro 100.000 Einwohner in einem Jahr erstmals oder wiederholt einen Antrag auf Asyl stellen. Das zählt Anträge, nicht Entscheidungen und nicht, wie viele Menschen tatsächlich bleiben.",
    "gruppe": "Gesellschaft"
   },
@@ -59909,7 +60179,7 @@
    "umfrage": null,
    "umstritten": false,
    "trendNeutral": true,
-   "schwelle": 8.3,
+   "schwelle": 8.4,
    "schwelleArt": "relativ",
    "datensatz": "migr_asypenctzm",
    "datensaetze": [
@@ -59926,13 +60196,13 @@
    "rangText": "Rang 1 = wenigste laufende Verfahren je Einwohner",
    "periode": "2026-09",
    "vorherPeriode": "2026-06",
-   "anzahlLaender": 23,
+   "anzahlLaender": 25,
    "alter": 3,
    "warnung": null,
    "oesterreich": {
     "wert": 151.7392,
-    "rang": 13,
-    "rangMid": 13,
+    "rang": 14,
+    "rangMid": 14,
     "wertVorher": 165.9682,
     "rangVorher": 16,
     "schnitt": 156,
@@ -59941,7 +60211,7 @@
     "richtung": "sinkend",
     "urteil": "niedriger"
    },
-   "eu": 278.02,
+   "eu": 278.34,
    "euMittelwert": true,
    "beste": {
     "code": "HU",
@@ -59961,8 +60231,8 @@
     "code": "CY",
     "name": "Zypern",
     "value": 2053.5095,
-    "rank": 23,
-    "rankMid": 23,
+    "rank": 25,
+    "rankMid": 25,
     "richtung": "sinkend",
     "urteil": "niedriger",
     "wertJetzt": 2106.047,
@@ -60264,13 +60534,13 @@
     },
     {
      "t": "2026-08",
-     "rang": 14,
-     "n": 25
+     "rang": 15,
+     "n": 26
     },
     {
      "t": "2026-09",
-     "rang": 13,
-     "n": 23
+     "rang": 14,
+     "n": 25
     }
    ],
    "rangVergleich": [],
@@ -60337,7 +60607,7 @@
      "name": "Litauen",
      "value": 7.4417,
      "rank": 4,
-     "rankMid": 4,
+     "rankMid": 4.5,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 5.826,
@@ -60347,11 +60617,25 @@
      "zus": "215 Personen"
     },
     {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 7.2393,
+     "rank": 4,
+     "rankMid": 4.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 7.667,
+     "wertVorher": 4.841,
+     "rankStart": 4,
+     "rankStartMid": 4.5,
+     "zus": "790 Personen"
+    },
+    {
      "code": "BG",
      "name": "Bulgarien",
      "value": 14.074,
-     "rank": 5,
-     "rankMid": 5.5,
+     "rank": 6,
+     "rankMid": 6.5,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 15.448,
@@ -60364,8 +60648,8 @@
      "code": "HR",
      "name": "Kroatien",
      "value": 14.451,
-     "rank": 5,
-     "rankMid": 5.5,
+     "rank": 6,
+     "rankMid": 6.5,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 14.967,
@@ -60378,8 +60662,8 @@
      "code": "EE",
      "name": "Estland",
      "value": 25.6341,
-     "rank": 7,
-     "rankMid": 7,
+     "rank": 8,
+     "rankMid": 8,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 26.244,
@@ -60392,8 +60676,8 @@
      "code": "PL",
      "name": "Polen",
      "value": 36.5233,
-     "rank": 8,
-     "rankMid": 8,
+     "rank": 9,
+     "rankMid": 9,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 31.924,
@@ -60406,8 +60690,8 @@
      "code": "FI",
      "name": "Finnland",
      "value": 38.8879,
-     "rank": 9,
-     "rankMid": 9,
+     "rank": 10,
+     "rankMid": 10,
      "richtung": "sinkend",
      "urteil": "niedriger",
      "wertJetzt": 38.917,
@@ -60420,8 +60704,8 @@
      "code": "DK",
      "name": "Dänemark",
      "value": 43.1008,
-     "rank": 10,
-     "rankMid": 10.5,
+     "rank": 11,
+     "rankMid": 11.5,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 43.156,
@@ -60434,8 +60718,8 @@
      "code": "LV",
      "name": "Lettland",
      "value": 42.6375,
-     "rank": 10,
-     "rankMid": 10.5,
+     "rank": 11,
+     "rankMid": 11.5,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 41.018,
@@ -60448,8 +60732,8 @@
      "code": "SE",
      "name": "Schweden",
      "value": 55.0647,
-     "rank": 12,
-     "rankMid": 12,
+     "rank": 13,
+     "rankMid": 13,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 54.593,
@@ -60462,8 +60746,8 @@
      "code": "AT",
      "name": "Österreich",
      "value": 151.7392,
-     "rank": 13,
-     "rankMid": 13,
+     "rank": 14,
+     "rankMid": 14,
      "richtung": "sinkend",
      "urteil": "niedriger",
      "wertJetzt": 156.193,
@@ -60476,8 +60760,8 @@
      "code": "MT",
      "name": "Malta",
      "value": 170.322,
-     "rank": 14,
-     "rankMid": 14,
+     "rank": 15,
+     "rankMid": 15,
      "richtung": "sinkend",
      "urteil": "niedriger",
      "wertJetzt": 175.77,
@@ -60490,8 +60774,8 @@
      "code": "EL",
      "name": "Griechenland",
      "value": 292.156,
-     "rank": 15,
-     "rankMid": 15,
+     "rank": 16,
+     "rankMid": 16,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 272.113,
@@ -60504,8 +60788,8 @@
      "code": "DE",
      "name": "Deutschland",
      "value": 311.6899,
-     "rank": 16,
-     "rankMid": 16,
+     "rank": 17,
+     "rankMid": 17,
      "richtung": "sinkend",
      "urteil": "niedriger",
      "wertJetzt": 317.932,
@@ -60518,8 +60802,8 @@
      "code": "NL",
      "name": "Niederlande",
      "value": 347.9548,
-     "rank": 17,
-     "rankMid": 17,
+     "rank": 18,
+     "rankMid": 18,
      "richtung": "sinkend",
      "urteil": "niedriger",
      "wertJetzt": 344.859,
@@ -60532,8 +60816,8 @@
      "code": "BE",
      "name": "Belgien",
      "value": 476.0725,
-     "rank": 18,
-     "rankMid": 18,
+     "rank": 19,
+     "rankMid": 19,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 480.17,
@@ -60546,8 +60830,8 @@
      "code": "SI",
      "name": "Slowenien",
      "value": 488.2842,
-     "rank": 19,
-     "rankMid": 19,
+     "rank": 20,
+     "rankMid": 20,
      "richtung": "steigend",
      "urteil": "höher",
      "wertJetzt": 360.216,
@@ -60557,11 +60841,25 @@
      "zus": "10 415 Personen"
     },
     {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 556.9175,
+     "rank": 21,
+     "rankMid": 21,
+     "richtung": "steigend",
+     "urteil": "höher",
+     "wertJetzt": 575.769,
+     "wertVorher": 492.563,
+     "rankStart": 24,
+     "rankStartMid": 24,
+     "zus": "274 890 Personen"
+    },
+    {
      "code": "LU",
      "name": "Luxemburg",
      "value": 599.447,
-     "rank": 20,
-     "rankMid": 20,
+     "rank": 22,
+     "rankMid": 22,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 598.719,
@@ -60574,8 +60872,8 @@
      "code": "IE",
      "name": "Irland",
      "value": 608.4463,
-     "rank": 21,
-     "rankMid": 21,
+     "rank": 23,
+     "rankMid": 23,
      "richtung": "steigend",
      "urteil": "höher",
      "wertJetzt": 611.825,
@@ -60588,8 +60886,8 @@
      "code": "IT",
      "name": "Italien",
      "value": 612.5055,
-     "rank": 22,
-     "rankMid": 22,
+     "rank": 24,
+     "rankMid": 24,
      "richtung": "steigend",
      "urteil": "höher",
      "wertJetzt": 627.079,
@@ -60602,8 +60900,8 @@
      "code": "CY",
      "name": "Zypern",
      "value": 2053.5095,
-     "rank": 23,
-     "rankMid": 23,
+     "rank": 25,
+     "rankMid": 25,
      "richtung": "sinkend",
      "urteil": "niedriger",
      "wertJetzt": 2106.047,
@@ -60911,16 +61209,17 @@
     {
      "t": "2026-08",
      "at": 157.0615,
-     "eu": 279.45
+     "eu": 268.99
     },
     {
      "t": "2026-09",
      "at": 151.7392,
-     "eu": 278.02
+     "eu": 278.34
     }
    ],
-   "geaendert": "2026-12-11",
+   "geaendert": "2026-12-12",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele Menschen pro 100.000 Einwohner am Monatsende auf eine Entscheidung über ihren Asylantrag im Land warten. Gezählt wird, wo der Antrag gestellt wurde. Wer schon Schutz erhalten hat oder abgelehnt wurde, zählt nicht mehr dazu.",
    "gruppe": "Gesellschaft"
   },
@@ -60936,7 +61235,7 @@
    "umfrage": null,
    "umstritten": false,
    "trendNeutral": false,
-   "schwelle": 0.59,
+   "schwelle": 0.64,
    "schwelleArt": "relativ",
    "datensatz": "migr_asypenctzm",
    "datensaetze": [
@@ -60952,13 +61251,13 @@
    "rangText": "Rang 1 = kleinster Rückstau",
    "periode": "2026-09",
    "vorherPeriode": "2026-06",
-   "anzahlLaender": 23,
+   "anzahlLaender": 25,
    "alter": 3,
    "warnung": null,
    "oesterreich": {
     "wert": 15.7853,
-    "rang": 13,
-    "rangMid": 13,
+    "rang": 14,
+    "rangMid": 14,
     "wertVorher": 20.7891,
     "rangVorher": 17,
     "schnitt": 17.4,
@@ -60967,7 +61266,7 @@
     "richtung": "sinkend",
     "urteil": "besser"
    },
-   "eu": 19.75,
+   "eu": 21.22,
    "euMittelwert": true,
    "beste": {
     "code": "RO",
@@ -60983,17 +61282,17 @@
     "rankStartMid": 2
    },
    "schlechteste": {
-    "code": "IT",
-    "name": "Italien",
-    "value": 66.488,
-    "rank": 23,
-    "rankMid": 23,
+    "code": "ES",
+    "name": "Spanien",
+    "value": 69.4167,
+    "rank": 25,
+    "rankMid": 25,
     "richtung": "steigend",
     "urteil": "schlechter",
-    "wertJetzt": 69.323,
-    "wertVorher": 25.979,
-    "rankStart": 13,
-    "rankStartMid": 13
+    "wertJetzt": 81.454,
+    "wertVorher": 45.607,
+    "rankStart": 17,
+    "rankStartMid": 17
    },
    "rangVerlauf": [
     {
@@ -61288,13 +61587,13 @@
     },
     {
      "t": "2026-08",
-     "rang": 13,
-     "n": 25
+     "rang": 14,
+     "n": 26
     },
     {
      "t": "2026-09",
-     "rang": 13,
-     "n": 23
+     "rang": 14,
+     "n": 25
     }
    ],
    "rangVergleich": [
@@ -61317,7 +61616,7 @@
     "veraenderung": -1.1,
     "richtung": "sinkend",
     "urteil": "besser",
-    "euVeraenderung": 0.7,
+    "euVeraenderung": 2.2,
     "euUrteil": "besser"
    },
    "rueckblick": null,
@@ -61441,11 +61740,24 @@
      "rankStartMid": 19
     },
     {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 6.8696,
+     "rank": 10,
+     "rankMid": 10,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 7.769,
+     "wertVorher": 4.513,
+     "rankStart": 5,
+     "rankStartMid": 5
+    },
+    {
      "code": "SK",
      "name": "Slowakei",
      "value": 7.6667,
-     "rank": 10,
-     "rankMid": 10,
+     "rank": 11,
+     "rankMid": 11,
      "richtung": "sinkend",
      "urteil": "besser",
      "wertJetzt": 5.489,
@@ -61457,8 +61769,8 @@
      "code": "SE",
      "name": "Schweden",
      "value": 9.336,
-     "rank": 11,
-     "rankMid": 11,
+     "rank": 12,
+     "rankMid": 12,
      "richtung": "steigend",
      "urteil": "schlechter",
      "wertJetzt": 12.201,
@@ -61470,8 +61782,8 @@
      "code": "FI",
      "name": "Finnland",
      "value": 9.5435,
-     "rank": 12,
-     "rankMid": 12,
+     "rank": 13,
+     "rankMid": 13,
      "richtung": "sinkend",
      "urteil": "besser",
      "wertJetzt": 11.066,
@@ -61483,8 +61795,8 @@
      "code": "AT",
      "name": "Österreich",
      "value": 15.7853,
-     "rank": 13,
-     "rankMid": 13,
+     "rank": 14,
+     "rankMid": 14,
      "richtung": "sinkend",
      "urteil": "besser",
      "wertJetzt": 17.359,
@@ -61496,8 +61808,8 @@
      "code": "DK",
      "name": "Dänemark",
      "value": 16.7097,
-     "rank": 14,
-     "rankMid": 14,
+     "rank": 15,
+     "rankMid": 15,
      "richtung": "steigend",
      "urteil": "schlechter",
      "wertJetzt": 21.004,
@@ -61509,8 +61821,8 @@
      "code": "BE",
      "name": "Belgien",
      "value": 27.413,
-     "rank": 15,
-     "rankMid": 15,
+     "rank": 16,
+     "rankMid": 16,
      "richtung": "sinkend",
      "urteil": "besser",
      "wertJetzt": 27.574,
@@ -61522,8 +61834,8 @@
      "code": "MT",
      "name": "Malta",
      "value": 28.2857,
-     "rank": 16,
-     "rankMid": 16,
+     "rank": 17,
+     "rankMid": 17,
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 21.647,
@@ -61535,8 +61847,8 @@
      "code": "NL",
      "name": "Niederlande",
      "value": 30.2572,
-     "rank": 17,
-     "rankMid": 17,
+     "rank": 18,
+     "rankMid": 18,
      "richtung": "steigend",
      "urteil": "schlechter",
      "wertJetzt": 31.754,
@@ -61548,8 +61860,8 @@
      "code": "PL",
      "name": "Polen",
      "value": 35,
-     "rank": 18,
-     "rankMid": 18,
+     "rank": 19,
+     "rankMid": 19,
      "richtung": "steigend",
      "urteil": "schlechter",
      "wertJetzt": 29.668,
@@ -61561,8 +61873,8 @@
      "code": "DE",
      "name": "Deutschland",
      "value": 37.2966,
-     "rank": 19,
-     "rankMid": 19,
+     "rank": 20,
+     "rankMid": 20,
      "richtung": "steigend",
      "urteil": "schlechter",
      "wertJetzt": 40.785,
@@ -61574,8 +61886,8 @@
      "code": "IE",
      "name": "Irland",
      "value": 43.549,
-     "rank": 20,
-     "rankMid": 20,
+     "rank": 21,
+     "rankMid": 21,
      "richtung": "steigend",
      "urteil": "schlechter",
      "wertJetzt": 39.258,
@@ -61587,8 +61899,8 @@
      "code": "LU",
      "name": "Luxemburg",
      "value": 45.7222,
-     "rank": 21,
-     "rankMid": 21,
+     "rank": 22,
+     "rankMid": 22,
      "richtung": "steigend",
      "urteil": "schlechter",
      "wertJetzt": 42.286,
@@ -61600,8 +61912,8 @@
      "code": "CY",
      "name": "Zypern",
      "value": 54.9324,
-     "rank": 22,
-     "rankMid": 22,
+     "rank": 23,
+     "rankMid": 23,
      "richtung": "sinkend",
      "urteil": "besser",
      "wertJetzt": 68.904,
@@ -61613,14 +61925,27 @@
      "code": "IT",
      "name": "Italien",
      "value": 66.488,
-     "rank": 23,
-     "rankMid": 23,
+     "rank": 24,
+     "rankMid": 24,
      "richtung": "steigend",
      "urteil": "schlechter",
      "wertJetzt": 69.323,
      "wertVorher": 25.979,
      "rankStart": 13,
      "rankStartMid": 13
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 69.4167,
+     "rank": 25,
+     "rankMid": 25,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 81.454,
+     "wertVorher": 45.607,
+     "rankStart": 17,
+     "rankStartMid": 17
     }
    ],
    "schweiz": {
@@ -61921,16 +62246,17 @@
     {
      "t": "2026-08",
      "at": 18.7792,
-     "eu": 27.35
+     "eu": 26.59
     },
     {
      "t": "2026-09",
      "at": 15.7853,
-     "eu": 19.75
+     "eu": 21.22
     }
    ],
-   "geaendert": "2026-12-11",
+   "geaendert": "2026-12-12",
    "zustaendig": "direkt",
+   "seit": "2026-12-10",
    "erklaerung": "Wie viele Monate es dauern würde, alle laufenden Asylverfahren zu entscheiden, wenn pro Monat so viele neue Anträge eingehen wie im aktuellen Monat. Das zeigt, wie schnell die Behörden Anträge abarbeiten, unabhängig davon, wie viele Menschen Anträge stellen. Nach einem plötzlichen Anstieg der Anträge steigt der Wert vorübergehend.",
    "gruppe": "Gesellschaft"
   },
@@ -62472,6 +62798,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Wie zufrieden Menschen ab 16 mit ihrem Leben insgesamt sind, auf einer Skala von 0 (gar nicht zufrieden) bis 10 (völlig zufrieden), laut Befragung. Die Erhebung findet nur alle paar Jahre statt.",
    "gruppe": "Gesellschaft"
   },
@@ -62952,7 +63279,7 @@
      "eu": 101.53
     }
    ],
-   "geaendert": "2026-12-11",
+   "geaendert": "2026-12-12",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "nachtrag": {
     "jahr": 2026,
@@ -62966,6 +63293,7 @@
     "gesamtAufklaerung": null
    },
    "zustaendig": "direkt",
+   "seit": null,
    "erklaerung": "Wie viel Prozent der vorhandenen Haftplätze belegt sind. Über 100 % heißt, dass mehr Menschen inhaftiert sind, als Plätze vorhanden sind (Überbelegung). Das zeigt, wie ausgelastet das Strafvollzugssystem ist.",
    "gruppe": "Sicherheit und Recht"
   },
@@ -63451,6 +63779,7 @@
     "gesamtAufklaerung": null
    },
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele Fälle schwerer Körperverletzung die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Der Vergleich zwischen den Ländern ist schwierig: Die Zählweise und die Bereitschaft, Anzeige zu erstatten, unterscheiden sich stark. Die Zahl zeigt also nur bedingt, wo mehr Gewalt passiert.",
    "gruppe": "Sicherheit und Recht"
   },
@@ -63952,6 +64281,7 @@
     }
    },
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele Fälle sexueller Gewalt (zum Beispiel Vergewaltigung und sexuelle Übergriffe) die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Definitionen, Zählweise und Anzeigebereitschaft unterscheiden sich zwischen den Ländern stark, und viele Fälle werden nie angezeigt. Ein hoher Wert kann daher auch bedeuten, dass mehr angezeigt wird.",
    "gruppe": "Sicherheit und Recht"
   },
@@ -64412,6 +64742,7 @@
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele Betrugsfälle die Polizei pro 100.000 Einwohner und Jahr erfasst hat, gleich ob Privatpersonen, Unternehmen oder der Staat betroffen sind. Die Länder definieren und zählen Betrug unterschiedlich, und gerade bei Internetbetrug ist die Anzeigebereitschaft verschieden. Ein höherer Wert heißt nicht automatisch mehr Taten.",
    "gruppe": "Sicherheit und Recht"
   },
@@ -64886,6 +65217,7 @@
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele Korruptionsdelikte die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Die Länder fassen Korruption unterschiedlich weit, und Taten werden oft nur durch Ermittlungen entdeckt, nicht durch Anzeigen. Ein höherer Wert kann auch heißen, dass intensiver ermittelt wird.",
    "gruppe": "Sicherheit und Recht"
   },
@@ -65338,6 +65670,7 @@
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele Fälle von Bestechung und Bestechlichkeit die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Es ist ein Teil der Korruptionsdelikte. Die Zahlen sind klein und schwanken stark, ein höherer Wert kann auch heißen, dass intensiver ermittelt wird.",
    "gruppe": "Sicherheit und Recht"
   },
@@ -65787,6 +66120,7 @@
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele Fälle von Geldwäsche die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Die Zahlen hängen stark davon ab, wie intensiv kontrolliert und ermittelt wird und wie Banken Verdachtsfälle melden. Ein höherer Wert heißt nicht automatisch mehr Geldwäsche.",
    "gruppe": "Sicherheit und Recht"
   },
@@ -66271,6 +66605,7 @@
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele Diebstähle ohne Gewalt und ohne Einbruch (zum Beispiel Taschen-, Fahrrad-, Laden- und Autodiebstahl) die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Das ist die häufigste Deliktart. Länder zählen unterschiedlich, und bei kleinen Diebstählen entscheidet oft die Anzeigebereitschaft. Ein höherer Wert heißt nicht automatisch mehr Taten.",
    "gruppe": "Sicherheit und Recht"
   },
@@ -66698,6 +67033,7 @@
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele Delikte gegen Computersysteme (zum Beispiel unbefugter Zugriff, Hacking und Schadsoftware) die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Länder fassen den Begriff unterschiedlich weit, und viele Taten werden nicht angezeigt. Ein höherer Wert heißt nicht automatisch mehr Taten.",
    "gruppe": "Sicherheit und Recht"
   },
@@ -67256,6 +67592,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Was ein normaler Haushalt (2.500 bis 5.000 kWh Verbrauch pro Jahr) inklusive Steuern und Abgaben für eine Kilowattstunde Strom bezahlt, in Cent. Die Werte kommen halbjährlich. Verglichen wird mit dem gleichen Halbjahr des Vorjahres, damit Jahreszeiten den Vergleich nicht verzerren.",
    "gruppe": "Preise und Kosten"
   },
@@ -67812,8 +68149,9 @@
      "eu": 15.59
     }
    ],
-   "geaendert": "2026-12-11",
+   "geaendert": "2026-12-12",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Was ein mittelgroßer Industriebetrieb (2 bis 20 Millionen kWh pro Jahr) ohne Mehrwertsteuer für eine Kilowattstunde Strom bezahlt, in Cent. Die Werte kommen halbjährlich. Verglichen wird mit dem gleichen Halbjahr des Vorjahres. Der Preis ist ein Kostenfaktor für die Unternehmen im Land.",
    "gruppe": "Preise und Kosten"
   },
@@ -68406,6 +68744,7 @@
    },
    "geaendert": "2026-12-09",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie zuverlässig ein Staat nach Einschätzung der Ratingagenturen S&P, Moody's und Fitch seine Schulden zurückzahlt. AAA ist die beste Note. Je besser die Note, desto niedriger sind die Zinsen, die das Land für seine Schulden zahlen muss. Der Rang beruht auf dem Durchschnitt der drei Agenturen.",
    "gruppe": "Staatsfinanzen"
   },
@@ -68524,6 +68863,7 @@
    ],
    "geaendert": "2026-12-09",
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Wie sich Schülerinnen und Schüler (Wiener Pflichtschulen) und die Bevölkerung Österreichs auf Religionen und Konfessionen verteilen. Die Religion wird in Österreich nur an den Schulen laufend erfasst. Bundesweit gibt es nur eine Befragung von 2021. Die Zahlen sind eine reine Übersicht.",
    "gruppe": "Gesellschaft"
   },
@@ -68619,6 +68959,7 @@
    "geaendert": "2026-12-01",
    "ausgeblendet": true,
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Wie sich das Nettovermögen (Besitz minus Schulden) eines Haushalts mit dem Alter der Referenzperson unterscheidet. Meist steigt es bis zur Pension und sinkt danach wieder. Es sind Momentaufnahmen verschiedener Jahrgänge, nicht der Lebensweg einzelner Menschen.",
    "gruppe": "Einkommen und Vermögen"
   },
@@ -68998,6 +69339,7 @@
    "hinweisDaten": "",
    "geaendert": "2026-12-01",
    "zustaendig": "direkt",
+   "seit": null,
    "erklaerung": "Ab welchem Alter man in dem jeweiligen Land nach dem Gesetz die reguläre Alterspension bekommt, hier für Männer. Das tatsächliche Antrittsalter liegt häufig darunter. Für Frauen gilt in Österreich, Polen, Kroatien und Rumänien noch ein niedrigeres Alter. In Österreich steigt es bis 2033 schrittweise auf 65.",
    "gruppe": "Pensionen und Alter"
   },
@@ -69334,6 +69676,7 @@
     "gesamtAufklaerung": null
    },
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Wie viele von 100 Haushalten börsennotierte Aktien besitzen (direkt gehalten, ohne Fonds), laut der Haushaltsbefragung der EZB und der Notenbanken. Die Erhebung gibt es nur alle paar Jahre und nicht für alle EU-Länder. Der Wert zeigt, wie verbreitet das Investieren in Aktien ist.",
    "gruppe": "Einkommen und Vermögen"
   },
@@ -69660,6 +70003,7 @@
    "geaendert": "2026-12-01",
    "ausgeblendet": true,
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Was ein Haushalt im Schnitt besitzt, nachdem alle Schulden abgezogen sind: Immobilien, Konten, Wertpapiere, Fahrzeuge und Firmenanteile. Der Durchschnitt wird von sehr reichen Haushalten stark nach oben gezogen und liegt deshalb deutlich über dem Median. Die Zahlen stammen aus der Haushaltsbefragung der EZB und der Notenbanken (22 EU-Länder, Welle 2023).",
    "gruppe": "Einkommen und Vermögen"
   },
@@ -69986,6 +70330,7 @@
    "geaendert": "2026-12-01",
    "ausgeblendet": true,
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Das Nettovermögen (Besitz minus Schulden) des mittleren Haushalts: Die Hälfte der Haushalte hat weniger, die Hälfte mehr. Der Median zeigt die typische Lage besser als der Durchschnitt, weil sehr reiche Haushalte ihn nicht verzerren. Quelle ist die Haushaltsbefragung der EZB und der Notenbanken (22 EU-Länder, Welle 2023).",
    "gruppe": "Einkommen und Vermögen"
   },
@@ -70334,6 +70679,7 @@
    "geaendert": "2026-12-02",
    "ausgeblendet": true,
    "zustaendig": "direkt",
+   "seit": null,
    "erklaerung": "Wie viele Tage ein Zivil- oder Handelsstreit im Schnitt in erster Instanz bis zum Urteil braucht (Daten 2023, EU Justice Scoreboard). Kürzer ist besser, weil Betroffene schneller Rechtssicherheit haben. Zypern, Irland und die Niederlande melden keine Werte.",
    "gruppe": "Sicherheit und Recht"
   },
@@ -70587,8 +70933,19 @@
    "hinweisDaten": "Der Weltrang bezieht sich auf alle 55 untersuchten Systeme. Der Index misst die langfristige Finanzierbarkeit und ist eine Einschätzung der Studie, keine amtliche Statistik.",
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie gut ein Pensionssystem langfristig bezahlbar ist, laut dem Marsh CFA Institute Global Pension Index (Teilindex Nachhaltigkeit). Berücksichtigt werden unter anderem angespartes Pensionsvermögen, Altersstruktur, Staatsschulden und die Erwerbsquote Älterer. Der Index ist eine Bewertung einer Studie, keine amtliche Statistik, und enthält nur 14 der 27 EU-Länder.",
    "gruppe": "Pensionen und Alter"
+  },
+  {
+   "id": "abgabenArbeit",
+   "name": "Abgaben auf Arbeit",
+   "fehler": "OECD HTTP 500",
+   "geaendert": "2026-12-12",
+   "zustaendig": "direkt",
+   "seit": "2026-12-12",
+   "erklaerung": "Wie stark Arbeit mit Abgaben belastet wird: Einkommensteuer, Sozialversicherungsbeiträge (Arbeitnehmer und Arbeitgeber) und Lohnsummenabgaben zusammen, im Verhältnis zur gesamten Wirtschaftsleistung. 28 % heißt: Von je 100 Euro Wirtschaftsleistung gehen 28 Euro als Abgaben auf Arbeit an Staat und Sozialversicherung. Das ist nicht der Steuersatz, den ein einzelner Beschäftigter zahlt.",
+   "gruppe": "Staatsfinanzen"
   },
   {
    "id": "rechtsstaat",
@@ -71141,8 +71498,9 @@
      "eu": 1.05
     }
    ],
-   "geaendert": "2026-12-11",
+   "geaendert": "2026-12-12",
    "zustaendig": "kaum",
+   "seit": "2026-12-09",
    "erklaerung": "Wie stark Menschen und Fachleute Regeln, Verträgen, Polizei und Gerichten eines Landes vertrauen (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung aus vielen Umfragen.",
    "gruppe": "Sicherheit und Recht"
   },
@@ -71697,8 +72055,9 @@
      "eu": 1.14
     }
    ],
-   "geaendert": "2026-12-11",
+   "geaendert": "2026-12-12",
    "zustaendig": "kaum",
+   "seit": "2026-12-09",
    "erklaerung": "Wie gut Verwaltung, öffentliche Dienste und die Umsetzung von Politik laut Umfragen und Expertenbewertungen funktionieren (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung.",
    "gruppe": "Sicherheit und Recht"
   },
@@ -72253,8 +72612,9 @@
      "eu": 1.14
     }
    ],
-   "geaendert": "2026-12-11",
+   "geaendert": "2026-12-12",
    "zustaendig": "kaum",
+   "seit": "2026-12-09",
    "erklaerung": "Wie stark Menschen laut Umfragen und Expertenbewertungen bei Wahlen mitbestimmen können und Meinungs-, Vereinigungs- und Medienfreiheit genießen (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung.",
    "gruppe": "Sicherheit und Recht"
   },
@@ -72755,8 +73115,9 @@
    "quelle": "Europol, EU Terrorism Situation and Trend Report (TE-SAT) 2025 und 2026",
    "hinweisDaten": "Anzahl der von den Mitgliedstaaten an Europol gemeldeten Anschläge (vollendet, gescheitert und vereitelt) pro Jahr. Länder, die nicht aufgeführt sind, haben keine Anschläge gemeldet (Wert 0).",
    "euGesamt": 45,
-   "geaendert": "2026-12-11",
+   "geaendert": "2026-12-12",
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Wie viele Terroranschläge (vollendete, gescheiterte und von den Behörden vereitelte) ein Land pro Jahr an Europol gemeldet hat, umgerechnet auf 10 Millionen Einwohner. Die Zahlen stammen aus dem jährlichen EU-Lagebericht zum Terrorismus (TE-SAT) und werden von Hand eingetragen. Die Zahlen sind klein, einzelne Anschläge verändern den Rang stark.",
    "gruppe": "Sicherheit und Recht"
   },
@@ -72973,6 +73334,7 @@
    ],
    "geaendert": "2026-12-01",
    "zustaendig": "kaum",
+   "seit": null,
    "erklaerung": "Wie viele Unternehmen in Österreich pro Jahr insolvent werden, laut KSV1870. Ein Vergleich mit anderen Ländern ist hier nicht möglich.",
    "gruppe": "Wirtschaft"
   },
@@ -73043,6 +73405,7 @@
    },
    "geaendert": "2026-12-01",
    "zustaendig": "teils",
+   "seit": null,
    "erklaerung": "Wie viele Delikte in Österreich pro Jahr zu einer rechtskräftigen Verurteilung geführt haben, getrennt nach Mord, Körperverletzung, Sexualdelikten und Raub. Weniger Verurteilungen gelten hier als besser, in der Gesamtbilanz auf der Startseite zählt das Fenster aber nicht mit.",
    "gruppe": "Sicherheit und Recht"
   }
