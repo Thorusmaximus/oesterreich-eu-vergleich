@@ -668,3 +668,10 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 
 .zst-b.z-neu{border-color:var(--ok,#4cc38a);color:var(--ink);margin-left:4px}
 @media(max-width:480px){.zst{gap:4px}.zst .zd{display:none}.zst button{font-size:.72rem;padding:4px 7px}}
+
+.qstart{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;margin:0 0 14px;padding:14px 18px;font:inherit;font-size:1.2rem;font-weight:700;color:#fff;cursor:pointer;border:1px solid rgba(140,170,255,.55);border-radius:999px;background:linear-gradient(180deg,#2c4fe0 0%,#14279c 55%,#0c1a74 100%);box-shadow:0 0 18px rgba(60,100,255,.45),inset 0 1px 0 rgba(255,255,255,.28)}
+.qstart:hover{filter:brightness(1.1)}.qstart:active{transform:translateY(1px)}
+.qstart[hidden],.rtl[hidden]{display:none}
+.qstart .qi{width:34px;height:34px;flex:none;fill:currentColor}.qstart .qc{width:20px;height:20px;flex:none}
+.qstart .qt{flex:0 1 auto}
+@media(max-width:480px){.qstart{font-size:1.05rem;padding:12px 14px;gap:10px}.qstart .qi{width:30px;height:30px}}

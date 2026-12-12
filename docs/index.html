@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=b515aec8">
+<link rel="stylesheet" href="style.css?v=b61abe20">
 </head>
 <body>
 <main>
@@ -649,7 +649,14 @@ else {
       }
       if(window.__uebersetze) try{ window.__uebersetze(card); }catch(e){}
     };
-    draw(); var bz=sec.closest(".bewrap")||sec; bz.parentNode.insertBefore(card,bz);
+    draw(); var bz=sec.closest(".bewrap")||sec;
+    // Einstieg als auffälliger Knopf; das Spiel klappt erst nach dem Antippen auf
+    var qb=document.createElement("button"); qb.type="button"; qb.className="qstart"; qb.id="qstart";
+    qb.innerHTML='<svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.5 5.5h9A5.5 5.5 0 0 1 22 11v2.4a3.9 3.9 0 0 1-6.8 2.6l-1-1.2H9.8l-1 1.2A3.9 3.9 0 0 1 2 13.4V11a5.5 5.5 0 0 1 5.5-5.5zM6.9 8.6v1.5H5.4v1.5h1.5v1.5h1.5v-1.5h1.5v-1.5H8.4V8.6zM16.6 9.4a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm2.4 2.4a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg><span class="qt">'+T("Jetzt Quiz starten","Start the quiz now")+'</span><svg class="qc" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    card.hidden=true;
+    qb.onclick=function(){ neu(); draw(); qb.hidden=true; card.hidden=false; card.open=true; };
+    card.addEventListener("toggle",function(){ if(!card.open){ card.hidden=true; qb.hidden=false; } });
+    bz.parentNode.insertBefore(qb,bz); bz.parentNode.insertBefore(card,bz);
   })();
 })();
 </script>
