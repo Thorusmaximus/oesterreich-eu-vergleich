@@ -1529,9 +1529,12 @@ const OECD_IND = { abgabenArbeit: { id: "abgabenArbeit", name: "Abgaben auf Arbe
   typ: "neutral", rangNiedrigZuerst: true, trendNeutral: true, umstritten: true, schwelle: 0.2, schwelleFix: true, maxAlter: 30, minLaender: 20 } };
 async function berechneOECD(ind) {
   const codes = Object.keys(NAMES), rev = Object.fromEntries(Object.entries(WGI_ISO).map(([a, b]) => [b, a]));
-  const url = "https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_COMP_OECD@DF_RSOECD/.TAX_REV.S13.T_1100+T_2000+T_3000._T.PT_B1GQ.A?startPeriod=2014";
-  const res = await fetch(url, { headers: { Accept: "application/vnd.sdmx.data+csv" } }); if (!res.ok) throw new Error("OECD HTTP " + res.status);
-  const zeilen = (await res.text()).trim().split("\n"), kopf = zeilen[0].split(","), ix = n => kopf.indexOf(n);
+  const url = "https://sdmx.oecd.org/public/rest/data/OECD.CTP.TPS,DSD_REV_COMP_OECD@DF_RSOECD/.TAX_REV.S13.T_1100+T_2000+T_3000._T.PT_B1GQ.A?startPeriod=2020";
+  let res, text; // OECD-Server antwortet gelegentlich mit 500: bis zu 4 Versuche
+  for (let v = 0; v < 4; v++) { res = await fetch(url, { headers: { Accept: "application/vnd.sdmx.data+csv" } }); if (res.ok) break; await new Promise(r => setTimeout(r, 4000 * (v + 1))); }
+  if (!res.ok) throw new Error("OECD HTTP " + res.status);
+  text = await res.text();
+  const zeilen = text.trim().split("\n"), kopf = zeilen[0].split(","), ix = n => kopf.indexOf(n);
   const sum = {}, teile = {};
   zeilen.slice(1).forEach(z => { const f = z.split(","), c = rev[f[ix("REF_AREA")]]; if (!c) return; const y = f[ix("TIME_PERIOD")], k = c + "|" + y; (teile[k] = teile[k] || {})[f[ix("STANDARD_REVENUE")]] = +f[ix("OBS_VALUE")]; });
   Object.keys(teile).forEach(k => { if (Object.keys(teile[k]).length === 3) sum[k] = Object.values(teile[k]).reduce((a, b) => a + b, 0); });
