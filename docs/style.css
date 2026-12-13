@@ -686,3 +686,4 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .rtl>summary .auf,.sust.rtl>summary .auf{top:50%;bottom:auto;right:18px;transform:translateY(-50%)}
 .rtl>summary .auf::before,.sust.rtl[open]>summary .auf::before{content:none}
 .rtl>summary .auf::after{font-size:1.3rem}
+.avgl small .gs{display:inline-block;margin-top:3px;font-weight:700;color:var(--ink)}
