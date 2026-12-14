@@ -562,6 +562,8 @@
      "periode": "2023"
     }
    ],
+   "zustaendig": "kaum",
+   "zustaendigText": "Bestimmt überwiegend von Branchenstruktur, Lage und Weltwirtschaft.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -843,6 +845,8 @@
      ]
     }
    },
+   "zustaendig": "teils",
+   "zustaendigText": "Das Arbeitsmarktservice ist Bundessache, das Land wirkt über Standort-, Wirtschafts- und Qualifizierungsförderung mit.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -1124,6 +1128,8 @@
      ]
     }
    },
+   "zustaendig": "teils",
+   "zustaendigText": "Das Land wirkt über Standort-, Wirtschafts- und Qualifizierungsförderung mit, Konjunktur und Bundesgesetze bestimmen den größten Teil.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -1414,6 +1420,8 @@
      ]
     }
    },
+   "zustaendig": "kaum",
+   "zustaendigText": "Bestimmt überwiegend von Branchenstruktur, Löhnen und Bundesabgaben.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -1635,6 +1643,8 @@
      ]
     }
    },
+   "zustaendig": "teils",
+   "zustaendigText": "Das Land gestaltet Sozialhilfe, Wohnbeihilfe und Kinderbetreuung, Steuern, Pensionen und Arbeitsmarkt liegen beim Bund.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -1916,6 +1926,8 @@
      ]
     }
    },
+   "zustaendig": "kaum",
+   "zustaendigText": "Bestimmt überwiegend von Alter, Lebensstil, Einkommen und Gesundheitsversorgung über Jahrzehnte.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -2197,6 +2209,8 @@
      ]
     }
    },
+   "zustaendig": "kaum",
+   "zustaendigText": "Bestimmt überwiegend von Alter, Lebensstil, Einkommen und Gesundheitsversorgung über Jahrzehnte.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -2528,6 +2542,8 @@
      "periode": "2025"
     }
    ],
+   "zustaendig": "kaum",
+   "zustaendigText": "Bestimmt überwiegend von Geburten, Zuwanderung und Wanderung zwischen den Ländern.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -2859,6 +2875,8 @@
      "periode": "2025"
     }
    ],
+   "zustaendig": "kaum",
+   "zustaendigText": "Bestimmt überwiegend von Geburten, Zuwanderung und Wanderung zwischen den Ländern.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -3181,6 +3199,8 @@
      "periode": "2024"
     }
    ],
+   "zustaendig": "kaum",
+   "zustaendigText": "Bestimmt von Fläche und Besiedlung.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -3462,6 +3482,8 @@
      ]
     }
    },
+   "zustaendig": "kaum",
+   "zustaendigText": "Bestimmt überwiegend von Verhalten, Altersstruktur und Einkommen.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -3743,6 +3765,8 @@
      ]
     }
    },
+   "zustaendig": "kaum",
+   "zustaendigText": "Universitäten sind Bundessache, die Abschlüsse hängen auch davon ab, wo Menschen studieren und danach leben.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -3915,6 +3939,8 @@
      ]
     }
    },
+   "zustaendig": "teils",
+   "zustaendigText": "Pflichtschulen und Kinderbetreuung sind Landessache, Lehrpläne und Gesetze kommen vom Bund.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -4136,6 +4162,8 @@
      ]
     }
    },
+   "zustaendig": "teils",
+   "zustaendigText": "Das Land fördert Forschung mit, der größere Teil kommt von Bund und Unternehmen.",
    "ausgeblendet": true,
    "geaendert": "2026-12-01"
   },
@@ -4417,6 +4445,8 @@
      ]
     }
    },
+   "zustaendig": "teils",
+   "zustaendigText": "Das Land baut und erhält Landesstraßen, Verkehrsrecht und Kontrollen sind Bundessache.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -4698,6 +4728,8 @@
      ]
     }
    },
+   "zustaendig": "kaum",
+   "zustaendigText": "Bestimmt überwiegend von Bundesrecht, Wirtschaft und Wanderung zwischen den Ländern.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -4979,6 +5011,8 @@
      ]
     }
    },
+   "zustaendig": "kaum",
+   "zustaendigText": "Sehr kleine Fallzahlen, der Wert schwankt stark von Jahr zu Jahr.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -5190,6 +5224,8 @@
      ]
     }
    },
+   "zustaendig": "teils",
+   "zustaendigText": "Krankenanstalten sind Landessache, Planung und Finanzierung laufen gemeinsam mit dem Bund und den Sozialversicherungen.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -5336,6 +5372,8 @@
    "reihe": null,
    "quelle": "Statistik Austria, Immobilien-Durchschnittspreise 2025 (Medianpreise je m² Wohnfläche, Kaufverträge aus dem Grundbuch)",
    "quelleUrl": "https://www.statistik.at/fileadmin/announcement/2026/05/20260528Immobiliendurchschnittspreise2025.pdf",
+   "zustaendig": "teils",
+   "zustaendigText": "Das Land bestimmt Wohnbauförderung und Raumordnung, Zinsen, Nachfrage und Bundesgesetze wirken stark mit.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -5482,6 +5520,8 @@
    "reihe": null,
    "quelle": "Statistik Austria, Immobilien-Durchschnittspreise 2025 (Medianpreise je m² Wohnfläche, Kaufverträge aus dem Grundbuch)",
    "quelleUrl": "https://www.statistik.at/fileadmin/announcement/2026/05/20260528Immobiliendurchschnittspreise2025.pdf",
+   "zustaendig": "teils",
+   "zustaendigText": "Das Land bestimmt Wohnbauförderung und Raumordnung, Zinsen, Nachfrage und Bundesgesetze wirken stark mit.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -5628,6 +5668,8 @@
    "reihe": null,
    "quelle": "Statistik Austria, Immobilien-Durchschnittspreise 2025 (Medianpreise je m² Wohnfläche, Kaufverträge aus dem Grundbuch)",
    "quelleUrl": "https://www.statistik.at/fileadmin/announcement/2026/05/20260528Immobiliendurchschnittspreise2025.pdf",
+   "zustaendig": "teils",
+   "zustaendigText": "Das Land bestimmt Wohnbauförderung und Raumordnung, Zinsen, Nachfrage und Bundesgesetze wirken stark mit.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -5783,6 +5825,8 @@
    "reihe": null,
    "quelle": "KSV1870, Insolvenzstatistik Unternehmen 2025 (eröffnete und nicht eröffnete Verfahren)",
    "quelleUrl": "https://www.ksv.at/KSV1870_Insolvenzstatistik_Unternehmen_2025_final",
+   "zustaendig": "kaum",
+   "zustaendigText": "Bestimmt überwiegend von Konjunktur, Branchenstruktur und Bundesrecht.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -5938,6 +5982,8 @@
    "reihe": null,
    "quelle": "KSV1870, Insolvenzstatistik Unternehmen 2025 (eröffnete und nicht eröffnete Verfahren)",
    "quelleUrl": "https://www.ksv.at/KSV1870_Insolvenzstatistik_Unternehmen_2025_final",
+   "zustaendig": "kaum",
+   "zustaendigText": "Bestimmt überwiegend von Konjunktur, Branchenstruktur und Bundesrecht.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -6093,6 +6139,8 @@
    "reihe": null,
    "quelle": "Wirtschaftskammern Österreichs (WKÖ), Mitgliederstatistik: Kammermitgliedschaften insgesamt (aktiv und ruhend), Stand 31.12.2025",
    "quelleUrl": "https://www.wko.at/oe/statistik/bundesland/mg-zeitreihe.pdf",
+   "zustaendig": "teils",
+   "zustaendigText": "Das Land fördert Betriebsansiedlungen und Gründungen, die Branchenstruktur ist historisch gewachsen.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -6248,6 +6296,8 @@
    "reihe": null,
    "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025 (Tabellen 31 bis 39)",
    "quelleUrl": "https://www.bundeskriminalamt.at/501/files/kriminalpolizeiliche_anzeigenstatistik_2025_bf.pdf",
+   "zustaendig": "kaum",
+   "zustaendigText": "Die Polizei ist Bundessache, die Zahlen hängen auch von Lage und Größe des Landes ab.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -6394,6 +6444,8 @@
    "reihe": null,
    "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025 (Tabellen 31 bis 39)",
    "quelleUrl": "https://www.bundeskriminalamt.at/501/files/kriminalpolizeiliche_anzeigenstatistik_2025_bf.pdf",
+   "zustaendig": "kaum",
+   "zustaendigText": "Die Polizei ist Bundessache, die Zahlen hängen auch von der Art der Delikte ab.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -6624,6 +6676,8 @@
    },
    "quelle": "AMS (Arbeitsmarktservice), Arbeitslosenquote nach nationaler Definition, Jahresdurchschnitt, Stand Jänner 2026, zusammengestellt von der WKO (Statistik Austria/AMS)",
    "quelleUrl": "https://www.wko.at/oe/statistik/jahrbuch/am-alq-bl.pdf",
+   "zustaendig": "teils",
+   "zustaendigText": "Das Arbeitsmarktservice ist Bundessache, das Land wirkt über Standort-, Wirtschafts- und Qualifizierungsförderung mit.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -6779,6 +6833,8 @@
    "reihe": null,
    "quelle": "Statistik Austria, Wanderungsstatistik 2025 (Wanderungen mit dem Ausland), zitiert über WKÖ",
    "quelleUrl": "https://wko.at/statistik/bundesland/wanderung.pdf",
+   "zustaendig": "kaum",
+   "zustaendigText": "Bestimmt überwiegend von Bundesrecht, Wirtschaft und Wanderung zwischen den Ländern.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -6934,6 +6990,8 @@
    "reihe": null,
    "quelle": "Statistik Austria, Wanderungsstatistik 2025 (Wanderungen mit dem Ausland), zitiert über WKÖ",
    "quelleUrl": "https://wko.at/statistik/bundesland/wanderung.pdf",
+   "zustaendig": "kaum",
+   "zustaendigText": "Bestimmt überwiegend von Bundesrecht, Wirtschaft und Wanderung zwischen den Ländern.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -7173,6 +7231,8 @@
    },
    "quelle": "Wirtschaftskammern Österreichs (WKÖ), Mitgliederstatistik: Kammermitgliedschaften insgesamt (aktiv und ruhend), Stand 31.12.2025",
    "quelleUrl": "https://www.wko.at/oe/statistik/bundesland/mg-zeitreihe.pdf",
+   "zustaendig": "teils",
+   "zustaendigText": "Das Land fördert Betriebsansiedlungen und Gründungen, die Branchenstruktur ist historisch gewachsen.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -7328,6 +7388,8 @@
    "reihe": null,
    "quelle": "Sozialministerium (BMASGPK), Krankenanstaltenstatistik: stationäre Aufenthalte aller Krankenanstalten nach Standort, Jahresmeldung 2025 (Stand Aug/Sep 2026)",
    "quelleUrl": "https://www.sozialministerium.gv.at",
+   "zustaendig": "teils",
+   "zustaendigText": "Krankenanstalten sind Landessache, Planung und Finanzierung laufen gemeinsam mit dem Bund und den Sozialversicherungen.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -7471,6 +7533,8 @@
    ],
    "ohneTrend": true,
    "quelleUrl": "https://staatsschulden.at/bundeslaender",
+   "zustaendig": "direkt",
+   "zustaendigText": "Landesfinanzen: Budget, Schulden und Haftungen legt das Land (mit seinen Beteiligungen) selbst fest.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   },
@@ -7601,6 +7665,8 @@
    ],
    "ohneTrend": true,
    "quelleUrl": "https://www.wko.at/oe/statistik/bundesland/laender.pdf",
+   "zustaendig": "direkt",
+   "zustaendigText": "Landesfinanzen: Budget, Schulden und Haftungen legt das Land (mit seinen Beteiligungen) selbst fest.",
    "ausgeblendet": false,
    "geaendert": "2026-12-01"
   }
