@@ -3447,6 +3447,855 @@
    "geaendert": "2026-12-01"
   },
   {
+   "id": "medianAlter",
+   "name": "Alter der Bevölkerung",
+   "gruppe": "Bevölkerung und Gesellschaft",
+   "typ": "neutral",
+   "dez": 1,
+   "suffix": " Jahre",
+   "diffEinheit": "Jahre",
+   "einheit": "Medianalter der Bevölkerung (die eine Hälfte ist jünger, die andere älter)",
+   "rangText": "Rang 1 = höchstes Alter",
+   "erklaerung": "Das Alter, bei dem die Hälfte der Bevölkerung jünger und die andere Hälfte älter ist. Ohne Wertung: Ein niedriges Alter steht für viele junge Menschen und Zuzug, ein hohes für viele Ältere. Das hat Vor- und Nachteile.",
+   "relativ": false,
+   "ohneTrend": false,
+   "trendInfo": null,
+   "periode": "2025",
+   "vorPeriode": "2020",
+   "schwelle": 1.3,
+   "schwelleArt": "absolut",
+   "dataset": "demo_r_pjanind3",
+   "oesterreich": {
+    "wert": 43.8,
+    "wertVor": 43.5
+   },
+   "anzahl": 9,
+   "laender": [
+    {
+     "code": "AT11",
+     "name": "Burgenland",
+     "kurz": "Bgld.",
+     "wert": 49.2,
+     "wertVor": 47.8,
+     "diff": 1.4,
+     "richtung": "steigend",
+     "urteil": null,
+     "rang": 1,
+     "rangVor": 1,
+     "prozent": 2.9
+    },
+    {
+     "code": "AT21",
+     "name": "Kärnten",
+     "kurz": "Ktn.",
+     "wert": 48,
+     "wertVor": 47.2,
+     "diff": 0.8,
+     "richtung": "stabil",
+     "urteil": null,
+     "rang": 2,
+     "rangVor": 2,
+     "prozent": 1.7
+    },
+    {
+     "code": "AT12",
+     "name": "Niederösterreich",
+     "kurz": "NÖ",
+     "wert": 46.2,
+     "wertVor": 45.6,
+     "diff": 0.6,
+     "richtung": "stabil",
+     "urteil": null,
+     "rang": 3,
+     "rangVor": 3,
+     "prozent": 1.3
+    },
+    {
+     "code": "AT22",
+     "name": "Steiermark",
+     "kurz": "Stmk.",
+     "wert": 45.6,
+     "wertVor": 45.1,
+     "diff": 0.5,
+     "richtung": "stabil",
+     "urteil": null,
+     "rang": 4,
+     "rangVor": 4,
+     "prozent": 1.1
+    },
+    {
+     "code": "AT32",
+     "name": "Salzburg",
+     "kurz": "Sbg.",
+     "wert": 43.9,
+     "wertVor": 43.2,
+     "diff": 0.7,
+     "richtung": "stabil",
+     "urteil": null,
+     "rang": 5,
+     "rangVor": 6,
+     "prozent": 1.6
+    },
+    {
+     "code": "AT31",
+     "name": "Oberösterreich",
+     "kurz": "OÖ",
+     "wert": 43.7,
+     "wertVor": 43.3,
+     "diff": 0.4,
+     "richtung": "stabil",
+     "urteil": null,
+     "rang": 6,
+     "rangVor": 5,
+     "prozent": 0.9
+    },
+    {
+     "code": "AT33",
+     "name": "Tirol",
+     "kurz": "Tirol",
+     "wert": 43.6,
+     "wertVor": 42.7,
+     "diff": 0.9,
+     "richtung": "stabil",
+     "urteil": null,
+     "rang": 7,
+     "rangVor": 7,
+     "prozent": 2.1
+    },
+    {
+     "code": "AT34",
+     "name": "Vorarlberg",
+     "kurz": "Vbg.",
+     "wert": 42.7,
+     "wertVor": 41.9,
+     "diff": 0.8,
+     "richtung": "stabil",
+     "urteil": null,
+     "rang": 8,
+     "rangVor": 8,
+     "prozent": 1.9
+    },
+    {
+     "code": "AT13",
+     "name": "Wien",
+     "kurz": "Wien",
+     "wert": 39.7,
+     "wertVor": 39.7,
+     "diff": 0,
+     "richtung": "stabil",
+     "urteil": null,
+     "rang": 9,
+     "rangVor": 9,
+     "prozent": 0
+    }
+   ],
+   "reihe": {
+    "jahre": [
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "einheitText": null,
+    "laender": {
+     "AT11": [
+      46.1,
+      46.3,
+      46.7,
+      47,
+      47.4,
+      47.8,
+      48,
+      48.3,
+      48.4,
+      48.8,
+      49.2
+     ],
+     "AT12": [
+      44.6,
+      44.7,
+      44.9,
+      45.2,
+      45.4,
+      45.6,
+      45.8,
+      45.9,
+      45.8,
+      46,
+      46.2
+     ],
+     "AT13": [
+      40.1,
+      39.7,
+      39.6,
+      39.5,
+      39.6,
+      39.7,
+      39.8,
+      39.9,
+      39.7,
+      39.7,
+      39.7
+     ],
+     "AT21": [
+      45.7,
+      45.9,
+      46.2,
+      46.6,
+      46.9,
+      47.2,
+      47.5,
+      47.6,
+      47.6,
+      47.7,
+      48
+     ],
+     "AT22": [
+      44.1,
+      44.2,
+      44.5,
+      44.7,
+      44.9,
+      45.1,
+      45.3,
+      45.4,
+      45.3,
+      45.4,
+      45.6
+     ],
+     "AT31": [
+      42.8,
+      42.8,
+      42.9,
+      43,
+      43.1,
+      43.3,
+      43.4,
+      43.5,
+      43.4,
+      43.5,
+      43.7
+     ],
+     "AT32": [
+      42.6,
+      42.6,
+      42.8,
+      42.9,
+      43.1,
+      43.2,
+      43.4,
+      43.5,
+      43.5,
+      43.7,
+      43.9
+     ],
+     "AT33": [
+      41.9,
+      41.8,
+      42,
+      42.2,
+      42.4,
+      42.7,
+      42.9,
+      43.1,
+      43.2,
+      43.4,
+      43.6
+     ],
+     "AT34": [
+      41.2,
+      41.3,
+      41.3,
+      41.5,
+      41.7,
+      41.9,
+      42.2,
+      42.3,
+      42.4,
+      42.5,
+      42.7
+     ]
+    }
+   },
+   "zustaendig": "kaum",
+   "zustaendigText": "Bestimmt überwiegend von Geburten, Lebenserwartung und Wanderung.",
+   "ausgeblendet": false,
+   "geaendert": "2026-12-14"
+  },
+  {
+   "id": "altersabhaengigkeit",
+   "name": "Ältere im Verhältnis zum Erwerbsalter",
+   "gruppe": "Bevölkerung und Gesellschaft",
+   "typ": "neutral",
+   "dez": 1,
+   "suffix": "",
+   "diffEinheit": "pro 100",
+   "einheit": "Menschen ab 65 Jahren pro 100 Menschen im Alter von 15 bis 64 Jahren",
+   "rangText": "Rang 1 = meiste Ältere je 100 im Erwerbsalter",
+   "erklaerung": "Wie viele Menschen ab 65 Jahren auf 100 Menschen zwischen 15 und 64 Jahren kommen. Ein hoher Wert bedeutet, dass weniger Menschen im Erwerbsalter für Pensionen und Pflege aufkommen. Ohne Wertung, weil er vor allem Folge der Alterung und der Zu- und Abwanderung ist.",
+   "relativ": false,
+   "ohneTrend": false,
+   "trendInfo": null,
+   "periode": "2025",
+   "vorPeriode": "2020",
+   "schwelle": 0.93,
+   "schwelleArt": "absolut",
+   "dataset": "demo_r_pjanind3",
+   "oesterreich": {
+    "wert": 30.9,
+    "wertVor": 28.6
+   },
+   "anzahl": 9,
+   "laender": [
+    {
+     "code": "AT11",
+     "name": "Burgenland",
+     "kurz": "Bgld.",
+     "wert": 39.5,
+     "wertVor": 34.4,
+     "diff": 5.1,
+     "richtung": "steigend",
+     "urteil": null,
+     "rang": 1,
+     "rangVor": 1,
+     "prozent": 14.8
+    },
+    {
+     "code": "AT21",
+     "name": "Kärnten",
+     "kurz": "Ktn.",
+     "wert": 38.3,
+     "wertVor": 34.2,
+     "diff": 4.1,
+     "richtung": "steigend",
+     "urteil": null,
+     "rang": 2,
+     "rangVor": 2,
+     "prozent": 12
+    },
+    {
+     "code": "AT22",
+     "name": "Steiermark",
+     "kurz": "Stmk.",
+     "wert": 34.2,
+     "wertVor": 31,
+     "diff": 3.2,
+     "richtung": "steigend",
+     "urteil": null,
+     "rang": 3,
+     "rangVor": 4,
+     "prozent": 10.3
+    },
+    {
+     "code": "AT12",
+     "name": "Niederösterreich",
+     "kurz": "NÖ",
+     "wert": 33.9,
+     "wertVor": 31.1,
+     "diff": 2.8,
+     "richtung": "steigend",
+     "urteil": null,
+     "rang": 4,
+     "rangVor": 3,
+     "prozent": 9
+    },
+    {
+     "code": "AT32",
+     "name": "Salzburg",
+     "kurz": "Sbg.",
+     "wert": 31.5,
+     "wertVor": 28.5,
+     "diff": 3,
+     "richtung": "steigend",
+     "urteil": null,
+     "rang": 5,
+     "rangVor": 5,
+     "prozent": 10.5
+    },
+    {
+     "code": "AT31",
+     "name": "Oberösterreich",
+     "kurz": "OÖ",
+     "wert": 31.1,
+     "wertVor": 28.2,
+     "diff": 2.9,
+     "richtung": "steigend",
+     "urteil": null,
+     "rang": 6,
+     "rangVor": 6,
+     "prozent": 10.3
+    },
+    {
+     "code": "AT33",
+     "name": "Tirol",
+     "kurz": "Tirol",
+     "wert": 30.1,
+     "wertVor": 27.1,
+     "diff": 3,
+     "richtung": "steigend",
+     "urteil": null,
+     "rang": 7,
+     "rangVor": 7,
+     "prozent": 11.1
+    },
+    {
+     "code": "AT34",
+     "name": "Vorarlberg",
+     "kurz": "Vbg.",
+     "wert": 28.8,
+     "wertVor": 26.4,
+     "diff": 2.4,
+     "richtung": "steigend",
+     "urteil": null,
+     "rang": 8,
+     "rangVor": 8,
+     "prozent": 9.1
+    },
+    {
+     "code": "AT13",
+     "name": "Wien",
+     "kurz": "Wien",
+     "wert": 23.9,
+     "wertVor": 23.9,
+     "diff": 0,
+     "richtung": "stabil",
+     "urteil": null,
+     "rang": 9,
+     "rangVor": 9,
+     "prozent": 0
+    }
+   ],
+   "reihe": {
+    "jahre": [
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "einheitText": null,
+    "laender": {
+     "AT11": [
+      31.2,
+      31.6,
+      32.3,
+      33,
+      33.7,
+      34.4,
+      35.2,
+      36,
+      36.8,
+      38,
+      39.5
+     ],
+     "AT12": [
+      29.8,
+      29.9,
+      30.1,
+      30.4,
+      30.7,
+      31.1,
+      31.5,
+      32,
+      32.4,
+      33.1,
+      33.9
+     ],
+     "AT13": [
+      24.6,
+      24.2,
+      24,
+      23.8,
+      23.9,
+      23.9,
+      24,
+      24,
+      23.7,
+      23.7,
+      23.9
+     ],
+     "AT21": [
+      31.3,
+      31.6,
+      32.2,
+      32.8,
+      33.5,
+      34.2,
+      34.7,
+      35.6,
+      36.2,
+      37.2,
+      38.3
+     ],
+     "AT22": [
+      29.3,
+      29.5,
+      29.8,
+      30.1,
+      30.5,
+      31,
+      31.5,
+      32.1,
+      32.5,
+      33.3,
+      34.2
+     ],
+     "AT31": [
+      26.6,
+      26.7,
+      27,
+      27.4,
+      27.7,
+      28.2,
+      28.6,
+      29.1,
+      29.5,
+      30.2,
+      31.1
+     ],
+     "AT32": [
+      26.6,
+      26.8,
+      27.2,
+      27.6,
+      28.1,
+      28.5,
+      29,
+      29.7,
+      30.1,
+      30.6,
+      31.5
+     ],
+     "AT33": [
+      25.5,
+      25.6,
+      25.9,
+      26.3,
+      26.7,
+      27.1,
+      27.5,
+      28.1,
+      28.5,
+      29.2,
+      30.1
+     ],
+     "AT34": [
+      24.8,
+      25,
+      25.3,
+      25.6,
+      26,
+      26.4,
+      26.8,
+      27.3,
+      27.5,
+      28.1,
+      28.8
+     ]
+    }
+   },
+   "zustaendig": "kaum",
+   "zustaendigText": "Bestimmt überwiegend von Geburten, Lebenserwartung und Wanderung.",
+   "ausgeblendet": false,
+   "geaendert": "2026-12-14"
+  },
+  {
+   "id": "neet",
+   "name": "Junge Menschen ohne Job und Ausbildung",
+   "gruppe": "Bildung und Forschung",
+   "typ": "niedrig",
+   "dez": 1,
+   "suffix": " %",
+   "diffEinheit": "Prozentpunkte",
+   "einheit": "Anteil der 15- bis 29-Jährigen, die weder arbeiten noch in Ausbildung oder Weiterbildung sind",
+   "rangText": "Rang 1 = geringster Anteil",
+   "erklaerung": "Wie viele junge Menschen weder einen Job haben noch eine Schule, Lehre oder Weiterbildung besuchen. Die Stichprobe ist pro Bundesland klein, die Werte schwanken deshalb von Jahr zu Jahr.",
+   "relativ": false,
+   "ohneTrend": false,
+   "trendInfo": null,
+   "periode": "2025",
+   "vorPeriode": "2020",
+   "schwelle": 0.31,
+   "schwelleArt": "absolut",
+   "dataset": "edat_lfse_22",
+   "oesterreich": {
+    "wert": 10.3,
+    "wertVor": 9.5
+   },
+   "anzahl": 9,
+   "laender": [
+    {
+     "code": "AT32",
+     "name": "Salzburg",
+     "kurz": "Sbg.",
+     "wert": 7.3,
+     "wertVor": 8.6,
+     "diff": -1.3,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "rang": 1,
+     "rangVor": 5,
+     "prozent": -15.1
+    },
+    {
+     "code": "AT33",
+     "name": "Tirol",
+     "kurz": "Tirol",
+     "wert": 7.4,
+     "wertVor": 8,
+     "diff": -0.6,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "rang": 2,
+     "rangVor": 1,
+     "prozent": -7.5
+    },
+    {
+     "code": "AT21",
+     "name": "Kärnten",
+     "kurz": "Ktn.",
+     "wert": 8.7,
+     "wertVor": 10,
+     "diff": -1.3,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "rang": 3,
+     "rangVor": 7,
+     "prozent": -13
+    },
+    {
+     "code": "AT12",
+     "name": "Niederösterreich",
+     "kurz": "NÖ",
+     "wert": 9.2,
+     "wertVor": 8.2,
+     "diff": 1,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "rang": 4,
+     "rangVor": 3,
+     "prozent": 12.2
+    },
+    {
+     "code": "AT11",
+     "name": "Burgenland",
+     "kurz": "Bgld.",
+     "wert": 9.4,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 5,
+     "rangVor": null,
+     "prozent": null
+    },
+    {
+     "code": "AT31",
+     "name": "Oberösterreich",
+     "kurz": "OÖ",
+     "wert": 9.6,
+     "wertVor": 8,
+     "diff": 1.6,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "rang": 6,
+     "rangVor": 1,
+     "prozent": 20
+    },
+    {
+     "code": "AT34",
+     "name": "Vorarlberg",
+     "kurz": "Vbg.",
+     "wert": 10.4,
+     "wertVor": 8.6,
+     "diff": 1.8,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "rang": 7,
+     "rangVor": 5,
+     "prozent": 20.9
+    },
+    {
+     "code": "AT22",
+     "name": "Steiermark",
+     "kurz": "Stmk.",
+     "wert": 11.2,
+     "wertVor": 8.4,
+     "diff": 2.8,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "rang": 8,
+     "rangVor": 4,
+     "prozent": 33.3
+    },
+    {
+     "code": "AT13",
+     "name": "Wien",
+     "kurz": "Wien",
+     "wert": 12.9,
+     "wertVor": 13.3,
+     "diff": -0.4,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "rang": 9,
+     "rangVor": 8,
+     "prozent": -3
+    }
+   ],
+   "reihe": {
+    "jahre": [
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "einheitText": null,
+    "laender": {
+     "AT11": [
+      8.1,
+      10.6,
+      8,
+      9.9,
+      null,
+      null,
+      8.9,
+      9.6,
+      8.5,
+      null,
+      9.4
+     ],
+     "AT12": [
+      7.9,
+      8.3,
+      7.7,
+      6.9,
+      8.3,
+      8.2,
+      8.8,
+      9.4,
+      8.3,
+      8.1,
+      9.2
+     ],
+     "AT13": [
+      12.8,
+      13.4,
+      11.8,
+      12.4,
+      11.5,
+      13.3,
+      12.2,
+      12.6,
+      13.3,
+      12.7,
+      12.9
+     ],
+     "AT21": [
+      9.9,
+      9.1,
+      8.7,
+      8,
+      9,
+      10,
+      8.8,
+      8,
+      7.9,
+      7.9,
+      8.7
+     ],
+     "AT22": [
+      7.7,
+      6.7,
+      7.2,
+      6.6,
+      7.3,
+      8.4,
+      7.7,
+      7.7,
+      8,
+      8,
+      11.2
+     ],
+     "AT31": [
+      6.6,
+      7.2,
+      7.4,
+      7.4,
+      5.9,
+      8,
+      8.5,
+      7.1,
+      8.6,
+      8.5,
+      9.6
+     ],
+     "AT32": [
+      6.2,
+      6.8,
+      5.5,
+      6.3,
+      6.6,
+      8.6,
+      8.5,
+      6.9,
+      7.1,
+      6.7,
+      7.3
+     ],
+     "AT33": [
+      6.5,
+      6.4,
+      6.9,
+      6.6,
+      6.9,
+      8,
+      8.3,
+      6.3,
+      6.9,
+      6.3,
+      7.4
+     ],
+     "AT34": [
+      8.2,
+      7.8,
+      7.8,
+      8.7,
+      7.9,
+      8.6,
+      9.3,
+      8.7,
+      9.1,
+      11.1,
+      10.4
+     ]
+    }
+   },
+   "zustaendig": "teils",
+   "zustaendigText": "Das Land organisiert Berufsschulen, Lehrlingsförderung und Jugendcoaching mit, das Arbeitsmarktservice ist Bundessache.",
+   "ausgeblendet": false,
+   "geaendert": "2026-12-14"
+  },
+  {
    "id": "bevoelkerungsdichte",
    "name": "Bevölkerungsdichte",
    "gruppe": "Bevölkerung und Gesellschaft",
@@ -7960,6 +8809,163 @@
    "geaendert": "2026-12-01"
   },
   {
+   "id": "erneuerbare",
+   "name": "Erneuerbare Energie",
+   "gruppe": "Bevölkerung und Gesellschaft",
+   "typ": "neutral",
+   "dez": 1,
+   "suffix": " %",
+   "diffEinheit": "Prozentpunkte",
+   "einheit": "Direkt eingesetzte erneuerbare Energie (zum Beispiel Holz, Pellets, Solarwärme, Umgebungswärme) in % des energetischen Endverbrauchs, darunter die Menge",
+   "rangText": "Rang 1 = höchster Anteil",
+   "erklaerung": "Wie viel Prozent des Energieverbrauchs der Endverbraucher direkt aus erneuerbaren Quellen stammt, zum Beispiel Holz, Pellets, Solar- und Umgebungswärme. Darunter steht die Menge in Terajoule. Wichtig: Strom und Fernwärme zählen in dieser Statistik nicht als erneuerbar, auch wenn sie zum Teil aus Wasserkraft, Wind, Sonne oder Biomasse stammen. Deshalb liegt der Wert niedriger als der EU-Anteil erneuerbarer Energie für Österreich, und Länder mit viel Strom und Fernwärme, vor allem Wien, schneiden schlechter ab, als es ihrem tatsächlichen Anteil entspricht. Ohne Wertung. Für diesen Wert liegt nur ein Jahr vor, deshalb gibt es keinen Pfeil.",
+   "relativ": false,
+   "ohneTrend": true,
+   "trendInfo": null,
+   "periode": "2025",
+   "vorPeriode": null,
+   "schwelle": 0.65,
+   "schwelleArt": "relativ",
+   "dataset": "Handdaten",
+   "oesterreich": null,
+   "anzahl": 9,
+   "laender": [
+    {
+     "code": "AT21",
+     "name": "Kärnten",
+     "kurz": "Ktn.",
+     "wert": 29.99529076353269,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 1,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "23 567 TJ"
+    },
+    {
+     "code": "AT11",
+     "name": "Burgenland",
+     "kurz": "Bgld.",
+     "wert": 27.349019364063032,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 2,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "8 799 TJ"
+    },
+    {
+     "code": "AT22",
+     "name": "Steiermark",
+     "kurz": "Stmk.",
+     "wert": 26.35645653351581,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 3,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "46 220 TJ"
+    },
+    {
+     "code": "AT32",
+     "name": "Salzburg",
+     "kurz": "Sbg.",
+     "wert": 24.191324468675216,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 4,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "15 264 TJ"
+    },
+    {
+     "code": "AT12",
+     "name": "Niederösterreich",
+     "kurz": "NÖ",
+     "wert": 20.71634756995582,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 5,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "52 749 TJ"
+    },
+    {
+     "code": "AT31",
+     "name": "Oberösterreich",
+     "kurz": "OÖ",
+     "wert": 20.650744419657883,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 6,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "46 008 TJ"
+    },
+    {
+     "code": "AT33",
+     "name": "Tirol",
+     "kurz": "Tirol",
+     "wert": 20.2043300261867,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 7,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "16 434 TJ"
+    },
+    {
+     "code": "AT34",
+     "name": "Vorarlberg",
+     "kurz": "Vbg.",
+     "wert": 19.41661992146807,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 8,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "7 269 TJ"
+    },
+    {
+     "code": "AT13",
+     "name": "Wien",
+     "kurz": "Wien",
+     "wert": 5.581035815511466,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 9,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "6 498 TJ"
+    }
+   ],
+   "reihe": null,
+   "quelle": "Statistik Austria, Energiebilanzen 2025 (Energetischer Endverbrauch nach Bundesländern), über WKÖ",
+   "quelleUrl": "https://www.wko.at/oe/statistik/bundesland/energie-energetendverbr.pdf",
+   "zustaendig": "kaum",
+   "zustaendigText": "Bestimmt überwiegend von Geografie (Wasserkraft, Wald), Siedlungsstruktur und Bundesrecht, das Land fördert Ausbau und Heizungstausch mit.",
+   "ausgeblendet": false,
+   "geaendert": "2026-12-14"
+  },
+  {
    "id": "schulMathe",
    "name": "Mathematik, 4. Schulstufe",
    "gruppe": "Bildung und Forschung",
@@ -8538,9 +9544,9 @@
    "code": "AT33",
    "name": "Tirol",
    "kurz": "Tirol",
-   "n": 19,
-   "durchschnittsrang": 3.32,
-   "besser": 8,
+   "n": 20,
+   "durchschnittsrang": 3.25,
+   "besser": 9,
    "schlechter": 1,
    "unveraendert": 6,
    "erste": 4,
@@ -8571,6 +9577,10 @@
      "name": "Armut oder soziale Ausgrenzung"
     },
     {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
      "id": "schulabbruch",
      "name": "Frühe Schulabgänger"
     },
@@ -8585,7 +9595,7 @@
      "name": "Insolvenzen je 1.000 Unternehmen"
     }
    ],
-   "durchschnittsrangVor": 4.14,
+   "durchschnittsrangVor": 3.93,
    "platzVor": 4,
    "platz": 1
   },
@@ -8593,12 +9603,12 @@
    "code": "AT32",
    "name": "Salzburg",
    "kurz": "Sbg.",
-   "n": 18,
-   "durchschnittsrang": 3.72,
-   "besser": 8,
+   "n": 19,
+   "durchschnittsrang": 3.58,
+   "besser": 9,
    "schlechter": 3,
    "unveraendert": 3,
-   "erste": 3,
+   "erste": 4,
    "letzte": 0,
    "besserListe": [
     {
@@ -8620,6 +9630,10 @@
     {
      "id": "einkommen",
      "name": "Haushaltseinkommen pro Kopf"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
      "id": "verkehrstote",
@@ -8648,7 +9662,7 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 3.64,
+   "durchschnittsrangVor": 3.73,
    "platzVor": 1,
    "platz": 2
   },
@@ -8656,10 +9670,10 @@
    "code": "AT31",
    "name": "Oberösterreich",
    "kurz": "OÖ",
-   "n": 19,
-   "durchschnittsrang": 4.42,
+   "n": 20,
+   "durchschnittsrang": 4.5,
    "besser": 2,
-   "schlechter": 7,
+   "schlechter": 8,
    "unveraendert": 6,
    "erste": 1,
    "letzte": 0,
@@ -8683,6 +9697,10 @@
      "name": "Armut oder soziale Ausgrenzung"
     },
     {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
      "id": "schulabbruch",
      "name": "Frühe Schulabgänger"
     },
@@ -8703,18 +9721,18 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 3.93,
-   "platzVor": 3,
+   "durchschnittsrangVor": 3.73,
+   "platzVor": 1,
    "platz": 3
   },
   {
    "code": "AT34",
    "name": "Vorarlberg",
    "kurz": "Vbg.",
-   "n": 19,
-   "durchschnittsrang": 4.71,
+   "n": 20,
+   "durchschnittsrang": 4.83,
    "besser": 3,
-   "schlechter": 3,
+   "schlechter": 4,
    "unveraendert": 8,
    "erste": 2,
    "letzte": 0,
@@ -8738,6 +9756,10 @@
      "name": "Armut oder soziale Ausgrenzung"
     },
     {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
      "id": "straftaten",
      "name": "Straftaten"
     },
@@ -8746,7 +9768,7 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 3.57,
+   "durchschnittsrangVor": 3.67,
    "platzVor": 1,
    "platz": 4
   },
@@ -8754,10 +9776,10 @@
    "code": "AT22",
    "name": "Steiermark",
    "kurz": "Stmk.",
-   "n": 19,
-   "durchschnittsrang": 4.79,
+   "n": 20,
+   "durchschnittsrang": 4.95,
    "besser": 6,
-   "schlechter": 4,
+   "schlechter": 5,
    "unveraendert": 5,
    "erste": 1,
    "letzte": 0,
@@ -8793,6 +9815,10 @@
      "name": "Armut oder soziale Ausgrenzung"
     },
     {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
      "id": "saeuglingssterblichkeit",
      "name": "Säuglingssterblichkeit"
     },
@@ -8805,7 +9831,7 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 4.93,
+   "durchschnittsrangVor": 4.87,
    "platzVor": 5,
    "platz": 5
   },
@@ -8813,10 +9839,10 @@
    "code": "AT12",
    "name": "Niederösterreich",
    "kurz": "NÖ",
-   "n": 19,
-   "durchschnittsrang": 5.05,
+   "n": 20,
+   "durchschnittsrang": 5,
    "besser": 5,
-   "schlechter": 4,
+   "schlechter": 5,
    "unveraendert": 6,
    "erste": 1,
    "letzte": 0,
@@ -8848,6 +9874,10 @@
      "name": "Wirtschaftsleistung pro Kopf"
     },
     {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
      "id": "schulabbruch",
      "name": "Frühe Schulabgänger"
     },
@@ -8860,17 +9890,17 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 5.68,
+   "durchschnittsrangVor": 5.5,
    "platzVor": 6,
-   "platz": 6
+   "platz": 5
   },
   {
    "code": "AT21",
    "name": "Kärnten",
    "kurz": "Ktn.",
-   "n": 18,
-   "durchschnittsrang": 5.17,
-   "besser": 7,
+   "n": 19,
+   "durchschnittsrang": 5.05,
+   "besser": 8,
    "schlechter": 1,
    "unveraendert": 6,
    "erste": 1,
@@ -8897,6 +9927,10 @@
      "name": "Haushaltseinkommen pro Kopf"
     },
     {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
      "id": "saeuglingssterblichkeit",
      "name": "Säuglingssterblichkeit"
     },
@@ -8911,16 +9945,16 @@
      "name": "Armut oder soziale Ausgrenzung"
     }
    ],
-   "durchschnittsrangVor": 5.68,
-   "platzVor": 6,
+   "durchschnittsrangVor": 5.77,
+   "platzVor": 7,
    "platz": 7
   },
   {
    "code": "AT11",
    "name": "Burgenland",
    "kurz": "Bgld.",
-   "n": 18,
-   "durchschnittsrang": 5.28,
+   "n": 19,
+   "durchschnittsrang": 5.26,
    "besser": 6,
    "schlechter": 1,
    "unveraendert": 7,
@@ -8966,13 +10000,13 @@
    "code": "AT13",
    "name": "Wien",
    "kurz": "Wien",
-   "n": 19,
-   "durchschnittsrang": 7.37,
-   "besser": 4,
+   "n": 20,
+   "durchschnittsrang": 7.45,
+   "besser": 5,
    "schlechter": 5,
    "unveraendert": 6,
    "erste": 2,
-   "letzte": 13,
+   "letzte": 14,
    "besserListe": [
     {
      "id": "beschaeftigung",
@@ -8985,6 +10019,10 @@
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
      "id": "schulabbruch",
@@ -9013,7 +10051,7 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 7.29,
+   "durchschnittsrangVor": 7.33,
    "platzVor": 9,
    "platz": 9
   }
@@ -9068,11 +10106,11 @@
    "koalitionSeit": "März 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 8,
+   "n": 9,
    "zuKurz": false,
    "besser": 2,
    "schlechter": 2,
-   "unveraendert": 4,
+   "unveraendert": 5,
    "besserListe": [
     {
      "id": "armut",
@@ -9114,10 +10152,10 @@
    "koalitionSeit": "April 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 8,
+   "n": 9,
    "zuKurz": false,
    "besser": 4,
-   "schlechter": 3,
+   "schlechter": 4,
    "unveraendert": 1,
    "besserListe": [
     {
@@ -9141,6 +10179,10 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
      "id": "verkehrstote",
@@ -9172,10 +10214,10 @@
    "koalitionSeit": "Oktober 2021",
    "basis": 2021,
    "bis": 2025,
-   "n": 8,
+   "n": 9,
    "zuKurz": false,
    "besser": 4,
-   "schlechter": 3,
+   "schlechter": 4,
    "unveraendert": 1,
    "besserListe": [
     {
@@ -9201,6 +10243,10 @@
      "name": "Armut oder soziale Ausgrenzung"
     },
     {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
      "id": "saeuglingssterblichkeit",
      "name": "Säuglingssterblichkeit"
     },
@@ -9216,10 +10262,10 @@
    "koalitionSeit": "Juni 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 8,
+   "n": 9,
    "zuKurz": false,
    "besser": 1,
-   "schlechter": 4,
+   "schlechter": 5,
    "unveraendert": 3,
    "besserListe": [
     {
@@ -9231,6 +10277,10 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
      "id": "verkehrstote",
@@ -9252,10 +10302,10 @@
    "koalitionSeit": "November 2022",
    "basis": 2022,
    "bis": 2025,
-   "n": 8,
+   "n": 9,
    "zuKurz": false,
    "besser": 2,
-   "schlechter": 3,
+   "schlechter": 4,
    "unveraendert": 3,
    "besserListe": [
     {
@@ -9271,6 +10321,10 @@
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
      "id": "verkehrstote",
@@ -9331,10 +10385,10 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 6,
    "zuKurz": false,
    "besser": 0,
-   "schlechter": 3,
+   "schlechter": 4,
    "unveraendert": 2,
    "besserListe": [],
    "schlechterListe": [
@@ -9345,6 +10399,10 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
      "id": "arbeitslosigkeitAms",
@@ -9358,11 +10416,11 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 6,
    "zuKurz": false,
    "besser": 0,
    "schlechter": 3,
-   "unveraendert": 2,
+   "unveraendert": 3,
    "besserListe": [],
    "schlechterListe": [
     {
@@ -9385,16 +10443,20 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 6,
    "zuKurz": false,
    "besser": 0,
-   "schlechter": 2,
+   "schlechter": 3,
    "unveraendert": 3,
    "besserListe": [],
    "schlechterListe": [
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
      "id": "arbeitslosigkeitAms",
@@ -9408,10 +10470,10 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 6,
    "zuKurz": false,
    "besser": 0,
-   "schlechter": 3,
+   "schlechter": 4,
    "unveraendert": 2,
    "besserListe": [],
    "schlechterListe": [
@@ -9422,6 +10484,10 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
      "id": "arbeitslosigkeitAms",
@@ -9435,10 +10501,10 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 6,
    "zuKurz": false,
    "besser": 1,
-   "schlechter": 2,
+   "schlechter": 3,
    "unveraendert": 2,
    "besserListe": [
     {
@@ -9452,6 +10518,10 @@
      "name": "Weiterbildung Erwachsener"
     },
     {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
      "id": "arbeitslosigkeitAms",
      "name": "Arbeitslosenquote (AMS)"
     }
@@ -9463,10 +10533,10 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 6,
    "zuKurz": false,
    "besser": 0,
-   "schlechter": 3,
+   "schlechter": 4,
    "unveraendert": 2,
    "besserListe": [],
    "schlechterListe": [
@@ -9477,6 +10547,10 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
      "id": "arbeitslosigkeitAms",
@@ -9490,16 +10564,20 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 6,
    "zuKurz": false,
    "besser": 0,
-   "schlechter": 2,
+   "schlechter": 3,
    "unveraendert": 3,
    "besserListe": [],
    "schlechterListe": [
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
      "id": "arbeitslosigkeitAms",
@@ -9513,12 +10591,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 6,
    "zuKurz": false,
-   "besser": 0,
+   "besser": 1,
    "schlechter": 2,
    "unveraendert": 3,
-   "besserListe": [],
+   "besserListe": [
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    }
+   ],
    "schlechterListe": [
     {
      "id": "armut",
@@ -9536,9 +10619,9 @@
    "code": "AT33",
    "name": "Tirol",
    "kurz": "Tirol",
-   "n": 12,
-   "durchschnittsrang": 3.17,
-   "besser": 6,
+   "n": 13,
+   "durchschnittsrang": 3.08,
+   "besser": 7,
    "schlechter": 0,
    "unveraendert": 2,
    "erste": 3,
@@ -9561,6 +10644,10 @@
      "name": "Armut oder soziale Ausgrenzung"
     },
     {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
      "id": "schulabbruch",
      "name": "Frühe Schulabgänger"
     },
@@ -9570,7 +10657,7 @@
     }
    ],
    "schlechterListe": [],
-   "durchschnittsrangVor": 4.29,
+   "durchschnittsrangVor": 3.88,
    "platzVor": 3,
    "platz": 1
   },
@@ -9578,12 +10665,12 @@
    "code": "AT32",
    "name": "Salzburg",
    "kurz": "Sbg.",
-   "n": 11,
-   "durchschnittsrang": 3.55,
-   "besser": 4,
+   "n": 12,
+   "durchschnittsrang": 3.33,
+   "besser": 5,
    "schlechter": 1,
    "unveraendert": 2,
-   "erste": 2,
+   "erste": 3,
    "letzte": 0,
    "besserListe": [
     {
@@ -9599,6 +10686,10 @@
      "name": "Weiterbildung Erwachsener"
     },
     {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
      "id": "verkehrstote",
      "name": "Verkehrstote"
     }
@@ -9609,18 +10700,18 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 3.29,
-   "platzVor": 1,
+   "durchschnittsrangVor": 3.5,
+   "platzVor": 2,
    "platz": 2
   },
   {
    "code": "AT31",
    "name": "Oberösterreich",
    "kurz": "OÖ",
-   "n": 12,
-   "durchschnittsrang": 4.17,
+   "n": 13,
+   "durchschnittsrang": 4.31,
    "besser": 2,
-   "schlechter": 4,
+   "schlechter": 5,
    "unveraendert": 2,
    "erste": 1,
    "letzte": 0,
@@ -9638,6 +10729,10 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
      "id": "schulabbruch",
@@ -9652,61 +10747,18 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 3.57,
-   "platzVor": 2,
+   "durchschnittsrangVor": 3.25,
+   "platzVor": 1,
    "platz": 3
-  },
-  {
-   "code": "AT22",
-   "name": "Steiermark",
-   "kurz": "Stmk.",
-   "n": 12,
-   "durchschnittsrang": 4.58,
-   "besser": 4,
-   "schlechter": 2,
-   "unveraendert": 2,
-   "erste": 1,
-   "letzte": 0,
-   "besserListe": [
-    {
-     "id": "frauenbeschaeftigung",
-     "name": "Beschäftigungsquote der Frauen"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "schulabbruch",
-     "name": "Frühe Schulabgänger"
-    },
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
-    }
-   ],
-   "durchschnittsrangVor": 4.57,
-   "platzVor": 5,
-   "platz": 4
   },
   {
    "code": "AT12",
    "name": "Niederösterreich",
    "kurz": "NÖ",
-   "n": 12,
-   "durchschnittsrang": 4.83,
+   "n": 13,
+   "durchschnittsrang": 4.77,
    "besser": 4,
-   "schlechter": 3,
+   "schlechter": 4,
    "unveraendert": 1,
    "erste": 0,
    "letzte": 0,
@@ -9730,6 +10782,10 @@
    ],
    "schlechterListe": [
     {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
      "id": "schulabbruch",
      "name": "Frühe Schulabgänger"
     },
@@ -9742,16 +10798,63 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 5.43,
+   "durchschnittsrangVor": 5.13,
    "platzVor": 6,
+   "platz": 4
+  },
+  {
+   "code": "AT22",
+   "name": "Steiermark",
+   "kurz": "Stmk.",
+   "n": 13,
+   "durchschnittsrang": 4.85,
+   "besser": 4,
+   "schlechter": 3,
+   "unveraendert": 2,
+   "erste": 1,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "frauenbeschaeftigung",
+     "name": "Beschäftigungsquote der Frauen"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "schulabbruch",
+     "name": "Frühe Schulabgänger"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
+   "durchschnittsrangVor": 4.5,
+   "platzVor": 4,
    "platz": 5
   },
   {
    "code": "AT11",
    "name": "Burgenland",
    "kurz": "Bgld.",
-   "n": 11,
-   "durchschnittsrang": 5.09,
+   "n": 12,
+   "durchschnittsrang": 5.08,
    "besser": 3,
    "schlechter": 0,
    "unveraendert": 4,
@@ -9777,13 +10880,52 @@
    "platz": 6
   },
   {
+   "code": "AT21",
+   "name": "Kärnten",
+   "kurz": "Ktn.",
+   "n": 12,
+   "durchschnittsrang": 5.42,
+   "besser": 4,
+   "schlechter": 1,
+   "unveraendert": 3,
+   "erste": 0,
+   "letzte": 2,
+   "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "frauenbeschaeftigung",
+     "name": "Beschäftigungsquote der Frauen"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    }
+   ],
+   "durchschnittsrangVor": 6.5,
+   "platzVor": 8,
+   "platz": 7
+  },
+  {
    "code": "AT34",
    "name": "Vorarlberg",
    "kurz": "Vbg.",
-   "n": 12,
-   "durchschnittsrang": 5.42,
+   "n": 13,
+   "durchschnittsrang": 5.54,
    "besser": 2,
-   "schlechter": 2,
+   "schlechter": 3,
    "unveraendert": 3,
    "erste": 0,
    "letzte": 0,
@@ -9803,60 +10945,29 @@
      "name": "Armut oder soziale Ausgrenzung"
     },
     {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
      "id": "arbeitslosigkeitAms",
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 4.43,
+   "durchschnittsrangVor": 4.5,
    "platzVor": 4,
-   "platz": 7
-  },
-  {
-   "code": "AT21",
-   "name": "Kärnten",
-   "kurz": "Ktn.",
-   "n": 11,
-   "durchschnittsrang": 5.64,
-   "besser": 3,
-   "schlechter": 1,
-   "unveraendert": 3,
-   "erste": 0,
-   "letzte": 2,
-   "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
-    {
-     "id": "frauenbeschaeftigung",
-     "name": "Beschäftigungsquote der Frauen"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    }
-   ],
-   "durchschnittsrangVor": 6.43,
-   "platzVor": 8,
    "platz": 8
   },
   {
    "code": "AT13",
    "name": "Wien",
    "kurz": "Wien",
-   "n": 12,
-   "durchschnittsrang": 7.08,
-   "besser": 4,
+   "n": 13,
+   "durchschnittsrang": 7.23,
+   "besser": 5,
    "schlechter": 3,
    "unveraendert": 1,
    "erste": 2,
-   "letzte": 8,
+   "letzte": 9,
    "besserListe": [
     {
      "id": "beschaeftigung",
@@ -9869,6 +10980,10 @@
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
      "id": "schulabbruch",
@@ -9889,7 +11004,7 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 6.71,
+   "durchschnittsrangVor": 6.88,
    "platzVor": 9,
    "platz": 9
   }
@@ -9915,11 +11030,11 @@
    "koalitionSeit": "März 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 6,
+   "n": 7,
    "zuKurz": false,
    "besser": 2,
    "schlechter": 1,
-   "unveraendert": 3,
+   "unveraendert": 4,
    "besserListe": [
     {
      "id": "armut",
@@ -9957,10 +11072,10 @@
    "koalitionSeit": "April 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 6,
+   "n": 7,
    "zuKurz": false,
    "besser": 2,
-   "schlechter": 3,
+   "schlechter": 4,
    "unveraendert": 1,
    "besserListe": [
     {
@@ -9976,6 +11091,10 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
      "id": "verkehrstote",
@@ -10007,10 +11126,10 @@
    "koalitionSeit": "Oktober 2021",
    "basis": 2021,
    "bis": 2025,
-   "n": 6,
+   "n": 7,
    "zuKurz": false,
    "besser": 3,
-   "schlechter": 2,
+   "schlechter": 3,
    "unveraendert": 1,
    "besserListe": [
     {
@@ -10032,6 +11151,10 @@
      "name": "Armut oder soziale Ausgrenzung"
     },
     {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
      "id": "arbeitslosigkeitAms",
      "name": "Arbeitslosenquote (AMS)"
     }
@@ -10043,10 +11166,10 @@
    "koalitionSeit": "Juni 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 6,
+   "n": 7,
    "zuKurz": false,
    "besser": 1,
-   "schlechter": 3,
+   "schlechter": 4,
    "unveraendert": 2,
    "besserListe": [
     {
@@ -10058,6 +11181,10 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
      "id": "verkehrstote",
@@ -10075,10 +11202,10 @@
    "koalitionSeit": "November 2022",
    "basis": 2022,
    "bis": 2025,
-   "n": 6,
+   "n": 7,
    "zuKurz": false,
    "besser": 1,
-   "schlechter": 3,
+   "schlechter": 4,
    "unveraendert": 2,
    "besserListe": [
     {
@@ -10090,6 +11217,10 @@
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
      "id": "verkehrstote",
@@ -10150,10 +11281,10 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 6,
    "zuKurz": false,
    "besser": 0,
-   "schlechter": 3,
+   "schlechter": 4,
    "unveraendert": 2,
    "besserListe": [],
    "schlechterListe": [
@@ -10164,6 +11295,10 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
      "id": "arbeitslosigkeitAms",
@@ -10177,11 +11312,11 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 6,
    "zuKurz": false,
    "besser": 0,
    "schlechter": 3,
-   "unveraendert": 2,
+   "unveraendert": 3,
    "besserListe": [],
    "schlechterListe": [
     {
@@ -10204,16 +11339,20 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 6,
    "zuKurz": false,
    "besser": 0,
-   "schlechter": 2,
+   "schlechter": 3,
    "unveraendert": 3,
    "besserListe": [],
    "schlechterListe": [
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
      "id": "arbeitslosigkeitAms",
@@ -10227,10 +11366,10 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 6,
    "zuKurz": false,
    "besser": 0,
-   "schlechter": 3,
+   "schlechter": 4,
    "unveraendert": 2,
    "besserListe": [],
    "schlechterListe": [
@@ -10241,6 +11380,10 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
      "id": "arbeitslosigkeitAms",
@@ -10254,10 +11397,10 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 6,
    "zuKurz": false,
    "besser": 1,
-   "schlechter": 2,
+   "schlechter": 3,
    "unveraendert": 2,
    "besserListe": [
     {
@@ -10271,6 +11414,10 @@
      "name": "Weiterbildung Erwachsener"
     },
     {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
      "id": "arbeitslosigkeitAms",
      "name": "Arbeitslosenquote (AMS)"
     }
@@ -10282,10 +11429,10 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 6,
    "zuKurz": false,
    "besser": 0,
-   "schlechter": 3,
+   "schlechter": 4,
    "unveraendert": 2,
    "besserListe": [],
    "schlechterListe": [
@@ -10296,6 +11443,10 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
      "id": "arbeitslosigkeitAms",
@@ -10309,16 +11460,20 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 6,
    "zuKurz": false,
    "besser": 0,
-   "schlechter": 2,
+   "schlechter": 3,
    "unveraendert": 3,
    "besserListe": [],
    "schlechterListe": [
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
      "id": "arbeitslosigkeitAms",
@@ -10332,12 +11487,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 6,
    "zuKurz": false,
-   "besser": 0,
+   "besser": 1,
    "schlechter": 2,
    "unveraendert": 3,
-   "besserListe": [],
+   "besserListe": [
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    }
+   ],
    "schlechterListe": [
     {
      "id": "armut",
