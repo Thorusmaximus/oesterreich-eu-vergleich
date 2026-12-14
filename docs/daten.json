@@ -71995,46 +71995,6 @@
    "schweiz": null,
    "verlauf": [
     {
-     "t": "2016",
-     "at": null,
-     "eu": null
-    },
-    {
-     "t": "2017",
-     "at": null,
-     "eu": null
-    },
-    {
-     "t": "2018",
-     "at": null,
-     "eu": null
-    },
-    {
-     "t": "2019",
-     "at": null,
-     "eu": null
-    },
-    {
-     "t": "2020",
-     "at": null,
-     "eu": null
-    },
-    {
-     "t": "2021",
-     "at": null,
-     "eu": null
-    },
-    {
-     "t": "2022",
-     "at": null,
-     "eu": null
-    },
-    {
-     "t": "2023",
-     "at": null,
-     "eu": null
-    },
-    {
      "t": "2024",
      "at": null,
      "eu": null
@@ -72049,7 +72009,9 @@
    "zustaendig": "teils",
    "seit": "2026-12-14",
    "erklaerung": "Wie frei und unabhängig vom Staat Vereine, Bürgerinitiativen, Gewerkschaften und andere Organisationen arbeiten können und wie stark sie in der Politik angehört werden. Der Wert reicht von 0 (schwach) bis 1 (sehr stark) und beruht auf Einschätzungen von Fachleuten.",
-   "gruppe": "Sicherheit und Recht"
+   "gruppe": "Sicherheit und Recht",
+   "veraltet": true,
+   "fehler": "Keine ausreichenden Daten gefunden"
   },
   {
    "id": "abgabenArbeit",
@@ -74838,6 +74800,57 @@
    "seit": null,
    "erklaerung": "Wie viele Unternehmen in Österreich pro Jahr insolvent werden, laut KSV1870. Ein Vergleich mit anderen Ländern ist hier nicht möglich.",
    "gruppe": "Wirtschaft"
+  },
+  {
+   "id": "parteifoerderung",
+   "name": "Parteienförderung",
+   "art": "verlauf",
+   "takt": "jahr",
+   "typ": "neutral",
+   "pfeilModus": "wert",
+   "stand": "2026-12-14",
+   "quelle": "APA-Anfrageserie bei Bund und Ländern, veröffentlicht auf news.ORF.at (Jahre 2022 bis 2025)",
+   "quelleUrl": "https://orf.at/stories/3415351/",
+   "hinweis": "Gezählt werden die Zahlungen von Bund und Ländern an Parteien, Parlaments- und Landtagsklubs und politische Akademien. Nicht enthalten sind die Förderungen der Gemeinden, der Kammerfraktionen und die Wahlkampfkostenrückerstattung in einigen Ländern, sofern die APA sie nicht ausweist. 2024 enthält 14,7 Mio. Euro Sonderförderung für die EU-Wahl, ohne sie wären es 258 Mio. Euro. Einen EU-Vergleich gibt es nicht, weil die Länder die Förderung unterschiedlich abgrenzen und keine einheitliche, aktuelle Statistik besteht.",
+   "einheit": "Millionen Euro pro Jahr: Förderung von Parteien, Klubs und politischen Akademien durch Bund und Länder",
+   "periode": "2025",
+   "vorherPeriode": "2024",
+   "jahre": [
+    {
+     "jahr": "2022",
+     "gesamt": 224,
+     "quelleUrl": "https://www.meinbezirk.at/c-politik/im-jahr-2022-gibt-es-ingesamt-224-millionen-euro_a5269777"
+    },
+    {
+     "jahr": "2023",
+     "gesamt": 237.4,
+     "quelleUrl": "https://orf.at/stories/3344119/"
+    },
+    {
+     "jahr": "2024",
+     "gesamt": 273,
+     "sonder": 14.7,
+     "quelleUrl": "https://orf.at/stories/3380216/"
+    },
+    {
+     "jahr": "2025",
+     "gesamt": 266,
+     "quelleUrl": "https://orf.at/stories/3415351/"
+    }
+   ],
+   "oesterreich": {
+    "wert": 266,
+    "wertVorher": 273,
+    "veraenderungProzent": -2.6,
+    "rang": null,
+    "urteil": null,
+    "richtung": "sinkend"
+   },
+   "geaendert": "2026-12-14",
+   "zustaendig": "teils",
+   "seit": "2026-12-14",
+   "erklaerung": "Wie viel Geld Bund und Länder in einem Jahr an Parteien, ihre Parlaments- und Landtagsklubs und politische Akademien zahlen, in Millionen Euro. Die Höhe steigt meist mit der Inflation und den Beamtengehältern, nach Wahlen verschieben sich die Beträge zwischen den Parteien.",
+   "gruppe": "Staatsfinanzen"
   },
   {
    "id": "verurteilungen",
