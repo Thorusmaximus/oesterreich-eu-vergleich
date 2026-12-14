@@ -48,7 +48,7 @@ const GRUPPEN_ANZEIGE = ["Preise und Kosten", "Wohnen", "Wirtschaft", "Arbeitsma
 const GRUPPE_VON = {
   langzeitAL: 10, pisaLesen: 8, pisaMathe: 8, pisaNaturwissenschaft: 8, korruptionswahrnehmung: 3, rechtsstaat: 3, regierungswirksamkeit: 3, mitsprache: 3, neubau: 9, wohnbauinvestitionen: 9, verkehrstote: 7, leistungsbilanz: 1, unternehmensinvestitionen: 1, egovernment: 7, gesundheitsausgaben: 8, aerzte: 8, pflegekraefte: 8, krankenhausbetten: 8, ueberbelegung: 9, weiterbildung: 8, zinsen: 2, beschaeftigungsluecke: 4, energieintensitaet: 6,
   schulabbrecher: 8, sekundarabschluss: 8, hochschulabschluss: 8, ungedeckterBedarf: 8, vermeidbareSterblichkeit: 8, digitalkompetenz: 8, einkommensverhaeltnis: 4, recycling: 6, feinstaubTode: 6, produktivitaet: 1, exporte: 1, verfahrensdauer: 3, kinderbetreuung: 4, wartezeitVerzicht: 8, verguenstigtesWohnen: 9,
-  wachstum: 1, "wachstum-pro-kopf": 1, "wachstum-privat": 1, arbeitslosigkeit: 10, beschaeftigung: 10, insolvenzen: 1, insolvenzenEU: 1, einkommen: 11, durchschnittseinkommen: 11, lohnanpassungen: 11, kaufkraft: 11,
+  wachstum: 1, "wachstum-pro-kopf": 1, "wachstum-privat": 1, arbeitslosigkeit: 10, beschaeftigung: 10, insolvenzen: 1, insolvenzenEU: 1, einkommen: 11, durchschnittseinkommen: 11, lohnanpassungen: 11, zivilgesellschaft: 3, kaufkraft: 11,
   teilzeit: 10, industrie: 1, unternehmen: 1,
   schulden: 2, defizit: 2, staatsquote: 2, abgabenquote: 2, abgabenArbeit: 2, vermoegenssteuern: 2, rating: 2,
   inflation: 0, benzin: 0, diesel: 0, lebenshaltung: 0, immobilien: 9, strompreis: 0, "strompreis-industrie": 0, heizoel: 0, gaspreis: 0,
@@ -162,6 +162,7 @@ const ERKLAERUNG = {
   bestechung: "Wie viele Fälle von Bestechung und Bestechlichkeit die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Es ist ein Teil der Korruptionsdelikte. Die Zahlen sind klein und schwanken stark, ein höherer Wert kann auch heißen, dass intensiver ermittelt wird.",
   geldwaesche: "Wie viele Fälle von Geldwäsche die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Die Zahlen hängen stark davon ab, wie intensiv kontrolliert und ermittelt wird und wie Banken Verdachtsfälle melden. Ein höherer Wert heißt nicht automatisch mehr Geldwäsche.",
   sexualdelikte: "Wie viele Fälle sexueller Gewalt (zum Beispiel Vergewaltigung und sexuelle Übergriffe) die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Definitionen, Zählweise und Anzeigebereitschaft unterscheiden sich zwischen den Ländern stark, und viele Fälle werden nie angezeigt. Ein hoher Wert kann daher auch bedeuten, dass mehr angezeigt wird.",
+  zivilgesellschaft: "Wie frei und unabhängig vom Staat Vereine, Bürgerinitiativen, Gewerkschaften und andere Organisationen arbeiten können und wie stark sie in der Politik angehört werden. Der Wert reicht von 0 (schwach) bis 1 (sehr stark) und beruht auf Einschätzungen von Fachleuten.",
   lohnanpassungen: "Um wie viel Prozent die Löhne und Gehälter je geleisteter Arbeitsstunde im Vergleich zum Vorjahr gestiegen sind, ohne Abzug der Inflation. Die Höhe der Lohnabschlüsse verhandeln die Sozialpartner, der Bund bestimmt direkt nur die Gehälter im öffentlichen Dienst.",
   durchschnittseinkommen: "Das durchschnittliche Nettoeinkommen je Person nach Steuern und Abgaben, einschließlich Pensionen und Sozialleistungen. Sehr hohe Einkommen ziehen den Durchschnitt nach oben, deshalb liegt er über dem mittleren Einkommen (Median). Der Trend wird um die Inflation bereinigt: Das Einkommen muss stärker steigen als die Preise, damit er als besser gilt.",
   kaufkraft: "Das mittlere Nettoeinkommen, umgerechnet in Kaufkraftstandards. Ein Euro ist nicht überall gleich viel wert: In einem teuren Land kauft man dafür weniger als in einem günstigen. Kaufkraftstandards rechnen das heraus und zeigen, was man sich mit dem Einkommen tatsächlich leisten kann, gemessen an einem EU-weiten Warenkorb. Der Trend wird um die EU-Inflation bereinigt.",
@@ -1556,6 +1557,29 @@ async function berechneOECD(ind) {
   r.quelleName = "OECD, Revenue Statistics"; r.quelleUrl = "https://www.oecd.org/en/topics/policy-areas/tax-policy.html"; r.datensatz = null; r.datensaetze = [];
   return r;
 }
+// ===== Zivilgesellschaft: V-Dem Core Civil Society Index (v2xcs_ccsi), über Our World in Data =====
+const OWID_IND = { zivilgesellschaft: { id: "zivilgesellschaft", name: "Zivilgesellschaft", takt: "jahr", pfeilModus: "wert", dez: 2, suffix: "", diffEinheit: "Punkte",
+  einheit: "Index von 0 bis 1 (V-Dem Core Civil Society Index): wie frei und unabhängig vom Staat Vereine, Initiativen und Organisationen arbeiten können (Einschätzung von Fachleuten)",
+  rangText: "Rang 1 = höchster Index", hinweis: "Der Index beruht auf der Einschätzung von Länderexperten, nicht auf einer Zählung. Kleine Unterschiede zwischen Ländern sind kaum aussagekräftig. Die Daten kommen von V-Dem (Universität Göteborg) und werden einmal im Jahr aktualisiert, meist im März.",
+  slug: "strong-civil-society-index", typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.02, schwelleFix: true, maxAlter: 30, minLaender: 25 } };
+async function berechneOWID(ind) {
+  const codes = Object.keys(NAMES), rev = Object.fromEntries(Object.entries(WGI_ISO).map(([a, b]) => [b, a]));
+  const url = "https://ourworldindata.org/grapher/" + ind.slug + ".csv?v=1&csvType=full&useColumnShortNames=false";
+  let text = null, letzter = "";
+  for (let v = 0; v < 4 && !text; v++) {
+    try { text = require("child_process").execFileSync("curl", ["-sS", "-f", "-L", "-m", "90", "-A", "Our World In Data data fetch/1.0", url], { encoding: "utf8", maxBuffer: 64e6 }); }
+    catch (e) { letzter = String(e.message).split("\n")[0]; await new Promise(r => setTimeout(r, 4000 * (v + 1))); }
+  }
+  if (!text) throw new Error("Our World in Data nicht erreichbar: " + letzter);
+  const zeilen = text.trim().split("\n"), kopf = zeilen[0].split(","), ic = kopf.indexOf("Code"), iy = kopf.indexOf("Year"), iv = kopf.length - 1;
+  const wert = {}; zeilen.slice(1).forEach(z => { const f = z.split(","), c = rev[f[ic]]; if (!c || f[iv] === "") return; wert[c + "|" + f[iy]] = +f[iv]; });
+  const ys = [...new Set(Object.keys(wert).map(k => k.split("|")[1]))].filter(y => +y >= 2015).sort(), idx = arr => Object.fromEntries(arr.map((x, i) => [x, i]));
+  const js = { id: ["geo", "time"], size: [codes.length, ys.length], dimension: { geo: { category: { index: idx(codes) } }, time: { category: { index: idx(ys) } } },
+    value: codes.flatMap(c => ys.map(y => wert[c + "|" + y] ?? null)) };
+  const r = berechne(ind, js);
+  r.quelleName = "V-Dem (Universität Göteborg), über Our World in Data"; r.quelleUrl = "https://ourworldindata.org/grapher/" + ind.slug; r.datensatz = null; r.datensaetze = [];
+  return r;
+}
 // Zuständigkeit je Kennzahl (feste Regel, siehe Methodik): "direkt" = der Bund legt die Größe selbst fest (Budget, Steuern, Pensionssystem, Bundesjustiz),
 // "kaum" = bestimmt überwiegend von Weltwirtschaft, Demografie, Verhalten oder wirkt erst nach Jahren, "teils" = alles dazwischen (Bund setzt Rahmen, Länder, EU, Wirtschaft oder Gesellschaft wirken wesentlich mit)
 const ZUSTAENDIG_DIREKT = ["abgabenArbeit", "asylRueckstau", "schulden", "defizit", "staatsquote", "abgabenquote", "vermoegenssteuern", "pensionsausgaben", "ersatzquote", "pensionsantrittsalter", "investitionen", "ausgabenBildung", "ausgabenGesundheit", "ausgabenVerteidigung", "ausgabenSoziales", "gefaengnis", "verfahrensdauer", "egovernment"];
@@ -1798,6 +1822,10 @@ async function summeJs(dataset, filter, items, seit) {
   for (const id of Object.keys(HAND_IND)) {
     try { const r = berechneHand(id, HAND_IND[id]); result.push(r); console.log(`OK  ${r.name}: ${r.periode}, Österreich ${r.oesterreich.wert}, Platz ${r.oesterreich.rang}/${r.anzahlLaender}`); }
     catch (e) { fehler++; console.error(`FEHLER ${HAND_IND[id].name}: ${e.message}`); result.push(prev[id] ? { ...prev[id], veraltet: true, fehler: e.message } : { id, name: HAND_IND[id].name, fehler: e.message }); }
+  }
+  for (const id of Object.keys(OWID_IND)) {
+    try { const r = await berechneOWID(OWID_IND[id]); result.push(r); console.log(`OK  ${r.name}: ${r.periode}, Österreich ${r.oesterreich.wert}, Platz ${r.oesterreich.rang}/${r.anzahlLaender}`); }
+    catch (e) { fehler++; console.error(`FEHLER ${OWID_IND[id].name}: ${e.message}`); result.push(prev[id] ? { ...prev[id], veraltet: true, fehler: e.message } : { id, name: OWID_IND[id].name, fehler: e.message }); }
   }
   for (const id of Object.keys(OECD_IND)) {
     try { const r = await berechneOECD(OECD_IND[id]); result.push(r); console.log(`OK  ${r.name}: ${r.periode}, Österreich ${r.oesterreich.wert}, Platz ${r.oesterreich.rang}/${r.anzahlLaender}`); }
