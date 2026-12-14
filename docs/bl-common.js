@@ -63,3 +63,6 @@ var PARTEI = {
   "NEOS": "NEOS (Das Neue Österreich und Liberales Forum): liberale Partei, gegründet 2012. Auf Bundesebene seit März 2025 in der Regierung (mit ÖVP und SPÖ)."
 };
 function pille(p){ var t = PARTEI[p]; return '<span class="pt ppi p-'+p.replace(/[^A-Za-z]/g,"")+'"'+(t?' role="button" tabindex="0" aria-label="Kurzbeschreibung '+p+'" data-info="'+t.replace(/"/g,"&quot;")+'"':'')+'>'+p+'</span>'; }
+
+window.ZST_L = { direkt: ["Land: direkt", "Das Land legt diese Größe weitgehend selbst fest."], teils: ["Land: teils", "Das Land setzt einen Teil des Rahmens. Bund, EU, Wirtschaft und Gesellschaft wirken wesentlich mit."], kaum: ["Land: kaum", "Bestimmt überwiegend von Struktur, Bevölkerung, Bundesrecht oder Weltwirtschaft und wirkt oft erst nach Jahren."] };
+function zstBadgeL(i){ var z = i && i.zustaendig, t = window.ZST_L[z]; return t ? '<span class="zst-b z-'+z+'" title="'+t[1].replace(/"/g,"&quot;")+'">'+t[0]+'</span>' : ''; }

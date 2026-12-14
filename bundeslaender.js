@@ -19,6 +19,42 @@ const REGIERUNGEN = {
   AT34: { chef: "Markus Wallner", partei: "ÖVP", koalition: ["ÖVP", "FPÖ"], wahl: 2024, naechsteWahl: 2029, seit: "Dezember 2024", vorher: { koalition: ["ÖVP","Grüne"], zeit: "2019–2024" } }
 };
 const GRUPPEN = ["Wirtschaft und Arbeit", "Wohnen und Kosten", "Bevölkerung und Gesellschaft", "Bildung und Forschung", "Gesundheit", "Sicherheit"];
+// Zuständigkeit der Landesregierung je Kennzahl (direkt / teils / kaum), von Hand gesetzt wie bei der Österreich-Seite für den Bund
+const ZUST_LAND = {
+  schulden: ["direkt", "Landesfinanzen: Budget, Schulden und Haftungen legt das Land (mit seinen Beteiligungen) selbst fest."],
+  schuldenGebarung: ["direkt", "Landesfinanzen: Budget, Schulden und Haftungen legt das Land (mit seinen Beteiligungen) selbst fest."],
+  armut: ["teils", "Das Land gestaltet Sozialhilfe, Wohnbeihilfe und Kinderbetreuung, Steuern, Pensionen und Arbeitsmarkt liegen beim Bund."],
+  schulabbruch: ["teils", "Pflichtschulen und Kinderbetreuung sind Landessache, Lehrpläne und Gesetze kommen vom Bund."],
+  verkehrstote: ["teils", "Das Land baut und erhält Landesstraßen, Verkehrsrecht und Kontrollen sind Bundessache."],
+  krankenhausbetten: ["teils", "Krankenanstalten sind Landessache, Planung und Finanzierung laufen gemeinsam mit dem Bund und den Sozialversicherungen."],
+  spitalsaufenthalte: ["teils", "Krankenanstalten sind Landessache, Planung und Finanzierung laufen gemeinsam mit dem Bund und den Sozialversicherungen."],
+  kaufpreise: ["teils", "Das Land bestimmt Wohnbauförderung und Raumordnung, Zinsen, Nachfrage und Bundesgesetze wirken stark mit."],
+  kaufpreisWohnungen: ["teils", "Das Land bestimmt Wohnbauförderung und Raumordnung, Zinsen, Nachfrage und Bundesgesetze wirken stark mit."],
+  kaufpreisHaeuser: ["teils", "Das Land bestimmt Wohnbauförderung und Raumordnung, Zinsen, Nachfrage und Bundesgesetze wirken stark mit."],
+  arbeitslosigkeit: ["teils", "Das Arbeitsmarktservice ist Bundessache, das Land wirkt über Standort-, Wirtschafts- und Qualifizierungsförderung mit."],
+  arbeitslosigkeitAms: ["teils", "Das Arbeitsmarktservice ist Bundessache, das Land wirkt über Standort-, Wirtschafts- und Qualifizierungsförderung mit."],
+  beschaeftigung: ["teils", "Das Land wirkt über Standort-, Wirtschafts- und Qualifizierungsförderung mit, Konjunktur und Bundesgesetze bestimmen den größten Teil."],
+  unternehmensdichte: ["teils", "Das Land fördert Betriebsansiedlungen und Gründungen, die Branchenstruktur ist historisch gewachsen."],
+  unternehmenswachstum: ["teils", "Das Land fördert Betriebsansiedlungen und Gründungen, die Branchenstruktur ist historisch gewachsen."],
+  forschung: ["teils", "Das Land fördert Forschung mit, der größere Teil kommt von Bund und Unternehmen."],
+  bip: ["kaum", "Bestimmt überwiegend von Branchenstruktur, Lage und Weltwirtschaft."],
+  einkommen: ["kaum", "Bestimmt überwiegend von Branchenstruktur, Löhnen und Bundesabgaben."],
+  tertiaer: ["kaum", "Universitäten sind Bundessache, die Abschlüsse hängen auch davon ab, wo Menschen studieren und danach leben."],
+  lebenserwartung: ["kaum", "Bestimmt überwiegend von Alter, Lebensstil, Einkommen und Gesundheitsversorgung über Jahrzehnte."],
+  lebenserwartung65: ["kaum", "Bestimmt überwiegend von Alter, Lebensstil, Einkommen und Gesundheitsversorgung über Jahrzehnte."],
+  saeuglingssterblichkeit: ["kaum", "Sehr kleine Fallzahlen, der Wert schwankt stark von Jahr zu Jahr."],
+  straftaten: ["kaum", "Die Polizei ist Bundessache, die Zahlen hängen auch von Lage und Größe des Landes ab."],
+  aufklaerung: ["kaum", "Die Polizei ist Bundessache, die Zahlen hängen auch von der Art der Delikte ab."],
+  insolvenzen: ["kaum", "Bestimmt überwiegend von Konjunktur, Branchenstruktur und Bundesrecht."],
+  insolvenzenEinwohner: ["kaum", "Bestimmt überwiegend von Konjunktur, Branchenstruktur und Bundesrecht."],
+  bevoelkerung: ["kaum", "Bestimmt überwiegend von Geburten, Zuwanderung und Wanderung zwischen den Ländern."],
+  bevoelkerung1: ["kaum", "Bestimmt überwiegend von Geburten, Zuwanderung und Wanderung zwischen den Ländern."],
+  bevoelkerungsdichte: ["kaum", "Bestimmt von Fläche und Besiedlung."],
+  geburtenrate: ["kaum", "Bestimmt überwiegend von Verhalten, Altersstruktur und Einkommen."],
+  nettozuwanderung: ["kaum", "Bestimmt überwiegend von Bundesrecht, Wirtschaft und Wanderung zwischen den Ländern."],
+  zuzug: ["kaum", "Bestimmt überwiegend von Bundesrecht, Wirtschaft und Wanderung zwischen den Ländern."],
+  wegzug: ["kaum", "Bestimmt überwiegend von Bundesrecht, Wirtschaft und Wanderung zwischen den Ländern."]
+};
 const MIN_JAHR = 2024; // ältere Werte werden ausgeblendet (wie auf der Österreich-Seite)
 // Vergleichsstädte (NUTS 3), nicht im Ranking, nur darunter aufgelistet
 const STAEDTE = [
@@ -319,6 +355,7 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
   catch (e) { console.error("FEHLER Bundesland Handdaten: " + e.message); }
   for (const v of ["weit", "gebarung"]) try { const r = await schuldenProKopf({ TEST, BASE, parse }, v); ergebnis.push(r); console.log(`OK  Bundesland ${r.name}: ${r.periode}, ${r.anzahl} Länder, Platz 1 ${r.laender[0].name}`); }
   catch (e) { console.error("FEHLER Bundesland Schulden " + v + ": " + e.message); }
+  ergebnis.forEach(i => { const z = ZUST_LAND[i.id]; i.zustaendig = z ? z[0] : "teils"; i.zustaendigText = z ? z[1] : ""; if (!z) console.log(`   KEINE Zuständigkeit gesetzt (teils): ${i.id}`); });
   ergebnis.forEach(i => { i.ausgeblendet = +String(i.periode).slice(0, 4) < MIN_JAHR; if (i.ausgeblendet) console.log(`   AUSGEBLENDET Bundesland: ${i.name} (jüngste Daten: ${i.periode})`); });
   // Gesamtbild: durchschnittlicher Rang über alle gewerteten Kennzahlen, und wie viele Kennzahlen sich verbessert/verschlechtert haben
   // Ähnliche Kennzahlen zählen in der Wertung zusammen als eine (Mittel der Plätze), wie auf der Startseite
