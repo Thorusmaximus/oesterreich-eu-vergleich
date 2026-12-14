@@ -702,3 +702,15 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .gshint{margin:10px 0 0;font-size:.78rem;line-height:1.35;padding-right:70px}
 .btile .zrowl{margin:6px 0 0}.btile .zrowl .zst-b{margin-left:0}
 .btile .zfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6px;padding-top:8px}.btile .zfoot .zst-b{margin-left:0}.btile .zfoot .more{margin-top:0;padding:0;margin-left:auto}
+/* Bundesländer: Suche, Filter, Gruppen-Pokal */
+#app>.leiste{flex-wrap:wrap;gap:0 10px}
+#app>.leiste .hlw{order:4;display:inline-flex;align-items:center;gap:6px;margin:0 0 10px}
+.bfbox{padding:2px 0 10px;gap:8px 14px}
+.bfbox.offen{display:flex;flex-wrap:wrap}
+.bfbox select{font:inherit;font-size:.9rem;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);margin-left:4px;max-width:100%}
+.fzahl{margin:-10px 0 14px}.fzahl:empty{display:none}
+.gh .gpk{display:inline-flex;align-items:center;gap:4px;margin-left:10px;font-size:.8rem;font-weight:600;color:var(--mut);vertical-align:middle}
+.gh .gpk .pokal{flex:none}
+.btile[hidden],.gruppe[hidden]{display:none!important}
+.gruppe>.gh .gpk{flex-basis:100%;margin:-4px 0 2px;min-width:0;flex-wrap:wrap;text-transform:none;letter-spacing:normal;font-size:.84rem}
+.gh .gpk .pokal{width:17px;height:17px}
