@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Die neun Bundesländer im Vergleich.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=26ece098">
+<link rel="stylesheet" href="style.css?v=69c8eb09">
 </head>
 <body>
 <main>
@@ -35,7 +35,7 @@
 <script>window.DATEN = { beispiel: !!(window.BL && window.BL.beispiel), quelle: "Eurostat", quellen: "Eurostat (Regionaldaten), Statistik Austria, AMS, Bundeskriminalamt, KSV1870, Sozialministerium und weitere", aktualisiert: (window.BL && window.BL.aktualisiert) || new Date().toISOString().slice(0,10) };</script>
 <script src="i18n.js"></script>
 <script src="common.js?v=f91592ea"></script>
-<script src="bl-common.js?v=86d353a7"></script>
+<script src="bl-common.js?v=25f02fbb"></script>
 <script src="bl-karte-ui.js"></script>
 <script>
 // Ganze Landesregierungs-Kachel öffnet die Detailseite (außer Parteien, ⓘ und Links)
@@ -117,7 +117,8 @@ function detail(id){
   o.onclick=function(e){ if(e.target===o||e.target.closest(".vzu")) o.remove(); };
   document.body.appendChild(o);
 }
-var FQ="", FG="", FW="", FZ="", FOFF=false;
+var FQ="", FG="", FW="", FZ="", FOFF=false, FANS="", NEU_TAGE=10;
+function istNeuBL(i){ return !!i.geaendert && (Date.now()-new Date(i.geaendert+"T12:00:00Z").getTime()) <= NEU_TAGE*864e5; }
 function gruppenSieger(l){ // Bundesland(er) mit dem besten Durchschnittsplatz der Kennzahlen mit Wertung in dieser Gruppe
   var s = {}, n = {};
   l.forEach(function(i){ if(i.typ==="neutral") return; i.laender.forEach(function(z){ if(z.rang==null) return; s[z.code]=(s[z.code]||0)+z.rang; n[z.code]=(n[z.code]||0)+1; }); });
@@ -129,7 +130,7 @@ function filterBar(){
   var o = function(v,t,c){ return '<option value="'+v+'"'+(c===v?" selected":"")+'>'+t+'</option>'; };
   return '<button class="fbtn" id="fbtn" type="button" aria-expanded="'+FOFF+'" aria-controls="fbox" aria-label="Kennzahlen filtern"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 6h5M14 6h7M3 12h9M18 12h3M3 18h3M12 18h9"/><circle cx="11" cy="6" r="2.2"/><circle cx="15" cy="12" r="2.2"/><circle cx="9" cy="18" r="2.2"/></svg> Filter</button>'
    + '<div class="suche"><input type="search" id="suche" placeholder="Kennzahl suchen" aria-label="Kennzahl suchen" autocomplete="off" value="'+FQ.replace(/"/g,"&quot;")+'"></div>'
-   + '<div class="fbox bfbox'+(FOFF?" offen":"")+'" id="fbox"><label class="note">Gruppe <select id="fg"><option value="">alle</option>'+B.gruppen.map(function(g){return o(g,g,FG);}).join("")+'</select></label> '
+   + '<div class="fbox bfbox'+(FOFF?" offen":"")+'" id="fbox"><span class="note fans" role="group" aria-label="Anzeige">Anzeige <button type="button" data-fa="" class="'+(FANS===""?"on":"")+'">Nach Gruppen</button><button type="button" data-fa="az" class="'+(FANS==="az"?"on":"")+'">Alle (A–Z)</button><button type="button" data-fa="neu" class="'+(FANS==="neu"?"on":"")+'">Neu</button></span> <label class="note">Gruppe <select id="fg"><option value="">alle</option>'+B.gruppen.map(function(g){return o(g,g,FG);}).join("")+'</select></label> '
    + '<label class="note">Wertung <select id="fw">'+o("","alle",FW)+o("mit","mit Wertung",FW)+o("ohne","ohne Wertung",FW)+'</select></label> '
    + '<label class="note">Zuständigkeit des Landes <select id="fz">'+o("","alle",FZ)+o("direkt","direkt",FZ)+o("teils","teilweise",FZ)+o("kaum","kaum",FZ)+'</select></label></div>';
 }
@@ -155,13 +156,17 @@ function seite(){
   var h = (B.beispiel ? banner() : "") + ansicht() + regierungen() + gesamt() + antritt() + kmHtml();
   h += '<div class="leiste">'+filterBar()+'<span class="hlw"><label class="note" for="hl">Bundesland hervorheben: </label><select id="hl"><option value="">keines</option>'+B.laender.map(function(l){ return '<option value="'+l.code+'"'+(hl===l.code?" selected":"")+'>'+l.name+'</option>'; }).join("")+'</select></span></div><p class="note fzahl" id="fzahl" aria-live="polite"></p>';
   var versteckt = B.indikatoren.filter(function(i){ return i.ausgeblendet; });
+  if(FANS){ var al = B.indikatoren.filter(function(i){ return !i.ausgeblendet && (FANS==="az" || istNeuBL(i)); });
+    al.sort(function(x,y){ if(FANS==="neu" && x.geaendert!==y.geaendert) return x.geaendert<y.geaendert?1:-1; var px=paarBL(x.id), py=paarBL(y.id); return (px?px.titel:x.name).localeCompare(py?py.titel:y.name,"de"); });
+    h += '<section class="gruppe" data-g="'+FANS+'"><h2 class="gh">'+(FANS==="az"?"Alle Kennzahlen (A–Z)":"Neu")+'</h2>'+(FANS==="neu"?'<p class="note">Kennzahlen, deren Zahlen in den letzten '+NEU_TAGE+' Tagen neu aufgenommen oder geändert wurden.</p>':'')+(al.length?kartenListe(al):'<p class="note">Keine neuen Kennzahlen in den letzten '+NEU_TAGE+' Tagen.</p>')+'</section>';
+  } else
   B.gruppen.forEach(function(g){ var l = B.indikatoren.filter(function(i){ return i.gruppe===g && !i.ausgeblendet; }), vl = versteckt.filter(function(i){ return i.gruppe===g; }); if(!l.length && !vl.length) return;
     var gs = gruppenSieger(l); h += '<section class="gruppe" data-g="'+g+'"><h2 class="gh">'+g+(gs?' <span class="gpk" title="Bestes Bundesland dieser Gruppe: bester Durchschnittsplatz der Kennzahlen mit Wertung (Ø '+String(gs.v).replace('.',',')+')">'+pokal(1)+gs.namen.join(', ')+'</span>':'')+(vl.length?'<button type="button" class="vbtn" data-t="('+vl.length+' ausgeblendet)" aria-expanded="false" title="Diese Kacheln haben noch keine Daten ab 2024">('+vl.length+' ausgeblendet)</button>':'')+'</h2>'+(vl.length?'<div class="vtiles" hidden><p class="note vnote">Noch keine Daten ab 2024, daher normalerweise ausgeblendet. Sie erscheinen automatisch regulär, sobald neuere Daten vorliegen.</p>'+kartenListe(vl)+'</div>':'')+kartenListe(l)+'</section>'; });
   h += '<div class="card"><p class="note">Quellen: Eurostat (Regionaldaten, NUTS 2) und weitere, je nach Kennzahl im jeweiligen Fenster genannt. Die Werte liegen später vor als bei den EU-Zahlen, meist mit zwei bis drei Jahren Verzögerung, und kommen zum Teil aus Stichproben, die pro Bundesland klein sind. Der Einfachheit halber werden im Bundesländer-Vergleich alle Werte als vergleichbar betrachtet. Der Vergleich zeigt, wo ein Land steht, nicht, wer dafür verantwortlich ist. Mehr dazu in der <a href="methodik.html">Methodik</a>. Kartengrundlage: Statistik Austria (data.statistik.gv.at), CC BY 4.0, vereinfacht von Flooh Perlot.</p></div>';
   h += fussnote();
   app.innerHTML = h;
   app.onclick = function(e){ var an = e.target.closest && e.target.closest('[data-ans]'); if(an){ var u = new URL(location.href); if(an.getAttribute('data-ans')) u.searchParams.set('zst','land'); else u.searchParams.delete('zst'); location.href = u.toString(); return; } var zb = e.target.closest && e.target.closest('[data-z]');
-  var bt = e.target.closest && e.target.closest('.btile'); if(bt && !window.getSelection().toString() && !e.target.closest('a,button,select,input,label,.infopop,[data-i],.i,.umsch,.tabs')){ var mo = bt.querySelector('.zfoot .more'); if(mo){ if(mo.tagName==='A') location.href = mo.href; else detail(mo.getAttribute('data-id')); return; } }
+  var fa = e.target.closest && e.target.closest('[data-fa]'); if(fa){ FANS = fa.getAttribute('data-fa'); FOFF = true; var yy = window.scrollY; seite(); window.scrollTo(0,yy); return; } var bt = e.target.closest && e.target.closest('.btile'); if(bt && !window.getSelection().toString() && !e.target.closest('a,button,select,input,label,.infopop,[data-i],.i,.umsch,.tabs')){ var mo = bt.querySelector('.zfoot .more'); if(mo){ if(mo.tagName==='A') location.href = mo.href; else detail(mo.getAttribute('data-id')); return; } }
   if(!zb && e.target.closest && !e.target.closest('a,button,.infopop,[data-sa],.i,[data-i]')){ var cd = e.target.closest('#app>.card'); var zc = cd && cd.querySelector(':scope>.zbtn'); if(zc && (zc.getAttribute('aria-expanded')!=='true' || e.target.closest('h2'))) zb = zc; }
   if(zb){ var zk = zb.getAttribute('data-z'); AUF[zk] = !AUF[zk]; var y1 = window.scrollY; seite(); window.scrollTo(0,y1); return; } var sa = e.target.closest && e.target.closest('[data-sa]'); if(sa && !(e.target.closest('a'))){ SA_OFFEN = SA_OFFEN===sa.getAttribute('data-sa') ? '' : sa.getAttribute('data-sa'); var y0 = window.scrollY; seite(); window.scrollTo(0,y0); return; } var go0 = e.target.closest && e.target.closest('#seitantritt [data-go], #seitbund [data-go]'); if(go0){ e.preventDefault(); kmSpringe(go0.getAttribute('data-go'), go0.getAttribute('data-ton')); return; } if(e.target.closest && e.target.closest('#kmkarte')) return; var mb = e.target.closest && e.target.closest(".bmore"); if(mb){ detail(mb.getAttribute("data-id")); return; } var b = e.target.closest && e.target.closest(".umsch button"); if(!b) return; AUSWAHL[b.getAttribute("data-p")] = b.getAttribute("data-v"); var y = window.scrollY; seite(); window.scrollTo(0,y); };
   app.querySelectorAll('.vbtn').forEach(function(b){ b.onclick=function(){ var t=b.closest('section').querySelector('.vtiles'), auf=b.getAttribute('aria-expanded')!=='true'; t.hidden=!auf; b.setAttribute('aria-expanded',auf?'true':'false'); b.textContent=auf?'(ausgeblendete Kacheln verbergen)':b.getAttribute('data-t'); }; });

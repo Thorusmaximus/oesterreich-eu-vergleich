@@ -719,3 +719,6 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .tile .more.zrow{justify-content:flex-start;text-align:right}
 .tile .more.zrow .zbg{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
 .tile .more.zrow .dl{margin-left:auto;text-align:right}
+.bfbox .fans{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin-right:6px}
+.bfbox .fans button{font:inherit;font-size:.82rem;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.bfbox .fans button.on{border-color:var(--eu);color:var(--eu);font-weight:700}
