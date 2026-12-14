@@ -14,7 +14,7 @@ var PAARE_BL = [
   { titel: "Treibhausgase", ids: ["treibhausgase","treibhausgaseRueckgang"], labels: ["Je Einwohner","Seit 2005"], suche: "klima co2 emissionen klimaschutz umwelt" },
   { titel: "Lebenserwartung", ids: ["lebenserwartung","lebenserwartung65"], labels: ["Bei Geburt","Mit 65"] },
   { titel: "Gesundheit", ids: ["saeuglingssterblichkeit","krankenhausbetten","spitalsaufenthalte"], labels: ["Säuglinge","Betten","Aufenthalte"] },
-  { titel: "Sicherheit", ids: ["straftaten","aufklaerung","verkehrstote"], labels: ["Straftaten","Aufklärung","Verkehr"] },
+  { titel: "Sicherheit", ids: ["straftaten","raub","aufklaerung","verkehrstote"], labels: ["Straftaten","Raub","Aufklärung","Verkehr"], suche: "raub überfall kriminalität polizei" },
   { titel: "Bildung", ids: ["tertiaer","schulabbruch"], labels: ["Hochschule","Frühe Abgänger"] }
 ], AUSWAHL = {};
 function paarBL(id){ for(var k=0;k<PAARE_BL.length;k++) if(PAARE_BL[k].ids.indexOf(id)>=0) return PAARE_BL[k]; return null; }

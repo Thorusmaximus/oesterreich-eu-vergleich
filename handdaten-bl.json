@@ -853,5 +853,49 @@
     null
    ]
   }
+ },
+ "raub": {
+  "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025 (Raub nach §§ 142/143 StGB, Anzeigen je Bundesland)",
+  "url": "https://www.bundeskriminalamt.at/501/files/kriminalpolizeiliche_anzeigenstatistik_2025_bf.pdf",
+  "jahr": "2025",
+  "vorjahr": "2024",
+  "werte": {
+   "AT11": [
+    20,
+    17
+   ],
+   "AT21": [
+    64,
+    70
+   ],
+   "AT12": [
+    175,
+    259
+   ],
+   "AT31": [
+    214,
+    218
+   ],
+   "AT32": [
+    94,
+    119
+   ],
+   "AT22": [
+    143,
+    153
+   ],
+   "AT33": [
+    126,
+    121
+   ],
+   "AT34": [
+    64,
+    99
+   ],
+   "AT13": [
+    1369,
+    1394
+   ]
+  }
  }
 }

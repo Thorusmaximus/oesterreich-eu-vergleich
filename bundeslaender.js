@@ -52,6 +52,7 @@ const ZUST_LAND = {
   beschaeftigungsluecke: ["teils", "Kinderbetreuung und Pflegeangebote sind Landessache, Steuern, Karenz und Arbeitsrecht liegen beim Bund."],
   kinderbetreuung: ["direkt", "Kindergärten und Kinderbetreuung sind Landessache, die Länder bauen Plätze aus und legen Gebühren und Öffnungszeiten fest. Der Bund fördert den Ausbau mit."],
   sozialhilfe: ["direkt", "Mindestsicherung und Sozialhilfe regeln und bezahlen die Länder, der Bund gibt nur einen Rahmen vor."],
+  raub: ["kaum", "Polizei und Strafrecht sind Bundessache, das Land wirkt nur über Prävention und Sozialpolitik mit."],
   treibhausgase: ["kaum", "Bestimmt überwiegend von der Industriestruktur und großen Anlagen, das Land wirkt über Klimaschutz, Raumordnung und Förderungen mit."],
   treibhausgaseRueckgang: ["teils", "Das Land wirkt über Klimaschutz, Heizungstausch und Verkehr mit, große Industrieanlagen und Bundesrecht bestimmen einen großen Teil."],
   bip: ["kaum", "Bestimmt überwiegend von Branchenstruktur, Lage und Weltwirtschaft."],
@@ -354,6 +355,9 @@ async function handIndikatoren(ctx) {
   const sh = raw.sozialhilfe;
   if (sh) out.push(mk({ id: "sozialhilfe", name: "Mindestsicherung und Sozialhilfe", gruppe: 2, dez: 1, suffix: " %", typ: "niedrig", diffEinheit: "Prozentpunkte", einheit: "Personen, die im Jahr Mindestsicherung oder Sozialhilfe bezogen haben, in % der Einwohner, darunter die Personenzahl", rangText: "Rang 1 = niedrigster Anteil",
     erklaerung: "Wie viele Einwohner im Jahr Mindestsicherung oder Sozialhilfe bezogen haben (Personen laut Statistik Austria, über die Wirtschaftskammer). Darunter steht die Personenzahl. Gewertet wird: ein niedrigerer Anteil gilt als besser. Ein niedriger Wert kann aber auch an strengeren Regeln oder höheren Hürden liegen, ein hoher an großzügigeren. Die Länder regeln die Leistung selbst, im Rahmen des Sozialhilfe-Grundsatzgesetzes des Bundes. In Wien bekommen zudem viele Personen ergänzende Leistungen, die anderswo anders organisiert sind, und seit März 2024 wurden Personen mit reiner Wohnbeihilfe herausgenommen. Der Vergleich ist daher nur grob. Pfeil = Veränderung zum Vorjahr." }, sh.werte, sh, (c, y, n) => n / pop[y][c] * 100, (code, y) => num(sh.werte[code][y === sh.jahr ? 0 : 1]) + " Personen"));
+  const rb = raw.raub;
+  if (rb) out.push(mk({ id: "raub", name: "Raub", gruppe: 5, dez: 1, suffix: "", typ: "niedrig", diffEinheit: "Anzeigen je 100.000 Einwohner", einheit: "Angezeigte Raubdelikte (§§ 142 und 143 StGB) je 100.000 Einwohner und Jahr, darunter die Zahl der Anzeigen", rangText: "Rang 1 = wenigste Raubdelikte je Einwohner",
+    erklaerung: "Wie viele Raubdelikte (Raub und schwerer Raub) je 100.000 Einwohner angezeigt wurden, laut Kriminalstatistik des Bundeskriminalamts. Darunter steht die Zahl der Anzeigen. Gewertet wird: weniger gilt als besser. Es zählen nur angezeigte Taten, und in Großstädten fällt die Zahl höher aus. Bei kleinen Zahlen schwankt der Wert von Jahr zu Jahr stark. Pfeil = Veränderung zum Vorjahr." }, rb.werte, rb, (c, y, n) => n / pop[y][c] * 100000, (code, y) => num(rb.werte[code][y === rb.jahr ? 0 : 1]) + " Anzeigen"));
   const tg = raw.thg;
   if (tg) {
     out.push(mk({ id: "treibhausgase", name: "Treibhausgase je Einwohner", gruppe: 2, dez: 1, suffix: " t", typ: "neutral", diffEinheit: "Tonnen je Einwohner", einheit: "Treibhausgas-Emissionen (inklusive Emissionshandel) in Tonnen CO2-Äquivalent je Einwohner und Jahr", rangText: "Rang 1 = höchster Ausstoß je Einwohner",
@@ -451,6 +455,7 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
   // Gesamtbild: durchschnittlicher Rang über alle gewerteten Kennzahlen, und wie viele Kennzahlen sich verbessert/verschlechtert haben
   // Ähnliche Kennzahlen zählen in der Wertung zusammen als eine (Mittel der Plätze), wie auf der Startseite
   const ZUSAMMEN = [
+    { name: "Kriminalität", ids: ["straftaten", "raub"] },
     { name: "Lebenserwartung", ids: ["lebenserwartung", "lebenserwartung65"] },
     { name: "Beschäftigung", ids: ["beschaeftigung", "beschaeftigung5564", "frauenbeschaeftigung"] },
     { name: "Einkommen", ids: ["bip", "einkommen"] },
