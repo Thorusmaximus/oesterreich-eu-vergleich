@@ -1,7 +1,7 @@
 // Interaktive Bundesländer-Karte (benötigt bl-karte.js, bl-common.js, common.js und die globalen Variablen B und hl)
 var KM = { ind: "gesamt", modus: "staerke", sel: "" };
 function kmHsl(f, neutral) { // f: 0 = Spitze, 1 = Schlusslicht
-  if (neutral) return "hsl(214,58%," + Math.round(78 - 42 * (1 - f)) + "%)";
+  if (neutral) return "hsl(" + Math.round(214 + 6 * f) + "," + Math.round(14 + 56 * f) + "%," + Math.round(92 - 58 * f) + "%)"; // f: 0 = niedrigster Wert (helles Grau), 1 = höchster Wert (Dunkelblau)
   return "hsl(" + Math.round(140 * (1 - f)) + ",52%," + Math.round(40 + 6 * Math.sin(f * Math.PI)) + "%)";
 }
 // Hauptstädte (x, y in Kartenkoordinaten, Beschriftung rechts/links/oben/unten); Wien ist selbst Bundesland
@@ -20,6 +20,8 @@ function kmHolen(code) { // Farbe + Kurztext je Land für die aktuelle Auswahl
   var i = kmInd(), x = i && i.laender.filter(function (z) { return z.code === code; })[0];
   if (!x) return { c: KM_GRAU, t: "keine Daten" };
   var neutral = i.typ === "neutral";
+  if (KM.modus === "staerke" && neutral) { var vs = i.laender.map(function (z) { return z.wert; }), kl = vs.filter(function (v) { return v < x.wert; }).length, gl = vs.filter(function (v) { return v <= x.wert; }).length, fn = vs.length > 1 ? ((kl + gl - 1) / 2) / (vs.length - 1) : 0;
+    return { c: kmHsl(fn, true), l: fn, t: "Platz " + x.rang + " von " + i.anzahl + ": " + fw(i, x.wert) }; }
   if (KM.modus === "staerke") return { c: kmHsl(i.anzahl > 1 ? (x.rang - 1) / (i.anzahl - 1) : 0, neutral), t: "Platz " + x.rang + " von " + i.anzahl + ": " + fw(i, x.wert) };
   if (x.urteil) return { c: x.urteil === "besser" ? kmHsl(0) : x.urteil === "schlechter" ? kmHsl(1) : KM_GRAU, t: trendWort(x.urteil) };
   if (x.richtung) return { c: x.richtung === "steigend" ? "hsl(214,58%,36%)" : x.richtung === "sinkend" ? "hsl(214,58%,72%)" : KM_GRAU, t: x.richtung };
@@ -67,7 +69,8 @@ function kmSvg() {
   var K = window.BLKARTE, s = '<svg class="kmsvg" viewBox="' + K.viewBox + '" role="group" aria-label="Karte der Bundesländer">';
   B.laender.forEach(function (l) { var f = kmHolen(l.code);
     s += '<path d="' + K.pfade[l.code] + '" data-c="' + l.code + '" class="kmp' + (KM.sel === l.code ? ' sel' : '') + '" fill="' + f.c + '" tabindex="0" role="button" aria-label="' + l.name + ': ' + f.t + '"><title>' + l.name + ': ' + f.t + '</title></path>'; });
-  B.laender.forEach(function (l) { var m = (KM_LABEL[l.code] || K.mitte[l.code]); s += '<text x="' + m[0] + '" y="' + (m[1] + 4) + '" class="kmt" text-anchor="middle">' + l.kurz + '</text>'; });
+  B.laender.forEach(function (l) { var m = (KM_LABEL[l.code] || K.mitte[l.code]), fl = kmHolen(l.code), hell = fl.l != null && fl.l < 0.55;
+    s += '<text x="' + m[0] + '" y="' + (m[1] + 4) + '" class="kmt" text-anchor="middle"' + (hell ? ' style="fill:#1a202c;stroke:rgba(255,255,255,.85)"' : '') + '>' + l.kurz + '</text>'; });
   s += '<text x="199" y="213" text-anchor="middle" class="kmsn">Osttirol</text>';
   KM_STADT.forEach(function (c) { var a = c[3] === "r" ? ["start", 4, 3] : c[3] === "l" ? ["end", -4, 3] : c[3] === "o" ? ["middle", 0, -5] : ["middle", 0, 10];
     s += '<circle cx="' + c[1] + '" cy="' + c[2] + '" r="2.6" class="kmst"/>' + (c[3] ? '<text x="' + (c[1] + a[1]) + '" y="' + (c[2] + a[2]) + '" text-anchor="' + a[0] + '" class="kmsn">' + c[0] + '</text>' : ''); });
