@@ -34,8 +34,8 @@
 <script src="bl-karte.js"></script>
 <script>window.DATEN = { beispiel: !!(window.BL && window.BL.beispiel), quelle: "Eurostat", quellen: "Eurostat (Regionaldaten), Statistik Austria, AMS, Bundeskriminalamt, KSV1870, Sozialministerium und weitere", aktualisiert: (window.BL && window.BL.aktualisiert) || new Date().toISOString().slice(0,10) };</script>
 <script src="i18n.js"></script>
-<script src="common.js?v=845346f5"></script>
-<script src="bl-common.js?v=dbc989c0"></script>
+<script src="common.js?v=f91592ea"></script>
+<script src="bl-common.js?v=86d353a7"></script>
 <script src="bl-karte-ui.js"></script>
 <script>
 // Ganze Landesregierungs-Kachel öffnet die Detailseite (außer Parteien, ⓘ und Links)
@@ -133,13 +133,14 @@ function filterBar(){
    + '<label class="note">Wertung <select id="fw">'+o("","alle",FW)+o("mit","mit Wertung",FW)+o("ohne","ohne Wertung",FW)+'</select></label> '
    + '<label class="note">Zuständigkeit des Landes <select id="fz">'+o("","alle",FZ)+o("direkt","direkt",FZ)+o("teils","teilweise",FZ)+o("kaum","kaum",FZ)+'</select></label></div>';
 }
+function nrm(s){ return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss'); }
 function filtere(){
-  var q = FQ.trim().toLowerCase(), any = 0;
+  var q = nrm(FQ.trim()), any = 0;
   app.querySelectorAll('.gruppe').forEach(function(sec){
     var gn = sec.getAttribute('data-g'), vis = 0;
     sec.querySelectorAll('.btile').forEach(function(t){
       var i = B.indikatoren.filter(function(z){ return 'f-'+z.id===t.id; })[0], ok = !!i;
-      if(ok && q) ok = (i.name+' '+(i.einheit||'')+' '+(i.erklaerung||'')).toLowerCase().indexOf(q)>=0;
+      if(ok && q){ var pp = paarBL(i.id), tx = nrm(i.name+' '+i.gruppe+' '+(pp?pp.titel+' '+pp.labels.join(' '):'')+' '+(i.einheit||'')+' '+(i.erklaerung||'')); ok = q.split(/\s+/).every(function(w){ return tx.indexOf(w)>=0; }); }
       if(ok && FG) ok = i.gruppe===FG;
       if(ok && FW) ok = FW==="mit" ? i.typ!=="neutral" : i.typ==="neutral";
       if(ok && FZ) ok = i.zustaendig===FZ;
