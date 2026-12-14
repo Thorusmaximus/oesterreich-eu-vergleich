@@ -101,9 +101,9 @@ const IND = [
     einheit: "Erwerbstätige in % der Bevölkerung von 20 bis 64 Jahren", rangText: "Rang 1 = höchste Beschäftigungsquote",
     erklaerung: "Wie viele Menschen zwischen 20 und 64 Jahren erwerbstätig sind. Teilzeit zählt voll mit.", mock: { base: 76, step: 0.9 } },
   { id: "frauenbeschaeftigung", name: "Beschäftigungsquote der Frauen", gruppe: 0, dataset: "lfst_r_lfe2emprt", filter: "sex=F&age=Y20-64&unit=PC",
-    alternativen: [{ dataset: "lfst_r_lfe2emprt", filter: "sex=F&age=Y20-64" }], dez: 1, suffix: " %", typ: "hoch", diffEinheit: "Prozentpunkte",
+    alternativen: [{ dataset: "lfst_r_lfe2emprt", filter: "sex=F&age=Y20-64" }], dez: 1, suffix: " %", typ: "neutral", diffEinheit: "Prozentpunkte",
     einheit: "Erwerbstätige Frauen in % der Frauen von 20 bis 64 Jahren", rangText: "Rang 1 = höchste Beschäftigungsquote der Frauen",
-    erklaerung: "Wie viele Frauen zwischen 20 und 64 Jahren erwerbstätig sind. Teilzeit zählt voll mit. Das Angebot an Kinderbetreuung spielt dabei eine Rolle.", mock: { base: 72, step: 0.9 } },
+    erklaerung: "Wie viele Frauen zwischen 20 und 64 Jahren erwerbstätig sind. Teilzeit zählt voll mit. Das Angebot an Kinderbetreuung spielt dabei eine Rolle. Ohne Wertung, weil die allgemeine Beschäftigungsquote schon gewertet wird und viele persönliche Entscheidungen dahinterstehen.", mock: { base: 72, step: 0.9 } },
   { id: "lebenslangesLernen", name: "Weiterbildung Erwachsener", gruppe: 3, dataset: "trng_lfse_04", filter: "sex=T&age=Y25-64&unit=PC",
     alternativen: [{ dataset: "trng_lfse_04", filter: "sex=T&age=Y25-64" }], dez: 1, suffix: " %", typ: "hoch", diffEinheit: "Prozentpunkte",
     einheit: "Anteil der 25- bis 64-Jährigen, die in den letzten vier Wochen an Aus- oder Weiterbildung teilgenommen haben", rangText: "Rang 1 = höchste Weiterbildungsbeteiligung",
@@ -344,8 +344,8 @@ async function handIndikatoren(ctx) {
     try {
       const m = await holen("lfst_r_lfe2emprt", "sex=M&age=Y20-64&unit=PC"), f = await holen("lfst_r_lfe2emprt", "sex=F&age=Y20-64&unit=PC");
       const w = paar((c, y) => m[c]?.[y] != null && f[c]?.[y] != null ? m[c][y] - f[c][y] : null);
-      if (Object.keys(w).length >= 9) out.push(mk({ id: "beschaeftigungsluecke", name: "Beschäftigungslücke Frauen und Männer", gruppe: 0, dez: 1, suffix: "", typ: "niedrig", diffEinheit: "Prozentpunkte", einheit: "Beschäftigungsquote der Männer minus die der Frauen (20 bis 64 Jahre), in Prozentpunkten", rangText: "Rang 1 = kleinste Lücke",
-        erklaerung: "Um wie viele Prozentpunkte die Beschäftigungsquote der Männer (20 bis 64 Jahre) über der der Frauen liegt. Eine kleinere Lücke gilt als besser. Hinter der Lücke stehen viele Gründe, zum Beispiel Kinderbetreuung, Teilzeit und persönliche Entscheidungen. Pfeil = Veränderung zum Vorjahr." }, w, q("Eurostat (lfst_r_lfe2emprt), Arbeitskräfteerhebung", "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2emprt/default/table"), id));
+      if (Object.keys(w).length >= 9) out.push(mk({ id: "beschaeftigungsluecke", name: "Beschäftigungslücke Frauen und Männer", gruppe: 0, dez: 1, suffix: "", typ: "neutral", diffEinheit: "Prozentpunkte", einheit: "Beschäftigungsquote der Männer minus die der Frauen (20 bis 64 Jahre), in Prozentpunkten", rangText: "Rang 1 = kleinste Lücke",
+        erklaerung: "Um wie viele Prozentpunkte die Beschäftigungsquote der Männer (20 bis 64 Jahre) über der der Frauen liegt. Ohne Wertung. Hinter der Lücke stehen viele Gründe, zum Beispiel Kinderbetreuung, Teilzeit und persönliche Entscheidungen. Pfeil = Veränderung zum Vorjahr." }, w, q("Eurostat (lfst_r_lfe2emprt), Arbeitskräfteerhebung", "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2emprt/default/table"), id));
     } catch (e) { console.error("   (Beschäftigungslücke: " + e.message + ")"); }
   }
   const kb = raw.kinderbetreuung;
@@ -450,7 +450,17 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
   ergebnis.forEach(i => { i.ausgeblendet = +String(i.periode).slice(0, 4) < MIN_JAHR; if (i.ausgeblendet) console.log(`   AUSGEBLENDET Bundesland: ${i.name} (jüngste Daten: ${i.periode})`); });
   // Gesamtbild: durchschnittlicher Rang über alle gewerteten Kennzahlen, und wie viele Kennzahlen sich verbessert/verschlechtert haben
   // Ähnliche Kennzahlen zählen in der Wertung zusammen als eine (Mittel der Plätze), wie auf der Startseite
-  const ZUSAMMEN = [{ name: "Lebenserwartung", ids: ["lebenserwartung", "lebenserwartung65"] }];
+  const ZUSAMMEN = [
+    { name: "Lebenserwartung", ids: ["lebenserwartung", "lebenserwartung65"] },
+    { name: "Beschäftigung", ids: ["beschaeftigung", "beschaeftigung5564", "frauenbeschaeftigung"] },
+    { name: "Einkommen", ids: ["bip", "einkommen"] },
+    { name: "Schulden", ids: ["schulden", "schuldenGebarung"] },
+    { name: "Insolvenzen", ids: ["insolvenzen", "insolvenzenEinwohner"] },
+    { name: "Immobilienpreise", ids: ["kaufpreise", "kaufpreisWohnungen", "kaufpreisHaeuser"] },
+    { name: "Schulleistung", ids: ["schulMathe", "schulLesen"] },
+    { name: "Treibhausgase", ids: ["treibhausgase", "treibhausgaseRueckgang"] },
+    { name: "Bevölkerungswachstum", ids: ["bevoelkerung", "bevoelkerung1"] },
+  ];
   const einheitVon = id => ZUSAMMEN.find(g => g.ids.includes(id));
   const vor = u => u === "besser" ? 1 : u === "schlechter" ? -1 : 0;
   const staedteBilanz = STAEDTE.map(c => {
