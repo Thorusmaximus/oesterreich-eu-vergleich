@@ -71504,6 +71504,554 @@
    "gruppe": "Pensionen und Alter"
   },
   {
+   "id": "zivilgesellschaft",
+   "name": "Zivilgesellschaft",
+   "pfeilModus": "wert",
+   "typ": "neutral",
+   "dez": 2,
+   "suffix": "",
+   "diffEinheit": "Punkte",
+   "hinweis": "Der Index beruht auf der Einschätzung von Länderexperten, nicht auf einer Zählung. Kleine Unterschiede zwischen Ländern sind kaum aussagekräftig. Die Daten kommen von V-Dem (Universität Göteborg) und werden einmal im Jahr aktualisiert, meist im März.",
+   "umfrage": null,
+   "umstritten": true,
+   "trendNeutral": true,
+   "schwelle": 0.02,
+   "schwelleArt": "fest",
+   "datensatz": null,
+   "datensaetze": [],
+   "quelleName": "V-Dem (Universität Göteborg), über Our World in Data",
+   "quelleUrl": "https://ourworldindata.org/grapher/strong-civil-society-index",
+   "berechnung": null,
+   "zusatz": null,
+   "takt": "jahr",
+   "einheit": "Index von 0 bis 1 (V-Dem Core Civil Society Index): wie frei und unabhängig vom Staat Vereine, Initiativen und Organisationen arbeiten können (Einschätzung von Fachleuten)",
+   "rangText": "Rang 1 = höchster Index",
+   "periode": "2025",
+   "vorherPeriode": "2024",
+   "anzahlLaender": 27,
+   "alter": 12,
+   "warnung": null,
+   "oesterreich": {
+    "wert": null,
+    "rang": 1,
+    "rangMid": 14,
+    "wertVorher": null,
+    "rangVorher": 1,
+    "schnitt": null,
+    "schnittVorher": null,
+    "veraenderung": null,
+    "richtung": "stabil",
+    "urteil": "unverändert"
+   },
+   "eu": null,
+   "euMittelwert": true,
+   "beste": {
+    "code": "BE",
+    "name": "Belgien",
+    "value": null,
+    "rank": 1,
+    "rankMid": 14,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": null,
+    "wertVorher": null,
+    "rankStart": 1,
+    "rankStartMid": 14
+   },
+   "schlechteste": {
+    "code": "CY",
+    "name": "Zypern",
+    "value": null,
+    "rank": 1,
+    "rankMid": 14,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": null,
+    "wertVorher": null,
+    "rankStart": 1,
+    "rankStartMid": 14
+   },
+   "rangVerlauf": [
+    {
+     "t": "2016",
+     "rang": 1,
+     "n": 27
+    },
+    {
+     "t": "2017",
+     "rang": 1,
+     "n": 27
+    },
+    {
+     "t": "2018",
+     "rang": 1,
+     "n": 27
+    },
+    {
+     "t": "2019",
+     "rang": 1,
+     "n": 27
+    },
+    {
+     "t": "2020",
+     "rang": 1,
+     "n": 27
+    },
+    {
+     "t": "2021",
+     "rang": 1,
+     "n": 27
+    },
+    {
+     "t": "2022",
+     "rang": 1,
+     "n": 27
+    },
+    {
+     "t": "2023",
+     "rang": 1,
+     "n": 27
+    },
+    {
+     "t": "2024",
+     "rang": 1,
+     "n": 27
+    },
+    {
+     "t": "2025",
+     "rang": 1,
+     "n": 27
+    }
+   ],
+   "rangVergleich": [],
+   "seitStart": {
+    "t": "2024",
+    "wert": null,
+    "rang": 1,
+    "rangMid": 14,
+    "n": 27,
+    "schnitt": null,
+    "veraenderung": null,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "euVeraenderung": null,
+    "euUrteil": null
+   },
+   "rueckblick": null,
+   "zaehltNicht": false,
+   "laender": [
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "BG",
+     "name": "Bulgarien",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "DK",
+     "name": "Dänemark",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "MT",
+     "name": "Malta",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "PL",
+     "name": "Polen",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "SK",
+     "name": "Slowakei",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": null,
+     "rank": 1,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": null,
+     "wertVorher": null,
+     "rankStart": 1,
+     "rankStartMid": 14
+    }
+   ],
+   "schweiz": null,
+   "verlauf": [
+    {
+     "t": "2016",
+     "at": null,
+     "eu": null
+    },
+    {
+     "t": "2017",
+     "at": null,
+     "eu": null
+    },
+    {
+     "t": "2018",
+     "at": null,
+     "eu": null
+    },
+    {
+     "t": "2019",
+     "at": null,
+     "eu": null
+    },
+    {
+     "t": "2020",
+     "at": null,
+     "eu": null
+    },
+    {
+     "t": "2021",
+     "at": null,
+     "eu": null
+    },
+    {
+     "t": "2022",
+     "at": null,
+     "eu": null
+    },
+    {
+     "t": "2023",
+     "at": null,
+     "eu": null
+    },
+    {
+     "t": "2024",
+     "at": null,
+     "eu": null
+    },
+    {
+     "t": "2025",
+     "at": null,
+     "eu": null
+    }
+   ],
+   "geaendert": "2026-12-14",
+   "zustaendig": "teils",
+   "seit": "2026-12-14",
+   "erklaerung": "Wie frei und unabhängig vom Staat Vereine, Bürgerinitiativen, Gewerkschaften und andere Organisationen arbeiten können und wie stark sie in der Politik angehört werden. Der Wert reicht von 0 (schwach) bis 1 (sehr stark) und beruht auf Einschätzungen von Fachleuten.",
+   "gruppe": "Sicherheit und Recht"
+  },
+  {
    "id": "abgabenArbeit",
    "name": "Abgaben auf Arbeit",
    "pfeilModus": "wert",
