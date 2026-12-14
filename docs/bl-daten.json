@@ -9536,6 +9536,154 @@
    "geaendert": "2026-12-14"
   },
   {
+   "id": "kinderbetreuung",
+   "name": "Kinderbetreuung unter 3 Jahren",
+   "gruppe": "Bevölkerung und Gesellschaft",
+   "typ": "hoch",
+   "dez": 1,
+   "suffix": " %",
+   "diffEinheit": "Prozentpunkte",
+   "einheit": "Anteil der 0- bis 2-Jährigen in Kindertagesheimen (Krippen, Kindergärten, Kleinkindgruppen), Schuljahr 2024/25",
+   "rangText": "Rang 1 = höchste Betreuungsquote",
+   "erklaerung": "Wie viele Kinder unter 3 Jahren in einem Kindertagesheim betreut werden (ohne Tageseltern). Gewertet wird: höher ist besser, weil dadurch mehr Eltern arbeiten können. Es sagt aber nichts darüber, ob alle Eltern einen Platz wollen. Pfeil = Veränderung zum Vorjahr (Schuljahr 2023/24).",
+   "relativ": false,
+   "ohneTrend": false,
+   "trendInfo": null,
+   "periode": "2025",
+   "vorPeriode": "2024",
+   "schwelle": 1,
+   "schwelleArt": "relativ",
+   "dataset": "Handdaten",
+   "oesterreich": null,
+   "anzahl": 9,
+   "laender": [
+    {
+     "code": "AT13",
+     "name": "Wien",
+     "kurz": "Wien",
+     "wert": 46.4,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 1,
+     "rangVor": null,
+     "prozent": null
+    },
+    {
+     "code": "AT11",
+     "name": "Burgenland",
+     "kurz": "Bgld.",
+     "wert": 44.1,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 2,
+     "rangVor": null,
+     "prozent": null
+    },
+    {
+     "code": "AT12",
+     "name": "Niederösterreich",
+     "kurz": "NÖ",
+     "wert": 38.6,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 3,
+     "rangVor": null,
+     "prozent": null
+    },
+    {
+     "code": "AT34",
+     "name": "Vorarlberg",
+     "kurz": "Vbg.",
+     "wert": 37.1,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 4,
+     "rangVor": null,
+     "prozent": null
+    },
+    {
+     "code": "AT21",
+     "name": "Kärnten",
+     "kurz": "Ktn.",
+     "wert": 35.3,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 5,
+     "rangVor": null,
+     "prozent": null
+    },
+    {
+     "code": "AT33",
+     "name": "Tirol",
+     "kurz": "Tirol",
+     "wert": 32.8,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 6,
+     "rangVor": null,
+     "prozent": null
+    },
+    {
+     "code": "AT32",
+     "name": "Salzburg",
+     "kurz": "Sbg.",
+     "wert": 30.6,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 7,
+     "rangVor": null,
+     "prozent": null
+    },
+    {
+     "code": "AT31",
+     "name": "Oberösterreich",
+     "kurz": "OÖ",
+     "wert": 24.9,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 8,
+     "rangVor": null,
+     "prozent": null
+    },
+    {
+     "code": "AT22",
+     "name": "Steiermark",
+     "kurz": "Stmk.",
+     "wert": 22.9,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 9,
+     "rangVor": null,
+     "prozent": null
+    }
+   ],
+   "reihe": null,
+   "quelle": "Statistik Austria, Kindertagesheimstatistik, Monitoring-Bericht 2024/25 (Besuchsquote der 0- bis 2-Jährigen; Steiermark Vorjahr laut Landesstatistik Steiermark)",
+   "quelleUrl": "https://www.statistik.at/fileadmin/pages/318/KTH-Monitoring_2024-25_Web-barrierefrei.pdf",
+   "zustaendig": "direkt",
+   "zustaendigText": "Kindergärten und Kinderbetreuung sind Landessache, die Länder bauen Plätze aus und legen Gebühren und Öffnungszeiten fest. Der Bund fördert den Ausbau mit.",
+   "ausgeblendet": false,
+   "geaendert": "2026-12-14"
+  },
+  {
    "id": "erneuerbare",
    "name": "Erneuerbare Energie",
    "gruppe": "Bevölkerung und Gesellschaft",
@@ -10271,8 +10419,8 @@
    "code": "AT33",
    "name": "Tirol",
    "kurz": "Tirol",
-   "n": 22,
-   "durchschnittsrang": 3.36,
+   "n": 23,
+   "durchschnittsrang": 3.48,
    "besser": 10,
    "schlechter": 1,
    "unveraendert": 7,
@@ -10334,8 +10482,8 @@
    "code": "AT32",
    "name": "Salzburg",
    "kurz": "Sbg.",
-   "n": 21,
-   "durchschnittsrang": 3.38,
+   "n": 22,
+   "durchschnittsrang": 3.55,
    "besser": 11,
    "schlechter": 3,
    "unveraendert": 3,
@@ -10403,14 +10551,14 @@
    ],
    "durchschnittsrangVor": 3.82,
    "platzVor": 1,
-   "platz": 1
+   "platz": 2
   },
   {
    "code": "AT31",
    "name": "Oberösterreich",
    "kurz": "OÖ",
-   "n": 22,
-   "durchschnittsrang": 4.45,
+   "n": 23,
+   "durchschnittsrang": 4.61,
    "besser": 4,
    "schlechter": 8,
    "unveraendert": 6,
@@ -10473,78 +10621,11 @@
    "platz": 3
   },
   {
-   "code": "AT22",
-   "name": "Steiermark",
-   "kurz": "Stmk.",
-   "n": 22,
-   "durchschnittsrang": 4.91,
-   "besser": 7,
-   "schlechter": 5,
-   "unveraendert": 6,
-   "erste": 1,
-   "letzte": 0,
-   "besserListe": [
-    {
-     "id": "frauenbeschaeftigung",
-     "name": "Beschäftigungsquote der Frauen"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "beschaeftigung5564",
-     "name": "Beschäftigung der 55- bis 64-Jährigen"
-    },
-    {
-     "id": "einkommen",
-     "name": "Haushaltseinkommen pro Kopf"
-    },
-    {
-     "id": "schulabbruch",
-     "name": "Frühe Schulabgänger"
-    },
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    },
-    {
-     "id": "insolvenzen",
-     "name": "Insolvenzen je 1.000 Unternehmen"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "saeuglingssterblichkeit",
-     "name": "Säuglingssterblichkeit"
-    },
-    {
-     "id": "straftaten",
-     "name": "Straftaten"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
-    }
-   ],
-   "durchschnittsrangVor": 4.82,
-   "platzVor": 5,
-   "platz": 4
-  },
-  {
    "code": "AT12",
    "name": "Niederösterreich",
    "kurz": "NÖ",
-   "n": 22,
-   "durchschnittsrang": 4.95,
+   "n": 23,
+   "durchschnittsrang": 4.87,
    "besser": 7,
    "schlechter": 5,
    "unveraendert": 6,
@@ -10604,14 +10685,14 @@
    ],
    "durchschnittsrangVor": 5.5,
    "platzVor": 6,
-   "platz": 5
+   "platz": 4
   },
   {
    "code": "AT34",
    "name": "Vorarlberg",
    "kurz": "Vbg.",
-   "n": 22,
-   "durchschnittsrang": 4.98,
+   "n": 23,
+   "durchschnittsrang": 4.93,
    "besser": 5,
    "schlechter": 4,
    "unveraendert": 8,
@@ -10659,13 +10740,13 @@
    ],
    "durchschnittsrangVor": 3.82,
    "platzVor": 1,
-   "platz": 5
+   "platz": 4
   },
   {
    "code": "AT21",
    "name": "Kärnten",
    "kurz": "Ktn.",
-   "n": 21,
+   "n": 22,
    "durchschnittsrang": 5.05,
    "besser": 10,
    "schlechter": 1,
@@ -10722,14 +10803,81 @@
    ],
    "durchschnittsrangVor": 5.79,
    "platzVor": 7,
-   "platz": 7
+   "platz": 6
+  },
+  {
+   "code": "AT22",
+   "name": "Steiermark",
+   "kurz": "Stmk.",
+   "n": 23,
+   "durchschnittsrang": 5.09,
+   "besser": 7,
+   "schlechter": 5,
+   "unveraendert": 6,
+   "erste": 1,
+   "letzte": 1,
+   "besserListe": [
+    {
+     "id": "frauenbeschaeftigung",
+     "name": "Beschäftigungsquote der Frauen"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "beschaeftigung5564",
+     "name": "Beschäftigung der 55- bis 64-Jährigen"
+    },
+    {
+     "id": "einkommen",
+     "name": "Haushaltseinkommen pro Kopf"
+    },
+    {
+     "id": "schulabbruch",
+     "name": "Frühe Schulabgänger"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "insolvenzen",
+     "name": "Insolvenzen je 1.000 Unternehmen"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "straftaten",
+     "name": "Straftaten"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
+   "durchschnittsrangVor": 4.82,
+   "platzVor": 5,
+   "platz": 6
   },
   {
    "code": "AT11",
    "name": "Burgenland",
    "kurz": "Bgld.",
-   "n": 21,
-   "durchschnittsrang": 5.48,
+   "n": 22,
+   "durchschnittsrang": 5.32,
    "besser": 7,
    "schlechter": 2,
    "unveraendert": 7,
@@ -10783,12 +10931,12 @@
    "code": "AT13",
    "name": "Wien",
    "kurz": "Wien",
-   "n": 22,
-   "durchschnittsrang": 7.41,
+   "n": 23,
+   "durchschnittsrang": 7.13,
    "besser": 6,
    "schlechter": 6,
    "unveraendert": 6,
-   "erste": 2,
+   "erste": 3,
    "letzte": 14,
    "besserListe": [
     {
@@ -11449,8 +11597,8 @@
    "code": "AT32",
    "name": "Salzburg",
    "kurz": "Sbg.",
-   "n": 14,
-   "durchschnittsrang": 3.07,
+   "n": 15,
+   "durchschnittsrang": 3.33,
    "besser": 7,
    "schlechter": 1,
    "unveraendert": 2,
@@ -11500,8 +11648,8 @@
    "code": "AT33",
    "name": "Tirol",
    "kurz": "Tirol",
-   "n": 15,
-   "durchschnittsrang": 3.27,
+   "n": 16,
+   "durchschnittsrang": 3.44,
    "besser": 8,
    "schlechter": 0,
    "unveraendert": 3,
@@ -11550,8 +11698,8 @@
    "code": "AT31",
    "name": "Oberösterreich",
    "kurz": "OÖ",
-   "n": 15,
-   "durchschnittsrang": 4.27,
+   "n": 16,
+   "durchschnittsrang": 4.5,
    "besser": 4,
    "schlechter": 5,
    "unveraendert": 2,
@@ -11605,8 +11753,8 @@
    "code": "AT12",
    "name": "Niederösterreich",
    "kurz": "NÖ",
-   "n": 15,
-   "durchschnittsrang": 4.73,
+   "n": 16,
+   "durchschnittsrang": 4.63,
    "besser": 6,
    "schlechter": 4,
    "unveraendert": 1,
@@ -11664,13 +11812,13 @@
    "code": "AT22",
    "name": "Steiermark",
    "kurz": "Stmk.",
-   "n": 15,
-   "durchschnittsrang": 4.8,
+   "n": 16,
+   "durchschnittsrang": 5.06,
    "besser": 5,
    "schlechter": 3,
    "unveraendert": 3,
    "erste": 1,
-   "letzte": 0,
+   "letzte": 1,
    "besserListe": [
     {
      "id": "frauenbeschaeftigung",
@@ -11712,11 +11860,50 @@
    "platz": 5
   },
   {
+   "code": "AT11",
+   "name": "Burgenland",
+   "kurz": "Bgld.",
+   "n": 15,
+   "durchschnittsrang": 5.2,
+   "besser": 4,
+   "schlechter": 1,
+   "unveraendert": 4,
+   "erste": 4,
+   "letzte": 3,
+   "besserListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "beschaeftigung5564",
+     "name": "Beschäftigung der 55- bis 64-Jährigen"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "beschaeftigungsluecke",
+     "name": "Beschäftigungslücke Frauen und Männer"
+    }
+   ],
+   "durchschnittsrangVor": 5.78,
+   "platzVor": 7,
+   "platz": 6
+  },
+  {
    "code": "AT21",
    "name": "Kärnten",
    "kurz": "Ktn.",
-   "n": 14,
-   "durchschnittsrang": 5.36,
+   "n": 15,
+   "durchschnittsrang": 5.33,
    "besser": 6,
    "schlechter": 1,
    "unveraendert": 3,
@@ -11756,53 +11943,14 @@
    ],
    "durchschnittsrangVor": 6.4,
    "platzVor": 9,
-   "platz": 6
-  },
-  {
-   "code": "AT11",
-   "name": "Burgenland",
-   "kurz": "Bgld.",
-   "n": 14,
-   "durchschnittsrang": 5.43,
-   "besser": 4,
-   "schlechter": 1,
-   "unveraendert": 4,
-   "erste": 4,
-   "letzte": 3,
-   "besserListe": [
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "beschaeftigung5564",
-     "name": "Beschäftigung der 55- bis 64-Jährigen"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "beschaeftigungsluecke",
-     "name": "Beschäftigungslücke Frauen und Männer"
-    }
-   ],
-   "durchschnittsrangVor": 5.78,
-   "platzVor": 7,
-   "platz": 6
+   "platz": 7
   },
   {
    "code": "AT34",
    "name": "Vorarlberg",
    "kurz": "Vbg.",
-   "n": 15,
-   "durchschnittsrang": 5.67,
+   "n": 16,
+   "durchschnittsrang": 5.56,
    "besser": 4,
    "schlechter": 3,
    "unveraendert": 3,
@@ -11848,12 +11996,12 @@
    "code": "AT13",
    "name": "Wien",
    "kurz": "Wien",
-   "n": 15,
-   "durchschnittsrang": 7.2,
+   "n": 16,
+   "durchschnittsrang": 6.81,
    "besser": 6,
    "schlechter": 4,
    "unveraendert": 1,
-   "erste": 2,
+   "erste": 3,
    "letzte": 9,
    "besserListe": [
     {
