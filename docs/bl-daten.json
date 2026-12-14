@@ -10149,13 +10149,13 @@
    "id": "treibhausgaseRueckgang",
    "name": "Rückgang der Treibhausgase seit 2005",
    "gruppe": "Bevölkerung und Gesellschaft",
-   "typ": "hoch",
+   "typ": "neutral",
    "dez": 1,
    "suffix": " %",
    "diffEinheit": "Prozentpunkte",
    "einheit": "Veränderung der Treibhausgas-Emissionen von 2005 bis 2024 in %, als Rückgang",
    "rangText": "Rang 1 = stärkster Rückgang seit 2005",
-   "erklaerung": "Um wie viel Prozent die Treibhausgas-Emissionen im Bundesland seit 2005 gesunken sind. Gewertet wird: ein stärkerer Rückgang gilt als besser. Der Rückgang hängt stark davon ab, wo große Anlagen stehen und ob sie geschlossen oder umgestellt wurden. Für diesen Wert liegt nur ein Vergleich vor, deshalb gibt es keinen Pfeil.",
+   "erklaerung": "Um wie viel Prozent die Treibhausgas-Emissionen im Bundesland seit 2005 gesunken sind. Ohne Wertung: Der Rückgang hängt stark davon ab, wo große Anlagen stehen und ob sie geschlossen oder umgestellt wurden, und lässt sich dem Land kaum zuordnen. Wer 2005 viel ausgestoßen hat, kann außerdem leichter viel einsparen. Für diesen Wert liegt nur ein Vergleich vor, deshalb gibt es keinen Pfeil.",
    "relativ": false,
    "ohneTrend": false,
    "trendInfo": null,
@@ -11029,11 +11029,11 @@
    "code": "AT33",
    "name": "Tirol",
    "kurz": "Tirol",
-   "n": 20,
-   "durchschnittsrang": 3.6,
+   "n": 19,
+   "durchschnittsrang": 3.37,
    "besser": 7,
    "schlechter": 2,
-   "unveraendert": 9,
+   "unveraendert": 8,
    "erste": 4,
    "letzte": 0,
    "besserListe": [
@@ -11084,11 +11084,11 @@
    "code": "AT32",
    "name": "Salzburg",
    "kurz": "Sbg.",
-   "n": 19,
-   "durchschnittsrang": 4.24,
+   "n": 18,
+   "durchschnittsrang": 4.19,
    "besser": 7,
    "schlechter": 3,
-   "unveraendert": 7,
+   "unveraendert": 6,
    "erste": 2,
    "letzte": 0,
    "besserListe": [
@@ -11140,15 +11140,180 @@
    "platz": 2
   },
   {
+   "code": "AT31",
+   "name": "Oberösterreich",
+   "kurz": "OÖ",
+   "n": 19,
+   "durchschnittsrang": 4.55,
+   "besser": 3,
+   "schlechter": 8,
+   "unveraendert": 6,
+   "erste": 2,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigung"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "bip",
+     "name": "Einkommen"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
+     "id": "schulabbruch",
+     "name": "Frühe Schulabgänger"
+    },
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "kaufpreise",
+     "name": "Immobilienpreise"
+    },
+    {
+     "id": "insolvenzen",
+     "name": "Insolvenzen"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
+   "durchschnittsrangVor": 3.57,
+   "platzVor": 1,
+   "platz": 3
+  },
+  {
+   "code": "AT21",
+   "name": "Kärnten",
+   "kurz": "Ktn.",
+   "n": 18,
+   "durchschnittsrang": 4.75,
+   "besser": 7,
+   "schlechter": 1,
+   "unveraendert": 8,
+   "erste": 1,
+   "letzte": 2,
+   "besserListe": [
+    {
+     "id": "bip",
+     "name": "Einkommen"
+    },
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigung"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "insolvenzen",
+     "name": "Insolvenzen"
+    },
+    {
+     "id": "straftaten",
+     "name": "Kriminalität"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    }
+   ],
+   "durchschnittsrangVor": 5.21,
+   "platzVor": 6,
+   "platz": 4
+  },
+  {
+   "code": "AT34",
+   "name": "Vorarlberg",
+   "kurz": "Vbg.",
+   "n": 19,
+   "durchschnittsrang": 4.76,
+   "besser": 5,
+   "schlechter": 3,
+   "unveraendert": 8,
+   "erste": 2,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigung"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "sozialhilfe",
+     "name": "Mindestsicherung und Sozialhilfe"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
+   "durchschnittsrangVor": 4.25,
+   "platzVor": 4,
+   "platz": 4
+  },
+  {
    "code": "AT12",
    "name": "Niederösterreich",
    "kurz": "NÖ",
-   "n": 20,
-   "durchschnittsrang": 4.7,
+   "n": 19,
+   "durchschnittsrang": 4.89,
    "besser": 6,
    "schlechter": 5,
-   "unveraendert": 7,
-   "erste": 1,
+   "unveraendert": 6,
+   "erste": 0,
    "letzte": 0,
    "besserListe": [
     {
@@ -11200,18 +11365,18 @@
    ],
    "durchschnittsrangVor": 5.61,
    "platzVor": 8,
-   "platz": 3
+   "platz": 6
   },
   {
-   "code": "AT21",
-   "name": "Kärnten",
-   "kurz": "Ktn.",
-   "n": 19,
-   "durchschnittsrang": 4.71,
+   "code": "AT11",
+   "name": "Burgenland",
+   "kurz": "Bgld.",
+   "n": 18,
+   "durchschnittsrang": 5.11,
    "besser": 7,
-   "schlechter": 1,
-   "unveraendert": 9,
-   "erste": 1,
+   "schlechter": 2,
+   "unveraendert": 6,
+   "erste": 4,
    "letzte": 2,
    "besserListe": [
     {
@@ -11227,155 +11392,45 @@
      "name": "Weiterbildung Erwachsener"
     },
     {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
     },
     {
-     "id": "saeuglingssterblichkeit",
-     "name": "Säuglingssterblichkeit"
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
     },
     {
      "id": "insolvenzen",
      "name": "Insolvenzen"
+    },
+    {
+     "id": "aufklaerung",
+     "name": "Aufklärungsquote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
     },
     {
      "id": "straftaten",
      "name": "Kriminalität"
     }
    ],
-   "schlechterListe": [
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    }
-   ],
-   "durchschnittsrangVor": 5.21,
-   "platzVor": 6,
-   "platz": 3
-  },
-  {
-   "code": "AT31",
-   "name": "Oberösterreich",
-   "kurz": "OÖ",
-   "n": 20,
-   "durchschnittsrang": 4.78,
-   "besser": 3,
-   "schlechter": 8,
-   "unveraendert": 7,
-   "erste": 2,
-   "letzte": 1,
-   "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigung"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "bip",
-     "name": "Einkommen"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "schulabbruch",
-     "name": "Frühe Schulabgänger"
-    },
-    {
-     "id": "saeuglingssterblichkeit",
-     "name": "Säuglingssterblichkeit"
-    },
-    {
-     "id": "kaufpreise",
-     "name": "Immobilienpreise"
-    },
-    {
-     "id": "insolvenzen",
-     "name": "Insolvenzen"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
-    }
-   ],
-   "durchschnittsrangVor": 3.57,
-   "platzVor": 1,
-   "platz": 5
-  },
-  {
-   "code": "AT34",
-   "name": "Vorarlberg",
-   "kurz": "Vbg.",
-   "n": 20,
-   "durchschnittsrang": 4.88,
-   "besser": 5,
-   "schlechter": 3,
-   "unveraendert": 9,
-   "erste": 2,
-   "letzte": 0,
-   "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigung"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    },
-    {
-     "id": "saeuglingssterblichkeit",
-     "name": "Säuglingssterblichkeit"
-    },
-    {
-     "id": "sozialhilfe",
-     "name": "Mindestsicherung und Sozialhilfe"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
-    }
-   ],
-   "durchschnittsrangVor": 4.25,
-   "platzVor": 4,
-   "platz": 6
+   "durchschnittsrangVor": 5.54,
+   "platzVor": 7,
+   "platz": 7
   },
   {
    "code": "AT22",
    "name": "Steiermark",
    "kurz": "Stmk.",
-   "n": 20,
-   "durchschnittsrang": 5.03,
+   "n": 19,
+   "durchschnittsrang": 5.13,
    "besser": 6,
    "schlechter": 4,
-   "unveraendert": 8,
+   "unveraendert": 7,
    "erste": 1,
    "letzte": 1,
    "besserListe": [
@@ -11427,69 +11482,14 @@
    "platz": 7
   },
   {
-   "code": "AT11",
-   "name": "Burgenland",
-   "kurz": "Bgld.",
-   "n": 19,
-   "durchschnittsrang": 5.16,
-   "besser": 7,
-   "schlechter": 2,
-   "unveraendert": 7,
-   "erste": 4,
-   "letzte": 2,
-   "besserListe": [
-    {
-     "id": "bip",
-     "name": "Einkommen"
-    },
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigung"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    },
-    {
-     "id": "insolvenzen",
-     "name": "Insolvenzen"
-    },
-    {
-     "id": "aufklaerung",
-     "name": "Aufklärungsquote"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "saeuglingssterblichkeit",
-     "name": "Säuglingssterblichkeit"
-    },
-    {
-     "id": "straftaten",
-     "name": "Kriminalität"
-    }
-   ],
-   "durchschnittsrangVor": 5.54,
-   "platzVor": 7,
-   "platz": 8
-  },
-  {
    "code": "AT13",
    "name": "Wien",
    "kurz": "Wien",
-   "n": 20,
-   "durchschnittsrang": 6.83,
+   "n": 19,
+   "durchschnittsrang": 7.08,
    "besser": 5,
    "schlechter": 6,
-   "unveraendert": 7,
+   "unveraendert": 6,
    "erste": 3,
    "letzte": 11,
    "besserListe": [
@@ -12139,11 +12139,11 @@
    "code": "AT33",
    "name": "Tirol",
    "kurz": "Tirol",
-   "n": 14,
-   "durchschnittsrang": 3.68,
+   "n": 13,
+   "durchschnittsrang": 3.35,
    "besser": 6,
    "schlechter": 0,
-   "unveraendert": 6,
+   "unveraendert": 5,
    "erste": 3,
    "letzte": 0,
    "besserListe": [
@@ -12181,11 +12181,11 @@
    "code": "AT32",
    "name": "Salzburg",
    "kurz": "Sbg.",
-   "n": 13,
-   "durchschnittsrang": 4.12,
+   "n": 12,
+   "durchschnittsrang": 4.04,
    "besser": 4,
    "schlechter": 1,
-   "unveraendert": 6,
+   "unveraendert": 5,
    "erste": 2,
    "letzte": 0,
    "besserListe": [
@@ -12217,15 +12217,66 @@
    "platz": 2
   },
   {
+   "code": "AT31",
+   "name": "Oberösterreich",
+   "kurz": "OÖ",
+   "n": 13,
+   "durchschnittsrang": 4.31,
+   "besser": 3,
+   "schlechter": 5,
+   "unveraendert": 3,
+   "erste": 2,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigung"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
+     "id": "schulabbruch",
+     "name": "Frühe Schulabgänger"
+    },
+    {
+     "id": "kaufpreise",
+     "name": "Immobilienpreise"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
+   "durchschnittsrangVor": 3,
+   "platzVor": 1,
+   "platz": 3
+  },
+  {
    "code": "AT12",
    "name": "Niederösterreich",
    "kurz": "NÖ",
-   "n": 14,
-   "durchschnittsrang": 4.36,
+   "n": 13,
+   "durchschnittsrang": 4.62,
    "besser": 4,
    "schlechter": 4,
-   "unveraendert": 4,
-   "erste": 1,
+   "unveraendert": 3,
+   "erste": 0,
    "letzte": 0,
    "besserListe": [
     {
@@ -12265,68 +12316,17 @@
    ],
    "durchschnittsrangVor": 5.13,
    "platzVor": 5,
-   "platz": 3
-  },
-  {
-   "code": "AT31",
-   "name": "Oberösterreich",
-   "kurz": "OÖ",
-   "n": 14,
-   "durchschnittsrang": 4.64,
-   "besser": 3,
-   "schlechter": 5,
-   "unveraendert": 4,
-   "erste": 2,
-   "letzte": 1,
-   "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigung"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "schulabbruch",
-     "name": "Frühe Schulabgänger"
-    },
-    {
-     "id": "kaufpreise",
-     "name": "Immobilienpreise"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
-    }
-   ],
-   "durchschnittsrangVor": 3,
-   "platzVor": 1,
    "platz": 4
   },
   {
    "code": "AT11",
    "name": "Burgenland",
    "kurz": "Bgld.",
-   "n": 13,
-   "durchschnittsrang": 5,
+   "n": 12,
+   "durchschnittsrang": 4.92,
    "besser": 4,
    "schlechter": 0,
-   "unveraendert": 6,
+   "unveraendert": 5,
    "erste": 3,
    "letzte": 2,
    "besserListe": [
@@ -12353,14 +12353,49 @@
    "platz": 5
   },
   {
+   "code": "AT21",
+   "name": "Kärnten",
+   "kurz": "Ktn.",
+   "n": 12,
+   "durchschnittsrang": 5.21,
+   "besser": 3,
+   "schlechter": 1,
+   "unveraendert": 6,
+   "erste": 0,
+   "letzte": 2,
+   "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigung"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    }
+   ],
+   "durchschnittsrangVor": 5.88,
+   "platzVor": 8,
+   "platz": 6
+  },
+  {
    "code": "AT22",
    "name": "Steiermark",
    "kurz": "Stmk.",
-   "n": 14,
-   "durchschnittsrang": 5.07,
+   "n": 13,
+   "durchschnittsrang": 5.23,
    "besser": 4,
    "schlechter": 3,
-   "unveraendert": 5,
+   "unveraendert": 4,
    "erste": 1,
    "letzte": 1,
    "besserListe": [
@@ -12400,49 +12435,14 @@
    "platz": 6
   },
   {
-   "code": "AT21",
-   "name": "Kärnten",
-   "kurz": "Ktn.",
-   "n": 13,
-   "durchschnittsrang": 5.12,
-   "besser": 3,
-   "schlechter": 1,
-   "unveraendert": 7,
-   "erste": 0,
-   "letzte": 2,
-   "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigung"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    }
-   ],
-   "durchschnittsrangVor": 5.88,
-   "platzVor": 8,
-   "platz": 6
-  },
-  {
    "code": "AT34",
    "name": "Vorarlberg",
    "kurz": "Vbg.",
-   "n": 14,
-   "durchschnittsrang": 5.57,
+   "n": 13,
+   "durchschnittsrang": 5.46,
    "besser": 4,
    "schlechter": 3,
-   "unveraendert": 4,
+   "unveraendert": 3,
    "erste": 0,
    "letzte": 0,
    "besserListe": [
@@ -12485,11 +12485,11 @@
    "code": "AT13",
    "name": "Wien",
    "kurz": "Wien",
-   "n": 14,
-   "durchschnittsrang": 6.21,
+   "n": 13,
+   "durchschnittsrang": 6.54,
    "besser": 4,
    "schlechter": 4,
-   "unveraendert": 4,
+   "unveraendert": 3,
    "erste": 3,
    "letzte": 7,
    "besserListe": [
