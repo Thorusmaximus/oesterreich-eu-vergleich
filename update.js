@@ -1733,7 +1733,7 @@ async function summeJs(dataset, filter, items, seit) {
             if (!res.ok) { const txt = (await res.text()).slice(0, 300); throw new Error("Eurostat: HTTP " + res.status + " " + txt); }
             js = await res.json();
           }
-          if (ind.vorreihe && !TEST) { try { const rv = await fetch(`${BASE}${ind.vorreihe.dataset}?format=JSON&lang=EN&${ind.vorreihe.filter}&sinceTimePeriod=${TAKT[ind.takt].seit}`); if (rv.ok) { ind._vor = parse(await rv.json()); console.log(`   Vorreihe ${ind.id}: ${Object.keys(ind._vor).length} Länder`); } } catch (e) { console.error(`   (Vorreihe ${ind.id}: ${e.message})`); } }
+          if (ind.vorreihe && !TEST) { try { const rv = await fetch(`${BASE}${ind.vorreihe.dataset}?format=JSON&lang=EN&${ind.vorreihe.filter}&sinceTimePeriod=${TAKT[ind.takt].seit}`); if (rv.ok) { ind._vor = parse(await rv.json()); console.log(`   Vorreihe ${ind.id}: ${Object.keys(ind._vor).length} Länder, AT: ${JSON.stringify(ind._vor.AT)}`); } } catch (e) { console.error(`   (Vorreihe ${ind.id}: ${e.message})`); } }
           if (ind.wachstum) { pop = parse(js); js = wachstumJs(js); }
           if (ind.seitRegierung) js = seitStartJs(js, ind);
           r = berechne(ind, js); break;
