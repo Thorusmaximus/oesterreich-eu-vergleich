@@ -655,5 +655,33 @@
     null
    ]
   }
+ },
+ "erneuerbar": {
+  "quelle": "Statistik Austria, Energiebilanzen 2025 (Energetischer Endverbrauch nach Bundesländern), über WKÖ",
+  "url": "https://www.wko.at/oe/statistik/bundesland/energie-energetendverbr.pdf",
+  "jahr": "2025",
+  "vorjahr": null,
+  "erneuerbarTJ": {
+   "AT11": 8799,
+   "AT21": 23567,
+   "AT12": 52749,
+   "AT31": 46008,
+   "AT32": 15264,
+   "AT22": 46220,
+   "AT33": 16434,
+   "AT34": 7269,
+   "AT13": 6498
+  },
+  "gesamtTJ": {
+   "AT11": 32173,
+   "AT21": 78569,
+   "AT12": 254625,
+   "AT31": 222791,
+   "AT32": 63097,
+   "AT22": 175365,
+   "AT33": 81339,
+   "AT34": 37437,
+   "AT13": 116430
+  }
  }
 }

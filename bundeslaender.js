@@ -45,6 +45,7 @@ const ZUST_LAND = {
   altersabhaengigkeit: ["kaum", "Bestimmt überwiegend von Geburten, Lebenserwartung und Wanderung."],
   neet: ["teils", "Das Land organisiert Berufsschulen, Lehrlingsförderung und Jugendcoaching mit, das Arbeitsmarktservice ist Bundessache."],
   langzeitarbeitslosigkeit: ["teils", "Das Arbeitsmarktservice ist Bundessache, das Land wirkt über Qualifizierung und Standortförderung mit."],
+  erneuerbare: ["kaum", "Bestimmt überwiegend von Geografie (Wasserkraft, Wald), Siedlungsstruktur und Bundesrecht, das Land fördert Ausbau und Heizungstausch mit."],
   bip: ["kaum", "Bestimmt überwiegend von Branchenstruktur, Lage und Weltwirtschaft."],
   einkommen: ["kaum", "Bestimmt überwiegend von Branchenstruktur, Löhnen und Bundesabgaben."],
   tertiaer: ["kaum", "Universitäten sind Bundessache, die Abschlüsse hängen auch davon ab, wo Menschen studieren und danach leben."],
@@ -311,6 +312,13 @@ async function handIndikatoren(ctx) {
   out.push(mk({ id: "spitalsaufenthalte", name: "Spitalsaufenthalte", gruppe: 4, dez: 0, suffix: "", typ: "neutral", diffEinheit: "pro 1.000 Einwohner", einheit: "Stationäre Spitalsaufenthalte pro 1.000 Einwohner und Jahr, darunter die Gesamtzahl", rangText: "Rang 1 = meiste Aufenthalte pro Einwohner",
     erklaerung: "Wie viele stationäre Aufenthalte in Spitälern es pro 1.000 Einwohner gab (Aufnahmen, Entlassungen und Verstorbene gemittelt, alle Krankenanstalten). Darunter steht die Gesamtzahl. Ohne Wertung: Mehr Aufenthalte können für einen schlechteren Gesundheitszustand stehen, aber auch für ein dichteres Angebot oder mehr Patienten aus anderen Bundesländern, denn gezählt wird nach dem Standort des Spitals, nicht nach dem Wohnort. Pfeil = Veränderung zum Vorjahr." }, sp.werte, sp, (c, y, n) => n / pop[y][c] * 1e3,
     (code, y) => num(sp.werte[code][y === sp.jahr ? 0 : 1]) + " Aufenthalte"));
+  const en = raw.erneuerbar;
+  if (en) {
+    const anteil = {}; LAENDER.forEach(l => { if (en.erneuerbarTJ[l.code] != null && en.gesamtTJ[l.code]) anteil[l.code] = [en.erneuerbarTJ[l.code] / en.gesamtTJ[l.code] * 100, null]; });
+    out.push(mk({ id: "erneuerbare", name: "Erneuerbare Energie", gruppe: 2, dez: 1, suffix: " %", typ: "neutral", diffEinheit: "Prozentpunkte", einheit: "Direkt eingesetzte erneuerbare Energie (zum Beispiel Holz, Pellets, Solarwärme, Umgebungswärme) in % des energetischen Endverbrauchs, darunter die Menge", rangText: "Rang 1 = höchster Anteil",
+      erklaerung: "Wie viel Prozent des Energieverbrauchs der Endverbraucher direkt aus erneuerbaren Quellen stammt, zum Beispiel Holz, Pellets, Solar- und Umgebungswärme. Darunter steht die Menge in Terajoule. Wichtig: Strom und Fernwärme zählen in dieser Statistik nicht als erneuerbar, auch wenn sie zum Teil aus Wasserkraft, Wind, Sonne oder Biomasse stammen. Deshalb liegt der Wert niedriger als der EU-Anteil erneuerbarer Energie für Österreich, und Länder mit viel Strom und Fernwärme, vor allem Wien, schneiden schlechter ab, als es ihrem tatsächlichen Anteil entspricht. Ohne Wertung. Für diesen Wert liegt nur ein Jahr vor, deshalb gibt es keinen Pfeil." }, anteil, en, id,
+      (code) => num(en.erneuerbarTJ[code]) + " TJ"));
+  }
   const sl = raw.schulleistung;
   if (sl) {
     const ez = "Der Mittelwert der Schülerinnen und Schüler der 4. Schulstufe im Bundesland, Österreich = 500 Punkte. Es sind drei Erhebungsjahre (2023 bis 2025) zusammengefasst, deshalb gibt es keinen Pfeil. Unterschiede von weniger als etwa 13 Punkten gelten laut IQS nicht als praktisch bedeutsam, die Mitte der Länder liegt also gleichauf. Gewertet wird: höher ist besser. Wie weit das Land selbst dafür sorgt, ist nur teilweise klar: Pflichtschulen sind Landessache, Lehrpläne und Gesetze kommen vom Bund, und die soziale Zusammensetzung der Schüler spielt stark mit.";
