@@ -692,3 +692,4 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .infopop{z-index:80}
 .gz .pokal{vertical-align:-3px;margin-right:2px}
 .gz svg.pokal{width:18px!important;height:18px!important;max-width:18px;display:inline-block;vertical-align:-3px;margin-right:2px}
+.zbtn{display:block;margin:8px 0 0 auto;background:none;border:0;padding:4px 0;font:inherit;font-size:.85rem;font-weight:700;color:var(--eu,#2c4fe0);cursor:pointer}
