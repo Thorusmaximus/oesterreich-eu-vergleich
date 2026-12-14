@@ -1134,6 +1134,572 @@
    "geaendert": "2026-12-01"
   },
   {
+   "id": "frauenbeschaeftigung",
+   "name": "Beschäftigungsquote der Frauen",
+   "gruppe": "Wirtschaft und Arbeit",
+   "typ": "hoch",
+   "dez": 1,
+   "suffix": " %",
+   "diffEinheit": "Prozentpunkte",
+   "einheit": "Erwerbstätige Frauen in % der Frauen von 20 bis 64 Jahren",
+   "rangText": "Rang 1 = höchste Beschäftigungsquote der Frauen",
+   "erklaerung": "Wie viele Frauen zwischen 20 und 64 Jahren erwerbstätig sind. Teilzeit zählt voll mit. Das Angebot an Kinderbetreuung spielt dabei eine Rolle.",
+   "relativ": false,
+   "ohneTrend": false,
+   "trendInfo": null,
+   "periode": "2025",
+   "vorPeriode": "2020",
+   "schwelle": 2.2,
+   "schwelleArt": "absolut",
+   "dataset": "lfst_r_lfe2emprt",
+   "oesterreich": {
+    "wert": 74.2,
+    "wertVor": 71.5
+   },
+   "anzahl": 9,
+   "laender": [
+    {
+     "code": "AT32",
+     "name": "Salzburg",
+     "kurz": "Sbg.",
+     "wert": 79.1,
+     "wertVor": 75.7,
+     "diff": 3.4,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "rang": 1,
+     "rangVor": 1,
+     "prozent": 4.5
+    },
+    {
+     "code": "AT33",
+     "name": "Tirol",
+     "kurz": "Tirol",
+     "wert": 78.3,
+     "wertVor": 73.4,
+     "diff": 4.9,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "rang": 2,
+     "rangVor": 5,
+     "prozent": 6.7
+    },
+    {
+     "code": "AT31",
+     "name": "Oberösterreich",
+     "kurz": "OÖ",
+     "wert": 76.9,
+     "wertVor": 75,
+     "diff": 1.9,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "rang": 3,
+     "rangVor": 3,
+     "prozent": 2.5
+    },
+    {
+     "code": "AT12",
+     "name": "Niederösterreich",
+     "kurz": "NÖ",
+     "wert": 76.2,
+     "wertVor": 73.8,
+     "diff": 2.4,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "rang": 4,
+     "rangVor": 4,
+     "prozent": 3.3
+    },
+    {
+     "code": "AT34",
+     "name": "Vorarlberg",
+     "kurz": "Vbg.",
+     "wert": 75.3,
+     "wertVor": 75.1,
+     "diff": 0.2,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "rang": 5,
+     "rangVor": 2,
+     "prozent": 0.3
+    },
+    {
+     "code": "AT22",
+     "name": "Steiermark",
+     "kurz": "Stmk.",
+     "wert": 74.7,
+     "wertVor": 71.9,
+     "diff": 2.8,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "rang": 6,
+     "rangVor": 6,
+     "prozent": 3.9
+    },
+    {
+     "code": "AT21",
+     "name": "Kärnten",
+     "kurz": "Ktn.",
+     "wert": 73.9,
+     "wertVor": 68,
+     "diff": 5.9,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "rang": 7,
+     "rangVor": 8,
+     "prozent": 8.7
+    },
+    {
+     "code": "AT11",
+     "name": "Burgenland",
+     "kurz": "Bgld.",
+     "wert": 73.6,
+     "wertVor": 71.6,
+     "diff": 2,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "rang": 8,
+     "rangVor": 7,
+     "prozent": 2.8
+    },
+    {
+     "code": "AT13",
+     "name": "Wien",
+     "kurz": "Wien",
+     "wert": 67.6,
+     "wertVor": 65.3,
+     "diff": 2.3,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "rang": 9,
+     "rangVor": 9,
+     "prozent": 3.5
+    }
+   ],
+   "reihe": {
+    "jahre": [
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "einheitText": null,
+    "laender": {
+     "AT11": [
+      68.4,
+      69,
+      70,
+      70,
+      70.3,
+      71.6,
+      70.8,
+      72.9,
+      73,
+      73.9,
+      73.6
+     ],
+     "AT12": [
+      72.2,
+      72.5,
+      74.3,
+      73.8,
+      74,
+      73.8,
+      73.6,
+      74.8,
+      74.7,
+      75.3,
+      76.2
+     ],
+     "AT13": [
+      65,
+      65.5,
+      65.3,
+      65.8,
+      66.4,
+      65.3,
+      65.8,
+      67.5,
+      66.8,
+      67.7,
+      67.6
+     ],
+     "AT21": [
+      68,
+      68.6,
+      69.4,
+      69.8,
+      69.7,
+      68,
+      69,
+      71.7,
+      72,
+      73.3,
+      73.9
+     ],
+     "AT22": [
+      69.5,
+      70.5,
+      71.5,
+      71.8,
+      72.8,
+      71.9,
+      71.4,
+      74.1,
+      74.3,
+      75,
+      74.7
+     ],
+     "AT31": [
+      73.4,
+      74.3,
+      74.6,
+      74.4,
+      76.2,
+      75,
+      74.5,
+      76.7,
+      76.5,
+      76.6,
+      76.9
+     ],
+     "AT32": [
+      72.9,
+      74.6,
+      74.9,
+      76.3,
+      76.6,
+      75.7,
+      75,
+      77.9,
+      77.5,
+      78.6,
+      79.1
+     ],
+     "AT33": [
+      73.1,
+      73.1,
+      72.8,
+      74.2,
+      75.3,
+      73.4,
+      72.4,
+      76.3,
+      77,
+      77.7,
+      78.3
+     ],
+     "AT34": [
+      72.3,
+      74.3,
+      73.8,
+      74.5,
+      74.7,
+      75.1,
+      73.9,
+      73.9,
+      75.7,
+      74.2,
+      75.3
+     ]
+    }
+   },
+   "zustaendig": "teils",
+   "zustaendigText": "Das Land organisiert Kinderbetreuung und Pflege mit, Steuern, Karenz und Pensionsrecht liegen beim Bund.",
+   "ausgeblendet": false,
+   "geaendert": "2026-12-14"
+  },
+  {
+   "id": "lebenslangesLernen",
+   "name": "Weiterbildung Erwachsener",
+   "gruppe": "Bildung und Forschung",
+   "typ": "hoch",
+   "dez": 1,
+   "suffix": " %",
+   "diffEinheit": "Prozentpunkte",
+   "einheit": "Anteil der 25- bis 64-Jährigen, die in den letzten vier Wochen an Aus- oder Weiterbildung teilgenommen haben",
+   "rangText": "Rang 1 = höchste Weiterbildungsbeteiligung",
+   "erklaerung": "Wie viele Erwachsene sich aktuell weiterbilden, etwa in Kursen oder Lehrgängen.",
+   "relativ": false,
+   "ohneTrend": false,
+   "trendInfo": null,
+   "periode": "2025",
+   "vorPeriode": "2020",
+   "schwelle": 0.48,
+   "schwelleArt": "absolut",
+   "dataset": "trng_lfse_04",
+   "oesterreich": {
+    "wert": 16.1,
+    "wertVor": 11.7
+   },
+   "anzahl": 9,
+   "laender": [
+    {
+     "code": "AT13",
+     "name": "Wien",
+     "kurz": "Wien",
+     "wert": 20.9,
+     "wertVor": 16.5,
+     "diff": 4.4,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "rang": 1,
+     "rangVor": 1,
+     "prozent": 26.7
+    },
+    {
+     "code": "AT22",
+     "name": "Steiermark",
+     "kurz": "Stmk.",
+     "wert": 16.1,
+     "wertVor": 11.3,
+     "diff": 4.8,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "rang": 2,
+     "rangVor": 2,
+     "prozent": 42.5
+    },
+    {
+     "code": "AT21",
+     "name": "Kärnten",
+     "kurz": "Ktn.",
+     "wert": 14.8,
+     "wertVor": 10.1,
+     "diff": 4.7,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "rang": 3,
+     "rangVor": 7,
+     "prozent": 46.5
+    },
+    {
+     "code": "AT32",
+     "name": "Salzburg",
+     "kurz": "Sbg.",
+     "wert": 14.8,
+     "wertVor": 10.6,
+     "diff": 4.2,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "rang": 3,
+     "rangVor": 4,
+     "prozent": 39.6
+    },
+    {
+     "code": "AT33",
+     "name": "Tirol",
+     "kurz": "Tirol",
+     "wert": 14.8,
+     "wertVor": 11,
+     "diff": 3.8,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "rang": 3,
+     "rangVor": 3,
+     "prozent": 34.5
+    },
+    {
+     "code": "AT31",
+     "name": "Oberösterreich",
+     "kurz": "OÖ",
+     "wert": 14.7,
+     "wertVor": 10.6,
+     "diff": 4.1,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "rang": 6,
+     "rangVor": 4,
+     "prozent": 38.7
+    },
+    {
+     "code": "AT34",
+     "name": "Vorarlberg",
+     "kurz": "Vbg.",
+     "wert": 14.3,
+     "wertVor": 10.5,
+     "diff": 3.8,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "rang": 7,
+     "rangVor": 6,
+     "prozent": 36.2
+    },
+    {
+     "code": "AT12",
+     "name": "Niederösterreich",
+     "kurz": "NÖ",
+     "wert": 13.7,
+     "wertVor": 9.3,
+     "diff": 4.4,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "rang": 8,
+     "rangVor": 8,
+     "prozent": 47.3
+    },
+    {
+     "code": "AT11",
+     "name": "Burgenland",
+     "kurz": "Bgld.",
+     "wert": 13.5,
+     "wertVor": 9.3,
+     "diff": 4.2,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "rang": 9,
+     "rangVor": 8,
+     "prozent": 45.2
+    }
+   ],
+   "reihe": {
+    "jahre": [
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "einheitText": null,
+    "laender": {
+     "AT11": [
+      10.3,
+      10.8,
+      11.5,
+      11,
+      10.6,
+      9.3,
+      11.4,
+      12,
+      14,
+      14.2,
+      13.5
+     ],
+     "AT12": [
+      13.5,
+      13.4,
+      14.3,
+      13.7,
+      12.6,
+      9.3,
+      12.3,
+      13.3,
+      14.8,
+      16.2,
+      13.7
+     ],
+     "AT13": [
+      18.8,
+      19.6,
+      20.8,
+      20.4,
+      20.1,
+      16.5,
+      20.2,
+      21.2,
+      22.4,
+      23.4,
+      20.9
+     ],
+     "AT21": [
+      12.2,
+      12,
+      13.2,
+      13.3,
+      12.6,
+      10.1,
+      12.8,
+      13.9,
+      14.4,
+      15.1,
+      14.8
+     ],
+     "AT22": [
+      13.6,
+      14.2,
+      15.1,
+      14.2,
+      14,
+      11.3,
+      13.8,
+      15.2,
+      16.3,
+      16.9,
+      16.1
+     ],
+     "AT31": [
+      13,
+      13.5,
+      14.2,
+      13.2,
+      13.6,
+      10.6,
+      12.6,
+      13.9,
+      15.8,
+      16,
+      14.7
+     ],
+     "AT32": [
+      13.2,
+      13.9,
+      14.2,
+      12.9,
+      12,
+      10.6,
+      13,
+      14.1,
+      15.5,
+      15.4,
+      14.8
+     ],
+     "AT33": [
+      13.4,
+      14.6,
+      15.1,
+      14.8,
+      14.6,
+      11,
+      14.9,
+      16.6,
+      16.9,
+      15.8,
+      14.8
+     ],
+     "AT34": [
+      14,
+      14.7,
+      15.2,
+      14.3,
+      13,
+      10.5,
+      12.4,
+      14.2,
+      14.6,
+      14.5,
+      14.3
+     ]
+    }
+   },
+   "zustaendig": "teils",
+   "zustaendigText": "Das Land fördert Erwachsenenbildung und Qualifizierung mit, die Rahmenbedingungen setzt überwiegend der Bund.",
+   "ausgeblendet": false,
+   "geaendert": "2026-12-14"
+  },
+  {
    "id": "einkommen",
    "name": "Haushaltseinkommen pro Kopf",
    "gruppe": "Wirtschaft und Arbeit",
@@ -7676,9 +8242,9 @@
    "code": "AT33",
    "name": "Tirol",
    "kurz": "Tirol",
-   "n": 15,
-   "durchschnittsrang": 3,
-   "besser": 6,
+   "n": 17,
+   "durchschnittsrang": 2.94,
+   "besser": 8,
    "schlechter": 1,
    "unveraendert": 6,
    "erste": 4,
@@ -7693,6 +8259,14 @@
      "name": "Beschäftigungsquote"
     },
     {
+     "id": "frauenbeschaeftigung",
+     "name": "Beschäftigungsquote der Frauen"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
      "id": "einkommen",
      "name": "Haushaltseinkommen pro Kopf"
     },
@@ -7715,59 +8289,20 @@
      "name": "Insolvenzen je 1.000 Unternehmen"
     }
    ],
-   "durchschnittsrangVor": 4.17,
+   "durchschnittsrangVor": 4.14,
    "platzVor": 4,
    "platz": 1
-  },
-  {
-   "code": "AT34",
-   "name": "Vorarlberg",
-   "kurz": "Vbg.",
-   "n": 15,
-   "durchschnittsrang": 4.1,
-   "besser": 2,
-   "schlechter": 3,
-   "unveraendert": 7,
-   "erste": 2,
-   "letzte": 0,
-   "besserListe": [
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    },
-    {
-     "id": "saeuglingssterblichkeit",
-     "name": "Säuglingssterblichkeit"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "straftaten",
-     "name": "Straftaten"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
-    }
-   ],
-   "durchschnittsrangVor": 3.5,
-   "platzVor": 1,
-   "platz": 2
   },
   {
    "code": "AT32",
    "name": "Salzburg",
    "kurz": "Sbg.",
-   "n": 14,
-   "durchschnittsrang": 4.14,
-   "besser": 6,
+   "n": 16,
+   "durchschnittsrang": 3.88,
+   "besser": 8,
    "schlechter": 3,
    "unveraendert": 3,
-   "erste": 2,
+   "erste": 3,
    "letzte": 0,
    "besserListe": [
     {
@@ -7777,6 +8312,14 @@
     {
      "id": "beschaeftigung",
      "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "frauenbeschaeftigung",
+     "name": "Beschäftigungsquote der Frauen"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
     },
     {
      "id": "einkommen",
@@ -7809,22 +8352,26 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 3.83,
-   "platzVor": 2,
+   "durchschnittsrangVor": 3.64,
+   "platzVor": 1,
    "platz": 2
   },
   {
    "code": "AT31",
    "name": "Oberösterreich",
    "kurz": "OÖ",
-   "n": 15,
-   "durchschnittsrang": 4.2,
-   "besser": 1,
+   "n": 17,
+   "durchschnittsrang": 4.24,
+   "besser": 2,
    "schlechter": 7,
-   "unveraendert": 5,
+   "unveraendert": 6,
    "erste": 1,
    "letzte": 0,
    "besserListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
@@ -7860,22 +8407,73 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 4,
+   "durchschnittsrangVor": 3.93,
    "platzVor": 3,
+   "platz": 3
+  },
+  {
+   "code": "AT34",
+   "name": "Vorarlberg",
+   "kurz": "Vbg.",
+   "n": 17,
+   "durchschnittsrang": 4.32,
+   "besser": 3,
+   "schlechter": 3,
+   "unveraendert": 8,
+   "erste": 2,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "straftaten",
+     "name": "Straftaten"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
+   "durchschnittsrangVor": 3.57,
+   "platzVor": 1,
    "platz": 4
   },
   {
    "code": "AT22",
    "name": "Steiermark",
    "kurz": "Stmk.",
-   "n": 15,
-   "durchschnittsrang": 4.87,
-   "besser": 4,
+   "n": 17,
+   "durchschnittsrang": 4.76,
+   "besser": 6,
    "schlechter": 4,
    "unveraendert": 5,
    "erste": 1,
    "letzte": 0,
    "besserListe": [
+    {
+     "id": "frauenbeschaeftigung",
+     "name": "Beschäftigungsquote der Frauen"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "einkommen",
      "name": "Haushaltseinkommen pro Kopf"
@@ -7911,7 +8509,7 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 5.08,
+   "durchschnittsrangVor": 4.93,
    "platzVor": 5,
    "platz": 5
   },
@@ -7919,14 +8517,22 @@
    "code": "AT12",
    "name": "Niederösterreich",
    "kurz": "NÖ",
-   "n": 15,
-   "durchschnittsrang": 5.07,
-   "besser": 3,
+   "n": 17,
+   "durchschnittsrang": 5.18,
+   "besser": 5,
    "schlechter": 4,
    "unveraendert": 6,
    "erste": 1,
    "letzte": 0,
    "besserListe": [
+    {
+     "id": "frauenbeschaeftigung",
+     "name": "Beschäftigungsquote der Frauen"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
@@ -7958,25 +8564,80 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 5.63,
-   "platzVor": 7,
+   "durchschnittsrangVor": 5.68,
+   "platzVor": 6,
    "platz": 6
   },
   {
-   "code": "AT11",
-   "name": "Burgenland",
-   "kurz": "Bgld.",
-   "n": 14,
-   "durchschnittsrang": 5.43,
-   "besser": 5,
+   "code": "AT21",
+   "name": "Kärnten",
+   "kurz": "Ktn.",
+   "n": 16,
+   "durchschnittsrang": 5.5,
+   "besser": 7,
    "schlechter": 1,
    "unveraendert": 6,
-   "erste": 3,
+   "erste": 1,
    "letzte": 2,
    "besserListe": [
     {
      "id": "bip",
      "name": "Wirtschaftsleistung pro Kopf"
+    },
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "frauenbeschaeftigung",
+     "name": "Beschäftigungsquote der Frauen"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "einkommen",
+     "name": "Haushaltseinkommen pro Kopf"
+    },
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "insolvenzen",
+     "name": "Insolvenzen je 1.000 Unternehmen"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    }
+   ],
+   "durchschnittsrangVor": 5.68,
+   "platzVor": 6,
+   "platz": 7
+  },
+  {
+   "code": "AT11",
+   "name": "Burgenland",
+   "kurz": "Bgld.",
+   "n": 16,
+   "durchschnittsrang": 5.81,
+   "besser": 6,
+   "schlechter": 1,
+   "unveraendert": 7,
+   "erste": 3,
+   "letzte": 3,
+   "besserListe": [
+    {
+     "id": "bip",
+     "name": "Wirtschaftsleistung pro Kopf"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
     },
     {
      "id": "armut",
@@ -8001,68 +8662,33 @@
      "name": "Säuglingssterblichkeit"
     }
    ],
-   "durchschnittsrangVor": 5.58,
-   "platzVor": 7,
-   "platz": 7
-  },
-  {
-   "code": "AT21",
-   "name": "Kärnten",
-   "kurz": "Ktn.",
-   "n": 14,
-   "durchschnittsrang": 5.57,
-   "besser": 5,
-   "schlechter": 1,
-   "unveraendert": 6,
-   "erste": 1,
-   "letzte": 2,
-   "besserListe": [
-    {
-     "id": "bip",
-     "name": "Wirtschaftsleistung pro Kopf"
-    },
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
-    {
-     "id": "einkommen",
-     "name": "Haushaltseinkommen pro Kopf"
-    },
-    {
-     "id": "saeuglingssterblichkeit",
-     "name": "Säuglingssterblichkeit"
-    },
-    {
-     "id": "insolvenzen",
-     "name": "Insolvenzen je 1.000 Unternehmen"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    }
-   ],
-   "durchschnittsrangVor": 5.38,
-   "platzVor": 6,
+   "durchschnittsrangVor": 5.86,
+   "platzVor": 8,
    "platz": 8
   },
   {
    "code": "AT13",
    "name": "Wien",
    "kurz": "Wien",
-   "n": 15,
-   "durchschnittsrang": 7.47,
-   "besser": 2,
+   "n": 17,
+   "durchschnittsrang": 7.18,
+   "besser": 4,
    "schlechter": 5,
    "unveraendert": 6,
-   "erste": 1,
-   "letzte": 10,
+   "erste": 2,
+   "letzte": 11,
    "besserListe": [
     {
      "id": "beschaeftigung",
      "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "frauenbeschaeftigung",
+     "name": "Beschäftigungsquote der Frauen"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
     },
     {
      "id": "schulabbruch",
@@ -8091,7 +8717,7 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 7.67,
+   "durchschnittsrangVor": 7.29,
    "platzVor": 9,
    "platz": 9
   }
@@ -8146,11 +8772,11 @@
    "koalitionSeit": "März 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 6,
+   "n": 8,
    "zuKurz": false,
    "besser": 2,
    "schlechter": 2,
-   "unveraendert": 2,
+   "unveraendert": 4,
    "besserListe": [
     {
      "id": "armut",
@@ -8192,12 +8818,20 @@
    "koalitionSeit": "April 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 6,
+   "n": 8,
    "zuKurz": false,
-   "besser": 2,
+   "besser": 4,
    "schlechter": 3,
    "unveraendert": 1,
    "besserListe": [
+    {
+     "id": "frauenbeschaeftigung",
+     "name": "Beschäftigungsquote der Frauen"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "lebenserwartung",
      "name": "Lebenserwartung"
@@ -8242,12 +8876,20 @@
    "koalitionSeit": "Oktober 2021",
    "basis": 2021,
    "bis": 2025,
-   "n": 6,
+   "n": 8,
    "zuKurz": false,
-   "besser": 2,
+   "besser": 4,
    "schlechter": 3,
    "unveraendert": 1,
    "besserListe": [
+    {
+     "id": "frauenbeschaeftigung",
+     "name": "Beschäftigungsquote der Frauen"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "lebenserwartung",
      "name": "Lebenserwartung"
@@ -8278,12 +8920,17 @@
    "koalitionSeit": "Juni 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 6,
+   "n": 8,
    "zuKurz": false,
-   "besser": 0,
+   "besser": 1,
    "schlechter": 4,
-   "unveraendert": 2,
-   "besserListe": [],
+   "unveraendert": 3,
+   "besserListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    }
+   ],
    "schlechterListe": [
     {
      "id": "armut",
@@ -8309,11 +8956,11 @@
    "koalitionSeit": "November 2022",
    "basis": 2022,
    "bis": 2025,
-   "n": 6,
+   "n": 8,
    "zuKurz": false,
    "besser": 2,
-   "schlechter": 2,
-   "unveraendert": 2,
+   "schlechter": 3,
+   "unveraendert": 3,
    "besserListe": [
     {
      "id": "armut",
@@ -8325,6 +8972,10 @@
     }
    ],
    "schlechterListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
@@ -8357,13 +9008,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
-   "zuKurz": true,
+   "n": 5,
+   "zuKurz": false,
    "besser": 0,
-   "schlechter": 2,
-   "unveraendert": 1,
+   "schlechter": 3,
+   "unveraendert": 2,
    "besserListe": [],
    "schlechterListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
@@ -8380,13 +9035,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
-   "zuKurz": true,
+   "n": 5,
+   "zuKurz": false,
    "besser": 0,
-   "schlechter": 2,
-   "unveraendert": 1,
+   "schlechter": 3,
+   "unveraendert": 2,
    "besserListe": [],
    "schlechterListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
@@ -8403,13 +9062,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
-   "zuKurz": true,
+   "n": 5,
+   "zuKurz": false,
    "besser": 0,
-   "schlechter": 2,
-   "unveraendert": 1,
+   "schlechter": 3,
+   "unveraendert": 2,
    "besserListe": [],
    "schlechterListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
@@ -8426,11 +9089,11 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
-   "zuKurz": true,
+   "n": 5,
+   "zuKurz": false,
    "besser": 0,
    "schlechter": 2,
-   "unveraendert": 1,
+   "unveraendert": 3,
    "besserListe": [],
    "schlechterListe": [
     {
@@ -8449,13 +9112,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
-   "zuKurz": true,
+   "n": 5,
+   "zuKurz": false,
    "besser": 0,
-   "schlechter": 2,
-   "unveraendert": 1,
+   "schlechter": 3,
+   "unveraendert": 2,
    "besserListe": [],
    "schlechterListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
@@ -8472,11 +9139,11 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
-   "zuKurz": true,
+   "n": 5,
+   "zuKurz": false,
    "besser": 1,
-   "schlechter": 1,
-   "unveraendert": 1,
+   "schlechter": 2,
+   "unveraendert": 2,
    "besserListe": [
     {
      "id": "armut",
@@ -8484,6 +9151,10 @@
     }
    ],
    "schlechterListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "arbeitslosigkeitAms",
      "name": "Arbeitslosenquote (AMS)"
@@ -8496,13 +9167,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
-   "zuKurz": true,
+   "n": 5,
+   "zuKurz": false,
    "besser": 0,
-   "schlechter": 2,
-   "unveraendert": 1,
+   "schlechter": 3,
+   "unveraendert": 2,
    "besserListe": [],
    "schlechterListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
@@ -8519,13 +9194,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
-   "zuKurz": true,
+   "n": 5,
+   "zuKurz": false,
    "besser": 0,
-   "schlechter": 1,
-   "unveraendert": 2,
+   "schlechter": 2,
+   "unveraendert": 3,
    "besserListe": [],
    "schlechterListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "arbeitslosigkeitAms",
      "name": "Arbeitslosenquote (AMS)"
@@ -8538,11 +9217,11 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
-   "zuKurz": true,
+   "n": 5,
+   "zuKurz": false,
    "besser": 0,
    "schlechter": 2,
-   "unveraendert": 1,
+   "unveraendert": 3,
    "besserListe": [],
    "schlechterListe": [
     {
@@ -8561,9 +9240,9 @@
    "code": "AT33",
    "name": "Tirol",
    "kurz": "Tirol",
-   "n": 8,
+   "n": 10,
    "durchschnittsrang": 2.5,
-   "besser": 4,
+   "besser": 6,
    "schlechter": 0,
    "unveraendert": 2,
    "erste": 3,
@@ -8574,6 +9253,14 @@
      "name": "Beschäftigungsquote"
     },
     {
+     "id": "frauenbeschaeftigung",
+     "name": "Beschäftigungsquote der Frauen"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
     },
@@ -8587,59 +9274,20 @@
     }
    ],
    "schlechterListe": [],
-   "durchschnittsrangVor": 4.4,
+   "durchschnittsrangVor": 4.29,
    "platzVor": 3,
    "platz": 1
-  },
-  {
-   "code": "AT31",
-   "name": "Oberösterreich",
-   "kurz": "OÖ",
-   "n": 8,
-   "durchschnittsrang": 3.63,
-   "besser": 1,
-   "schlechter": 4,
-   "unveraendert": 1,
-   "erste": 1,
-   "letzte": 0,
-   "besserListe": [
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "schulabbruch",
-     "name": "Frühe Schulabgänger"
-    },
-    {
-     "id": "kaufpreise",
-     "name": "Immobilienpreise"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
-    }
-   ],
-   "durchschnittsrangVor": 3.6,
-   "platzVor": 1,
-   "platz": 2
   },
   {
    "code": "AT32",
    "name": "Salzburg",
    "kurz": "Sbg.",
-   "n": 7,
-   "durchschnittsrang": 4.29,
-   "besser": 2,
+   "n": 9,
+   "durchschnittsrang": 3.78,
+   "besser": 4,
    "schlechter": 1,
    "unveraendert": 2,
-   "erste": 1,
+   "erste": 2,
    "letzte": 0,
    "besserListe": [
     {
@@ -8647,6 +9295,14 @@
      "name": "Beschäftigungsquote"
     },
     {
+     "id": "frauenbeschaeftigung",
+     "name": "Beschäftigungsquote der Frauen"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
      "id": "verkehrstote",
      "name": "Verkehrstote"
     }
@@ -8657,22 +9313,73 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 3.6,
+   "durchschnittsrangVor": 3.29,
    "platzVor": 1,
-   "platz": 3
+   "platz": 2
+  },
+  {
+   "code": "AT31",
+   "name": "Oberösterreich",
+   "kurz": "OÖ",
+   "n": 10,
+   "durchschnittsrang": 3.8,
+   "besser": 2,
+   "schlechter": 4,
+   "unveraendert": 2,
+   "erste": 1,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "schulabbruch",
+     "name": "Frühe Schulabgänger"
+    },
+    {
+     "id": "kaufpreise",
+     "name": "Immobilienpreise"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
+   "durchschnittsrangVor": 3.57,
+   "platzVor": 2,
+   "platz": 2
   },
   {
    "code": "AT22",
    "name": "Steiermark",
    "kurz": "Stmk.",
-   "n": 8,
-   "durchschnittsrang": 4.63,
-   "besser": 2,
+   "n": 10,
+   "durchschnittsrang": 4.5,
+   "besser": 4,
    "schlechter": 2,
    "unveraendert": 2,
    "erste": 1,
    "letzte": 0,
    "besserListe": [
+    {
+     "id": "frauenbeschaeftigung",
+     "name": "Beschäftigungsquote der Frauen"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "schulabbruch",
      "name": "Frühe Schulabgänger"
@@ -8692,7 +9399,7 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 4.8,
+   "durchschnittsrangVor": 4.57,
    "platzVor": 5,
    "platz": 4
   },
@@ -8700,14 +9407,18 @@
    "code": "AT34",
    "name": "Vorarlberg",
    "kurz": "Vbg.",
-   "n": 8,
-   "durchschnittsrang": 4.63,
-   "besser": 1,
+   "n": 10,
+   "durchschnittsrang": 4.9,
+   "besser": 2,
    "schlechter": 2,
-   "unveraendert": 2,
+   "unveraendert": 3,
    "erste": 0,
    "letzte": 0,
    "besserListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
@@ -8723,22 +9434,30 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 4.6,
+   "durchschnittsrangVor": 4.43,
    "platzVor": 4,
-   "platz": 4
+   "platz": 5
   },
   {
    "code": "AT12",
    "name": "Niederösterreich",
    "kurz": "NÖ",
-   "n": 8,
-   "durchschnittsrang": 4.75,
-   "besser": 2,
+   "n": 10,
+   "durchschnittsrang": 5,
+   "besser": 4,
    "schlechter": 3,
    "unveraendert": 1,
    "erste": 0,
    "letzte": 0,
    "besserListe": [
+    {
+     "id": "frauenbeschaeftigung",
+     "name": "Beschäftigungsquote der Frauen"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
@@ -8762,7 +9481,7 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 5.2,
+   "durchschnittsrangVor": 5.43,
    "platzVor": 6,
    "platz": 6
   },
@@ -8770,14 +9489,18 @@
    "code": "AT11",
    "name": "Burgenland",
    "kurz": "Bgld.",
-   "n": 7,
-   "durchschnittsrang": 5.29,
-   "besser": 2,
+   "n": 9,
+   "durchschnittsrang": 6,
+   "besser": 3,
    "schlechter": 0,
-   "unveraendert": 3,
+   "unveraendert": 4,
    "erste": 2,
-   "letzte": 1,
+   "letzte": 2,
    "besserListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
@@ -8788,17 +9511,17 @@
     }
    ],
    "schlechterListe": [],
-   "durchschnittsrangVor": 5.2,
-   "platzVor": 6,
+   "durchschnittsrangVor": 5.86,
+   "platzVor": 7,
    "platz": 7
   },
   {
    "code": "AT21",
    "name": "Kärnten",
    "kurz": "Ktn.",
-   "n": 7,
-   "durchschnittsrang": 6.71,
-   "besser": 1,
+   "n": 9,
+   "durchschnittsrang": 6.33,
+   "besser": 3,
    "schlechter": 1,
    "unveraendert": 3,
    "erste": 0,
@@ -8807,6 +9530,14 @@
     {
      "id": "beschaeftigung",
      "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "frauenbeschaeftigung",
+     "name": "Beschäftigungsquote der Frauen"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
     }
    ],
    "schlechterListe": [
@@ -8815,7 +9546,7 @@
      "name": "Armut oder soziale Ausgrenzung"
     }
    ],
-   "durchschnittsrangVor": 6,
+   "durchschnittsrangVor": 6.43,
    "platzVor": 8,
    "platz": 8
   },
@@ -8823,17 +9554,25 @@
    "code": "AT13",
    "name": "Wien",
    "kurz": "Wien",
-   "n": 8,
-   "durchschnittsrang": 7.13,
-   "besser": 2,
+   "n": 10,
+   "durchschnittsrang": 6.7,
+   "besser": 4,
    "schlechter": 3,
    "unveraendert": 1,
-   "erste": 1,
-   "letzte": 5,
+   "erste": 2,
+   "letzte": 6,
    "besserListe": [
     {
      "id": "beschaeftigung",
      "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "frauenbeschaeftigung",
+     "name": "Beschäftigungsquote der Frauen"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
     },
     {
      "id": "schulabbruch",
@@ -8854,7 +9593,7 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 7.4,
+   "durchschnittsrangVor": 6.71,
    "platzVor": 9,
    "platz": 9
   }
@@ -8880,11 +9619,11 @@
    "koalitionSeit": "März 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 4,
-   "zuKurz": true,
+   "n": 6,
+   "zuKurz": false,
    "besser": 2,
    "schlechter": 1,
-   "unveraendert": 1,
+   "unveraendert": 3,
    "besserListe": [
     {
      "id": "armut",
@@ -8922,12 +9661,21 @@
    "koalitionSeit": "April 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 4,
-   "zuKurz": true,
-   "besser": 0,
+   "n": 6,
+   "zuKurz": false,
+   "besser": 2,
    "schlechter": 3,
    "unveraendert": 1,
-   "besserListe": [],
+   "besserListe": [
+    {
+     "id": "frauenbeschaeftigung",
+     "name": "Beschäftigungsquote der Frauen"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    }
+   ],
    "schlechterListe": [
     {
      "id": "armut",
@@ -8963,12 +9711,20 @@
    "koalitionSeit": "Oktober 2021",
    "basis": 2021,
    "bis": 2025,
-   "n": 4,
-   "zuKurz": true,
-   "besser": 1,
+   "n": 6,
+   "zuKurz": false,
+   "besser": 3,
    "schlechter": 2,
    "unveraendert": 1,
    "besserListe": [
+    {
+     "id": "frauenbeschaeftigung",
+     "name": "Beschäftigungsquote der Frauen"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
@@ -8991,12 +9747,17 @@
    "koalitionSeit": "Juni 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 4,
-   "zuKurz": true,
-   "besser": 0,
+   "n": 6,
+   "zuKurz": false,
+   "besser": 1,
    "schlechter": 3,
-   "unveraendert": 1,
-   "besserListe": [],
+   "unveraendert": 2,
+   "besserListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    }
+   ],
    "schlechterListe": [
     {
      "id": "armut",
@@ -9018,11 +9779,11 @@
    "koalitionSeit": "November 2022",
    "basis": 2022,
    "bis": 2025,
-   "n": 4,
-   "zuKurz": true,
+   "n": 6,
+   "zuKurz": false,
    "besser": 1,
-   "schlechter": 2,
-   "unveraendert": 1,
+   "schlechter": 3,
+   "unveraendert": 2,
    "besserListe": [
     {
      "id": "armut",
@@ -9030,6 +9791,10 @@
     }
    ],
    "schlechterListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
@@ -9062,13 +9827,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
-   "zuKurz": true,
+   "n": 5,
+   "zuKurz": false,
    "besser": 0,
-   "schlechter": 2,
-   "unveraendert": 1,
+   "schlechter": 3,
+   "unveraendert": 2,
    "besserListe": [],
    "schlechterListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
@@ -9085,13 +9854,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
-   "zuKurz": true,
+   "n": 5,
+   "zuKurz": false,
    "besser": 0,
-   "schlechter": 2,
-   "unveraendert": 1,
+   "schlechter": 3,
+   "unveraendert": 2,
    "besserListe": [],
    "schlechterListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
@@ -9108,13 +9881,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
-   "zuKurz": true,
+   "n": 5,
+   "zuKurz": false,
    "besser": 0,
-   "schlechter": 2,
-   "unveraendert": 1,
+   "schlechter": 3,
+   "unveraendert": 2,
    "besserListe": [],
    "schlechterListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
@@ -9131,11 +9908,11 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
-   "zuKurz": true,
+   "n": 5,
+   "zuKurz": false,
    "besser": 0,
    "schlechter": 2,
-   "unveraendert": 1,
+   "unveraendert": 3,
    "besserListe": [],
    "schlechterListe": [
     {
@@ -9154,13 +9931,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
-   "zuKurz": true,
+   "n": 5,
+   "zuKurz": false,
    "besser": 0,
-   "schlechter": 2,
-   "unveraendert": 1,
+   "schlechter": 3,
+   "unveraendert": 2,
    "besserListe": [],
    "schlechterListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
@@ -9177,11 +9958,11 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
-   "zuKurz": true,
+   "n": 5,
+   "zuKurz": false,
    "besser": 1,
-   "schlechter": 1,
-   "unveraendert": 1,
+   "schlechter": 2,
+   "unveraendert": 2,
    "besserListe": [
     {
      "id": "armut",
@@ -9189,6 +9970,10 @@
     }
    ],
    "schlechterListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "arbeitslosigkeitAms",
      "name": "Arbeitslosenquote (AMS)"
@@ -9201,13 +9986,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
-   "zuKurz": true,
+   "n": 5,
+   "zuKurz": false,
    "besser": 0,
-   "schlechter": 2,
-   "unveraendert": 1,
+   "schlechter": 3,
+   "unveraendert": 2,
    "besserListe": [],
    "schlechterListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
@@ -9224,13 +10013,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
-   "zuKurz": true,
+   "n": 5,
+   "zuKurz": false,
    "besser": 0,
-   "schlechter": 1,
-   "unveraendert": 2,
+   "schlechter": 2,
+   "unveraendert": 3,
    "besserListe": [],
    "schlechterListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
     {
      "id": "arbeitslosigkeitAms",
      "name": "Arbeitslosenquote (AMS)"
@@ -9243,11 +10036,11 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 3,
-   "zuKurz": true,
+   "n": 5,
+   "zuKurz": false,
    "besser": 0,
    "schlechter": 2,
-   "unveraendert": 1,
+   "unveraendert": 3,
    "besserListe": [],
    "schlechterListe": [
     {
