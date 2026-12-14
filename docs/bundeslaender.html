@@ -118,6 +118,8 @@ function detail(id){
   document.body.appendChild(o);
 }
 var FQ="", FG="", FW="", FZ="", FOFF=false, FANS="", NEU_TAGE=10;
+(function(){ try{ var nv=(performance.getEntriesByType("navigation")[0]||{}).type, s=sessionStorage.getItem("blf"); if(s && nv==="back_forward"){ var o=JSON.parse(s); FQ=o.q||""; FG=o.g||""; FW=o.w||""; FZ=o.z||""; FANS=o.a||""; FOFF=!!o.o; if(o.h && !hl) hl=o.h; } else if(nv!=="back_forward") sessionStorage.removeItem("blf"); }catch(e){} })();
+function blfSpeichern(){ try{ sessionStorage.setItem("blf", JSON.stringify({q:FQ,g:FG,w:FW,z:FZ,a:FANS,o:FOFF,h:hl})); }catch(e){} }
 function istNeuBL(i){ return !!i.geaendert && (Date.now()-new Date(i.geaendert+"T12:00:00Z").getTime()) <= NEU_TAGE*864e5; }
 function gruppenSieger(l){ // Bundesland(er) mit dem besten Durchschnittsplatz der Kennzahlen mit Wertung in dieser Gruppe
   var s = {}, n = {};
@@ -136,6 +138,7 @@ function filterBar(){
 }
 function nrm(s){ return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss'); }
 function filtere(){
+  blfSpeichern();
   var q = nrm(FQ.trim()), any = 0;
   app.querySelectorAll('.gruppe').forEach(function(sec){
     var gn = sec.getAttribute('data-g'), vis = 0;
