@@ -140,7 +140,7 @@ function filtere(){
     var gn = sec.getAttribute('data-g'), vis = 0;
     sec.querySelectorAll('.btile').forEach(function(t){
       var i = B.indikatoren.filter(function(z){ return 'f-'+z.id===t.id; })[0], ok = !!i;
-      if(ok && q){ var pp = paarBL(i.id), tx = nrm(i.name+' '+i.gruppe+' '+(pp?pp.titel+' '+pp.labels.join(' '):'')+' '+(i.einheit||'')+' '+(i.erklaerung||'')); ok = q.split(/\s+/).every(function(w){ return tx.indexOf(w)>=0; }); }
+      if(ok && q){ var pp = paarBL(i.id), tx = nrm(i.name+' '+i.gruppe+' '+(pp?pp.titel+' '+pp.labels.join(' ')+' '+(pp.suche||''):'')+' '+(i.einheit||'')+' '+(i.erklaerung||'')); ok = q.split(/\s+/).every(function(w){ return tx.indexOf(w)>=0; }); }
       if(ok && FG) ok = i.gruppe===FG;
       if(ok && FW) ok = FW==="mit" ? i.typ!=="neutral" : i.typ==="neutral";
       if(ok && FZ) ok = i.zustaendig===FZ;

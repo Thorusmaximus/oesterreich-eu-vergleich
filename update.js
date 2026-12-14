@@ -1122,7 +1122,7 @@ function berechne(ind0, js) {
     : (ds < -ind.schwelle ? "besser" : ds > ind.schwelle ? "schlechter" : "unverändert");
   const periods = [...new Set(Object.values(data).flatMap(o => Object.keys(o)))].sort((a, b) => toIdx(a, takt) - toIdx(b, takt));
   const count = t => Object.keys(NAMES).filter(c => data[c]?.[t] !== undefined).length;
-  const latest = [...periods].reverse().find(t => count(t) >= MIN_LAENDER);
+  const latest = [...periods].reverse().find(t => count(t) >= MIN_LAENDER && (data.AT === undefined || data.AT[t] !== undefined)); // Österreich muss in der Berichtsperiode einen Wert haben (sonst gilt die letzte Periode mit Wert)
   if (!latest) throw new Error("Keine ausreichenden Daten gefunden");
   // Schwelle: SCHWELLE_ANTEIL des EU-Durchschnitts (mindestens eine Einheit der letzten angezeigten Stelle). Ohne EU-Wert oder mit schwelleFix gilt die feste Schwelle aus der Definition.
   const euRef = data.EU27_2020?.[latest] ?? (() => { const v = Object.keys(NAMES).map(c => data[c]?.[latest]).filter(x => x != null); return v.length >= MIN_LAENDER ? v.reduce((p, q) => p + q, 0) / v.length : null; })();

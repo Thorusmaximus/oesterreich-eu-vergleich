@@ -46,6 +46,10 @@ const ZUST_LAND = {
   neet: ["teils", "Das Land organisiert Berufsschulen, Lehrlingsförderung und Jugendcoaching mit, das Arbeitsmarktservice ist Bundessache."],
   langzeitarbeitslosigkeit: ["teils", "Das Arbeitsmarktservice ist Bundessache, das Land wirkt über Qualifizierung und Standortförderung mit."],
   erneuerbare: ["kaum", "Bestimmt überwiegend von Geografie (Wasserkraft, Wald), Siedlungsstruktur und Bundesrecht, das Land fördert Ausbau und Heizungstausch mit."],
+  beschaeftigung5564: ["teils", "Das Pensionsrecht ist Bundessache, das Land wirkt über Wirtschaftsförderung und Qualifizierung mit."],
+  naechtigungen: ["kaum", "Bestimmt überwiegend von Landschaft, Lage und Nachfrage der Gäste, das Land fördert Tourismusmarketing und Infrastruktur."],
+  teilzeit: ["teils", "Kinderbetreuung und Pflegeangebote sind Landessache, Steuern, Karenz und Arbeitsrecht liegen beim Bund."],
+  beschaeftigungsluecke: ["teils", "Kinderbetreuung und Pflegeangebote sind Landessache, Steuern, Karenz und Arbeitsrecht liegen beim Bund."],
   bip: ["kaum", "Bestimmt überwiegend von Branchenstruktur, Lage und Weltwirtschaft."],
   einkommen: ["kaum", "Bestimmt überwiegend von Branchenstruktur, Löhnen und Bundesabgaben."],
   tertiaer: ["kaum", "Universitäten sind Bundessache, die Abschlüsse hängen auch davon ab, wo Menschen studieren und danach leben."],
@@ -100,6 +104,10 @@ const IND = [
     alternativen: [{ dataset: "trng_lfse_04", filter: "sex=T&age=Y25-64" }], dez: 1, suffix: " %", typ: "hoch", diffEinheit: "Prozentpunkte",
     einheit: "Anteil der 25- bis 64-Jährigen, die in den letzten vier Wochen an Aus- oder Weiterbildung teilgenommen haben", rangText: "Rang 1 = höchste Weiterbildungsbeteiligung",
     erklaerung: "Wie viele Erwachsene sich aktuell weiterbilden, etwa in Kursen oder Lehrgängen.", mock: { base: 13, step: 0.7 } },
+  { id: "beschaeftigung5564", name: "Beschäftigung der 55- bis 64-Jährigen", gruppe: 0, dataset: "lfst_r_lfe2emprt", filter: "sex=T&age=Y55-64&unit=PC",
+    alternativen: [{ dataset: "lfst_r_lfe2emprt", filter: "sex=T&age=Y55-64" }], dez: 1, suffix: " %", typ: "hoch", diffEinheit: "Prozentpunkte",
+    einheit: "Erwerbstätige in % der Bevölkerung von 55 bis 64 Jahren", rangText: "Rang 1 = höchste Beschäftigungsquote der Älteren",
+    erklaerung: "Wie viele Menschen zwischen 55 und 64 Jahren erwerbstätig sind. Zeigt, wie lange Menschen im Berufsleben bleiben. Teilzeit zählt voll mit.", mock: { base: 55, step: 1.5 } },
   { id: "einkommen", gegenSchnitt: true, realInflation: true, name: "Haushaltseinkommen pro Kopf", gruppe: 0, dataset: "nama_10r_2hhinc", filter: "direct=BAL&na_item=B6N&unit=EUR_HAB",
     alternativen: [{ dataset: "nama_10r_2hhinc", filter: "direct=BAL&na_item=B6N&unit=EUR_HAB&sector=S14_S15" }, { dataset: "nama_10r_2hhinc", filter: "na_item=B6N&unit=EUR_HAB" }], dez: 0, suffix: " €", typ: "hoch", diffEinheit: "Euro",
     einheit: "Verfügbares Einkommen der privaten Haushalte in Euro pro Einwohner und Jahr", rangText: "Rang 1 = höchstes Einkommen pro Kopf",
@@ -312,6 +320,30 @@ async function handIndikatoren(ctx) {
   out.push(mk({ id: "spitalsaufenthalte", name: "Spitalsaufenthalte", gruppe: 4, dez: 0, suffix: "", typ: "neutral", diffEinheit: "pro 1.000 Einwohner", einheit: "Stationäre Spitalsaufenthalte pro 1.000 Einwohner und Jahr, darunter die Gesamtzahl", rangText: "Rang 1 = meiste Aufenthalte pro Einwohner",
     erklaerung: "Wie viele stationäre Aufenthalte in Spitälern es pro 1.000 Einwohner gab (Aufnahmen, Entlassungen und Verstorbene gemittelt, alle Krankenanstalten). Darunter steht die Gesamtzahl. Ohne Wertung: Mehr Aufenthalte können für einen schlechteren Gesundheitszustand stehen, aber auch für ein dichteres Angebot oder mehr Patienten aus anderen Bundesländern, denn gezählt wird nach dem Standort des Spitals, nicht nach dem Wohnort. Pfeil = Veränderung zum Vorjahr." }, sp.werte, sp, (c, y, n) => n / pop[y][c] * 1e3,
     (code, y) => num(sp.werte[code][y === sp.jahr ? 0 : 1]) + " Aufenthalte"));
+  // Aus mehreren Eurostat-Abfragen berechnete Kennzahlen (Nächtigungen je Einwohner, Teilzeitquote, Beschäftigungslücke)
+  if (!ctx.TEST) {
+    const holen = async (ds, filter) => { const r = await fetch(`${ctx.BASE}${ds}?format=JSON&lang=EN&${filter}&sinceTimePeriod=2023&${LAENDER.map(l => "geo=" + l.code).join("&")}`); if (!r.ok) throw new Error(`${ds}: HTTP ${r.status}`); return ctx.parse(await r.json()); };
+    const paar = (f) => { const w = {}; LAENDER.forEach(l => { const a = f(l.code, "2025"), v = f(l.code, "2024"); if (a != null && !Number.isNaN(a)) w[l.code] = [a, v != null && !Number.isNaN(v) ? v : null]; }); return w; };
+    const q = (name, url) => ({ quelle: name, url, jahr: "2025", vorjahr: "2024" });
+    try {
+      const n = await holen("tour_occ_nin2", "c_resid=TOTAL&nace_r2=I551-I553&unit=NR");
+      const w = paar((c, y) => n[c]?.[y] != null ? n[c][y] / pop[y][c] : null);
+      if (Object.keys(w).length >= 9) out.push(mk({ id: "naechtigungen", name: "Nächtigungen je Einwohner", gruppe: 0, dez: 1, suffix: "", typ: "neutral", diffEinheit: "Nächtigungen je Einwohner", einheit: "Nächtigungen in Beherbergungsbetrieben je Einwohner und Jahr", rangText: "Rang 1 = meiste Nächtigungen je Einwohner",
+        erklaerung: "Wie viele Übernachtungen von Gästen es im Jahr je Einwohner gibt. Ein Maß für die Bedeutung des Tourismus. Ohne Wertung: Viel Tourismus bringt Einkommen, kann aber auch Verkehr und hohe Wohnkosten bedeuten. Pfeil = Veränderung zum Vorjahr." }, w, q("Eurostat (tour_occ_nin2), Nächtigungen durch Einwohner (demo_r_d2jan)", "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2/default/table"), id));
+    } catch (e) { console.error("   (Nächtigungen: " + e.message + ")"); }
+    try {
+      const t = await holen("lfst_r_lfe2eftpt", "sex=T&age=Y20-64&wstatus=EMP&unit=THS_PER&worktime=TOTAL"), p = await holen("lfst_r_lfe2eftpt", "sex=T&age=Y20-64&wstatus=EMP&unit=THS_PER&worktime=PT");
+      const w = paar((c, y) => t[c]?.[y] > 0 && p[c]?.[y] != null ? p[c][y] / t[c][y] * 100 : null);
+      if (Object.keys(w).length >= 9) out.push(mk({ id: "teilzeit", name: "Teilzeitquote", gruppe: 0, dez: 1, suffix: " %", typ: "neutral", diffEinheit: "Prozentpunkte", einheit: "Teilzeitbeschäftigte in % der Erwerbstätigen (20 bis 64 Jahre)", rangText: "Rang 1 = höchste Teilzeitquote",
+        erklaerung: "Wie viele Erwerbstätige zwischen 20 und 64 Jahren in Teilzeit arbeiten. Ohne Wertung: Teilzeit kann ein Wunsch sein (Familie, Gesundheit) oder aus Mangel an Vollzeitstellen oder Kinderbetreuung entstehen. Pfeil = Veränderung zum Vorjahr, die Stichprobe pro Bundesland ist klein." }, w, q("Eurostat (lfst_r_lfe2eftpt), Arbeitskräfteerhebung", "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2eftpt/default/table"), id));
+    } catch (e) { console.error("   (Teilzeit: " + e.message + ")"); }
+    try {
+      const m = await holen("lfst_r_lfe2emprt", "sex=M&age=Y20-64&unit=PC"), f = await holen("lfst_r_lfe2emprt", "sex=F&age=Y20-64&unit=PC");
+      const w = paar((c, y) => m[c]?.[y] != null && f[c]?.[y] != null ? m[c][y] - f[c][y] : null);
+      if (Object.keys(w).length >= 9) out.push(mk({ id: "beschaeftigungsluecke", name: "Beschäftigungslücke Frauen und Männer", gruppe: 0, dez: 1, suffix: "", typ: "niedrig", diffEinheit: "Prozentpunkte", einheit: "Beschäftigungsquote der Männer minus die der Frauen (20 bis 64 Jahre), in Prozentpunkten", rangText: "Rang 1 = kleinste Lücke",
+        erklaerung: "Um wie viele Prozentpunkte die Beschäftigungsquote der Männer (20 bis 64 Jahre) über der der Frauen liegt. Eine kleinere Lücke gilt als besser. Hinter der Lücke stehen viele Gründe, zum Beispiel Kinderbetreuung, Teilzeit und persönliche Entscheidungen. Pfeil = Veränderung zum Vorjahr." }, w, q("Eurostat (lfst_r_lfe2emprt), Arbeitskräfteerhebung", "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2emprt/default/table"), id));
+    } catch (e) { console.error("   (Beschäftigungslücke: " + e.message + ")"); }
+  }
   const en = raw.erneuerbar;
   if (en) {
     const anteil = {}; LAENDER.forEach(l => { if (en.erneuerbarTJ[l.code] != null && en.gesamtTJ[l.code]) anteil[l.code] = [en.erneuerbarTJ[l.code] / en.gesamtTJ[l.code] * 100, null]; });
