@@ -362,8 +362,21 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
   const ZUSAMMEN = [{ name: "Lebenserwartung", ids: ["lebenserwartung", "lebenserwartung65"] }];
   const einheitVon = id => ZUSAMMEN.find(g => g.ids.includes(id));
   const vor = u => u === "besser" ? 1 : u === "schlechter" ? -1 : 0;
+  const staedteBilanz = STAEDTE.map(c => {
+    const mit = ergebnis.filter(i => i.typ !== "neutral" && !i.ausgeblendet && i.staedte).map(i => i.staedte.find(z => z.code === c.code)).filter(Boolean);
+    const z = u => mit.filter(a => a.urteil === u).length;
+    return { code: c.code, name: c.name, hinweis: c.hinweis, n: mit.length, durchschnittsrang: mit.length ? runden(mit.reduce((t, a) => t + a.rangEinordnung, 0) / mit.length, 2) : null, besser: z("besser"), schlechter: z("schlechter") };
+  });
+  // Wann bekam eine Kennzahl zuletzt neue Zahlen? (neuer Datenstand oder geänderte Werte; sonst bleibt das alte Datum)
+  const heute = new Date().toISOString().slice(0, 10);
+  let vorher = null; try { vorher = JSON.parse(require("fs").readFileSync(__dirname + "/docs/bl-daten.json", "utf8")); } catch (e) {}
+  const fp = i => JSON.stringify([i.periode ?? null, i.laender.map(z => [z.code, z.wert])]);
+  ergebnis.forEach(i => { const p = !TEST && vorher && vorher.indikatoren && vorher.indikatoren.find(z => z.id === i.id);
+    i.geaendert = p ? (fp(p) === fp(i) ? (p.geaendert || vorher.aktualisiert || heute) : heute) : heute; });
+  // Gesamtbild und Entwicklung: einmal über alle Kennzahlen, einmal nur über Kennzahlen mit Landeseinfluss (direkt oder teils)
+  const rechneGesamt = erg => {
   const bilanz = LAENDER.map(l => {
-    const roh = ergebnis.filter(i => i.typ !== "neutral" && !i.ausgeblendet).map(i => ({ i, x: i.laender.find(z => z.code === l.code) })).filter(a => a.x && a.x.rang != null);
+    const roh = erg.filter(i => i.typ !== "neutral" && !i.ausgeblendet).map(i => ({ i, x: i.laender.find(z => z.code === l.code) })).filter(a => a.x && a.x.rang != null);
     // je Einheit: Mittel der Plätze, gemeinsames Urteil (Mehrheit der Mitglieder, sonst unverändert)
     const mit = []; const gesehen = new Set();
     roh.forEach(a => { const g = einheitVon(a.i.id);
@@ -377,13 +390,8 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
       erste: mit.filter(a => a.rang === 1).length, letzte: mit.filter(a => a.rang === a.anzahl).length,
       besserListe: mit.filter(a => a.urteil === "besser").map(a => ({ id: a.id, name: a.name })), schlechterListe: mit.filter(a => a.urteil === "schlechter").map(a => ({ id: a.id, name: a.name })) };
   }).sort((a, b) => (a.durchschnittsrang ?? 99) - (b.durchschnittsrang ?? 99));
-  const staedteBilanz = STAEDTE.map(c => {
-    const mit = ergebnis.filter(i => i.typ !== "neutral" && !i.ausgeblendet && i.staedte).map(i => i.staedte.find(z => z.code === c.code)).filter(Boolean);
-    const z = u => mit.filter(a => a.urteil === u).length;
-    return { code: c.code, name: c.name, hinweis: c.hinweis, n: mit.length, durchschnittsrang: mit.length ? runden(mit.reduce((t, a) => t + a.rangEinordnung, 0) / mit.length, 2) : null, besser: z("besser"), schlechter: z("schlechter") };
-  });
   // Gesamtbild zum Vergleichszeitpunkt (je Kennzahl der Vorplatz, mind. 8 Länder mit Vorjahresrang)
-  const vorInd = ergebnis.filter(i => i.typ !== "neutral" && !i.ausgeblendet && i.laender.filter(z => z.rangVor != null).length >= 8);
+  const vorInd = erg.filter(i => i.typ !== "neutral" && !i.ausgeblendet && i.laender.filter(z => z.rangVor != null).length >= 8);
   const vorRang = Object.fromEntries(LAENDER.map(l => { const r = []; const gs = new Set();
     vorInd.forEach(i => { const g = einheitVon(i.id), v = i.laender.find(z => z.code === l.code)?.rangVor; if (v == null) return;
       if (!g) { r.push(v); return; } if (gs.has(g.name)) return; gs.add(g.name);
@@ -394,17 +402,11 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
   const r1 = v => Math.round(v * 10) / 10;
   bilanz.forEach(b => { b.platzVor = b.durchschnittsrangVor == null ? null : 1 + bilanz.filter(z => z.durchschnittsrangVor != null && r1(z.durchschnittsrangVor) < r1(b.durchschnittsrangVor)).length; });
   bilanz.forEach((b, i) => { b.platz = 1 + bilanz.filter(z => r1(z.durchschnittsrang) < r1(b.durchschnittsrang)).length; });
-  // Wann bekam eine Kennzahl zuletzt neue Zahlen? (neuer Datenstand oder geänderte Werte; sonst bleibt das alte Datum)
-  const heute = new Date().toISOString().slice(0, 10);
-  let vorher = null; try { vorher = JSON.parse(require("fs").readFileSync(__dirname + "/docs/bl-daten.json", "utf8")); } catch (e) {}
-  const fp = i => JSON.stringify([i.periode ?? null, i.laender.map(z => [z.code, z.wert])]);
-  ergebnis.forEach(i => { const p = !TEST && vorher && vorher.indikatoren && vorher.indikatoren.find(z => z.id === i.id);
-    i.geaendert = p ? (fp(p) === fp(i) ? (p.geaendert || vorher.aktualisiert || heute) : heute) : heute; });
   // Entwicklung seit Beginn der aktuellen Koalition: Basis = letztes volles Jahr davor, Vergleich mit dem neuesten Jahr der Zeitreihe (mind. 2 Jahre Abstand).
   // Nur gewertete Kennzahlen mit Zeitreihe; Wirtschaftsleistung und Einkommen (nominal) sowie Wachstumsraten gehen nicht ein.
   const seitBerechnen = (kf, minJahre = 2) => LAENDER.map(l => {
     const k = kf(l.code), basis = k.basis; let bis = null; const bes = [], sch = [], gl = [], eintr = [];
-    ergebnis.forEach(i => {
+    erg.forEach(i => {
       if (i.typ === "neutral" || i.ausgeblendet || !i.reihe || i.gegenSchnitt || i.reihe.einheitText || ["bip", "einkommen"].includes(i.id)) return;
       const R = i.reihe, ia = R.jahre.indexOf(String(basis)), ib = R.jahre.length - 1, a = R.laender[l.code]?.[ia], b = R.laender[l.code]?.[ib];
       if (ia < 0 || a == null || b == null || +R.jahre[ib] - basis < minJahre) return;
@@ -423,7 +425,11 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
   const seitAntritt = seitBerechnen(c => KOALITION_SEIT[c]);
   // Seit Beginn der Bundesregierung (Stocker, März 2025): Bezugsjahr 2024
   const seitBund = seitBerechnen(() => ({ basis: 2024, text: "März 2025" }), 1);
+  return { bilanz, seitAntritt, seitBund };
+  };
+  const GA = rechneGesamt(ergebnis), GL = rechneGesamt(ergebnis.filter(i => i.zustaendig !== "kaum"));
+  const { bilanz, seitAntritt, seitBund } = GA;
   return { aktualisiert: new Date().toISOString().slice(0, 10), beispiel: TEST, quelle: "Eurostat (Regionaldaten, NUTS 2)", jahreTrend: JAHRE_TREND, gruppen: GRUPPEN,
-    laender: LAENDER.map(l => ({ ...l, regierung: REGIERUNGEN[l.code] })), staedte: STAEDTE, regierungenStand: REGIERUNGEN_STAND, indikatoren: ergebnis, bilanz, staedteBilanz, seitAntritt, seitBund };
+    laender: LAENDER.map(l => ({ ...l, regierung: REGIERUNGEN[l.code] })), staedte: STAEDTE, regierungenStand: REGIERUNGEN_STAND, indikatoren: ergebnis, bilanz, staedteBilanz, seitAntritt, seitBund, bilanzLand: GL.bilanz, seitAntrittLand: GL.seitAntritt, seitBundLand: GL.seitBund };
 }
 module.exports = { berechneBundeslaender };
