@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Die neun Bundesländer im Vergleich.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=cb6588cc">
+<link rel="stylesheet" href="style.css?v=88337bbf">
 </head>
 <body>
 <main>
@@ -124,7 +124,9 @@ function seite(){
   h += '<div class="card"><p class="note">Quellen: Eurostat (Regionaldaten, NUTS 2) und weitere, je nach Kennzahl im jeweiligen Fenster genannt. Die Werte liegen später vor als bei den EU-Zahlen, meist mit zwei bis drei Jahren Verzögerung, und kommen zum Teil aus Stichproben, die pro Bundesland klein sind. Der Einfachheit halber werden im Bundesländer-Vergleich alle Werte als vergleichbar betrachtet. Der Vergleich zeigt, wo ein Land steht, nicht, wer dafür verantwortlich ist. Mehr dazu in der <a href="methodik.html">Methodik</a>. Kartengrundlage: Statistik Austria (data.statistik.gv.at), CC BY 4.0, vereinfacht von Flooh Perlot.</p></div>';
   h += fussnote();
   app.innerHTML = h;
-  app.onclick = function(e){ var zb = e.target.closest && e.target.closest('[data-z]'); if(zb){ var zk = zb.getAttribute('data-z'); AUF[zk] = !AUF[zk]; var y1 = window.scrollY; seite(); window.scrollTo(0,y1); return; } var sa = e.target.closest && e.target.closest('[data-sa]'); if(sa && !(e.target.closest('a'))){ SA_OFFEN = SA_OFFEN===sa.getAttribute('data-sa') ? '' : sa.getAttribute('data-sa'); var y0 = window.scrollY; seite(); window.scrollTo(0,y0); return; } var go0 = e.target.closest && e.target.closest('#seitantritt [data-go], #seitbund [data-go]'); if(go0){ e.preventDefault(); kmSpringe(go0.getAttribute('data-go'), go0.getAttribute('data-ton')); return; } if(e.target.closest && e.target.closest('#kmkarte')) return; var mb = e.target.closest && e.target.closest(".bmore"); if(mb){ detail(mb.getAttribute("data-id")); return; } var b = e.target.closest && e.target.closest(".umsch button"); if(!b) return; AUSWAHL[b.getAttribute("data-p")] = b.getAttribute("data-v"); var y = window.scrollY; seite(); window.scrollTo(0,y); };
+  app.onclick = function(e){ var zb = e.target.closest && e.target.closest('[data-z]');
+  if(!zb && e.target.closest && !e.target.closest('a,button,.infopop,[data-sa],.i,[data-i]')){ var cd = e.target.closest('#app>.card'); var zc = cd && cd.querySelector(':scope>.zbtn'); if(zc && (zc.getAttribute('aria-expanded')!=='true' || e.target.closest('h2'))) zb = zc; }
+  if(zb){ var zk = zb.getAttribute('data-z'); AUF[zk] = !AUF[zk]; var y1 = window.scrollY; seite(); window.scrollTo(0,y1); return; } var sa = e.target.closest && e.target.closest('[data-sa]'); if(sa && !(e.target.closest('a'))){ SA_OFFEN = SA_OFFEN===sa.getAttribute('data-sa') ? '' : sa.getAttribute('data-sa'); var y0 = window.scrollY; seite(); window.scrollTo(0,y0); return; } var go0 = e.target.closest && e.target.closest('#seitantritt [data-go], #seitbund [data-go]'); if(go0){ e.preventDefault(); kmSpringe(go0.getAttribute('data-go'), go0.getAttribute('data-ton')); return; } if(e.target.closest && e.target.closest('#kmkarte')) return; var mb = e.target.closest && e.target.closest(".bmore"); if(mb){ detail(mb.getAttribute("data-id")); return; } var b = e.target.closest && e.target.closest(".umsch button"); if(!b) return; AUSWAHL[b.getAttribute("data-p")] = b.getAttribute("data-v"); var y = window.scrollY; seite(); window.scrollTo(0,y); };
   app.querySelectorAll('.vbtn').forEach(function(b){ b.onclick=function(){ var t=b.closest('section').querySelector('.vtiles'), auf=b.getAttribute('aria-expanded')!=='true'; t.hidden=!auf; b.setAttribute('aria-expanded',auf?'true':'false'); b.textContent=auf?'(ausgeblendete Kacheln verbergen)':b.getAttribute('data-t'); }; });
   kmInit();
   document.getElementById("hl").onchange = function(){ hl = this.value; seite(); };

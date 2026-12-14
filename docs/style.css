@@ -695,3 +695,5 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 #app>.card:has(>.zbtn){position:relative}
 .zbtn{position:absolute;top:18px;right:18px;margin:0;background:none;border:0;padding:2px 0;font:inherit;font-size:.85rem;font-weight:700;color:var(--eu,#2c4fe0);cursor:pointer}
 #app>.card:has(>.zbtn)>h2{padding-right:80px}
+#app>.card:has(>.zbtn[aria-expanded=false]){cursor:pointer}
+#app>.card:has(>.zbtn)>h2{cursor:pointer}
