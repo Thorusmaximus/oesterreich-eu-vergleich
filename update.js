@@ -474,7 +474,7 @@ const INDICATORS = [
     mock: { base: 60, step: 7 } }
   ,{ id: "gruendungen", name: "Unternehmensgründungen", takt: "jahr", dataset: "bd_size",
     filter: "indic_sbs=ENT_BRTHR_PC&age=TOTAL&sizeclas=TOTAL&nace_r2=B-S_X_O_S94",
-    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 18, typ: "hoch", schwelle: 0.5, schwelleFix: true,
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 18, typ: "hoch", schwelle: 0.5, schwelleFix: true, ausblenden2025: false,
     einheit: "Neu gegründete Unternehmen im Jahr in % aller aktiven Unternehmen (Gründungsrate; Industrie, Bau und marktbestimmte Dienstleistungen)", rangText: "Rang 1 = höchste Gründungsrate",
     hinweis: "Gezählt werden echte Neugründungen, auch Einzelunternehmen und Selbständige ohne Beschäftigte. Für „Startups“ im engeren Sinn gibt es keine EU-weit vergleichbare Zahl. Die Daten erscheinen mit etwa zwei Jahren Verzögerung. Viele Gründungen sind nicht automatisch gut: Kleine Firmen scheitern häufiger, und in manchen Ländern gründen Menschen aus Mangel an Angestelltenstellen.",
     mock: { base: 9, step: 0.6 } }
