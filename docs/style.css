@@ -716,3 +716,6 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .gh .gpk .pokal{width:17px;height:17px}
 .btile{cursor:pointer}
 .btile:focus-within,.btile:hover{border-color:var(--eu)}
+.tile .more.zrow{justify-content:flex-start;text-align:right}
+.tile .more.zrow .zbg{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tile .more.zrow .dl{margin-left:auto;text-align:right}

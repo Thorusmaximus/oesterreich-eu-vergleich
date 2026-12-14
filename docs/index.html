@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=060ca77e">
+<link rel="stylesheet" href="style.css?v=26ece098">
 </head>
 <body>
 <main>
@@ -587,7 +587,7 @@ else {
     zs.innerHTML='<span class="zl">Ansicht:</span><button type="button" data-z=""'+(alleA?' class="on"':'')+'>Alle Kennzahlen</button><button type="button" data-z="bund"'+(ein?' class="on"':'')+'><span class="zn">Nur mit </span>Zuständigkeit <span class="zd">des </span>Bund<span class="zd">es</span></button><button type="button" data-z="neu"'+(neuA?' class="on"':'')+'>Neu</button>'+infoIcon('Jede Kennzahl hat eine Zuständigkeit: „Bund: direkt“ (der Bund legt die Größe selbst fest, etwa Budget, Steuern, Pensionen), „Bund: teils“ (der Bund setzt den Rahmen, Länder, EU, Wirtschaft und Gesellschaft wirken mit) oder „Bund: kaum“ (bestimmt überwiegend von Weltwirtschaft, Demografie oder Verhalten, oder wirkt erst nach Jahren). Die Ansicht „Neu“ zeigt nur Kennzahlen, die in den letzten 45 Tagen hinzugekommen sind. Die Ansicht „Nur mit Zuständigkeit des Bundes“ blendet die Kennzahlen mit „kaum“ überall aus, auch im Ranking. Die Einordnung folgt einer festen Regel und steht mit allen Kennzahlen auf der Methodik-Seite.')+(ein?' <span class="zl">'+n+' von '+(window.ZST_ALLE||n)+' Kennzahlen</span>':'');
     zs.addEventListener("click",function(e){ var b=e.target.closest("button[data-z]"); if(b) setz(b.getAttribute("data-z")); }); }
   var ausricht=function(a){ var b=a.querySelector(".more .zst-b"), u=a.querySelector(".umsch"); if(!b) return; var m=u?parseFloat(getComputedStyle(u).marginLeft)||0:0; b.style.marginLeft=m+"px"; };
-  var badges=function(){ [].slice.call(document.querySelectorAll("a.tile")).forEach(function(a){ var mo=a.querySelector(".more"); if(!mo||mo.querySelector(".zst-b")) return; var m=(a.getAttribute("href")||"").match(/id=([^&]+)/); var i=m&&M[decodeURIComponent(m[1])]; if(i&&i.zustaendig){ mo.classList.add("zrow"); mo.insertAdjacentHTML("afterbegin",window.zstBadge(i)+(window.istNeu(i)?'<span class="zst-b z-neu">Neu</span>':"")); ausricht(a); } }); };
+  var badges=function(){ [].slice.call(document.querySelectorAll("a.tile")).forEach(function(a){ var mo=a.querySelector(".more"); if(!mo||mo.querySelector(".zst-b")) return; var m=(a.getAttribute("href")||"").match(/id=([^&]+)/); var i=m&&M[decodeURIComponent(m[1])]; if(i&&i.zustaendig){ mo.classList.add("zrow"); var dt=mo.textContent; mo.innerHTML='<span class="zbg">'+window.zstBadge(i)+(window.istNeu(i)?'<span class="zst-b z-neu">Neu</span>':"")+'</span><span class="dl">'+dt+'</span>'; ausricht(a); } }); };
   window.addEventListener("resize",function(){ [].slice.call(document.querySelectorAll("a.tile")).forEach(ausricht); });
   var ap=document.getElementById("app"); if(ap){ badges(); new MutationObserver(badges).observe(ap,{childList:true,subtree:true}); }
 
