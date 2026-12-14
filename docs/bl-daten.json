@@ -7617,6 +7617,38 @@
    "unveraendert": 7,
    "erste": 5,
    "letzte": 0,
+   "besserListe": [
+    {
+     "id": "bip",
+     "name": "Wirtschaftsleistung pro Kopf"
+    },
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "einkommen",
+     "name": "Haushaltseinkommen pro Kopf"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "schulabbruch",
+     "name": "Frühe Schulabgänger"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "insolvenzen",
+     "name": "Insolvenzen je 1.000 Unternehmen"
+    }
+   ],
    "durchschnittsrangVor": 4,
    "platzVor": 3,
    "platz": 1
@@ -7632,6 +7664,46 @@
    "unveraendert": 4,
    "erste": 2,
    "letzte": 0,
+   "besserListe": [
+    {
+     "id": "bip",
+     "name": "Wirtschaftsleistung pro Kopf"
+    },
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "einkommen",
+     "name": "Haushaltseinkommen pro Kopf"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "straftaten",
+     "name": "Straftaten"
+    },
+    {
+     "id": "aufklaerung",
+     "name": "Aufklärungsquote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "insolvenzen",
+     "name": "Insolvenzen je 1.000 Unternehmen"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
    "durchschnittsrangVor": 3.77,
    "platzVor": 2,
    "platz": 2
@@ -7647,6 +7719,30 @@
    "unveraendert": 8,
    "erste": 2,
    "letzte": 0,
+   "besserListe": [
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "straftaten",
+     "name": "Straftaten"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
    "durchschnittsrangVor": 3.31,
    "platzVor": 1,
    "platz": 2
@@ -7662,6 +7758,42 @@
    "unveraendert": 6,
    "erste": 1,
    "letzte": 0,
+   "besserListe": [
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "bip",
+     "name": "Wirtschaftsleistung pro Kopf"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "schulabbruch",
+     "name": "Frühe Schulabgänger"
+    },
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "kaufpreise",
+     "name": "Immobilienpreise"
+    },
+    {
+     "id": "insolvenzen",
+     "name": "Insolvenzen je 1.000 Unternehmen"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
    "durchschnittsrangVor": 4.08,
    "platzVor": 4,
    "platz": 4
@@ -7677,6 +7809,42 @@
    "unveraendert": 6,
    "erste": 1,
    "letzte": 0,
+   "besserListe": [
+    {
+     "id": "einkommen",
+     "name": "Haushaltseinkommen pro Kopf"
+    },
+    {
+     "id": "schulabbruch",
+     "name": "Frühe Schulabgänger"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "insolvenzen",
+     "name": "Insolvenzen je 1.000 Unternehmen"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "straftaten",
+     "name": "Straftaten"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
    "durchschnittsrangVor": 5.08,
    "platzVor": 5,
    "platz": 5
@@ -7692,6 +7860,38 @@
    "unveraendert": 7,
    "erste": 1,
    "letzte": 0,
+   "besserListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "bip",
+     "name": "Wirtschaftsleistung pro Kopf"
+    },
+    {
+     "id": "schulabbruch",
+     "name": "Frühe Schulabgänger"
+    },
+    {
+     "id": "kaufpreise",
+     "name": "Immobilienpreise"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
    "durchschnittsrangVor": 5.77,
    "platzVor": 7,
    "platz": 6
@@ -7707,6 +7907,34 @@
    "unveraendert": 7,
    "erste": 1,
    "letzte": 2,
+   "besserListe": [
+    {
+     "id": "bip",
+     "name": "Wirtschaftsleistung pro Kopf"
+    },
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "einkommen",
+     "name": "Haushaltseinkommen pro Kopf"
+    },
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "insolvenzen",
+     "name": "Insolvenzen je 1.000 Unternehmen"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    }
+   ],
    "durchschnittsrangVor": 5.31,
    "platzVor": 6,
    "platz": 7
@@ -7722,6 +7950,34 @@
    "unveraendert": 7,
    "erste": 3,
    "letzte": 3,
+   "besserListe": [
+    {
+     "id": "bip",
+     "name": "Wirtschaftsleistung pro Kopf"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "insolvenzen",
+     "name": "Insolvenzen je 1.000 Unternehmen"
+    },
+    {
+     "id": "aufklaerung",
+     "name": "Aufklärungsquote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    }
+   ],
    "durchschnittsrangVor": 5.77,
    "platzVor": 7,
    "platz": 8
@@ -7737,6 +7993,38 @@
    "unveraendert": 7,
    "erste": 1,
    "letzte": 11,
+   "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "schulabbruch",
+     "name": "Frühe Schulabgänger"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "insolvenzen",
+     "name": "Insolvenzen je 1.000 Unternehmen"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
    "durchschnittsrangVor": 7.69,
    "platzVor": 9,
    "platz": 9
