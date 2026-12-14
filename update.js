@@ -48,7 +48,7 @@ const GRUPPEN_ANZEIGE = ["Preise und Kosten", "Wohnen", "Wirtschaft", "Arbeitsma
 const GRUPPE_VON = {
   langzeitAL: 10, pisaLesen: 8, pisaMathe: 8, pisaNaturwissenschaft: 8, korruptionswahrnehmung: 3, rechtsstaat: 3, regierungswirksamkeit: 3, mitsprache: 3, neubau: 9, wohnbauinvestitionen: 9, verkehrstote: 7, leistungsbilanz: 1, unternehmensinvestitionen: 1, egovernment: 7, gesundheitsausgaben: 8, aerzte: 8, pflegekraefte: 8, krankenhausbetten: 8, ueberbelegung: 9, weiterbildung: 8, zinsen: 2, beschaeftigungsluecke: 4, energieintensitaet: 6,
   schulabbrecher: 8, sekundarabschluss: 8, hochschulabschluss: 8, ungedeckterBedarf: 8, vermeidbareSterblichkeit: 8, digitalkompetenz: 8, einkommensverhaeltnis: 4, recycling: 6, feinstaubTode: 6, produktivitaet: 1, exporte: 1, verfahrensdauer: 3, kinderbetreuung: 4, wartezeitVerzicht: 8, verguenstigtesWohnen: 9,
-  wachstum: 1, "wachstum-pro-kopf": 1, "wachstum-privat": 1, arbeitslosigkeit: 10, beschaeftigung: 10, insolvenzen: 1, insolvenzenEU: 1, einkommen: 11, durchschnittseinkommen: 11, lohnanpassungen: 11, zivilgesellschaft: 3, kaufkraft: 11,
+  wachstum: 1, "wachstum-pro-kopf": 1, "wachstum-privat": 1, arbeitslosigkeit: 10, beschaeftigung: 10, insolvenzen: 1, insolvenzenEU: 1, einkommen: 11, durchschnittseinkommen: 11, lohnanpassungen: 11, zivilgesellschaft: 3, parteifoerderung: 2, kaufkraft: 11,
   teilzeit: 10, industrie: 1, unternehmen: 1,
   schulden: 2, defizit: 2, staatsquote: 2, abgabenquote: 2, abgabenArbeit: 2, vermoegenssteuern: 2, rating: 2,
   inflation: 0, benzin: 0, diesel: 0, lebenshaltung: 0, immobilien: 9, strompreis: 0, "strompreis-industrie": 0, heizoel: 0, gaspreis: 0,
@@ -162,6 +162,7 @@ const ERKLAERUNG = {
   bestechung: "Wie viele Fälle von Bestechung und Bestechlichkeit die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Es ist ein Teil der Korruptionsdelikte. Die Zahlen sind klein und schwanken stark, ein höherer Wert kann auch heißen, dass intensiver ermittelt wird.",
   geldwaesche: "Wie viele Fälle von Geldwäsche die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Die Zahlen hängen stark davon ab, wie intensiv kontrolliert und ermittelt wird und wie Banken Verdachtsfälle melden. Ein höherer Wert heißt nicht automatisch mehr Geldwäsche.",
   sexualdelikte: "Wie viele Fälle sexueller Gewalt (zum Beispiel Vergewaltigung und sexuelle Übergriffe) die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Definitionen, Zählweise und Anzeigebereitschaft unterscheiden sich zwischen den Ländern stark, und viele Fälle werden nie angezeigt. Ein hoher Wert kann daher auch bedeuten, dass mehr angezeigt wird.",
+  parteifoerderung: "Wie viel Geld Bund und Länder in einem Jahr an Parteien, ihre Parlaments- und Landtagsklubs und politische Akademien zahlen, in Millionen Euro. Die Höhe steigt meist mit der Inflation und den Beamtengehältern, nach Wahlen verschieben sich die Beträge zwischen den Parteien.",
   zivilgesellschaft: "Wie frei und unabhängig vom Staat Vereine, Bürgerinitiativen, Gewerkschaften und andere Organisationen arbeiten können und wie stark sie in der Politik angehört werden. Der Wert reicht von 0 (schwach) bis 1 (sehr stark) und beruht auf Einschätzungen von Fachleuten.",
   lohnanpassungen: "Um wie viel Prozent die Löhne und Gehälter je geleisteter Arbeitsstunde im Vergleich zum Vorjahr gestiegen sind, ohne Abzug der Inflation. Die Höhe der Lohnabschlüsse verhandeln die Sozialpartner, der Bund bestimmt direkt nur die Gehälter im öffentlichen Dienst.",
   durchschnittseinkommen: "Das durchschnittliche Nettoeinkommen je Person nach Steuern und Abgaben, einschließlich Pensionen und Sozialleistungen. Sehr hohe Einkommen ziehen den Durchschnitt nach oben, deshalb liegt er über dem mittleren Einkommen (Median). Der Trend wird um die Inflation bereinigt: Das Einkommen muss stärker steigen als die Preise, damit er als besser gilt.",
@@ -1571,8 +1572,8 @@ async function berechneOWID(ind) {
     catch (e) { letzter = String(e.message).split("\n")[0]; await new Promise(r => setTimeout(r, 4000 * (v + 1))); }
   }
   if (!text) throw new Error("Our World in Data nicht erreichbar: " + letzter);
-  const zeilen = text.trim().split("\n"), kopf = zeilen[0].split(","), ic = kopf.indexOf("Code"), iy = kopf.indexOf("Year"), iv = kopf.length - 1;
-  const wert = {}; zeilen.slice(1).forEach(z => { const f = z.split(","), c = rev[f[ic]]; if (!c || f[iv] === "") return; wert[c + "|" + f[iy]] = +f[iv]; });
+  const zeilen = text.trim().split("\n"); // Spalten: Entity, Code, Year, Wert (die Kopfzeile enthält Kommas, deshalb zählt der letzte Eintrag je Zeile)
+  const wert = {}; zeilen.slice(1).forEach(z => { const f = z.replace(/\r$/, "").split(","), c = rev[f[1]], v = f[f.length - 1]; if (!c || v === "" || isNaN(+v)) return; wert[c + "|" + f[2]] = +v; });
   const ys = [...new Set(Object.keys(wert).map(k => k.split("|")[1]))].filter(y => +y >= 2015).sort(), idx = arr => Object.fromEntries(arr.map((x, i) => [x, i]));
   const js = { id: ["geo", "time"], size: [codes.length, ys.length], dimension: { geo: { category: { index: idx(codes) } }, time: { category: { index: idx(ys) } } },
     value: codes.flatMap(c => ys.map(y => wert[c + "|" + y] ?? null)) };
@@ -1677,6 +1678,16 @@ function berechneVerurteilungen() {
   return { id: "verurteilungen", name: "Verurteilungen", art: "verurteilungen", takt: "jahr", typ: "neutral", pfeilModus: "wert", stand: raw.stand, quelle: raw.quelle, quelleUrl: raw.url, hinweis: raw.hinweis,
     einheit: "Verurteilte Delikte pro Jahr in Österreich", periode: last, vorherPeriode: prevY, schwelleProzent: SCHW, delikte,
     gesamtPersonen: raw.gesamtPersonen, oesterreich: { wert: raw.gesamtPersonen[last], wertVorher: raw.gesamtPersonen[prevY], rang: null, urteil: null, richtung: null } };
+}
+
+// ===== Parteienförderung: nur Österreich, von Hand gepflegt (parteifoerderung.json, Quelle APA/ORF) =====
+function berechneParteifoerderung() {
+  const raw = JSON.parse(fs.readFileSync("parteifoerderung.json", "utf8")), ys = Object.keys(raw.jahre).sort(), last = ys[ys.length - 1], prevY = ys[ys.length - 2], g = y => raw.jahre[y].gesamt;
+  const p = Math.round((g(last) - g(prevY)) / g(prevY) * 1000) / 10;
+  return { id: "parteifoerderung", name: "Parteienförderung", art: "verlauf", takt: "jahr", typ: "neutral", pfeilModus: "wert", stand: raw.stand, quelle: raw.quelle, quelleUrl: raw.url, hinweis: raw.hinweis,
+    einheit: "Millionen Euro pro Jahr: Förderung von Parteien, Klubs und politischen Akademien durch Bund und Länder", periode: last, vorherPeriode: prevY,
+    jahre: ys.map(y => ({ jahr: y, ...raw.jahre[y] })),
+    oesterreich: { wert: g(last), wertVorher: g(prevY), veraenderungProzent: p, rang: null, urteil: null, richtung: p > 1 ? "steigend" : p < -1 ? "sinkend" : "stabil" } };
 }
 
 async function summeJs(dataset, filter, items, seit) {
@@ -1849,6 +1860,8 @@ async function summeJs(dataset, filter, items, seit) {
     fehler++; console.error(`FEHLER Insolvenzen: ${e.message}`);
     result.push(prev.insolvenzen ? { ...prev.insolvenzen, veraltet: true, fehler: e.message } : { id: "insolvenzen", name: "Insolvenzen", fehler: e.message });
   }
+  try { const r = berechneParteifoerderung(); result.push(r); console.log(`OK  ${r.name}: ${r.periode}, ${r.oesterreich.wert} Mio. €`); }
+  catch (e) { fehler++; console.error(`FEHLER Parteienförderung: ${e.message}`); result.push(prev.parteifoerderung ? { ...prev.parteifoerderung, veraltet: true, fehler: e.message } : { id: "parteifoerderung", name: "Parteienförderung", fehler: e.message }); }
   try { const r = berechneVerurteilungen(); result.push(r); console.log(`OK  Verurteilungen: ${r.periode}, ${r.delikte.map(d => d.name + " " + d.wert).join(", ")}`); }
   catch (e) { fehler++; console.error(`FEHLER Verurteilungen: ${e.message}`); result.push(prev.verurteilungen ? { ...prev.verurteilungen, veraltet: true, fehler: e.message } : { id: "verurteilungen", name: "Verurteilungen", fehler: e.message }); }
   // Wann bekam eine Kennzahl zuletzt eine neue Zahl? (neue Periode oder geänderter Wert; sonst bleibt das alte Datum)
@@ -1877,7 +1890,7 @@ async function summeJs(dataset, filter, items, seit) {
   // Fenster ohne Daten ab 2025 (weder Eurostat noch Österreich-Nachtrag): ausblenden, erscheinen automatisch wieder, sobald neuere Daten vorliegen
   // Einheitliche Regel für alle Kennzahlen mit Jahresangabe (außer Bewertungen, Anteile, reine Österreich-Reihen); Ausnahme nur mit ausblenden2025: false
   for (const r of result) { const ind = INDICATORS.find(x => x.id === r.id) || HAND_IND[r.id] || {}, jahr = /^\d{4}/.test(String(r.periode)) ? +String(r.periode).slice(0, 4) : 0;
-    if (ind.ausblenden2025 !== false && !["rating", "anteile", "nurAT", "verurteilungen"].includes(r.art) && jahr && jahr < 2025 && !r.nachtrag) { r.ausgeblendet = true; console.log(`   AUSGEBLENDET: ${r.name} (jüngste Daten: ${jahr}, kein Nachtrag ab 2025)`); } }
+    if (ind.ausblenden2025 !== false && !["rating", "anteile", "nurAT", "verurteilungen", "verlauf"].includes(r.art) && jahr && jahr < 2025 && !r.nachtrag) { r.ausgeblendet = true; console.log(`   AUSGEBLENDET: ${r.name} (jüngste Daten: ${jahr}, kein Nachtrag ab 2025)`); } }
   { // Beispiel Österreich: hohe Pensionsausgaben bedeuten nicht automatisch hohe Pensionen
     const pa = result.find(x => x.id === "pensionsausgaben"), eq = result.find(x => x.id === "ersatzquote");
     if (pa?.oesterreich && eq?.oesterreich) {

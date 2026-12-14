@@ -34,7 +34,7 @@ var CS = null;
 if(!D){ app.innerHTML = '<p class="bad">Keine Daten gefunden. Bitte zuerst „node update.js" ausführen.</p>'; }
 else if(!ind){ app.innerHTML = '<p>Diese Kennzahl gibt es nicht. Zurück zum <a href="index.html">Überblick</a>.</p>'; }
 else if(!ind.oesterreich){ app.innerHTML = '<h1>'+ind.name+'</h1><p class="warn">Keine Daten verfügbar: '+(ind.fehler||"")+'</p>'; }
-else { document.title = ind.name + " | Regierungstracker Österreich"; if(ind.art==="rating") detailRating(ind); else if(ind.art==="nurAT") detailInsolvenz(ind); else if(ind.art==="verurteilungen") detailVerurteilungen(ind); else if(ind.art==="anteile") detailAnteile(ind); else if(ind.art==="profil") detailProfil(ind); else detail(ind); }
+else { document.title = ind.name + " | Regierungstracker Österreich"; if(ind.art==="rating") detailRating(ind); else if(ind.art==="nurAT") detailInsolvenz(ind); else if(ind.art==="verurteilungen") detailVerurteilungen(ind); else if(ind.art==="verlauf") detailVerlauf(ind); else if(ind.art==="anteile") detailAnteile(ind); else if(ind.art==="profil") detailProfil(ind); else detail(ind); }
 
 // Zum Einordnen: Wie hat sich die Kennzahl im gleich langen Zeitraum VOR dem Amtsantritt verändert? (Rohwerte des Verlaufs)
 function davorZeile(i, ss){
@@ -234,6 +234,29 @@ function detailVerurteilungen(i){
      + '</div>';
   h += '<div class="card"><h2>Verurteilte Personen insgesamt'+infoIcon('Alle Delikte zusammen. Eine Person kann wegen mehrerer Delikte verurteilt werden, deshalb ist die Zahl der Delikte höher.')+'</h2><table class="rt"><thead><tr><th>Jahr</th><th>Personen</th></tr></thead><tbody>'
      + Object.keys(i.gesamtPersonen).sort().reverse().map(function(y){ return '<tr><td>'+y+'</td><td>'+zahl(i.gesamtPersonen[y])+'</td></tr>'; }).join('')+'</tbody></table></div>';
+  h += '<div class="card"><p class="note">'+i.hinweis+' Quelle: <a href="'+i.quelleUrl+'" target="_blank" rel="noopener">'+i.quelle+'</a>.</p></div>';
+  h += fussnote(true);
+  app.innerHTML = h;
+}
+function detailVerlauf(i){
+  var a = i.oesterreich, h = banner(), J = i.jahre, f = function(v){ return v.toLocaleString("de-AT",{maximumFractionDigits:1}); };
+  h += '<div class="card"><h2>'+i.name+'</h2><div class="rank">'+f(a.wert)+' <small>Mio. € '+i.periode+'</small></div>'
+     + '<p class="note">'+i.einheit+'. Stand: '+periode(i.periode)+'. Nur Österreich, kein EU-Vergleich.</p>'
+     + (i.veraltet ? '<p class="warn">Aktualisierung fehlgeschlagen ('+i.fehler+'). Es werden die letzten Daten gezeigt.</p>' : '')
+     + '<div class="grid"><div><div class="k">Vorjahr ('+i.vorherPeriode+')</div><div class="v">'+f(a.wertVorher)+'</div></div>'
+     + '<div><div class="k">Veränderung zum Vorjahr</div><div class="v"><span class="ar" aria-hidden="true">'+pfeil(a.richtung)+'</span> '+prozent(a.veraenderungProzent)+'</div></div></div>'
+     + '<p class="note">Ohne Wertung: Ob mehr oder weniger Förderung besser ist, ist umstritten. Die Kennzahl zählt in der Gesamtbilanz nicht mit.</p></div>';
+  var W=640, H=200, pl=44, pr=10, pt=14, pb=24, mx=Math.max.apply(null,J.map(function(y){return y.gesamt;})), top=Math.ceil(mx/50)*50, bw=(W-pl-pr)/J.length, Y=function(v){return pt+(H-pt-pb)*(1-v/top);};
+  var o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Parteienförderung pro Jahr in Millionen Euro" style="width:100%;height:auto">';
+  for(var v=0; v<=top; v+=50){ o+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="var(--line)"/><text x="'+(pl-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+v+'</text>'; }
+  J.forEach(function(y,k){ var x=pl+k*bw+bw*0.2, w=bw*0.6, he=(H-pt-pb)*y.gesamt/top;
+    o+='<g><title>'+y.jahr+': '+f(y.gesamt)+' Mio. €</title><rect x="'+x.toFixed(1)+'" y="'+(Y(0)-he).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+he.toFixed(1)+'" fill="var(--at)"/>'
+      +'<text x="'+(x+w/2).toFixed(1)+'" y="'+(Y(y.gesamt)-4).toFixed(1)+'" text-anchor="middle" font-size="11" fill="var(--ink)">'+f(y.gesamt)+'</text>'
+      +'<text x="'+(x+w/2).toFixed(1)+'" y="'+(H-7)+'" text-anchor="middle" font-size="11" fill="var(--mut)">'+y.jahr+'</text></g>'; });
+  h += '<div class="card"><h2>Förderung der letzten '+J.length+' Jahre</h2>'+o+'</svg><p class="note">Millionen Euro pro Jahr, Bund und Länder zusammen.</p></div>';
+  h += '<div class="card"><details><summary><strong>Alle Zahlen als Tabelle</strong></summary><table class="rt"><thead><tr><th>Jahr</th><th>Mio. €</th><th>davon EU-Wahl-Sonderförderung</th><th>Quelle</th></tr></thead><tbody>'
+     + J.slice().reverse().map(function(y){ return '<tr><td>'+y.jahr+'</td><td>'+f(y.gesamt)+'</td><td>'+(y.sonder ? f(y.sonder) : '–')+'</td><td><a href="'+y.quelleUrl+'" target="_blank" rel="noopener">Bericht</a></td></tr>'; }).join('')
+     + '</tbody></table></details></div>';
   h += '<div class="card"><p class="note">'+i.hinweis+' Quelle: <a href="'+i.quelleUrl+'" target="_blank" rel="noopener">'+i.quelle+'</a>.</p></div>';
   h += fussnote(true);
   app.innerHTML = h;

@@ -90,6 +90,17 @@ else {
         + '<div class="more">Details →</div></a>';
       return k;
     }
+    if(i.art==="verlauf"){
+      k += '<a class="card tile" href="indikator.html?id='+encodeURIComponent(i.id)+'">'
+        + '<div class="t">'+(kombiVon(i) ? kombiKopf(i) : i.name)+'</div>'
+        + '<div class="r">'+a.wert.toLocaleString("de-AT",{maximumFractionDigits:1})+' <small>Mio. € '+i.periode+'</small></div>'
+        + '<div class="note">Bund und Länder zusammen</div>'
+        + '<div class="note">Stand: '+periode(i.periode)+' '+amtsPille(i)+'</div>'
+        + '<div class="trend"><span class="ar" aria-hidden="true">'+pfeil(a.richtung)+'</span> Zum Vorjahr: '+prozent(a.veraenderungProzent)+'</div>'
+        + '<div class="note">Nur Österreich, kein EU-Vergleich</div>'
+        + '<div class="more">Details →</div></a>';
+      return k;
+    }
     if(i.art==="verurteilungen"){
       k += '<a class="card tile" href="indikator.html?id='+encodeURIComponent(i.id)+'">'
         + '<div class="t">'+(kombiVon(i) ? kombiKopf(i) : i.name)+'</div>'
