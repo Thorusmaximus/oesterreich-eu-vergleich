@@ -727,5 +727,131 @@
     null
    ]
   }
+ },
+ "sozialhilfe": {
+  "quelle": "Statistik Austria, Mindestsicherungs- und Sozialhilfestatistik 2024, über WKÖ (Personen in Mindestsicherung/Sozialhilfe)",
+  "url": "https://www.wko.at/oe/statistik/bundesland/sozialeausgaben.pdf",
+  "jahr": "2024",
+  "vorjahr": "2023",
+  "werte": {
+   "AT11": [
+    2541,
+    2307
+   ],
+   "AT21": [
+    4341,
+    4410
+   ],
+   "AT12": [
+    14302,
+    14240
+   ],
+   "AT31": [
+    7821,
+    7405
+   ],
+   "AT32": [
+    7084,
+    7126
+   ],
+   "AT22": [
+    21178,
+    20381
+   ],
+   "AT33": [
+    11945,
+    12229
+   ],
+   "AT34": [
+    7476,
+    9277
+   ],
+   "AT13": [
+    177624,
+    166361
+   ]
+  }
+ },
+ "thg": {
+  "quelle": "Umweltbundesamt, Bundesländer-Luftschadstoff-Inventur 1990–2024 (REP-1038), Treibhausgase gesamt inkl. Emissionshandel, in kt CO2-Äquivalent",
+  "url": "https://www.umweltbundesamt.at/fileadmin/site/publikationen/rep1038.pdf",
+  "jahr": "2024",
+  "vorjahr": "2023",
+  "werte": {
+   "AT11": [
+    1553,
+    1637
+   ],
+   "AT21": [
+    3586,
+    3715
+   ],
+   "AT12": [
+    14518,
+    14855
+   ],
+   "AT31": [
+    20163,
+    20719
+   ],
+   "AT32": [
+    3161,
+    3295
+   ],
+   "AT22": [
+    10874,
+    11093
+   ],
+   "AT33": [
+    4259,
+    4432
+   ],
+   "AT34": [
+    1797,
+    1841
+   ],
+   "AT13": [
+    6726,
+    7087
+   ]
+  },
+  "rueckgang2005": {
+   "AT11": [
+    27.3,
+    null
+   ],
+   "AT21": [
+    33.2,
+    null
+   ],
+   "AT12": [
+    35.2,
+    null
+   ],
+   "AT31": [
+    17.8,
+    null
+   ],
+   "AT32": [
+    28.1,
+    null
+   ],
+   "AT22": [
+    33.4,
+    null
+   ],
+   "AT33": [
+    20.3,
+    null
+   ],
+   "AT34": [
+    24.9,
+    null
+   ],
+   "AT13": [
+    33.9,
+    null
+   ]
+  }
  }
 }

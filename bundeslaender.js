@@ -51,6 +51,9 @@ const ZUST_LAND = {
   teilzeit: ["teils", "Kinderbetreuung und Pflegeangebote sind Landessache, Steuern, Karenz und Arbeitsrecht liegen beim Bund."],
   beschaeftigungsluecke: ["teils", "Kinderbetreuung und Pflegeangebote sind Landessache, Steuern, Karenz und Arbeitsrecht liegen beim Bund."],
   kinderbetreuung: ["direkt", "Kindergärten und Kinderbetreuung sind Landessache, die Länder bauen Plätze aus und legen Gebühren und Öffnungszeiten fest. Der Bund fördert den Ausbau mit."],
+  sozialhilfe: ["direkt", "Mindestsicherung und Sozialhilfe regeln und bezahlen die Länder, der Bund gibt nur einen Rahmen vor."],
+  treibhausgase: ["kaum", "Bestimmt überwiegend von der Industriestruktur und großen Anlagen, das Land wirkt über Klimaschutz, Raumordnung und Förderungen mit."],
+  treibhausgaseRueckgang: ["teils", "Das Land wirkt über Klimaschutz, Heizungstausch und Verkehr mit, große Industrieanlagen und Bundesrecht bestimmen einen großen Teil."],
   bip: ["kaum", "Bestimmt überwiegend von Branchenstruktur, Lage und Weltwirtschaft."],
   einkommen: ["kaum", "Bestimmt überwiegend von Branchenstruktur, Löhnen und Bundesabgaben."],
   tertiaer: ["kaum", "Universitäten sind Bundessache, die Abschlüsse hängen auch davon ab, wo Menschen studieren und danach leben."],
@@ -279,7 +282,7 @@ function handDaten(werte, jahr, vorjahr, f) { // werte: {code: [aktuell, vorjahr
 }
 async function handIndikatoren(ctx) {
   const fs = require("fs"), raw = JSON.parse(fs.readFileSync(__dirname + "/handdaten-bl.json", "utf8")), out = [];
-  const pop = await einwohner(ctx, ["2024", "2025"]), pro100k = (code, y, n) => n / pop[y][code] * 1e5;
+  const pop = await einwohner(ctx, ["2023", "2024", "2025"]), pro100k = (code, y, n) => n / pop[y][code] * 1e5;
   const num = x => Math.round(x).toLocaleString("de-AT");
   const mk = (ind, werte, q, f, zus) => { const i = { ...ind, gruppe: ind.gruppe, trendMax: 1, trendMin: 1, minLaender: 9, zus };
     const r = auswerten(i, handDaten(werte, q.jahr, q.vorjahr, f)); r.dataset = "Handdaten"; r.quelle = q.quelle; r.quelleUrl = q.url; r.vorPeriode = q.vorjahr || null; r.ohneTrend = !q.vorjahr; r.schwelleArt = "relativ"; return r; };
@@ -348,6 +351,16 @@ async function handIndikatoren(ctx) {
   const kb = raw.kinderbetreuung;
   if (kb) out.push(mk({ id: "kinderbetreuung", name: "Kinderbetreuung unter 3 Jahren", gruppe: 2, dez: 1, suffix: " %", typ: "hoch", diffEinheit: "Prozentpunkte", einheit: "Anteil der 0- bis 2-Jährigen in Kindertagesheimen (Krippen, Kindergärten, Kleinkindgruppen), Schuljahr 2024/25", rangText: "Rang 1 = höchste Betreuungsquote",
     erklaerung: "Wie viele Kinder unter 3 Jahren in einem Kindertagesheim betreut werden (ohne Tageseltern). Gewertet wird: höher ist besser, weil dadurch mehr Eltern arbeiten können. Es sagt aber nichts darüber, ob alle Eltern einen Platz wollen. Pfeil = Veränderung zum Vorjahr (Schuljahr 2023/24)." }, kb.werte, kb, id));
+  const sh = raw.sozialhilfe;
+  if (sh) out.push(mk({ id: "sozialhilfe", name: "Mindestsicherung und Sozialhilfe", gruppe: 2, dez: 1, suffix: " %", typ: "neutral", diffEinheit: "Prozentpunkte", einheit: "Personen, die im Jahr Mindestsicherung oder Sozialhilfe bezogen haben, in % der Einwohner, darunter die Personenzahl", rangText: "Rang 1 = höchster Anteil",
+    erklaerung: "Wie viele Einwohner im Jahr Mindestsicherung oder Sozialhilfe bezogen haben (Personen laut Statistik Austria, über die Wirtschaftskammer). Darunter steht die Personenzahl. Ohne Wertung: Ein hoher Wert kann für mehr Bedürftigkeit stehen, aber auch für großzügigere Regeln oder niedrigere Hürden. Die Länder regeln die Leistung selbst, Wien und Tirol haben noch die Mindestsicherung, die anderen die Sozialhilfe nach dem Bundesgrundsatzgesetz. In Wien bekommen zudem viele Personen ergänzende Leistungen, die anderswo anders organisiert sind, und seit März 2024 wurden Personen mit reiner Wohnbeihilfe herausgenommen. Der Vergleich ist daher nur grob. Pfeil = Veränderung zum Vorjahr." }, sh.werte, sh, (c, y, n) => n / pop[y][c] * 100, (code, y) => num(sh.werte[code][y === sh.jahr ? 0 : 1]) + " Personen"));
+  const tg = raw.thg;
+  if (tg) {
+    out.push(mk({ id: "treibhausgase", name: "Treibhausgase je Einwohner", gruppe: 2, dez: 1, suffix: " t", typ: "neutral", diffEinheit: "Tonnen je Einwohner", einheit: "Treibhausgas-Emissionen (inklusive Emissionshandel) in Tonnen CO2-Äquivalent je Einwohner und Jahr", rangText: "Rang 1 = höchster Ausstoß je Einwohner",
+      erklaerung: "Wie viele Tonnen Treibhausgase im Bundesland je Einwohner ausgestoßen werden (nach dem Ort der Emission, einschließlich der Industrie im Emissionshandel). Ohne Wertung: Der Wert hängt stark von der Industrie ab (Stahl, Chemie, Zement), deshalb liegt Oberösterreich weit vorn, auch wenn viele Produkte in andere Länder gehen. Pfeil = Veränderung zum Vorjahr." }, tg.werte, tg, (c, y, n) => n * 1000 / pop[y][c]));
+    out.push(mk({ id: "treibhausgaseRueckgang", name: "Rückgang der Treibhausgase seit 2005", gruppe: 2, dez: 1, suffix: " %", typ: "hoch", diffEinheit: "Prozentpunkte", einheit: "Veränderung der Treibhausgas-Emissionen von 2005 bis 2024 in %, als Rückgang", rangText: "Rang 1 = stärkster Rückgang seit 2005",
+      erklaerung: "Um wie viel Prozent die Treibhausgas-Emissionen im Bundesland seit 2005 gesunken sind. Gewertet wird: ein stärkerer Rückgang gilt als besser. Der Rückgang hängt stark davon ab, wo große Anlagen stehen und ob sie geschlossen oder umgestellt wurden. Für diesen Wert liegt nur ein Vergleich vor, deshalb gibt es keinen Pfeil." }, tg.rueckgang2005, tg, id));
+  }
   const en = raw.erneuerbar;
   if (en) {
     const anteil = {}; LAENDER.forEach(l => { if (en.erneuerbarTJ[l.code] != null && en.gesamtTJ[l.code]) anteil[l.code] = [en.erneuerbarTJ[l.code] / en.gesamtTJ[l.code] * 100, null]; });
