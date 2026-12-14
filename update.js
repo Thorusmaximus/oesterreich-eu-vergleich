@@ -474,9 +474,10 @@ const INDICATORS = [
     mock: { base: 60, step: 7 } }
   ,{ id: "gruendungen", name: "Unternehmensgründungen", takt: "jahr", dataset: "bd_size",
     filter: "indic_sbs=ENT_BRTHR_PC&age=TOTAL&sizeclas=TOTAL&nace_r2=B-S_X_O_S94",
+    vorreihe: { dataset: "bd_9bd_sz_cl_r2", filter: "indic_sb=V97020&sizeclas=TOTAL&nace_r2=B-S_X_K642" }, // ältere Jahre (bis 2020) aus der früheren Datenreihe
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 18, typ: "hoch", schwelle: 0.5, schwelleFix: true, ausblenden2025: false,
     einheit: "Neu gegründete Unternehmen im Jahr in % aller aktiven Unternehmen (Gründungsrate; Industrie, Bau und marktbestimmte Dienstleistungen)", rangText: "Rang 1 = höchste Gründungsrate",
-    hinweis: "Gezählt werden echte Neugründungen, auch Einzelunternehmen und Selbständige ohne Beschäftigte. Für „Startups“ im engeren Sinn gibt es keine EU-weit vergleichbare Zahl. Die Daten erscheinen mit etwa zwei Jahren Verzögerung. Viele Gründungen sind nicht automatisch gut: Kleine Firmen scheitern häufiger, und in manchen Ländern gründen Menschen aus Mangel an Angestelltenstellen.",
+    hinweis: "Gezählt werden echte Neugründungen, auch Einzelunternehmen und Selbständige ohne Beschäftigte. Für „Startups“ im engeren Sinn gibt es keine EU-weit vergleichbare Zahl. Die Jahre bis 2020 stammen aus einer früheren Eurostat-Datenreihe mit leicht anderer Abgrenzung (ohne Holdinggesellschaften), im Verlauf kann es deshalb einen kleinen Sprung geben. Die Daten erscheinen mit etwa zwei Jahren Verzögerung. Viele Gründungen sind nicht automatisch gut: Kleine Firmen scheitern häufiger, und in manchen Ländern gründen Menschen aus Mangel an Angestelltenstellen.",
     mock: { base: 9, step: 0.6 } }
   ,{ id: "alNat", name: "Arbeitslosenquote Inländer", takt: "jahr", dataset: "lfsa_urgan",
     filter: "sex=T&age=Y20-64&unit=PC&citizen=NAT", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20, typ: "niedrig", zaehltNicht: true, rangNiedrigZuerst: true, schwelle: 0.3, schwelleFix: true,
@@ -1107,6 +1108,10 @@ function berechne(ind0, js) {
   const ind = { ...ind0 }; // Kopie: die Schwelle wird unten aus dem EU-Durchschnitt berechnet
   DEZ = ind.dez != null ? ind.dez : 1; MIN_LAENDER = ind.minLaender || 24; // manche Datensätze (z. B. Gefängnisse) haben weniger Länder
   const takt = ind.takt, cfg = TAKT[takt], data = parse(js), sc = scoreOf(ind);
+  if (ind._vor) { // ältere Jahre aus einer früheren Datenreihe ergänzen (nur Jahre vor dem ersten Jahr der aktuellen Reihe)
+    const ersteJ = Object.values(data).flatMap(o => Object.keys(o)).sort()[0];
+    Object.entries(ind._vor).forEach(([geo, o]) => Object.entries(o).forEach(([t, v]) => { if (ersteJ && t < ersteJ && v != null) { (data[geo] = data[geo] || {})[t] = v; } }));
+  }
   if (ind.faktor) for (const c in data) for (const t in data[c]) data[c][t] = data[c][t] * ind.faktor; // z. B. EUR/kWh in Cent/kWh
   if (ind.fuellen) { // Erhebung nur alle paar Jahre (z. B. PISA): der Wert der letzten Erhebung gilt bis zur nächsten, damit der Vorjahresvergleich läuft
     const alle = new Set(); for (const c in data) for (const t in data[c]) alle.add(t);
@@ -1728,6 +1733,7 @@ async function summeJs(dataset, filter, items, seit) {
             if (!res.ok) { const txt = (await res.text()).slice(0, 300); throw new Error("Eurostat: HTTP " + res.status + " " + txt); }
             js = await res.json();
           }
+          if (ind.vorreihe && !TEST) { try { const rv = await fetch(`${BASE}${ind.vorreihe.dataset}?format=JSON&lang=EN&${ind.vorreihe.filter}&sinceTimePeriod=${TAKT[ind.takt].seit}`); if (rv.ok) { ind._vor = parse(await rv.json()); console.log(`   Vorreihe ${ind.id}: ${Object.keys(ind._vor).length} Länder`); } } catch (e) { console.error(`   (Vorreihe ${ind.id}: ${e.message})`); } }
           if (ind.wachstum) { pop = parse(js); js = wachstumJs(js); }
           if (ind.seitRegierung) js = seitStartJs(js, ind);
           r = berechne(ind, js); break;
