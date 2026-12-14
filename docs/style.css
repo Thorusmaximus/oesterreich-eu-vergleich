@@ -697,3 +697,4 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 #app>.card:has(>.zbtn)>h2{padding-right:80px}
 #app>.card:has(>.zbtn[aria-expanded=false]){cursor:pointer}
 #app>.card:has(>.zbtn)>h2{cursor:pointer}
+#app>.leiste{margin-bottom:22px}
