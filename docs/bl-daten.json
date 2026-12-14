@@ -7610,12 +7610,12 @@
    "code": "AT33",
    "name": "Tirol",
    "kurz": "Tirol",
-   "n": 16,
-   "durchschnittsrang": 2.88,
+   "n": 15,
+   "durchschnittsrang": 3,
    "besser": 6,
    "schlechter": 1,
-   "unveraendert": 7,
-   "erste": 5,
+   "unveraendert": 6,
+   "erste": 4,
    "letzte": 0,
    "besserListe": [
     {
@@ -7649,19 +7649,58 @@
      "name": "Insolvenzen je 1.000 Unternehmen"
     }
    ],
-   "durchschnittsrangVor": 4,
-   "platzVor": 3,
+   "durchschnittsrangVor": 4.17,
+   "platzVor": 4,
    "platz": 1
+  },
+  {
+   "code": "AT34",
+   "name": "Vorarlberg",
+   "kurz": "Vbg.",
+   "n": 15,
+   "durchschnittsrang": 4.1,
+   "besser": 2,
+   "schlechter": 3,
+   "unveraendert": 7,
+   "erste": 2,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "straftaten",
+     "name": "Straftaten"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
+   "durchschnittsrangVor": 3.5,
+   "platzVor": 1,
+   "platz": 2
   },
   {
    "code": "AT32",
    "name": "Salzburg",
    "kurz": "Sbg.",
-   "n": 15,
-   "durchschnittsrang": 4,
+   "n": 14,
+   "durchschnittsrang": 4.14,
    "besser": 6,
    "schlechter": 3,
-   "unveraendert": 4,
+   "unveraendert": 3,
    "erste": 2,
    "letzte": 0,
    "besserListe": [
@@ -7704,58 +7743,19 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 3.77,
+   "durchschnittsrangVor": 3.83,
    "platzVor": 2,
-   "platz": 2
-  },
-  {
-   "code": "AT34",
-   "name": "Vorarlberg",
-   "kurz": "Vbg.",
-   "n": 16,
-   "durchschnittsrang": 4,
-   "besser": 2,
-   "schlechter": 3,
-   "unveraendert": 8,
-   "erste": 2,
-   "letzte": 0,
-   "besserListe": [
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    },
-    {
-     "id": "saeuglingssterblichkeit",
-     "name": "Säuglingssterblichkeit"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "straftaten",
-     "name": "Straftaten"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
-    }
-   ],
-   "durchschnittsrangVor": 3.31,
-   "platzVor": 1,
-   "platz": 2
+   "platz": 3
   },
   {
    "code": "AT31",
    "name": "Oberösterreich",
    "kurz": "OÖ",
-   "n": 16,
-   "durchschnittsrang": 4.25,
+   "n": 15,
+   "durchschnittsrang": 4.2,
    "besser": 1,
    "schlechter": 7,
-   "unveraendert": 6,
+   "unveraendert": 5,
    "erste": 1,
    "letzte": 0,
    "besserListe": [
@@ -7794,19 +7794,19 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 4.08,
-   "platzVor": 4,
+   "durchschnittsrangVor": 4,
+   "platzVor": 3,
    "platz": 4
   },
   {
    "code": "AT22",
    "name": "Steiermark",
    "kurz": "Stmk.",
-   "n": 16,
-   "durchschnittsrang": 4.81,
+   "n": 15,
+   "durchschnittsrang": 4.87,
    "besser": 4,
    "schlechter": 4,
-   "unveraendert": 6,
+   "unveraendert": 5,
    "erste": 1,
    "letzte": 0,
    "besserListe": [
@@ -7853,11 +7853,11 @@
    "code": "AT12",
    "name": "Niederösterreich",
    "kurz": "NÖ",
-   "n": 16,
-   "durchschnittsrang": 5.19,
+   "n": 15,
+   "durchschnittsrang": 5.07,
    "besser": 3,
    "schlechter": 4,
-   "unveraendert": 7,
+   "unveraendert": 6,
    "erste": 1,
    "letzte": 0,
    "besserListe": [
@@ -7892,19 +7892,62 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 5.77,
-   "platzVor": 7,
+   "durchschnittsrangVor": 5.63,
+   "platzVor": 8,
    "platz": 6
+  },
+  {
+   "code": "AT11",
+   "name": "Burgenland",
+   "kurz": "Bgld.",
+   "n": 14,
+   "durchschnittsrang": 5.43,
+   "besser": 5,
+   "schlechter": 1,
+   "unveraendert": 6,
+   "erste": 3,
+   "letzte": 2,
+   "besserListe": [
+    {
+     "id": "bip",
+     "name": "Wirtschaftsleistung pro Kopf"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "insolvenzen",
+     "name": "Insolvenzen je 1.000 Unternehmen"
+    },
+    {
+     "id": "aufklaerung",
+     "name": "Aufklärungsquote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    }
+   ],
+   "durchschnittsrangVor": 5.58,
+   "platzVor": 7,
+   "platz": 7
   },
   {
    "code": "AT21",
    "name": "Kärnten",
    "kurz": "Ktn.",
-   "n": 15,
-   "durchschnittsrang": 5.53,
+   "n": 14,
+   "durchschnittsrang": 5.57,
    "besser": 5,
    "schlechter": 1,
-   "unveraendert": 7,
+   "unveraendert": 6,
    "erste": 1,
    "letzte": 2,
    "besserListe": [
@@ -7935,64 +7978,21 @@
      "name": "Armut oder soziale Ausgrenzung"
     }
    ],
-   "durchschnittsrangVor": 5.31,
+   "durchschnittsrangVor": 5.38,
    "platzVor": 6,
-   "platz": 7
-  },
-  {
-   "code": "AT11",
-   "name": "Burgenland",
-   "kurz": "Bgld.",
-   "n": 15,
-   "durchschnittsrang": 5.6,
-   "besser": 5,
-   "schlechter": 1,
-   "unveraendert": 7,
-   "erste": 3,
-   "letzte": 3,
-   "besserListe": [
-    {
-     "id": "bip",
-     "name": "Wirtschaftsleistung pro Kopf"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    },
-    {
-     "id": "insolvenzen",
-     "name": "Insolvenzen je 1.000 Unternehmen"
-    },
-    {
-     "id": "aufklaerung",
-     "name": "Aufklärungsquote"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "saeuglingssterblichkeit",
-     "name": "Säuglingssterblichkeit"
-    }
-   ],
-   "durchschnittsrangVor": 5.77,
-   "platzVor": 7,
    "platz": 8
   },
   {
    "code": "AT13",
    "name": "Wien",
    "kurz": "Wien",
-   "n": 16,
-   "durchschnittsrang": 7.5,
+   "n": 15,
+   "durchschnittsrang": 7.47,
    "besser": 2,
    "schlechter": 5,
-   "unveraendert": 7,
+   "unveraendert": 6,
    "erste": 1,
-   "letzte": 11,
+   "letzte": 10,
    "besserListe": [
     {
      "id": "beschaeftigung",
@@ -8025,7 +8025,7 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 7.69,
+   "durchschnittsrangVor": 7.67,
    "platzVor": 9,
    "platz": 9
   }
@@ -8080,11 +8080,11 @@
    "koalitionSeit": "März 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 7,
+   "n": 6,
    "zuKurz": false,
    "besser": 2,
    "schlechter": 2,
-   "unveraendert": 3,
+   "unveraendert": 2,
    "besserListe": [
     {
      "id": "armut",
@@ -8126,15 +8126,15 @@
    "koalitionSeit": "April 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 7,
+   "n": 6,
    "zuKurz": false,
    "besser": 2,
    "schlechter": 3,
-   "unveraendert": 2,
+   "unveraendert": 1,
    "besserListe": [
     {
-     "id": "lebenserwartung65",
-     "name": "Lebenserwartung mit 65"
+     "id": "lebenserwartung",
+     "name": "Lebenserwartung"
     },
     {
      "id": "saeuglingssterblichkeit",
@@ -8176,15 +8176,15 @@
    "koalitionSeit": "Oktober 2021",
    "basis": 2021,
    "bis": 2025,
-   "n": 7,
+   "n": 6,
    "zuKurz": false,
    "besser": 2,
    "schlechter": 3,
-   "unveraendert": 2,
+   "unveraendert": 1,
    "besserListe": [
     {
-     "id": "lebenserwartung65",
-     "name": "Lebenserwartung mit 65"
+     "id": "lebenserwartung",
+     "name": "Lebenserwartung"
     },
     {
      "id": "verkehrstote",
@@ -8212,11 +8212,11 @@
    "koalitionSeit": "Juni 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 7,
+   "n": 6,
    "zuKurz": false,
    "besser": 0,
    "schlechter": 4,
-   "unveraendert": 3,
+   "unveraendert": 2,
    "besserListe": [],
    "schlechterListe": [
     {
@@ -8243,11 +8243,11 @@
    "koalitionSeit": "November 2022",
    "basis": 2022,
    "bis": 2025,
-   "n": 7,
+   "n": 6,
    "zuKurz": false,
    "besser": 2,
    "schlechter": 2,
-   "unveraendert": 3,
+   "unveraendert": 2,
    "besserListe": [
     {
      "id": "armut",
