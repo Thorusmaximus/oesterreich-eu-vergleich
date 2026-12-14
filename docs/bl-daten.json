@@ -8555,5 +8555,710 @@
     }
    ]
   }
+ ],
+ "bilanzLand": [
+  {
+   "code": "AT33",
+   "name": "Tirol",
+   "kurz": "Tirol",
+   "n": 8,
+   "durchschnittsrang": 2.5,
+   "besser": 4,
+   "schlechter": 0,
+   "unveraendert": 2,
+   "erste": 3,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "schulabbruch",
+     "name": "Frühe Schulabgänger"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    }
+   ],
+   "schlechterListe": [],
+   "durchschnittsrangVor": 4.4,
+   "platzVor": 3,
+   "platz": 1
+  },
+  {
+   "code": "AT31",
+   "name": "Oberösterreich",
+   "kurz": "OÖ",
+   "n": 8,
+   "durchschnittsrang": 3.63,
+   "besser": 1,
+   "schlechter": 4,
+   "unveraendert": 1,
+   "erste": 1,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "schulabbruch",
+     "name": "Frühe Schulabgänger"
+    },
+    {
+     "id": "kaufpreise",
+     "name": "Immobilienpreise"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
+   "durchschnittsrangVor": 3.6,
+   "platzVor": 1,
+   "platz": 2
+  },
+  {
+   "code": "AT32",
+   "name": "Salzburg",
+   "kurz": "Sbg.",
+   "n": 7,
+   "durchschnittsrang": 4.29,
+   "besser": 2,
+   "schlechter": 1,
+   "unveraendert": 2,
+   "erste": 1,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
+   "durchschnittsrangVor": 3.6,
+   "platzVor": 1,
+   "platz": 3
+  },
+  {
+   "code": "AT22",
+   "name": "Steiermark",
+   "kurz": "Stmk.",
+   "n": 8,
+   "durchschnittsrang": 4.63,
+   "besser": 2,
+   "schlechter": 2,
+   "unveraendert": 2,
+   "erste": 1,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "schulabbruch",
+     "name": "Frühe Schulabgänger"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
+   "durchschnittsrangVor": 4.8,
+   "platzVor": 5,
+   "platz": 4
+  },
+  {
+   "code": "AT34",
+   "name": "Vorarlberg",
+   "kurz": "Vbg.",
+   "n": 8,
+   "durchschnittsrang": 4.63,
+   "besser": 1,
+   "schlechter": 2,
+   "unveraendert": 2,
+   "erste": 0,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
+   "durchschnittsrangVor": 4.6,
+   "platzVor": 4,
+   "platz": 4
+  },
+  {
+   "code": "AT12",
+   "name": "Niederösterreich",
+   "kurz": "NÖ",
+   "n": 8,
+   "durchschnittsrang": 4.75,
+   "besser": 2,
+   "schlechter": 3,
+   "unveraendert": 1,
+   "erste": 0,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "schulabbruch",
+     "name": "Frühe Schulabgänger"
+    },
+    {
+     "id": "kaufpreise",
+     "name": "Immobilienpreise"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
+   "durchschnittsrangVor": 5.2,
+   "platzVor": 6,
+   "platz": 6
+  },
+  {
+   "code": "AT11",
+   "name": "Burgenland",
+   "kurz": "Bgld.",
+   "n": 7,
+   "durchschnittsrang": 5.29,
+   "besser": 2,
+   "schlechter": 0,
+   "unveraendert": 3,
+   "erste": 2,
+   "letzte": 1,
+   "besserListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    }
+   ],
+   "schlechterListe": [],
+   "durchschnittsrangVor": 5.2,
+   "platzVor": 6,
+   "platz": 7
+  },
+  {
+   "code": "AT21",
+   "name": "Kärnten",
+   "kurz": "Ktn.",
+   "n": 7,
+   "durchschnittsrang": 6.71,
+   "besser": 1,
+   "schlechter": 1,
+   "unveraendert": 3,
+   "erste": 0,
+   "letzte": 2,
+   "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigungsquote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    }
+   ],
+   "durchschnittsrangVor": 6,
+   "platzVor": 8,
+   "platz": 8
+  },
+  {
+   "code": "AT13",
+   "name": "Wien",
+   "kurz": "Wien",
+   "n": 8,
+   "durchschnittsrang": 7.13,
+   "besser": 2,
+   "schlechter": 3,
+   "unveraendert": 1,
+   "erste": 1,
+   "letzte": 5,
+   "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "schulabbruch",
+     "name": "Frühe Schulabgänger"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
+   "durchschnittsrangVor": 7.4,
+   "platzVor": 9,
+   "platz": 9
+  }
+ ],
+ "seitAntrittLand": [
+  {
+   "code": "AT11",
+   "name": "Burgenland",
+   "koalitionSeit": "Februar 2025",
+   "basis": 2024,
+   "bis": null,
+   "n": 0,
+   "zuKurz": true,
+   "besser": 0,
+   "schlechter": 0,
+   "unveraendert": 0,
+   "besserListe": [],
+   "schlechterListe": []
+  },
+  {
+   "code": "AT12",
+   "name": "Niederösterreich",
+   "koalitionSeit": "März 2023",
+   "basis": 2022,
+   "bis": 2025,
+   "n": 4,
+   "zuKurz": true,
+   "besser": 2,
+   "schlechter": 1,
+   "unveraendert": 1,
+   "besserListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ]
+  },
+  {
+   "code": "AT13",
+   "name": "Wien",
+   "koalitionSeit": "Juni 2025",
+   "basis": 2024,
+   "bis": null,
+   "n": 0,
+   "zuKurz": true,
+   "besser": 0,
+   "schlechter": 0,
+   "unveraendert": 0,
+   "besserListe": [],
+   "schlechterListe": []
+  },
+  {
+   "code": "AT21",
+   "name": "Kärnten",
+   "koalitionSeit": "April 2023",
+   "basis": 2022,
+   "bis": 2025,
+   "n": 4,
+   "zuKurz": true,
+   "besser": 0,
+   "schlechter": 3,
+   "unveraendert": 1,
+   "besserListe": [],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ]
+  },
+  {
+   "code": "AT22",
+   "name": "Steiermark",
+   "koalitionSeit": "Dezember 2024",
+   "basis": 2024,
+   "bis": null,
+   "n": 0,
+   "zuKurz": true,
+   "besser": 0,
+   "schlechter": 0,
+   "unveraendert": 0,
+   "besserListe": [],
+   "schlechterListe": []
+  },
+  {
+   "code": "AT31",
+   "name": "Oberösterreich",
+   "koalitionSeit": "Oktober 2021",
+   "basis": 2021,
+   "bis": 2025,
+   "n": 4,
+   "zuKurz": true,
+   "besser": 1,
+   "schlechter": 2,
+   "unveraendert": 1,
+   "besserListe": [
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ]
+  },
+  {
+   "code": "AT32",
+   "name": "Salzburg",
+   "koalitionSeit": "Juni 2023",
+   "basis": 2022,
+   "bis": 2025,
+   "n": 4,
+   "zuKurz": true,
+   "besser": 0,
+   "schlechter": 3,
+   "unveraendert": 1,
+   "besserListe": [],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ]
+  },
+  {
+   "code": "AT33",
+   "name": "Tirol",
+   "koalitionSeit": "November 2022",
+   "basis": 2022,
+   "bis": 2025,
+   "n": 4,
+   "zuKurz": true,
+   "besser": 1,
+   "schlechter": 2,
+   "unveraendert": 1,
+   "besserListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ]
+  },
+  {
+   "code": "AT34",
+   "name": "Vorarlberg",
+   "koalitionSeit": "Dezember 2024",
+   "basis": 2024,
+   "bis": null,
+   "n": 0,
+   "zuKurz": true,
+   "besser": 0,
+   "schlechter": 0,
+   "unveraendert": 0,
+   "besserListe": [],
+   "schlechterListe": []
+  }
+ ],
+ "seitBundLand": [
+  {
+   "code": "AT11",
+   "name": "Burgenland",
+   "koalitionSeit": "März 2025",
+   "basis": 2024,
+   "bis": 2025,
+   "n": 3,
+   "zuKurz": true,
+   "besser": 0,
+   "schlechter": 2,
+   "unveraendert": 1,
+   "besserListe": [],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ]
+  },
+  {
+   "code": "AT12",
+   "name": "Niederösterreich",
+   "koalitionSeit": "März 2025",
+   "basis": 2024,
+   "bis": 2025,
+   "n": 3,
+   "zuKurz": true,
+   "besser": 0,
+   "schlechter": 2,
+   "unveraendert": 1,
+   "besserListe": [],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ]
+  },
+  {
+   "code": "AT13",
+   "name": "Wien",
+   "koalitionSeit": "März 2025",
+   "basis": 2024,
+   "bis": 2025,
+   "n": 3,
+   "zuKurz": true,
+   "besser": 0,
+   "schlechter": 2,
+   "unveraendert": 1,
+   "besserListe": [],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ]
+  },
+  {
+   "code": "AT21",
+   "name": "Kärnten",
+   "koalitionSeit": "März 2025",
+   "basis": 2024,
+   "bis": 2025,
+   "n": 3,
+   "zuKurz": true,
+   "besser": 0,
+   "schlechter": 2,
+   "unveraendert": 1,
+   "besserListe": [],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ]
+  },
+  {
+   "code": "AT22",
+   "name": "Steiermark",
+   "koalitionSeit": "März 2025",
+   "basis": 2024,
+   "bis": 2025,
+   "n": 3,
+   "zuKurz": true,
+   "besser": 0,
+   "schlechter": 2,
+   "unveraendert": 1,
+   "besserListe": [],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ]
+  },
+  {
+   "code": "AT31",
+   "name": "Oberösterreich",
+   "koalitionSeit": "März 2025",
+   "basis": 2024,
+   "bis": 2025,
+   "n": 3,
+   "zuKurz": true,
+   "besser": 1,
+   "schlechter": 1,
+   "unveraendert": 1,
+   "besserListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ]
+  },
+  {
+   "code": "AT32",
+   "name": "Salzburg",
+   "koalitionSeit": "März 2025",
+   "basis": 2024,
+   "bis": 2025,
+   "n": 3,
+   "zuKurz": true,
+   "besser": 0,
+   "schlechter": 2,
+   "unveraendert": 1,
+   "besserListe": [],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ]
+  },
+  {
+   "code": "AT33",
+   "name": "Tirol",
+   "koalitionSeit": "März 2025",
+   "basis": 2024,
+   "bis": 2025,
+   "n": 3,
+   "zuKurz": true,
+   "besser": 0,
+   "schlechter": 1,
+   "unveraendert": 2,
+   "besserListe": [],
+   "schlechterListe": [
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ]
+  },
+  {
+   "code": "AT34",
+   "name": "Vorarlberg",
+   "koalitionSeit": "März 2025",
+   "basis": 2024,
+   "bis": 2025,
+   "n": 3,
+   "zuKurz": true,
+   "besser": 0,
+   "schlechter": 2,
+   "unveraendert": 1,
+   "besserListe": [],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ]
+  }
  ]
 }
