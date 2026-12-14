@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Die neun Bundesländer im Vergleich.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=c112cbd1">
+<link rel="stylesheet" href="style.css?v=cb6588cc">
 </head>
 <body>
 <main>
@@ -47,7 +47,9 @@ function zbtn(k, zu, auf){ return '<button type="button" class="zbtn" data-z="'+
 function regierungen(){
   var L = B.laender.slice().sort(function(a,b){ return a.name.localeCompare(b.name,"de"); });
   var h = '<div class="card"><h2>Landesregierungen'+infoIcon("Wer in den Bundesländern regiert, mit Landeshauptperson und Koalition, darunter die Koalition der Regierungsperiode davor. Die Jahreszahl hinter der Partei ist das Jahr der letzten Landtagswahl. Stand: "+datum(B.regierungenStand)+". Ein Tipp auf eine Partei zeigt eine Kurzbeschreibung, ein Tipp auf „Details“ die Seite des Landes. Das ist reine Information und fließt nicht in die Rangfolge ein.")+'</h2><div class="reg">';
-  if(!AUF.reg) return h.replace('<div class="reg">','') + zbtn("reg",0,"Anzeigen") + '</div>';
+  if(!AUF.reg){ var cnt = {}; L.forEach(function(l){ var p = l.regierung.partei; cnt[p] = (cnt[p]||0)+1; });
+    var ks = Object.keys(cnt).sort(function(x,y){ return cnt[y]-cnt[x] || x.localeCompare(y,"de"); });
+    return h.replace('<div class="reg">','') + '<div class="note">Landeshauptleute: '+ks.map(function(k){ return '<b>'+k+'</b> '+cnt[k]; }).join(" · ")+'</div>' + zbtn("reg",0,"Anzeigen") + '</div>'; }
   h += L.map(function(l){ var r = l.regierung;
     return '<div class="regz"><div class="regn"><a href="land.html?code='+l.code+'">'+l.name+'</a></div><div class="regl">'+r.chef+' ('+r.partei+', '+r.wahl+')</div><div class="regk">'+r.koalition.map(pille).join(" ")+'</div>'+(r.hinweis?'<div class="note regv"><small>(Proporzregierung)</small>'+infoIcon(PROPORZ+' Hier: '+r.hinweis)+'</div>':'')+(r.vorher?'<div class="note regv">Davor ('+r.vorher.zeit+'): '+r.vorher.koalition.map(pille).join(" ")+(r.vorher.hinweis?(/Proporz/.test(r.vorher.hinweis)?' <small>(Proporzregierung)</small>'+infoIcon(PROPORZ+' Hier: '+r.vorher.hinweis):' <small>('+r.vorher.hinweis+')</small>'):'')+'</div>':'')+'<div class="note">Nächste Wahl '+r.naechsteWahl+'</div><a class="more regmore" href="land.html?code='+l.code+'">Details →</a></div>';
   }).join("");
@@ -65,7 +67,7 @@ function gesamt(){
       z += '<p class="note sad"><b>Letzte fünf Jahre, '+b.n+' Kennzahlen ('+b.unveraendert+' unverändert).</b><br><b>Verbessert:</b> '+lk(b.besserListe,"gut")+'<br><b>Verschlechtert:</b> '+lk(b.schlechterListe,"schlecht")+'</p>'; }
     return z;
   }).join("");
-  return h + zbtn("ges",0,"Alle "+B.bilanz.length+" Länder anzeigen") + '</div>';
+  return h + zbtn("ges",0,"Alle "+B.bilanz.length) + '</div>';
 }
 var SA_OFFEN = "";
 function antritt(){ return antrittTab(B.seitAntritt, "seitantritt", "Seit Regierungsantritt", false) + antrittTab(B.seitBund, "seitbund", "Seit Antritt der Bundesregierung", true); }
@@ -80,7 +82,7 @@ function antrittTab(Q, tid, titel, bund){
     if(offen){ var lk = function(l,t){ return l.length ? l.map(function(i){ return kmLink(i,t); }).join(", ") : "keine"; };
       z += '<p class="note sad"><b>Bezugsjahr '+a.basis+', Vergleich bis '+a.bis+', '+a.n+' Kennzahlen ('+a.unveraendert+' unverändert).</b><br><b>Verbessert:</b> '+lk(a.besserListe,"gut")+'<br><b>Verschlechtert:</b> '+lk(a.schlechterListe,"schlecht")+'</p>'; }
     return z; }).join("");
-  return h + zbtn(tid,0,"Alle "+L.length+" Länder anzeigen") + '</div>';
+  return h + zbtn(tid,0,"Alle "+L.length) + '</div>';
 }
 function kartenListe(l){
   var out = [], gesehen = {};
