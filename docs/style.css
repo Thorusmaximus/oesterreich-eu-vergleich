@@ -690,3 +690,5 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 #gesamtbild a.kmgo{color:inherit;text-decoration:underline dotted;text-underline-offset:2px}
 .gz.sg{cursor:pointer}
 .infopop{z-index:80}
+.gz .pokal{vertical-align:-3px;margin-right:2px}
+.gz svg.pokal{width:18px!important;height:18px!important;max-width:18px;display:inline-block;vertical-align:-3px;margin-right:2px}
