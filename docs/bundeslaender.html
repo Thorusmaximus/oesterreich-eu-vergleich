@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Die neun Bundesländer im Vergleich.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=d6cb067d">
+<link rel="stylesheet" href="style.css?v=060ca77e">
 </head>
 <body>
 <main>
@@ -160,6 +160,7 @@ function seite(){
   h += fussnote();
   app.innerHTML = h;
   app.onclick = function(e){ var an = e.target.closest && e.target.closest('[data-ans]'); if(an){ var u = new URL(location.href); if(an.getAttribute('data-ans')) u.searchParams.set('zst','land'); else u.searchParams.delete('zst'); location.href = u.toString(); return; } var zb = e.target.closest && e.target.closest('[data-z]');
+  var bt = e.target.closest && e.target.closest('.btile'); if(bt && !window.getSelection().toString() && !e.target.closest('a,button,select,input,label,.infopop,[data-i],.i,.umsch,.tabs')){ var mo = bt.querySelector('.zfoot .more'); if(mo){ if(mo.tagName==='A') location.href = mo.href; else detail(mo.getAttribute('data-id')); return; } }
   if(!zb && e.target.closest && !e.target.closest('a,button,.infopop,[data-sa],.i,[data-i]')){ var cd = e.target.closest('#app>.card'); var zc = cd && cd.querySelector(':scope>.zbtn'); if(zc && (zc.getAttribute('aria-expanded')!=='true' || e.target.closest('h2'))) zb = zc; }
   if(zb){ var zk = zb.getAttribute('data-z'); AUF[zk] = !AUF[zk]; var y1 = window.scrollY; seite(); window.scrollTo(0,y1); return; } var sa = e.target.closest && e.target.closest('[data-sa]'); if(sa && !(e.target.closest('a'))){ SA_OFFEN = SA_OFFEN===sa.getAttribute('data-sa') ? '' : sa.getAttribute('data-sa'); var y0 = window.scrollY; seite(); window.scrollTo(0,y0); return; } var go0 = e.target.closest && e.target.closest('#seitantritt [data-go], #seitbund [data-go]'); if(go0){ e.preventDefault(); kmSpringe(go0.getAttribute('data-go'), go0.getAttribute('data-ton')); return; } if(e.target.closest && e.target.closest('#kmkarte')) return; var mb = e.target.closest && e.target.closest(".bmore"); if(mb){ detail(mb.getAttribute("data-id")); return; } var b = e.target.closest && e.target.closest(".umsch button"); if(!b) return; AUSWAHL[b.getAttribute("data-p")] = b.getAttribute("data-v"); var y = window.scrollY; seite(); window.scrollTo(0,y); };
   app.querySelectorAll('.vbtn').forEach(function(b){ b.onclick=function(){ var t=b.closest('section').querySelector('.vtiles'), auf=b.getAttribute('aria-expanded')!=='true'; t.hidden=!auf; b.setAttribute('aria-expanded',auf?'true':'false'); b.textContent=auf?'(ausgeblendete Kacheln verbergen)':b.getAttribute('data-t'); }; });
