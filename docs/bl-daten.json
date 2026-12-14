@@ -9841,6 +9841,163 @@
    "geaendert": "2026-12-14"
   },
   {
+   "id": "raub",
+   "name": "Raub",
+   "gruppe": "Sicherheit",
+   "typ": "niedrig",
+   "dez": 1,
+   "suffix": "",
+   "diffEinheit": "Anzeigen je 100.000 Einwohner",
+   "einheit": "Angezeigte Raubdelikte (§§ 142 und 143 StGB) je 100.000 Einwohner und Jahr, darunter die Zahl der Anzeigen",
+   "rangText": "Rang 1 = wenigste Raubdelikte je Einwohner",
+   "erklaerung": "Wie viele Raubdelikte (Raub und schwerer Raub) je 100.000 Einwohner angezeigt wurden, laut Kriminalstatistik des Bundeskriminalamts. Darunter steht die Zahl der Anzeigen. Gewertet wird: weniger gilt als besser. Es zählen nur angezeigte Taten, und in Großstädten fällt die Zahl höher aus. Bei kleinen Zahlen schwankt der Wert von Jahr zu Jahr stark. Pfeil = Veränderung zum Vorjahr.",
+   "relativ": false,
+   "ohneTrend": false,
+   "trendInfo": null,
+   "periode": "2025",
+   "vorPeriode": "2024",
+   "schwelle": 0.56,
+   "schwelleArt": "relativ",
+   "dataset": "Handdaten",
+   "oesterreich": null,
+   "anzahl": 9,
+   "laender": [
+    {
+     "code": "AT11",
+     "name": "Burgenland",
+     "kurz": "Bgld.",
+     "wert": 6.62712482189602,
+     "wertVor": 5.630052558196528,
+     "diff": 0.997,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "rang": 1,
+     "rangVor": 1,
+     "prozent": 17.7,
+     "zus": "20 Anzeigen"
+    },
+    {
+     "code": "AT12",
+     "name": "Niederösterreich",
+     "kurz": "NÖ",
+     "wert": 10.130163923418275,
+     "wertVor": 15.025616064762145,
+     "diff": -4.895,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "rang": 2,
+     "rangVor": 5,
+     "prozent": -32.6,
+     "zus": "175 Anzeigen"
+    },
+    {
+     "code": "AT21",
+     "name": "Kärnten",
+     "kurz": "Ktn.",
+     "wert": 11.226199142248221,
+     "wertVor": 12.286219775899351,
+     "diff": -1.06,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "rang": 3,
+     "rangVor": 3,
+     "prozent": -8.6,
+     "zus": "64 Anzeigen"
+    },
+    {
+     "code": "AT22",
+     "name": "Steiermark",
+     "kurz": "Stmk.",
+     "wert": 11.244648962504206,
+     "wertVor": 12.049132108101979,
+     "diff": -0.804,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "rang": 4,
+     "rangVor": 2,
+     "prozent": -6.7,
+     "zus": "143 Anzeigen"
+    },
+    {
+     "code": "AT31",
+     "name": "Oberösterreich",
+     "kurz": "OÖ",
+     "wert": 13.936655944993191,
+     "wertVor": 14.245116636793306,
+     "diff": -0.308,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "rang": 5,
+     "rangVor": 4,
+     "prozent": -2.2,
+     "zus": "214 Anzeigen"
+    },
+    {
+     "code": "AT34",
+     "name": "Vorarlberg",
+     "kurz": "Vbg.",
+     "wert": 15.542128883103764,
+     "wertVor": 24.147931693062716,
+     "diff": -8.606,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "rang": 6,
+     "rangVor": 8,
+     "prozent": -35.6,
+     "zus": "64 Anzeigen"
+    },
+    {
+     "code": "AT33",
+     "name": "Tirol",
+     "kurz": "Tirol",
+     "wert": 16.202453514389322,
+     "wertVor": 15.5933863422555,
+     "diff": 0.609,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "rang": 7,
+     "rangVor": 6,
+     "prozent": 3.9,
+     "zus": "126 Anzeigen"
+    },
+    {
+     "code": "AT32",
+     "name": "Salzburg",
+     "kurz": "Sbg.",
+     "wert": 16.409296739437824,
+     "wertVor": 20.82316235592209,
+     "diff": -4.414,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "rang": 8,
+     "rangVor": 7,
+     "prozent": -21.2,
+     "zus": "94 Anzeigen"
+    },
+    {
+     "code": "AT13",
+     "name": "Wien",
+     "kurz": "Wien",
+     "wert": 67.49531255161371,
+     "wertVor": 69.4998404594767,
+     "diff": -2.005,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "rang": 9,
+     "rangVor": 9,
+     "prozent": -2.9,
+     "zus": "1 369 Anzeigen"
+    }
+   ],
+   "reihe": null,
+   "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025 (Raub nach §§ 142/143 StGB, Anzeigen je Bundesland)",
+   "quelleUrl": "https://www.bundeskriminalamt.at/501/files/kriminalpolizeiliche_anzeigenstatistik_2025_bf.pdf",
+   "zustaendig": "kaum",
+   "zustaendigText": "Polizei und Strafrecht sind Bundessache, das Land wirkt nur über Prävention und Sozialpolitik mit.",
+   "ausgeblendet": false,
+   "geaendert": "2026-12-14"
+  },
+  {
    "id": "treibhausgase",
    "name": "Treibhausgase je Einwohner",
    "gruppe": "Bevölkerung und Gesellschaft",
@@ -10873,10 +11030,10 @@
    "name": "Tirol",
    "kurz": "Tirol",
    "n": 20,
-   "durchschnittsrang": 3.58,
+   "durchschnittsrang": 3.6,
    "besser": 7,
-   "schlechter": 1,
-   "unveraendert": 10,
+   "schlechter": 2,
+   "unveraendert": 9,
    "erste": 4,
    "letzte": 0,
    "besserListe": [
@@ -10913,6 +11070,10 @@
     {
      "id": "insolvenzen",
      "name": "Insolvenzen"
+    },
+    {
+     "id": "straftaten",
+     "name": "Kriminalität"
     }
    ],
    "durchschnittsrangVor": 3.82,
@@ -10924,7 +11085,7 @@
    "name": "Salzburg",
    "kurz": "Sbg.",
    "n": 19,
-   "durchschnittsrang": 4.21,
+   "durchschnittsrang": 4.24,
    "besser": 7,
    "schlechter": 3,
    "unveraendert": 7,
@@ -10953,7 +11114,7 @@
     },
     {
      "id": "straftaten",
-     "name": "Straftaten"
+     "name": "Kriminalität"
     },
     {
      "id": "aufklaerung",
@@ -10974,16 +11135,130 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 4.18,
+   "durchschnittsrangVor": 4.14,
    "platzVor": 3,
    "platz": 2
+  },
+  {
+   "code": "AT12",
+   "name": "Niederösterreich",
+   "kurz": "NÖ",
+   "n": 20,
+   "durchschnittsrang": 4.7,
+   "besser": 6,
+   "schlechter": 5,
+   "unveraendert": 7,
+   "erste": 1,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigung"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "straftaten",
+     "name": "Kriminalität"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "bip",
+     "name": "Einkommen"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
+     "id": "schulabbruch",
+     "name": "Frühe Schulabgänger"
+    },
+    {
+     "id": "kaufpreise",
+     "name": "Immobilienpreise"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
+   "durchschnittsrangVor": 5.61,
+   "platzVor": 8,
+   "platz": 3
+  },
+  {
+   "code": "AT21",
+   "name": "Kärnten",
+   "kurz": "Ktn.",
+   "n": 19,
+   "durchschnittsrang": 4.71,
+   "besser": 7,
+   "schlechter": 1,
+   "unveraendert": 9,
+   "erste": 1,
+   "letzte": 2,
+   "besserListe": [
+    {
+     "id": "bip",
+     "name": "Einkommen"
+    },
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigung"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "insolvenzen",
+     "name": "Insolvenzen"
+    },
+    {
+     "id": "straftaten",
+     "name": "Kriminalität"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    }
+   ],
+   "durchschnittsrangVor": 5.21,
+   "platzVor": 6,
+   "platz": 3
   },
   {
    "code": "AT31",
    "name": "Oberösterreich",
    "kurz": "OÖ",
    "n": 20,
-   "durchschnittsrang": 4.7,
+   "durchschnittsrang": 4.78,
    "besser": 3,
    "schlechter": 8,
    "unveraendert": 7,
@@ -11037,125 +11312,19 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 3.5,
+   "durchschnittsrangVor": 3.57,
    "platzVor": 1,
-   "platz": 3
-  },
-  {
-   "code": "AT12",
-   "name": "Niederösterreich",
-   "kurz": "NÖ",
-   "n": 20,
-   "durchschnittsrang": 4.72,
-   "besser": 5,
-   "schlechter": 5,
-   "unveraendert": 8,
-   "erste": 1,
-   "letzte": 0,
-   "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigung"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    },
-    {
-     "id": "saeuglingssterblichkeit",
-     "name": "Säuglingssterblichkeit"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "bip",
-     "name": "Einkommen"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "schulabbruch",
-     "name": "Frühe Schulabgänger"
-    },
-    {
-     "id": "kaufpreise",
-     "name": "Immobilienpreise"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
-    }
-   ],
-   "durchschnittsrangVor": 5.54,
-   "platzVor": 7,
-   "platz": 3
-  },
-  {
-   "code": "AT21",
-   "name": "Kärnten",
-   "kurz": "Ktn.",
-   "n": 19,
-   "durchschnittsrang": 4.74,
-   "besser": 6,
-   "schlechter": 1,
-   "unveraendert": 10,
-   "erste": 1,
-   "letzte": 2,
-   "besserListe": [
-    {
-     "id": "bip",
-     "name": "Einkommen"
-    },
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigung"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "saeuglingssterblichkeit",
-     "name": "Säuglingssterblichkeit"
-    },
-    {
-     "id": "insolvenzen",
-     "name": "Insolvenzen"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    }
-   ],
-   "durchschnittsrangVor": 5.29,
-   "platzVor": 6,
-   "platz": 3
+   "platz": 5
   },
   {
    "code": "AT34",
    "name": "Vorarlberg",
    "kurz": "Vbg.",
    "n": 20,
-   "durchschnittsrang": 4.93,
+   "durchschnittsrang": 4.88,
    "besser": 5,
-   "schlechter": 4,
-   "unveraendert": 8,
+   "schlechter": 3,
+   "unveraendert": 9,
    "erste": 2,
    "letzte": 0,
    "besserListe": [
@@ -11190,16 +11359,12 @@
      "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
-     "id": "straftaten",
-     "name": "Straftaten"
-    },
-    {
      "id": "arbeitslosigkeitAms",
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 4.21,
-   "platzVor": 3,
+   "durchschnittsrangVor": 4.25,
+   "platzVor": 4,
    "platz": 6
   },
   {
@@ -11207,10 +11372,10 @@
    "name": "Steiermark",
    "kurz": "Stmk.",
    "n": 20,
-   "durchschnittsrang": 5.05,
+   "durchschnittsrang": 5.03,
    "besser": 6,
-   "schlechter": 5,
-   "unveraendert": 7,
+   "schlechter": 4,
+   "unveraendert": 8,
    "erste": 1,
    "letzte": 1,
    "besserListe": [
@@ -11253,15 +11418,11 @@
      "name": "Säuglingssterblichkeit"
     },
     {
-     "id": "straftaten",
-     "name": "Straftaten"
-    },
-    {
      "id": "arbeitslosigkeitAms",
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 4.86,
+   "durchschnittsrangVor": 4.79,
    "platzVor": 5,
    "platz": 7
   },
@@ -11272,8 +11433,8 @@
    "n": 19,
    "durchschnittsrang": 5.16,
    "besser": 7,
-   "schlechter": 1,
-   "unveraendert": 8,
+   "schlechter": 2,
+   "unveraendert": 7,
    "erste": 4,
    "letzte": 2,
    "besserListe": [
@@ -11310,6 +11471,10 @@
     {
      "id": "saeuglingssterblichkeit",
      "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "straftaten",
+     "name": "Kriminalität"
     }
    ],
    "durchschnittsrangVor": 5.54,
@@ -11322,9 +11487,9 @@
    "kurz": "Wien",
    "n": 20,
    "durchschnittsrang": 6.83,
-   "besser": 4,
+   "besser": 5,
    "schlechter": 6,
-   "unveraendert": 8,
+   "unveraendert": 7,
    "erste": 3,
    "letzte": 11,
    "besserListe": [
@@ -11343,6 +11508,10 @@
     {
      "id": "schulabbruch",
      "name": "Frühe Schulabgänger"
+    },
+    {
+     "id": "straftaten",
+     "name": "Kriminalität"
     }
    ],
    "schlechterListe": [
