@@ -39,6 +39,8 @@ const ZUST_LAND = {
   forschung: ["teils", "Das Land fördert Forschung mit, der größere Teil kommt von Bund und Unternehmen."],
   frauenbeschaeftigung: ["teils", "Das Land organisiert Kinderbetreuung und Pflege mit, Steuern, Karenz und Pensionsrecht liegen beim Bund."],
   lebenslangesLernen: ["teils", "Das Land fördert Erwachsenenbildung und Qualifizierung mit, die Rahmenbedingungen setzt überwiegend der Bund."],
+  schulMathe: ["teils", "Pflichtschulen und Kinderbetreuung sind Landessache, Lehrpläne und Gesetze kommen vom Bund, die soziale Zusammensetzung der Schüler wirkt stark mit."],
+  schulLesen: ["teils", "Pflichtschulen und Kinderbetreuung sind Landessache, Lehrpläne und Gesetze kommen vom Bund, die soziale Zusammensetzung der Schüler wirkt stark mit."],
   bip: ["kaum", "Bestimmt überwiegend von Branchenstruktur, Lage und Weltwirtschaft."],
   einkommen: ["kaum", "Bestimmt überwiegend von Branchenstruktur, Löhnen und Bundesabgaben."],
   tertiaer: ["kaum", "Universitäten sind Bundessache, die Abschlüsse hängen auch davon ab, wo Menschen studieren und danach leben."],
@@ -293,6 +295,12 @@ async function handIndikatoren(ctx) {
   out.push(mk({ id: "spitalsaufenthalte", name: "Spitalsaufenthalte", gruppe: 4, dez: 0, suffix: "", typ: "neutral", diffEinheit: "pro 1.000 Einwohner", einheit: "Stationäre Spitalsaufenthalte pro 1.000 Einwohner und Jahr, darunter die Gesamtzahl", rangText: "Rang 1 = meiste Aufenthalte pro Einwohner",
     erklaerung: "Wie viele stationäre Aufenthalte in Spitälern es pro 1.000 Einwohner gab (Aufnahmen, Entlassungen und Verstorbene gemittelt, alle Krankenanstalten). Darunter steht die Gesamtzahl. Ohne Wertung: Mehr Aufenthalte können für einen schlechteren Gesundheitszustand stehen, aber auch für ein dichteres Angebot oder mehr Patienten aus anderen Bundesländern, denn gezählt wird nach dem Standort des Spitals, nicht nach dem Wohnort. Pfeil = Veränderung zum Vorjahr." }, sp.werte, sp, (c, y, n) => n / pop[y][c] * 1e3,
     (code, y) => num(sp.werte[code][y === sp.jahr ? 0 : 1]) + " Aufenthalte"));
+  const sl = raw.schulleistung;
+  if (sl) {
+    const ez = "Der Mittelwert der Schülerinnen und Schüler der 4. Schulstufe im Bundesland, Österreich = 500 Punkte. Es sind drei Erhebungsjahre (2023 bis 2025) zusammengefasst, deshalb gibt es keinen Pfeil. Unterschiede von weniger als etwa 13 Punkten gelten laut IQS nicht als praktisch bedeutsam, die Mitte der Länder liegt also gleichauf. Gewertet wird: höher ist besser. Wie weit das Land selbst dafür sorgt, ist nur teilweise klar: Pflichtschulen sind Landessache, Lehrpläne und Gesetze kommen vom Bund, und die soziale Zusammensetzung der Schüler spielt stark mit.";
+    out.push(mk({ id: "schulMathe", name: "Mathematik, 4. Schulstufe", gruppe: 3, dez: 0, suffix: " Punkte", typ: "hoch", diffEinheit: "Punkte", einheit: "Mittelwert der Kompetenzmessung iKMPLUS in Mathematik, 4. Schulstufe, Österreich = 500", rangText: "Rang 1 = höchster Mittelwert", erklaerung: ez }, sl.mathe, sl, id));
+    out.push(mk({ id: "schulLesen", name: "Lesen, 4. Schulstufe", gruppe: 3, dez: 0, suffix: " Punkte", typ: "hoch", diffEinheit: "Punkte", einheit: "Mittelwert der Kompetenzmessung iKMPLUS in Deutsch (Lesen), 4. Schulstufe, Österreich = 500", rangText: "Rang 1 = höchster Mittelwert", erklaerung: ez }, sl.lesen, sl, id));
+  }
   return out;
 }
 

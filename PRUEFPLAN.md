@@ -27,6 +27,7 @@ Zwei verschiedene Quellen verlangen (Landesseite oder ORF/APA plus eine Zeitung)
 
 ## D. Handdaten-Dateien (Wert und Quelle stichprobenartig gegenprüfen)
 handdaten.json, handdaten-bl.json, at-nachtrag.json, terror.json, insolvenzen.json, verurteilungen.json, zusatz-geburten.json, schulden-laender.json, ratings.json, parteifoerderung.json.
+handdaten-bl.json enthält auch `schulleistung` (IQS iKMPLUS Primarstufe, alle drei Jahre neuer Zyklus, nächster Bericht frühestens 2029): prüfen, ob es einen neueren Länderbericht gibt, und 2 Werte gegen den Bericht prüfen.
 Je Datei: Gibt es eine neuere Ausgabe der Quelle? Wenn ja, melden (nicht automatisch einspielen). Je Datei 2 Werte stichprobenartig gegen die Quelle prüfen. Datum `stand` nennen.
 
 ## E. Einordnungen

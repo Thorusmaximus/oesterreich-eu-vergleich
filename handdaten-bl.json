@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-25",
+ "stand": "2026-12-14",
  "kaufpreise": {
   "quelle": "Statistik Austria, Immobilien-Durchschnittspreise 2025 (Medianpreise je m² Wohnfläche, Kaufverträge aus dem Grundbuch)",
   "url": "https://www.statistik.at/fileadmin/announcement/2026/05/20260528Immobiliendurchschnittspreise2025.pdf",
@@ -572,6 +572,88 @@
     "2024": 150244,
     "2025": 153086
    }
+  }
+ },
+ "schulleistung": {
+  "quelle": "IQS, iKMPLUS Primarstufe 1. Zyklus (2023–2025), Ergebnisbericht 2026, Abb. 88 und 89 (Mittelwert Österreich = 500)",
+  "url": "https://www.iqs.gv.at/ikmplus-prim-beb-2026",
+  "jahr": "2025",
+  "vorjahr": null,
+  "mathe": {
+   "AT11": [
+    528,
+    null
+   ],
+   "AT21": [
+    508,
+    null
+   ],
+   "AT12": [
+    507,
+    null
+   ],
+   "AT31": [
+    502,
+    null
+   ],
+   "AT32": [
+    512,
+    null
+   ],
+   "AT22": [
+    505,
+    null
+   ],
+   "AT33": [
+    499,
+    null
+   ],
+   "AT34": [
+    485,
+    null
+   ],
+   "AT13": [
+    482,
+    null
+   ]
+  },
+  "lesen": {
+   "AT11": [
+    532,
+    null
+   ],
+   "AT21": [
+    517,
+    null
+   ],
+   "AT12": [
+    506,
+    null
+   ],
+   "AT31": [
+    504,
+    null
+   ],
+   "AT32": [
+    515,
+    null
+   ],
+   "AT22": [
+    505,
+    null
+   ],
+   "AT33": [
+    504,
+    null
+   ],
+   "AT34": [
+    490,
+    null
+   ],
+   "AT13": [
+    475,
+    null
+   ]
   }
  }
 }

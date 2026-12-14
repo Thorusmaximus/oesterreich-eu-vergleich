@@ -9,6 +9,7 @@ var PAARE_BL = [
   { titel: "Schulden", ids: ["schulden","schuldenGebarung"], labels: ["Weit gefasst","Landeshaushalt"] },
   { titel: "Insolvenzen", ids: ["insolvenzen","insolvenzenEinwohner"], labels: ["Je Unternehmen","Je Einwohner"] },
   { titel: "Immobilienpreise", ids: ["kaufpreise","kaufpreisWohnungen","kaufpreisHaeuser"], labels: ["Durchschnitt","Wohnungen","Häuser"] },
+  { titel: "Schulleistung (4. Schulstufe)", ids: ["schulMathe","schulLesen"], labels: ["Mathematik","Lesen"] },
   { titel: "Lebenserwartung", ids: ["lebenserwartung","lebenserwartung65"], labels: ["Bei Geburt","Mit 65"] },
   { titel: "Gesundheit", ids: ["saeuglingssterblichkeit","krankenhausbetten","spitalsaufenthalte"], labels: ["Säuglinge","Betten","Aufenthalte"] },
   { titel: "Sicherheit", ids: ["straftaten","aufklaerung","verkehrstote"], labels: ["Straftaten","Aufklärung","Verkehr"] },
