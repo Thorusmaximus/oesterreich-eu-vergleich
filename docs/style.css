@@ -689,3 +689,4 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .avgl small .gs{display:inline-block;margin-top:3px;font-weight:700;color:var(--ink)}
 #gesamtbild a.kmgo{color:inherit;text-decoration:underline dotted;text-underline-offset:2px}
 .gz.sg{cursor:pointer}
+.infopop{z-index:80}
