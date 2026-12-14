@@ -9,7 +9,7 @@ for d in j['id']:
     c=j['dimension'][d]['category']; print("DIAG",d,{k:(c.get('label') or {}).get(k) for k in list(c['index'])[:12]})
 P
 done
-for f in "lc_lci_r2_a?format=JSON&lang=EN&lcstruct=D11&nace_r2=B-S_X_O&unit=PCH_PRE&lastTimePeriod=3" "lc_lci_r2_a?format=JSON&lang=EN&lcstruct=D1_D4_MD5&nace_r2=B-S_X_O&unit=PCH_PRE&lastTimePeriod=3"; do
+for f in "lc_lci_r2_a?format=JSON&lang=EN&lcstruct=D11&nace_r2=B-S&unit=PCH_PRE&lastTimePeriod=3" "lc_lci_r2_a?format=JSON&lang=EN&lcstruct=D1_D4_MD5&nace_r2=B-S&unit=PCH_PRE&lastTimePeriod=3"; do
  curl -s -m 60 "$B/$f" > /tmp/b.json
  python3 - <<'P'
 import json
