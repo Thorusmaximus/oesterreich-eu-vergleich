@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Die neun Bundesländer im Vergleich.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=d5c03e52">
+<link rel="stylesheet" href="style.css?v=456fc8a8">
 </head>
 <body>
 <main>
@@ -52,9 +52,13 @@ function regierungen(){
 }
 function gesamt(){
   var n = B.bilanz.length ? B.bilanz[0].n : 0;
-  var h = '<div class="card"><h2>Gesamtbild'+infoIcon("Ø = Durchschnitt der Plätze eines Landes über alle Kennzahlen mit Wertung (derzeit "+n+"). Ein niedriger Durchschnitt heißt: häufig weit vorne. Jede Kennzahl zählt gleich viel. Platz 1 hat den besten Durchschnitt aller Plätze. Verglichen wird, wo ein Land steht, nicht, wie es zu der Lage kam. Kennzahlen ohne Wertung (zum Beispiel Bevölkerung oder Ärzte) gehen nicht ein. Die Platzveränderung (▲ besser, ▼ schlechter) vergleicht mit dem Gesamtbild vor fünf Jahren, berechnet aus den damaligen Plätzen derselben Kennzahlen. Die Zahlen rechts zählen, bei wie vielen Kennzahlen sich das Land in den letzten fünf Jahren verbessert (↑) oder verschlechtert (↓) hat.")+'</h2>';
+  var h = '<div class="card" id="gesamtbild"><h2>Gesamtbild'+infoIcon("Ø = Durchschnitt der Plätze eines Landes über alle Kennzahlen mit Wertung (derzeit "+n+"). Ein niedriger Durchschnitt heißt: häufig weit vorne. Jede Kennzahl zählt gleich viel. Platz 1 hat den besten Durchschnitt aller Plätze. Verglichen wird, wo ein Land steht, nicht, wie es zu der Lage kam. Kennzahlen ohne Wertung (zum Beispiel Bevölkerung oder Ärzte) gehen nicht ein. Die Platzveränderung (▲ besser, ▼ schlechter) vergleicht mit dem Gesamtbild vor fünf Jahren, berechnet aus den damaligen Plätzen derselben Kennzahlen. Die Zahlen rechts zählen, bei wie vielen Kennzahlen sich das Land in den letzten fünf Jahren verbessert (↑) oder verschlechtert (↓) hat. Ein Tipp auf ein Land zeigt, bei welchen Kennzahlen.")+'</h2>';
   h += B.bilanz.map(function(b){ var l = B.laender.filter(function(x){return x.code===b.code})[0];
-    return '<div class="gz'+(hl===b.code?" at":"")+'"><span><b>'+b.platz+'.</b> '+b.name+'</span><span class="note">Ø '+b.durchschnittsrang.toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1})+'</span><span class="note">'+(b.platzVor!=null?(b.platzVor===b.platz?'±0':(b.platzVor>b.platz?'▲ ':'▼ ')+Math.abs(b.platzVor-b.platz)):'')+'</span><span class="good">'+b.besser+' ↑</span><span class="bad">'+b.schlechter+' ↓</span></div>';
+    var key = "gesamt|"+b.code, klick = !!b.besserListe, offen = klick && SA_OFFEN===key;
+    var z = '<div class="gz'+(klick?" sg":"")+(hl===b.code?" at":"")+'"'+(klick?' data-sa="'+key+'" tabindex="0" role="button" aria-expanded="'+offen+'"':'')+'><span><b>'+b.platz+'.</b> '+b.name+'</span><span class="note">Ø '+b.durchschnittsrang.toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1})+'</span><span class="note">'+(b.platzVor!=null?(b.platzVor===b.platz?'±0':(b.platzVor>b.platz?'▲ ':'▼ ')+Math.abs(b.platzVor-b.platz)):'')+'</span><span class="good">'+b.besser+' ↑</span><span class="bad">'+b.schlechter+' ↓</span></div>';
+    if(offen){ var lk = function(l,t){ return l.length ? l.map(function(i){ return kmLink(i,t); }).join(", ") : "keine"; };
+      z += '<p class="note sad"><b>Letzte fünf Jahre, '+b.n+' Kennzahlen ('+b.unveraendert+' unverändert).</b><br><b>Verbessert:</b> '+lk(b.besserListe,"gut")+'<br><b>Verschlechtert:</b> '+lk(b.schlechterListe,"schlecht")+'</p>'; }
+    return z;
   }).join("");
   return h + '</div>';
 }

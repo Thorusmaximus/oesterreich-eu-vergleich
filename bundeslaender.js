@@ -326,7 +326,8 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
     const n = mit.length, summe = mit.reduce((s, a) => s + a.x.rang, 0);
     const z = u => mit.filter(a => a.x.urteil === u).length;
     return { code: l.code, name: l.name, kurz: l.kurz, n, durchschnittsrang: n ? runden(summe / n, 2) : null, besser: z("besser"), schlechter: z("schlechter"), unveraendert: z("unverändert"),
-      erste: mit.filter(a => a.x.rang === 1).length, letzte: mit.filter(a => a.x.rang === a.i.anzahl).length };
+      erste: mit.filter(a => a.x.rang === 1).length, letzte: mit.filter(a => a.x.rang === a.i.anzahl).length,
+      besserListe: mit.filter(a => a.x.urteil === "besser").map(a => ({ id: a.i.id, name: a.i.name })), schlechterListe: mit.filter(a => a.x.urteil === "schlechter").map(a => ({ id: a.i.id, name: a.i.name })) };
   }).sort((a, b) => (a.durchschnittsrang ?? 99) - (b.durchschnittsrang ?? 99));
   const staedteBilanz = STAEDTE.map(c => {
     const mit = ergebnis.filter(i => i.typ !== "neutral" && !i.ausgeblendet && i.staedte).map(i => i.staedte.find(z => z.code === c.code)).filter(Boolean);
