@@ -1,1 +1,0 @@
-curl -sS -L -m 60 -A "Our World In Data data fetch/1.0" "https://ourworldindata.org/grapher/strong-civil-society-index.csv?v=1&csvType=full&useColumnShortNames=false" -o /tmp/o.csv; echo "DIAG bytes $(wc -c < /tmp/o.csv)"; head -3 /tmp/o.csv | sed 's/^/DIAG /'; grep -m3 "^Austria" /tmp/o.csv | sed 's/^/DIAG /'; grep "^Austria" /tmp/o.csv | tail -2 | sed 's/^/DIAG /'

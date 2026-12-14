@@ -1572,8 +1572,8 @@ async function berechneOWID(ind) {
     catch (e) { letzter = String(e.message).split("\n")[0]; await new Promise(r => setTimeout(r, 4000 * (v + 1))); }
   }
   if (!text) throw new Error("Our World in Data nicht erreichbar: " + letzter);
-  const zeilen = text.trim().split("\n"); // Spalten: Entity, Code, Year, Wert (die Kopfzeile enthält Kommas, deshalb zählt der letzte Eintrag je Zeile)
-  const wert = {}; zeilen.slice(1).forEach(z => { const f = z.replace(/\r$/, "").split(","), c = rev[f[1]], v = f[f.length - 1]; if (!c || v === "" || isNaN(+v)) return; wert[c + "|" + f[2]] = +v; });
+  const zeilen = text.trim().split("\n"); // Spalten: Entity, Code, Year, Wert, Weltregion
+  const wert = {}; zeilen.slice(1).forEach(z => { const f = z.replace(/\r$/, "").split(","), c = rev[f[1]], v = f[3]; if (!c || v === "" || isNaN(+v)) return; wert[c + "|" + f[2]] = +v; });
   const ys = [...new Set(Object.keys(wert).map(k => k.split("|")[1]))].filter(y => +y >= 2015).sort(), idx = arr => Object.fromEntries(arr.map((x, i) => [x, i]));
   const js = { id: ["geo", "time"], size: [codes.length, ys.length], dimension: { geo: { category: { index: idx(codes) } }, time: { category: { index: idx(ys) } } },
     value: codes.flatMap(c => ys.map(y => wert[c + "|" + y] ?? null)) };
