@@ -353,8 +353,10 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
       const m = vorInd.map(k => g.ids.includes(k.id) ? k.laender.find(z => z.code === l.code)?.rangVor : null).filter(q => q != null); r.push(m.reduce((a, b) => a + b, 0) / m.length); });
     return [l.code, r.length ? r.reduce((a, b) => a + b, 0) / r.length : null]; }));
   bilanz.forEach(b => { b.durchschnittsrangVor = vorRang[b.code] != null ? runden(vorRang[b.code], 2) : null; });
-  bilanz.forEach(b => { b.platzVor = b.durchschnittsrangVor == null ? null : 1 + bilanz.filter(z => z.durchschnittsrangVor != null && z.durchschnittsrangVor < b.durchschnittsrangVor).length; });
-  bilanz.forEach((b, i) => { b.platz = 1 + bilanz.filter(z => z.durchschnittsrang < b.durchschnittsrang).length; });
+  // Gleicher Durchschnitt, auf eine Dezimalstelle gerundet (wie angezeigt), teilt sich den besseren Platz
+  const r1 = v => Math.round(v * 10) / 10;
+  bilanz.forEach(b => { b.platzVor = b.durchschnittsrangVor == null ? null : 1 + bilanz.filter(z => z.durchschnittsrangVor != null && r1(z.durchschnittsrangVor) < r1(b.durchschnittsrangVor)).length; });
+  bilanz.forEach((b, i) => { b.platz = 1 + bilanz.filter(z => r1(z.durchschnittsrang) < r1(b.durchschnittsrang)).length; });
   // Wann bekam eine Kennzahl zuletzt neue Zahlen? (neuer Datenstand oder geänderte Werte; sonst bleibt das alte Datum)
   const heute = new Date().toISOString().slice(0, 10);
   let vorher = null; try { vorher = JSON.parse(require("fs").readFileSync(__dirname + "/docs/bl-daten.json", "utf8")); } catch (e) {}
