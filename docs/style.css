@@ -699,3 +699,4 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 #app>.card:has(>.zbtn)>h2{cursor:pointer}
 #app>.leiste{margin-bottom:22px}
 #app>.leiste{justify-content:center;align-items:center}
+.gshint{margin:10px 0 0;font-size:.78rem;line-height:1.35;padding-right:70px}
