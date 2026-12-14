@@ -321,13 +321,24 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
   catch (e) { console.error("FEHLER Bundesland Schulden " + v + ": " + e.message); }
   ergebnis.forEach(i => { i.ausgeblendet = +String(i.periode).slice(0, 4) < MIN_JAHR; if (i.ausgeblendet) console.log(`   AUSGEBLENDET Bundesland: ${i.name} (jüngste Daten: ${i.periode})`); });
   // Gesamtbild: durchschnittlicher Rang über alle gewerteten Kennzahlen, und wie viele Kennzahlen sich verbessert/verschlechtert haben
+  // Ähnliche Kennzahlen zählen in der Wertung zusammen als eine (Mittel der Plätze), wie auf der Startseite
+  const ZUSAMMEN = [{ name: "Lebenserwartung", ids: ["lebenserwartung", "lebenserwartung65"] }];
+  const einheitVon = id => ZUSAMMEN.find(g => g.ids.includes(id));
+  const vor = u => u === "besser" ? 1 : u === "schlechter" ? -1 : 0;
   const bilanz = LAENDER.map(l => {
-    const mit = ergebnis.filter(i => i.typ !== "neutral" && !i.ausgeblendet).map(i => ({ i, x: i.laender.find(z => z.code === l.code) })).filter(a => a.x && a.x.rang != null);
-    const n = mit.length, summe = mit.reduce((s, a) => s + a.x.rang, 0);
-    const z = u => mit.filter(a => a.x.urteil === u).length;
+    const roh = ergebnis.filter(i => i.typ !== "neutral" && !i.ausgeblendet).map(i => ({ i, x: i.laender.find(z => z.code === l.code) })).filter(a => a.x && a.x.rang != null);
+    // je Einheit: Mittel der Plätze, gemeinsames Urteil (Mehrheit der Mitglieder, sonst unverändert)
+    const mit = []; const gesehen = new Set();
+    roh.forEach(a => { const g = einheitVon(a.i.id);
+      if (!g) { mit.push({ id: a.i.id, name: a.i.name, rang: a.x.rang, anzahl: a.i.anzahl, urteil: a.x.urteil }); return; }
+      if (gesehen.has(g.name)) return; gesehen.add(g.name);
+      const m = roh.filter(b => g.ids.includes(b.i.id)), sm = m.reduce((t, b) => t + vor(b.x.urteil), 0);
+      mit.push({ id: m[0].i.id, name: g.name, rang: m.reduce((t, b) => t + b.x.rang, 0) / m.length, anzahl: Math.max(...m.map(b => b.i.anzahl)), urteil: sm > 0 ? "besser" : sm < 0 ? "schlechter" : "unverändert" }); });
+    const n = mit.length, summe = mit.reduce((t, a) => t + a.rang, 0);
+    const z = u => mit.filter(a => a.urteil === u).length;
     return { code: l.code, name: l.name, kurz: l.kurz, n, durchschnittsrang: n ? runden(summe / n, 2) : null, besser: z("besser"), schlechter: z("schlechter"), unveraendert: z("unverändert"),
-      erste: mit.filter(a => a.x.rang === 1).length, letzte: mit.filter(a => a.x.rang === a.i.anzahl).length,
-      besserListe: mit.filter(a => a.x.urteil === "besser").map(a => ({ id: a.i.id, name: a.i.name })), schlechterListe: mit.filter(a => a.x.urteil === "schlechter").map(a => ({ id: a.i.id, name: a.i.name })) };
+      erste: mit.filter(a => a.rang === 1).length, letzte: mit.filter(a => a.rang === a.anzahl).length,
+      besserListe: mit.filter(a => a.urteil === "besser").map(a => ({ id: a.id, name: a.name })), schlechterListe: mit.filter(a => a.urteil === "schlechter").map(a => ({ id: a.id, name: a.name })) };
   }).sort((a, b) => (a.durchschnittsrang ?? 99) - (b.durchschnittsrang ?? 99));
   const staedteBilanz = STAEDTE.map(c => {
     const mit = ergebnis.filter(i => i.typ !== "neutral" && !i.ausgeblendet && i.staedte).map(i => i.staedte.find(z => z.code === c.code)).filter(Boolean);
@@ -336,7 +347,11 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
   });
   // Gesamtbild zum Vergleichszeitpunkt (je Kennzahl der Vorplatz, mind. 8 Länder mit Vorjahresrang)
   const vorInd = ergebnis.filter(i => i.typ !== "neutral" && !i.ausgeblendet && i.laender.filter(z => z.rangVor != null).length >= 8);
-  const vorRang = Object.fromEntries(LAENDER.map(l => { const r = vorInd.map(i => i.laender.find(z => z.code === l.code)?.rangVor).filter(v => v != null); return [l.code, r.length ? r.reduce((a, b) => a + b, 0) / r.length : null]; }));
+  const vorRang = Object.fromEntries(LAENDER.map(l => { const r = []; const gs = new Set();
+    vorInd.forEach(i => { const g = einheitVon(i.id), v = i.laender.find(z => z.code === l.code)?.rangVor; if (v == null) return;
+      if (!g) { r.push(v); return; } if (gs.has(g.name)) return; gs.add(g.name);
+      const m = vorInd.map(k => g.ids.includes(k.id) ? k.laender.find(z => z.code === l.code)?.rangVor : null).filter(q => q != null); r.push(m.reduce((a, b) => a + b, 0) / m.length); });
+    return [l.code, r.length ? r.reduce((a, b) => a + b, 0) / r.length : null]; }));
   bilanz.forEach(b => { b.durchschnittsrangVor = vorRang[b.code] != null ? runden(vorRang[b.code], 2) : null; });
   bilanz.forEach(b => { b.platzVor = b.durchschnittsrangVor == null ? null : 1 + bilanz.filter(z => z.durchschnittsrangVor != null && z.durchschnittsrangVor < b.durchschnittsrangVor).length; });
   bilanz.forEach((b, i) => { b.platz = 1 + bilanz.filter(z => z.durchschnittsrang < b.durchschnittsrang).length; });
@@ -349,7 +364,7 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
   // Entwicklung seit Beginn der aktuellen Koalition: Basis = letztes volles Jahr davor, Vergleich mit dem neuesten Jahr der Zeitreihe (mind. 2 Jahre Abstand).
   // Nur gewertete Kennzahlen mit Zeitreihe; Wirtschaftsleistung und Einkommen (nominal) sowie Wachstumsraten gehen nicht ein.
   const seitBerechnen = (kf, minJahre = 2) => LAENDER.map(l => {
-    const k = kf(l.code), basis = k.basis; let bis = null; const bes = [], sch = [], gl = [];
+    const k = kf(l.code), basis = k.basis; let bis = null; const bes = [], sch = [], gl = [], eintr = [];
     ergebnis.forEach(i => {
       if (i.typ === "neutral" || i.ausgeblendet || !i.reihe || i.gegenSchnitt || i.reihe.einheitText || ["bip", "einkommen"].includes(i.id)) return;
       const R = i.reihe, ia = R.jahre.indexOf(String(basis)), ib = R.jahre.length - 1, a = R.laender[l.code]?.[ia], b = R.laender[l.code]?.[ib];
@@ -357,8 +372,12 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
       bis = Math.max(bis || 0, +R.jahre[ib]);
       const d = b - a, sw = i.relativ ? Math.abs(a) * 0.03 : i.schwelle, up = d > sw, down = d < -sw;
       const u = !up && !down ? "unverändert" : (up === (i.typ === "hoch")) ? "besser" : "schlechter";
-      (u === "besser" ? bes : u === "schlechter" ? sch : gl).push({ id: i.id, name: i.name });
+      eintr.push({ id: i.id, name: i.name, u });
     });
+    const gs2 = new Set();
+    eintr.forEach(e => { const g = einheitVon(e.id); let u = e.u, name = e.name;
+      if (g) { if (gs2.has(g.name)) return; gs2.add(g.name); const m = eintr.filter(q => g.ids.includes(q.id)), sm = m.reduce((t, q) => t + vor(q.u), 0); u = sm > 0 ? "besser" : sm < 0 ? "schlechter" : "unverändert"; name = g.name; }
+      (u === "besser" ? bes : u === "schlechter" ? sch : gl).push({ id: e.id, name }); });
     const n = bes.length + sch.length + gl.length;
     return { code: l.code, name: l.name, koalitionSeit: k.text, basis, bis, n, zuKurz: n < 5, besser: bes.length, schlechter: sch.length, unveraendert: gl.length, besserListe: bes, schlechterListe: sch };
   });
