@@ -50,6 +50,7 @@ const ZUST_LAND = {
   naechtigungen: ["kaum", "Bestimmt überwiegend von Landschaft, Lage und Nachfrage der Gäste, das Land fördert Tourismusmarketing und Infrastruktur."],
   teilzeit: ["teils", "Kinderbetreuung und Pflegeangebote sind Landessache, Steuern, Karenz und Arbeitsrecht liegen beim Bund."],
   beschaeftigungsluecke: ["teils", "Kinderbetreuung und Pflegeangebote sind Landessache, Steuern, Karenz und Arbeitsrecht liegen beim Bund."],
+  kinderbetreuung: ["direkt", "Kindergärten und Kinderbetreuung sind Landessache, die Länder bauen Plätze aus und legen Gebühren und Öffnungszeiten fest. Der Bund fördert den Ausbau mit."],
   bip: ["kaum", "Bestimmt überwiegend von Branchenstruktur, Lage und Weltwirtschaft."],
   einkommen: ["kaum", "Bestimmt überwiegend von Branchenstruktur, Löhnen und Bundesabgaben."],
   tertiaer: ["kaum", "Universitäten sind Bundessache, die Abschlüsse hängen auch davon ab, wo Menschen studieren und danach leben."],
@@ -344,6 +345,9 @@ async function handIndikatoren(ctx) {
         erklaerung: "Um wie viele Prozentpunkte die Beschäftigungsquote der Männer (20 bis 64 Jahre) über der der Frauen liegt. Eine kleinere Lücke gilt als besser. Hinter der Lücke stehen viele Gründe, zum Beispiel Kinderbetreuung, Teilzeit und persönliche Entscheidungen. Pfeil = Veränderung zum Vorjahr." }, w, q("Eurostat (lfst_r_lfe2emprt), Arbeitskräfteerhebung", "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2emprt/default/table"), id));
     } catch (e) { console.error("   (Beschäftigungslücke: " + e.message + ")"); }
   }
+  const kb = raw.kinderbetreuung;
+  if (kb) out.push(mk({ id: "kinderbetreuung", name: "Kinderbetreuung unter 3 Jahren", gruppe: 2, dez: 1, suffix: " %", typ: "hoch", diffEinheit: "Prozentpunkte", einheit: "Anteil der 0- bis 2-Jährigen in Kindertagesheimen (Krippen, Kindergärten, Kleinkindgruppen), Schuljahr 2024/25", rangText: "Rang 1 = höchste Betreuungsquote",
+    erklaerung: "Wie viele Kinder unter 3 Jahren in einem Kindertagesheim betreut werden (ohne Tageseltern). Gewertet wird: höher ist besser, weil dadurch mehr Eltern arbeiten können. Es sagt aber nichts darüber, ob alle Eltern einen Platz wollen. Pfeil = Veränderung zum Vorjahr (Schuljahr 2023/24)." }, kb.werte, kb, id));
   const en = raw.erneuerbar;
   if (en) {
     const anteil = {}; LAENDER.forEach(l => { if (en.erneuerbarTJ[l.code] != null && en.gesamtTJ[l.code]) anteil[l.code] = [en.erneuerbarTJ[l.code] / en.gesamtTJ[l.code] * 100, null]; });

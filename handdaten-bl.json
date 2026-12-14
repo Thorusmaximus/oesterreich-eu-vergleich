@@ -683,5 +683,49 @@
    "AT34": 37437,
    "AT13": 116430
   }
+ },
+ "kinderbetreuung": {
+  "quelle": "Statistik Austria, Kindertagesheimstatistik, Monitoring-Bericht 2024/25 (Besuchsquote der 0- bis 2-Jährigen; Steiermark Vorjahr laut Landesstatistik Steiermark)",
+  "url": "https://www.statistik.at/fileadmin/pages/318/KTH-Monitoring_2024-25_Web-barrierefrei.pdf",
+  "jahr": "2025",
+  "vorjahr": "2024",
+  "werte": {
+   "AT11": [
+    44.1,
+    40.3
+   ],
+   "AT21": [
+    35.3,
+    32.6
+   ],
+   "AT12": [
+    38.6,
+    35.2
+   ],
+   "AT31": [
+    24.9,
+    22.3
+   ],
+   "AT32": [
+    30.6,
+    28.2
+   ],
+   "AT22": [
+    22.9,
+    20.8
+   ],
+   "AT33": [
+    32.8,
+    32.0
+   ],
+   "AT34": [
+    37.1,
+    36.3
+   ],
+   "AT13": [
+    46.4,
+    null
+   ]
+  }
  }
 }
