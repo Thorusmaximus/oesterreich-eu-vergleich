@@ -1,0 +1,37 @@
+# Prüfplan für von Hand gepflegte Teile
+
+Zweck: Alles, was nicht automatisch aus Eurostat, OECD, V-Dem oder dem Parlament kommt, wird regelmäßig gegen aktuelle Quellen geprüft. Die Prüfung ändert nichts an der Methodik, sie sucht nur veraltete oder falsche Angaben.
+
+## Takt
+
+| Takt | Was |
+|---|---|
+| Monatlich (1. des Monats) | Teil A bis C |
+| Vierteljährlich (Jänner, April, Juli, Oktober) | zusätzlich Teil D und E |
+| Anlass (sofort) | Landtagswahl, Regierungsbildung, Rücktritt oder Wechsel einer Landeshauptperson, Wechsel der Bundesregierung. Nächste Landtagswahlen: Tirol und Oberösterreich 2027. |
+
+## A. Landesregierungen (bundeslaender.js, REGIERUNGEN und REGIERUNGEN_STAND)
+Je Land per Websuche prüfen: Landeshauptperson, Partei, Koalition, Jahr der letzten Wahl, nächste Wahl, „seit“, Angabe „Davor“.
+Zwei verschiedene Quellen verlangen (Landesseite oder ORF/APA plus eine Zeitung). Bei Wechseln `REGIERUNGEN_STAND` anheben.
+
+## B. Projektlisten (docs/land-info.js)
+- Alle Links mit WebFetch öffnen: Seite erreichbar und Inhalt passt noch zur Aussage? Tote oder geänderte Links ersetzen.
+- Pro Land prüfen, ob Aussagen überholt sind (zum Beispiel „soll 2026 eröffnen“, obwohl es eröffnet oder verschoben wurde).
+- Ausgewogenheit: pro Land 2 bis 7 Punkte, möglichst Eigenangaben und Medien gemischt, Eigenangaben mit „laut Land“. Salzburg und Wien sind dünn besetzt.
+- Neue belegte Punkte nur mit Quelle und Datum aufnehmen. `stand` anheben.
+
+## C. Bundesregierung und Referenzdaten
+- Bundesregierung (Stocker, seit 3.3.2025) und Koalition noch aktuell?
+- Beschlüsse: Stand der Liste (docs/beschluesse.js) gegenüber dem Parlament, Abweichung nennen.
+- Neu in den Daten: Kennzahlen mit Fehlerhinweis im Datenlauf (Log des letzten Laufs „Daten aktualisieren“).
+
+## D. Handdaten-Dateien (Wert und Quelle stichprobenartig gegenprüfen)
+handdaten.json, handdaten-bl.json, at-nachtrag.json, terror.json, insolvenzen.json, verurteilungen.json, zusatz-geburten.json, schulden-laender.json, ratings.json, parteifoerderung.json.
+Je Datei: Gibt es eine neuere Ausgabe der Quelle? Wenn ja, melden (nicht automatisch einspielen). Je Datei 2 Werte stichprobenartig gegen die Quelle prüfen. Datum `stand` nennen.
+
+## E. Einordnungen
+- update.js: Listen ZUSTAENDIG_DIREKT und ZUSTAENDIG_KAUM, GRUPPE_VON, ERKLAERUNG. Auffälligkeiten melden (zum Beispiel neue Kennzahl ohne Einordnung).
+- Fragen an Thor sammeln, die eine zweite Person gegenlesen sollte (die Zuständigkeitseinordnung ist eine Setzung der Seite).
+
+## Ergebnis
+Kurzbericht auf Deutsch: Was ist aktuell, was ist veraltet, was wurde geändert (nur klare Fakten mit zwei Quellen), was braucht eine Entscheidung. Eindeutige Korrekturen direkt auf main, wenn kein Datenlauf läuft. Alles andere nur melden.
