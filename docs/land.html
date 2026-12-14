@@ -54,7 +54,7 @@ function seite(){
   h += '<div class="card"><h2>Stärken und Schwächen'+infoIcon("Gezeigt werden Kennzahlen mit Wertung, bei denen "+L.name+" unter den Bundesländern auf den ersten drei oder letzten drei Plätzen liegt. Das beschreibt, wo das Land steht, nicht, wer dafür verantwortlich ist. Viele Werte hängen von Lage, Größe und Wirtschaftsstruktur ab. Kennzahlen ohne Wertung und ausgeblendete Kennzahlen fehlen.")+'</h2><div class="sustg"><div><h3 class="good">Stärken</h3>'+li(st,"good")+'</div><div><h3 class="bad">Schwächen</h3>'+li(sw,"bad")+'</div></div></div>';
   h += '<div class="card"><h2>Gestartete und umgesetzte Projekte'+infoIcon("Eine Auswahl bereits beschlossener, gestarteter oder umgesetzter Projekte der Landesregierung, zusammengefasst aus Medienberichten und Landesquellen. Die Liste ist nicht vollständig und bewertet nichts: Sie sagt weder, ob ein Projekt gelungen ist, noch, welche Wirkung es hat. Stand: "+datum((window.LANDINFO||{}).stand)+".")+'</h2>';
   if(info){
-    h += '<ul class="vor">'+info.punkte.map(function(p){ return '<li>'+p+'</li>'; }).join('')+'</ul><p class="note">Quelle: <a href="'+info.quelle.u+'" rel="noopener">'+info.quelle.t+'</a></p>';
+    h += '<ul class="vor">'+info.punkte.map(function(p){ return '<li>'+p+'</li>'; }).join('')+'</ul><p class="note">'+(info.quellen ? 'Quellen: ' : 'Quelle: ')+[info.quelle].concat(info.quellen||[]).map(function(q){ return '<a href="'+q.u+'" rel="noopener">'+q.t+'</a>'; }).join('; ')+'</p>';
   } else h += '<p class="note">Noch keine Angaben.</p>';
   h += '</div>';
   h += fussnote();
