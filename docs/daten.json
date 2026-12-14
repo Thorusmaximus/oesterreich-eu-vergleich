@@ -24305,6 +24305,428 @@
    "gruppe": "Wirtschaft"
   },
   {
+   "id": "gruendungen",
+   "name": "Unternehmensgründungen",
+   "pfeilModus": "wert",
+   "typ": "hoch",
+   "dez": 1,
+   "suffix": " %",
+   "diffEinheit": "Prozentpunkte",
+   "hinweis": "Gezählt werden echte Neugründungen, auch Einzelunternehmen und Selbständige ohne Beschäftigte. Für „Startups“ im engeren Sinn gibt es keine EU-weit vergleichbare Zahl. Die Daten erscheinen mit etwa zwei Jahren Verzögerung. Viele Gründungen sind nicht automatisch gut: Kleine Firmen scheitern häufiger, und in manchen Ländern gründen Menschen aus Mangel an Angestelltenstellen.",
+   "umfrage": null,
+   "umstritten": false,
+   "trendNeutral": false,
+   "schwelle": 0.5,
+   "schwelleArt": "fest",
+   "datensatz": "bd_size",
+   "datensaetze": [
+    "bd_size"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
+   "zusatz": null,
+   "takt": "jahr",
+   "einheit": "Neu gegründete Unternehmen im Jahr in % aller aktiven Unternehmen (Gründungsrate; Industrie, Bau und marktbestimmte Dienstleistungen)",
+   "rangText": "Rang 1 = höchste Gründungsrate",
+   "periode": "2024",
+   "vorherPeriode": "2023",
+   "anzahlLaender": 27,
+   "alter": 24,
+   "warnung": null,
+   "oesterreich": {
+    "wert": 6.3,
+    "rang": 27,
+    "rangMid": 27,
+    "wertVorher": 6.23,
+    "rangVorher": 27,
+    "schnitt": 6.3,
+    "schnittVorher": 6.2,
+    "veraenderung": 0.1,
+    "richtung": "stabil",
+    "urteil": "unverändert"
+   },
+   "eu": 10.36,
+   "euMittelwert": false,
+   "beste": {
+    "code": "LT",
+    "name": "Litauen",
+    "value": 17.47,
+    "rank": 1,
+    "rankMid": 1,
+    "richtung": "sinkend",
+    "urteil": "schlechter",
+    "wertJetzt": 17.47,
+    "wertVorher": 19.63
+   },
+   "schlechteste": {
+    "code": "AT",
+    "name": "Österreich",
+    "value": 6.3,
+    "rank": 27,
+    "rankMid": 27,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "wertJetzt": 6.3,
+    "wertVorher": 6.23
+   },
+   "rangVerlauf": [
+    {
+     "t": "2021",
+     "rang": 27,
+     "n": 27
+    },
+    {
+     "t": "2022",
+     "rang": 27,
+     "n": 27
+    },
+    {
+     "t": "2023",
+     "rang": 27,
+     "n": 27
+    },
+    {
+     "t": "2024",
+     "rang": 27,
+     "n": 27
+    }
+   ],
+   "rangVergleich": [],
+   "seitStart": null,
+   "rueckblick": null,
+   "zaehltNicht": false,
+   "laender": [
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 17.47,
+     "rank": 1,
+     "rankMid": 1,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 17.47,
+     "wertVorher": 19.63
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": 16.08,
+     "rank": 2,
+     "rankMid": 2,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 16.08,
+     "wertVorher": 16.82
+    },
+    {
+     "code": "MT",
+     "name": "Malta",
+     "value": 14.39,
+     "rank": 3,
+     "rankMid": 3,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 14.39,
+     "wertVorher": 17.13
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": 14.23,
+     "rank": 4,
+     "rankMid": 4,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 14.23,
+     "wertVorher": 14.13
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 13.92,
+     "rank": 5,
+     "rankMid": 5,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 13.92,
+     "wertVorher": 12.89
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 12.25,
+     "rank": 6,
+     "rankMid": 6,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 12.25,
+     "wertVorher": 9
+    },
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": 12.05,
+     "rank": 7,
+     "rankMid": 7,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 12.05,
+     "wertVorher": 14.26
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 11.86,
+     "rank": 8,
+     "rankMid": 8,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 11.86,
+     "wertVorher": 12.51
+    },
+    {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": 11.6,
+     "rank": 9,
+     "rankMid": 9,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 11.6,
+     "wertVorher": 12.38
+    },
+    {
+     "code": "PL",
+     "name": "Polen",
+     "value": 11.24,
+     "rank": 10,
+     "rankMid": 10,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 11.24,
+     "wertVorher": 11.46
+    },
+    {
+     "code": "SK",
+     "name": "Slowakei",
+     "value": 10.91,
+     "rank": 11,
+     "rankMid": 11,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 10.91,
+     "wertVorher": 11.74
+    },
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 10.83,
+     "rank": 12,
+     "rankMid": 12,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 10.83,
+     "wertVorher": 11.85
+    },
+    {
+     "code": "BG",
+     "name": "Bulgarien",
+     "value": 10.44,
+     "rank": 13,
+     "rankMid": 13,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 10.44,
+     "wertVorher": 10.72
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 9.97,
+     "rank": 14,
+     "rankMid": 14,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 9.97,
+     "wertVorher": 10.46
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 9.7,
+     "rank": 15,
+     "rankMid": 15,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 9.7,
+     "wertVorher": 9.67
+    },
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 9.56,
+     "rank": 16,
+     "rankMid": 16,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 9.56,
+     "wertVorher": 9.08
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 9.42,
+     "rank": 17,
+     "rankMid": 17,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 9.42,
+     "wertVorher": 9.11
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 9.12,
+     "rank": 18,
+     "rankMid": 18,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "wertJetzt": 9.12,
+     "wertVorher": 8.45
+    },
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": 9.03,
+     "rank": 19,
+     "rankMid": 19,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 9.03,
+     "wertVorher": 8.69
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": 8.59,
+     "rank": 20,
+     "rankMid": 20,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 8.59,
+     "wertVorher": 9.43
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 8.46,
+     "rank": 21,
+     "rankMid": 21,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 8.46,
+     "wertVorher": 8.95
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 8.16,
+     "rank": 22,
+     "rankMid": 22,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 8.16,
+     "wertVorher": 9.41
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 8,
+     "rank": 23,
+     "rankMid": 23,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 8,
+     "wertVorher": 8.23
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 7.94,
+     "rank": 24,
+     "rankMid": 24,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 7.94,
+     "wertVorher": 7.78
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 7.78,
+     "rank": 25,
+     "rankMid": 25,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "wertJetzt": 7.78,
+     "wertVorher": 8.43
+    },
+    {
+     "code": "DK",
+     "name": "Dänemark",
+     "value": 7.16,
+     "rank": 26,
+     "rankMid": 26,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 7.16,
+     "wertVorher": 7.26
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 6.3,
+     "rank": 27,
+     "rankMid": 27,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 6.3,
+     "wertVorher": 6.23
+    }
+   ],
+   "schweiz": null,
+   "verlauf": [
+    {
+     "t": "2021",
+     "at": 6,
+     "eu": 10.8
+    },
+    {
+     "t": "2022",
+     "at": 6.22,
+     "eu": 10.53
+    },
+    {
+     "t": "2023",
+     "at": 6.23,
+     "eu": 10.5
+    },
+    {
+     "t": "2024",
+     "at": 6.3,
+     "eu": 10.36
+    }
+   ],
+   "geaendert": "2026-12-14",
+   "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
+   "ausgeblendet": true,
+   "zustaendig": "teils",
+   "seit": "2026-12-14",
+   "erklaerung": "Wie viele neue Unternehmen im Jahr gegründet wurden, im Verhältnis zu allen aktiven Unternehmen (Gründungsrate). Ein höherer Wert steht für mehr Gründergeist und Dynamik. Gezählt werden echte Neugründungen mit eigener Geschäftstätigkeit, Umgründungen und Rechtsformwechsel zählen nicht. Was ein Startup ist, ist statistisch nicht definiert, deshalb sind hier alle Neugründungen gemeint, vom Einzelunternehmen bis zum Technologie-Start-up.",
+   "gruppe": "Wirtschaft"
+  },
+  {
    "id": "alNat",
    "name": "Arbeitslosenquote Inländer",
    "pfeilModus": "wert",
