@@ -1109,8 +1109,7 @@ function berechne(ind0, js) {
   DEZ = ind.dez != null ? ind.dez : 1; MIN_LAENDER = ind.minLaender || 24; // manche Datensätze (z. B. Gefängnisse) haben weniger Länder
   const takt = ind.takt, cfg = TAKT[takt], data = parse(js), sc = scoreOf(ind);
   if (ind._vor) { // ältere Jahre aus einer früheren Datenreihe ergänzen (nur Jahre vor dem ersten Jahr der aktuellen Reihe)
-    const ersteJ = Object.values(data).flatMap(o => Object.keys(o)).sort()[0];
-    Object.entries(ind._vor).forEach(([geo, o]) => Object.entries(o).forEach(([t, v]) => { if (ersteJ && t < ersteJ && v != null) { (data[geo] = data[geo] || {})[t] = v; } }));
+    Object.entries(ind._vor).forEach(([geo, o]) => { const ersteG = Object.keys(data[geo] || {}).sort()[0]; Object.entries(o).forEach(([t, v]) => { if (v != null && (!ersteG || t < ersteG)) { (data[geo] = data[geo] || {})[t] = v; } }); });
   }
   if (ind.faktor) for (const c in data) for (const t in data[c]) data[c][t] = data[c][t] * ind.faktor; // z. B. EUR/kWh in Cent/kWh
   if (ind.fuellen) { // Erhebung nur alle paar Jahre (z. B. PISA): der Wert der letzten Erhebung gilt bis zur nächsten, damit der Vorjahresvergleich läuft
