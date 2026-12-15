@@ -59,6 +59,7 @@ const ZUST_LAND = {
   sterblichkeitBehandelbar: ["teils", "Die Länder tragen die Spitäler und einen Großteil der Versorgung, die Kassenverträge und Gesetze liegen bei Bund und Sozialversicherung."],
   sterblichkeitPraeventabel: ["kaum", "Bestimmt überwiegend von Lebensstil, Bildung, Einkommen und Bundesgesetzen. Die Länder wirken über Prävention und Gesundheitsförderung nur teilweise mit."],
   investitionsquote: ["teils", "Das Land beeinflusst Standort- und Wirtschaftsförderung, Landesinvestitionen und Wohnbau. Konjunktur, Großprojekte und Bundesinvestitionen bestimmen den größeren Teil."],
+  investitionsquotePrivat: ["teils", "Das Land beeinflusst Standort- und Wirtschaftsförderung, Landesinvestitionen und Wohnbau. Konjunktur, Großprojekte und Bundesinvestitionen bestimmen den größeren Teil."],
   oeffiHaushalte: ["teils", "Die Länder bestellen und finanzieren den regionalen Verkehr über die Verkehrsverbünde mit. Bahn und Bundestickets sind Bundessache, der Anteil hängt auch von Stadt und Land ab."],
   oeffiJahreskarte: ["teils", "Die Länder sind Eigentümer der Verkehrsverbünde und finanzieren sie mit, die Tarife legen sie mit fest. Bahn und Fernverkehr sind Bundessache."],
   strompreis: ["teils", "Die meisten Landesversorger gehören ganz oder mehrheitlich den Ländern (Eigentümer, Dividenden, Aufsichtsrat). Die Tarife legen die Unternehmen selbst fest."],
@@ -359,22 +360,25 @@ async function handIndikatoren(ctx) {
       if (Object.keys(w).length >= 9) out.push(mk({ id: "beschaeftigungsluecke", name: "Beschäftigungslücke Frauen und Männer", gruppe: 0, dez: 1, suffix: "", typ: "neutral", diffEinheit: "Prozentpunkte", einheit: "Beschäftigungsquote der Männer minus die der Frauen (20 bis 64 Jahre), in Prozentpunkten", rangText: "Rang 1 = kleinste Lücke",
         erklaerung: "Um wie viele Prozentpunkte die Beschäftigungsquote der Männer (20 bis 64 Jahre) über der der Frauen liegt. Ohne Wertung. Hinter der Lücke stehen viele Gründe, zum Beispiel Kinderbetreuung, Teilzeit und persönliche Entscheidungen. Pfeil = Veränderung zum Vorjahr." }, w, q("Eurostat (lfst_r_lfe2emprt), Arbeitskräfteerhebung", "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2emprt/default/table"), id));
     } catch (e) { console.error("   (Beschäftigungslücke: " + e.message + ")"); }
-    try { // Investitionsquote: Bruttoanlageinvestitionen aller Sektoren in % der Wirtschaftsleistung (zwei Eurostat-Tabellen, neuestes Jahr mit Daten für alle neun Länder)
+    try { // Investitionsquote: Bruttoanlageinvestitionen in % der Wirtschaftsleistung (zwei Eurostat-Tabellen, neuestes Jahr mit Daten für alle neun Länder)
       const hol = async (ds, filter) => { const r = await fetch(`${ctx.BASE}${ds}?format=JSON&lang=EN&${filter}&sinceTimePeriod=2020&${LAENDER.map(l => "geo=" + l.code).join("&")}`); if (!r.ok) throw new Error(`${ds} (${filter}): HTTP ${r.status} ${(await r.text()).slice(0, 300)}`); return ctx.parse(await r.json()); };
-      let inv = null, fehl = [];
-      for (const f of ["nace_r2=TOTAL&unit=MIO_EUR", "nace_r2=TOTAL", "unit=MIO_EUR"]) { try { inv = await hol("nama_10r_2gfcf", f); break; } catch (e) { fehl.push(e.message); } }
-      if (!inv) throw new Error(fehl.join(" | "));
+      const probier = async (fl) => { const fehl = []; for (const f of fl) { try { return await hol("nama_10r_2gfcf", f); } catch (e) { fehl.push(e.message); } } console.error("   (Investitionen nicht abrufbar: " + fehl.join(" | ") + ")"); return null; };
+      const inv = await probier(["nace_r2=TOTAL&sector=S1", "nace_r2=TOTAL&sector=S1_S2", "nace_r2=TOTAL&sector=TOTAL"]);
+      const stat = await probier(["nace_r2=TOTAL&sector=S13"]);
       const bp = await hol("nama_10r_2gdp", "unit=MIO_EUR");
-      const gut = y => LAENDER.every(l => inv[l.code]?.[y] != null && bp[l.code]?.[y] > 0);
-      const ya = ["2025", "2024", "2023", "2022", "2021"].find(gut);
-      if (!ya) console.error("   (Investitionsquote: keine Jahre mit Daten für alle Länder; Beispiel AT13: " + JSON.stringify(inv.AT13) + ")");
-      else {
-        const yv = String(+ya - 1), r = (c, y) => inv[c]?.[y] != null && bp[c]?.[y] > 0 ? inv[c][y] / bp[c][y] * 100 : null, w = {};
-        LAENDER.forEach(l => { w[l.code] = [r(l.code, ya), r(l.code, yv)]; });
-        console.error("   Investitionsquote " + ya + ": " + LAENDER.map(l => l.code + " " + w[l.code][0].toFixed(1)).join(", "));
-        out.push(mk({ id: "investitionsquote", name: "Investitionsquote", gruppe: 0, dez: 1, suffix: " %", typ: "neutral", diffEinheit: "Prozentpunkte", einheit: "Bruttoanlageinvestitionen aller Sektoren in % der Wirtschaftsleistung (BRP)", rangText: "Rang 1 = höchste Investitionsquote",
-          erklaerung: "Wie viel in einem Land im Jahr investiert wird (Maschinen, Anlagen, Gebäude, Bauten, Infrastruktur), im Verhältnis zur Wirtschaftsleistung. Enthalten sind Investitionen von Unternehmen, Staat und Haushalten (zum Beispiel Wohnbau), eine reine Unternehmensinvestitionsquote gibt es für Länder nicht. Ohne Wertung: In Wien ist die Wirtschaftsleistung wegen der Einpendler hoch, das drückt die Quote, und Großprojekte lassen die Quote einzelner Jahre stark schwanken. Pfeil = Veränderung zum Vorjahr." }, w, { quelle: "Eurostat (nama_10r_2gfcf durch nama_10r_2gdp), Regionale Gesamtrechnungen", url: "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_2gfcf/default/table", jahr: ya, vorjahr: yv }, id));
-      }
+      const gut = (d, y) => LAENDER.every(l => d[l.code]?.[y] != null && bp[l.code]?.[y] > 0);
+      const quote = (d, c, y) => d[c]?.[y] != null && bp[c]?.[y] > 0 ? d[c][y] / bp[c][y] * 100 : null;
+      const baue = (d, id, name, einheit, rangText, erklaerung) => {
+        const ya = ["2025", "2024", "2023", "2022", "2021"].find(y => gut(d, y)); if (!ya) { console.error("   (" + name + ": keine Jahre mit Daten für alle Länder)"); return; }
+        const yv = String(+ya - 1), w = {}; LAENDER.forEach(l => { w[l.code] = [quote(d, l.code, ya), quote(d, l.code, yv)]; });
+        console.error("   " + name + " " + ya + ": " + LAENDER.map(l => l.code + " " + w[l.code][0].toFixed(1)).join(", "));
+        out.push(mk({ id, name, gruppe: 0, dez: 1, suffix: " %", typ: "neutral", diffEinheit: "Prozentpunkte", einheit, rangText, erklaerung }, w, { quelle: "Eurostat (nama_10r_2gfcf durch nama_10r_2gdp), Regionale Gesamtrechnungen", url: "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_2gfcf/default/table", jahr: ya, vorjahr: yv }, id));
+      };
+      if (inv) baue(inv, "investitionsquote", "Investitionsquote", "Bruttoanlageinvestitionen aller Sektoren in % der Wirtschaftsleistung (BRP)", "Rang 1 = höchste Investitionsquote",
+        "Wie viel in einem Land im Jahr investiert wird (Maschinen, Anlagen, Gebäude, Bauten, Infrastruktur), im Verhältnis zur Wirtschaftsleistung. Enthalten sind Investitionen von Unternehmen, Staat und Haushalten (zum Beispiel Wohnbau). Ohne Wertung: In Wien ist die Wirtschaftsleistung wegen der Einpendler hoch, das drückt die Quote, und Großprojekte lassen die Quote einzelner Jahre stark schwanken. Pfeil = Veränderung zum Vorjahr.");
+      if (inv && stat) { const priv = {}; LAENDER.forEach(l => { priv[l.code] = {}; Object.keys(inv[l.code] || {}).forEach(y => { if (stat[l.code]?.[y] != null) priv[l.code][y] = inv[l.code][y] - stat[l.code][y]; }); });
+        baue(priv, "investitionsquotePrivat", "Private Investitionsquote", "Bruttoanlageinvestitionen ohne Staat (Unternehmen und private Haushalte) in % der Wirtschaftsleistung (BRP)", "Rang 1 = höchste Investitionsquote",
+          "Wie viel Unternehmen und private Haushalte (zum Beispiel beim Wohnbau) im Jahr investieren, im Verhältnis zur Wirtschaftsleistung. Der Staat ist herausgerechnet. Näher an einer Unternehmensinvestitionsquote als die Gesamtquote, aber ohne Aufteilung zwischen Unternehmen und Haushalten. Ohne Wertung: Die Wirtschaftsleistung in Wien ist wegen der Einpendler hoch, das drückt die Quote, und Großprojekte lassen die Quote einzelner Jahre stark schwanken. Pfeil = Veränderung zum Vorjahr."); }
     } catch (e) { console.error("   (Investitionsquote: " + e.message + ")"); }
   }
   const kb = raw.kinderbetreuung;
