@@ -363,8 +363,8 @@ async function handIndikatoren(ctx) {
     try { // Investitionsquote: Bruttoanlageinvestitionen in % der Wirtschaftsleistung (zwei Eurostat-Tabellen, neuestes Jahr mit Daten für alle neun Länder)
       const hol = async (ds, filter) => { const r = await fetch(`${ctx.BASE}${ds}?format=JSON&lang=EN&${filter}&sinceTimePeriod=2020&${LAENDER.map(l => "geo=" + l.code).join("&")}`); if (!r.ok) throw new Error(`${ds} (${filter}): HTTP ${r.status} ${(await r.text()).slice(0, 300)}`); return ctx.parse(await r.json()); };
       const probier = async (fl) => { const fehl = []; for (const f of fl) { try { return await hol("nama_10r_2gfcf", f); } catch (e) { fehl.push(e.message); } } console.error("   (Investitionen nicht abrufbar: " + fehl.join(" | ") + ")"); return null; };
-      const inv = await probier(["nace_r2=TOTAL&sector=S1", "nace_r2=TOTAL&sector=S1_S2", "nace_r2=TOTAL&sector=TOTAL"]);
-      const stat = await probier(["nace_r2=TOTAL&sector=S13"]);
+      const inv = await probier(["nace_r2=TOTAL&sector=S1&currency=EUR", "nace_r2=TOTAL&sector=S1&currency=MIO_EUR"]);
+      const stat = await probier(["nace_r2=TOTAL&sector=S13&currency=EUR"]);
       const bp = await hol("nama_10r_2gdp", "unit=MIO_EUR");
       const gut = (d, y) => LAENDER.every(l => d[l.code]?.[y] != null && bp[l.code]?.[y] > 0);
       const quote = (d, c, y) => d[c]?.[y] != null && bp[c]?.[y] > 0 ? d[c][y] / bp[c][y] * 100 : null;
