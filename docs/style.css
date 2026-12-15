@@ -734,3 +734,7 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .gruppe>.gh .gpk{margin-left:auto;padding-left:10px}
 .gruppe>.gh{display:block}
 .gruppe>.gh .gpk{display:inline-flex;margin-left:10px;padding-left:0;vertical-align:middle;white-space:nowrap}
+.btile .zfoot .zbg{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
+.btile .zfoot .zbg .zst-b,.btile .zfoot .zbg .zst-b.z-neu{margin-left:0}
+.btile .zfoot .more,.btile .zfoot .more *{white-space:nowrap;flex:none}
+.btile .zfoot{flex-wrap:nowrap}
