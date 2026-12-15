@@ -102,7 +102,7 @@ const SEIT = 2014, SCHWELLE_ANTEIL = 0.03, JAHRE_TREND = 5, MIN_LAENDER = 8;
 
 // Kennzahlen. filter + alternativen wie bei den EU-Kennzahlen; typ: niedrig = niedriger ist besser, hoch = höher ist besser, neutral = ohne Wertung
 const IND = [
-  { id: "bip", gegenSchnitt: true, name: "Wirtschaftsleistung pro Kopf", gruppe: 0, dataset: "nama_10r_2gdp", filter: "unit=EUR_HAB", dez: 0, suffix: " €", typ: "neutral", diffEinheit: "Euro",
+  { id: "bip", name: "Wirtschaftsleistung pro Kopf", gruppe: 0, dataset: "nama_10r_2gdp", filter: "unit=EUR_HAB", dez: 0, suffix: " €", typ: "neutral", diffEinheit: "Euro",
     einheit: "Bruttoinlandsprodukt (BRP) in Euro pro Einwohner und Jahr", rangText: "Rang 1 = höchste Wirtschaftsleistung pro Kopf",
     erklaerung: "Wie viel Wirtschaftsleistung pro Einwohner im Bundesland erbracht wird. Ohne Wertung: Die Wirtschaftsleistung zählt dort, wo gearbeitet wird, nicht, wo die Menschen wohnen. Was Pendler aus Niederösterreich oder dem Burgenland in Wien erwirtschaften, steht in Wien. Das hebt Wien an und drückt die Nachbarländer, der Wert sagt deshalb nicht direkt etwas über das Einkommen der Menschen im Land aus. Für den Vergleich dient die Wirtschaftsleistung je Erwerbstätigem (Produktivität) und das Haushaltseinkommen pro Kopf am Wohnort.", mock: { base: 32000, step: 2800 } },
   { id: "arbeitslosigkeit", rangAufsteigend: true, name: "Arbeitslosenquote", gruppe: 0, dataset: "lfst_r_lfu3rt", filter: "sex=T&age=Y15-74&isced11=TOTAL&unit=PC",
