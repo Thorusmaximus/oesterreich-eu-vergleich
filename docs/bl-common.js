@@ -13,10 +13,12 @@ var PAARE_BL = [
   { titel: "Schulleistung (4. Schulstufe)", ids: ["schulMathe","schulLesen"], labels: ["Mathematik","Lesen"], suche: "pisa schule schüler volksschule bildung lernstand kompetenz ikm" },
   { titel: "Baubewilligungen", ids: ["baubewilligungen","baubewilligungenNeubau"], labels: ["Alle Wohnungen","Neubau"], suche: "bauen neubau wohnungen wohnbau baugenehmigung bewilligung" },
   { titel: "Mietwohnungen", ids: ["gemeindewohnungen","genossenschaftswohnungen"], labels: ["Gemeinde","Genossenschaft"], suche: "gemeindewohnung genossenschaft gemeinnützig gefördert mietwohnung sozialer wohnbau" },
+  { titel: "Öffentlicher Verkehr", ids: ["oeffiJahreskarte","oeffiHaushalte"], labels: ["Jahreskarte","Haushalte"], suche: "öffi öffentlicher verkehr klimaticket jahreskarte bus bahn" },
   { titel: "Strom", ids: ["stromnetz","strompreis"], labels: ["Netzkosten","Landesversorger"], suche: "strom energie netz netzentgelte energiepreis versorger" },
   { titel: "Treibhausgase", ids: ["treibhausgase","treibhausgaseRueckgang"], labels: ["Je Einwohner","Seit 2005"], suche: "klima co2 emissionen klimaschutz umwelt" },
   { titel: "Lebenserwartung", ids: ["lebenserwartung","lebenserwartung65"], labels: ["Bei Geburt","Mit 65"] },
   { titel: "Gesundheit", ids: ["saeuglingssterblichkeit","krankenhausbetten","spitalsaufenthalte"], labels: ["Säuglinge","Betten","Aufenthalte"] },
+  { titel: "Vermeidbare Sterblichkeit", ids: ["sterblichkeitBehandelbar","sterblichkeitPraeventabel"], labels: ["Behandelbar","Vorbeugbar"], suche: "sterbefälle todesfälle vermeidbar behandelbar prävention vorzeitig" },
   { titel: "Sicherheit", ids: ["straftaten","raub","aufklaerung","verkehrstote"], labels: ["Straftaten","Raub","Aufklärung","Verkehr"], suche: "raub überfall kriminalität polizei" },
   { titel: "Bildung", ids: ["tertiaer","schulabbruch"], labels: ["Hochschule","Frühe Abgänger"] }
 ], AUSWAHL = {};

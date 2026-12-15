@@ -56,6 +56,10 @@ const ZUST_LAND = {
   gemeindewohnungen: ["teils", "Gemeindewohnungen gehören den Gemeinden, die Länder regeln Wohnbauförderung und Vergabe mit."],
   genossenschaftswohnungen: ["teils", "Die Länder fördern den gemeinnützigen Wohnbau, Gemeinden besitzen Gemeindewohnungen, Genossenschaften sind eigene Unternehmen."],
   stromnetz: ["kaum", "Die Netzentgelte legt die E-Control fest, nicht das Land."],
+  sterblichkeitBehandelbar: ["teils", "Die Länder tragen die Spitäler und einen Großteil der Versorgung, die Kassenverträge und Gesetze liegen bei Bund und Sozialversicherung."],
+  sterblichkeitPraeventabel: ["kaum", "Bestimmt überwiegend von Lebensstil, Bildung, Einkommen und Bundesgesetzen. Die Länder wirken über Prävention und Gesundheitsförderung nur teilweise mit."],
+  investitionsquote: ["teils", "Das Land beeinflusst Standort- und Wirtschaftsförderung, Landesinvestitionen und Wohnbau. Konjunktur, Großprojekte und Bundesinvestitionen bestimmen den größeren Teil."],
+  oeffiHaushalte: ["teils", "Die Länder bestellen und finanzieren den regionalen Verkehr über die Verkehrsverbünde mit. Bahn und Bundestickets sind Bundessache, der Anteil hängt auch von Stadt und Land ab."],
   oeffiJahreskarte: ["teils", "Die Länder sind Eigentümer der Verkehrsverbünde und finanzieren sie mit, die Tarife legen sie mit fest. Bahn und Fernverkehr sind Bundessache."],
   strompreis: ["teils", "Die meisten Landesversorger gehören ganz oder mehrheitlich den Ländern (Eigentümer, Dividenden, Aufsichtsrat). Die Tarife legen die Unternehmen selbst fest."],
   sozialhilfe: ["direkt", "Mindestsicherung und Sozialhilfe regeln und bezahlen die Länder, der Bund gibt nur einen Rahmen vor."],
@@ -355,6 +359,20 @@ async function handIndikatoren(ctx) {
       if (Object.keys(w).length >= 9) out.push(mk({ id: "beschaeftigungsluecke", name: "Beschäftigungslücke Frauen und Männer", gruppe: 0, dez: 1, suffix: "", typ: "neutral", diffEinheit: "Prozentpunkte", einheit: "Beschäftigungsquote der Männer minus die der Frauen (20 bis 64 Jahre), in Prozentpunkten", rangText: "Rang 1 = kleinste Lücke",
         erklaerung: "Um wie viele Prozentpunkte die Beschäftigungsquote der Männer (20 bis 64 Jahre) über der der Frauen liegt. Ohne Wertung. Hinter der Lücke stehen viele Gründe, zum Beispiel Kinderbetreuung, Teilzeit und persönliche Entscheidungen. Pfeil = Veränderung zum Vorjahr." }, w, q("Eurostat (lfst_r_lfe2emprt), Arbeitskräfteerhebung", "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2emprt/default/table"), id));
     } catch (e) { console.error("   (Beschäftigungslücke: " + e.message + ")"); }
+    try { // Investitionsquote: Bruttoanlageinvestitionen aller Sektoren in % der Wirtschaftsleistung (zwei Eurostat-Tabellen, neuestes Jahr mit Daten für alle neun Länder)
+      const hol = async (ds, filter) => { const r = await fetch(`${ctx.BASE}${ds}?format=JSON&lang=EN&${filter}&sinceTimePeriod=2020&${LAENDER.map(l => "geo=" + l.code).join("&")}`); if (!r.ok) throw new Error(`${ds}: HTTP ${r.status}`); return ctx.parse(await r.json()); };
+      const inv = await hol("nama_10r_2gfcf", "nace_r2=TOTAL&unit=MIO_EUR"), bp = await hol("nama_10r_2gdp", "unit=MIO_EUR");
+      const gut = y => LAENDER.every(l => inv[l.code]?.[y] != null && bp[l.code]?.[y] > 0);
+      const ya = ["2025", "2024", "2023", "2022", "2021"].find(gut);
+      if (!ya) console.error("   (Investitionsquote: keine Jahre mit Daten für alle Länder; Beispiel AT13: " + JSON.stringify(inv.AT13) + ")");
+      else {
+        const yv = String(+ya - 1), r = (c, y) => inv[c]?.[y] != null && bp[c]?.[y] > 0 ? inv[c][y] / bp[c][y] * 100 : null, w = {};
+        LAENDER.forEach(l => { w[l.code] = [r(l.code, ya), r(l.code, yv)]; });
+        console.error("   Investitionsquote " + ya + ": " + LAENDER.map(l => l.code + " " + w[l.code][0].toFixed(1)).join(", "));
+        out.push(mk({ id: "investitionsquote", name: "Investitionsquote", gruppe: 0, dez: 1, suffix: " %", typ: "neutral", diffEinheit: "Prozentpunkte", einheit: "Bruttoanlageinvestitionen aller Sektoren in % der Wirtschaftsleistung (BRP)", rangText: "Rang 1 = höchste Investitionsquote",
+          erklaerung: "Wie viel in einem Land im Jahr investiert wird (Maschinen, Anlagen, Gebäude, Bauten, Infrastruktur), im Verhältnis zur Wirtschaftsleistung. Enthalten sind Investitionen von Unternehmen, Staat und Haushalten (zum Beispiel Wohnbau), eine reine Unternehmensinvestitionsquote gibt es für Länder nicht. Ohne Wertung: In Wien ist die Wirtschaftsleistung wegen der Einpendler hoch, das drückt die Quote, und Großprojekte lassen die Quote einzelner Jahre stark schwanken. Pfeil = Veränderung zum Vorjahr." }, w, { quelle: "Eurostat (nama_10r_2gfcf durch nama_10r_2gdp), Regionale Gesamtrechnungen", url: "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_2gfcf/default/table", jahr: ya, vorjahr: yv }, id));
+      }
+    } catch (e) { console.error("   (Investitionsquote: " + e.message + ")"); }
   }
   const kb = raw.kinderbetreuung;
   if (kb) out.push(mk({ id: "kinderbetreuung", name: "Kinderbetreuung unter 3 Jahren", gruppe: 2, dez: 1, suffix: " %", typ: "hoch", diffEinheit: "Prozentpunkte", einheit: "Anteil der 0- bis 2-Jährigen in Kindertagesheimen (Krippen, Kindergärten, Kleinkindgruppen), Schuljahr 2024/25", rangText: "Rang 1 = höchste Betreuungsquote",
@@ -390,6 +408,18 @@ async function handIndikatoren(ctx) {
   const oj = raw.oeffiJahreskarte;
   if (oj) out.push(mk({ id: "oeffiJahreskarte", name: "Öffi-Jahreskarte des Landes", gruppe: 1, dez: 0, suffix: " €", typ: "neutral", diffEinheit: "Euro", einheit: "Preis der Jahreskarte für alle öffentlichen Verkehrsmittel im Land (Vollpreis, Einmalzahlung), in Euro", rangText: "Rang 1 = niedrigster Preis",
     erklaerung: "Was die Jahreskarte kostet, mit der man alle Öffis im jeweiligen Land nutzen kann (Vollpreis, ohne Ermäßigungen). Darunter steht das Ticket. Für Wien gilt die Jahreskarte der Wiener Linien, für Niederösterreich und das Burgenland das gemeinsame VOR KlimaTicket Region. Ohne Wertung: Die Netze sind unterschiedlich groß, ein dichtes Stadtnetz und ein Landesnetz mit langen Strecken sind nicht dasselbe. Die Länder finanzieren die Verkehrsverbünde mit und legen die Tarife mit fest, der Preis sagt aber nichts über das Angebot. Rabatte einzelner Städte (zum Beispiel Graz) sind nicht eingerechnet. Stand Dezember 2026, ab 2027 steigen unter anderem Wien (483,10 Euro), das VOR KlimaTicket Region (570 Euro) und Oberösterreich (717 Euro)." }, oj.werte, oj, (c, y, n) => n, (code) => oj.ticket[code]));
+  const oh = raw.oeffiHaushalte;
+  if (oh) out.push(mk({ id: "oeffiHaushalte", name: "Haushalte mit Öffi-Jahreskarte", gruppe: 1, dez: 1, suffix: " %", typ: "neutral", diffEinheit: "Prozentpunkte", einheit: "Anteil der Haushalte, in denen mindestens eine Person eine Jahreskarte für den öffentlichen Verkehr besitzt", rangText: "Rang 1 = höchster Anteil",
+    erklaerung: "Wie viel Prozent der Haushalte mindestens eine Öffi-Jahreskarte haben (zum Beispiel ein Klimaticket oder eine Jahreskarte der Verkehrsverbünde). Die Zahlen stammen aus einer Auswertung des VCÖ vom März 2026 auf Basis von Daten der Statistik Austria, das Erhebungsjahr nennt der VCÖ nicht. Deshalb steht als Stand das Jahr der Veröffentlichung. Ohne Wertung: Der Anteil hängt vor allem davon ab, wie dicht das Angebot ist, ob es in Stadt oder Land geht und wie viele Haushalte ein Auto brauchen." }, oh.werte, oh, (c, y, n) => n));
+  const vs = raw.vermeidbareSterblichkeit;
+  if (vs) {
+    const vq = { quelle: vs.quelle, url: vs.url, jahr: vs.jahr, vorjahr: vs.vorjahr };
+    const vz = (k) => () => "Österreich: " + num(vs.oesterreich[k][0]);
+    out.push(mk({ id: "sterblichkeitBehandelbar", name: "Behandelbare Sterblichkeit", gruppe: 4, dez: 1, suffix: "", typ: "niedrig", diffEinheit: "je 100.000 Einwohner", einheit: "Vorzeitige Todesfälle (unter 75 Jahren) durch behandelbare Krankheiten je 100.000 Einwohner, altersstandardisiert", rangText: "Rang 1 = niedrigste Sterblichkeit",
+      erklaerung: "Wie viele Menschen unter 75 Jahren an Krankheiten sterben, die bei rechtzeitiger und guter medizinischer Behandlung nicht tödlich enden müssten (Definition von OECD und Eurostat), je 100.000 Einwohner, altersstandardisiert, damit unterschiedliche Altersstrukturen der Länder die Reihung nicht verzerren. Niedriger gilt als besser. Das Wetter, der Lebensstil und die soziale Lage der Bevölkerung wirken mit, die Versorgung ist nur ein Teil der Erklärung. Pfeil = Veränderung zum Vorjahr; einzelne Jahre schwanken stark, vor allem in kleinen Ländern." }, vs.behandelbar, vq, (c, y, n) => n));
+    out.push(mk({ id: "sterblichkeitPraeventabel", name: "Vorbeugbare Sterblichkeit", gruppe: 4, dez: 1, suffix: "", typ: "niedrig", diffEinheit: "je 100.000 Einwohner", einheit: "Vorzeitige Todesfälle (unter 75 Jahren) durch vorbeugbare Ursachen je 100.000 Einwohner, altersstandardisiert", rangText: "Rang 1 = niedrigste Sterblichkeit",
+      erklaerung: "Wie viele Menschen unter 75 Jahren an Ursachen sterben, die sich durch Vorbeugung (Gesundheitsförderung, Rauch- und Alkoholprävention, Verkehrssicherheit, Umwelt) weitgehend vermeiden ließen (Definition von OECD und Eurostat), je 100.000 Einwohner, altersstandardisiert. Niedriger gilt als besser. Stark von Lebensstil, Bildung und Einkommen der Bevölkerung geprägt, die Länder können nur einen Teil beeinflussen. Pfeil = Veränderung zum Vorjahr; einzelne Jahre schwanken, vor allem in kleinen Ländern." }, vs.praeventabel, vq, (c, y, n) => n));
+  }
   const tg = raw.thg;
   if (tg) {
     out.push(mk({ id: "treibhausgase", name: "Treibhausgase je Einwohner", gruppe: 2, dez: 1, suffix: " t", typ: "neutral", diffEinheit: "Tonnen je Einwohner", einheit: "Treibhausgas-Emissionen (inklusive Emissionshandel) in Tonnen CO2-Äquivalent je Einwohner und Jahr", rangText: "Rang 1 = höchster Ausstoß je Einwohner",
@@ -497,6 +527,7 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
     { name: "Schulleistung", ids: ["schulMathe", "schulLesen"] },
     { name: "Treibhausgase", ids: ["treibhausgase", "treibhausgaseRueckgang"] },
     { name: "Bevölkerungswachstum", ids: ["bevoelkerung", "bevoelkerung1"] },
+    { name: "Vermeidbare Sterblichkeit", ids: ["sterblichkeitBehandelbar", "sterblichkeitPraeventabel"] },
   ];
   const einheitVon = id => ZUSAMMEN.find(g => g.ids.includes(id));
   const vor = u => u === "besser" ? 1 : u === "schlechter" ? -1 : 0;

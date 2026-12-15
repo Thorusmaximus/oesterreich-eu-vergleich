@@ -1233,5 +1233,141 @@
     null
    ]
   }
+ },
+ "vermeidbareSterblichkeit": {
+  "quelle": "Zielsteuerung-Gesundheit, Monitoringbericht mit Stichtag 31.12.2025 (Bund, Länder, Sozialversicherung), Tabellen 34 und 49; Datenbasis Todesursachenstatistik, Statistik Austria",
+  "url": "https://www.sozialministerium.gv.at/dam/jcr:7458c8ce-ad7f-42e0-b44d-03188dcc3a61/Zielsteuerung-Gesundheit%20-%20Monitoringbericht%20mit%20Stichtag%2031.12.2025.pdf",
+  "jahr": "2024",
+  "vorjahr": "2023",
+  "behandelbar": {
+   "AT11": [
+    72.9,
+    67.1
+   ],
+   "AT21": [
+    61.7,
+    68.7
+   ],
+   "AT12": [
+    68.7,
+    72.3
+   ],
+   "AT31": [
+    62.8,
+    66.8
+   ],
+   "AT32": [
+    61.0,
+    56.0
+   ],
+   "AT22": [
+    62.8,
+    67.8
+   ],
+   "AT33": [
+    55.6,
+    58.9
+   ],
+   "AT34": [
+    53.0,
+    46.1
+   ],
+   "AT13": [
+    80.1,
+    79.8
+   ]
+  },
+  "praeventabel": {
+   "AT11": [
+    155.9,
+    138.3
+   ],
+   "AT21": [
+    155.0,
+    162.2
+   ],
+   "AT12": [
+    147.7,
+    157.8
+   ],
+   "AT31": [
+    134.4,
+    138.7
+   ],
+   "AT32": [
+    133.7,
+    143.0
+   ],
+   "AT22": [
+    141.5,
+    151.4
+   ],
+   "AT33": [
+    128.7,
+    132.4
+   ],
+   "AT34": [
+    142.6,
+    130.9
+   ],
+   "AT13": [
+    167.6,
+    171.5
+   ]
+  },
+  "oesterreich": {
+   "behandelbar": [
+    66.4,
+    68.4
+   ],
+   "praeventabel": [
+    146.2,
+    151.3
+   ]
+  }
+ },
+ "oeffiHaushalte": {
+  "quelle": "VCÖ-Analyse (März 2026) auf Basis von Daten der Statistik Austria; Erhebungsjahr der Statistik-Austria-Daten nicht genannt",
+  "url": "https://www.salzburg24.at/news/oesterreich/platz-2-hinter-wien-salzburg-unter-oesterreichs-oeffi-hochburgen-art-319521",
+  "jahr": "2026",
+  "vorjahr": null,
+  "werte": {
+   "AT13": [
+    74.6,
+    null
+   ],
+   "AT32": [
+    36.5,
+    null
+   ],
+   "AT33": [
+    36.2,
+    null
+   ],
+   "AT34": [
+    33.4,
+    null
+   ],
+   "AT12": [
+    31.9,
+    null
+   ],
+   "AT31": [
+    28.9,
+    null
+   ],
+   "AT22": [
+    28.5,
+    null
+   ],
+   "AT11": [
+    19.4,
+    null
+   ],
+   "AT21": [
+    18.2,
+    null
+   ]
+  }
  }
 }
