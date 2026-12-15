@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-14",
+ "stand": "2026-12-15",
  "kaufpreise": {
   "quelle": "Statistik Austria, Immobilien-Durchschnittspreise 2025 (Medianpreise je m² Wohnfläche, Kaufverträge aus dem Grundbuch)",
   "url": "https://www.statistik.at/fileadmin/announcement/2026/05/20260528Immobiliendurchschnittspreise2025.pdf",
@@ -895,6 +895,116 @@
    "AT13": [
     1369,
     1394
+   ]
+  }
+ },
+ "stromnetz": {
+  "quelle": "E-Control, Systemnutzungsentgelte-Verordnung 2018 (BGBl. II Nr. 305/2025), § 5 Netzebene 7, nicht gemessene Leistung: Pauschale 54 €/Jahr plus Arbeitspreis (ct/kWh) bei 3.500 kWh",
+  "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273638/NOR40273638.pdf",
+  "jahr": "2026",
+  "vorjahr": null,
+  "arbeitspreis": {
+   "AT11": 8.46,
+   "AT21": 9.67,
+   "AT12": 8.79,
+   "AT31": 6.29,
+   "AT32": 6.59,
+   "AT22": 8.82,
+   "AT33": 6.81,
+   "AT34": 4.96,
+   "AT13": 6.98
+  },
+  "werte": {
+   "AT11": [
+    350.1,
+    null
+   ],
+   "AT21": [
+    392.45,
+    null
+   ],
+   "AT12": [
+    361.65,
+    null
+   ],
+   "AT31": [
+    274.15,
+    null
+   ],
+   "AT32": [
+    284.65,
+    null
+   ],
+   "AT22": [
+    362.7,
+    null
+   ],
+   "AT33": [
+    292.35,
+    null
+   ],
+   "AT34": [
+    227.6,
+    null
+   ],
+   "AT13": [
+    298.3,
+    null
+   ]
+  }
+ },
+ "strompreis": {
+  "quelle": "E-Control, Strompreismonitor Oktober 2026 (Preis des lokalen Anbieters im Netzgebiet, 3.500 kWh, inkl. Netz, Steuern und Abgaben)",
+  "url": "https://www.e-control.at/documents/d/guest/preismonitor_okt_26_neu-cleaned-pdf",
+  "jahr": "2026",
+  "vorjahr": null,
+  "anbieter": {
+   "AT11": "Burgenland Energie",
+   "AT21": "KELAG",
+   "AT12": "EVN",
+   "AT31": "Energie AG",
+   "AT32": "Salzburg AG",
+   "AT22": "Energie Steiermark",
+   "AT33": "TIWAG",
+   "AT34": "illwerke vkw",
+   "AT13": "Wien Energie"
+  },
+  "werte": {
+   "AT34": [
+    965.01,
+    null
+   ],
+   "AT31": [
+    1017.11,
+    null
+   ],
+   "AT12": [
+    1045.24,
+    null
+   ],
+   "AT22": [
+    1106.99,
+    null
+   ],
+   "AT13": [
+    1141.14,
+    null
+   ],
+   "AT11": [
+    1141.9,
+    null
+   ],
+   "AT32": [
+    1177.72,
+    null
+   ],
+   "AT21": [
+    1209.18,
+    null
+   ],
+   "AT33": [
+    890.91,
+    null
    ]
   }
  }
