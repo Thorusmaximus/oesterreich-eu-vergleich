@@ -6955,13 +6955,13 @@
    "id": "kaufpreise",
    "name": "Immobilienpreise",
    "gruppe": "Wohnen und Kosten",
-   "typ": "niedrig",
+   "typ": "neutral",
    "dez": 0,
    "suffix": " €/m²",
    "diffEinheit": "Euro pro m²",
    "einheit": "Mittel aus dem Medianpreis für Wohnungen und für Häuser, in Euro pro Quadratmeter Wohnfläche (Kaufverträge)",
    "rangText": "Rang 1 = niedrigster Preis",
-   "erklaerung": "Der Durchschnitt aus dem mittleren Kaufpreis pro Quadratmeter bei Wohnungen und bei Häusern (ohne Grundstück), aus allen Kaufverträgen im Grundbuch. Beide Werte einzeln siehst du über die Auswahl oben. Gewertet wird: niedrigere Preise gelten als besser, aus Sicht von Menschen, die kaufen wollen. Für Eigentümer ist es umgekehrt, die Wertung ist also umstritten. Pfeil = Veränderung zum Vorjahr, Vorjahreswerte werden von Statistik Austria revidiert.",
+   "erklaerung": "Der Durchschnitt aus dem mittleren Kaufpreis pro Quadratmeter bei Wohnungen und bei Häusern (ohne Grundstück), aus allen Kaufverträgen im Grundbuch. Beide Werte einzeln siehst du über die Auswahl oben. Ohne Wertung: Niedrige Preise sind für Kaufinteressierte gut, hohe für Eigentümer, ein Urteil hängt also vom Blickwinkel ab. Pfeil = Veränderung zum Vorjahr, Vorjahreswerte werden von Statistik Austria revidiert.",
    "relativ": false,
    "ohneTrend": false,
    "trendInfo": null,
@@ -6981,7 +6981,7 @@
      "wertVor": 1827,
      "diff": 47,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 1,
      "rangVor": 1,
      "prozent": 2.6
@@ -6994,7 +6994,7 @@
      "wertVor": 2578.5,
      "diff": 7,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 2,
      "rangVor": 2,
      "prozent": 0.3
@@ -7007,7 +7007,7 @@
      "wertVor": 2742.5,
      "diff": 128.5,
      "richtung": "steigend",
-     "urteil": "schlechter",
+     "urteil": null,
      "rang": 3,
      "rangVor": 3,
      "prozent": 4.7
@@ -7020,7 +7020,7 @@
      "wertVor": 2923,
      "diff": 11.5,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 4,
      "rangVor": 4,
      "prozent": 0.4
@@ -7033,7 +7033,7 @@
      "wertVor": 2986.5,
      "diff": 152.5,
      "richtung": "steigend",
-     "urteil": "schlechter",
+     "urteil": null,
      "rang": 5,
      "rangVor": 5,
      "prozent": 5.1
@@ -7046,7 +7046,7 @@
      "wertVor": 4950,
      "diff": -83,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 6,
      "rangVor": 7,
      "prozent": -1.7
@@ -7059,7 +7059,7 @@
      "wertVor": 4865.5,
      "diff": 31,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 7,
      "rangVor": 6,
      "prozent": 0.6
@@ -7072,7 +7072,7 @@
      "wertVor": 5026.5,
      "diff": 12,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 8,
      "rangVor": 8,
      "prozent": 0.2
@@ -7085,7 +7085,7 @@
      "wertVor": 5201,
      "diff": 93,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 9,
      "rangVor": 9,
      "prozent": 1.8
@@ -7110,7 +7110,7 @@
    "diffEinheit": "Euro pro m²",
    "einheit": "Medianpreis für Wohnungen in Euro pro Quadratmeter Wohnfläche (Kaufverträge)",
    "rangText": "Rang 1 = niedrigster Preis",
-   "erklaerung": "Der mittlere Kaufpreis pro Quadratmeter bei Wohnungen. Hier ohne Wertung, damit die Preise in der Gesamtbilanz nicht doppelt zählen: Gewertet wird der Durchschnitt aus Wohnungen und Häusern. Pfeil = Veränderung zum Vorjahr.",
+   "erklaerung": "Der mittlere Kaufpreis pro Quadratmeter bei Wohnungen. Ohne Wertung, weil niedrige Preise für Kaufinteressierte gut und für Eigentümer schlecht sind. Pfeil = Veränderung zum Vorjahr.",
    "relativ": false,
    "ohneTrend": false,
    "trendInfo": null,
@@ -7259,7 +7259,7 @@
    "diffEinheit": "Euro pro m²",
    "einheit": "Medianpreis für Wohnhäuser in Euro pro Quadratmeter Wohnfläche (Kaufverträge)",
    "rangText": "Rang 1 = niedrigster Preis",
-   "erklaerung": "Der mittlere Kaufpreis pro Quadratmeter bei Wohnhäusern, ohne Grundstücksfläche. Hier ohne Wertung, damit die Preise in der Gesamtbilanz nicht doppelt zählen: Gewertet wird der Durchschnitt aus Wohnungen und Häusern. Pfeil = Veränderung zum Vorjahr.",
+   "erklaerung": "Der mittlere Kaufpreis pro Quadratmeter bei Wohnhäusern, ohne Grundstücksfläche. Ohne Wertung, weil niedrige Preise für Kaufinteressierte gut und für Eigentümer schlecht sind. Pfeil = Veränderung zum Vorjahr.",
    "relativ": false,
    "ohneTrend": false,
    "trendInfo": null,
@@ -7876,13 +7876,13 @@
    "id": "straftaten",
    "name": "Straftaten",
    "gruppe": "Sicherheit",
-   "typ": "niedrig",
+   "typ": "neutral",
    "dez": 0,
    "suffix": "",
    "diffEinheit": "pro 100.000 Einwohner",
    "einheit": "Von der Polizei angezeigte Straftaten pro 100.000 Einwohner und Jahr, darunter die Gesamtzahl",
    "rangText": "Rang 1 = wenigste Anzeigen pro Einwohner",
-   "erklaerung": "Wie viele Straftaten pro 100.000 Einwohner angezeigt wurden, alle Delikte zusammen. Darunter steht die Gesamtzahl. Gewertet wird: weniger ist besser. Pfeil = Veränderung zum Vorjahr.",
+   "erklaerung": "Wie viele Straftaten pro 100.000 Einwohner angezeigt wurden, alle Delikte zusammen. Darunter steht die Gesamtzahl. Ohne Wertung: Angezeigte Straftaten je Einwohner hängen stark von Touristen, Pendlern und dem Anzeigeverhalten ab und sind zwischen Stadt und Land kaum vergleichbar. Pfeil = Veränderung zum Vorjahr.",
    "relativ": false,
    "ohneTrend": false,
    "trendInfo": null,
@@ -7902,7 +7902,7 @@
      "wertVor": 3899.97052501896,
      "diff": 84.92,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 1,
      "rangVor": 1,
      "prozent": 2.2,
@@ -7916,7 +7916,7 @@
      "wertVor": 4425.983876880372,
      "diff": -76.71,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 2,
      "rangVor": 2,
      "prozent": -1.7,
@@ -7930,7 +7930,7 @@
      "wertVor": 4427.509524442153,
      "diff": 20.38,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 3,
      "rangVor": 3,
      "prozent": 0.5,
@@ -7944,7 +7944,7 @@
      "wertVor": 4633.308994917015,
      "diff": -154.76,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 4,
      "rangVor": 5,
      "prozent": -3.3,
@@ -7958,7 +7958,7 @@
      "wertVor": 4597.413295469133,
      "diff": 228.51,
      "richtung": "steigend",
-     "urteil": "schlechter",
+     "urteil": null,
      "rang": 5,
      "rangVor": 4,
      "prozent": 5,
@@ -7972,7 +7972,7 @@
      "wertVor": 5409.358609224583,
      "diff": 102.05,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 6,
      "rangVor": 6,
      "prozent": 1.9,
@@ -7986,7 +7986,7 @@
      "wertVor": 5882.455873269184,
      "diff": -172.72,
      "richtung": "sinkend",
-     "urteil": "besser",
+     "urteil": null,
      "rang": 7,
      "rangVor": 8,
      "prozent": -2.9,
@@ -8000,7 +8000,7 @@
      "wertVor": 5614.272159386106,
      "diff": 678.1,
      "richtung": "steigend",
-     "urteil": "schlechter",
+     "urteil": null,
      "rang": 8,
      "rangVor": 7,
      "prozent": 12.1,
@@ -8014,7 +8014,7 @@
      "wertVor": 9721.053366305041,
      "diff": -125.53,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 9,
      "rangVor": 9,
      "prozent": -1.3,
@@ -9883,7 +9883,7 @@
    "diffEinheit": "Prozentpunkte",
    "einheit": "Personen, die im Jahr Mindestsicherung oder Sozialhilfe bezogen haben, in % der Einwohner, darunter die Personenzahl",
    "rangText": "Rang 1 = niedrigster Anteil",
-   "erklaerung": "Wie viele Einwohner im Jahr Mindestsicherung oder Sozialhilfe bezogen haben (Personen laut Statistik Austria, über die Wirtschaftskammer). Darunter steht die Personenzahl. Gewertet wird: ein niedrigerer Anteil gilt als besser. Ein niedriger Wert kann aber auch an strengeren Regeln oder höheren Hürden liegen, ein hoher an großzügigeren. Die Länder regeln die Leistung selbst, im Rahmen des Sozialhilfe-Grundsatzgesetzes des Bundes. In Wien bekommen zudem viele Personen ergänzende Leistungen, die anderswo anders organisiert sind, und seit März 2024 wurden Personen mit reiner Wohnbeihilfe herausgenommen. Der Vergleich ist daher nur grob. Pfeil = Veränderung zum Vorjahr.",
+   "erklaerung": "Wie viele Einwohner im Jahr Mindestsicherung oder Sozialhilfe bezogen haben (Personen laut Statistik Austria, über die Wirtschaftskammer). Darunter steht die Personenzahl. Gewertet wird: ein niedrigerer Anteil gilt als besser. Begründung: Wer weniger Menschen auf die letzte Auffangleistung angewiesen sieht, hat meist weniger Armut und mehr Erwerbseinkommen im Land. Die Wertung ist aber nur eine Annäherung: Ein niedriger Wert kann auch an strengeren Regeln oder höheren Hürden liegen, ein hoher an großzügigeren, und Zuwanderung und Städte treiben den Anteil unabhängig von der Landespolitik. Die Länder regeln die Leistung selbst, im Rahmen des Sozialhilfe-Grundsatzgesetzes des Bundes. In Wien bekommen zudem viele Personen ergänzende Leistungen, die anderswo anders organisiert sind, und seit März 2024 wurden Personen mit reiner Wohnbeihilfe herausgenommen. Der Vergleich ist daher nur grob. Pfeil = Veränderung zum Vorjahr.",
    "relativ": false,
    "ohneTrend": false,
    "trendInfo": null,
@@ -12767,11 +12767,11 @@
    "code": "AT33",
    "name": "Tirol",
    "kurz": "Tirol",
-   "n": 21,
-   "durchschnittsrang": 3.17,
+   "n": 20,
+   "durchschnittsrang": 3,
    "besser": 8,
    "schlechter": 2,
-   "unveraendert": 8,
+   "unveraendert": 7,
    "erste": 5,
    "letzte": 0,
    "besserListe": [
@@ -12814,23 +12814,23 @@
      "name": "Insolvenzen"
     },
     {
-     "id": "straftaten",
+     "id": "raub",
      "name": "Kriminalität"
     }
    ],
-   "durchschnittsrangVor": 3.73,
-   "platzVor": 2,
+   "durchschnittsrangVor": 3.57,
+   "platzVor": 1,
    "platz": 1
   },
   {
    "code": "AT32",
    "name": "Salzburg",
    "kurz": "Sbg.",
-   "n": 20,
-   "durchschnittsrang": 4.3,
+   "n": 19,
+   "durchschnittsrang": 4.24,
    "besser": 7,
    "schlechter": 3,
-   "unveraendert": 7,
+   "unveraendert": 6,
    "erste": 2,
    "letzte": 0,
    "besserListe": [
@@ -12855,12 +12855,12 @@
      "name": "Verkehrstote"
     },
     {
-     "id": "straftaten",
-     "name": "Kriminalität"
-    },
-    {
      "id": "aufklaerung",
      "name": "Aufklärungsquote"
+    },
+    {
+     "id": "raub",
+     "name": "Kriminalität"
     }
    ],
    "schlechterListe": [
@@ -12877,18 +12877,77 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 4.1,
+   "durchschnittsrangVor": 3.86,
    "platzVor": 4,
    "platz": 2
+  },
+  {
+   "code": "AT34",
+   "name": "Vorarlberg",
+   "kurz": "Vbg.",
+   "n": 20,
+   "durchschnittsrang": 4.33,
+   "besser": 6,
+   "schlechter": 4,
+   "unveraendert": 6,
+   "erste": 2,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "sozialhilfe",
+     "name": "Mindestsicherung und Sozialhilfe"
+    },
+    {
+     "id": "raub",
+     "name": "Kriminalität"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Vermeidbare Sterblichkeit"
+    }
+   ],
+   "durchschnittsrangVor": 3.79,
+   "platzVor": 3,
+   "platz": 3
   },
   {
    "code": "AT31",
    "name": "Oberösterreich",
    "kurz": "OÖ",
-   "n": 21,
-   "durchschnittsrang": 4.45,
+   "n": 20,
+   "durchschnittsrang": 4.5,
    "besser": 4,
-   "schlechter": 8,
+   "schlechter": 7,
    "unveraendert": 6,
    "erste": 2,
    "letzte": 0,
@@ -12932,10 +12991,6 @@
      "name": "Säuglingssterblichkeit"
     },
     {
-     "id": "kaufpreise",
-     "name": "Immobilienpreise"
-    },
-    {
      "id": "insolvenzen",
      "name": "Insolvenzen"
     },
@@ -12944,73 +12999,18 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 3.6,
+   "durchschnittsrangVor": 3.57,
    "platzVor": 1,
-   "platz": 3
-  },
-  {
-   "code": "AT34",
-   "name": "Vorarlberg",
-   "kurz": "Vbg.",
-   "n": 21,
-   "durchschnittsrang": 4.55,
-   "besser": 5,
-   "schlechter": 4,
-   "unveraendert": 8,
-   "erste": 2,
-   "letzte": 0,
-   "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    },
-    {
-     "id": "saeuglingssterblichkeit",
-     "name": "Säuglingssterblichkeit"
-    },
-    {
-     "id": "sozialhilfe",
-     "name": "Mindestsicherung und Sozialhilfe"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
-    },
-    {
-     "id": "sterblichkeitBehandelbar",
-     "name": "Vermeidbare Sterblichkeit"
-    }
-   ],
-   "durchschnittsrangVor": 4.03,
-   "platzVor": 3,
    "platz": 4
   },
   {
    "code": "AT12",
    "name": "Niederösterreich",
    "kurz": "NÖ",
-   "n": 21,
-   "durchschnittsrang": 4.93,
+   "n": 20,
+   "durchschnittsrang": 5,
    "besser": 7,
-   "schlechter": 5,
+   "schlechter": 4,
    "unveraendert": 6,
    "erste": 0,
    "letzte": 0,
@@ -13036,7 +13036,7 @@
      "name": "Säuglingssterblichkeit"
     },
     {
-     "id": "straftaten",
+     "id": "raub",
      "name": "Kriminalität"
     },
     {
@@ -13058,15 +13058,11 @@
      "name": "Frühe Schulabgänger"
     },
     {
-     "id": "kaufpreise",
-     "name": "Immobilienpreise"
-    },
-    {
      "id": "arbeitslosigkeitAms",
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 5.73,
+   "durchschnittsrangVor": 6,
    "platzVor": 8,
    "platz": 5
   },
@@ -13074,11 +13070,11 @@
    "code": "AT21",
    "name": "Kärnten",
    "kurz": "Ktn.",
-   "n": 20,
-   "durchschnittsrang": 5,
+   "n": 19,
+   "durchschnittsrang": 5.03,
    "besser": 8,
    "schlechter": 1,
-   "unveraendert": 8,
+   "unveraendert": 7,
    "erste": 1,
    "letzte": 3,
    "besserListe": [
@@ -13107,7 +13103,7 @@
      "name": "Insolvenzen"
     },
     {
-     "id": "straftaten",
+     "id": "raub",
      "name": "Kriminalität"
     },
     {
@@ -13121,19 +13117,19 @@
      "name": "Armut oder soziale Ausgrenzung"
     }
    ],
-   "durchschnittsrangVor": 5.37,
+   "durchschnittsrangVor": 5.39,
    "platzVor": 6,
-   "platz": 6
+   "platz": 5
   },
   {
    "code": "AT22",
    "name": "Steiermark",
    "kurz": "Stmk.",
-   "n": 21,
-   "durchschnittsrang": 5.1,
-   "besser": 7,
+   "n": 20,
+   "durchschnittsrang": 5.23,
+   "besser": 8,
    "schlechter": 4,
-   "unveraendert": 7,
+   "unveraendert": 5,
    "erste": 1,
    "letzte": 1,
    "besserListe": [
@@ -13162,6 +13158,10 @@
      "name": "Insolvenzen"
     },
     {
+     "id": "raub",
+     "name": "Kriminalität"
+    },
+    {
      "id": "sterblichkeitBehandelbar",
      "name": "Vermeidbare Sterblichkeit"
     }
@@ -13184,7 +13184,7 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 4.87,
+   "durchschnittsrangVor": 5,
    "platzVor": 5,
    "platz": 7
   },
@@ -13192,12 +13192,12 @@
    "code": "AT11",
    "name": "Burgenland",
    "kurz": "Bgld.",
-   "n": 20,
-   "durchschnittsrang": 5.35,
+   "n": 19,
+   "durchschnittsrang": 5.58,
    "besser": 7,
    "schlechter": 3,
-   "unveraendert": 6,
-   "erste": 4,
+   "unveraendert": 5,
+   "erste": 3,
    "letzte": 2,
    "besserListe": [
     {
@@ -13235,7 +13235,7 @@
      "name": "Säuglingssterblichkeit"
     },
     {
-     "id": "straftaten",
+     "id": "raub",
      "name": "Kriminalität"
     },
     {
@@ -13243,21 +13243,21 @@
      "name": "Vermeidbare Sterblichkeit"
     }
    ],
-   "durchschnittsrangVor": 5.43,
-   "platzVor": 6,
+   "durchschnittsrangVor": 5.77,
+   "platzVor": 7,
    "platz": 8
   },
   {
    "code": "AT13",
    "name": "Wien",
    "kurz": "Wien",
-   "n": 21,
-   "durchschnittsrang": 7.12,
+   "n": 20,
+   "durchschnittsrang": 7.03,
    "besser": 5,
    "schlechter": 6,
-   "unveraendert": 7,
+   "unveraendert": 6,
    "erste": 3,
-   "letzte": 12,
+   "letzte": 11,
    "besserListe": [
     {
      "id": "beschaeftigung",
@@ -13276,7 +13276,7 @@
      "name": "Frühe Schulabgänger"
     },
     {
-     "id": "straftaten",
+     "id": "raub",
      "name": "Kriminalität"
     }
    ],
@@ -13306,7 +13306,7 @@
      "name": "Mindestsicherung und Sozialhilfe"
     }
    ],
-   "durchschnittsrangVor": 7.5,
+   "durchschnittsrangVor": 7.39,
    "platzVor": 9,
    "platz": 9
   }
@@ -13905,11 +13905,11 @@
    "code": "AT33",
    "name": "Tirol",
    "kurz": "Tirol",
-   "n": 15,
-   "durchschnittsrang": 3.1,
+   "n": 14,
+   "durchschnittsrang": 2.82,
    "besser": 7,
    "schlechter": 0,
-   "unveraendert": 5,
+   "unveraendert": 4,
    "erste": 4,
    "letzte": 0,
    "besserListe": [
@@ -13943,7 +13943,7 @@
     }
    ],
    "schlechterListe": [],
-   "durchschnittsrangVor": 3.78,
+   "durchschnittsrangVor": 3.5,
    "platzVor": 2,
    "platz": 1
   },
@@ -13951,11 +13951,11 @@
    "code": "AT32",
    "name": "Salzburg",
    "kurz": "Sbg.",
-   "n": 14,
-   "durchschnittsrang": 4.25,
+   "n": 13,
+   "durchschnittsrang": 4.12,
    "besser": 4,
    "schlechter": 2,
-   "unveraendert": 5,
+   "unveraendert": 4,
    "erste": 2,
    "letzte": 0,
    "besserListe": [
@@ -13986,18 +13986,18 @@
      "name": "Vermeidbare Sterblichkeit"
     }
    ],
-   "durchschnittsrangVor": 3.89,
-   "platzVor": 3,
+   "durchschnittsrangVor": 3.5,
+   "platzVor": 2,
    "platz": 2
   },
   {
    "code": "AT31",
    "name": "Oberösterreich",
    "kurz": "OÖ",
-   "n": 15,
-   "durchschnittsrang": 4.27,
+   "n": 14,
+   "durchschnittsrang": 4.21,
    "besser": 4,
-   "schlechter": 5,
+   "schlechter": 4,
    "unveraendert": 3,
    "erste": 2,
    "letzte": 0,
@@ -14033,82 +14033,23 @@
      "name": "Frühe Schulabgänger"
     },
     {
-     "id": "kaufpreise",
-     "name": "Immobilienpreise"
-    },
-    {
      "id": "arbeitslosigkeitAms",
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 3.11,
+   "durchschnittsrangVor": 2.88,
    "platzVor": 1,
-   "platz": 2
-  },
-  {
-   "code": "AT12",
-   "name": "Niederösterreich",
-   "kurz": "NÖ",
-   "n": 15,
-   "durchschnittsrang": 4.73,
-   "besser": 5,
-   "schlechter": 4,
-   "unveraendert": 3,
-   "erste": 0,
-   "letzte": 0,
-   "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    },
-    {
-     "id": "sterblichkeitBehandelbar",
-     "name": "Vermeidbare Sterblichkeit"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "schulabbruch",
-     "name": "Frühe Schulabgänger"
-    },
-    {
-     "id": "kaufpreise",
-     "name": "Immobilienpreise"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
-    }
-   ],
-   "durchschnittsrangVor": 5.44,
-   "platzVor": 7,
-   "platz": 4
+   "platz": 3
   },
   {
    "code": "AT34",
    "name": "Vorarlberg",
    "kurz": "Vbg.",
-   "n": 15,
-   "durchschnittsrang": 4.93,
+   "n": 14,
+   "durchschnittsrang": 4.71,
    "besser": 4,
    "schlechter": 4,
-   "unveraendert": 3,
+   "unveraendert": 2,
    "erste": 1,
    "letzte": 0,
    "besserListe": [
@@ -14147,19 +14088,70 @@
      "name": "Vermeidbare Sterblichkeit"
     }
    ],
-   "durchschnittsrangVor": 4.78,
+   "durchschnittsrangVor": 4.38,
    "platzVor": 4,
+   "platz": 4
+  },
+  {
+   "code": "AT12",
+   "name": "Niederösterreich",
+   "kurz": "NÖ",
+   "n": 14,
+   "durchschnittsrang": 4.86,
+   "besser": 5,
+   "schlechter": 3,
+   "unveraendert": 3,
+   "erste": 0,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Vermeidbare Sterblichkeit"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
+     "id": "schulabbruch",
+     "name": "Frühe Schulabgänger"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
+   "durchschnittsrangVor": 5.75,
+   "platzVor": 6,
    "platz": 5
   },
   {
    "code": "AT22",
    "name": "Steiermark",
    "kurz": "Stmk.",
-   "n": 15,
-   "durchschnittsrang": 5.2,
+   "n": 14,
+   "durchschnittsrang": 5.43,
    "besser": 5,
    "schlechter": 3,
-   "unveraendert": 4,
+   "unveraendert": 3,
    "erste": 1,
    "letzte": 1,
    "besserListe": [
@@ -14198,58 +14190,19 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 4.78,
-   "platzVor": 4,
+   "durchschnittsrangVor": 5.13,
+   "platzVor": 5,
    "platz": 6
-  },
-  {
-   "code": "AT11",
-   "name": "Burgenland",
-   "kurz": "Bgld.",
-   "n": 14,
-   "durchschnittsrang": 5.29,
-   "besser": 4,
-   "schlechter": 1,
-   "unveraendert": 5,
-   "erste": 3,
-   "letzte": 2,
-   "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "sterblichkeitBehandelbar",
-     "name": "Vermeidbare Sterblichkeit"
-    }
-   ],
-   "durchschnittsrangVor": 5.25,
-   "platzVor": 6,
-   "platz": 7
   },
   {
    "code": "AT21",
    "name": "Kärnten",
    "kurz": "Ktn.",
-   "n": 14,
-   "durchschnittsrang": 5.39,
+   "n": 13,
+   "durchschnittsrang": 5.5,
    "besser": 4,
    "schlechter": 1,
-   "unveraendert": 6,
+   "unveraendert": 5,
    "erste": 0,
    "letzte": 3,
    "besserListe": [
@@ -14276,21 +14229,60 @@
      "name": "Armut oder soziale Ausgrenzung"
     }
    ],
-   "durchschnittsrangVor": 6,
+   "durchschnittsrangVor": 6.25,
    "platzVor": 8,
+   "platz": 7
+  },
+  {
+   "code": "AT11",
+   "name": "Burgenland",
+   "kurz": "Bgld.",
+   "n": 13,
+   "durchschnittsrang": 5.62,
+   "besser": 4,
+   "schlechter": 1,
+   "unveraendert": 4,
+   "erste": 2,
+   "letzte": 2,
+   "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Vermeidbare Sterblichkeit"
+    }
+   ],
+   "durchschnittsrangVor": 5.86,
+   "platzVor": 7,
    "platz": 8
   },
   {
    "code": "AT13",
    "name": "Wien",
    "kurz": "Wien",
-   "n": 15,
-   "durchschnittsrang": 6.67,
+   "n": 14,
+   "durchschnittsrang": 6.5,
    "besser": 4,
    "schlechter": 4,
-   "unveraendert": 4,
+   "unveraendert": 3,
    "erste": 3,
-   "letzte": 8,
+   "letzte": 7,
    "besserListe": [
     {
      "id": "beschaeftigung",
@@ -14327,7 +14319,7 @@
      "name": "Mindestsicherung und Sozialhilfe"
     }
    ],
-   "durchschnittsrangVor": 7,
+   "durchschnittsrangVor": 6.75,
    "platzVor": 9,
    "platz": 9
   }
