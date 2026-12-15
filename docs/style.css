@@ -584,6 +584,7 @@ tr.svsub td.svn a{color:inherit}
 .methodik h2{margin:0 0 8px;font-size:1rem}.mk{margin:0}.mk dt{margin:20px 0 0;line-height:1.3;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}.mk dd{margin:0;font-size:.9rem;line-height:1.5}.mk a{color:var(--eu)}
 /* Zusammengelegte Kacheln mit älteren Daten: gleich hoch wie die Nachbarkacheln */
 .kwv{display:flex;flex-direction:column}
+.kw>.kwv{flex:1}  /* A–Z-Ansicht: ältere Kacheln liegen in einem .kw, damit sie gleich hoch werden */
 .kwv>.var,.kwv>.card{flex:1;display:flex;flex-direction:column}
 .kwv>.var>.card{flex:1;display:flex;flex-direction:column}
 
@@ -701,7 +702,7 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 #app>.leiste{justify-content:flex-start;align-items:center}
 .gshint{margin:10px 0 0;font-size:.78rem;line-height:1.35;padding-right:70px}
 .btile .zrowl{margin:6px 0 0}.btile .zrowl .zst-b{margin-left:0}
-.btile .zfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6px;padding-top:8px}.btile .zfoot .zst-b{margin-left:0}.btile .zfoot .more{margin-top:0;padding:0;margin-left:auto}
+.btile .zfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6px;padding-top:8px}.btile .zfoot .zst-b{margin-left:0}.btile .zfoot .zst-b.z-neu{margin-left:4px}.btile .zfoot .more{margin-top:0;padding:0;margin-left:auto}
 /* Bundesländer: Suche, Filter, Gruppen-Pokal */
 #app>.leiste{flex-wrap:wrap;gap:0 10px}
 #app>.leiste .hlw{order:4;display:inline-flex;align-items:center;gap:6px;margin:0 0 10px}

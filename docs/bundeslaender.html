@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Die neun Bundesländer im Vergleich.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=3803910a">
+<link rel="stylesheet" href="style.css?v=fec33773">
 </head>
 <body>
 <main>
@@ -109,7 +109,7 @@ function tile(i, kopf, tabs){
     else if(x.richtung) t += '<p class="trend"><b>'+pfeil(x.richtung)+'</b> <span class="note">seit '+(i.vorPeriode||'?')+'</span></p>'; }
   else { var g = i.typ==='neutral' ? '' : ' pg', s = i.typ==='neutral' ? '' : ' ps'; t += '<p class="pl'+g+'"><b>Platz 1</b> <span class="ln">'+a.name+'</span><br><b>('+fw(i,a.wert)+')</b></p><p class="pl'+s+'"><b>Platz '+z.rang+'</b> <span class="ln">'+z.name+'</span><br><b>('+fw(i,z.wert)+')</b></p>'; }
   t += '<p class="note">Stand: '+periode(i.periode)+(i.typ==="neutral"?', ohne Wertung':'')+'</p>';
-  return t + '<div class="zfoot">'+zstBadgeL(i)+(i.reihe ? '<a class="more" href="bundesland.html?id='+encodeURIComponent(i.id)+(hl?'&hl='+hl:'')+'">Details →</a>' : '<button type="button" class="more bmore" data-id="'+i.id+'">Details →</button>')+'</div></div>';
+  return t + '<div class="zfoot">'+zstBadgeL(i)+(istNeuK(i)?'<span class="zst-b z-neu">Neu</span>':'')+(i.reihe ? '<a class="more" href="bundesland.html?id='+encodeURIComponent(i.id)+(hl?'&hl='+hl:'')+'">Details →</a>' : '<button type="button" class="more bmore" data-id="'+i.id+'">Details →</button>')+'</div></div>';
 }
 function detail(id){
   var i = B.indikatoren.filter(function(z){return z.id===id;})[0]; if(!i) return;
@@ -120,6 +120,7 @@ function detail(id){
 var FQ="", FG="", FW="", FZ="", FOFF=false, FANS="", NEU_TAGE=10;
 (function(){ try{ var nv=(performance.getEntriesByType("navigation")[0]||{}).type, s=sessionStorage.getItem("blf"); if(s && nv==="back_forward"){ var o=JSON.parse(s); FQ=o.q||""; FG=o.g||""; FW=o.w||""; FZ=o.z||""; FANS=o.a||""; FOFF=!!o.o; if(o.h && !hl) hl=o.h; } else if(nv!=="back_forward") sessionStorage.removeItem("blf"); }catch(e){} })();
 function blfSpeichern(){ try{ sessionStorage.setItem("blf", JSON.stringify({q:FQ,g:FG,w:FW,z:FZ,a:FANS,o:FOFF,h:hl})); }catch(e){} }
+function istNeuK(i){ return !!i.seit && (Date.now()-new Date(i.seit+"T12:00:00Z").getTime()) <= 45*864e5; }
 function istNeuBL(i){ return !!i.geaendert && (Date.now()-new Date(i.geaendert+"T12:00:00Z").getTime()) <= NEU_TAGE*864e5; }
 function gruppenSieger(l){ // Bundesland(er) mit dem besten Durchschnittsplatz der Kennzahlen mit Wertung in dieser Gruppe
   var s = {}, n = {};

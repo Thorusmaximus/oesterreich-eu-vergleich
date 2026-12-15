@@ -1,12 +1,30 @@
 {
  "stand": "2026-12-14",
  "url": "https://orf.at/stories/3415351/",
- "quelle": "APA-Anfrageserie bei Bund und Ländern, veröffentlicht auf news.ORF.at (Jahre 2022 bis 2025)",
+ "quelle": "APA-Anfrageserie bei Bund und Ländern, veröffentlicht auf news.ORF.at (Jahre 2021 bis 2025; 2021 ergibt sich aus der APA-Meldung für 2022: 224 Mio. Euro, um 4,3 Mio. mehr als im Vorjahr)",
  "hinweis": "Gezählt werden die Zahlungen von Bund und Ländern an Parteien, Parlaments- und Landtagsklubs und politische Akademien. Nicht enthalten sind die Förderungen der Gemeinden, der Kammerfraktionen und die Wahlkampfkostenrückerstattung in einigen Ländern, sofern die APA sie nicht ausweist. 2024 enthält 14,7 Mio. Euro Sonderförderung für die EU-Wahl, ohne sie wären es 258 Mio. Euro. Einen EU-Vergleich gibt es nicht, weil die Länder die Förderung unterschiedlich abgrenzen und keine einheitliche, aktuelle Statistik besteht.",
  "jahre": {
-  "2022": { "gesamt": 224.0, "quelleUrl": "https://www.meinbezirk.at/c-politik/im-jahr-2022-gibt-es-ingesamt-224-millionen-euro_a5269777" },
-  "2023": { "gesamt": 237.4, "quelleUrl": "https://orf.at/stories/3344119/" },
-  "2024": { "gesamt": 273.0, "sonder": 14.7, "quelleUrl": "https://orf.at/stories/3380216/" },
-  "2025": { "gesamt": 266.0, "quelleUrl": "https://orf.at/stories/3415351/" }
+  "2021": {
+   "gesamt": 219.7,
+   "abgeleitet": true,
+   "quelleUrl": "https://www.tt.com/artikel/18684528/224-mio-euro-fuer-parteien-und-parlamentsklubs"
+  },
+  "2022": {
+   "gesamt": 224.0,
+   "quelleUrl": "https://www.meinbezirk.at/c-politik/im-jahr-2022-gibt-es-ingesamt-224-millionen-euro_a5269777"
+  },
+  "2023": {
+   "gesamt": 237.4,
+   "quelleUrl": "https://orf.at/stories/3344119/"
+  },
+  "2024": {
+   "gesamt": 273.0,
+   "sonder": 14.7,
+   "quelleUrl": "https://orf.at/stories/3380216/"
+  },
+  "2025": {
+   "gesamt": 266.0,
+   "quelleUrl": "https://orf.at/stories/3415351/"
+  }
  }
 }

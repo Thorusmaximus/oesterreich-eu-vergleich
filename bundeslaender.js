@@ -511,6 +511,10 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
   const fp = i => JSON.stringify([i.periode ?? null, i.laender.map(z => [z.code, z.wert])]);
   ergebnis.forEach(i => { const p = !TEST && vorher && vorher.indikatoren && vorher.indikatoren.find(z => z.id === i.id);
     i.geaendert = p ? (fp(p) === fp(i) ? (p.geaendert || vorher.aktualisiert || heute) : heute) : heute; });
+  // "Neu"-Zeichen: Datum, an dem eine Kennzahl erstmals auf der Seite stand (null = schon vor dem 15.12.2026 da; neue Kennzahlen bekommen das Datum des ersten Laufs)
+  const NEU_AB_HEUTE = ["stromnetz", "strompreis", "baubewilligungen", "baubewilligungenNeubau", "gemeindewohnungen", "genossenschaftswohnungen", "oeffiJahreskarte"];
+  ergebnis.forEach(i => { const p = !TEST && vorher && vorher.indikatoren && vorher.indikatoren.find(z => z.id === i.id);
+    i.seit = p ? (p.seit !== undefined ? p.seit : (NEU_AB_HEUTE.includes(i.id) ? "2026-12-15" : null)) : (vorher && vorher.indikatoren ? heute : null); });
   // Gesamtbild und Entwicklung: einmal über alle Kennzahlen, einmal nur über Kennzahlen mit Landeseinfluss (direkt oder teils)
   const rechneGesamt = erg => {
   const bilanz = LAENDER.map(l => {
