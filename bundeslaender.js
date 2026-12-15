@@ -610,7 +610,7 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
       if (g) { if (gs2.has(g.name)) return; gs2.add(g.name); const m = eintr.filter(q => g.ids.includes(q.id)), sm = m.reduce((t, q) => t + vor(q.u), 0); u = sm > 0 ? "besser" : sm < 0 ? "schlechter" : "unverändert"; name = g.name; }
       (u === "besser" ? bes : u === "schlechter" ? sch : gl).push({ id: e.id, name }); });
     const n = bes.length + sch.length + gl.length;
-    return { code: l.code, name: l.name, koalitionSeit: k.text, basis, bis, n, zuKurz: n < 5, besser: bes.length, schlechter: sch.length, unveraendert: gl.length, besserListe: bes, schlechterListe: sch };
+    return { code: l.code, name: l.name, koalitionSeit: k.text, basis, bis, n, zuKurz: n < 1, besser: bes.length, schlechter: sch.length, unveraendert: gl.length, besserListe: bes, schlechterListe: sch };
   });
   const seitAntritt = seitBerechnen(c => KOALITION_SEIT[c]);
   // Seit Beginn der Bundesregierung (Stocker, März 2025): Bezugsjahr 2024
