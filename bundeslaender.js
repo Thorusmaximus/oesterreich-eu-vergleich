@@ -52,7 +52,7 @@ const ZUST_LAND = {
   beschaeftigungsluecke: ["teils", "Kinderbetreuung und Pflegeangebote sind Landessache, Steuern, Karenz und Arbeitsrecht liegen beim Bund."],
   kinderbetreuung: ["direkt", "Kindergärten und Kinderbetreuung sind Landessache, die Länder bauen Plätze aus und legen Gebühren und Öffnungszeiten fest. Der Bund fördert den Ausbau mit."],
   stromnetz: ["kaum", "Die Netzentgelte legt die E-Control fest, nicht das Land."],
-  strompreis: ["kaum", "Die Preise setzen die Versorger fest, auch wenn sie großteils den Ländern gehören."],
+  strompreis: ["teils", "Die meisten Landesversorger gehören ganz oder mehrheitlich den Ländern (Eigentümer, Dividenden, Aufsichtsrat). Die Tarife legen die Unternehmen selbst fest."],
   sozialhilfe: ["direkt", "Mindestsicherung und Sozialhilfe regeln und bezahlen die Länder, der Bund gibt nur einen Rahmen vor."],
   raub: ["kaum", "Polizei und Strafrecht sind Bundessache, das Land wirkt nur über Prävention und Sozialpolitik mit."],
   treibhausgase: ["kaum", "Bestimmt überwiegend von der Industriestruktur und großen Anlagen, das Land wirkt über Klimaschutz, Raumordnung und Förderungen mit."],
