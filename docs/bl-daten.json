@@ -242,6 +242,318 @@
   }
  ],
  "regierungenStand": "2026-11-25",
+ "gebuehren": {
+  "stand": "2026-12-15",
+  "titel": "Kommunale Gebühren in vier Landeshauptstädten",
+  "kurz": "Wien, Graz, Linz und Salzburg: Müll, Wasser, Kanal, Hundeabgabe und Bewohnerparken für einen Modellhaushalt, Tarife 2026. Ohne Wertung und ohne Ranking.",
+  "info": "Ausgewählte Städte, nicht alle Landeshauptstädte: In Innsbruck, Klagenfurt, St. Pölten, Eisenstadt und Bregenz sind die Gebühren nicht gleich aufgebaut (nach Wohnfläche, Wohnraumzahl oder Berechnungsfläche statt nach Behälter, Zähler und WC) oder ließen sich nicht aus städtischen Quellen belegen. Deshalb stehen sie hier nicht. Modellhaushalt: 120-Liter-Restmüllbehälter wöchentlich, 1 WC, 100 m³ Wasser im Jahr, 1 Hund, 1 Bewohner-Parkkarte. Alle Beträge in Euro pro Jahr inklusive Umsatzsteuer, Tarife 2026. Es gibt bewusst keine Summe, weil die Wasser-Grundgebühr nicht in allen Städten belegt ist. Das ist reine Information und fließt nicht in die Rangfolge ein.",
+  "staedte": [
+   "Wien",
+   "Graz",
+   "Linz",
+   "Salzburg"
+  ],
+  "zeilen": [
+   {
+    "name": "Restmüll 120 l wöchentl.",
+    "zellen": [
+     {
+      "v": 288.97,
+      "f": [
+       1
+      ]
+     },
+     {
+      "v": 642.07,
+      "f": [
+       2
+      ]
+     },
+     {
+      "v": 364,
+      "f": [
+       3
+      ]
+     },
+     {
+      "v": 258.44,
+      "f": [
+       4
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Wasser 100 m³",
+    "zellen": [
+     {
+      "v": 227,
+      "f": [
+       5
+      ]
+     },
+     {
+      "v": 281,
+      "f": [
+       6
+      ]
+     },
+     {
+      "v": 147,
+      "f": [
+       7
+      ]
+     },
+     {
+      "v": 231.34,
+      "f": [
+       8
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Wasser Grund-/ Zählergebühr",
+    "zellen": [
+     {
+      "t": "offen",
+      "f": [
+       9
+      ]
+     },
+     {
+      "t": "offen",
+      "f": [
+       10
+      ]
+     },
+     {
+      "v": 164,
+      "f": [
+       11
+      ]
+     },
+     {
+      "t": "offen",
+      "f": [
+       12
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Kanal 100 m³, 1 WC",
+    "zellen": [
+     {
+      "v": 249,
+      "f": [
+       13
+      ]
+     },
+     {
+      "v": 263.01,
+      "f": [
+       14
+      ]
+     },
+     {
+      "v": 281.4,
+      "f": [
+       15
+      ]
+     },
+     {
+      "v": 248,
+      "f": [
+       16
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hunde-abgabe",
+    "zellen": [
+     {
+      "v": 72,
+      "f": [
+       17
+      ]
+     },
+     {
+      "v": 0,
+      "f": [
+       18
+      ]
+     },
+     {
+      "v": 54,
+      "f": [
+       19
+      ]
+     },
+     {
+      "v": 50,
+      "f": [
+       20
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Bewohner-parken",
+    "zellen": [
+     {
+      "v": 156,
+      "f": [
+       21
+      ]
+     },
+     {
+      "v": 144,
+      "f": [
+       22
+      ]
+     },
+     {
+      "v": 61.1,
+      "f": [
+       23
+      ]
+     },
+     {
+      "v": 57,
+      "f": [
+       24
+      ]
+     }
+    ]
+   }
+  ],
+  "fussnoten": {
+   "1": "Tarif Müllabfuhr der Stadt Wien (MA 48), Stand 2026. 2027 steigt er um 4,5 %.",
+   "2": "Holding Graz, Tarif A 2026, Gesamtgebühr ohne Kompostbonus. Mit Kompostbonus 551,43 €.",
+   "3": "7,00 € je Entleerung (120 l, ohne Hinaustragen) × 52; Tarif laut LINZ AG ab 1.7.2026.",
+   "4": "4,97 € je Entleerung × 52, ohne Grundgebühr (Stadt Salzburg, Abfallwirtschaftsgebühr 2026).",
+   "5": "2,27 € je m³ inkl. 10 % USt. (Stadt Wien).",
+   "6": "2,81 € je m³ inkl. USt., gültig ab 1.2.2026 (Holding Graz).",
+   "7": "1,47 € je m³ inkl. USt., laut LINZ AG ab 1.10.2026; die Vorstufe lag bei 1,36 €.",
+   "8": "2,3134 € je m³ inkl. USt. laut Gebührenfolder der Stadt, Tarifstand dort ab 1.2.2026 (Salzburg AG nennt 1.1.2026). Ohne Zählermiete.",
+   "9": "Wien erhebt zusätzlich eine Wasserzählergebühr nach Anschlussgröße, die hier nicht eingerechnet ist.",
+   "10": "Graz nennt Instandhaltungskosten für die Anschlussleitung (7,92 € pro Monat bei Leitungen unter DN 50). Ob sie für den Modellhaushalt gilt, ist nicht belegt.",
+   "11": "Zählermiete 52,88 € plus Infrastrukturbeitrag 111,12 € laut LINZ AG ab 1.10.2026. Annahme: Zähler mit 4 m³/h, Anschluss DN 25.",
+   "12": "Die Zählermiete für Salzburg war in den städtischen Quellen nicht zu finden.",
+   "13": "Abwassergebühr 2,49 € je m³ inkl. USt. (Stadt Wien).",
+   "14": "Pauschale 239,10 € netto je WC bis 120 m³ plus 10 % USt. (Stadt Graz, Kanalabgabenordnung). Die Bruttorechnung ist von uns.",
+   "15": "Grundentgelt 218,40 € je Klosett plus 0,63 € je m³, inkl. USt., gültig 1.7.2026 bis 30.6.2027, wird jährlich indexiert (LINZ AG).",
+   "16": "2,48 € je m³ inkl. USt. (Stadt Salzburg, Kundmachung für 2026).",
+   "17": "Gilt bis Ende 2026. Ab 1.1.2027 beträgt sie 120 € je Hund.",
+   "18": "Graz hat die Hundeabgabe mit 1.1.2019 abgeschafft.",
+   "19": "54 € je Kalenderjahr (Stadt Linz).",
+   "20": "50 € laut Gebührenfolder der Stadt Salzburg, Stand Jänner 2026.",
+   "21": "13 € pro Monat.",
+   "22": "Bewohnerinnen und Bewohner in der Grünen Zone: 12 € je angefangenem Monat, ausgewiesen die günstigste Zone.",
+   "23": "Verwaltungsabgabe 40,10 € plus 21 € Bundesgebühr für ein Jahr (ein Zonenunterschied wird nicht genannt).",
+   "24": "114 € einmalig für bis zu zwei Jahre (93 € Verwaltungsabgabe plus 21 € Bundesgebühr), hier auf ein Jahr halbiert. Eine laufende Parkgebühr ist nicht belegt."
+  },
+  "quellen": [
+   {
+    "stadt": "Wien",
+    "links": [
+     [
+      "Wasser",
+      "https://www.wien.gv.at/amtswege/wasserbezugs-wasserzaehlergebuehr-meldung"
+     ],
+     [
+      "Abwasser",
+      "https://www.wien.gv.at/amtshelfer/umwelt/wasser/wasseranschluss/abwassergebuehr.html"
+     ],
+     [
+      "Müllabfuhr",
+      "https://www.wien.gv.at/umwelt/ma48/entsorgung/muellabfuhr/"
+     ],
+     [
+      "Hundeabgabe (ORF Wien)",
+      "https://wien.orf.at/stories/3382222/"
+     ],
+     [
+      "Parkpickerl (ORF Wien)",
+      "https://wien.orf.at/stories/3319878"
+     ]
+    ]
+   },
+   {
+    "stadt": "Graz",
+    "links": [
+     [
+      "Restmülltarife",
+      "https://www.holding-graz.at/de/abfall-holding-graz/restmuelltarife/"
+     ],
+     [
+      "Preisblatt Wasser 2026",
+      "https://www.holding-graz.at/wp-content/uploads/2026/01/Preisblatt-Wasserwirtschaft-2026-barrierefrei.pdf"
+     ],
+     [
+      "Kanalbenützungsgebühr",
+      "https://www.graz.at/cms/beitrag/10068551/7746684/Kanalbenuetzungsgebuehr.html"
+     ],
+     [
+      "Hundeabgabe",
+      "https://www.graz.at/cms/beitrag/10025631/7911309/Hundeabgabe_Hundesteuer.html"
+     ],
+     [
+      "Bewohner-Parken Grüne Zone",
+      "https://www.graz.at/cms/beitrag/10072121/7932131/Gruene_Zone_Ausnahmegenehmigung_Bewohnerinnen.html"
+     ]
+    ]
+   },
+   {
+    "stadt": "Linz",
+    "links": [
+     [
+      "Abfallentgelte 2026",
+      "https://www.linzag.at/media/dokumente/abfall_3/Abfallentgelte_Haushalte_2026.pdf"
+     ],
+     [
+      "Wassertarife",
+      "https://www.linzag.at/media/dokumente/wasser_2/wassertarife.pdf"
+     ],
+     [
+      "Tarifordnung Kanal",
+      "https://www.linzag.at/media/dokumente/abwasser_1/Tarifordnung_Kanalordnung.pdf"
+     ],
+     [
+      "Hundeabgabe",
+      "https://www.linz.at/serviceguide/viewchapter.php?chapter_id=123259"
+     ],
+     [
+      "Bewohnerparkkarte",
+      "https://www.linz.at/bewohnerparkkarte.asp"
+     ]
+    ]
+   },
+   {
+    "stadt": "Salzburg",
+    "links": [
+     [
+      "Abfallwirtschaftsgebühr 2026",
+      "https://www.stadt-salzburg.at/fileadmin/landingpages/abfall/abfallwirtschatfsgebuehr_2026_web.pdf"
+     ],
+     [
+      "Kanalbenützungsgebühr 2026",
+      "https://www.stadt-salzburg.at/fileadmin/user_upload/04013/kanalbenuetzungsgebuehr.pdf"
+     ],
+     [
+      "Gebührenfolder 2026 (Wasser, Hund)",
+      "https://stadt-salzburg.at/fileadmin/landingpages/statistik/pdf/aktuell_gebuehrenfolder_2026.pdf"
+     ],
+     [
+      "Parkpickerl",
+      "https://www.stadt-salzburg.at/parkpickerl"
+     ]
+    ]
+   }
+  ]
+ },
  "indikatoren": [
   {
    "id": "bip",
