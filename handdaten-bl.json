@@ -1089,5 +1089,94 @@
     null
    ]
   }
+ },
+ "mietwohnungen": {
+  "quelle": "Statistik Austria, Mikrozensus Wohnen 2025 (Verteilung der Hauptmietwohnungen nach Mietverhältnis, Pressemitteilung vom 13.3.2026)",
+  "url": "https://www.statistik.at/fileadmin/announcement/2026/03/20260313Wohnen2025Q4.pdf",
+  "jahr": "2025",
+  "vorjahr": null,
+  "hauptmiet1000": {
+   "AT11": 32.0,
+   "AT21": 96.6,
+   "AT12": 217.8,
+   "AT31": 237.4,
+   "AT32": 97.7,
+   "AT22": 192.3,
+   "AT33": 115.5,
+   "AT34": 62.2,
+   "AT13": 748.8
+  },
+  "gemeinde": {
+   "AT21": [
+    10.7,
+    null
+   ],
+   "AT12": [
+    8.1,
+    null
+   ],
+   "AT31": [
+    2.8,
+    null
+   ],
+   "AT32": [
+    3.6,
+    null
+   ],
+   "AT22": [
+    7.6,
+    null
+   ],
+   "AT33": [
+    11.6,
+    null
+   ],
+   "AT34": [
+    10.3,
+    null
+   ],
+   "AT13": [
+    25.9,
+    null
+   ]
+  },
+  "genossenschaft": {
+   "AT11": [
+    70.4,
+    null
+   ],
+   "AT21": [
+    53.4,
+    null
+   ],
+   "AT12": [
+    56.3,
+    null
+   ],
+   "AT31": [
+    58.5,
+    null
+   ],
+   "AT32": [
+    39.4,
+    null
+   ],
+   "AT22": [
+    36.2,
+    null
+   ],
+   "AT33": [
+    27.4,
+    null
+   ],
+   "AT34": [
+    26.4,
+    null
+   ],
+   "AT13": [
+    28.7,
+    null
+   ]
+  }
  }
 }

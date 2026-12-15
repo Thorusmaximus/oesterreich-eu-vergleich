@@ -12,6 +12,7 @@ var PAARE_BL = [
   { titel: "Immobilienpreise", ids: ["kaufpreise","kaufpreisWohnungen","kaufpreisHaeuser"], labels: ["Durchschnitt","Wohnungen","Häuser"] },
   { titel: "Schulleistung (4. Schulstufe)", ids: ["schulMathe","schulLesen"], labels: ["Mathematik","Lesen"], suche: "pisa schule schüler volksschule bildung lernstand kompetenz ikm" },
   { titel: "Baubewilligungen", ids: ["baubewilligungen","baubewilligungenNeubau"], labels: ["Alle Wohnungen","Neubau"], suche: "bauen neubau wohnungen wohnbau baugenehmigung bewilligung" },
+  { titel: "Mietwohnungen", ids: ["gemeindewohnungen","genossenschaftswohnungen"], labels: ["Gemeinde","Genossenschaft"], suche: "gemeindewohnung genossenschaft gemeinnützig gefördert mietwohnung sozialer wohnbau" },
   { titel: "Strom", ids: ["stromnetz","strompreis"], labels: ["Netzkosten","Landesversorger"], suche: "strom energie netz netzentgelte energiepreis versorger" },
   { titel: "Treibhausgase", ids: ["treibhausgase","treibhausgaseRueckgang"], labels: ["Je Einwohner","Seit 2005"], suche: "klima co2 emissionen klimaschutz umwelt" },
   { titel: "Lebenserwartung", ids: ["lebenserwartung","lebenserwartung65"], labels: ["Bei Geburt","Mit 65"] },
