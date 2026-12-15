@@ -33,6 +33,6 @@ function tabelle(titel, d, jahre) {
   console.log("(Name | Code | Jahr | Hauptstadtregion | Land | Differenz in Prozentpunkten)");
 }
 (async () => {
-  try { tabelle("Arbeitslosenquote %", await hol("lfst_r_lfu3rt", "sex=T&age=Y15-74&unit=PC&lastTimePeriod=4"), ["2025", "2024", "2023"]); } catch (e) { console.log("FEHLER Arbeitslosigkeit: " + e.message); }
+  try { tabelle("Arbeitslosenquote %", await hol("lfst_r_lfu3rt", "sex=T&age=Y15-74&isced11=TOTAL&unit=PC&lastTimePeriod=4"), ["2025", "2024", "2023"]); } catch (e) { console.log("FEHLER Arbeitslosigkeit: " + e.message); }
   try { tabelle("Armut oder soziale Ausgrenzung %", await hol("ilc_peps11n", "unit=PC&lastTimePeriod=4"), ["2025", "2024", "2023"]); } catch (e) { console.log("FEHLER Armut: " + e.message); }
 })();
