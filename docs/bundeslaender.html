@@ -88,10 +88,11 @@ function antrittTab(Q, tid, titel, bund){
     return z; }).join("");
   return h + zbtn(tid,0,"Alle "+L.length) + '</div>';
 }
+function passtFilter(i){ if(FW && (FW==='mit' ? i.typ==='neutral' : i.typ!=='neutral')) return false; if(FZ && i.zustaendig!==FZ) return false; return true; }
 function kartenListe(l){
   var out = [], gesehen = {};
   l.forEach(function(i){
-    var p = paarBL(i.id), v = p ? p.ids.filter(function(id){ return l.some(function(z){return z.id===id;}); }) : [];
+    var p = paarBL(i.id), v = p ? p.ids.filter(function(id){ return l.some(function(z){return z.id===id && passtFilter(z);}); }) : [];
     if(!p || v.length<2){ out.push(tile(i)); return; }
     if(gesehen[p.titel]) return; gesehen[p.titel] = true;
     var cur = AUSWAHL[p.titel] && v.indexOf(AUSWAHL[p.titel])>=0 ? AUSWAHL[p.titel] : v[0];
@@ -193,7 +194,7 @@ function seite(){
   kmInit();
   var su=document.getElementById("suche"); su.oninput=function(){ FQ=su.value; filtere(); };
   document.getElementById("fbtn").onclick=function(){ FOFF=!FOFF; document.getElementById("fbox").classList.toggle("offen",FOFF); this.setAttribute("aria-expanded",FOFF); };
-  [["fg","FG"],["fw","FW"],["fz","FZ"]].forEach(function(p){ document.getElementById(p[0]).onchange=function(){ if(p[1]==="FG") FG=this.value; else if(p[1]==="FW") FW=this.value; else FZ=this.value; filtere(); }; });
+  [["fg","FG"],["fw","FW"],["fz","FZ"]].forEach(function(p){ document.getElementById(p[0]).onchange=function(){ if(p[1]==="FG") FG=this.value; else if(p[1]==="FW") FW=this.value; else FZ=this.value; if(p[1]==="FG"){ filtere(); return; } var yy=window.scrollY; seite(); window.scrollTo(0,yy); }; });
   filtere();
   document.getElementById("hl").onchange = function(){ hl = this.value; seite(); };
 }
