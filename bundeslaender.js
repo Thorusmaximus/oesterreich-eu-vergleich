@@ -51,6 +51,8 @@ const ZUST_LAND = {
   teilzeit: ["teils", "Kinderbetreuung und Pflegeangebote sind Landessache, Steuern, Karenz und Arbeitsrecht liegen beim Bund."],
   beschaeftigungsluecke: ["teils", "Kinderbetreuung und Pflegeangebote sind Landessache, Steuern, Karenz und Arbeitsrecht liegen beim Bund."],
   kinderbetreuung: ["direkt", "Kindergärten und Kinderbetreuung sind Landessache, die Länder bauen Plätze aus und legen Gebühren und Öffnungszeiten fest. Der Bund fördert den Ausbau mit."],
+  baubewilligungen: ["teils", "Die Länder regeln Raumordnung, Widmung und Bauordnung und fördern den Wohnbau, die Bewilligung erteilen die Gemeinden."],
+  baubewilligungenNeubau: ["teils", "Die Länder regeln Raumordnung, Widmung und Bauordnung und fördern den Wohnbau, die Bewilligung erteilen die Gemeinden."],
   stromnetz: ["kaum", "Die Netzentgelte legt die E-Control fest, nicht das Land."],
   strompreis: ["teils", "Die meisten Landesversorger gehören ganz oder mehrheitlich den Ländern (Eigentümer, Dividenden, Aufsichtsrat). Die Tarife legen die Unternehmen selbst fest."],
   sozialhilfe: ["direkt", "Mindestsicherung und Sozialhilfe regeln und bezahlen die Länder, der Bund gibt nur einen Rahmen vor."],
@@ -366,6 +368,14 @@ async function handIndikatoren(ctx) {
   const spr = raw.strompreis;
   if (spr) out.push(mk({ id: "strompreis", name: "Strompreis Landesversorger", gruppe: 1, dez: 0, suffix: " €", typ: "niedrig", diffEinheit: "Euro", einheit: "Jahreskosten für Strom beim lokalen Anbieter, Haushalt mit 3.500 kWh, inklusive Netz, Steuern und Abgaben, in Euro pro Jahr", rangText: "Rang 1 = niedrigste Kosten",
     erklaerung: "Was ein Haushalt mit 3.500 kWh im Jahr beim Versorger im Netzgebiet des Landes zahlt (E-Control Strompreismonitor, Oktober 2026, inklusive Netz, Steuern und Abgaben). Darunter steht der Anbieter. Gewertet wird: niedrigere Kosten gelten als besser. Die Preise setzen allerdings die Unternehmen fest, auch wenn die meisten ganz oder großteils den Ländern oder Landeshauptstädten gehören. Darin sind die Netzkosten bereits enthalten. Wer den Anbieter wechselt, zahlt oft deutlich weniger, daher zeigt der Wert den Preis beim Landesversorger, nicht den günstigsten im Land. Der Preis kann sich im Lauf des Jahres ändern." }, spr.werte, spr, (c, y, n) => n, (code) => spr.anbieter[code]));
+  const bb = raw.baubewilligungen;
+  if (bb) {
+    const bz = (w) => (code, y) => num(w[code][0]) + " Wohnungen";
+    out.push(mk({ id: "baubewilligungen", name: "Baubewilligungen Wohnungen", gruppe: 1, dez: 1, suffix: "", typ: "neutral", diffEinheit: "je 1.000 Einwohner", einheit: "Bewilligte Wohnungen (inklusive An-, Auf- und Umbauten) je 1.000 Einwohner, darunter die Zahl der Wohnungen", rangText: "Rang 1 = meiste bewilligte Wohnungen je Einwohner",
+      erklaerung: "Für wie viele Wohnungen im Jahr 2025 eine Baubewilligung erteilt wurde, je 1.000 Einwohner (Statistik Austria, vorläufige Zahlen). Enthalten sind Wohnungen in neuen Gebäuden und durch An-, Auf- und Umbauten. Darunter steht die Zahl der Wohnungen. Ohne Wertung, wie bei Österreich. Eine Bewilligung ist noch keine fertige Wohnung. Es gibt keinen Pfeil, weil das Vorjahr in anderer Abgrenzung veröffentlicht wurde." }, bb.werte, bb, (c, y, n) => n / pop[y][c] * 1000, bz(bb.werte)));
+    out.push(mk({ id: "baubewilligungenNeubau", name: "Baubewilligungen Neubau", gruppe: 1, dez: 1, suffix: "", typ: "neutral", diffEinheit: "je 1.000 Einwohner", einheit: "Bewilligte Wohnungen in neuen Gebäuden je 1.000 Einwohner, darunter die Zahl der Wohnungen", rangText: "Rang 1 = meiste bewilligte Neubauwohnungen je Einwohner",
+      erklaerung: "Für wie viele Wohnungen in neuen Gebäuden (Ein- und Zweifamilienhäuser, Wohnbauten mit drei oder mehr Wohnungen, andere neue Gebäude) 2025 eine Baubewilligung erteilt wurde, je 1.000 Einwohner (Statistik Austria, vorläufige Zahlen). Darunter steht die Zahl der Wohnungen. Ohne Wertung, wie bei Österreich. Es gibt keinen Pfeil, weil das Vorjahr in anderer Abgrenzung veröffentlicht wurde." }, bb.neubau, bb, (c, y, n) => n / pop[y][c] * 1000, bz(bb.neubau)));
+  }
   const tg = raw.thg;
   if (tg) {
     out.push(mk({ id: "treibhausgase", name: "Treibhausgase je Einwohner", gruppe: 2, dez: 1, suffix: " t", typ: "neutral", diffEinheit: "Tonnen je Einwohner", einheit: "Treibhausgas-Emissionen (inklusive Emissionshandel) in Tonnen CO2-Äquivalent je Einwohner und Jahr", rangText: "Rang 1 = höchster Ausstoß je Einwohner",

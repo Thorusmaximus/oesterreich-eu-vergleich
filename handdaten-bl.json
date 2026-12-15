@@ -1007,5 +1007,87 @@
     null
    ]
   }
+ },
+ "baubewilligungen": {
+  "quelle": "Statistik Austria, Baumaßnahmenstatistik, Pressemitteilung 24.4.2026 (vorläufig): bewilligte Wohnungen 2025, insgesamt und in neuen Gebäuden",
+  "url": "https://www.statistik.at/fileadmin/announcement/2026/04/20260424Baubewilligungen2025.pdf",
+  "jahr": "2025",
+  "vorjahr": null,
+  "werte": {
+   "AT11": [
+    1905,
+    null
+   ],
+   "AT21": [
+    2319,
+    null
+   ],
+   "AT12": [
+    6029,
+    null
+   ],
+   "AT31": [
+    6988,
+    null
+   ],
+   "AT32": [
+    2487,
+    null
+   ],
+   "AT22": [
+    5582,
+    null
+   ],
+   "AT33": [
+    6766,
+    null
+   ],
+   "AT34": [
+    2642,
+    null
+   ],
+   "AT13": [
+    12918,
+    null
+   ]
+  },
+  "neubau": {
+   "AT11": [
+    1537,
+    null
+   ],
+   "AT21": [
+    1393,
+    null
+   ],
+   "AT12": [
+    3877,
+    null
+   ],
+   "AT31": [
+    4401,
+    null
+   ],
+   "AT32": [
+    1595,
+    null
+   ],
+   "AT22": [
+    3398,
+    null
+   ],
+   "AT33": [
+    4911,
+    null
+   ],
+   "AT34": [
+    1963,
+    null
+   ],
+   "AT13": [
+    8906,
+    null
+   ]
+  }
  }
 }
