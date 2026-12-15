@@ -43,7 +43,7 @@ document.addEventListener("click",function(e){ var z=e.target.closest(".regz"); 
 var app = document.getElementById("app"), B = window.BL, hl = new URLSearchParams(location.search).get("hl") || "";
 var ZSTL = new URLSearchParams(location.search).get("zst") === "land" && B && B.bilanzLand; // Ansicht: nur Kennzahlen mit Landeseinfluss
 if(ZSTL){ B.indikatoren = B.indikatoren.filter(function(i){ return i.zustaendig !== "kaum"; }); B.bilanz = B.bilanzLand; B.seitAntritt = B.seitAntrittLand; B.seitBund = B.seitBundLand; }
-function ansicht(){ return '<div class="zst" id="zstl" role="group" aria-label="Ansicht"><span class="zl">Ansicht:</span><button type="button" data-ans=""'+(ZSTL?'':' class="on"')+'>Alle Kennzahlen</button><button type="button" data-ans="land"'+(ZSTL?' class="on"':'')+'>Nur mit Landeseinfluss</button>'+infoIcon("Nur Kennzahlen, bei denen das Land direkt oder teilweise Einfluss hat (Land: direkt oder teils). Gesamtbild, Entwicklung seit Regierungsantritt und Karte rechnen dann nur mit diesen Kennzahlen. Das sind weniger Kennzahlen, das Ergebnis ist also gröber.")+'</div>'; }
+function ansicht(){ return '<div class="zst" id="zstl" role="group" aria-label="Ansicht"><span class="zl">Ansicht:</span><button type="button" data-ans=""'+(ZSTL?'':' class="on"')+'>Alle Kennzahlen</button><button type="button" data-ans="land"'+(ZSTL?' class="on"':'')+'>Nur mit Landeseinfluss</button>'+infoIcon("Nur Kennzahlen, bei denen das Land direkt oder teilweise Einfluss hat (Land: direkt oder teils). Gesamtbild, Entwicklung seit Landesregierungsantritt und Karte rechnen dann nur mit diesen Kennzahlen. Das sind weniger Kennzahlen, das Ergebnis ist also gröber.")+'</div>'; }
 var PROPORZ = 'Proporz: Alle Parteien im Landtag ab einer bestimmten Stärke bekommen automatisch Sitze in der Landesregierung, im Verhältnis zu ihrem Wahlergebnis. Es wird keine Koalition verhandelt. In Niederösterreich und Oberösterreich gilt das bis heute, die übrigen Länder haben es abgeschafft.';
 var AUF = {};
 function zbtn(k, zu, auf){ return '<button type="button" class="zbtn" data-z="'+k+'" aria-expanded="'+!!AUF[k]+'">'+(AUF[k]?'Zuklappen ▴':auf+' ▾')+'</button>'; }
@@ -73,7 +73,7 @@ function gesamt(){
   return h + '<p class="note gshint">Beschreibt, wo ein Land steht, nicht die Arbeit der Landesregierung: Die meisten Kennzahlen hängen nur teilweise von der Landespolitik ab.</p>' + zbtn("ges",0,"Alle "+B.bilanz.length) + '</div>';
 }
 var SA_OFFEN = "";
-function antritt(){ return antrittTab(B.seitAntritt, "seitantritt", "Seit Regierungsantritt", false) + antrittTab(B.seitBund, "seitbund", "Seit Antritt der Bundesregierung", true); }
+function antritt(){ return antrittTab(B.seitAntritt, "seitantritt", "Seit Landesregierungsantritt", false) + antrittTab(B.seitBund, "seitbund", "Seit Antritt der Bundesregierung", true); }
 function antrittTab(Q, tid, titel, bund){
   if(!Q) return "";
   if(bund && Q.filter(function(a){ return !a.zuKurz; }).length < 5) return ""; // erscheint automatisch, sobald genug Daten nach dem Antritt vorliegen
