@@ -641,7 +641,7 @@ const INDICATORS = [
     filter: "unit=P_HTHAB&wstatus=PRACT&med_spec=PHYS", // praktizierende Ärzte je 100.000 Einwohner
     maxAlter: 30, dez: 0, suffix: "", diffEinheit: "je 100.000 Einwohner", minLaender: 18,
     einheit: "Praktizierende Ärztinnen und Ärzte je 100.000 Einwohner", rangText: "Rang 1 = meiste Ärzte je Einwohner",
-    typ: "hoch", schwelle: 5, schwelleFix: true, ausblenden2025: false,
+    typ: "neutral", schwelle: 5, schwelleFix: true, ausblenden2025: false,
     hinweis: "Gezählt werden praktizierende Ärztinnen und Ärzte. Die Zahl sagt nichts über Wartezeiten oder die Qualität der Versorgung. In Ländern mit vielen Wahlärzten oder Teilzeitstellen kann die tatsächliche Behandlungskapazität kleiner sein, als die Zahl vermuten lässt.", mock: { base: 400, step: 10 } }
   ,{ id: "pflegekraefte", name: "Pflegekräfte", takt: "jahr", dataset: "hlth_rs_prs2",
     filter: "unit=P_HTHAB&wstatus=PRACT&med_spec=NRS", // praktizierende Pflegefachkräfte je 100.000 Einwohner
