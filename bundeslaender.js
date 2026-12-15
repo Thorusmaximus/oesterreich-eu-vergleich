@@ -360,8 +360,11 @@ async function handIndikatoren(ctx) {
         erklaerung: "Um wie viele Prozentpunkte die Beschäftigungsquote der Männer (20 bis 64 Jahre) über der der Frauen liegt. Ohne Wertung. Hinter der Lücke stehen viele Gründe, zum Beispiel Kinderbetreuung, Teilzeit und persönliche Entscheidungen. Pfeil = Veränderung zum Vorjahr." }, w, q("Eurostat (lfst_r_lfe2emprt), Arbeitskräfteerhebung", "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2emprt/default/table"), id));
     } catch (e) { console.error("   (Beschäftigungslücke: " + e.message + ")"); }
     try { // Investitionsquote: Bruttoanlageinvestitionen aller Sektoren in % der Wirtschaftsleistung (zwei Eurostat-Tabellen, neuestes Jahr mit Daten für alle neun Länder)
-      const hol = async (ds, filter) => { const r = await fetch(`${ctx.BASE}${ds}?format=JSON&lang=EN&${filter}&sinceTimePeriod=2020&${LAENDER.map(l => "geo=" + l.code).join("&")}`); if (!r.ok) throw new Error(`${ds}: HTTP ${r.status}`); return ctx.parse(await r.json()); };
-      const inv = await hol("nama_10r_2gfcf", "nace_r2=TOTAL&unit=MIO_EUR"), bp = await hol("nama_10r_2gdp", "unit=MIO_EUR");
+      const hol = async (ds, filter) => { const r = await fetch(`${ctx.BASE}${ds}?format=JSON&lang=EN&${filter}&sinceTimePeriod=2020&${LAENDER.map(l => "geo=" + l.code).join("&")}`); if (!r.ok) throw new Error(`${ds} (${filter}): HTTP ${r.status} ${(await r.text()).slice(0, 300)}`); return ctx.parse(await r.json()); };
+      let inv = null, fehl = [];
+      for (const f of ["nace_r2=TOTAL&unit=MIO_EUR", "nace_r2=TOTAL", "unit=MIO_EUR"]) { try { inv = await hol("nama_10r_2gfcf", f); break; } catch (e) { fehl.push(e.message); } }
+      if (!inv) throw new Error(fehl.join(" | "));
+      const bp = await hol("nama_10r_2gdp", "unit=MIO_EUR");
       const gut = y => LAENDER.every(l => inv[l.code]?.[y] != null && bp[l.code]?.[y] > 0);
       const ya = ["2025", "2024", "2023", "2022", "2021"].find(gut);
       if (!ya) console.error("   (Investitionsquote: keine Jahre mit Daten für alle Länder; Beispiel AT13: " + JSON.stringify(inv.AT13) + ")");
