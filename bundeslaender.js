@@ -620,6 +620,6 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
   const GA = rechneGesamt(ergebnis), GL = rechneGesamt(ergebnis.filter(i => i.zustaendig !== "kaum"));
   const { bilanz, seitAntritt, seitBund } = GA;
   return { aktualisiert: new Date().toISOString().slice(0, 10), beispiel: TEST, quelle: "Eurostat (Regionaldaten, NUTS 2)", jahreTrend: JAHRE_TREND, gruppen: GRUPPEN,
-    laender: LAENDER.map(l => ({ ...l, regierung: REGIERUNGEN[l.code] })), staedte: STAEDTE, regierungenStand: REGIERUNGEN_STAND, indikatoren: ergebnis, bilanz, staedteBilanz, seitAntritt, seitBund, bilanzLand: GL.bilanz, seitAntrittLand: GL.seitAntritt, seitBundLand: GL.seitBund };
+    laender: LAENDER.map(l => ({ ...l, regierung: REGIERUNGEN[l.code] })), staedte: STAEDTE, regierungenStand: REGIERUNGEN_STAND, gebuehren: (() => { try { return JSON.parse(require("fs").readFileSync(__dirname + "/handdaten-bl.json", "utf8")).gebuehrenStaedte || null; } catch (e) { return null; } })(), indikatoren: ergebnis, bilanz, staedteBilanz, seitAntritt, seitBund, bilanzLand: GL.bilanz, seitAntrittLand: GL.seitAntritt, seitBundLand: GL.seitBund };
 }
 module.exports = { berechneBundeslaender };

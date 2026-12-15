@@ -738,3 +738,20 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .btile .zfoot .zbg .zst-b,.btile .zfoot .zbg .zst-b.z-neu{margin-left:0}
 .btile .zfoot .more,.btile .zfoot .more *{white-space:nowrap;flex:none}
 .btile .zfoot{flex-wrap:nowrap}
+/* Kommunale Gebühren (Bundesländer-Seite) */
+.gebw{overflow-x:auto;margin:8px 0}
+.gebt{border-collapse:collapse;width:100%;font-size:.82rem}
+.gebt th,.gebt td{padding:6px 5px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;font-variant-numeric:tabular-nums}
+.gebt thead th{font-size:.74rem;font-weight:700;color:var(--mut)}
+.gebt tbody th{text-align:left;font-weight:600;min-width:7.2em}
+.gebt .gt{font-size:.72rem;color:var(--mut);font-style:italic}
+.gfn{font-size:.62rem;margin-left:1px;color:var(--mut)}
+.gfnl{margin:8px 0 8px 1.3em;padding:0;font-size:.76rem;color:var(--mut);line-height:1.45}
+.gfnl li{margin:0 0 3px}
+.gq{margin:2px 0;line-height:1.5}
+@media (max-width:480px){.gebt{font-size:.74rem}.gebt th,.gebt td{padding:5px 3px}.gebt tbody th{min-width:6em}}
+@media (max-width:480px){.gebt tbody th{min-width:0;width:27%}.gebt{font-size:.72rem}.gebt .gt{font-size:.66rem}}
+.gebt{table-layout:fixed}.gebt thead th:first-child{width:29%}.gebt th,.gebt td{overflow-wrap:anywhere}
+@media (max-width:480px){.gebt tbody th{width:29%}.gebt th,.gebt td{padding:5px 2px}}
+.gebt thead th{white-space:nowrap;overflow-wrap:normal;font-size:.7rem}.gebt td{white-space:nowrap;overflow-wrap:normal}.gebt thead th:first-child{width:27%}
+@media (max-width:480px){.gebt tbody th{width:27%;font-size:.7rem}.gebt td{font-size:.7rem}.gebt thead th{font-size:.64rem}.gfn{font-size:.55rem}}

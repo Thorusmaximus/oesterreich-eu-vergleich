@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Die neun Bundesländer im Vergleich.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=9a774f23">
+<link rel="stylesheet" href="style.css?v=09365004">
 </head>
 <body>
 <main>
@@ -156,9 +156,24 @@ function filtere(){
   });
   var info = document.getElementById('fzahl'); if(info){ var n = app.querySelectorAll('.btile:not([hidden])').length; info.textContent = (q||FG||FW||FZ) ? (n ? n+' Kennzahlen gefunden' : 'Keine Kennzahl gefunden') : ''; }
 }
+function gebuehren(){
+  var G = B.gebuehren; if(!G || !G.zeilen) return "";
+  var fmt = function(x){ return x.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2}); };
+  var h = '<div class="card"><h2>'+G.titel+infoIcon(G.info)+'</h2>';
+  if(!AUF.geb) return h+'<div class="note">'+G.kurz+'</div>'+zbtn("geb",0,"Anzeigen")+'</div>';
+  var fn = Object.keys(G.fussnoten).sort(function(a,b){ return a-b; });
+  var sup = function(c){ return c.f ? c.f.map(function(n){ return '<sup class="gfn">'+n+'</sup>'; }).join("") : ""; };
+  h += '<div class="gebw"><table class="gebt"><thead><tr><th></th>'+G.staedte.map(function(s){ return '<th>'+s+'</th>'; }).join("")+'</tr></thead><tbody>'
+    + G.zeilen.map(function(z){ return '<tr><th>'+z.name+'</th>'+z.zellen.map(function(c){ return '<td>'+(c.v!=null ? fmt(c.v) : '<span class="gt">'+c.t+'</span>')+sup(c)+'</td>'; }).join("")+'</tr>'; }).join("")
+    + '</tbody></table></div>'
+    + '<p class="note">Beträge in Euro pro Jahr inkl. USt., Tarife 2026, Modellhaushalt: 120-l-Restmüllbehälter wöchentlich, 1 WC, 100 m³ Wasser, 1 Hund. Keine Summe, weil die Wasser-Grundgebühr nicht überall belegt ist. Ohne Wertung. Stand: '+datum(G.stand)+'.</p>'
+    + '<ol class="gfnl">'+fn.map(function(n){ return '<li value="'+n+'">'+G.fussnoten[n]+'</li>'; }).join("")+'</ol>'
+    + '<p class="note"><b>Quellen</b></p>' + G.quellen.map(function(q){ return '<p class="note gq"><b>'+q.stadt+':</b> '+q.links.map(function(l){ return '<a href="'+l[1]+'" rel="noopener">'+l[0]+'</a>'; }).join(" · ")+'</p>'; }).join("");
+  return h + zbtn("geb",0,"Anzeigen") + '</div>';
+}
 function seite(){
   if(!B || !B.indikatoren || !B.indikatoren.length){ app.innerHTML = '<div class="card"><p>Die Bundesländer-Daten werden beim nächsten Datenabruf geladen. Bitte später wiederkommen.</p></div>' + fussnote(); return; }
-  var h = (B.beispiel ? banner() : "") + ansicht() + regierungen() + gesamt() + antritt() + kmHtml();
+  var h = (B.beispiel ? banner() : "") + ansicht() + regierungen() + gesamt() + antritt() + kmHtml() + gebuehren();
   h += '<div class="leiste">'+filterBar()+'<span class="hlw"><label class="note" for="hl">Bundesland hervorheben: </label><select id="hl"><option value="">keines</option>'+B.laender.map(function(l){ return '<option value="'+l.code+'"'+(hl===l.code?" selected":"")+'>'+l.name+'</option>'; }).join("")+'</select></span></div><p class="note fzahl" id="fzahl" aria-live="polite"></p>';
   var versteckt = B.indikatoren.filter(function(i){ return i.ausgeblendet; });
   if(FANS){ var al = B.indikatoren.filter(function(i){ return !i.ausgeblendet && (FANS==="az" || istNeuBL(i)); });
