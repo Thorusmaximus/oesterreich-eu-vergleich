@@ -59,7 +59,6 @@ const ZUST_LAND = {
   sterblichkeitBehandelbar: ["teils", "Die Länder tragen die Spitäler und einen Großteil der Versorgung, die Kassenverträge und Gesetze liegen bei Bund und Sozialversicherung."],
   sterblichkeitPraeventabel: ["kaum", "Bestimmt überwiegend von Lebensstil, Bildung, Einkommen und Bundesgesetzen. Die Länder wirken über Prävention und Gesundheitsförderung nur teilweise mit."],
   investitionsquote: ["teils", "Das Land beeinflusst Standort- und Wirtschaftsförderung, Landesinvestitionen und Wohnbau. Konjunktur, Großprojekte und Bundesinvestitionen bestimmen den größeren Teil."],
-  investitionsquotePrivat: ["teils", "Das Land beeinflusst Standort- und Wirtschaftsförderung, Landesinvestitionen und Wohnbau. Konjunktur, Großprojekte und Bundesinvestitionen bestimmen den größeren Teil."],
   oeffiHaushalte: ["teils", "Die Länder bestellen und finanzieren den regionalen Verkehr über die Verkehrsverbünde mit. Bahn und Bundestickets sind Bundessache, der Anteil hängt auch von Stadt und Land ab."],
   oeffiJahreskarte: ["teils", "Die Länder sind Eigentümer der Verkehrsverbünde und finanzieren sie mit, die Tarife legen sie mit fest. Bahn und Fernverkehr sind Bundessache."],
   strompreis: ["teils", "Die meisten Landesversorger gehören ganz oder mehrheitlich den Ländern (Eigentümer, Dividenden, Aufsichtsrat). Die Tarife legen die Unternehmen selbst fest."],
@@ -364,21 +363,17 @@ async function handIndikatoren(ctx) {
       const hol = async (ds, filter) => { const r = await fetch(`${ctx.BASE}${ds}?format=JSON&lang=EN&${filter}&sinceTimePeriod=2020&${LAENDER.map(l => "geo=" + l.code).join("&")}`); if (!r.ok) throw new Error(`${ds} (${filter}): HTTP ${r.status} ${(await r.text()).slice(0, 300)}`); return ctx.parse(await r.json()); };
       const probier = async (fl) => { const fehl = []; for (const f of fl) { try { return await hol("nama_10r_2gfcf", f); } catch (e) { fehl.push(e.message); } } console.error("   (Investitionen nicht abrufbar: " + fehl.join(" | ") + ")"); return null; };
       const inv = await probier(["nace_r2=TOTAL&sector=S1&currency=EUR", "nace_r2=TOTAL&sector=S1&currency=MIO_EUR"]);
-      const stat = await probier(["nace_r2=TOTAL&sector=S13&currency=EUR"]);
       const bp = await hol("nama_10r_2gdp", "unit=MIO_EUR");
       const gut = (d, y) => LAENDER.every(l => d[l.code]?.[y] != null && bp[l.code]?.[y] > 0);
       const quote = (d, c, y) => d[c]?.[y] != null && bp[c]?.[y] > 0 ? d[c][y] / bp[c][y] * 100 : null;
-      const baue = (d, id, name, einheit, rangText, erklaerung) => {
+      const baue = (d, kid, name, einheit, rangText, erklaerung) => {
         const ya = ["2025", "2024", "2023", "2022", "2021"].find(y => gut(d, y)); if (!ya) { console.error("   (" + name + ": keine Jahre mit Daten für alle Länder)"); return; }
         const yv = String(+ya - 1), w = {}; LAENDER.forEach(l => { w[l.code] = [quote(d, l.code, ya), quote(d, l.code, yv)]; });
         console.error("   " + name + " " + ya + ": " + LAENDER.map(l => l.code + " " + w[l.code][0].toFixed(1)).join(", "));
-        out.push(mk({ id, name, gruppe: 0, dez: 1, suffix: " %", typ: "neutral", diffEinheit: "Prozentpunkte", einheit, rangText, erklaerung }, w, { quelle: "Eurostat (nama_10r_2gfcf durch nama_10r_2gdp), Regionale Gesamtrechnungen", url: "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_2gfcf/default/table", jahr: ya, vorjahr: yv }, id));
+        out.push(mk({ id: kid, name, gruppe: 0, dez: 1, suffix: " %", typ: "neutral", diffEinheit: "Prozentpunkte", einheit, rangText, erklaerung }, w, { quelle: "Eurostat (nama_10r_2gfcf durch nama_10r_2gdp), Regionale Gesamtrechnungen", url: "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_2gfcf/default/table", jahr: ya, vorjahr: yv }, (c, y, n) => n));
       };
       if (inv) baue(inv, "investitionsquote", "Investitionsquote", "Bruttoanlageinvestitionen aller Sektoren in % der Wirtschaftsleistung (BRP)", "Rang 1 = höchste Investitionsquote",
         "Wie viel in einem Land im Jahr investiert wird (Maschinen, Anlagen, Gebäude, Bauten, Infrastruktur), im Verhältnis zur Wirtschaftsleistung. Enthalten sind Investitionen von Unternehmen, Staat und Haushalten (zum Beispiel Wohnbau). Ohne Wertung: In Wien ist die Wirtschaftsleistung wegen der Einpendler hoch, das drückt die Quote, und Großprojekte lassen die Quote einzelner Jahre stark schwanken. Pfeil = Veränderung zum Vorjahr.");
-      if (inv && stat) { const priv = {}; LAENDER.forEach(l => { priv[l.code] = {}; Object.keys(inv[l.code] || {}).forEach(y => { if (stat[l.code]?.[y] != null) priv[l.code][y] = inv[l.code][y] - stat[l.code][y]; }); });
-        baue(priv, "investitionsquotePrivat", "Private Investitionsquote", "Bruttoanlageinvestitionen ohne Staat (Unternehmen und private Haushalte) in % der Wirtschaftsleistung (BRP)", "Rang 1 = höchste Investitionsquote",
-          "Wie viel Unternehmen und private Haushalte (zum Beispiel beim Wohnbau) im Jahr investieren, im Verhältnis zur Wirtschaftsleistung. Der Staat ist herausgerechnet. Näher an einer Unternehmensinvestitionsquote als die Gesamtquote, aber ohne Aufteilung zwischen Unternehmen und Haushalten. Ohne Wertung: Die Wirtschaftsleistung in Wien ist wegen der Einpendler hoch, das drückt die Quote, und Großprojekte lassen die Quote einzelner Jahre stark schwanken. Pfeil = Veränderung zum Vorjahr."); }
     } catch (e) { console.error("   (Investitionsquote: " + e.message + ")"); }
   }
   const kb = raw.kinderbetreuung;
