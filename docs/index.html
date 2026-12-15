@@ -207,6 +207,7 @@ else {
       {id:"arbeitsmarkt",name:"Arbeitsmarkt",ids:["arbeitslosigkeit","alNat","alEU","alNichtEU","beschaeftigung","beschaeftigung5564","jugendarbeitslosigkeit","neet","langzeitAL"]},
       {id:"gesundheit",name:"Lebenserwartung und Gesundheit",ids:["lebenserwartung","gesundeJahre","vermeidbareSterblichkeit"]},
       {id:"wohnen",name:"Wohnen",ids:["mieten","wohnkosten","ueberbelegung"]},
+      {id:"gesundheitssystem",name:"Gesundheitssystem: Ausgaben und Betten",ids:["ausgabenGesundheit","gesundheitsausgaben","krankenhausbetten"],alle:true},
       {id:"pension",name:"Pensionssystem",ids:["pensionsausgaben","marsh"]},
       {id:"asyl",name:"Asyl",ids:["asyl","asylOffen","asylRueckstau"]},
       {id:"bevoelkerung",name:"Bevölkerungsentwicklung",ids:["bevoelkerung","nettozuwanderung"]},
@@ -238,7 +239,7 @@ else {
         var vd=ok.filter(function(x){ return window.verdraengt(x.id); }); if(vd.length && vd.length<ok.length) ok=ok.filter(function(x){ return !window.verdraengt(x.id); }); else vd=[];
         if(!ok.length){ list.filter(function(x){ return g.ids.indexOf(x.id)>=0; }).forEach(function(x){ out.push(x); }); return; }
         var gew=ok.filter(function(x){ return !((x.typ==="neutral"||x.zaehltNicht) || x.trendNeutral || (!x.ausgeblendet && trendBilanzen(x).indexOf("neutral")>=0)); });
-        var neu=!gew.length, m=neu ? ok : gew, sicht=m.filter(function(x){ return !x.ausgeblendet; }); if(sicht.length) m=sicht;
+        var neu=!gew.length, m=neu ? ok : gew, sicht=m.filter(function(x){ return !x.ausgeblendet; }); if(sicht.length && !g.alle) m=sicht;
         var nb=Math.round(mean(m.map(function(x){ return x.anzahlLaender; })));
         var p={vd:vd,id:m[0].id,gruppe:m[0].gruppe,name:m.length>1 ? g.name : m[0].name,sub:m.length>1 ? m.map(function(x){ return x.name; }).join(", ") : "",grp:g.id,mem:m,typ:neu?"neutral":m[0].typ,trendNeutral:false,ausgeblendet:m.every(function(x){ return x.ausgeblendet; }),periode:m[0].periode,anzahlLaender:nb,laender:[],oesterreich:null,seitStart:{n:nb},rangVergleich:null};
         var cs={}, ens=function(c){ return cs[c.code]||(cs[c.code]={name:c.name,r:[],s:[]}); };
