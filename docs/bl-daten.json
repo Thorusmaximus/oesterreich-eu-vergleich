@@ -10306,8 +10306,8 @@
    "reihe": null,
    "quelle": "E-Control, Strompreismonitor Oktober 2026 (Preis des lokalen Anbieters im Netzgebiet, 3.500 kWh, inkl. Netz, Steuern und Abgaben)",
    "quelleUrl": "https://www.e-control.at/documents/d/guest/preismonitor_okt_26_neu-cleaned-pdf",
-   "zustaendig": "kaum",
-   "zustaendigText": "Die Preise setzen die Versorger fest, auch wenn sie großteils den Ländern gehören.",
+   "zustaendig": "teils",
+   "zustaendigText": "Die meisten Landesversorger gehören ganz oder mehrheitlich den Ländern (Eigentümer, Dividenden, Aufsichtsrat). Die Tarife legen die Unternehmen selbst fest.",
    "ausgeblendet": false,
    "geaendert": "2026-12-15"
   },
@@ -12453,12 +12453,12 @@
    "code": "AT33",
    "name": "Tirol",
    "kurz": "Tirol",
-   "n": 13,
-   "durchschnittsrang": 3.35,
+   "n": 14,
+   "durchschnittsrang": 3.18,
    "besser": 6,
    "schlechter": 0,
    "unveraendert": 5,
-   "erste": 3,
+   "erste": 4,
    "letzte": 0,
    "besserListe": [
     {
@@ -12492,50 +12492,11 @@
    "platz": 1
   },
   {
-   "code": "AT32",
-   "name": "Salzburg",
-   "kurz": "Sbg.",
-   "n": 12,
-   "durchschnittsrang": 4.04,
-   "besser": 4,
-   "schlechter": 1,
-   "unveraendert": 5,
-   "erste": 2,
-   "letzte": 0,
-   "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
-    }
-   ],
-   "durchschnittsrangVor": 4.13,
-   "platzVor": 3,
-   "platz": 2
-  },
-  {
    "code": "AT31",
    "name": "Oberösterreich",
    "kurz": "OÖ",
-   "n": 13,
-   "durchschnittsrang": 4.31,
+   "n": 14,
+   "durchschnittsrang": 4.21,
    "besser": 3,
    "schlechter": 5,
    "unveraendert": 3,
@@ -12579,14 +12540,53 @@
    ],
    "durchschnittsrangVor": 3,
    "platzVor": 1,
+   "platz": 2
+  },
+  {
+   "code": "AT32",
+   "name": "Salzburg",
+   "kurz": "Sbg.",
+   "n": 13,
+   "durchschnittsrang": 4.35,
+   "besser": 4,
+   "schlechter": 1,
+   "unveraendert": 5,
+   "erste": 2,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
+   "durchschnittsrangVor": 4.13,
+   "platzVor": 3,
    "platz": 3
   },
   {
    "code": "AT12",
    "name": "Niederösterreich",
    "kurz": "NÖ",
-   "n": 13,
-   "durchschnittsrang": 4.62,
+   "n": 14,
+   "durchschnittsrang": 4.57,
    "besser": 4,
    "schlechter": 4,
    "unveraendert": 3,
@@ -12636,8 +12636,8 @@
    "code": "AT11",
    "name": "Burgenland",
    "kurz": "Bgld.",
-   "n": 12,
-   "durchschnittsrang": 4.92,
+   "n": 13,
+   "durchschnittsrang": 5.08,
    "besser": 4,
    "schlechter": 0,
    "unveraendert": 5,
@@ -12667,46 +12667,11 @@
    "platz": 5
   },
   {
-   "code": "AT21",
-   "name": "Kärnten",
-   "kurz": "Ktn.",
-   "n": 12,
-   "durchschnittsrang": 5.21,
-   "besser": 3,
-   "schlechter": 1,
-   "unveraendert": 6,
-   "erste": 0,
-   "letzte": 2,
-   "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    }
-   ],
-   "durchschnittsrangVor": 5.88,
-   "platzVor": 8,
-   "platz": 6
-  },
-  {
    "code": "AT22",
    "name": "Steiermark",
    "kurz": "Stmk.",
-   "n": 13,
-   "durchschnittsrang": 5.23,
+   "n": 14,
+   "durchschnittsrang": 5.21,
    "besser": 4,
    "schlechter": 3,
    "unveraendert": 4,
@@ -12752,8 +12717,8 @@
    "code": "AT34",
    "name": "Vorarlberg",
    "kurz": "Vbg.",
-   "n": 13,
-   "durchschnittsrang": 5.46,
+   "n": 14,
+   "durchschnittsrang": 5.21,
    "besser": 4,
    "schlechter": 3,
    "unveraendert": 3,
@@ -12793,14 +12758,49 @@
    ],
    "durchschnittsrangVor": 5.25,
    "platzVor": 6,
+   "platz": 6
+  },
+  {
+   "code": "AT21",
+   "name": "Kärnten",
+   "kurz": "Ktn.",
+   "n": 13,
+   "durchschnittsrang": 5.5,
+   "besser": 3,
+   "schlechter": 1,
+   "unveraendert": 6,
+   "erste": 0,
+   "letzte": 3,
+   "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    }
+   ],
+   "durchschnittsrangVor": 5.88,
+   "platzVor": 8,
    "platz": 8
   },
   {
    "code": "AT13",
    "name": "Wien",
    "kurz": "Wien",
-   "n": 13,
-   "durchschnittsrang": 6.54,
+   "n": 14,
+   "durchschnittsrang": 6.5,
    "besser": 4,
    "schlechter": 4,
    "unveraendert": 3,
