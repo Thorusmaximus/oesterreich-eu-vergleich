@@ -465,7 +465,7 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
   const ZUSAMMEN = [
     { name: "Kriminalität", ids: ["straftaten", "raub"] },
     { name: "Lebenserwartung", ids: ["lebenserwartung", "lebenserwartung65"] },
-    { name: "Beschäftigung", ids: ["beschaeftigung", "beschaeftigung5564", "frauenbeschaeftigung"] },
+    { name: "Beschäftigungsquote", ids: ["beschaeftigung", "beschaeftigung5564", "frauenbeschaeftigung"] },
     { name: "Einkommen", ids: ["bip", "einkommen"] },
     { name: "Schulden", ids: ["schulden", "schuldenGebarung"] },
     { name: "Insolvenzen", ids: ["insolvenzen", "insolvenzenEinwohner"] },
