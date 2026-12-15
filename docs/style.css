@@ -755,3 +755,10 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 @media (max-width:480px){.gebt tbody th{width:29%}.gebt th,.gebt td{padding:5px 2px}}
 .gebt thead th{white-space:nowrap;overflow-wrap:normal;font-size:.7rem}.gebt td{white-space:nowrap;overflow-wrap:normal}.gebt thead th:first-child{width:27%}
 @media (max-width:480px){.gebt tbody th{width:27%;font-size:.7rem}.gebt td{font-size:.7rem}.gebt thead th{font-size:.64rem}.gfn{font-size:.55rem}}
+
+/* Gesamtbild: Kopfzeile "Seit 5 Jahren" über Platzveränderung und Verbessert/Verschlechtert */
+.gz.gzh{border-top:0;padding:0 0 3px;font-size:.74rem}
+.gz.gzh span:nth-child(2){text-align:right}
+.gz.gzh .gzs{grid-column:3 / span 3;text-align:center;border-bottom:2px solid var(--eu);padding-bottom:2px;font-weight:700;letter-spacing:.02em}
+.gz.gzh + .gz{border-top:0}
+.gslegende{margin:8px 0 0;font-size:.78rem;line-height:1.4}
