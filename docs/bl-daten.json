@@ -10001,13 +10001,13 @@
    "id": "stromnetz",
    "name": "Stromnetzkosten",
    "gruppe": "Wohnen und Kosten",
-   "typ": "niedrig",
+   "typ": "neutral",
    "dez": 0,
    "suffix": " €",
    "diffEinheit": "Euro",
    "einheit": "Netznutzungsentgelt für einen Haushalt mit 3.500 kWh im Jahr (Pauschale plus Arbeitspreis, netto), in Euro pro Jahr",
    "rangText": "Rang 1 = niedrigste Kosten",
-   "erklaerung": "Was das Stromnetz einen Haushalt mit 3.500 kWh im Jahr kostet: Pauschale (54 Euro) plus Arbeitspreis der E-Control für das jeweilige Netzgebiet, netto und ohne Messentgelt, Netzverluste, Steuern und Abgaben. Gewertet wird: niedrigere Kosten gelten als besser. Allerdings legt die E-Control die Entgelte fest, sie hängen an Netzlänge, Gelände und Investitionen, nicht an der Landespolitik. Netzkosten und Strompreis zählen im Gesamtbild zusammen als eine Kennzahl. Es gilt das Netzgebiet des Landes, Graz, Linz, Innsbruck und Klagenfurt haben eigene Netzgebiete und sind hier nicht enthalten. Der Strompreis selbst (Energie) kommt zusätzlich vom Anbieter, siehe „Strompreis Landesversorger“. Stand 2026, ab 2027 gelten neue Entgelte.",
+   "erklaerung": "Was das Stromnetz einen Haushalt mit 3.500 kWh im Jahr kostet: Pauschale (54 Euro) plus Arbeitspreis der E-Control für das jeweilige Netzgebiet, netto und ohne Messentgelt, Netzverluste, Steuern und Abgaben. Ohne Wertung: Die E-Control legt die Entgelte fest, sie hängen an Netzlänge, Gelände und Investitionen, nicht an der Landespolitik. Die Netzkosten stecken außerdem schon im „Strompreis Landesversorger“, der gewertet wird, sie würden sonst doppelt zählen. Es gilt das Netzgebiet des Landes, Graz, Linz, Innsbruck und Klagenfurt haben eigene Netzgebiete und sind hier nicht enthalten. Der Strompreis selbst (Energie) kommt zusätzlich vom Anbieter, siehe „Strompreis Landesversorger“. Stand 2026, ab 2027 gelten neue Entgelte.",
    "relativ": false,
    "ohneTrend": true,
    "trendInfo": null,
@@ -10020,10 +10020,10 @@
    "anzahl": 9,
    "laender": [
     {
-     "code": "AT34",
-     "name": "Vorarlberg",
-     "kurz": "Vbg.",
-     "wert": 227.6,
+     "code": "AT21",
+     "name": "Kärnten",
+     "kurz": "Ktn.",
+     "wert": 392.45,
      "wertVor": null,
      "diff": null,
      "richtung": null,
@@ -10031,13 +10031,13 @@
      "rang": 1,
      "rangVor": null,
      "prozent": null,
-     "zus": "5 ct/kWh Arbeitspreis"
+     "zus": "10 ct/kWh Arbeitspreis"
     },
     {
-     "code": "AT31",
-     "name": "Oberösterreich",
-     "kurz": "OÖ",
-     "wert": 274.15,
+     "code": "AT22",
+     "name": "Steiermark",
+     "kurz": "Stmk.",
+     "wert": 362.7,
      "wertVor": null,
      "diff": null,
      "richtung": null,
@@ -10045,13 +10045,13 @@
      "rang": 2,
      "rangVor": null,
      "prozent": null,
-     "zus": "6 ct/kWh Arbeitspreis"
+     "zus": "9 ct/kWh Arbeitspreis"
     },
     {
-     "code": "AT32",
-     "name": "Salzburg",
-     "kurz": "Sbg.",
-     "wert": 284.65,
+     "code": "AT12",
+     "name": "Niederösterreich",
+     "kurz": "NÖ",
+     "wert": 361.65,
      "wertVor": null,
      "diff": null,
      "richtung": null,
@@ -10059,13 +10059,13 @@
      "rang": 3,
      "rangVor": null,
      "prozent": null,
-     "zus": "7 ct/kWh Arbeitspreis"
+     "zus": "9 ct/kWh Arbeitspreis"
     },
     {
-     "code": "AT33",
-     "name": "Tirol",
-     "kurz": "Tirol",
-     "wert": 292.35,
+     "code": "AT11",
+     "name": "Burgenland",
+     "kurz": "Bgld.",
+     "wert": 350.1,
      "wertVor": null,
      "diff": null,
      "richtung": null,
@@ -10073,7 +10073,7 @@
      "rang": 4,
      "rangVor": null,
      "prozent": null,
-     "zus": "7 ct/kWh Arbeitspreis"
+     "zus": "8 ct/kWh Arbeitspreis"
     },
     {
      "code": "AT13",
@@ -10090,10 +10090,10 @@
      "zus": "7 ct/kWh Arbeitspreis"
     },
     {
-     "code": "AT11",
-     "name": "Burgenland",
-     "kurz": "Bgld.",
-     "wert": 350.1,
+     "code": "AT33",
+     "name": "Tirol",
+     "kurz": "Tirol",
+     "wert": 292.35,
      "wertVor": null,
      "diff": null,
      "richtung": null,
@@ -10101,13 +10101,13 @@
      "rang": 6,
      "rangVor": null,
      "prozent": null,
-     "zus": "8 ct/kWh Arbeitspreis"
+     "zus": "7 ct/kWh Arbeitspreis"
     },
     {
-     "code": "AT12",
-     "name": "Niederösterreich",
-     "kurz": "NÖ",
-     "wert": 361.65,
+     "code": "AT32",
+     "name": "Salzburg",
+     "kurz": "Sbg.",
+     "wert": 284.65,
      "wertVor": null,
      "diff": null,
      "richtung": null,
@@ -10115,13 +10115,13 @@
      "rang": 7,
      "rangVor": null,
      "prozent": null,
-     "zus": "9 ct/kWh Arbeitspreis"
+     "zus": "7 ct/kWh Arbeitspreis"
     },
     {
-     "code": "AT22",
-     "name": "Steiermark",
-     "kurz": "Stmk.",
-     "wert": 362.7,
+     "code": "AT31",
+     "name": "Oberösterreich",
+     "kurz": "OÖ",
+     "wert": 274.15,
      "wertVor": null,
      "diff": null,
      "richtung": null,
@@ -10129,13 +10129,13 @@
      "rang": 8,
      "rangVor": null,
      "prozent": null,
-     "zus": "9 ct/kWh Arbeitspreis"
+     "zus": "6 ct/kWh Arbeitspreis"
     },
     {
-     "code": "AT21",
-     "name": "Kärnten",
-     "kurz": "Ktn.",
-     "wert": 392.45,
+     "code": "AT34",
+     "name": "Vorarlberg",
+     "kurz": "Vbg.",
+     "wert": 227.6,
      "wertVor": null,
      "diff": null,
      "richtung": null,
@@ -10143,7 +10143,7 @@
      "rang": 9,
      "rangVor": null,
      "prozent": null,
-     "zus": "10 ct/kWh Arbeitspreis"
+     "zus": "5 ct/kWh Arbeitspreis"
     }
    ],
    "reihe": null,
@@ -10164,7 +10164,7 @@
    "diffEinheit": "Euro",
    "einheit": "Jahreskosten für Strom beim lokalen Anbieter, Haushalt mit 3.500 kWh, inklusive Netz, Steuern und Abgaben, in Euro pro Jahr",
    "rangText": "Rang 1 = niedrigste Kosten",
-   "erklaerung": "Was ein Haushalt mit 3.500 kWh im Jahr beim Versorger im Netzgebiet des Landes zahlt (E-Control Strompreismonitor, Oktober 2026, inklusive Netz, Steuern und Abgaben). Darunter steht der Anbieter. Gewertet wird: niedrigere Kosten gelten als besser. Die Preise setzen allerdings die Unternehmen fest, auch wenn die meisten ganz oder großteils den Ländern oder Landeshauptstädten gehören. Netzkosten und Strompreis zählen im Gesamtbild zusammen als eine Kennzahl. Wer den Anbieter wechselt, zahlt oft deutlich weniger, daher zeigt der Wert den Preis beim Landesversorger, nicht den günstigsten im Land. Der Preis kann sich im Lauf des Jahres ändern.",
+   "erklaerung": "Was ein Haushalt mit 3.500 kWh im Jahr beim Versorger im Netzgebiet des Landes zahlt (E-Control Strompreismonitor, Oktober 2026, inklusive Netz, Steuern und Abgaben). Darunter steht der Anbieter. Gewertet wird: niedrigere Kosten gelten als besser. Die Preise setzen allerdings die Unternehmen fest, auch wenn die meisten ganz oder großteils den Ländern oder Landeshauptstädten gehören. Darin sind die Netzkosten bereits enthalten. Wer den Anbieter wechselt, zahlt oft deutlich weniger, daher zeigt der Wert den Preis beim Landesversorger, nicht den günstigsten im Land. Der Preis kann sich im Lauf des Jahres ändern.",
    "relativ": false,
    "ohneTrend": true,
    "trendInfo": null,
@@ -11344,11 +11344,11 @@
    "name": "Tirol",
    "kurz": "Tirol",
    "n": 20,
-   "durchschnittsrang": 3.33,
+   "durchschnittsrang": 3.25,
    "besser": 7,
    "schlechter": 2,
-   "unveraendert": 9,
-   "erste": 4,
+   "unveraendert": 8,
+   "erste": 5,
    "letzte": 0,
    "besserListe": [
     {
@@ -11399,10 +11399,10 @@
    "name": "Salzburg",
    "kurz": "Sbg.",
    "n": 19,
-   "durchschnittsrang": 4.26,
+   "durchschnittsrang": 4.39,
    "besser": 7,
    "schlechter": 3,
-   "unveraendert": 7,
+   "unveraendert": 6,
    "erste": 2,
    "letzte": 0,
    "besserListe": [
@@ -11458,10 +11458,10 @@
    "name": "Oberösterreich",
    "kurz": "OÖ",
    "n": 20,
-   "durchschnittsrang": 4.45,
+   "durchschnittsrang": 4.47,
    "besser": 3,
    "schlechter": 8,
-   "unveraendert": 7,
+   "unveraendert": 6,
    "erste": 2,
    "letzte": 0,
    "besserListe": [
@@ -11521,10 +11521,10 @@
    "name": "Vorarlberg",
    "kurz": "Vbg.",
    "n": 20,
-   "durchschnittsrang": 4.6,
+   "durchschnittsrang": 4.63,
    "besser": 5,
    "schlechter": 3,
-   "unveraendert": 9,
+   "unveraendert": 8,
    "erste": 2,
    "letzte": 0,
    "besserListe": [
@@ -11572,10 +11572,10 @@
    "name": "Niederösterreich",
    "kurz": "NÖ",
    "n": 20,
-   "durchschnittsrang": 4.93,
+   "durchschnittsrang": 4.85,
    "besser": 6,
    "schlechter": 5,
-   "unveraendert": 7,
+   "unveraendert": 6,
    "erste": 0,
    "letzte": 0,
    "besserListe": [
@@ -11638,7 +11638,7 @@
    "durchschnittsrang": 4.97,
    "besser": 7,
    "schlechter": 1,
-   "unveraendert": 9,
+   "unveraendert": 8,
    "erste": 1,
    "letzte": 3,
    "besserListe": [
@@ -11682,69 +11682,14 @@
    "platz": 6
   },
   {
-   "code": "AT11",
-   "name": "Burgenland",
-   "kurz": "Bgld.",
-   "n": 19,
-   "durchschnittsrang": 5.18,
-   "besser": 7,
-   "schlechter": 2,
-   "unveraendert": 7,
-   "erste": 4,
-   "letzte": 2,
-   "besserListe": [
-    {
-     "id": "bip",
-     "name": "Einkommen"
-    },
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigung"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    },
-    {
-     "id": "insolvenzen",
-     "name": "Insolvenzen"
-    },
-    {
-     "id": "aufklaerung",
-     "name": "Aufklärungsquote"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "saeuglingssterblichkeit",
-     "name": "Säuglingssterblichkeit"
-    },
-    {
-     "id": "straftaten",
-     "name": "Kriminalität"
-    }
-   ],
-   "durchschnittsrangVor": 5.54,
-   "platzVor": 7,
-   "platz": 7
-  },
-  {
    "code": "AT22",
    "name": "Steiermark",
    "kurz": "Stmk.",
    "n": 20,
-   "durchschnittsrang": 5.2,
+   "durchschnittsrang": 5.13,
    "besser": 6,
    "schlechter": 4,
-   "unveraendert": 8,
+   "unveraendert": 7,
    "erste": 1,
    "letzte": 1,
    "besserListe": [
@@ -11796,14 +11741,69 @@
    "platz": 7
   },
   {
+   "code": "AT11",
+   "name": "Burgenland",
+   "kurz": "Bgld.",
+   "n": 19,
+   "durchschnittsrang": 5.21,
+   "besser": 7,
+   "schlechter": 2,
+   "unveraendert": 6,
+   "erste": 4,
+   "letzte": 2,
+   "besserListe": [
+    {
+     "id": "bip",
+     "name": "Einkommen"
+    },
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigung"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "insolvenzen",
+     "name": "Insolvenzen"
+    },
+    {
+     "id": "aufklaerung",
+     "name": "Aufklärungsquote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "straftaten",
+     "name": "Kriminalität"
+    }
+   ],
+   "durchschnittsrangVor": 5.54,
+   "platzVor": 7,
+   "platz": 8
+  },
+  {
    "code": "AT13",
    "name": "Wien",
    "kurz": "Wien",
    "n": 20,
-   "durchschnittsrang": 7,
+   "durchschnittsrang": 7.03,
    "besser": 5,
    "schlechter": 6,
-   "unveraendert": 7,
+   "unveraendert": 6,
    "erste": 3,
    "letzte": 11,
    "besserListe": [
