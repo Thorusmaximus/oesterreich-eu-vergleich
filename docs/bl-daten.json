@@ -11133,6 +11133,453 @@
    "seit": "2026-12-15"
   },
   {
+   "id": "oeffiHaushalte",
+   "name": "Haushalte mit Öffi-Jahreskarte",
+   "gruppe": "Wohnen und Kosten",
+   "typ": "neutral",
+   "dez": 1,
+   "suffix": " %",
+   "diffEinheit": "Prozentpunkte",
+   "einheit": "Anteil der Haushalte, in denen mindestens eine Person eine Jahreskarte für den öffentlichen Verkehr besitzt",
+   "rangText": "Rang 1 = höchster Anteil",
+   "erklaerung": "Wie viel Prozent der Haushalte mindestens eine Öffi-Jahreskarte haben (zum Beispiel ein Klimaticket oder eine Jahreskarte der Verkehrsverbünde). Die Zahlen stammen aus einer Auswertung des VCÖ vom März 2026 auf Basis von Daten der Statistik Austria, das Erhebungsjahr nennt der VCÖ nicht. Deshalb steht als Stand das Jahr der Veröffentlichung. Ohne Wertung: Der Anteil hängt vor allem davon ab, wie dicht das Angebot ist, ob es in Stadt oder Land geht und wie viele Haushalte ein Auto brauchen.",
+   "relativ": false,
+   "ohneTrend": true,
+   "trendInfo": null,
+   "periode": "2026",
+   "vorPeriode": null,
+   "schwelle": 1,
+   "schwelleArt": "relativ",
+   "dataset": "Handdaten",
+   "oesterreich": null,
+   "anzahl": 9,
+   "laender": [
+    {
+     "code": "AT13",
+     "name": "Wien",
+     "kurz": "Wien",
+     "wert": 74.6,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 1,
+     "rangVor": null,
+     "prozent": null
+    },
+    {
+     "code": "AT32",
+     "name": "Salzburg",
+     "kurz": "Sbg.",
+     "wert": 36.5,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 2,
+     "rangVor": null,
+     "prozent": null
+    },
+    {
+     "code": "AT33",
+     "name": "Tirol",
+     "kurz": "Tirol",
+     "wert": 36.2,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 3,
+     "rangVor": null,
+     "prozent": null
+    },
+    {
+     "code": "AT34",
+     "name": "Vorarlberg",
+     "kurz": "Vbg.",
+     "wert": 33.4,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 4,
+     "rangVor": null,
+     "prozent": null
+    },
+    {
+     "code": "AT12",
+     "name": "Niederösterreich",
+     "kurz": "NÖ",
+     "wert": 31.9,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 5,
+     "rangVor": null,
+     "prozent": null
+    },
+    {
+     "code": "AT31",
+     "name": "Oberösterreich",
+     "kurz": "OÖ",
+     "wert": 28.9,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 6,
+     "rangVor": null,
+     "prozent": null
+    },
+    {
+     "code": "AT22",
+     "name": "Steiermark",
+     "kurz": "Stmk.",
+     "wert": 28.5,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 7,
+     "rangVor": null,
+     "prozent": null
+    },
+    {
+     "code": "AT11",
+     "name": "Burgenland",
+     "kurz": "Bgld.",
+     "wert": 19.4,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 8,
+     "rangVor": null,
+     "prozent": null
+    },
+    {
+     "code": "AT21",
+     "name": "Kärnten",
+     "kurz": "Ktn.",
+     "wert": 18.2,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 9,
+     "rangVor": null,
+     "prozent": null
+    }
+   ],
+   "reihe": null,
+   "quelle": "VCÖ-Analyse (März 2026) auf Basis von Daten der Statistik Austria; Erhebungsjahr der Statistik-Austria-Daten nicht genannt",
+   "quelleUrl": "https://www.salzburg24.at/news/oesterreich/platz-2-hinter-wien-salzburg-unter-oesterreichs-oeffi-hochburgen-art-319521",
+   "zustaendig": "teils",
+   "zustaendigText": "Die Länder bestellen und finanzieren den regionalen Verkehr über die Verkehrsverbünde mit. Bahn und Bundestickets sind Bundessache, der Anteil hängt auch von Stadt und Land ab.",
+   "ausgeblendet": false,
+   "geaendert": "2026-12-15",
+   "seit": "2026-12-15"
+  },
+  {
+   "id": "sterblichkeitBehandelbar",
+   "name": "Behandelbare Sterblichkeit",
+   "gruppe": "Gesundheit",
+   "typ": "niedrig",
+   "dez": 1,
+   "suffix": "",
+   "diffEinheit": "je 100.000 Einwohner",
+   "einheit": "Vorzeitige Todesfälle (unter 75 Jahren) durch behandelbare Krankheiten je 100.000 Einwohner, altersstandardisiert",
+   "rangText": "Rang 1 = niedrigste Sterblichkeit",
+   "erklaerung": "Wie viele Menschen unter 75 Jahren an Krankheiten sterben, die bei rechtzeitiger und guter medizinischer Behandlung nicht tödlich enden müssten (Definition von OECD und Eurostat), je 100.000 Einwohner, altersstandardisiert, damit unterschiedliche Altersstrukturen der Länder die Reihung nicht verzerren. Niedriger gilt als besser. Das Wetter, der Lebensstil und die soziale Lage der Bevölkerung wirken mit, die Versorgung ist nur ein Teil der Erklärung. Pfeil = Veränderung zum Vorjahr; einzelne Jahre schwanken stark, vor allem in kleinen Ländern.",
+   "relativ": false,
+   "ohneTrend": false,
+   "trendInfo": null,
+   "periode": "2024",
+   "vorPeriode": "2023",
+   "schwelle": 1.9,
+   "schwelleArt": "relativ",
+   "dataset": "Handdaten",
+   "oesterreich": null,
+   "anzahl": 9,
+   "laender": [
+    {
+     "code": "AT34",
+     "name": "Vorarlberg",
+     "kurz": "Vbg.",
+     "wert": 53,
+     "wertVor": 46.1,
+     "diff": 6.9,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "rang": 1,
+     "rangVor": 1,
+     "prozent": 15
+    },
+    {
+     "code": "AT33",
+     "name": "Tirol",
+     "kurz": "Tirol",
+     "wert": 55.6,
+     "wertVor": 58.9,
+     "diff": -3.3,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "rang": 2,
+     "rangVor": 3,
+     "prozent": -5.6
+    },
+    {
+     "code": "AT32",
+     "name": "Salzburg",
+     "kurz": "Sbg.",
+     "wert": 61,
+     "wertVor": 56,
+     "diff": 5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "rang": 3,
+     "rangVor": 2,
+     "prozent": 8.9
+    },
+    {
+     "code": "AT21",
+     "name": "Kärnten",
+     "kurz": "Ktn.",
+     "wert": 61.7,
+     "wertVor": 68.7,
+     "diff": -7,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "rang": 4,
+     "rangVor": 7,
+     "prozent": -10.2
+    },
+    {
+     "code": "AT22",
+     "name": "Steiermark",
+     "kurz": "Stmk.",
+     "wert": 62.8,
+     "wertVor": 67.8,
+     "diff": -5,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "rang": 5,
+     "rangVor": 6,
+     "prozent": -7.4
+    },
+    {
+     "code": "AT31",
+     "name": "Oberösterreich",
+     "kurz": "OÖ",
+     "wert": 62.8,
+     "wertVor": 66.8,
+     "diff": -4,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "rang": 5,
+     "rangVor": 4,
+     "prozent": -6
+    },
+    {
+     "code": "AT12",
+     "name": "Niederösterreich",
+     "kurz": "NÖ",
+     "wert": 68.7,
+     "wertVor": 72.3,
+     "diff": -3.6,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "rang": 7,
+     "rangVor": 8,
+     "prozent": -5
+    },
+    {
+     "code": "AT11",
+     "name": "Burgenland",
+     "kurz": "Bgld.",
+     "wert": 72.9,
+     "wertVor": 67.1,
+     "diff": 5.8,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "rang": 8,
+     "rangVor": 5,
+     "prozent": 8.6
+    },
+    {
+     "code": "AT13",
+     "name": "Wien",
+     "kurz": "Wien",
+     "wert": 80.1,
+     "wertVor": 79.8,
+     "diff": 0.3,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "rang": 9,
+     "rangVor": 9,
+     "prozent": 0.4
+    }
+   ],
+   "reihe": null,
+   "quelle": "Zielsteuerung-Gesundheit, Monitoringbericht mit Stichtag 31.12.2025 (Bund, Länder, Sozialversicherung), Tabellen 34 und 49; Datenbasis Todesursachenstatistik, Statistik Austria",
+   "quelleUrl": "https://www.sozialministerium.gv.at/dam/jcr:7458c8ce-ad7f-42e0-b44d-03188dcc3a61/Zielsteuerung-Gesundheit%20-%20Monitoringbericht%20mit%20Stichtag%2031.12.2025.pdf",
+   "zustaendig": "teils",
+   "zustaendigText": "Die Länder tragen die Spitäler und einen Großteil der Versorgung, die Kassenverträge und Gesetze liegen bei Bund und Sozialversicherung.",
+   "ausgeblendet": false,
+   "geaendert": "2026-12-15",
+   "seit": "2026-12-15"
+  },
+  {
+   "id": "sterblichkeitPraeventabel",
+   "name": "Vorbeugbare Sterblichkeit",
+   "gruppe": "Gesundheit",
+   "typ": "niedrig",
+   "dez": 1,
+   "suffix": "",
+   "diffEinheit": "je 100.000 Einwohner",
+   "einheit": "Vorzeitige Todesfälle (unter 75 Jahren) durch vorbeugbare Ursachen je 100.000 Einwohner, altersstandardisiert",
+   "rangText": "Rang 1 = niedrigste Sterblichkeit",
+   "erklaerung": "Wie viele Menschen unter 75 Jahren an Ursachen sterben, die sich durch Vorbeugung (Gesundheitsförderung, Rauch- und Alkoholprävention, Verkehrssicherheit, Umwelt) weitgehend vermeiden ließen (Definition von OECD und Eurostat), je 100.000 Einwohner, altersstandardisiert. Niedriger gilt als besser. Stark von Lebensstil, Bildung und Einkommen der Bevölkerung geprägt, die Länder können nur einen Teil beeinflussen. Pfeil = Veränderung zum Vorjahr; einzelne Jahre schwanken, vor allem in kleinen Ländern.",
+   "relativ": false,
+   "ohneTrend": false,
+   "trendInfo": null,
+   "periode": "2024",
+   "vorPeriode": "2023",
+   "schwelle": 4.4,
+   "schwelleArt": "relativ",
+   "dataset": "Handdaten",
+   "oesterreich": null,
+   "anzahl": 9,
+   "laender": [
+    {
+     "code": "AT33",
+     "name": "Tirol",
+     "kurz": "Tirol",
+     "wert": 128.7,
+     "wertVor": 132.4,
+     "diff": -3.7,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "rang": 1,
+     "rangVor": 2,
+     "prozent": -2.8
+    },
+    {
+     "code": "AT32",
+     "name": "Salzburg",
+     "kurz": "Sbg.",
+     "wert": 133.7,
+     "wertVor": 143,
+     "diff": -9.3,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "rang": 2,
+     "rangVor": 5,
+     "prozent": -6.5
+    },
+    {
+     "code": "AT31",
+     "name": "Oberösterreich",
+     "kurz": "OÖ",
+     "wert": 134.4,
+     "wertVor": 138.7,
+     "diff": -4.3,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "rang": 3,
+     "rangVor": 4,
+     "prozent": -3.1
+    },
+    {
+     "code": "AT22",
+     "name": "Steiermark",
+     "kurz": "Stmk.",
+     "wert": 141.5,
+     "wertVor": 151.4,
+     "diff": -9.9,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "rang": 4,
+     "rangVor": 6,
+     "prozent": -6.5
+    },
+    {
+     "code": "AT34",
+     "name": "Vorarlberg",
+     "kurz": "Vbg.",
+     "wert": 142.6,
+     "wertVor": 130.9,
+     "diff": 11.7,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "rang": 5,
+     "rangVor": 1,
+     "prozent": 8.9
+    },
+    {
+     "code": "AT12",
+     "name": "Niederösterreich",
+     "kurz": "NÖ",
+     "wert": 147.7,
+     "wertVor": 157.8,
+     "diff": -10.1,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "rang": 6,
+     "rangVor": 7,
+     "prozent": -6.4
+    },
+    {
+     "code": "AT21",
+     "name": "Kärnten",
+     "kurz": "Ktn.",
+     "wert": 155,
+     "wertVor": 162.2,
+     "diff": -7.2,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "rang": 7,
+     "rangVor": 8,
+     "prozent": -4.4
+    },
+    {
+     "code": "AT11",
+     "name": "Burgenland",
+     "kurz": "Bgld.",
+     "wert": 155.9,
+     "wertVor": 138.3,
+     "diff": 17.6,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "rang": 8,
+     "rangVor": 3,
+     "prozent": 12.7
+    },
+    {
+     "code": "AT13",
+     "name": "Wien",
+     "kurz": "Wien",
+     "wert": 167.6,
+     "wertVor": 171.5,
+     "diff": -3.9,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "rang": 9,
+     "rangVor": 9,
+     "prozent": -2.3
+    }
+   ],
+   "reihe": null,
+   "quelle": "Zielsteuerung-Gesundheit, Monitoringbericht mit Stichtag 31.12.2025 (Bund, Länder, Sozialversicherung), Tabellen 34 und 49; Datenbasis Todesursachenstatistik, Statistik Austria",
+   "quelleUrl": "https://www.sozialministerium.gv.at/dam/jcr:7458c8ce-ad7f-42e0-b44d-03188dcc3a61/Zielsteuerung-Gesundheit%20-%20Monitoringbericht%20mit%20Stichtag%2031.12.2025.pdf",
+   "zustaendig": "kaum",
+   "zustaendigText": "Bestimmt überwiegend von Lebensstil, Bildung, Einkommen und Bundesgesetzen. Die Länder wirken über Prävention und Gesundheitsförderung nur teilweise mit.",
+   "ausgeblendet": false,
+   "geaendert": "2026-12-15",
+   "seit": "2026-12-15"
+  },
+  {
    "id": "treibhausgase",
    "name": "Treibhausgase je Einwohner",
    "gruppe": "Bevölkerung und Gesellschaft",
@@ -12171,9 +12618,9 @@
    "code": "AT33",
    "name": "Tirol",
    "kurz": "Tirol",
-   "n": 20,
-   "durchschnittsrang": 3.25,
-   "besser": 7,
+   "n": 21,
+   "durchschnittsrang": 3.17,
+   "besser": 8,
    "schlechter": 2,
    "unveraendert": 8,
    "erste": 5,
@@ -12206,6 +12653,10 @@
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Vermeidbare Sterblichkeit"
     }
    ],
    "schlechterListe": [
@@ -12218,7 +12669,7 @@
      "name": "Kriminalität"
     }
    ],
-   "durchschnittsrangVor": 3.82,
+   "durchschnittsrangVor": 3.73,
    "platzVor": 2,
    "platz": 1
   },
@@ -12226,11 +12677,11 @@
    "code": "AT32",
    "name": "Salzburg",
    "kurz": "Sbg.",
-   "n": 19,
-   "durchschnittsrang": 4.39,
+   "n": 20,
+   "durchschnittsrang": 4.3,
    "besser": 7,
    "schlechter": 3,
-   "unveraendert": 6,
+   "unveraendert": 7,
    "erste": 2,
    "letzte": 0,
    "besserListe": [
@@ -12277,17 +12728,17 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 4.14,
-   "platzVor": 3,
+   "durchschnittsrangVor": 4.1,
+   "platzVor": 4,
    "platz": 2
   },
   {
    "code": "AT31",
    "name": "Oberösterreich",
    "kurz": "OÖ",
-   "n": 20,
-   "durchschnittsrang": 4.47,
-   "besser": 3,
+   "n": 21,
+   "durchschnittsrang": 4.45,
+   "besser": 4,
    "schlechter": 8,
    "unveraendert": 6,
    "erste": 2,
@@ -12304,6 +12755,10 @@
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Vermeidbare Sterblichkeit"
     }
    ],
    "schlechterListe": [
@@ -12340,7 +12795,7 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 3.57,
+   "durchschnittsrangVor": 3.6,
    "platzVor": 1,
    "platz": 3
   },
@@ -12348,10 +12803,10 @@
    "code": "AT34",
    "name": "Vorarlberg",
    "kurz": "Vbg.",
-   "n": 20,
-   "durchschnittsrang": 4.63,
+   "n": 21,
+   "durchschnittsrang": 4.55,
    "besser": 5,
-   "schlechter": 3,
+   "schlechter": 4,
    "unveraendert": 8,
    "erste": 2,
    "letzte": 0,
@@ -12389,19 +12844,23 @@
     {
      "id": "arbeitslosigkeitAms",
      "name": "Arbeitslosenquote (AMS)"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Vermeidbare Sterblichkeit"
     }
    ],
-   "durchschnittsrangVor": 4.25,
-   "platzVor": 4,
+   "durchschnittsrangVor": 4.03,
+   "platzVor": 3,
    "platz": 4
   },
   {
    "code": "AT12",
    "name": "Niederösterreich",
    "kurz": "NÖ",
-   "n": 20,
-   "durchschnittsrang": 4.85,
-   "besser": 6,
+   "n": 21,
+   "durchschnittsrang": 4.93,
+   "besser": 7,
    "schlechter": 5,
    "unveraendert": 6,
    "erste": 0,
@@ -12430,6 +12889,10 @@
     {
      "id": "straftaten",
      "name": "Kriminalität"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Vermeidbare Sterblichkeit"
     }
    ],
    "schlechterListe": [
@@ -12454,7 +12917,7 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 5.61,
+   "durchschnittsrangVor": 5.73,
    "platzVor": 8,
    "platz": 5
   },
@@ -12462,9 +12925,9 @@
    "code": "AT21",
    "name": "Kärnten",
    "kurz": "Ktn.",
-   "n": 19,
-   "durchschnittsrang": 4.97,
-   "besser": 7,
+   "n": 20,
+   "durchschnittsrang": 5,
+   "besser": 8,
    "schlechter": 1,
    "unveraendert": 8,
    "erste": 1,
@@ -12497,6 +12960,10 @@
     {
      "id": "straftaten",
      "name": "Kriminalität"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Vermeidbare Sterblichkeit"
     }
    ],
    "schlechterListe": [
@@ -12505,7 +12972,7 @@
      "name": "Armut oder soziale Ausgrenzung"
     }
    ],
-   "durchschnittsrangVor": 5.21,
+   "durchschnittsrangVor": 5.37,
    "platzVor": 6,
    "platz": 6
   },
@@ -12513,9 +12980,9 @@
    "code": "AT22",
    "name": "Steiermark",
    "kurz": "Stmk.",
-   "n": 20,
-   "durchschnittsrang": 5.13,
-   "besser": 6,
+   "n": 21,
+   "durchschnittsrang": 5.1,
+   "besser": 7,
    "schlechter": 4,
    "unveraendert": 7,
    "erste": 1,
@@ -12544,6 +13011,10 @@
     {
      "id": "insolvenzen",
      "name": "Insolvenzen"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Vermeidbare Sterblichkeit"
     }
    ],
    "schlechterListe": [
@@ -12564,7 +13035,7 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 4.79,
+   "durchschnittsrangVor": 4.87,
    "platzVor": 5,
    "platz": 7
   },
@@ -12572,10 +13043,10 @@
    "code": "AT11",
    "name": "Burgenland",
    "kurz": "Bgld.",
-   "n": 19,
-   "durchschnittsrang": 5.21,
+   "n": 20,
+   "durchschnittsrang": 5.35,
    "besser": 7,
-   "schlechter": 2,
+   "schlechter": 3,
    "unveraendert": 6,
    "erste": 4,
    "letzte": 2,
@@ -12617,23 +13088,27 @@
     {
      "id": "straftaten",
      "name": "Kriminalität"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Vermeidbare Sterblichkeit"
     }
    ],
-   "durchschnittsrangVor": 5.54,
-   "platzVor": 7,
+   "durchschnittsrangVor": 5.43,
+   "platzVor": 6,
    "platz": 8
   },
   {
    "code": "AT13",
    "name": "Wien",
    "kurz": "Wien",
-   "n": 20,
-   "durchschnittsrang": 7.03,
+   "n": 21,
+   "durchschnittsrang": 7.12,
    "besser": 5,
    "schlechter": 6,
-   "unveraendert": 6,
+   "unveraendert": 7,
    "erste": 3,
-   "letzte": 11,
+   "letzte": 12,
    "besserListe": [
     {
      "id": "beschaeftigung",
@@ -12682,7 +13157,7 @@
      "name": "Mindestsicherung und Sozialhilfe"
     }
    ],
-   "durchschnittsrangVor": 7.39,
+   "durchschnittsrangVor": 7.5,
    "platzVor": 9,
    "platz": 9
   }
@@ -13281,9 +13756,9 @@
    "code": "AT33",
    "name": "Tirol",
    "kurz": "Tirol",
-   "n": 14,
-   "durchschnittsrang": 3.18,
-   "besser": 6,
+   "n": 15,
+   "durchschnittsrang": 3.1,
+   "besser": 7,
    "schlechter": 0,
    "unveraendert": 5,
    "erste": 4,
@@ -13312,72 +13787,25 @@
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Vermeidbare Sterblichkeit"
     }
    ],
    "schlechterListe": [],
-   "durchschnittsrangVor": 3.88,
+   "durchschnittsrangVor": 3.78,
    "platzVor": 2,
    "platz": 1
-  },
-  {
-   "code": "AT31",
-   "name": "Oberösterreich",
-   "kurz": "OÖ",
-   "n": 14,
-   "durchschnittsrang": 4.21,
-   "besser": 3,
-   "schlechter": 5,
-   "unveraendert": 3,
-   "erste": 2,
-   "letzte": 0,
-   "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "schulabbruch",
-     "name": "Frühe Schulabgänger"
-    },
-    {
-     "id": "kaufpreise",
-     "name": "Immobilienpreise"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
-    }
-   ],
-   "durchschnittsrangVor": 3,
-   "platzVor": 1,
-   "platz": 2
   },
   {
    "code": "AT32",
    "name": "Salzburg",
    "kurz": "Sbg.",
-   "n": 13,
-   "durchschnittsrang": 4.35,
+   "n": 14,
+   "durchschnittsrang": 4.25,
    "besser": 4,
-   "schlechter": 1,
+   "schlechter": 2,
    "unveraendert": 5,
    "erste": 2,
    "letzte": 0,
@@ -13403,19 +13831,78 @@
     {
      "id": "arbeitslosigkeitAms",
      "name": "Arbeitslosenquote (AMS)"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Vermeidbare Sterblichkeit"
     }
    ],
-   "durchschnittsrangVor": 4.13,
+   "durchschnittsrangVor": 3.89,
    "platzVor": 3,
-   "platz": 3
+   "platz": 2
+  },
+  {
+   "code": "AT31",
+   "name": "Oberösterreich",
+   "kurz": "OÖ",
+   "n": 15,
+   "durchschnittsrang": 4.27,
+   "besser": 4,
+   "schlechter": 5,
+   "unveraendert": 3,
+   "erste": 2,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Vermeidbare Sterblichkeit"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
+     "id": "schulabbruch",
+     "name": "Frühe Schulabgänger"
+    },
+    {
+     "id": "kaufpreise",
+     "name": "Immobilienpreise"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
+   "durchschnittsrangVor": 3.11,
+   "platzVor": 1,
+   "platz": 2
   },
   {
    "code": "AT12",
    "name": "Niederösterreich",
    "kurz": "NÖ",
-   "n": 14,
-   "durchschnittsrang": 4.57,
-   "besser": 4,
+   "n": 15,
+   "durchschnittsrang": 4.73,
+   "besser": 5,
    "schlechter": 4,
    "unveraendert": 3,
    "erste": 0,
@@ -13436,6 +13923,10 @@
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Vermeidbare Sterblichkeit"
     }
    ],
    "schlechterListe": [
@@ -13456,18 +13947,120 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 5.13,
-   "platzVor": 5,
+   "durchschnittsrangVor": 5.44,
+   "platzVor": 7,
    "platz": 4
+  },
+  {
+   "code": "AT34",
+   "name": "Vorarlberg",
+   "kurz": "Vbg.",
+   "n": 15,
+   "durchschnittsrang": 4.93,
+   "besser": 4,
+   "schlechter": 4,
+   "unveraendert": 3,
+   "erste": 1,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "sozialhilfe",
+     "name": "Mindestsicherung und Sozialhilfe"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Vermeidbare Sterblichkeit"
+    }
+   ],
+   "durchschnittsrangVor": 4.78,
+   "platzVor": 4,
+   "platz": 5
+  },
+  {
+   "code": "AT22",
+   "name": "Steiermark",
+   "kurz": "Stmk.",
+   "n": 15,
+   "durchschnittsrang": 5.2,
+   "besser": 5,
+   "schlechter": 3,
+   "unveraendert": 4,
+   "erste": 1,
+   "letzte": 1,
+   "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "schulabbruch",
+     "name": "Frühe Schulabgänger"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Vermeidbare Sterblichkeit"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
+     "id": "arbeitslosigkeitAms",
+     "name": "Arbeitslosenquote (AMS)"
+    }
+   ],
+   "durchschnittsrangVor": 4.78,
+   "platzVor": 4,
+   "platz": 6
   },
   {
    "code": "AT11",
    "name": "Burgenland",
    "kurz": "Bgld.",
-   "n": 13,
-   "durchschnittsrang": 5.08,
+   "n": 14,
+   "durchschnittsrang": 5.29,
    "besser": 4,
-   "schlechter": 0,
+   "schlechter": 1,
    "unveraendert": 5,
    "erste": 3,
    "letzte": 2,
@@ -13489,112 +14082,23 @@
      "name": "Verkehrstote"
     }
    ],
-   "schlechterListe": [],
-   "durchschnittsrangVor": 5.29,
-   "platzVor": 6,
-   "platz": 5
-  },
-  {
-   "code": "AT22",
-   "name": "Steiermark",
-   "kurz": "Stmk.",
-   "n": 14,
-   "durchschnittsrang": 5.21,
-   "besser": 4,
-   "schlechter": 3,
-   "unveraendert": 4,
-   "erste": 1,
-   "letzte": 1,
-   "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "schulabbruch",
-     "name": "Frühe Schulabgänger"
-    },
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    }
-   ],
    "schlechterListe": [
     {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
-    }
-   ],
-   "durchschnittsrangVor": 4.63,
-   "platzVor": 4,
-   "platz": 6
-  },
-  {
-   "code": "AT34",
-   "name": "Vorarlberg",
-   "kurz": "Vbg.",
-   "n": 14,
-   "durchschnittsrang": 5.21,
-   "besser": 4,
-   "schlechter": 3,
-   "unveraendert": 3,
-   "erste": 0,
-   "letzte": 0,
-   "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    },
-    {
-     "id": "sozialhilfe",
-     "name": "Mindestsicherung und Sozialhilfe"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
+     "id": "sterblichkeitBehandelbar",
+     "name": "Vermeidbare Sterblichkeit"
     }
    ],
    "durchschnittsrangVor": 5.25,
    "platzVor": 6,
-   "platz": 6
+   "platz": 7
   },
   {
    "code": "AT21",
    "name": "Kärnten",
    "kurz": "Ktn.",
-   "n": 13,
-   "durchschnittsrang": 5.5,
-   "besser": 3,
+   "n": 14,
+   "durchschnittsrang": 5.39,
+   "besser": 4,
    "schlechter": 1,
    "unveraendert": 6,
    "erste": 0,
@@ -13611,6 +14115,10 @@
     {
      "id": "neet",
      "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Vermeidbare Sterblichkeit"
     }
    ],
    "schlechterListe": [
@@ -13619,7 +14127,7 @@
      "name": "Armut oder soziale Ausgrenzung"
     }
    ],
-   "durchschnittsrangVor": 5.88,
+   "durchschnittsrangVor": 6,
    "platzVor": 8,
    "platz": 8
   },
@@ -13627,13 +14135,13 @@
    "code": "AT13",
    "name": "Wien",
    "kurz": "Wien",
-   "n": 14,
-   "durchschnittsrang": 6.5,
+   "n": 15,
+   "durchschnittsrang": 6.67,
    "besser": 4,
    "schlechter": 4,
-   "unveraendert": 3,
+   "unveraendert": 4,
    "erste": 3,
-   "letzte": 7,
+   "letzte": 8,
    "besserListe": [
     {
      "id": "beschaeftigung",
@@ -13670,7 +14178,7 @@
      "name": "Mindestsicherung und Sozialhilfe"
     }
    ],
-   "durchschnittsrangVor": 6.75,
+   "durchschnittsrangVor": 7,
    "platzVor": 9,
    "platz": 9
   }
