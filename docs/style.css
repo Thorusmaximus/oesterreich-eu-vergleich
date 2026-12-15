@@ -725,3 +725,7 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .bfbox .fans button.on{border-color:var(--eu);color:var(--eu);font-weight:700}
 /* Lange Kachel-Titel (zum Beispiel „Unternehmensinvestitionen“) brechen um statt über den Rand zu laufen */
 .tile .t,.btile .t{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+
+/* einheitlicher Abstand 14px zwischen Blöcken oben */
+.sust{margin:0 0 14px}
+#app>.leiste{margin-bottom:4px}
