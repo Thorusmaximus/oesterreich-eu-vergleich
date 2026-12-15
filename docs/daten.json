@@ -39367,14 +39367,14 @@
    "id": "aerzte",
    "name": "Ärztinnen und Ärzte",
    "pfeilModus": "wert",
-   "typ": "hoch",
+   "typ": "neutral",
    "dez": 0,
    "suffix": "",
    "diffEinheit": "je 100.000 Einwohner",
    "hinweis": "Gezählt werden praktizierende Ärztinnen und Ärzte. Die Zahl sagt nichts über Wartezeiten oder die Qualität der Versorgung. In Ländern mit vielen Wahlärzten oder Teilzeitstellen kann die tatsächliche Behandlungskapazität kleiner sein, als die Zahl vermuten lässt.",
    "umfrage": null,
    "umstritten": false,
-   "trendNeutral": false,
+   "trendNeutral": true,
    "schwelle": 5,
    "schwelleArt": "fest",
    "datensatz": "hlth_rs_prs2",
@@ -39403,7 +39403,7 @@
     "schnittVorher": 551,
     "veraenderung": 12,
     "richtung": "steigend",
-    "urteil": "besser"
+    "urteil": "höher"
    },
    "eu": 435.66,
    "euMittelwert": true,
@@ -39504,7 +39504,7 @@
      "rank": 2,
      "rankMid": 2,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": "höher",
      "wertJetzt": 575.43,
      "wertVorher": 564.51
     },
@@ -39515,7 +39515,7 @@
      "rank": 3,
      "rankMid": 3,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": "höher",
      "wertJetzt": 563.51,
      "wertVorher": 551.44
     },
@@ -39526,7 +39526,7 @@
      "rank": 4,
      "rankMid": 4,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": "höher",
      "wertJetzt": 549.62,
      "wertVorher": 534.5
     },
@@ -39537,7 +39537,7 @@
      "rank": 5,
      "rankMid": 5,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": "höher",
      "wertJetzt": 475.4,
      "wertVorher": 466.27
     },
@@ -39559,7 +39559,7 @@
      "rank": 6,
      "rankMid": 6.5,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": "höher",
      "wertJetzt": 466.96,
      "wertVorher": 461.63
     },
@@ -39570,7 +39570,7 @@
      "rank": 8,
      "rankMid": 8.5,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": "höher",
      "wertJetzt": 466.42,
      "wertVorher": 455.78
     },
@@ -39592,7 +39592,7 @@
      "rank": 10,
      "rankMid": 10,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": "höher",
      "wertJetzt": 463.78,
      "wertVorher": 438.86
     },
@@ -39614,7 +39614,7 @@
      "rank": 12,
      "rankMid": 12,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": "höher",
      "wertJetzt": 431.35,
      "wertVorher": 423.58
     },
@@ -39625,7 +39625,7 @@
      "rank": 13,
      "rankMid": 13,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": "höher",
      "wertJetzt": 429.41,
      "wertVorher": 421.76
     },
@@ -39636,7 +39636,7 @@
      "rank": 14,
      "rankMid": 14,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": "höher",
      "wertJetzt": 410.14,
      "wertVorher": 401.41
     },
@@ -39647,7 +39647,7 @@
      "rank": 15,
      "rankMid": 15,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": "höher",
      "wertJetzt": 408.86,
      "wertVorher": 400.64
     },
@@ -39680,7 +39680,7 @@
      "rank": 18,
      "rankMid": 18,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": "höher",
      "wertJetzt": 388.46,
      "wertVorher": 379.08
     },
@@ -39691,7 +39691,7 @@
      "rank": 19,
      "rankMid": 19,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": "höher",
      "wertJetzt": 386.2,
      "wertVorher": 374.57
     },
@@ -39702,7 +39702,7 @@
      "rank": 20,
      "rankMid": 20,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": "höher",
      "wertJetzt": 381.24,
      "wertVorher": 372.3
     },
@@ -39713,7 +39713,7 @@
      "rank": 21,
      "rankMid": 21,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": "höher",
      "wertJetzt": 371.53,
      "wertVorher": 362.2
     },
@@ -39724,7 +39724,7 @@
      "rank": 22,
      "rankMid": 22,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": "höher",
      "wertJetzt": 362.12,
      "wertVorher": 354.39
     },
@@ -39735,7 +39735,7 @@
      "rank": 23,
      "rankMid": 23,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": "höher",
      "wertJetzt": 357.86,
      "wertVorher": 348.25
     },
@@ -39746,7 +39746,7 @@
      "rank": 24,
      "rankMid": 24,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": "höher",
      "wertJetzt": 356.91,
      "wertVorher": 350.4
     },
@@ -39757,7 +39757,7 @@
      "rank": 25,
      "rankMid": 25,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": "höher",
      "wertJetzt": 340.19,
      "wertVorher": 334.36
     },
