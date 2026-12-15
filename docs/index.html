@@ -673,7 +673,7 @@ else {
     qb.onclick=function(){ neu(); draw(); qb.hidden=true; card.hidden=false; card.open=true; try{ sessionStorage.setItem(KEY+"o","1"); }catch(e){} };
     card.addEventListener("toggle",function(){ if(!card.open){ card.hidden=true; qb.hidden=false; try{ sessionStorage.setItem(KEY+"o","0"); }catch(e){} } });
     try{ if(sessionStorage.getItem(KEY+"o")==="1"){ qb.hidden=true; card.hidden=false; card.open=true; } }catch(e){}
-    bz.parentNode.insertBefore(qb,bz); bz.parentNode.insertBefore(card,bz);
+    var hero=document.querySelector("section.hero"); if(hero&&hero.parentNode){ hero.parentNode.insertBefore(qb,hero); hero.parentNode.insertBefore(card,hero); } else { bz.parentNode.insertBefore(qb,bz); bz.parentNode.insertBefore(card,bz); }
   })();
 })();
 </script>
