@@ -34,7 +34,8 @@ var app=document.getElementById("app");
 var B=window.BESCHLUESSE, AMT="2025-03-03", SEITE=40;
 var ALLE=B?B.liste.filter(function(b){ return b.d>=AMT; }):[];
 ALLE.forEach(function(b){ b.g=b.p.length<5&&!b.ein&&!b.n; });
-var fT="alle", fK="alle", fQ="", fM=SEITE;
+var fT="alle", fK="alle", fS="neu", fQ="", fM=SEITE;
+var HAT_SN=ALLE.some(function(b){ return b.sn!=null; });
 var REG=["ÖVP","SPÖ","NEOS"];
 // Abstimmungs-Filter: rein sachlich nach dem Abstimmungsverhalten, ohne Aussage über Bedeutung oder Wert eines Gesetzes
 var KF=[["alle","Alle Abstimmungen",function(b){ return true; }],
@@ -57,22 +58,24 @@ function seite(){
    +'<p class="note">'+ALLE.length+' Gesetzesbeschlüsse seit dem Amtsantritt (3.3.2025), Stand der Liste des Parlaments: '+stand()+'. Quelle: <a href="'+(B?B.quelle:"#")+'" rel="noopener">Parlamentsdirektion, Abstimmungsverhalten der Klubs (PDF)</a>. Die Liste wird automatisch aktualisiert und hinkt dem Parlament um einige Wochen nach.</p>'
    +'<div class="filter" id="tt" role="tablist" aria-label="Ansicht"><button data-t="alle" class="on">Alle ('+ALLE.length+')</button><button data-t="geg">Nicht einstimmig ('+ALLE.filter(function(b){ return !b.ein; }).length+')</button><button data-t="ein">Einstimmig ('+ALLE.filter(function(b){ return b.ein; }).length+')</button></div>'
    +'<div class="filter" id="kk" role="group" aria-label="Abstimmungsverhalten">'+KF.map(function(x){ return '<button data-k="'+x[0]+'"'+(x[0]===fK?' class="on"':'')+'>'+x[1]+(x[0]==="alle"?'':' ('+ALLE.filter(x[2]).length+')')+'</button>'; }).join("")+infoIcon("Filter nach dem Abstimmungsverhalten laut Liste des Parlaments, ohne Aussage darüber, wie wichtig oder wie umstritten ein Gesetz ist. „Nur Regierungsparteien dafür“: ÖVP, SPÖ und NEOS haben zugestimmt, FPÖ und Grüne nicht (Gegenstimme oder Abwesenheit, die Liste unterscheidet das nicht). „Mit Stimmen der FPÖ“ und „… der Grünen“: Die Partei gehört zur Zustimmungskombination. „Namentliche Abstimmung“: Das Parlament hat die Stimmen einzeln erfasst. Die Filter lassen sich mit der Ansicht oben (Einstimmig, Nicht einstimmig) kombinieren.")+'</div>'
+   +(HAT_SN?'<p class="note"><label>Sortieren nach: <select id="so" style="font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"><option value="neu">Datum, neueste zuerst</option><option value="sn">Zahl der Stellungnahmen, meiste zuerst</option></select></label>'+infoIcon("Zahl der Stellungnahmen, die das Parlament zu diesem Gesetzesvorhaben veröffentlicht hat (Begutachtungsverfahren und Ausschussbegutachtung, Abfrage der offenen Daten des Parlaments). Sie zeigt, wie viele Personen und Stellen sich geäußert haben, nicht, wie wichtig oder wie gut ein Gesetz ist. Einzelne Kampagnen können die Zahl stark erhöhen. Ohne Angabe: Für den Eintrag liegt keine Zahl vor.")+'</p>':'')
    +'<p><input id="sq" type="search" placeholder="Titel durchsuchen (z. B. Pension)" aria-label="Titel durchsuchen" style="width:100%;box-sizing:border-box;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)"></p>'
    +'<p class="note" id="tx"></p><div id="ml"></div><p><button id="mehr" class="mehr" style="font:inherit;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;display:none">Mehr anzeigen</button></p>';
   app.innerHTML=h+fussnote();
   document.getElementById("tt").onclick=function(e){ var b=e.target.closest("button"); if(!b) return; fT=b.getAttribute("data-t"); fM=SEITE; this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on",x===b); }); liste(); };
   document.getElementById("kk").onclick=function(e){ var b=e.target.closest("button"); if(!b) return; fK=b.getAttribute("data-k"); fM=SEITE; this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on",x===b); }); liste(); };
+  if(HAT_SN) document.getElementById("so").onchange=function(){ fS=this.value; fM=SEITE; liste(); };
   document.getElementById("sq").oninput=function(){ fQ=this.value.trim().toLowerCase(); fM=SEITE; liste(); };
   document.getElementById("mehr").onclick=function(){ fM+=SEITE; liste(); };
   liste();
 }
 function liste(){
   var L=ALLE.filter(function(b){ return (fT==="alle"||(fT==="ein"?b.ein:!b.ein))&&kfun(fK)(b)&&(!fQ||b.t.toLowerCase().indexOf(fQ)>=0); });
-  L.sort(function(a,b){ return a.d<b.d?1:a.d>b.d?-1:0; });
-  document.getElementById("tx").textContent=L.length+(L.length===1?" Beschluss":" Beschlüsse")+(fQ?' mit „'+fQ+'“ im Titel':'')+", neueste zuerst.";
+  L.sort(function(a,b){ if(fS==="sn"){ var x=(b.sn==null?-1:b.sn)-(a.sn==null?-1:a.sn); if(x) return x; } return a.d<b.d?1:a.d>b.d?-1:0; });
+  document.getElementById("tx").textContent=L.length+(L.length===1?" Beschluss":" Beschlüsse")+(fQ?' mit „'+fQ+'“ im Titel':'')+(fS==="sn"?", nach Zahl der Stellungnahmen, meiste zuerst.":", neueste zuerst.");
   document.getElementById("ml").innerHTML=L.length?L.slice(0,fM).map(function(b){
     var art=b.art==="A"?"Initiativantrag":b.art==="RV"?"Regierungsvorlage":"Ausschussbericht";
-    return '<div class="card mn"><div class="md">'+datum(b.d)+' <span class="mg">'+art+'</span></div><h3>'+b.t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</h3><p class="mst">'+klubs(b)+'</p><p class="note">'+(b.u?'<a href="'+b.u+'" rel="noopener">Zum Beschluss auf parlament.gv.at</a>':'Im Beschlussverzeichnis des Parlaments nachschlagen: '+b.id)+(b.nam?' · namentliche Abstimmung':'')+'</p></div>';
+    return '<div class="card mn"><div class="md">'+datum(b.d)+' <span class="mg">'+art+'</span></div><h3>'+b.t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</h3><p class="mst">'+klubs(b)+'</p><p class="note">'+(b.u?'<a href="'+b.u+'" rel="noopener">Zum Beschluss auf parlament.gv.at</a>':'Im Beschlussverzeichnis des Parlaments nachschlagen: '+b.id)+(b.nam?' · namentliche Abstimmung':'')+(b.sn!=null?' · Stellungnahmen: '+(b.sn?b.sn.toLocaleString("de-DE"):'keine'):'')+'</p></div>';
   }).join(""):'<p class="note">Keine Einträge.</p>';
   document.getElementById("mehr").style.display=L.length>fM?"inline-block":"none";
 }

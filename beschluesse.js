@@ -77,14 +77,28 @@ function link(b) {
   if (b.art === "RV" && (m = b.id.match(/^(\d+) d\.B\.$/))) return "https://www.parlament.gv.at/gegenstand/XXVIII/I/" + m[1];
   return null;
 }
-if (require.main === module) {
+// Anzahl der Stellungnahmen zu einem Gesetzesvorhaben laut Parlament (Begutachtungsverfahren, Ausschussbegutachtung); Abfrage über die offene Filter-Schnittstelle des Parlaments
+async function stellungnahmen(u) {
+  const m = (u || "").match(/gegenstand\/([A-Z]+)\/([A-Z]+)\/(\d+)/); if (!m) return null;
+  const r = await fetch("https://www.parlament.gv.at/Filter/api/filter/data/142?js=eval&showAll=true&export=true", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ BEZUG_GP_CODE: [m[1]], BEZUG_ITYP: [m[2]], BEZUG_INR: [+m[3]] }) });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const j = await r.json(); return Number.isInteger(j.count) ? j.count : null;
+}
+if (require.main === module) (async () => {
   try {
     const r = parse(laden());
     if (r.liste.length < 100) throw new Error("zu wenige Einträge: " + r.liste.length);
     r.liste.forEach(b => { b.u = link(b); });
+    let alt = {}; try { const o = JSON.parse(fs.readFileSync(__dirname + "/docs/beschluesse.js", "utf8").replace(/^window\.BESCHLUESSE=/, "").replace(/;\s*$/, "")); o.liste.forEach(b => { if (b.sn != null) alt[b.id + "|" + b.d] = b.sn; }); } catch (e) { /* erster Lauf */ }
+    let ok = 0, fehl = 0;
+    for (const b of r.liste) {
+      if (!b.u) continue;
+      try { const n = await stellungnahmen(b.u); if (n != null) { b.sn = n; ok++; } } catch (e) { fehl++; if (alt[b.id + "|" + b.d] != null) b.sn = alt[b.id + "|" + b.d]; }
+      await new Promise(res => setTimeout(res, 120));
+    }
     const aus = { stand: r.stand, quelle: URL_PDF, liste: r.liste };
     fs.writeFileSync(__dirname + "/docs/beschluesse.js", "window.BESCHLUESSE=" + JSON.stringify(aus) + ";\n");
-    console.log("Beschlüsse:", r.liste.length, "Stand", r.stand);
+    console.log("Beschlüsse:", r.liste.length, "Stand", r.stand, "| Stellungnahmen abgefragt:", ok, "Fehler:", fehl);
   } catch (e) { console.error("Beschlüsse nicht aktualisiert:", e.message); process.exitCode = 0; }
-}
+})();
 module.exports = { parse };
