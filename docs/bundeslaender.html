@@ -26,6 +26,7 @@
 <p class="claim">Österreich im EU-Vergleich: echte Zahlen, entspannt serviert.</p></div>
 <div class="tabs seiten seg" role="tablist"><a role="tab" aria-selected="false" href="index.html">Österreich</a><a role="tab" aria-selected="true" class="on" href="bundeslaender.html">Bundesländer</a><a role="tab" aria-selected="false" href="massnahmen.html">Beschlüsse</a></div>
 </header>
+<div id="quizmount"></div>
 <p class="frage">Wie stehen die Bundesländer da?</p>
 <p class="sub">Wer liegt vorne, wer holt auf, wer fällt zurück? Platz im Vergleich und Entwicklung in fünf Jahren.</p>
 <div id="app"><p>Lade Daten …</p></div>
@@ -177,7 +178,7 @@ function gebTile(){ var G = B.gebuehren; if(!G || !G.zeilen) return "";
 
 function seite(){
   if(!B || !B.indikatoren || !B.indikatoren.length){ app.innerHTML = '<div class="card"><p>Die Bundesländer-Daten werden beim nächsten Datenabruf geladen. Bitte später wiederkommen.</p></div>' + fussnote(); return; }
-  var h = (B.beispiel ? banner() : "") + '<div id="quizmount"></div>' + ansicht() + regierungen() + gesamt() + antritt() + kmHtml();
+  var h = (B.beispiel ? banner() : "") + ansicht() + regierungen() + gesamt() + antritt() + kmHtml();
   h += '<div class="leiste">'+filterBar()+'<span class="hlw"><label class="note" for="hl">Bundesland hervorheben: </label><select id="hl"><option value="">keines</option>'+B.laender.map(function(l){ return '<option value="'+l.code+'"'+(hl===l.code?" selected":"")+'>'+l.name+'</option>'; }).join("")+'</select></span></div><p class="note fzahl" id="fzahl" aria-live="polite"></p>';
   var versteckt = B.indikatoren.filter(function(i){ return i.ausgeblendet; });
   if(FANS){ var al = B.indikatoren.filter(function(i){ return !i.ausgeblendet && (FANS==="az" || istNeuBL(i)); });
@@ -212,7 +213,7 @@ function quizNeu(){
 }
 function quizSave(){ try{ sessionStorage.setItem(QZ.KEY, JSON.stringify({ q:QZ.q, a:QZ.a, o:QZ.open?1:0 })); }catch(e){} }
 function quizInit(){
-  var mount = document.getElementById("quizmount"); if(!mount) return;
+  var mount = document.getElementById("quizmount"); if(!mount) return; mount.innerHTML = "";
   var T = function(d,e){ var en=false; try{ en = localStorage.getItem("lang")==="en"; }catch(x){} return en?e:d; };
   var esc = function(x){ return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;"); };
   var byId = function(id){ return B.indikatoren.filter(function(i){ return i.id===id; })[0]; };
