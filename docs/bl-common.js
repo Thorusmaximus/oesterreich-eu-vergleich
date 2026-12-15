@@ -2,7 +2,7 @@
 function fw(i, v){ return v==null ? "–" : v.toLocaleString("de-DE",{minimumFractionDigits:i.dez,maximumFractionDigits:i.dez}) + (i.suffix||"").replace(/ /g," "); }
 var PAARE_BL = [
   { titel: "Arbeitsmarkt", ids: ["arbeitslosigkeitAms","arbeitslosigkeit","beschaeftigung"], labels: ["Arbeitslos (AMS)","Arbeitslos (Eurostat)","Jobquote"] },
-  { titel: "Einkommen", ids: ["bip","einkommen"], labels: ["Wirtschaftsleistung","Haushalte"] },
+  { titel: "Einkommen", ids: ["bip","bipErwerbstaetige","einkommen"], labels: ["Wirtschaftsleistung","Je Erwerbstätigem","Haushalte"] },
   { titel: "Bevölkerung", ids: ["bevoelkerung1","bevoelkerung","bevoelkerungsdichte","geburtenrate"], labels: ["1 Jahr","5 Jahre","Dichte","Geburten"] },
   { titel: "Alter", ids: ["medianAlter","altersabhaengigkeit"], labels: ["Medianalter","Ältere"], suche: "alter durchschnittsalter bevölkerung alterung ältere senioren pensionisten demografie" },
   { titel: "Zuwanderung", ids: ["nettozuwanderung","zuzug","wegzug"], labels: ["Netto","Zuzug","Wegzug"], suche: "migration einwanderung auswanderung ausländer asyl" },

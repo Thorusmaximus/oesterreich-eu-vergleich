@@ -67,6 +67,7 @@ const ZUST_LAND = {
   treibhausgase: ["kaum", "Bestimmt überwiegend von der Industriestruktur und großen Anlagen, das Land wirkt über Klimaschutz, Raumordnung und Förderungen mit."],
   treibhausgaseRueckgang: ["teils", "Das Land wirkt über Klimaschutz, Heizungstausch und Verkehr mit, große Industrieanlagen und Bundesrecht bestimmen einen großen Teil."],
   bip: ["kaum", "Bestimmt überwiegend von Branchenstruktur, Lage und Weltwirtschaft."],
+  bipErwerbstaetige: ["kaum", "Bestimmt überwiegend von Branchenstruktur, Lage und Weltwirtschaft, das Land wirkt nur über Standortpolitik und Bildung mit."],
   einkommen: ["kaum", "Bestimmt überwiegend von Branchenstruktur, Löhnen und Bundesabgaben."],
   tertiaer: ["kaum", "Universitäten sind Bundessache, die Abschlüsse hängen auch davon ab, wo Menschen studieren und danach leben."],
   lebenserwartung: ["kaum", "Bestimmt überwiegend von Alter, Lebensstil, Einkommen und Gesundheitsversorgung über Jahrzehnte."],
@@ -101,9 +102,9 @@ const SEIT = 2014, SCHWELLE_ANTEIL = 0.03, JAHRE_TREND = 5, MIN_LAENDER = 8;
 
 // Kennzahlen. filter + alternativen wie bei den EU-Kennzahlen; typ: niedrig = niedriger ist besser, hoch = höher ist besser, neutral = ohne Wertung
 const IND = [
-  { id: "bip", gegenSchnitt: true, name: "Wirtschaftsleistung pro Kopf", gruppe: 0, dataset: "nama_10r_2gdp", filter: "unit=EUR_HAB", dez: 0, suffix: " €", typ: "hoch", diffEinheit: "Euro",
+  { id: "bip", gegenSchnitt: true, name: "Wirtschaftsleistung pro Kopf", gruppe: 0, dataset: "nama_10r_2gdp", filter: "unit=EUR_HAB", dez: 0, suffix: " €", typ: "neutral", diffEinheit: "Euro",
     einheit: "Bruttoinlandsprodukt (BRP) in Euro pro Einwohner und Jahr", rangText: "Rang 1 = höchste Wirtschaftsleistung pro Kopf",
-    erklaerung: "Wie viel Wirtschaftsleistung pro Einwohner im Bundesland erbracht wird. In Wien ist der Wert hoch, weil viele Menschen aus den Nachbarländern dort arbeiten. Er sagt deshalb nicht direkt etwas über das Einkommen der Wiener aus.", mock: { base: 32000, step: 2800 } },
+    erklaerung: "Wie viel Wirtschaftsleistung pro Einwohner im Bundesland erbracht wird. Ohne Wertung: Die Wirtschaftsleistung zählt dort, wo gearbeitet wird, nicht, wo die Menschen wohnen. Was Pendler aus Niederösterreich oder dem Burgenland in Wien erwirtschaften, steht in Wien. Das hebt Wien an und drückt die Nachbarländer, der Wert sagt deshalb nicht direkt etwas über das Einkommen der Menschen im Land aus. Für den Vergleich dient die Wirtschaftsleistung je Erwerbstätigem (Produktivität) und das Haushaltseinkommen pro Kopf am Wohnort.", mock: { base: 32000, step: 2800 } },
   { id: "arbeitslosigkeit", rangAufsteigend: true, name: "Arbeitslosenquote", gruppe: 0, dataset: "lfst_r_lfu3rt", filter: "sex=T&age=Y15-74&isced11=TOTAL&unit=PC",
     alternativen: [{ dataset: "lfst_r_lfu3rt", filter: "sex=T&age=Y15-74&isced11=TOTAL" }], dez: 1, suffix: " %", typ: "neutral", diffEinheit: "Prozentpunkte",
     einheit: "Arbeitslose in % der Erwerbspersonen (15 bis 74 Jahre), international vergleichbare Definition (nicht die AMS-Quote)", rangText: "Rang 1 = niedrigste Arbeitslosigkeit",
@@ -375,6 +376,21 @@ async function handIndikatoren(ctx) {
       if (inv) baue(inv, "investitionsquote", "Investitionsquote", "Bruttoanlageinvestitionen aller Sektoren in % der Wirtschaftsleistung (BRP)", "Rang 1 = höchste Investitionsquote",
         "Wie viel in einem Land im Jahr investiert wird (Maschinen, Anlagen, Gebäude, Bauten, Infrastruktur), im Verhältnis zur Wirtschaftsleistung. Enthalten sind Investitionen von Unternehmen, Staat und Haushalten (zum Beispiel Wohnbau). Ohne Wertung: In Wien ist die Wirtschaftsleistung wegen der Einpendler hoch, das drückt die Quote, und Großprojekte lassen die Quote einzelner Jahre stark schwanken. Pfeil = Veränderung zum Vorjahr.");
     } catch (e) { console.error("   (Investitionsquote: " + e.message + ")"); }
+    try { // Wirtschaftsleistung je Erwerbstätigem (Arbeitsortkonzept, Pendlereffekt hebt sich auf): BRP in Mio. Euro durch Erwerbstätige in Tausend
+      const hol2 = async (ds, filter) => { const r = await fetch(`${ctx.BASE}${ds}?format=JSON&lang=EN&${filter}&sinceTimePeriod=2020&${LAENDER.map(l => "geo=" + l.code).join("&")}`); if (!r.ok) throw new Error(`${ds} (${filter}): HTTP ${r.status} ${(await r.text()).slice(0, 300)}`); return ctx.parse(await r.json()); };
+      const bp2 = await hol2("nama_10r_2gdp", "unit=MIO_EUR"), em = await hol2("nama_10r_3empers", "wstatus=EMP&nace_r2=TOTAL&unit=THS");
+      const ok2 = y => LAENDER.every(l => bp2[l.code]?.[y] > 0 && em[l.code]?.[y] > 0);
+      const ya = ["2025", "2024", "2023", "2022"].find(ok2);
+      if (!ya) console.error("   (BIP je Erwerbstätigem: keine Jahre mit Daten für alle Länder)");
+      else {
+        const yv = String(+ya - 1), je = (c, y) => bp2[c]?.[y] > 0 && em[c]?.[y] > 0 ? bp2[c][y] / em[c][y] * 1000 : null, w = {};
+        LAENDER.forEach(l => { w[l.code] = [je(l.code, ya), je(l.code, yv)]; });
+        console.error("   BIP je Erwerbstätigem " + ya + ": " + LAENDER.map(l => l.code + " " + Math.round(w[l.code][0])).join(", "));
+        out.push(mk({ id: "bipErwerbstaetige", gegenSchnitt: true, name: "Wirtschaftsleistung je Erwerbstätigem", gruppe: 0, dez: 0, suffix: " €", typ: "hoch", diffEinheit: "Euro", einheit: "Bruttoregionalprodukt in Euro je Erwerbstätigem und Jahr (Arbeitsortkonzept)", rangText: "Rang 1 = höchste Wirtschaftsleistung je Erwerbstätigem",
+          erklaerung: "Wie viel Wirtschaftsleistung ein Erwerbstätiger im Land im Jahr erbringt (Produktivität), Bruttoregionalprodukt geteilt durch alle Erwerbstätigen am Arbeitsort. Beide Größen werden dort gezählt, wo gearbeitet wird, der Pendlereffekt hebt sich deshalb weitgehend auf, anders als bei der Wirtschaftsleistung pro Kopf. Gewertet wird: höher ist besser. Der Wert hängt stark von der Branchenstruktur ab (Industrie, Finanzwirtschaft und Energie erzielen mehr als Tourismus) und ist nominal, nicht um Preisunterschiede bereinigt. Pfeil und Farbe zeigen den Vergleich mit dem Schnitt, weil die Werte nominal überall steigen." },
+          w, { quelle: "Eurostat (nama_10r_2gdp durch nama_10r_3empers), Regionale Gesamtrechnungen", url: "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table", jahr: ya, vorjahr: yv }, (c, y, n) => n));
+      }
+    } catch (e) { console.error("   (BIP je Erwerbstätigem: " + e.message + ")"); }
   }
   const kb = raw.kinderbetreuung;
   if (kb) out.push(mk({ id: "kinderbetreuung", name: "Kinderbetreuung unter 3 Jahren", gruppe: 2, dez: 1, suffix: " %", typ: "hoch", diffEinheit: "Prozentpunkte", einheit: "Anteil der 0- bis 2-Jährigen in Kindertagesheimen (Krippen, Kindergärten, Kleinkindgruppen), Schuljahr 2024/25", rangText: "Rang 1 = höchste Betreuungsquote",
@@ -522,7 +538,7 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
     { name: "Kriminalität", ids: ["straftaten", "raub"] },
     { name: "Lebenserwartung", ids: ["lebenserwartung", "lebenserwartung65"] },
     { name: "Beschäftigungsquote", ids: ["beschaeftigung", "beschaeftigung5564", "frauenbeschaeftigung"] },
-    { name: "Einkommen", ids: ["bip", "einkommen"] },
+    { name: "Einkommen und Produktivität", ids: ["einkommen", "bipErwerbstaetige"] },
     { name: "Schulden", ids: ["schulden", "schuldenGebarung"] },
     { name: "Insolvenzen", ids: ["insolvenzen", "insolvenzenEinwohner"] },
     { name: "Schulleistung", ids: ["schulMathe", "schulLesen"] },
@@ -581,7 +597,7 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
   const seitBerechnen = (kf, minJahre = 2) => LAENDER.map(l => {
     const k = kf(l.code), basis = k.basis; let bis = null; const bes = [], sch = [], gl = [], eintr = [];
     erg.forEach(i => {
-      if (i.typ === "neutral" || i.ausgeblendet || !i.reihe || i.gegenSchnitt || i.reihe.einheitText || ["bip", "einkommen"].includes(i.id)) return;
+      if (i.typ === "neutral" || i.ausgeblendet || !i.reihe || i.gegenSchnitt || i.reihe.einheitText || ["bip", "einkommen", "bipErwerbstaetige"].includes(i.id)) return;
       const R = i.reihe, ia = R.jahre.indexOf(String(basis)), ib = R.jahre.length - 1, a = R.laender[l.code]?.[ia], b = R.laender[l.code]?.[ib];
       if (ia < 0 || a == null || b == null || +R.jahre[ib] - basis < minJahre) return;
       bis = Math.max(bis || 0, +R.jahre[ib]);
