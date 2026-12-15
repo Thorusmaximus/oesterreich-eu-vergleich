@@ -729,3 +729,6 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 /* einheitlicher Abstand 14px zwischen Blöcken oben */
 .sust{margin:0 0 14px}
 #app>.leiste{margin-bottom:4px}
+.gruppe>.gh{flex-wrap:nowrap;align-items:center}
+.gruppe>.gh .gpk{flex:none;white-space:nowrap}
+.gruppe>.gh .gpk{margin-left:auto;padding-left:10px}
