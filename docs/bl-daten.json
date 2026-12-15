@@ -247,13 +247,13 @@
    "id": "bip",
    "name": "Wirtschaftsleistung pro Kopf",
    "gruppe": "Wirtschaft und Arbeit",
-   "typ": "hoch",
+   "typ": "neutral",
    "dez": 0,
    "suffix": " €",
    "diffEinheit": "Euro",
    "einheit": "Bruttoinlandsprodukt (BRP) in Euro pro Einwohner und Jahr",
    "rangText": "Rang 1 = höchste Wirtschaftsleistung pro Kopf",
-   "erklaerung": "Wie viel Wirtschaftsleistung pro Einwohner im Bundesland erbracht wird. In Wien ist der Wert hoch, weil viele Menschen aus den Nachbarländern dort arbeiten. Er sagt deshalb nicht direkt etwas über das Einkommen der Wiener aus.",
+   "erklaerung": "Wie viel Wirtschaftsleistung pro Einwohner im Bundesland erbracht wird. Ohne Wertung: Die Wirtschaftsleistung zählt dort, wo gearbeitet wird, nicht, wo die Menschen wohnen. Was Pendler aus Niederösterreich oder dem Burgenland in Wien erwirtschaften, steht in Wien. Das hebt Wien an und drückt die Nachbarländer, der Wert sagt deshalb nicht direkt etwas über das Einkommen der Menschen im Land aus. Für den Vergleich dient die Wirtschaftsleistung je Erwerbstätigem (Produktivität) und das Haushaltseinkommen pro Kopf am Wohnort.",
    "relativ": false,
    "ohneTrend": false,
    "trendInfo": "Die Werte sind nicht um die Preissteigerung bereinigt und steigen deshalb überall. Pfeil und Farbe zeigen daher den Vergleich mit dem Schnitt: grün, wenn der Wert seit 2019 mehr als 2 Prozentpunkte stärker gewachsen ist als im Schnitt (20,6 %), rot, wenn er mehr als 2 Prozentpunkte schwächer gewachsen ist, sonst unverändert.",
@@ -530,7 +530,7 @@
      "wertVor": 51200,
      "diff": 8600,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": null,
      "rangEinordnung": 3,
      "zus": null,
      "periode": "2023"
@@ -543,7 +543,7 @@
      "wertVor": 54900,
      "diff": 12700,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": null,
      "rangEinordnung": 1,
      "zus": null,
      "periode": "2023"
@@ -556,7 +556,7 @@
      "wertVor": 46200,
      "diff": 9600,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": null,
      "rangEinordnung": 5,
      "zus": null,
      "periode": "2023"
@@ -9725,6 +9725,155 @@
    "seit": "2026-12-15"
   },
   {
+   "id": "bipErwerbstaetige",
+   "name": "Wirtschaftsleistung je Erwerbstätigem",
+   "gruppe": "Wirtschaft und Arbeit",
+   "typ": "hoch",
+   "dez": 0,
+   "suffix": " €",
+   "diffEinheit": "Euro",
+   "einheit": "Bruttoregionalprodukt in Euro je Erwerbstätigem und Jahr (Arbeitsortkonzept)",
+   "rangText": "Rang 1 = höchste Wirtschaftsleistung je Erwerbstätigem",
+   "erklaerung": "Wie viel Wirtschaftsleistung ein Erwerbstätiger im Land im Jahr erbringt (Produktivität), Bruttoregionalprodukt geteilt durch alle Erwerbstätigen am Arbeitsort. Beide Größen werden dort gezählt, wo gearbeitet wird, der Pendlereffekt hebt sich deshalb weitgehend auf, anders als bei der Wirtschaftsleistung pro Kopf. Gewertet wird: höher ist besser. Der Wert hängt stark von der Branchenstruktur ab (Industrie, Finanzwirtschaft und Energie erzielen mehr als Tourismus) und ist nominal, nicht um Preisunterschiede bereinigt. Pfeil und Farbe zeigen den Vergleich mit dem Schnitt, weil die Werte nominal überall steigen.",
+   "relativ": false,
+   "ohneTrend": false,
+   "trendInfo": "Die Werte sind nicht um die Preissteigerung bereinigt und steigen deshalb überall. Pfeil und Farbe zeigen daher den Vergleich mit dem Schnitt: grün, wenn der Wert seit 2023 mehr als 2 Prozentpunkte stärker gewachsen ist als im Schnitt (3,4 %), rot, wenn er mehr als 2 Prozentpunkte schwächer gewachsen ist, sonst unverändert.",
+   "periode": "2024",
+   "vorPeriode": "2023",
+   "schwelle": 3100,
+   "schwelleArt": "relativ",
+   "dataset": "Handdaten",
+   "oesterreich": null,
+   "anzahl": 9,
+   "laender": [
+    {
+     "code": "AT32",
+     "name": "Salzburg",
+     "kurz": "Sbg.",
+     "wert": 113407.19662752181,
+     "wertVor": 109365.97096188748,
+     "diff": 4041.23,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "rang": 1,
+     "rangVor": 1,
+     "prozent": 3.7
+    },
+    {
+     "code": "AT34",
+     "name": "Vorarlberg",
+     "kurz": "Vbg.",
+     "wert": 113126.36452241715,
+     "wertVor": 108409.45683802135,
+     "diff": 4716.91,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "rang": 2,
+     "rangVor": 2,
+     "prozent": 4.4
+    },
+    {
+     "code": "AT13",
+     "name": "Wien",
+     "kurz": "Wien",
+     "wert": 109658.21550891366,
+     "wertVor": 106406.42185559694,
+     "diff": 3251.79,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "rang": 3,
+     "rangVor": 3,
+     "prozent": 3.1
+    },
+    {
+     "code": "AT21",
+     "name": "Kärnten",
+     "kurz": "Ktn.",
+     "wert": 103818.32537642306,
+     "wertVor": 103664.99266862171,
+     "diff": 153.33,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "rang": 4,
+     "rangVor": 4,
+     "prozent": 0.1
+    },
+    {
+     "code": "AT31",
+     "name": "Oberösterreich",
+     "kurz": "OÖ",
+     "wert": 103534.6838936277,
+     "wertVor": 101525.59010865491,
+     "diff": 2009.09,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "rang": 5,
+     "rangVor": 5,
+     "prozent": 2
+    },
+    {
+     "code": "AT33",
+     "name": "Tirol",
+     "kurz": "Tirol",
+     "wert": 103190.11976047905,
+     "wertVor": 98646.42032332564,
+     "diff": 4543.7,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "rang": 6,
+     "rangVor": 6,
+     "prozent": 4.6
+    },
+    {
+     "code": "AT12",
+     "name": "Niederösterreich",
+     "kurz": "NÖ",
+     "wert": 100889.61942257218,
+     "wertVor": 97378.63963374756,
+     "diff": 3510.98,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "rang": 7,
+     "rangVor": 7,
+     "prozent": 3.6
+    },
+    {
+     "code": "AT22",
+     "name": "Steiermark",
+     "kurz": "Stmk.",
+     "wert": 96927.68764215315,
+     "wertVor": 92430.93079480207,
+     "diff": 4496.76,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "rang": 8,
+     "rangVor": 8,
+     "prozent": 4.9
+    },
+    {
+     "code": "AT11",
+     "name": "Burgenland",
+     "kurz": "Bgld.",
+     "wert": 90897.68160741884,
+     "wertVor": 87132.07401696223,
+     "diff": 3765.61,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "rang": 9,
+     "rangVor": 9,
+     "prozent": 4.3
+    }
+   ],
+   "reihe": null,
+   "quelle": "Eurostat (nama_10r_2gdp durch nama_10r_3empers), Regionale Gesamtrechnungen",
+   "quelleUrl": "https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3empers/default/table",
+   "zustaendig": "kaum",
+   "zustaendigText": "Bestimmt überwiegend von Branchenstruktur, Lage und Weltwirtschaft, das Land wirkt nur über Standortpolitik und Bildung mit.",
+   "ausgeblendet": false,
+   "geaendert": "2026-12-15",
+   "seit": "2026-12-15"
+  },
+  {
    "id": "kinderbetreuung",
    "name": "Kinderbetreuung unter 3 Jahren",
    "gruppe": "Bevölkerung und Gesellschaft",
@@ -12768,7 +12917,7 @@
    "name": "Tirol",
    "kurz": "Tirol",
    "n": 20,
-   "durchschnittsrang": 3,
+   "durchschnittsrang": 3.08,
    "besser": 8,
    "schlechter": 2,
    "unveraendert": 7,
@@ -12776,16 +12925,16 @@
    "letzte": 0,
    "besserListe": [
     {
-     "id": "bip",
-     "name": "Einkommen"
-    },
-    {
      "id": "beschaeftigung",
      "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "einkommen",
+     "name": "Einkommen und Produktivität"
     },
     {
      "id": "armut",
@@ -12818,7 +12967,7 @@
      "name": "Kriminalität"
     }
    ],
-   "durchschnittsrangVor": 3.57,
+   "durchschnittsrangVor": 3.64,
    "platzVor": 1,
    "platz": 1
   },
@@ -12835,16 +12984,16 @@
    "letzte": 0,
    "besserListe": [
     {
-     "id": "bip",
-     "name": "Einkommen"
-    },
-    {
      "id": "beschaeftigung",
      "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "einkommen",
+     "name": "Einkommen und Produktivität"
     },
     {
      "id": "neet",
@@ -12886,7 +13035,7 @@
    "name": "Vorarlberg",
    "kurz": "Vbg.",
    "n": 20,
-   "durchschnittsrang": 4.33,
+   "durchschnittsrang": 4.28,
    "besser": 6,
    "schlechter": 4,
    "unveraendert": 6,
@@ -12936,7 +13085,7 @@
      "name": "Vermeidbare Sterblichkeit"
     }
    ],
-   "durchschnittsrangVor": 3.79,
+   "durchschnittsrangVor": 3.75,
    "platzVor": 3,
    "platz": 3
   },
@@ -12947,8 +13096,8 @@
    "n": 20,
    "durchschnittsrang": 4.5,
    "besser": 4,
-   "schlechter": 7,
-   "unveraendert": 6,
+   "schlechter": 6,
+   "unveraendert": 7,
    "erste": 2,
    "letzte": 0,
    "besserListe": [
@@ -12970,10 +13119,6 @@
     }
    ],
    "schlechterListe": [
-    {
-     "id": "bip",
-     "name": "Einkommen"
-    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
@@ -13004,14 +13149,65 @@
    "platz": 4
   },
   {
+   "code": "AT21",
+   "name": "Kärnten",
+   "kurz": "Ktn.",
+   "n": 19,
+   "durchschnittsrang": 4.95,
+   "besser": 7,
+   "schlechter": 1,
+   "unveraendert": 8,
+   "erste": 1,
+   "letzte": 3,
+   "besserListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Beschäftigungsquote"
+    },
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "neet",
+     "name": "Junge Menschen ohne Job und Ausbildung"
+    },
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "insolvenzen",
+     "name": "Insolvenzen"
+    },
+    {
+     "id": "raub",
+     "name": "Kriminalität"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Vermeidbare Sterblichkeit"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    }
+   ],
+   "durchschnittsrangVor": 5.29,
+   "platzVor": 6,
+   "platz": 5
+  },
+  {
    "code": "AT12",
    "name": "Niederösterreich",
    "kurz": "NÖ",
    "n": 20,
-   "durchschnittsrang": 5,
+   "durchschnittsrang": 4.97,
    "besser": 7,
-   "schlechter": 4,
-   "unveraendert": 6,
+   "schlechter": 3,
+   "unveraendert": 7,
    "erste": 0,
    "letzte": 0,
    "besserListe": [
@@ -13046,10 +13242,6 @@
    ],
    "schlechterListe": [
     {
-     "id": "bip",
-     "name": "Einkommen"
-    },
-    {
      "id": "neet",
      "name": "Junge Menschen ohne Job und Ausbildung"
     },
@@ -13062,63 +13254,8 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 6,
+   "durchschnittsrangVor": 5.96,
    "platzVor": 8,
-   "platz": 5
-  },
-  {
-   "code": "AT21",
-   "name": "Kärnten",
-   "kurz": "Ktn.",
-   "n": 19,
-   "durchschnittsrang": 5.03,
-   "besser": 8,
-   "schlechter": 1,
-   "unveraendert": 7,
-   "erste": 1,
-   "letzte": 3,
-   "besserListe": [
-    {
-     "id": "bip",
-     "name": "Einkommen"
-    },
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "saeuglingssterblichkeit",
-     "name": "Säuglingssterblichkeit"
-    },
-    {
-     "id": "insolvenzen",
-     "name": "Insolvenzen"
-    },
-    {
-     "id": "raub",
-     "name": "Kriminalität"
-    },
-    {
-     "id": "sterblichkeitBehandelbar",
-     "name": "Vermeidbare Sterblichkeit"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    }
-   ],
-   "durchschnittsrangVor": 5.39,
-   "platzVor": 6,
    "platz": 5
   },
   {
@@ -13126,7 +13263,7 @@
    "name": "Steiermark",
    "kurz": "Stmk.",
    "n": 20,
-   "durchschnittsrang": 5.23,
+   "durchschnittsrang": 5.28,
    "besser": 8,
    "schlechter": 4,
    "unveraendert": 5,
@@ -13134,16 +13271,16 @@
    "letzte": 1,
    "besserListe": [
     {
-     "id": "bip",
-     "name": "Einkommen"
-    },
-    {
      "id": "beschaeftigung",
      "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "einkommen",
+     "name": "Einkommen und Produktivität"
     },
     {
      "id": "schulabbruch",
@@ -13184,7 +13321,7 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 5,
+   "durchschnittsrangVor": 5.07,
    "platzVor": 5,
    "platz": 7
   },
@@ -13194,16 +13331,12 @@
    "kurz": "Bgld.",
    "n": 19,
    "durchschnittsrang": 5.58,
-   "besser": 7,
+   "besser": 6,
    "schlechter": 3,
-   "unveraendert": 5,
+   "unveraendert": 6,
    "erste": 3,
    "letzte": 2,
    "besserListe": [
-    {
-     "id": "bip",
-     "name": "Einkommen"
-    },
     {
      "id": "beschaeftigung",
      "name": "Beschäftigungsquote"
@@ -13252,7 +13385,7 @@
    "name": "Wien",
    "kurz": "Wien",
    "n": 20,
-   "durchschnittsrang": 7.03,
+   "durchschnittsrang": 7.05,
    "besser": 5,
    "schlechter": 6,
    "unveraendert": 6,
@@ -13306,7 +13439,7 @@
      "name": "Mindestsicherung und Sozialhilfe"
     }
    ],
-   "durchschnittsrangVor": 7.39,
+   "durchschnittsrangVor": 7.43,
    "platzVor": 9,
    "platz": 9
   }
@@ -13316,27 +13449,27 @@
    "code": "AT221",
    "name": "Graz",
    "hinweis": "zweitgrößte Stadt",
-   "n": 1,
-   "durchschnittsrang": 3,
-   "besser": 1,
+   "n": 0,
+   "durchschnittsrang": null,
+   "besser": 0,
    "schlechter": 0
   },
   {
    "code": "AT323",
    "name": "Salzburg und Umgebung",
    "hinweis": "Zentralösterreich, Stadt und Umland (kleinste Eurostat-Einheit)",
-   "n": 1,
-   "durchschnittsrang": 1,
-   "besser": 1,
+   "n": 0,
+   "durchschnittsrang": null,
+   "besser": 0,
    "schlechter": 0
   },
   {
    "code": "AT332",
    "name": "Innsbruck",
    "hinweis": "Westösterreich",
-   "n": 1,
-   "durchschnittsrang": 5,
-   "besser": 1,
+   "n": 0,
+   "durchschnittsrang": null,
+   "besser": 0,
    "schlechter": 0
   }
  ],
