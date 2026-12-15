@@ -2,7 +2,7 @@
 var KM = { ind: "gesamt", modus: "staerke", sel: "" };
 function kmHsl(f, neutral) { // f: 0 = Spitze, 1 = Schlusslicht
   if (neutral) return "hsl(" + Math.round(214 + 6 * f) + "," + Math.round(14 + 56 * f) + "%," + Math.round(92 - 58 * f) + "%)"; // f: 0 = niedrigster Wert (helles Grau), 1 = höchster Wert (Dunkelblau)
-  return "hsl(" + Math.round(140 * (1 - f)) + ",52%," + Math.round(40 + 6 * Math.sin(f * Math.PI)) + "%)";
+  return "hsl(" + Math.round(140 * (1 - f)) + ",58%," + Math.round(f < 0.5 ? 24 + 44 * f : 46 - 12 * (f - 0.5)) + "%)"; // Grün dunkel (Spitze), über Gelb-Orange (heller) nach Rot
 }
 // Hauptstädte (x, y in Kartenkoordinaten, Beschriftung rechts/links/oben/unten); Wien ist selbst Bundesland
 var KM_STADT = [["Eisenstadt",471.3,118.5,"r"],["St. Pölten",410.9,82.6,"l"],["Linz",320.7,72.3,"o"],["Salzburg",237.9,122.1,"o"],["Innsbruck",126.8,176.1,"o"],["Bregenz",15.3,152.7,"r"],["Klagenfurt",322.0,240.6,"u"],["Graz",398.4,196.0,"u"],["Wien",461.2,82.2,""]];
