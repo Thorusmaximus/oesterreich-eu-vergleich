@@ -732,3 +732,5 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .gruppe>.gh{flex-wrap:nowrap;align-items:center}
 .gruppe>.gh .gpk{flex:none;white-space:nowrap}
 .gruppe>.gh .gpk{margin-left:auto;padding-left:10px}
+.gruppe>.gh{display:block}
+.gruppe>.gh .gpk{display:inline-flex;margin-left:10px;padding-left:0;vertical-align:middle;white-space:nowrap}
