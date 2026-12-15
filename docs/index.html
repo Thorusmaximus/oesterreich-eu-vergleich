@@ -37,7 +37,7 @@
 <script src="daten.js"></script>
 <script src="deko.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=662c5598"></script>
+<script src="common.js?v=ded2cbaf"></script>
 <script>
 var app = document.getElementById("app");
 // Kennzahlen ohne Daten ab 2025 sind ausgeblendet (sie erscheinen automatisch wieder, sobald es neuere Daten gibt)
@@ -675,6 +675,23 @@ else {
     try{ if(sessionStorage.getItem(KEY+"o")==="1"){ qb.hidden=true; card.hidden=false; card.open=true; } }catch(e){}
     bz.parentNode.insertBefore(qb,bz); bz.parentNode.insertBefore(card,bz);
   })();
+})();
+</script>
+<script>
+// Zurück-Navigation: wieder an die Stelle springen, an der man die Seite verlassen hat
+(function(){
+  try{ history.scrollRestoration="manual"; }catch(e){}
+  var K="idxScrollY", save=function(){ try{ sessionStorage.setItem(K, String(window.pageYOffset||document.documentElement.scrollTop||0)); }catch(e){} };
+  window.addEventListener("pagehide", save);
+  document.addEventListener("click", function(e){ if(e.target.closest && e.target.closest("a")) save(); }, true);
+  var nv=(performance.getEntriesByType("navigation")[0]||{}).type, y=0;
+  try{ y=parseInt(sessionStorage.getItem(K)||"0",10)||0; }catch(e){}
+  if(nv!=="back_forward" || !y) return;
+  var n=0, t=setInterval(function(){
+    n++; var maxY=document.documentElement.scrollHeight-window.innerHeight;
+    if(maxY>=y-2 || n>40){ window.scrollTo(0,Math.min(y,Math.max(0,maxY))); if(maxY>=y-2 || n>40) clearInterval(t); }
+  },100);
+  window.addEventListener("load", function(){ setTimeout(function(){ window.scrollTo(0,y); },50); });
 })();
 </script>
 </body>
