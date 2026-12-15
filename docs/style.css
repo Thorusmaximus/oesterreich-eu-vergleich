@@ -313,7 +313,7 @@ svg{width:100%;height:auto;display:block}
 @media (max-width:560px){.tabs.seg{display:flex;width:100%}.tabs.seg a{flex:1}}
 .logo{box-shadow:none;background:none}
 /* Hero-Karte */
-.hero{margin:0 0 22px;padding:20px 18px 18px;border-radius:18px;color:#eaf0ff;border:1px solid rgba(255,255,255,.08);background:radial-gradient(120% 140% at 0% 0%,rgba(110,140,255,.22),transparent 55%),linear-gradient(145deg,#1a2a52,#0e1730);box-shadow:0 10px 30px rgba(10,20,50,.18)}
+.hero{margin:0 0 14px;padding:20px 18px 18px;border-radius:18px;color:#eaf0ff;border:1px solid rgba(255,255,255,.08);background:radial-gradient(120% 140% at 0% 0%,rgba(110,140,255,.22),transparent 55%),linear-gradient(145deg,#1a2a52,#0e1730);box-shadow:0 10px 30px rgba(10,20,50,.18)}
 .hero .frage{color:#fff;margin:0 0 4px;font-size:clamp(1.15rem,4.6vw,1.4rem)}
 .hero .sub{margin:0 0 16px;color:#a9b6d8;font-size:.88rem}
 .hero .zahlen{display:block;margin:0}
@@ -449,7 +449,7 @@ h1 a.home{color:inherit;text-decoration:none}
 .pg-h{font-size:.85rem;margin:14px 0 2px;padding-top:10px;border-top:1px solid rgba(128,128,128,.3)}
 .pg-f.neu{background:currentColor;opacity:.55}.pg-w.neu{color:inherit;opacity:.8}
 .kopf .tit .claim{margin:4px 0 0}
-.kopf{margin-bottom:18px}
+.kopf{margin-bottom:14px}
 .sust .stt{display:flex;flex-direction:column}
 .svhint{font-size:.78rem;font-weight:600;color:var(--eu);margin:2px 0 4px;text-decoration:underline;text-underline-offset:2px}
 .sust[open] .svhint{display:none}
