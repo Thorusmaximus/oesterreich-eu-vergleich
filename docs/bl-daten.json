@@ -11357,7 +11357,7 @@
     },
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -11412,7 +11412,7 @@
     },
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -11467,7 +11467,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -11530,7 +11530,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -11581,7 +11581,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -11648,7 +11648,7 @@
     },
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -11699,7 +11699,7 @@
     },
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -11758,7 +11758,7 @@
     },
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -11809,7 +11809,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -11917,7 +11917,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "armut",
@@ -11967,7 +11967,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -12029,7 +12029,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -12077,7 +12077,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -12121,7 +12121,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "armut",
@@ -12239,7 +12239,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     }
    ],
    "schlechterListe": [
@@ -12329,7 +12329,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "armut",
@@ -12365,7 +12365,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     }
    ],
    "schlechterListe": [
@@ -12401,7 +12401,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     }
    ],
    "schlechterListe": [
@@ -12463,7 +12463,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -12505,7 +12505,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -12544,7 +12544,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -12595,7 +12595,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -12646,7 +12646,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -12680,7 +12680,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -12715,7 +12715,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -12762,7 +12762,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -12809,7 +12809,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -12876,7 +12876,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "armut",
@@ -12922,7 +12922,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -12976,7 +12976,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -13016,7 +13016,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "lebenslangesLernen",
@@ -13056,7 +13056,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "armut",
@@ -13170,7 +13170,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     }
    ],
    "schlechterListe": [
@@ -13260,7 +13260,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     },
     {
      "id": "armut",
@@ -13296,7 +13296,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     }
    ],
    "schlechterListe": [
@@ -13332,7 +13332,7 @@
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigung"
+     "name": "Beschäftigungsquote"
     }
    ],
    "schlechterListe": [
