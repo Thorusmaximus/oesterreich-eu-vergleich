@@ -3100,7 +3100,7 @@
      "rang": 1,
      "rangVor": null,
      "prozent": 6.1,
-     "zus": "2 028 289 Einwohner"
+     "zus": "2.028.289 Einwohner"
     },
     {
      "code": "AT34",
@@ -3114,7 +3114,7 @@
      "rang": 2,
      "rangVor": null,
      "prozent": 3.7,
-     "zus": "411 784 Einwohner"
+     "zus": "411.784 Einwohner"
     },
     {
      "code": "AT31",
@@ -3128,7 +3128,7 @@
      "rang": 3,
      "rangVor": null,
      "prozent": 3,
-     "zus": "1 535 519 Einwohner"
+     "zus": "1.535.519 Einwohner"
     },
     {
      "code": "AT12",
@@ -3142,7 +3142,7 @@
      "rang": 4,
      "rangVor": null,
      "prozent": 2.6,
-     "zus": "1 727 514 Einwohner"
+     "zus": "1.727.514 Einwohner"
     },
     {
      "code": "AT32",
@@ -3156,7 +3156,7 @@
      "rang": 4,
      "rangVor": null,
      "prozent": 2.6,
-     "zus": "572 846 Einwohner"
+     "zus": "572.846 Einwohner"
     },
     {
      "code": "AT33",
@@ -3170,7 +3170,7 @@
      "rang": 4,
      "rangVor": null,
      "prozent": 2.6,
-     "zus": "777 660 Einwohner"
+     "zus": "777.660 Einwohner"
     },
     {
      "code": "AT11",
@@ -3184,7 +3184,7 @@
      "rang": 7,
      "rangVor": null,
      "prozent": 2.5,
-     "zus": "301 790 Einwohner"
+     "zus": "301.790 Einwohner"
     },
     {
      "code": "AT22",
@@ -3198,7 +3198,7 @@
      "rang": 8,
      "rangVor": null,
      "prozent": 2,
-     "zus": "1 271 716 Einwohner"
+     "zus": "1.271.716 Einwohner"
     },
     {
      "code": "AT21",
@@ -3212,7 +3212,7 @@
      "rang": 9,
      "rangVor": null,
      "prozent": 1.6,
-     "zus": "570 095 Einwohner"
+     "zus": "570.095 Einwohner"
     }
    ],
    "reihe": {
@@ -3361,7 +3361,7 @@
      "richtung": null,
      "urteil": null,
      "rangEinordnung": 2,
-     "zus": "469 968 Einwohner",
+     "zus": "469.968 Einwohner",
      "periode": "2025"
     },
     {
@@ -3374,7 +3374,7 @@
      "richtung": null,
      "urteil": null,
      "rangEinordnung": 4,
-     "zus": "378 982 Einwohner",
+     "zus": "378.982 Einwohner",
      "periode": "2025"
     },
     {
@@ -3387,7 +3387,7 @@
      "richtung": null,
      "urteil": null,
      "rangEinordnung": 8,
-     "zus": "319 242 Einwohner",
+     "zus": "319.242 Einwohner",
      "periode": "2025"
     }
    ],
@@ -3433,7 +3433,7 @@
      "rang": 1,
      "rangVor": null,
      "prozent": 1.1,
-     "zus": "2 028 289 Einwohner"
+     "zus": "2.028.289 Einwohner"
     },
     {
      "code": "AT34",
@@ -3447,7 +3447,7 @@
      "rang": 2,
      "rangVor": null,
      "prozent": 0.4,
-     "zus": "411 784 Einwohner"
+     "zus": "411.784 Einwohner"
     },
     {
      "code": "AT31",
@@ -3461,7 +3461,7 @@
      "rang": 3,
      "rangVor": null,
      "prozent": 0.3,
-     "zus": "1 535 519 Einwohner"
+     "zus": "1.535.519 Einwohner"
     },
     {
      "code": "AT12",
@@ -3475,7 +3475,7 @@
      "rang": 4,
      "rangVor": null,
      "prozent": 0.2,
-     "zus": "1 727 514 Einwohner"
+     "zus": "1.727.514 Einwohner"
     },
     {
      "code": "AT22",
@@ -3489,7 +3489,7 @@
      "rang": 4,
      "rangVor": null,
      "prozent": 0.2,
-     "zus": "1 271 716 Einwohner"
+     "zus": "1.271.716 Einwohner"
     },
     {
      "code": "AT32",
@@ -3503,7 +3503,7 @@
      "rang": 4,
      "rangVor": null,
      "prozent": 0.2,
-     "zus": "572 846 Einwohner"
+     "zus": "572.846 Einwohner"
     },
     {
      "code": "AT33",
@@ -3517,7 +3517,7 @@
      "rang": 4,
      "rangVor": null,
      "prozent": 0.2,
-     "zus": "777 660 Einwohner"
+     "zus": "777.660 Einwohner"
     },
     {
      "code": "AT21",
@@ -3531,7 +3531,7 @@
      "rang": 8,
      "rangVor": null,
      "prozent": 0.1,
-     "zus": "570 095 Einwohner"
+     "zus": "570.095 Einwohner"
     },
     {
      "code": "AT11",
@@ -3545,7 +3545,7 @@
      "rang": 9,
      "rangVor": null,
      "prozent": -0.1,
-     "zus": "301 790 Einwohner"
+     "zus": "301.790 Einwohner"
     }
    ],
    "reihe": {
@@ -3694,7 +3694,7 @@
      "richtung": null,
      "urteil": null,
      "rangEinordnung": 2,
-     "zus": "469 968 Einwohner",
+     "zus": "469.968 Einwohner",
      "periode": "2025"
     },
     {
@@ -3707,7 +3707,7 @@
      "richtung": null,
      "urteil": null,
      "rangEinordnung": 3,
-     "zus": "378 982 Einwohner",
+     "zus": "378.982 Einwohner",
      "periode": "2025"
     },
     {
@@ -3720,7 +3720,7 @@
      "richtung": null,
      "urteil": null,
      "rangEinordnung": 3,
-     "zus": "319 242 Einwohner",
+     "zus": "319.242 Einwohner",
      "periode": "2025"
     }
    ],
@@ -7461,7 +7461,7 @@
      "rang": 5,
      "rangVor": 6,
      "prozent": -1,
-     "zus": "1 104 Insolvenzen"
+     "zus": "1.104 Insolvenzen"
     },
     {
      "code": "AT31",
@@ -7517,7 +7517,7 @@
      "rang": 9,
      "rangVor": 9,
      "prozent": 2.4,
-     "zus": "2 599 Insolvenzen"
+     "zus": "2.599 Insolvenzen"
     }
    ],
    "reihe": null,
@@ -7632,7 +7632,7 @@
      "rang": 6,
      "rangVor": 6,
      "prozent": 0.2,
-     "zus": "1 104 Insolvenzen"
+     "zus": "1.104 Insolvenzen"
     },
     {
      "code": "AT11",
@@ -7674,7 +7674,7 @@
      "rang": 9,
      "rangVor": 9,
      "prozent": 3.2,
-     "zus": "2 599 Insolvenzen"
+     "zus": "2.599 Insolvenzen"
     }
    ],
    "reihe": null,
@@ -7719,7 +7719,7 @@
      "rang": 1,
      "rangVor": 1,
      "prozent": 1.4,
-     "zus": "27 084 Mitgliedschaften"
+     "zus": "27.084 Mitgliedschaften"
     },
     {
      "code": "AT32",
@@ -7733,7 +7733,7 @@
      "rang": 2,
      "rangVor": 2,
      "prozent": 1.1,
-     "zus": "49 748 Mitgliedschaften"
+     "zus": "49.748 Mitgliedschaften"
     },
     {
      "code": "AT12",
@@ -7747,7 +7747,7 @@
      "rang": 3,
      "rangVor": 3,
      "prozent": 1.2,
-     "zus": "145 011 Mitgliedschaften"
+     "zus": "145.011 Mitgliedschaften"
     },
     {
      "code": "AT21",
@@ -7761,7 +7761,7 @@
      "rang": 4,
      "rangVor": 5,
      "prozent": 2.7,
-     "zus": "46 578 Mitgliedschaften"
+     "zus": "46.578 Mitgliedschaften"
     },
     {
      "code": "AT22",
@@ -7775,7 +7775,7 @@
      "rang": 5,
      "rangVor": 4,
      "prozent": 0.9,
-     "zus": "102 540 Mitgliedschaften"
+     "zus": "102.540 Mitgliedschaften"
     },
     {
      "code": "AT33",
@@ -7789,7 +7789,7 @@
      "rang": 6,
      "rangVor": 6,
      "prozent": 1.5,
-     "zus": "60 690 Mitgliedschaften"
+     "zus": "60.690 Mitgliedschaften"
     },
     {
      "code": "AT13",
@@ -7803,7 +7803,7 @@
      "rang": 7,
      "rangVor": 7,
      "prozent": 0.8,
-     "zus": "153 086 Mitgliedschaften"
+     "zus": "153.086 Mitgliedschaften"
     },
     {
      "code": "AT34",
@@ -7817,7 +7817,7 @@
      "rang": 8,
      "rangVor": 8,
      "prozent": 1.5,
-     "zus": "29 568 Mitgliedschaften"
+     "zus": "29.568 Mitgliedschaften"
     },
     {
      "code": "AT31",
@@ -7831,7 +7831,7 @@
      "rang": 9,
      "rangVor": 9,
      "prozent": 1.7,
-     "zus": "108 570 Mitgliedschaften"
+     "zus": "108.570 Mitgliedschaften"
     }
    ],
    "reihe": null,
@@ -7876,7 +7876,7 @@
      "rang": 1,
      "rangVor": 1,
      "prozent": 2.2,
-     "zus": "12 026 Anzeigen"
+     "zus": "12.026 Anzeigen"
     },
     {
      "code": "AT31",
@@ -7890,7 +7890,7 @@
      "rang": 2,
      "rangVor": 2,
      "prozent": -1.7,
-     "zus": "66 784 Anzeigen"
+     "zus": "66.784 Anzeigen"
     },
     {
      "code": "AT12",
@@ -7904,7 +7904,7 @@
      "rang": 3,
      "rangVor": 3,
      "prozent": 0.5,
-     "zus": "76 838 Anzeigen"
+     "zus": "76.838 Anzeigen"
     },
     {
      "code": "AT21",
@@ -7918,7 +7918,7 @@
      "rang": 4,
      "rangVor": 5,
      "prozent": -3.3,
-     "zus": "25 532 Anzeigen"
+     "zus": "25.532 Anzeigen"
     },
     {
      "code": "AT22",
@@ -7932,7 +7932,7 @@
      "rang": 5,
      "rangVor": 4,
      "prozent": 5,
-     "zus": "61 372 Anzeigen"
+     "zus": "61.372 Anzeigen"
     },
     {
      "code": "AT33",
@@ -7946,7 +7946,7 @@
      "rang": 6,
      "rangVor": 6,
      "prozent": 1.9,
-     "zus": "42 860 Anzeigen"
+     "zus": "42.860 Anzeigen"
     },
     {
      "code": "AT32",
@@ -7960,7 +7960,7 @@
      "rang": 7,
      "rangVor": 8,
      "prozent": -2.9,
-     "zus": "32 708 Anzeigen"
+     "zus": "32.708 Anzeigen"
     },
     {
      "code": "AT34",
@@ -7974,7 +7974,7 @@
      "rang": 8,
      "rangVor": 7,
      "prozent": 12.1,
-     "zus": "25 911 Anzeigen"
+     "zus": "25.911 Anzeigen"
     },
     {
      "code": "AT13",
@@ -7988,7 +7988,7 @@
      "rang": 9,
      "rangVor": 9,
      "prozent": -1.3,
-     "zus": "194 625 Anzeigen"
+     "zus": "194.625 Anzeigen"
     }
    ],
    "reihe": null,
@@ -8413,7 +8413,7 @@
      "rang": 1,
      "rangVor": null,
      "prozent": null,
-     "zus": "60 972 Zuzüge"
+     "zus": "60.972 Zuzüge"
     },
     {
      "code": "AT32",
@@ -8427,7 +8427,7 @@
      "rang": 2,
      "rangVor": null,
      "prozent": null,
-     "zus": "11 975 Zuzüge"
+     "zus": "11.975 Zuzüge"
     },
     {
      "code": "AT33",
@@ -8441,7 +8441,7 @@
      "rang": 3,
      "rangVor": null,
      "prozent": null,
-     "zus": "14 838 Zuzüge"
+     "zus": "14.838 Zuzüge"
     },
     {
      "code": "AT34",
@@ -8455,7 +8455,7 @@
      "rang": 4,
      "rangVor": null,
      "prozent": null,
-     "zus": "7 001 Zuzüge"
+     "zus": "7.001 Zuzüge"
     },
     {
      "code": "AT22",
@@ -8469,7 +8469,7 @@
      "rang": 5,
      "rangVor": null,
      "prozent": null,
-     "zus": "18 315 Zuzüge"
+     "zus": "18.315 Zuzüge"
     },
     {
      "code": "AT31",
@@ -8483,7 +8483,7 @@
      "rang": 6,
      "rangVor": null,
      "prozent": null,
-     "zus": "20 706 Zuzüge"
+     "zus": "20.706 Zuzüge"
     },
     {
      "code": "AT21",
@@ -8497,7 +8497,7 @@
      "rang": 7,
      "rangVor": null,
      "prozent": null,
-     "zus": "7 466 Zuzüge"
+     "zus": "7.466 Zuzüge"
     },
     {
      "code": "AT12",
@@ -8511,7 +8511,7 @@
      "rang": 8,
      "rangVor": null,
      "prozent": null,
-     "zus": "17 805 Zuzüge"
+     "zus": "17.805 Zuzüge"
     },
     {
      "code": "AT11",
@@ -8525,7 +8525,7 @@
      "rang": 9,
      "rangVor": null,
      "prozent": null,
-     "zus": "2 854 Zuzüge"
+     "zus": "2.854 Zuzüge"
     }
    ],
    "reihe": null,
@@ -8570,7 +8570,7 @@
      "rang": 1,
      "rangVor": null,
      "prozent": null,
-     "zus": "49 032 Wegzüge"
+     "zus": "49.032 Wegzüge"
     },
     {
      "code": "AT32",
@@ -8584,7 +8584,7 @@
      "rang": 2,
      "rangVor": null,
      "prozent": null,
-     "zus": "9 642 Wegzüge"
+     "zus": "9.642 Wegzüge"
     },
     {
      "code": "AT33",
@@ -8598,7 +8598,7 @@
      "rang": 3,
      "rangVor": null,
      "prozent": null,
-     "zus": "12 267 Wegzüge"
+     "zus": "12.267 Wegzüge"
     },
     {
      "code": "AT34",
@@ -8612,7 +8612,7 @@
      "rang": 4,
      "rangVor": null,
      "prozent": null,
-     "zus": "6 454 Wegzüge"
+     "zus": "6.454 Wegzüge"
     },
     {
      "code": "AT22",
@@ -8626,7 +8626,7 @@
      "rang": 5,
      "rangVor": null,
      "prozent": null,
-     "zus": "15 324 Wegzüge"
+     "zus": "15.324 Wegzüge"
     },
     {
      "code": "AT31",
@@ -8640,7 +8640,7 @@
      "rang": 6,
      "rangVor": null,
      "prozent": null,
-     "zus": "16 497 Wegzüge"
+     "zus": "16.497 Wegzüge"
     },
     {
      "code": "AT21",
@@ -8654,7 +8654,7 @@
      "rang": 7,
      "rangVor": null,
      "prozent": null,
-     "zus": "5 006 Wegzüge"
+     "zus": "5.006 Wegzüge"
     },
     {
      "code": "AT12",
@@ -8668,7 +8668,7 @@
      "rang": 8,
      "rangVor": null,
      "prozent": null,
-     "zus": "14 783 Wegzüge"
+     "zus": "14.783 Wegzüge"
     },
     {
      "code": "AT11",
@@ -8682,7 +8682,7 @@
      "rang": 9,
      "rangVor": null,
      "prozent": null,
-     "zus": "2 185 Wegzüge"
+     "zus": "2.185 Wegzüge"
     }
    ],
    "reihe": null,
@@ -8727,7 +8727,7 @@
      "rang": 1,
      "rangVor": null,
      "prozent": 9.1,
-     "zus": "60 690 Mitgliedschaften"
+     "zus": "60.690 Mitgliedschaften"
     },
     {
      "code": "AT21",
@@ -8741,7 +8741,7 @@
      "rang": 2,
      "rangVor": null,
      "prozent": 8.4,
-     "zus": "46 578 Mitgliedschaften"
+     "zus": "46.578 Mitgliedschaften"
     },
     {
      "code": "AT34",
@@ -8755,7 +8755,7 @@
      "rang": 3,
      "rangVor": null,
      "prozent": 8.1,
-     "zus": "29 568 Mitgliedschaften"
+     "zus": "29.568 Mitgliedschaften"
     },
     {
      "code": "AT22",
@@ -8769,7 +8769,7 @@
      "rang": 4,
      "rangVor": null,
      "prozent": 6.7,
-     "zus": "102 540 Mitgliedschaften"
+     "zus": "102.540 Mitgliedschaften"
     },
     {
      "code": "AT31",
@@ -8783,7 +8783,7 @@
      "rang": 5,
      "rangVor": null,
      "prozent": 6.6,
-     "zus": "108 570 Mitgliedschaften"
+     "zus": "108.570 Mitgliedschaften"
     },
     {
      "code": "AT13",
@@ -8797,7 +8797,7 @@
      "rang": 6,
      "rangVor": null,
      "prozent": 6.4,
-     "zus": "153 086 Mitgliedschaften"
+     "zus": "153.086 Mitgliedschaften"
     },
     {
      "code": "AT32",
@@ -8811,7 +8811,7 @@
      "rang": 7,
      "rangVor": null,
      "prozent": 6.2,
-     "zus": "49 748 Mitgliedschaften"
+     "zus": "49.748 Mitgliedschaften"
     },
     {
      "code": "AT12",
@@ -8825,7 +8825,7 @@
      "rang": 8,
      "rangVor": null,
      "prozent": 4.4,
-     "zus": "145 011 Mitgliedschaften"
+     "zus": "145.011 Mitgliedschaften"
     },
     {
      "code": "AT11",
@@ -8839,7 +8839,7 @@
      "rang": 9,
      "rangVor": null,
      "prozent": 2.4,
-     "zus": "27 084 Mitgliedschaften"
+     "zus": "27.084 Mitgliedschaften"
     }
    ],
    "reihe": {
@@ -8968,7 +8968,7 @@
      "rang": 1,
      "rangVor": 1,
      "prozent": -0.3,
-     "zus": "175 654 Aufenthalte"
+     "zus": "175.654 Aufenthalte"
     },
     {
      "code": "AT33",
@@ -8982,7 +8982,7 @@
      "rang": 2,
      "rangVor": 2,
      "prozent": 0.7,
-     "zus": "225 070 Aufenthalte"
+     "zus": "225.070 Aufenthalte"
     },
     {
      "code": "AT21",
@@ -8996,7 +8996,7 @@
      "rang": 3,
      "rangVor": 3,
      "prozent": -0.1,
-     "zus": "162 928 Aufenthalte"
+     "zus": "162.928 Aufenthalte"
     },
     {
      "code": "AT31",
@@ -9010,7 +9010,7 @@
      "rang": 4,
      "rangVor": 4,
      "prozent": -1,
-     "zus": "415 953 Aufenthalte"
+     "zus": "415.953 Aufenthalte"
     },
     {
      "code": "AT22",
@@ -9024,7 +9024,7 @@
      "rang": 5,
      "rangVor": 5,
      "prozent": 0.1,
-     "zus": "326 733 Aufenthalte"
+     "zus": "326.733 Aufenthalte"
     },
     {
      "code": "AT13",
@@ -9038,7 +9038,7 @@
      "rang": 6,
      "rangVor": 6,
      "prozent": -2.6,
-     "zus": "501 376 Aufenthalte"
+     "zus": "501.376 Aufenthalte"
     },
     {
      "code": "AT34",
@@ -9052,7 +9052,7 @@
      "rang": 7,
      "rangVor": 7,
      "prozent": 0.1,
-     "zus": "99 499 Aufenthalte"
+     "zus": "99.499 Aufenthalte"
     },
     {
      "code": "AT11",
@@ -9066,7 +9066,7 @@
      "rang": 8,
      "rangVor": 8,
      "prozent": -4.4,
-     "zus": "63 397 Aufenthalte"
+     "zus": "63.397 Aufenthalte"
     },
     {
      "code": "AT12",
@@ -9080,7 +9080,7 @@
      "rang": 9,
      "rangVor": 9,
      "prozent": -2.6,
-     "zus": "350 455 Aufenthalte"
+     "zus": "350.455 Aufenthalte"
     }
    ],
    "reihe": null,
@@ -9717,7 +9717,7 @@
      "rang": 1,
      "rangVor": 1,
      "prozent": 5.1,
-     "zus": "7 821 Personen"
+     "zus": "7.821 Personen"
     },
     {
      "code": "AT21",
@@ -9731,7 +9731,7 @@
      "rang": 2,
      "rangVor": 3,
      "prozent": -1.7,
-     "zus": "4 341 Personen"
+     "zus": "4.341 Personen"
     },
     {
      "code": "AT12",
@@ -9745,7 +9745,7 @@
      "rang": 3,
      "rangVor": 4,
      "prozent": 0.1,
-     "zus": "14 302 Personen"
+     "zus": "14.302 Personen"
     },
     {
      "code": "AT11",
@@ -9759,7 +9759,7 @@
      "rang": 4,
      "rangVor": 2,
      "prozent": 9.9,
-     "zus": "2 541 Personen"
+     "zus": "2.541 Personen"
     },
     {
      "code": "AT32",
@@ -9773,7 +9773,7 @@
      "rang": 5,
      "rangVor": 5,
      "prozent": -1.1,
-     "zus": "7 084 Personen"
+     "zus": "7.084 Personen"
     },
     {
      "code": "AT33",
@@ -9787,7 +9787,7 @@
      "rang": 6,
      "rangVor": 6,
      "prozent": -2.9,
-     "zus": "11 945 Personen"
+     "zus": "11.945 Personen"
     },
     {
      "code": "AT22",
@@ -9801,7 +9801,7 @@
      "rang": 7,
      "rangVor": 7,
      "prozent": 3.5,
-     "zus": "21 178 Personen"
+     "zus": "21.178 Personen"
     },
     {
      "code": "AT34",
@@ -9815,7 +9815,7 @@
      "rang": 8,
      "rangVor": 8,
      "prozent": -20.1,
-     "zus": "7 476 Personen"
+     "zus": "7.476 Personen"
     },
     {
      "code": "AT13",
@@ -9829,7 +9829,7 @@
      "rang": 9,
      "rangVor": 9,
      "prozent": 5.5,
-     "zus": "177 624 Personen"
+     "zus": "177.624 Personen"
     }
    ],
    "reihe": null,
@@ -9986,7 +9986,7 @@
      "rang": 9,
      "rangVor": 9,
      "prozent": -2.9,
-     "zus": "1 369 Anzeigen"
+     "zus": "1.369 Anzeigen"
     }
    ],
    "reihe": null,
@@ -10641,7 +10641,7 @@
      "rang": 1,
      "rangVor": null,
      "prozent": null,
-     "zus": "23 567 TJ"
+     "zus": "23.567 TJ"
     },
     {
      "code": "AT11",
@@ -10655,7 +10655,7 @@
      "rang": 2,
      "rangVor": null,
      "prozent": null,
-     "zus": "8 799 TJ"
+     "zus": "8.799 TJ"
     },
     {
      "code": "AT22",
@@ -10669,7 +10669,7 @@
      "rang": 3,
      "rangVor": null,
      "prozent": null,
-     "zus": "46 220 TJ"
+     "zus": "46.220 TJ"
     },
     {
      "code": "AT32",
@@ -10683,7 +10683,7 @@
      "rang": 4,
      "rangVor": null,
      "prozent": null,
-     "zus": "15 264 TJ"
+     "zus": "15.264 TJ"
     },
     {
      "code": "AT12",
@@ -10697,7 +10697,7 @@
      "rang": 5,
      "rangVor": null,
      "prozent": null,
-     "zus": "52 749 TJ"
+     "zus": "52.749 TJ"
     },
     {
      "code": "AT31",
@@ -10711,7 +10711,7 @@
      "rang": 6,
      "rangVor": null,
      "prozent": null,
-     "zus": "46 008 TJ"
+     "zus": "46.008 TJ"
     },
     {
      "code": "AT33",
@@ -10725,7 +10725,7 @@
      "rang": 7,
      "rangVor": null,
      "prozent": null,
-     "zus": "16 434 TJ"
+     "zus": "16.434 TJ"
     },
     {
      "code": "AT34",
@@ -10739,7 +10739,7 @@
      "rang": 8,
      "rangVor": null,
      "prozent": null,
-     "zus": "7 269 TJ"
+     "zus": "7.269 TJ"
     },
     {
      "code": "AT13",
@@ -10753,7 +10753,7 @@
      "rang": 9,
      "rangVor": null,
      "prozent": null,
-     "zus": "6 498 TJ"
+     "zus": "6.498 TJ"
     }
    ],
    "reihe": null,
