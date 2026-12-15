@@ -17635,7 +17635,7 @@
    "alter": 24,
    "warnung": null,
    "oesterreich": {
-    "wert": 15.38,
+    "wert": 15.37,
     "rang": 26,
     "rangMid": 26,
     "wertVorher": 14.37,
@@ -18032,14 +18032,14 @@
     {
      "code": "AT",
      "name": "Österreich",
-     "value": 15.38,
+     "value": 15.37,
      "rank": 26,
      "rankMid": 26,
      "richtung": "steigend",
      "urteil": "höher",
-     "wertJetzt": 15.38,
+     "wertJetzt": 15.37,
      "wertVorher": 14.37,
-     "zus": "76,9 Mrd. €"
+     "zus": "76,8 Mrd. €"
     },
     {
      "code": "IT",
@@ -18096,7 +18096,7 @@
     },
     {
      "t": "2022",
-     "at": 14.18,
+     "at": 14.19,
      "eu": 12.2
     },
     {
@@ -18106,11 +18106,11 @@
     },
     {
      "t": "2024",
-     "at": 15.38,
+     "at": 15.37,
      "eu": 12.57
     }
    ],
-   "geaendert": "2026-12-01",
+   "geaendert": "2026-12-15",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "ausgeblendet": true,
    "zustaendig": "direkt",
