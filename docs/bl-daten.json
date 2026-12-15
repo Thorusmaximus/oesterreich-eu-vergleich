@@ -565,7 +565,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Branchenstruktur, Lage und Weltwirtschaft.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "arbeitslosigkeit",
@@ -848,7 +849,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Das Arbeitsmarktservice ist Bundessache, das Land wirkt über Standort-, Wirtschafts- und Qualifizierungsförderung mit.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "beschaeftigung",
@@ -1131,7 +1133,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Das Land wirkt über Standort-, Wirtschafts- und Qualifizierungsförderung mit, Konjunktur und Bundesgesetze bestimmen den größten Teil.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "frauenbeschaeftigung",
@@ -1414,7 +1417,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Das Land organisiert Kinderbetreuung und Pflege mit, Steuern, Karenz und Pensionsrecht liegen beim Bund.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-14"
+   "geaendert": "2026-12-14",
+   "seit": null
   },
   {
    "id": "lebenslangesLernen",
@@ -1697,7 +1701,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Das Land fördert Erwachsenenbildung und Qualifizierung mit, die Rahmenbedingungen setzt überwiegend der Bund.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-14"
+   "geaendert": "2026-12-14",
+   "seit": null
   },
   {
    "id": "beschaeftigung5564",
@@ -1980,7 +1985,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Das Pensionsrecht ist Bundessache, das Land wirkt über Wirtschaftsförderung und Qualifizierung mit.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-14"
+   "geaendert": "2026-12-14",
+   "seit": null
   },
   {
    "id": "einkommen",
@@ -2272,7 +2278,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Branchenstruktur, Löhnen und Bundesabgaben.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "armut",
@@ -2495,7 +2502,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Das Land gestaltet Sozialhilfe, Wohnbeihilfe und Kinderbetreuung, Steuern, Pensionen und Arbeitsmarkt liegen beim Bund.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "lebenserwartung",
@@ -2778,7 +2786,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Alter, Lebensstil, Einkommen und Gesundheitsversorgung über Jahrzehnte.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "lebenserwartung65",
@@ -3061,7 +3070,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Alter, Lebensstil, Einkommen und Gesundheitsversorgung über Jahrzehnte.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "bevoelkerung",
@@ -3394,7 +3404,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Geburten, Zuwanderung und Wanderung zwischen den Ländern.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "bevoelkerung1",
@@ -3727,7 +3738,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Geburten, Zuwanderung und Wanderung zwischen den Ländern.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "medianAlter",
@@ -4010,7 +4022,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Geburten, Lebenserwartung und Wanderung.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-14"
+   "geaendert": "2026-12-14",
+   "seit": null
   },
   {
    "id": "altersabhaengigkeit",
@@ -4293,7 +4306,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Geburten, Lebenserwartung und Wanderung.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-14"
+   "geaendert": "2026-12-14",
+   "seit": null
   },
   {
    "id": "neet",
@@ -4576,7 +4590,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Das Land organisiert Berufsschulen, Lehrlingsförderung und Jugendcoaching mit, das Arbeitsmarktservice ist Bundessache.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-14"
+   "geaendert": "2026-12-14",
+   "seit": null
   },
   {
    "id": "bevoelkerungsdichte",
@@ -4900,7 +4915,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt von Fläche und Besiedlung.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "geburtenrate",
@@ -5183,7 +5199,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Verhalten, Altersstruktur und Einkommen.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "tertiaer",
@@ -5466,7 +5483,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Universitäten sind Bundessache, die Abschlüsse hängen auch davon ab, wo Menschen studieren und danach leben.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "schulabbruch",
@@ -5640,7 +5658,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Pflichtschulen und Kinderbetreuung sind Landessache, Lehrpläne und Gesetze kommen vom Bund.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "forschung",
@@ -5863,7 +5882,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Das Land fördert Forschung mit, der größere Teil kommt von Bund und Unternehmen.",
    "ausgeblendet": true,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "verkehrstote",
@@ -6146,7 +6166,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Das Land baut und erhält Landesstraßen, Verkehrsrecht und Kontrollen sind Bundessache.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "nettozuwanderung",
@@ -6429,7 +6450,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Bundesrecht, Wirtschaft und Wanderung zwischen den Ländern.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "saeuglingssterblichkeit",
@@ -6712,7 +6734,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Sehr kleine Fallzahlen, der Wert schwankt stark von Jahr zu Jahr.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "krankenhausbetten",
@@ -6925,7 +6948,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Krankenanstalten sind Landessache, Planung und Finanzierung laufen gemeinsam mit dem Bund und den Sozialversicherungen.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "kaufpreise",
@@ -7073,7 +7097,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Das Land bestimmt Wohnbauförderung und Raumordnung, Zinsen, Nachfrage und Bundesgesetze wirken stark mit.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "kaufpreisWohnungen",
@@ -7221,7 +7246,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Das Land bestimmt Wohnbauförderung und Raumordnung, Zinsen, Nachfrage und Bundesgesetze wirken stark mit.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "kaufpreisHaeuser",
@@ -7369,7 +7395,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Das Land bestimmt Wohnbauförderung und Raumordnung, Zinsen, Nachfrage und Bundesgesetze wirken stark mit.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "insolvenzen",
@@ -7526,7 +7553,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Konjunktur, Branchenstruktur und Bundesrecht.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "insolvenzenEinwohner",
@@ -7683,7 +7711,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Konjunktur, Branchenstruktur und Bundesrecht.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "unternehmensdichte",
@@ -7840,7 +7869,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Das Land fördert Betriebsansiedlungen und Gründungen, die Branchenstruktur ist historisch gewachsen.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "straftaten",
@@ -7997,7 +8027,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Die Polizei ist Bundessache, die Zahlen hängen auch von Lage und Größe des Landes ab.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "aufklaerung",
@@ -8145,7 +8176,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Die Polizei ist Bundessache, die Zahlen hängen auch von der Art der Delikte ab.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "arbeitslosigkeitAms",
@@ -8377,7 +8409,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Das Arbeitsmarktservice ist Bundessache, das Land wirkt über Standort-, Wirtschafts- und Qualifizierungsförderung mit.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "zuzug",
@@ -8534,7 +8567,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Bundesrecht, Wirtschaft und Wanderung zwischen den Ländern.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "wegzug",
@@ -8691,7 +8725,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Bundesrecht, Wirtschaft und Wanderung zwischen den Ländern.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "unternehmenswachstum",
@@ -8932,7 +8967,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Das Land fördert Betriebsansiedlungen und Gründungen, die Branchenstruktur ist historisch gewachsen.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "spitalsaufenthalte",
@@ -9089,7 +9125,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Krankenanstalten sind Landessache, Planung und Finanzierung laufen gemeinsam mit dem Bund und den Sozialversicherungen.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "naechtigungen",
@@ -9237,7 +9274,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Landschaft, Lage und Nachfrage der Gäste, das Land fördert Tourismusmarketing und Infrastruktur.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-14"
+   "geaendert": "2026-12-14",
+   "seit": null
   },
   {
    "id": "teilzeit",
@@ -9385,7 +9423,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Kinderbetreuung und Pflegeangebote sind Landessache, Steuern, Karenz und Arbeitsrecht liegen beim Bund.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-14"
+   "geaendert": "2026-12-14",
+   "seit": null
   },
   {
    "id": "beschaeftigungsluecke",
@@ -9533,7 +9572,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Kinderbetreuung und Pflegeangebote sind Landessache, Steuern, Karenz und Arbeitsrecht liegen beim Bund.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-14"
+   "geaendert": "2026-12-14",
+   "seit": null
   },
   {
    "id": "kinderbetreuung",
@@ -9681,7 +9721,8 @@
    "zustaendig": "direkt",
    "zustaendigText": "Kindergärten und Kinderbetreuung sind Landessache, die Länder bauen Plätze aus und legen Gebühren und Öffnungszeiten fest. Der Bund fördert den Ausbau mit.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-14"
+   "geaendert": "2026-12-14",
+   "seit": null
   },
   {
    "id": "sozialhilfe",
@@ -9838,7 +9879,8 @@
    "zustaendig": "direkt",
    "zustaendigText": "Mindestsicherung und Sozialhilfe regeln und bezahlen die Länder, der Bund gibt nur einen Rahmen vor.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-14"
+   "geaendert": "2026-12-14",
+   "seit": null
   },
   {
    "id": "raub",
@@ -9995,7 +10037,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Polizei und Strafrecht sind Bundessache, das Land wirkt nur über Prävention und Sozialpolitik mit.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-14"
+   "geaendert": "2026-12-14",
+   "seit": null
   },
   {
    "id": "stromnetz",
@@ -10152,7 +10195,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Die Netzentgelte legt die E-Control fest, nicht das Land.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-15"
+   "geaendert": "2026-12-15",
+   "seit": "2026-12-15"
   },
   {
    "id": "strompreis",
@@ -10309,7 +10353,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Die meisten Landesversorger gehören ganz oder mehrheitlich den Ländern (Eigentümer, Dividenden, Aufsichtsrat). Die Tarife legen die Unternehmen selbst fest.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-15"
+   "geaendert": "2026-12-15",
+   "seit": "2026-12-15"
   },
   {
    "id": "baubewilligungen",
@@ -10466,7 +10511,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Die Länder regeln Raumordnung, Widmung und Bauordnung und fördern den Wohnbau, die Bewilligung erteilen die Gemeinden.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-15"
+   "geaendert": "2026-12-15",
+   "seit": "2026-12-15"
   },
   {
    "id": "baubewilligungenNeubau",
@@ -10623,7 +10669,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Die Länder regeln Raumordnung, Widmung und Bauordnung und fördern den Wohnbau, die Bewilligung erteilen die Gemeinden.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-15"
+   "geaendert": "2026-12-15",
+   "seit": "2026-12-15"
   },
   {
    "id": "gemeindewohnungen",
@@ -10766,7 +10813,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Gemeindewohnungen gehören den Gemeinden, die Länder regeln Wohnbauförderung und Vergabe mit.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-15"
+   "geaendert": "2026-12-15",
+   "seit": "2026-12-15"
   },
   {
    "id": "genossenschaftswohnungen",
@@ -10923,7 +10971,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Die Länder fördern den gemeinnützigen Wohnbau, Gemeinden besitzen Gemeindewohnungen, Genossenschaften sind eigene Unternehmen.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-15"
+   "geaendert": "2026-12-15",
+   "seit": "2026-12-15"
   },
   {
    "id": "oeffiJahreskarte",
@@ -11080,7 +11129,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Die Länder sind Eigentümer der Verkehrsverbünde und finanzieren sie mit, die Tarife legen sie mit fest. Bahn und Fernverkehr sind Bundessache.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-15"
+   "geaendert": "2026-12-15",
+   "seit": "2026-12-15"
   },
   {
    "id": "treibhausgase",
@@ -11228,7 +11278,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von der Industriestruktur und großen Anlagen, das Land wirkt über Klimaschutz, Raumordnung und Förderungen mit.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-14"
+   "geaendert": "2026-12-14",
+   "seit": null
   },
   {
    "id": "treibhausgaseRueckgang",
@@ -11376,7 +11427,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Das Land wirkt über Klimaschutz, Heizungstausch und Verkehr mit, große Industrieanlagen und Bundesrecht bestimmen einen großen Teil.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-14"
+   "geaendert": "2026-12-14",
+   "seit": null
   },
   {
    "id": "erneuerbare",
@@ -11533,7 +11585,8 @@
    "zustaendig": "kaum",
    "zustaendigText": "Bestimmt überwiegend von Geografie (Wasserkraft, Wald), Siedlungsstruktur und Bundesrecht, das Land fördert Ausbau und Heizungstausch mit.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-14"
+   "geaendert": "2026-12-14",
+   "seit": null
   },
   {
    "id": "schulMathe",
@@ -11681,7 +11734,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Pflichtschulen und Kinderbetreuung sind Landessache, Lehrpläne und Gesetze kommen vom Bund, die soziale Zusammensetzung der Schüler wirkt stark mit.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-14"
+   "geaendert": "2026-12-14",
+   "seit": null
   },
   {
    "id": "schulLesen",
@@ -11829,7 +11883,8 @@
    "zustaendig": "teils",
    "zustaendigText": "Pflichtschulen und Kinderbetreuung sind Landessache, Lehrpläne und Gesetze kommen vom Bund, die soziale Zusammensetzung der Schüler wirkt stark mit.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-14"
+   "geaendert": "2026-12-14",
+   "seit": null
   },
   {
    "id": "schulden",
@@ -11974,7 +12029,8 @@
    "zustaendig": "direkt",
    "zustaendigText": "Landesfinanzen: Budget, Schulden und Haftungen legt das Land (mit seinen Beteiligungen) selbst fest.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   },
   {
    "id": "schuldenGebarung",
@@ -12106,7 +12162,8 @@
    "zustaendig": "direkt",
    "zustaendigText": "Landesfinanzen: Budget, Schulden und Haftungen legt das Land (mit seinen Beteiligungen) selbst fest.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-01"
+   "geaendert": "2026-12-01",
+   "seit": null
   }
  ],
  "bilanz": [
