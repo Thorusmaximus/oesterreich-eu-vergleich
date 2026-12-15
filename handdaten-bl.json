@@ -1178,5 +1178,60 @@
     null
    ]
   }
+ },
+ "oeffiJahreskarte": {
+  "quelle": "Verkehrsverbünde der Länder und Wiener Linien, Preise Stand Dezember 2026; Zusammenstellung aus Presseberichten (tt.com, vienna.at, noe.gv.at, oesterreich.gv.at)",
+  "url": "https://www.oesterreich.gv.at/de/themen/mobilitaet/klimaticket",
+  "jahr": "2026",
+  "vorjahr": null,
+  "ticket": {
+   "AT11": "VOR KlimaTicket Region (NÖ und Burgenland)",
+   "AT12": "VOR KlimaTicket Region (NÖ und Burgenland)",
+   "AT13": "Jahreskarte der Wiener Linien (Wien)",
+   "AT21": "Kärnten Ticket Classic",
+   "AT22": "KlimaTicket Steiermark Classic",
+   "AT31": "KlimaTicket OÖ Gesamt",
+   "AT32": "KlimaTicket Salzburg Classic",
+   "AT33": "KlimaTicket Tirol",
+   "AT34": "KlimaTicket VMOBIL MAXIMO"
+  },
+  "werte": {
+   "AT11": [
+    552,
+    null
+   ],
+   "AT12": [
+    552,
+    null
+   ],
+   "AT13": [
+    467,
+    null
+   ],
+   "AT21": [
+    449,
+    null
+   ],
+   "AT22": [
+    532,
+    null
+   ],
+   "AT31": [
+    703,
+    null
+   ],
+   "AT32": [
+    399,
+    null
+   ],
+   "AT33": [
+    625.6,
+    null
+   ],
+   "AT34": [
+    448,
+    null
+   ]
+  }
  }
 }

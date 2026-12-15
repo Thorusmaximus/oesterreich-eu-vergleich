@@ -56,6 +56,7 @@ const ZUST_LAND = {
   gemeindewohnungen: ["teils", "Gemeindewohnungen gehören den Gemeinden, die Länder regeln Wohnbauförderung und Vergabe mit."],
   genossenschaftswohnungen: ["teils", "Die Länder fördern den gemeinnützigen Wohnbau, Gemeinden besitzen Gemeindewohnungen, Genossenschaften sind eigene Unternehmen."],
   stromnetz: ["kaum", "Die Netzentgelte legt die E-Control fest, nicht das Land."],
+  oeffiJahreskarte: ["teils", "Die Länder sind Eigentümer der Verkehrsverbünde und finanzieren sie mit, die Tarife legen sie mit fest. Bahn und Fernverkehr sind Bundessache."],
   strompreis: ["teils", "Die meisten Landesversorger gehören ganz oder mehrheitlich den Ländern (Eigentümer, Dividenden, Aufsichtsrat). Die Tarife legen die Unternehmen selbst fest."],
   sozialhilfe: ["direkt", "Mindestsicherung und Sozialhilfe regeln und bezahlen die Länder, der Bund gibt nur einen Rahmen vor."],
   raub: ["kaum", "Polizei und Strafrecht sind Bundessache, das Land wirkt nur über Prävention und Sozialpolitik mit."],
@@ -386,6 +387,9 @@ async function handIndikatoren(ctx) {
     out.push(mk({ id: "genossenschaftswohnungen", name: "Genossenschaftswohnungen", gruppe: 1, dez: 1, suffix: " %", typ: "neutral", diffEinheit: "Prozentpunkte", einheit: "Anteil der Genossenschaftswohnungen (gemeinnützige Bauvereinigungen) an allen Hauptmietwohnungen, darunter die Zahl der Hauptmietwohnungen", rangText: "Rang 1 = höchster Anteil",
       erklaerung: "Wie viel Prozent der Hauptmietwohnungen Genossenschaftswohnungen sind, also von Genossenschaften oder gemeinnützigen Bauvereinigungen vermietet werden (Mikrozensus Wohnen 2025, Statistik Austria). Darunter steht die Zahl der Hauptmietwohnungen insgesamt. Ohne Wertung: Ein hoher Anteil ist eine Wohnpolitik, die nicht jeder gleich beurteilt. Es gibt keinen Pfeil, weil nur ein Jahr vorliegt." }, mw.genossenschaft, mw, (c, y, n) => n, mz));
   }
+  const oj = raw.oeffiJahreskarte;
+  if (oj) out.push(mk({ id: "oeffiJahreskarte", name: "Öffi-Jahreskarte des Landes", gruppe: 1, dez: 0, suffix: " €", typ: "neutral", diffEinheit: "Euro", einheit: "Preis der Jahreskarte für alle öffentlichen Verkehrsmittel im Land (Vollpreis, Einmalzahlung), in Euro", rangText: "Rang 1 = niedrigster Preis",
+    erklaerung: "Was die Jahreskarte kostet, mit der man alle Öffis im jeweiligen Land nutzen kann (Vollpreis, ohne Ermäßigungen). Darunter steht das Ticket. Für Wien gilt die Jahreskarte der Wiener Linien, für Niederösterreich und das Burgenland das gemeinsame VOR KlimaTicket Region. Ohne Wertung: Die Netze sind unterschiedlich groß, ein dichtes Stadtnetz und ein Landesnetz mit langen Strecken sind nicht dasselbe. Die Länder finanzieren die Verkehrsverbünde mit und legen die Tarife mit fest, der Preis sagt aber nichts über das Angebot. Rabatte einzelner Städte (zum Beispiel Graz) sind nicht eingerechnet. Stand Dezember 2026, ab 2027 steigen unter anderem Wien (483,10 Euro), das VOR KlimaTicket Region (570 Euro) und Oberösterreich (717 Euro)." }, oj.werte, oj, (c, y, n) => n, (code) => oj.ticket[code]));
   const tg = raw.thg;
   if (tg) {
     out.push(mk({ id: "treibhausgase", name: "Treibhausgase je Einwohner", gruppe: 2, dez: 1, suffix: " t", typ: "neutral", diffEinheit: "Tonnen je Einwohner", einheit: "Treibhausgas-Emissionen (inklusive Emissionshandel) in Tonnen CO2-Äquivalent je Einwohner und Jahr", rangText: "Rang 1 = höchster Ausstoß je Einwohner",
