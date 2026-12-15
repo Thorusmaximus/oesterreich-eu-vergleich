@@ -4,12 +4,12 @@ var FDEZ = 1, SUF = " %", DIFF = "%"; // Dezimalstellen, Einheitszeichen und Dif
 var FJM = false; // Anzeige als "66 J. 4 M." (Pensionsantrittsalter)
 function setzeEinheit(i){ FJM = i.id==="pensionsantrittsalter"; FDEZ = i.dez != null ? i.dez : 1; SUF = FJM ? "" : (i.suffix != null ? i.suffix : " %"); DIFF = i.diffEinheit || "%"; }
 function jm(x){ var m = Math.round(x*12), j = Math.floor(m/12); m = m - j*12; return j+" J."+(m ? " "+m+" M." : ""); }
-function f(x){ if(x!=null && !FJM && Math.abs(x) < 0.5*Math.pow(10,-FDEZ)) x = 0; return x==null ? "–" : FJM ? jm(x) : x.toLocaleString("de-AT",{minimumFractionDigits:FDEZ,maximumFractionDigits:FDEZ}); }
+function f(x){ if(x!=null && !FJM && Math.abs(x) < 0.5*Math.pow(10,-FDEZ)) x = 0; return x==null ? "–" : FJM ? jm(x) : x.toLocaleString("de-DE",{minimumFractionDigits:FDEZ,maximumFractionDigits:FDEZ}); }
 // Vorzeichen-Zahl. Rundet eine echte Veränderung auf 0, werden mehr Nachkommastellen gezeigt (statt "+0" bei "besser").
 function sgn(x){
   if(x!=null && !FJM && x!==0 && Math.abs(x) < 0.5*Math.pow(10,-FDEZ)){
-    for(var d=FDEZ+1; d<=FDEZ+3; d++){ if(Math.abs(x) >= 0.5*Math.pow(10,-d)) return (x>0?"+":"") + x.toLocaleString("de-AT",{minimumFractionDigits:d,maximumFractionDigits:d}); }
-    return x>0 ? "weniger als +"+(0.001).toLocaleString("de-AT") : "weniger als −"+(0.001).toLocaleString("de-AT");
+    for(var d=FDEZ+1; d<=FDEZ+3; d++){ if(Math.abs(x) >= 0.5*Math.pow(10,-d)) return (x>0?"+":"") + x.toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d}); }
+    return x>0 ? "weniger als +"+(0.001).toLocaleString("de-DE") : "weniger als −"+(0.001).toLocaleString("de-DE");
   }
   return (x>0?"+":"") + f(x);
 }
@@ -20,7 +20,7 @@ function periode(t){
   if(hh) return hh[2]+". Halbjahr "+hh[1];
   var q = /^(\d{4})-Q([1-4])$/.exec(t);
   if(q) return q[2]+". Quartal "+q[1];
-  return new Date(t+"-01T12:00:00").toLocaleDateString("de-AT",{month:"long",year:"numeric"});
+  return new Date(t+"-01T12:00:00").toLocaleDateString("de-DE",{month:"long",year:"numeric"});
 }
 // Liegt der Datenstand vor, im oder nach dem Amtsantritt? "vor" | "teil" | "nach" | null
 function amtsLage(i){
@@ -42,7 +42,7 @@ function amtsHinweis(i){
   return l==="vor" ? 'Der jüngste Datenstand ('+periode(i.periode)+') liegt vor dem Amtsantritt am '+d+'. Die Zahlen zeigen die Lage davor, nicht die Entwicklung seit dem Amtsantritt.'
        : l==="teil" ? 'Der Datenstand ('+periode(i.periode)+') umfasst den Amtsantritt am '+d+'. Der Wert enthält also auch Zeit davor.' : '';
 }
-function datum(t){ return new Date(t+"T12:00:00").toLocaleDateString("de-AT"); }
+function datum(t){ return new Date(t+"T12:00:00").toLocaleDateString("de-DE"); }
 function pfeil(r){ return r==="steigend" ? "↑" : r==="sinkend" ? "↓" : "→"; }
 // Trendpfeil nach Urteil: besser = nach oben (grün), unverändert = seitwärts, schlechter = nach unten (rot)
 function trendPfeil(u){ return u==="besser" ? "↑" : u==="schlechter" ? "↓" : u==="unverändert" ? "→" : ""; }
@@ -119,19 +119,19 @@ function linienChart(reihen, jahre, farben){
   var lo=Math.floor(Math.min.apply(null,all)*10)/10, hi=Math.ceil(Math.max.apply(null,all)*10)/10; if(hi===lo) hi=lo+0.1;
   var X=function(k){return pl+(W-pl-pr)*k/(jahre.length-1);}, Y=function(v){return pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));};
   var out='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Verlauf nach Gruppe">', st=(hi-lo)>1?0.5:0.1;
-  for(var v=lo; v<=hi+1e-9; v+=st){ out+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="var(--line)"/><text x="'+(pl-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+v.toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1})+'</text>'; }
+  for(var v=lo; v<=hi+1e-9; v+=st){ out+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="var(--line)"/><text x="'+(pl-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1})+'</text>'; }
   jahre.forEach(function(j,k){ if(k%2===0||jahre.length<8) out+='<text x="'+X(k).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="var(--mut)">'+j+'</text>'; });
   reihen.forEach(function(r,ri){
     var path="", dots="", col=farben[ri];
     jahre.forEach(function(j,k){ var w=r.werte[j]; if(w==null) return; path+=(path?"L":"M")+X(k).toFixed(1)+" "+Y(w).toFixed(1);
-      dots+='<circle cx="'+X(k).toFixed(1)+'" cy="'+Y(w).toFixed(1)+'" r="3.5" fill="'+col+'"><title>'+r.name+', '+j+': '+w.toLocaleString("de-AT",{minimumFractionDigits:2,maximumFractionDigits:2})+'</title></circle>'; });
+      dots+='<circle cx="'+X(k).toFixed(1)+'" cy="'+Y(w).toFixed(1)+'" r="3.5" fill="'+col+'"><title>'+r.name+', '+j+': '+w.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+'</title></circle>'; });
     out+='<path d="'+path+'" fill="none" stroke="'+col+'" stroke-width="2"/>'+dots;
   });
   return out+'</svg>';
 }
 
-function zahl(x){ return x==null ? "–" : x.toLocaleString("de-AT"); }
-function prozent(x){ return x==null ? "–" : (x>0?"+":"") + x.toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1}) + " %"; }
+function zahl(x){ return x==null ? "–" : x.toLocaleString("de-DE"); }
+function prozent(x){ return x==null ? "–" : (x>0?"+":"") + x.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1}) + " %"; }
 
 // ===== Info-Symbol mit Erklärung (Hover am PC, Tippen am Handy) =====
 function infoIcon(text){

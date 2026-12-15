@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=69c8eb09">
+<link rel="stylesheet" href="style.css?v=fdea2e14">
 </head>
 <body>
 <main>
@@ -37,7 +37,7 @@
 <script src="daten.js"></script>
 <script src="deko.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=f91592ea"></script>
+<script src="common.js?v=662c5598"></script>
 <script>
 var app = document.getElementById("app");
 // Kennzahlen ohne Daten ab 2025 sind ausgeblendet (sie erscheinen automatisch wieder, sobald es neuere Daten gibt)
@@ -76,7 +76,7 @@ else {
       k += '<a class="card tile" href="indikator.html?id='+encodeURIComponent(i.id)+'">'
         + '<div class="t">'+(kombiVon(i) ? kombiKopf(i) : i.name)+'</div>'
         + '<div class="note"><b>Median je Haushalt, Österreich</b> ('+i.periode+')</div>'
-        + '<div style="margin:6px 0 4px">'+i.gruppen.map(function(g){return '<div style="display:flex;align-items:center;gap:6px;font-size:.78rem;line-height:1.5"><span style="width:4.6em;flex:none">'+g.name.replace(" und älter","+")+'</span><span style="flex:1;height:7px;background:var(--line);border-radius:4px"><span style="display:block;height:7px;width:'+Math.max(2,Math.round(g.at.median/mx*100))+'%;background:var(--mut);opacity:.75;border-radius:4px"></span></span><b style="text-align:right;flex:none;white-space:nowrap">'+Math.round(g.at.median/1000).toLocaleString("de-AT")+'.000 €</b></div>';}).join('')+'</div>'
+        + '<div style="margin:6px 0 4px">'+i.gruppen.map(function(g){return '<div style="display:flex;align-items:center;gap:6px;font-size:.78rem;line-height:1.5"><span style="width:4.6em;flex:none">'+g.name.replace(" und älter","+")+'</span><span style="flex:1;height:7px;background:var(--line);border-radius:4px"><span style="display:block;height:7px;width:'+Math.max(2,Math.round(g.at.median/mx*100))+'%;background:var(--mut);opacity:.75;border-radius:4px"></span></span><b style="text-align:right;flex:none;white-space:nowrap">'+Math.round(g.at.median/1000).toLocaleString("de-DE")+'.000 €</b></div>';}).join('')+'</div>'
         + '<div class="note">Nur Österreich, kein EU-Vergleich</div>'
         + '<div class="more">Details →</div></a>';
       return k;
@@ -85,7 +85,7 @@ else {
       k += '<a class="card tile" href="indikator.html?id='+encodeURIComponent(i.id)+'">'
         + '<div class="t">'+(kombiVon(i) ? kombiKopf(i) : i.name)+'</div>'
         + '<div class="note"><b>'+i.anteileTitel+'</b> ('+i.periode+')</div>'
-        + '<div class="note" style="font-size:.95rem;line-height:1.5;color:var(--fg,inherit)">'+i.anteile.slice(0,3).map(function(x){return x.name+' <b>'+x.wert.toLocaleString("de-AT")+' %</b>';}).join('<br>')+'</div>'
+        + '<div class="note" style="font-size:.95rem;line-height:1.5;color:var(--fg,inherit)">'+i.anteile.slice(0,3).map(function(x){return x.name+' <b>'+x.wert.toLocaleString("de-DE")+' %</b>';}).join('<br>')+'</div>'
         + '<div class="note">Nur Wien, kein EU-Vergleich</div>'
         + '<div class="more">Details →</div></a>';
       return k;
@@ -93,7 +93,7 @@ else {
     if(i.art==="verlauf"){
       k += '<a class="card tile" href="indikator.html?id='+encodeURIComponent(i.id)+'">'
         + '<div class="t">'+(kombiVon(i) ? kombiKopf(i) : i.name)+'</div>'
-        + '<div class="r">'+a.wert.toLocaleString("de-AT",{maximumFractionDigits:1})+' <small>Mio. € '+i.periode+'</small></div>'
+        + '<div class="r">'+a.wert.toLocaleString("de-DE",{maximumFractionDigits:1})+' <small>Mio. € '+i.periode+'</small></div>'
         + '<div class="note">Bund und Länder zusammen</div>'
         + '<div class="note">Stand: '+periode(i.periode)+' '+amtsPille(i)+'</div>'
         + '<div class="trend"><span class="ar" aria-hidden="true">'+pfeil(a.richtung)+'</span> Zum Vorjahr: '+prozent(a.veraenderungProzent)+'</div>'
@@ -105,7 +105,7 @@ else {
       k += '<a class="card tile" href="indikator.html?id='+encodeURIComponent(i.id)+'">'
         + '<div class="t">'+(kombiVon(i) ? kombiKopf(i) : i.name)+'</div>'
         + '<div class="note"><b>Verurteilte Delikte</b> ('+i.periode+', Änderung zum Vorjahr)</div>'
-        + '<div class="note" style="font-size:.95rem;line-height:1.6;color:var(--fg,inherit)">'+i.delikte.map(function(d){ return '<div style="margin:0 0 6px"><span style="display:block;font-size:.8rem;color:var(--mut)">'+d.name.replace('(Schwere) ','').replace('(Schwerer) ','')+'</span><span><b>'+d.wert.toLocaleString("de-AT")+'</b> <span class="'+urteilCls(d.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(d.richtung)+'</span> '+prozent(d.veraenderungProzent)+'</span></span></div>'; }).join('')+'</div>'
+        + '<div class="note" style="font-size:.95rem;line-height:1.6;color:var(--fg,inherit)">'+i.delikte.map(function(d){ return '<div style="margin:0 0 6px"><span style="display:block;font-size:.8rem;color:var(--mut)">'+d.name.replace('(Schwere) ','').replace('(Schwerer) ','')+'</span><span><b>'+d.wert.toLocaleString("de-DE")+'</b> <span class="'+urteilCls(d.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(d.richtung)+'</span> '+prozent(d.veraenderungProzent)+'</span></span></div>'; }).join('')+'</div>'
         + '<div class="note">Nur Österreich, kein EU-Vergleich</div>'
         + '<div class="more">Details →</div></a>';
       return k;
@@ -121,7 +121,7 @@ else {
         + ''
         + (hj ? '<div class="rtrend '+urteilCls(hj.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(hj.richtung)+'</span> 1. Halbjahr '+hj.jahr+': '+trendWort(hj.urteil)+' <span class="note">('+prozent(hj.veraenderungProzent)+')</span></div>' : '')
         + (i.warnung ? '<p class="warn">'+i.warnung+'</p>' : '')
-      + (i.nachtrag ? '<p class="altdaten"><span class="flagge" role="img" aria-label="Österreich"></span> '+i.nachtrag.jahr+': '+i.nachtrag.wert.toLocaleString("de-AT")+' '+i.nachtrag.einheit+(i.nachtrag.vorjahr!=null?' (Vorjahr '+i.nachtrag.vorjahr.toLocaleString("de-AT")+')':'')+'</p>' : '')
+      + (i.nachtrag ? '<p class="altdaten"><span class="flagge" role="img" aria-label="Österreich"></span> '+i.nachtrag.jahr+': '+i.nachtrag.wert.toLocaleString("de-DE")+' '+i.nachtrag.einheit+(i.nachtrag.vorjahr!=null?' (Vorjahr '+i.nachtrag.vorjahr.toLocaleString("de-DE")+')':'')+'</p>' : '')
         + '<div class="more">Details →</div></a>';
       return k;
     }
@@ -129,7 +129,7 @@ else {
       + '<div class="t">'+(kombiVon(i) ? kombiKopf(i) : i.name.replace('Durchschnittseinkommen','Durchschnitts-<br>einkommen'))+'</div>'
       + '<div class="r">Platz '+a.rang+' '+(i.anzahlLaender<27 ? teilPille(i) : '<small>von '+i.anzahlLaender+'</small>')+'</div>'
       + (function(){ if(!i.typ || i.typ==="neutral" || i.art==="rating") return ""; var t=(i.laender||[]).filter(function(c){ return c.rank===1 && c.name; }); if(!t.length) return ""; var nm=t.map(function(c){ return c.name; }); return '<div class="tsieger"><svg class="ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg><span>'+(nm.length>2 ? nm.slice(0,2).join(", ")+' +'+(nm.length-2) : nm.join(", "))+'</span></div>'; })()
-      + (a.bestand!=null ? '<div class="note">Einwohner: <strong>'+a.bestand.toLocaleString("de-AT",{minimumFractionDigits:2,maximumFractionDigits:2})+' Mio.</strong></div>' : '')
+      + (a.bestand!=null ? '<div class="note">Einwohner: <strong>'+a.bestand.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+' Mio.</strong></div>' : '')
       + (function(){ if(i.id!=="pensionsantrittsalter") return ""; setzeEinheit(i); var at=(i.laender||[]).filter(function(q){return q.code==="AT";})[0]; return at && at.zus ? '<div class="note">Männer: <strong>'+window.f(i.oesterreich.wert)+'</strong> · '+at.zus+'</div>' : ""; })()
       + (i.art==="rating" ? '<div class="note">Durchschnitt: <strong>'+a.schnittText+'</strong> (S&amp;P, Moody\'s, Fitch)</div>' : '')
       + '<div class="note">Stand: '+(i.art==="rating" ? datum(i.stand) : periode(i.periode))+(i.veraltet ? ' (Aktualisierung fehlgeschlagen)' : '')+' '+amtsPille(i)+'</div>'
@@ -145,7 +145,7 @@ else {
       + (i.rangVergleich||[]).map(function(v){ if(!v || (gemischt && v.regierung)) return ''; var r=rangTrend(a.rang,v.rang); return '<div class="rtrend '+urteilCls(r.u)+'"><span class="ar" aria-hidden="true">'+r.pfeil+'</span> Seit Amtsantritt: '+(r.u==="unverändert" ? 'Platz unverändert' : 'Platz '+v.rang+' → '+a.rang)+'</div>'; }).join('')
       + (i.typ==="neutral" ? '<div class="note">'+(i.rangText||"Rang 1 = höchster Wert")+'</div>' : '')
       + (i.warnung ? '<p class="warn">'+i.warnung+'</p>' : '')
-      + (i.nachtrag ? '<p class="altdaten"><span class="flagge" role="img" aria-label="Österreich"></span> '+i.nachtrag.jahr+': '+i.nachtrag.wert.toLocaleString("de-AT")+' '+i.nachtrag.einheit+(i.nachtrag.vorjahr!=null?' (Vorjahr '+i.nachtrag.vorjahr.toLocaleString("de-AT")+')':'')+'</p>' : '')
+      + (i.nachtrag ? '<p class="altdaten"><span class="flagge" role="img" aria-label="Österreich"></span> '+i.nachtrag.jahr+': '+i.nachtrag.wert.toLocaleString("de-DE")+' '+i.nachtrag.einheit+(i.nachtrag.vorjahr!=null?' (Vorjahr '+i.nachtrag.vorjahr.toLocaleString("de-DE")+')':'')+'</p>' : '')
       + '<div class="more">Details →</div></a>';
   return k;
   };
@@ -346,7 +346,7 @@ else {
       var r1=function(v){ return Math.round(v*10)/10; };
       L.forEach(function(x){ x.pl=L.filter(function(y){ return r1(y.avg)<r1(x.avg); }).length+1; }); // gleicher angezeigter Ø = gleicher (besserer) Platz
       var atPl=L.filter(function(x){return x.code==="AT";})[0].pl;
-      var f=function(x){ return x.toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1}); };
+      var f=function(x){ return x.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1}); };
       var chHtml=""; (function(){ // Schweiz als Referenz: nicht im Ranking, nur eingeordnet
         var mean=function(a){ return a.reduce(function(x,y){return x+y;},0)/a.length; };
         var chRel=function(x){ if(!x.schweiz || x.schweiz.wert==null || !x.typ || x.typ==="neutral" || x.trendNeutral) return null; if(parseInt(String(x.schweiz.periode).slice(0,4),10)<2024) return null;
@@ -417,7 +417,7 @@ else {
     var avgHtml = ""; (function(){ // Durchschnittlicher Platz Österreichs (Kennzahlen mit Wertung), auf 27 Länder umgerechnet
       var a=0, b=0, n=0, ids=[], zg=[];
       gruppiere(D.indikatoren).forEach(function(i){ if(!i.typ || (i.typ==="neutral"||i.zaehltNicht) || !i.oesterreich || !i.anzahlLaender) return; var v=(i.rangVergleich||[]).filter(function(q){ return q && q.regierung; })[0]; if(!v || !v.n) return; (i.avgIds||[i.id]).forEach(function(x){ ids.push(x); }); if(i.grp && (i.avgIds||[]).length>1) zg.push(i.name+": ("+(i.mem||[]).filter(function(x){ return i.avgIds.indexOf(x.id)>=0; }).map(function(x){ return x.name; }).join(" / ")+")"); a += (i.avgRang!=null ? i.avgRang : (i.oesterreich.rangMid!=null ? i.oesterreich.rangMid : i.oesterreich.rang))/i.anzahlLaender; b += (v.rangMid!=null ? v.rangMid : v.rang)/v.n; n++; });
-      if(n<10) return; var f=function(x){ return (x/n*27).toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1}); };
+      if(n<10) return; var f=function(x){ return (x/n*27).toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1}); };
       avgHtml = (window.AVGPLATZ ? '<a href="#durchschnittsranking" class="avglink">Österreichs Platz im Durchschnittsranking: <b>'+window.AVGPLATZ.platz+' von '+window.AVGPLATZ.n+'</b></a>' : '')+infoIcon("Für jedes EU-Land wird der durchschnittliche Platz über alle Kennzahlen mit Wertung berechnet (ähnliche Kennzahlen zählen als eine, Plätze bei weniger als 27 Ländern sind auf 27 umgerechnet). Danach werden die Länder nach diesem Durchschnitt gereiht. Der Platz zeigt also, wo Österreich im Vergleich der Länder steht. Weil fast alle Länder im Durchschnitt nahe der Mitte liegen, können schon kleine Unterschiede im Durchschnitt mehrere Plätze ausmachen. Details und die Plätze aller Länder stehen im Durchschnittsranking.")+(window.AVGPLATZ&&window.AVGPLATZ.vgl ? (function(){ var v=window.AVGPLATZ.vgl, en=false; try{ en=localStorage.getItem("lang")==="en"; }catch(e){} var gl=v.start===v.heute;
         return '<br><small class="avgm">'+(en ? 'On the '+v.k+' indicators that already existed when the government took office: <b>rank '+v.start+'</b> → <b>rank '+v.heute+'</b>'+(gl?' (unchanged)':'')+'. The rank above counts all '+window.AVGPLATZ.k+' rated indicators, including newer ones.' : 'Auf den '+v.k+' Kennzahlen, die es schon beim Amtsantritt gab: <b>Platz '+v.start+'</b> → <b>Platz '+v.heute+'</b>'+(gl?' (unverändert)':'')+'. Der Platz oben zählt alle '+window.AVGPLATZ.k+' Kennzahlen mit Wertung, auch neuere.')+'</small>'; })() : '');
     })();
@@ -559,7 +559,7 @@ else {
   // Gruppensieger: bester Ø-Platz je Themengruppe (gleiche Regeln wie das Durchschnittsranking)
   (function(){
     var TR='<svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg>';
-    var f1=function(x){ return x.toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1}); };
+    var f1=function(x){ return x.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1}); };
     var berechne=function(){ var out={}, G={};
       gruppiere(D.indikatoren.concat(versteckt).filter(neuGenug)).forEach(function(i){ if(!i.typ || (i.typ==="neutral"||i.zaehltNicht) || i.trendNeutral || !i.anzahlLaender || !(i.laender||[]).length) return; var g=((i.mem?i.mem[0]:i).gruppe)||"Weitere"; (G[g]=G[g]||[]).push(i); });
       Object.keys(G).forEach(function(g){ var L=G[g], N=L.length; if(N<3) return; var S={};

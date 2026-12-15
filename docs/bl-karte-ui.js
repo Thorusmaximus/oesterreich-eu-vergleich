@@ -47,7 +47,7 @@ function kmPanel() {
       h += '</p>';
     } else h += '<p class="note">Für diese Kennzahl liegen keine Daten für ' + l.name + ' vor.</p>';
   }
-  if (bi) h += '<p><b>Gesamtbild:</b> Platz ' + bi.platz + ' (Ø ' + bi.durchschnittsrang.toLocaleString("de-AT", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ')' + (bi.platzVor != null ? ', früher Platz ' + bi.platzVor : '') + ', bei ' + bi.besser + ' Kennzahlen besser und bei ' + bi.schlechter + ' schlechter als früher.</p>';
+  if (bi) h += '<p><b>Gesamtbild:</b> Platz ' + bi.platz + ' (Ø ' + bi.durchschnittsrang.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ')' + (bi.platzVor != null ? ', früher Platz ' + bi.platzVor : '') + ', bei ' + bi.besser + ' Kennzahlen besser und bei ' + bi.schlechter + ' schlechter als früher.</p>';
   var gew = []; B.indikatoren.forEach(function (i) { if (i.ausgeblendet || i.typ === "neutral") return; var x = i.laender.filter(function (z) { return z.code === code; })[0]; if (x && x.rang != null) gew.push({ i: i, x: x }); });
   var st = gew.filter(function (g) { return g.x.rang <= 3; }).sort(function (a, b) { return a.x.rang - b.x.rang; });
   var sc = gew.filter(function (g) { return g.x.rang >= g.i.anzahl - 2; }).sort(function (a, b) { return (b.x.rang - b.i.anzahl) - (a.x.rang - a.i.anzahl); });

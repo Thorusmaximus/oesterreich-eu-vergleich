@@ -15,7 +15,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=69c8eb09">
+<link rel="stylesheet" href="style.css?v=fdea2e14">
 </head>
 <body>
 <main>
@@ -25,7 +25,7 @@
 <script src="daten.js"></script>
 <script src="deko.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=f91592ea"></script>
+<script src="common.js?v=662c5598"></script>
 <script>
 var app = document.getElementById("app");
 var id = new URLSearchParams(location.search).get("id");
@@ -75,7 +75,7 @@ function detail(i){ window.__ind = i;
      + (i.hinweis ? '<p class="note">'+i.hinweis+'</p>' : '')
      + (i.warnung ? '<p class="warn">'+i.warnung+'</p>' : '')
      + (i.datenHinweis ? '<p class="altdaten">⏳ '+i.datenHinweis+'</p>' : '')
-     + (i.nachtrag ? (function(n){ var z=function(v){return v.toLocaleString("de-AT");}, dv=n.wert-n.vorjahr;
+     + (i.nachtrag ? (function(n){ var z=function(v){return v.toLocaleString("de-DE");}, dv=n.wert-n.vorjahr;
          return '<div class="card"><h2>Österreich '+n.jahr+' (nationale Statistik)</h2><div class="v">'+n.titel+': '+z(n.wert)+' <span class="k">'+(n.vorjahr!=null?'(Vorjahr '+z(n.vorjahr)+', '+(dv>0?'+':'')+z(Math.round(dv*100)/100)+')':'')+'</span></div>'
          + (n.aufklaerung!=null ? '<div class="v">Aufklärungsquote: '+z(n.aufklaerung)+' % <span class="k">(Vorjahr '+z(n.aufklaerungVorjahr)+' %)</span></div>' : '')
          + (n.gesamtAufklaerung ? '<div class="v">Aufklärungsquote aller Straftaten: '+z(n.gesamtAufklaerung.wert)+' % <span class="k">(Vorjahr '+z(n.gesamtAufklaerung.vorjahr)+' %)</span></div>' : '')
@@ -126,12 +126,12 @@ function detail(i){ window.__ind = i;
       document.querySelectorAll(".vsw button").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-n")===n)); }); try{ bindChart(); }catch(e){} };
   }
   if(i.komponenten){
-    var kp=i.komponenten, fz=function(v){ return (v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1}); };
+    var kp=i.komponenten, fz=function(v){ return (v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1}); };
     h += '<div class="card"><h2>So setzt sich das Wachstum zusammen</h2>'
        + '<div class="v">BIP-Wachstum '+fz(kp.bip)+' % <span class="k">(zum Vorjahresquartal)</span></div>'
        + '<div class="v">davon Staat '+fz(kp.staat)+' %</div>'
        + '<div class="v">Privatwirtschaft '+fz(kp.privat)+' %</div>'
-       + '<p class="note">Der Staatskonsum macht in Österreich '+kp.anteil.toLocaleString("de-AT",{maximumFractionDigits:1})+' % des BIP aus. Sein Wachstum mal dieser Anteil ergibt den Beitrag des Staates. Zieht man ihn vom BIP-Wachstum ab, bleibt das Wachstum aus der Privatwirtschaft (Konsum der Haushalte, Investitionen der Firmen, Exporte).</p></div>';
+       + '<p class="note">Der Staatskonsum macht in Österreich '+kp.anteil.toLocaleString("de-DE",{maximumFractionDigits:1})+' % des BIP aus. Sein Wachstum mal dieser Anteil ergibt den Beitrag des Staates. Zieht man ihn vom BIP-Wachstum ab, bleibt das Wachstum aus der Privatwirtschaft (Konsum der Haushalte, Investitionen der Firmen, Exporte).</p></div>';
   }
   h += '<div class="card"><h2>Alle EU-Länder'+infoIcon('Ein Tipp auf den Wert oder den Pfeil eines Landes zeigt den Vergleichswert, mit dem der Trend berechnet wird.'+(function(){ var m=/\b(je|pro)\s+([\d.]+\s*(Mio\.\s*)?)?(Einwohner|Person|Frau|Menschen)/.exec(i.einheit||''); var t = m ? (m[4]==='Menschen' ? ' Die Werte zeigen, wie viele Menschen ab 65 auf 100 Menschen im Erwerbsalter (15 bis 64 Jahre) kommen.' : ' Die Werte gelten '+m[0]+'.') : (i.einheit ? ' Einheit: '+String(i.einheit).replace(/\.\s*$/,'')+'.' : ''); if((i.laender||[]).some(function(x){ return x.zus && /(€|Personen)/.test(x.zus); })) t += ' Die kleine Zahl hinter dem Ländernamen ist der absolute Wert (Mrd. = Milliarden, Mio. = Millionen, Tsd. = Tausend).'+(i.absolutHochgerechnet ? ' Sie ist für '+periode(i.periode)+' hochgerechnet (Quote mal Wirtschaftsleistung).' : ''); return t + (i.kontextHinweis ? ' '+i.kontextHinweis : ''); })())+' <span class="note">(Datenstand: '+periode(i.periode)+')</span></h2>'+ranking(i)+'</div>';
   if(i.laender && i.laender.some(function(x){ return !!x.mix; })) h += mixKarte(i);
@@ -156,7 +156,7 @@ function csvLaden(){
   var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download = i.id+".csv"; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500);
 }
 function mixKarte(i){
-  var L = i.laender.filter(function(x){ return !!x.mix; }), p = function(v){ return v==null ? "–" : v.toLocaleString("de-AT",{maximumFractionDigits:1})+"\u00a0%"; };
+  var L = i.laender.filter(function(x){ return !!x.mix; }), p = function(v){ return v==null ? "–" : v.toLocaleString("de-DE",{maximumFractionDigits:1})+"\u00a0%"; };
   var gr = i.id==="alNat" ? "Inländer" : i.id==="alEU" ? "EU-Ausländer" : "Nicht-EU-Ausländer";
   var rows = L.map(function(x){ var m = x.mix;
     return '<tr'+(x.code==="AT"?' class="at"':'')+'><td style="color:inherit;width:auto">'+x.name+'</td><td>'+p(m.bn)+'</td><td>'+p(m.bh)+'</td><td>'+p(m.a65!=null&&m.a1564!=null?Math.max(0,Math.round((100-m.a1564-m.a65)*10)/10):null)+'</td><td>'+p(m.a1564)+'</td><td>'+p(m.a65)+'</td></tr>'; }).join("");
@@ -166,12 +166,12 @@ function mixKarte(i){
     + '<p class="note">Länder ohne ausreichend Daten für diese Gruppe fehlen. Quelle: Eurostat (Arbeitskräfteerhebung, Bevölkerungsstatistik).</p></div>';
 }
 function pfeilSpan(u, sym, vgl){ var v = u && vgl ? ' vgl" tabindex="0" role="button" data-info="'+vgl.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;") : ''; return '<span class="ta '+urteilCls(u)+v+'" title="'+(u?trendWort(u):"")+'" aria-label="'+(u?trendWort(u):"kein Trend")+'">'+(u?(sym||trendPfeil(u)):"")+'</span>'; }
-function f2(x){ return x.toLocaleString("de-AT",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function f2(x){ return x.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2}); }
 function mark(x, ag){ return x.unsicher && x.unsicher.indexOf(ag)>=0 ? '<span title="Quellen widersprachen sich oder nicht bestätigt">†</span>' : ""; }
 
 // Kreditrating: Tabelle statt Balken, da keine Zeitreihe
 function detailAnteile(i){
-  var h = banner(), z=function(v){return v.toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1});};
+  var h = banner(), z=function(v){return v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1});};
   h += '<div class="card"><h2>'+i.name+'</h2>'+(i.veraltet ? '<p class="warn">Aktualisierung fehlgeschlagen ('+i.fehler+'). Es werden die letzten Daten gezeigt.</p>' : '')+'</div>';
   i.bloecke.forEach(function(b){
     h += '<div class="card"><h2>'+b.titel+' <small>('+b.periode+')</small></h2>'
@@ -183,7 +183,7 @@ function detailAnteile(i){
   app.innerHTML = h;
 }
 function detailProfil(i){
-  var h = banner(), e=function(v){return Math.round(v).toLocaleString("de-AT")+" €";};
+  var h = banner(), e=function(v){return Math.round(v).toLocaleString("de-DE")+" €";};
   h += '<div class="card"><h2>'+i.name+'</h2>'+(i.veraltet ? '<p class="warn">Aktualisierung fehlgeschlagen ('+i.fehler+'). Es werden die letzten Daten gezeigt.</p>' : '')+'<p class="note">'+i.einheit+' ('+i.periode+').</p></div>';
   h += '<div class="card"><p class="note">Verglichen wird Österreich mit dem Euroraum.</p></div>';
   [["median","Median (der typische Haushalt)"],["mittel","Durchschnitt (verzerrt durch sehr reiche Haushalte)"]].forEach(function(m){
@@ -218,7 +218,7 @@ function detailInsolvenz(i){
      + '</div>';
   h += '<div class="card"><h2>Passiva der insolventen Unternehmen'+infoIcon('Passiva sind die Schulden, die insolvente Unternehmen zum Zeitpunkt der Insolvenz hatten, also offene Rechnungen, Kredite und andere Verbindlichkeiten. Hier die Summe pro Jahr in Milliarden Euro. Einzelne Großinsolvenzen können den Wert stark nach oben treiben, auch wenn es insgesamt nicht mehr Fälle gibt.')+'</h2>'+passivaChart(i)+'<p class="note">Milliarden Euro pro Jahr. Mit dem Finger oder der Maus über einen Balken fahren zeigt den Wert.</p></div>';
   h += '<div class="card"><details><summary><strong>Alle Zahlen als Tabelle</strong></summary><table class="rt"><thead><tr><th>Jahr</th><th>Gesamt</th><th>Eröffnet</th><th>Nicht eröffnet</th><th>Passiva (Mrd. €)</th><th>Dienstnehmer</th></tr></thead><tbody>'
-     + i.jahre.slice().reverse().map(function(y){ return '<tr><td>'+y.jahr+'</td><td>'+zahl(y.gesamt)+'</td><td>'+zahl(y.eroeffnet)+'</td><td>'+zahl(y.nichtEroeffnet)+'</td><td>'+y.passivaMrd.toLocaleString("de-AT",{minimumFractionDigits:1})+'</td><td>'+zahl(y.dienstnehmer)+'</td></tr>'; }).join('')
+     + i.jahre.slice().reverse().map(function(y){ return '<tr><td>'+y.jahr+'</td><td>'+zahl(y.gesamt)+'</td><td>'+zahl(y.eroeffnet)+'</td><td>'+zahl(y.nichtEroeffnet)+'</td><td>'+y.passivaMrd.toLocaleString("de-DE",{minimumFractionDigits:1})+'</td><td>'+zahl(y.dienstnehmer)+'</td></tr>'; }).join('')
      + '</tbody></table></details></div>';
   h += '<div class="card"><p class="note">'+i.hinweis+' Quelle: '+i.quelle+'.</p></div>';
   h += fussnote(true);
@@ -239,7 +239,7 @@ function detailVerurteilungen(i){
   app.innerHTML = h;
 }
 function detailVerlauf(i){
-  var a = i.oesterreich, h = banner(), J = i.jahre, f = function(v){ return v.toLocaleString("de-AT",{maximumFractionDigits:1}); };
+  var a = i.oesterreich, h = banner(), J = i.jahre, f = function(v){ return v.toLocaleString("de-DE",{maximumFractionDigits:1}); };
   h += '<div class="card"><h2>'+i.name+'</h2><div class="rank">'+f(a.wert)+' <small>Mio. € '+i.periode+'</small></div>'
      + '<p class="note">'+i.einheit+'. Stand: '+periode(i.periode)+'. Nur Österreich, kein EU-Vergleich.</p>'
      + (i.veraltet ? '<p class="warn">Aktualisierung fehlgeschlagen ('+i.fehler+'). Es werden die letzten Daten gezeigt.</p>' : '')
@@ -267,7 +267,7 @@ function passivaChart(i){
   for(var v=0; v<=top; v+=2){ o+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="var(--line)"/><text x="'+(pl-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+v+'</text>'; }
   J.forEach(function(y,k){
     var x=pl+k*bw+bw*0.12, w=bw*0.76, he=(H-pt-pb)*y.passivaMrd/top;
-    o+='<g><title>'+y.jahr+': '+y.passivaMrd.toLocaleString("de-AT",{minimumFractionDigits:1})+' Mrd. €</title><rect x="'+x.toFixed(1)+'" y="'+(Y(0)-he).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+he.toFixed(1)+'" fill="var(--at)"/></g>';
+    o+='<g><title>'+y.jahr+': '+y.passivaMrd.toLocaleString("de-DE",{minimumFractionDigits:1})+' Mrd. €</title><rect x="'+x.toFixed(1)+'" y="'+(Y(0)-he).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+he.toFixed(1)+'" fill="var(--at)"/></g>';
     if(k%2===0) o+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(H-7)+'" text-anchor="middle" font-size="10" fill="var(--mut)">'+y.jahr+'</text>';
   });
   return o+'</svg>';
@@ -291,7 +291,7 @@ function bindInsolvenz(i){
   var J = i.jahre, W = 640, pl = 44, pr = 10, bw = (W-pl-pr)/J.length, cur = -1;
   function zeige(k){
     cur = Math.max(0, Math.min(J.length-1, k)); var y = J[cur], cx = pl + (cur+0.5)*bw;
-    tip.innerHTML = '<strong>'+y.jahr+'</strong>Gesamt: '+zahl(y.gesamt)+'<br>eröffnet: '+zahl(y.eroeffnet)+'<br>nicht eröffnet: '+zahl(y.nichtEroeffnet)+'<br>Passiva: '+y.passivaMrd.toLocaleString("de-AT",{minimumFractionDigits:1})+' Mrd. €'+(i.krisen[y.jahr] ? '<br><em>'+i.krisen[y.jahr]+'</em>' : '');
+    tip.innerHTML = '<strong>'+y.jahr+'</strong>Gesamt: '+zahl(y.gesamt)+'<br>eröffnet: '+zahl(y.eroeffnet)+'<br>nicht eröffnet: '+zahl(y.nichtEroeffnet)+'<br>Passiva: '+y.passivaMrd.toLocaleString("de-DE",{minimumFractionDigits:1})+' Mrd. €'+(i.krisen[y.jahr] ? '<br><em>'+i.krisen[y.jahr]+'</em>' : '');
     var r = svg.getBoundingClientRect(), px = cx / W * r.width;
     tip.style.display = "block"; tip.style.left = px + "px"; tip.className = "tip " + (px > r.width * 0.6 ? "l" : "r");
     vl.setAttribute("x1", cx); vl.setAttribute("x2", cx); vl.style.display = "";
@@ -346,7 +346,7 @@ function ratingTabelle(i){
 }
 
 // Balken mit gemeinsamer Nulllinie: negative Werte ragen nach links vom Nullpunkt, positive nach rechts
-function mioText(v){ return v.toLocaleString("de-AT",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function mioText(v){ return v.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2}); }
 // Bezugsgröße je Einwohner usw. aus der Einheit (z. B. "pro 100.000 Einwohner"), sonst null
 function bezug(i){
   var m=/\b(je|pro)\s+([\d.]+\s*(Mio\.\s*)?)?(Einwohner|Person|Frau|Menschen)/.exec(i.einheit||'');
@@ -465,7 +465,7 @@ function bindChart(){
   if(z.length) rows.push(["Erhebungszeitraum", z.join(" ")]);
   var b=[]; if(ind.einheit&&!ind.erklaerung) b.push("Gemessen wird: "+esc(ind.einheit)+".");
   if(ind.berechnung) b.push(esc(ind.berechnung));
-  if(ind.schwelle!=null && ind.oesterreich && ind.typ && ind.typ!=="neutral" && !ind.trendNeutral){ var sw=Number(ind.schwelle).toLocaleString("de-AT"); b.push("Eine Veränderung gilt als „unverändert“, wenn sie unter "+sw+" "+esc(ind.diffEinheit||"")+" liegt"+(ind.schwelleArt==="relativ"?" (3 % des EU-Durchschnitts)":"")+"; erst darüber zählt sie als besser oder schlechter."); }
+  if(ind.schwelle!=null && ind.oesterreich && ind.typ && ind.typ!=="neutral" && !ind.trendNeutral){ var sw=Number(ind.schwelle).toLocaleString("de-DE"); b.push("Eine Veränderung gilt als „unverändert“, wenn sie unter "+sw+" "+esc(ind.diffEinheit||"")+" liegt"+(ind.schwelleArt==="relativ"?" (3 % des EU-Durchschnitts)":"")+"; erst darüber zählt sie als besser oder schlechter."); }
   if(b.length) rows.push(["Berechnung", b.join(" ")]);
   var r=[]; if(ind.oesterreich&&ind.anzahlLaender){ if(ind.rangText) r.push(esc(ind.rangText)+"."); r.push(ind.anzahlLaender>=27?"Verglichen werden alle 27 EU-Länder.":"Verglichen werden "+ind.anzahlLaender+" der 27 EU-Länder (nur Länder, die für diese Kennzahl Daten melden)."); r.push("Bei gleichem Wert teilen sich Länder den Platz; in der Zählung zählt dann der mittlere Platz.");
     if(ind.zaehltNicht) r.push("Diese Aufschlüsselung wird bewertet, zählt aber nicht im Durchschnittsranking und bei den Stärken und Schwächen mit. Dort gilt nur die Gesamtquote.");

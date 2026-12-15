@@ -229,15 +229,15 @@ function auswerten(ind, daten) {
   if (infl) { // real: Veränderung abzüglich der Preissteigerung, besser/schlechter ab 3 %
     laender.forEach(x => { if (x.prozent == null) return; const real = ((1 + x.prozent / 100) / infl - 1) * 100; x.real = runden(real, 1);
       x.urteil = real > 3 ? "besser" : real < -3 ? "schlechter" : "unverändert"; x.richtung = x.urteil === "besser" ? "steigend" : x.urteil === "schlechter" ? "sinkend" : "stabil"; });
-    ind.trendInfo = "Die Werte sind nicht um die Preissteigerung bereinigt. Pfeil und Farbe zeigen deshalb die reale Veränderung: Von " + vor + " bis " + letzt + " stiegen die Verbraucherpreise in Österreich um " + runden((infl - 1) * 100, 1).toLocaleString("de-AT") + " % (Statistik Austria). Grün heißt, das Einkommen ist um mehr als 3 % stärker gestiegen, rot, um mehr als 3 % weniger stark, sonst unverändert. Regionale Preisunterschiede sind nicht berücksichtigt.";
+    ind.trendInfo = "Die Werte sind nicht um die Preissteigerung bereinigt. Pfeil und Farbe zeigen deshalb die reale Veränderung: Von " + vor + " bis " + letzt + " stiegen die Verbraucherpreise in Österreich um " + runden((infl - 1) * 100, 1).toLocaleString("de-DE") + " % (Statistik Austria). Grün heißt, das Einkommen ist um mehr als 3 % stärker gestiegen, rot, um mehr als 3 % weniger stark, sonst unverändert. Regionale Preisunterschiede sind nicht berücksichtigt.";
   } else if (ind.gegenSchnitt) { // Nominale Werte steigen überall (Preissteigerung): besser/schlechter nur relativ zum Schnitt
     const prz = laender.map(x => x.prozent).filter(v => v != null);
     const schnitt = at != null && atVor ? (at - atVor) / Math.abs(atVor) * 100 : prz.reduce((a, b) => a + b, 0) / (prz.length || 1);
     laender.forEach(x => { if (x.prozent == null) return; const d = x.prozent - schnitt; x.urteil = d > 2 ? "besser" : d < -2 ? "schlechter" : "unverändert"; x.richtung = x.urteil === "besser" ? "steigend" : x.urteil === "schlechter" ? "sinkend" : "stabil"; });
-    ind.trendInfo = "Die Werte sind nicht um die Preissteigerung bereinigt und steigen deshalb überall. Pfeil und Farbe zeigen daher den Vergleich mit dem Schnitt: grün, wenn der Wert seit " + vor + " mehr als 2 Prozentpunkte stärker gewachsen ist als im Schnitt (" + runden(schnitt, 1).toLocaleString("de-AT") + " %), rot, wenn er mehr als 2 Prozentpunkte schwächer gewachsen ist, sonst unverändert.";
+    ind.trendInfo = "Die Werte sind nicht um die Preissteigerung bereinigt und steigen deshalb überall. Pfeil und Farbe zeigen daher den Vergleich mit dem Schnitt: grün, wenn der Wert seit " + vor + " mehr als 2 Prozentpunkte stärker gewachsen ist als im Schnitt (" + runden(schnitt, 1).toLocaleString("de-DE") + " %), rot, wenn er mehr als 2 Prozentpunkte schwächer gewachsen ist, sonst unverändert.";
   }
   if (ind.wachstumProzent) { // Anzeige: Wachstum in %, darunter die Einwohnerzahl
-    laender.forEach(x => { x.zus = x.wert.toLocaleString("de-AT") + " " + (ind.zusEinheit || "Einwohner"); x.wert = x.prozent; x.wertVor = null; x.diff = null; x.richtung = null; x.urteil = null; });
+    laender.forEach(x => { x.zus = x.wert.toLocaleString("de-DE") + " " + (ind.zusEinheit || "Einwohner"); x.wert = x.prozent; x.wertVor = null; x.diff = null; x.richtung = null; x.urteil = null; });
     const ok = laender.filter(x => x.wert != null); laender.length = 0; ok.forEach(x => laender.push(x));
     laender.forEach(x => { x.rang = 1 + laender.filter(z => z.wert > x.wert).length; x.rangVor = null; });
   } else if (ind.zus) laender.forEach(x => { x.zus = ind.zus(x.code, letzt); });
@@ -286,7 +286,7 @@ function handDaten(werte, jahr, vorjahr, f) { // werte: {code: [aktuell, vorjahr
 async function handIndikatoren(ctx) {
   const fs = require("fs"), raw = JSON.parse(fs.readFileSync(__dirname + "/handdaten-bl.json", "utf8")), out = [];
   const pop = await einwohner(ctx, ["2023", "2024", "2025"]), pro100k = (code, y, n) => n / pop[y][code] * 1e5;
-  const num = x => Math.round(x).toLocaleString("de-AT");
+  const num = x => Math.round(x).toLocaleString("de-DE");
   const mk = (ind, werte, q, f, zus) => { const i = { ...ind, gruppe: ind.gruppe, trendMax: 1, trendMin: 1, minLaender: 9, zus };
     const r = auswerten(i, handDaten(werte, q.jahr, q.vorjahr, f)); r.dataset = "Handdaten"; r.quelle = q.quelle; r.quelleUrl = q.url; r.vorPeriode = q.vorjahr || null; r.ohneTrend = !q.vorjahr; r.schwelleArt = "relativ"; return r; };
   const k = raw.kaufpreise, ins = raw.insolvenzen, kr = raw.kriminalitaet, id = (c, y, n) => n;
@@ -414,7 +414,7 @@ async function staedteDazu(r, { TEST, BASE, parse }) {
     const w0 = d[c.code]?.[per], wv = vorP ? d[c.code]?.[vorP] : null;
     if (w0 == null) continue;
     let wert = w0, zus = null, diff = null, richtung = null, urteil = null;
-    if (r.id === "bevoelkerung" || r.id === "bevoelkerung1") { if (wv == null) continue; wert = runden((w0 - wv) / Math.abs(wv) * 100, 1); zus = w0.toLocaleString("de-AT") + " Einwohner"; }
+    if (r.id === "bevoelkerung" || r.id === "bevoelkerung1") { if (wv == null) continue; wert = runden((w0 - wv) / Math.abs(wv) * 100, 1); zus = w0.toLocaleString("de-DE") + " Einwohner"; }
     else if (wv != null) {
       diff = runden(w0 - wv, dez + 2);
       richtung = r.relativ ? ((w0 - wv) / wv * 100 > 3 ? "steigend" : (w0 - wv) / wv * 100 < -3 ? "sinkend" : "stabil") : (diff > r.schwelle ? "steigend" : diff < -r.schwelle ? "sinkend" : "stabil");

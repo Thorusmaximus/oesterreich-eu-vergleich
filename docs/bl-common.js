@@ -1,5 +1,5 @@
 // gemeinsame Funktionen der Bundesländer-Seiten (benötigt common.js und eine globale Variable hl)
-function fw(i, v){ return v==null ? "–" : v.toLocaleString("de-AT",{minimumFractionDigits:i.dez,maximumFractionDigits:i.dez}) + (i.suffix||"").replace(/ /g," "); }
+function fw(i, v){ return v==null ? "–" : v.toLocaleString("de-DE",{minimumFractionDigits:i.dez,maximumFractionDigits:i.dez}) + (i.suffix||"").replace(/ /g," "); }
 var PAARE_BL = [
   { titel: "Arbeitsmarkt", ids: ["arbeitslosigkeitAms","arbeitslosigkeit","beschaeftigung"], labels: ["Arbeitslos (AMS)","Arbeitslos (Eurostat)","Jobquote"] },
   { titel: "Einkommen", ids: ["bip","einkommen"], labels: ["Wirtschaftsleistung","Haushalte"] },
@@ -42,7 +42,7 @@ function karte(i, kopf, tabs){
   return t + '</div>';
 }
 var FARBEN = ["#2b6cb0","#c05621","#2f855a","#b83280","#6b46c1","#975a16","#0987a0","#c53030","#4a5568"];
-function vw(i,v){ if(v==null) return "–"; return i.reihe.einheitText ? Math.round(v).toLocaleString("de-AT") : fw(i,v); }
+function vw(i,v){ if(v==null) return "–"; return i.reihe.einheitText ? Math.round(v).toLocaleString("de-DE") : fw(i,v); }
 function verlaufTeile(i){
   var R = i.reihe; if(!R) return null;
   var W=340,H=200,L=44,Rr=8,T=10,Bt=22, all=[]; B.laender.forEach(function(l){ (R.laender[l.code]||[]).forEach(function(v){ if(v!=null) all.push(v); }); });

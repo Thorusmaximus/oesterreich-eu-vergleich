@@ -15,7 +15,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=69c8eb09">
+<link rel="stylesheet" href="style.css?v=fdea2e14">
 </head>
 <body>
 <main>
@@ -24,7 +24,7 @@
 </main>
 <script src="daten.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=f91592ea"></script>
+<script src="common.js?v=662c5598"></script>
 <script>
 var app = document.getElementById("app");
 if(!D){ app.innerHTML = '<p class="warn">Keine Daten gefunden.</p>'; }
@@ -106,7 +106,7 @@ else {
       h += '<div class="mi"><a href="indikator.html?id='+encodeURIComponent(i.id)+'"><b>'+i.name+'</b></a>'
         + (i.ausgeblendet ? ' <span class="lage">ausgeblendet</span>' : '')
         + '<div class="note"><b>Besser:</b> '+besser+(i.umstritten ? ' (umstritten, siehe Hinweis bei der Kennzahl)' : '')
-        + (i.schwelle!=null && i.typ!=="neutral" ? '. <b>Schwelle:</b> '+i.schwelle.toLocaleString("de-AT")+' '+(i.diffEinheit||"%")+(i.schwelleArt==="relativ" ? ' (3 % des EU-Durchschnitts)' : ' (fest)') : '')
+        + (i.schwelle!=null && i.typ!=="neutral" ? '. <b>Schwelle:</b> '+i.schwelle.toLocaleString("de-DE")+' '+(i.diffEinheit||"%")+(i.schwelleArt==="relativ" ? ' (3 % des EU-Durchschnitts)' : ' (fest)') : '')
         + (i.rangText ? '. '+i.rangText : '')+'</div>'
         + '<div class="note">'+stand+(stand ? '. ' : '')+'<b>Quelle:</b> '+quelle+'</div></div>';
     });

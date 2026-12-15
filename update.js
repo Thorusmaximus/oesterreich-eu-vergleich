@@ -1807,11 +1807,11 @@ async function summeJs(dataset, filter, items, seit) {
           let ab = null;
           if (TEST) { ab = {}; r.laender.forEach((x, k) => { ab[x.code] = { [r.periode]: 1000 + 700 * k }; }); }
           else { const res = await fetch(`${BASE}${ds}?format=JSON&lang=EN&${filter}&sinceTimePeriod=${seit}`); if (!res.ok) throw new Error("HTTP " + res.status); ab = parse(await res.json()); }
-          const fmt = v => { const a = Math.abs(v), vz = v < 0 ? "−" : "", z = n => n.toLocaleString("de-AT", { maximumFractionDigits: 1 });
+          const fmt = v => { const a = Math.abs(v), vz = v < 0 ? "−" : "", z = n => n.toLocaleString("de-DE", { maximumFractionDigits: 1 });
             if (art === "mt") return vz + z(a) + " Mio. t";
-            if (art === "anzahl") return vz + Math.round(a).toLocaleString("de-AT") + " " + (A.einheit || "");
-            if (art === "personen") return a >= 1000 ? vz + z(a / 1000) + " Mio. Personen" : vz + Math.round(a).toLocaleString("de-AT") + " Tsd. Personen";
-            return a >= 1000 ? vz + z(a / 1000) + " Mrd. €" : vz + Math.round(a).toLocaleString("de-AT") + " Mio. €"; };
+            if (art === "anzahl") return vz + Math.round(a).toLocaleString("de-DE") + " " + (A.einheit || "");
+            if (art === "personen") return a >= 1000 ? vz + z(a / 1000) + " Mio. Personen" : vz + Math.round(a).toLocaleString("de-DE") + " Tsd. Personen";
+            return a >= 1000 ? vz + z(a / 1000) + " Mrd. €" : vz + Math.round(a).toLocaleString("de-DE") + " Mio. €"; };
           let gdp = null; // fehlt der Betrag für das Datenjahr: Quote (% des BIP) mal BIP des Datenjahres, als hochgerechnet gekennzeichnet
           if (art === "euro" && A.hochrechnen && /^\d{4}$/.test(r.periode) && r.laender.some(x => ab[x.code]?.[r.periode] == null) && !TEST) { try { const rg = await fetch(`${BASE}nama_10_gdp?format=JSON&lang=EN&unit=CP_MEUR&na_item=B1GQ&sinceTimePeriod=${r.periode}`); if (rg.ok) gdp = parse(await rg.json()); } catch (e) { /* ohne BIP bleibt der letzte Betrag mit Jahr */ } }
           r.laender.forEach(x => {
@@ -1920,7 +1920,7 @@ async function summeJs(dataset, filter, items, seit) {
   for (const r of result) { if (ERKLAERUNG[r.id]) r.erklaerung = ERKLAERUNG[r.id]; if (r.absolutHochgerechnet && r.erklaerung) r.erklaerung += " Die Euro-Beträge in der Tabelle sind für " + r.periode + " hochgerechnet (Forschungsquote mal Wirtschaftsleistung), weil Eurostat die tatsächlichen Beträge erst später veröffentlicht."; if (GRUPPE_VON[r.id] !== undefined) r.gruppe = GRUPPEN[GRUPPE_VON[r.id]]; }
   // Kennzahlen ohne Wertung: einheitlicher Hinweis im Info-Text, sofern nicht schon vorhanden
   // Kontext je Land (nur Anzeige im Tipp auf den Wert, geht nicht in Rang oder Trend ein): Wie viele Menschen eine Preis-Kennzahl überhaupt betrifft
-  const pz = (p, d = 0) => p.toLocaleString("de-AT", { maximumFractionDigits: p < 1 ? 1 : d });
+  const pz = (p, d = 0) => p.toLocaleString("de-DE", { maximumFractionDigits: p < 1 ? 1 : d });
   const eurostat = (ds, filter) => TEST ? null : fetch(`${BASE}${ds}?format=JSON&lang=EN&freq=A&${filter}&sinceTimePeriod=${new Date().getFullYear() - 4}`).then(async r => { if (!r.ok) throw new Error("HTTP " + r.status); return parse(await r.json()); });
   const KONTEXT = [
     { id: "heizoel", zaehler: ["nrg_bal_c", "nrg_bal=FC_OTH_HH_E&unit=TJ&siec=O4000XBIO"], nenner: ["nrg_bal_c", "nrg_bal=FC_OTH_HH_E&unit=TJ&siec=TOTAL"],
