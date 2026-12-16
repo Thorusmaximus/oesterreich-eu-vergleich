@@ -18,36 +18,45 @@ window.sichtInit = function(){
   var f1 = function(v){ return v==null ? "–" : v.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2}); };
   var fz = function(i,v){ if(v==null) return "–"; var d = i.dez!=null ? i.dez : 1; return Number(v).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})+(i.suffix||""); };
   var masz = function(i){ var e = String(i.einheit||""), k = e.search(/[.!?](\s|$)/); if(k>0 && k<260) e = e.slice(0,k); else if(e.length>200) e = e.slice(0,e.lastIndexOf(" ",197))+" …"; return 'Österreich '+fz(i,i.oesterreich.wert)+(i.eu!=null?' · EU '+fz(i,i.eu):'')+(e?' ('+esc(e)+')':''); };
+  // Zusammengehörige Kennzahlen (z. B. Staatsquote, Abgabenquote, Abgaben auf Arbeit) zählen wie in der Standardansicht als eine, mit dem Mittel ihrer Plätze.
+  var GRP = window.RANKGRUPPEN || [], gid = function(id){ for(var k=0;k<GRP.length;k++) if(GRP[k].ids.indexOf(id)>=0) return GRP[k].id; return null; };
+  var istGew = function(i){ return i.typ && i.typ!=="neutral" && !i.trendNeutral && !i.zaehltNicht; };
+  var gruppeHatGew = {}; D.indikatoren.forEach(function(i){ var g = gid(i.id); if(g && istGew(i) && !i.ausgeblendet) gruppeHatGew[g] = 1; });
+  // Gewählte Kennzahlen einer rein ungewerteten Gruppe werden zusammengefasst; liegt die Gruppe schon mit gewerteten Mitgliedern im Standard-Ranking, zählt jede gewählte einzeln.
+  var wahlKey = function(i){ var g = gid(i.id); return (g && !gruppeHatGew[g]) ? "g"+g : "i"+i.id; };
+  var mean = function(x){ return x.reduce(function(s,v){ return s+v; },0)/x.length; };
   function rechne(){
-    var res = [], nu = {besser:0,schlechter:0,gleich:0}, a = [], b = [];
-    D.indikatoren.forEach(function(i){ if(i.typ && i.typ!=="neutral" && !i.trendNeutral && !i.zaehltNicht && !i.ausgeblendet && i.oesterreich && i.oesterreich.rang && i.anzahlLaender){ a.push(i.oesterreich.rang/i.anzahlLaender); if(i.seitStart && i.seitStart.rang) b.push(i.seitStart.rang/i.anzahlLaender); } });
-    var a0 = a.slice(), b0 = b.slice();
+    var res = [], nu = {besser:0,schlechter:0,gleich:0}, std = {}, mine = {};
+    D.indikatoren.forEach(function(i){ if(istGew(i) && !i.ausgeblendet && i.oesterreich && i.oesterreich.rang && i.anzahlLaender){ var k = gid(i.id) || i.id, e = std[k] || (std[k] = {a:[],b:[]}); e.a.push(i.oesterreich.rang/i.anzahlLaender); if(i.seitStart && i.seitStart.rang) e.b.push(i.seitStart.rang/i.anzahlLaender); } });
     cand.forEach(function(i){ var d = S[i.id]; if(d!=="h" && d!=="n") return; var o = i.oesterreich, s = i.seitStart;
       var jetzt = meinPlatz(i,o.rang,d), vor = s && s.rang ? meinPlatz(i,s.rang,d) : null, u = s && s.urteil;
       var tr = (u==="höher") ? (d==="h"?"besser":"schlechter") : (u==="niedriger") ? (d==="h"?"schlechter":"besser") : (u==="unverändert" ? "gleich" : null);
       if(tr) nu[tr]++;
-      a.push(jetzt/i.anzahlLaender); if(vor!=null) b.push(vor/i.anzahlLaender);
+      var k = wahlKey(i), e = mine[k] || (mine[k] = {a:[],b:[]}); e.a.push(jetzt/i.anzahlLaender); if(vor!=null) e.b.push(vor/i.anzahlLaender);
       res.push({i:i, d:d, jetzt:jetzt, vor:vor, tr:tr}); });
-    return {res:res, nu:nu, ja:normMean(a), jb:normMean(b), a0:normMean(a0), b0:normMean(b0)};
+    var agg = function(o, f){ return Object.keys(o).filter(function(k){ return o[k][f].length; }).map(function(k){ return mean(o[k][f]); }); };
+    var a0 = agg(std,"a"), b0 = agg(std,"b");
+    return {res:res, nu:nu, ja:normMean(a0.concat(agg(mine,"a"))), jb:normMean(b0.concat(agg(mine,"b"))), a0:normMean(a0), b0:normMean(b0)};
   }
   // Durchschnittsranking aller EU-Länder mit den gewählten Kennzahlen (Grundlage: dasselbe Ranking wie oben, ergänzt um die eigene Wahl)
   function rangEU(){
     var A = window.AVGBASIS; if(!A) return null; var T = {}, N = A.N, r1 = function(v){ return Math.round(v*10)/10; };
     Object.keys(A.S).forEach(function(k){ T[k] = {name:A.S[k].name, sum:A.S[k].sum, n:A.S[k].n}; });
-    var k = 0;
-    cand.forEach(function(i){ var d = S[i.id]; if(d!=="h"&&d!=="n") return; if(!(i.laender||[]).length) return; k++; N++;
-      i.laender.forEach(function(c){ if(c.rank==null) return; var r = (c.rankMid!=null?c.rankMid:c.rank), niedrigEins = i.beste.value < i.schlechteste.value; if(niedrigEins !== (d==="n")) r = i.anzahlLaender + 1 - r;
-        var s = T[c.code] || (T[c.code] = {name:c.name,sum:0,n:0}); s.sum += r/i.anzahlLaender; s.n++; }); });
+    var k = 0, G = {};
+    cand.forEach(function(i){ var d = S[i.id]; if(d!=="h"&&d!=="n") return; if(!(i.laender||[]).length) return; k++; (G[wahlKey(i)] = G[wahlKey(i)] || []).push({i:i,d:d}); });
+    Object.keys(G).forEach(function(key){ N++; var per = {};
+      G[key].forEach(function(m){ var i = m.i; i.laender.forEach(function(c){ if(c.rank==null) return; var r = (c.rankMid!=null?c.rankMid:c.rank), niedrigEins = i.beste.value < i.schlechteste.value; if(niedrigEins !== (m.d==="n")) r = i.anzahlLaender + 1 - r; (per[c.code] = per[c.code] || {name:c.name, v:[]}).v.push(r/i.anzahlLaender); }); });
+      Object.keys(per).forEach(function(code){ var s = T[code] || (T[code] = {name:per[code].name,sum:0,n:0}); s.sum += mean(per[code].v); s.n++; }); });
     var mk = function(St, NN){ var L = Object.keys(St).map(function(c){ return {code:c,name:St[c].name,avg:St[c].sum/St[c].n*27,n:St[c].n}; }).filter(function(x){ return x.n >= Math.max(10, NN*0.6); }).sort(function(a,b){ return a.avg-b.avg; });
       L.forEach(function(x){ x.pl = L.filter(function(y){ return r1(y.avg) < r1(x.avg); }).length + 1; }); return L; };
-    return {mit: mk(T,N), std: A.L, k:k, N:N};
+    return {mit: mk(T,N), std: A.L, k:k, N:N, baseN:A.N};
   }
   function render(){
     var R = rechne(), gr = {}; cand.forEach(function(i){ (gr[i.gruppe||"Weitere"] = gr[i.gruppe||"Weitere"] || []).push(i); });
     var h = '<h2>Meine Sicht'+(window.infoIcon?infoIcon("Die Seite wertet manche Kennzahlen bewusst nicht, weil die gewünschte Richtung Ansichtssache ist. Hier legst du selbst fest, ob ein höherer oder niedrigerer Wert für dich besser ist. Die Auswahl gilt nur für diese Ansicht, bleibt in deinem Browser gespeichert und verändert die Standardansicht nicht."):"")+'</h2>'
       + '<p>Bei den Kennzahlen unten wertet die Seite nicht, weil die Meinungen auseinandergehen. <b>Sag, was für dich besser ist</b>: Die Seite rechnet dann Österreichs Platz in der EU und die Entwicklung seit dem Amtsantritt nach deiner Wertung neu.</p>';
     var eu = ""; try{ var E = R.res.length ? rangEU() : null; if(E){ var f1 = function(v){ return v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1}); }, at = E.mit.filter(function(x){ return x.code==="AT"; })[0], at0 = E.std.filter(function(x){ return x.code==="AT"; })[0];
-      if(at && at0) eu = '<p><b>Durchschnittsranking der EU-Länder mit deiner Sicht:</b> Österreich liegt auf <b>Platz '+at.pl+' von '+E.mit.length+'</b> (Ø '+f1(at.avg)+'), im Standard-Ranking auf Platz '+at0.pl+' von '+E.std.length+'. Es zählen alle Kennzahlen mit Wertung plus deine '+E.k+' gewählten.</p>'
+      if(at && at0) eu = '<p><b>Durchschnittsranking der EU-Länder mit deiner Sicht:</b> Österreich liegt auf <b>Platz '+at.pl+' von '+E.mit.length+'</b> (Ø '+f1(at.avg)+'), im Standard-Ranking auf Platz '+at0.pl+' von '+E.std.length+'. Es zählen alle Kennzahlen mit Wertung plus deine '+E.k+' gewählten'+(E.N-E.baseN<E.k?' (zusammengehörige Kennzahlen zählen wie im Standard-Ranking als eine)':'')+'.</p>'
         + '<details class="sichtg"><summary>Alle Länder mit deiner Sicht anzeigen</summary><ol class="sichtrang">'+E.mit.map(function(x){ var s0 = E.std.filter(function(y){ return y.code===x.code; })[0]; return '<li'+(x.code==="AT"?' class="at"':'')+'><span class="p">'+x.pl+'</span> <span class="n">'+esc(x.name)+'</span> <b>Ø '+f1(x.avg)+'</b>'+(s0?'<small class="note"> Standard: Platz '+s0.pl+'</small>':'')+'</li>'; }).join("")+'</ol></details>'; } }catch(err){ eu = ""; }
     var n = R.res.length, dif = function(a,b){ if(a==null||b==null) return "–"; var d=a-b; return (d>0?"+":d<0?"−":"±")+Math.abs(d).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2}); };
     if(n){
