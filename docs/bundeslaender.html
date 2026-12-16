@@ -74,10 +74,10 @@ function gesamt(){
       z += '<p class="note sad"><b>Letzte fünf Jahre, '+b.n+' Kennzahlen ('+b.unveraendert+' unverändert).</b><br><b>Verbessert:</b> '+lk(b.besserListe,"gut")+'<br><b>Verschlechtert:</b> '+lk(b.schlechterListe,"schlecht")+'</p>'; }
     return z;
   }).join("");
-  (function(){ var c={}, n=0; B.indikatoren.forEach(function(i){ if(!i.typ||i.typ==="neutral"||i.ausgeblendet) return; var y=String(i.periode||"").slice(0,4); if(!y) return; c[y]=(c[y]||0)+1; n++; });
+  if(AUF.ges) (function(){ var c={}, n=0; B.indikatoren.forEach(function(i){ if(!i.typ||i.typ==="neutral"||i.ausgeblendet) return; var y=String(i.periode||"").slice(0,4); if(!y) return; c[y]=(c[y]||0)+1; n++; });
     var ys=Object.keys(c).sort(); if(ys.length) h += '<p class="note gslegende"><b>Datenjahre:</b> Das Gesamtbild beruht auf '+n+' Kennzahlen mit Wertung. Ihr jeweils jüngster Stand reicht von '+ys[0]+' bis '+ys[ys.length-1]+' ('+ys.map(function(y){ return c[y]+'× '+y; }).join(", ")+'). Es mischt daher unterschiedlich aktuelle Werte.</p>'; })();
-  h += '<p class="note gslegende"><b>Seit 5 Jahren, Spalte „Platz“:</b> ▲/▼ = so viele Plätze besser/schlechter im Gesamtbild als vor fünf Jahren. <b>Spalte „Kennzahlen“:</b> ↑/↓ = bei so vielen einzelnen Kennzahlen hat sich das Land verbessert/verschlechtert.</p>';
-  return h + '<p class="note gshint">Beschreibt, wo ein Land steht, nicht die Arbeit der Landesregierung: Die meisten Kennzahlen hängen nur teilweise von der Landespolitik ab.</p>' + zbtn("ges",0,"Alle "+B.bilanz.length) + '</div>';
+  if(AUF.ges) h += '<p class="note gslegende"><b>Seit 5 Jahren, Spalte „Platz“:</b> ▲/▼ = so viele Plätze besser/schlechter im Gesamtbild als vor fünf Jahren. <b>Spalte „Kennzahlen“:</b> ↑/↓ = bei so vielen einzelnen Kennzahlen hat sich das Land verbessert/verschlechtert.</p>';
+  return h + (AUF.ges ? '<p class="note gshint">Beschreibt, wo ein Land steht, nicht die Arbeit der Landesregierung: Die meisten Kennzahlen hängen nur teilweise von der Landespolitik ab.</p>' : '') + zbtn("ges",0,"Alle "+B.bilanz.length) + '</div>';
 }
 var SA_OFFEN = "";
 function antritt(){ return antrittTab(B.seitAntritt, "seitantritt", "Seit Landesregierungsantritt", false) + antrittTab(B.seitBund, "seitbund", "Seit Antritt der Bundesregierung (März 2025)", true); }
