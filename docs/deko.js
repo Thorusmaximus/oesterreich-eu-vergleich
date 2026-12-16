@@ -51,6 +51,7 @@
   var G={"Preise und Kosten":"prozent","Wirtschaft":"kurs","Arbeitsmarkt":"koffer","Einkommen und Vermögen":"muenzen","Staatsfinanzen":"haushalt","Sicherheit und Recht":"schild","Wohnen":"haus","Gesellschaft":"leute","Pensionen und Alter":"sanduhr","Energie und Klima":"blatt","Bildung und Gesundheit":"kreuz","Weitere":"kurs"};
   var svg=function(n,cls){ return '<svg class="'+(cls||'ico')+'" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(P[n]||P.kurs)+'"/></svg>'; };
   function spark(i){
+    return ""; // Mini-Verläufe entfernt: sie täuschten durch die Skalierung Veränderungen vor
     var v=(i&&i.verlauf||[]).filter(function(p){ return p && p.at!=null && p.t; });
     if(v.length){ var ly=parseInt(v[v.length-1].t,10)-5, lm=parseInt(v[v.length-1].t.slice(5,7),10)||0; v=v.filter(function(p){ var y=parseInt(p.t,10), m=parseInt(p.t.slice(5,7),10)||0; return y>ly || (y===ly && m>=lm); }); }
     if(v.length<3) return "";
