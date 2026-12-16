@@ -16,6 +16,8 @@ window.sichtInit = function(){
   var meinPlatz = function(i, r, d){ var niedrigEins = i.beste.value < i.schlechteste.value; var wantLow = d==="n"; return (niedrigEins===wantLow) ? r : i.anzahlLaender + 1 - r; };
   var normMean = function(a){ return a.length ? a.reduce(function(s,x){ return s+x; },0)/a.length*27 : null; };
   var f1 = function(v){ return v==null ? "–" : v.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2}); };
+  var fz = function(i,v){ if(v==null) return "–"; var d = i.dez!=null ? i.dez : 1; return Number(v).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})+(i.suffix||""); };
+  var masz = function(i){ var e = String(i.einheit||""); if(e.length>120) e = e.slice(0,117)+"…"; return 'Österreich '+fz(i,i.oesterreich.wert)+(i.eu!=null?' · EU '+fz(i,i.eu):'')+(e?' ('+esc(e)+')':''); };
   function rechne(){
     var res = [], nu = {besser:0,schlechter:0,gleich:0}, a = [], b = [];
     D.indikatoren.forEach(function(i){ if(i.typ && i.typ!=="neutral" && !i.trendNeutral && !i.zaehltNicht && !i.ausgeblendet && i.oesterreich && i.oesterreich.rang && i.anzahlLaender){ a.push(i.oesterreich.rang/i.anzahlLaender); if(i.seitStart && i.seitStart.rang) b.push(i.seitStart.rang/i.anzahlLaender); } });
@@ -40,14 +42,15 @@ window.sichtInit = function(){
         + '<tr><td><b>Mit deiner Sicht</b></td><td>'+f1(R.jb)+'</td><td>'+f1(R.ja)+'</td><td>'+dif(R.ja,R.jb)+'</td></tr></tbody></table>'
         + '<p class="note">Plus bedeutet: im Durchschnitt ein schlechterer Platz als beim Amtsantritt.</p></div>';
     }
-    h += '<p class="note">Bei jeder Kennzahl gilt dein Platz 1 = der beste Wert nach deiner Wahl.</p>';
+    h += '<p class="note">„Höherer Wert besser“ heißt: Ein höherer Wert der Kennzahl (siehe Zahl und Einheit darunter) ist für dich besser, der höchste Wert bekommt Platz 1. Bei „niedrigerer Wert besser“ ist es umgekehrt.</p>';
     var gr2 = gr;
     Object.keys(gr).forEach(function(g){
       h += '<details class="sichtg"'+(gr[g].some(function(i){ return S[i.id]; })?' open':'')+'><summary><b>'+esc(g)+'</b> <span class="note">('+gr[g].length+')</span></summary>';
       gr[g].forEach(function(i){ var d = S[i.id]||"", r = R.res.filter(function(x){ return x.i===i; })[0];
         var info = r ? '<span class="note sichtinfo">Österreich nach deiner Wertung: <b>Platz '+r.jetzt+' von '+i.anzahlLaender+'</b>'+(r.vor!=null?', beim Amtsantritt Platz '+r.vor:'')+(r.tr?' → '+(r.tr==="besser"?'<b class="good">besser</b>':r.tr==="schlechter"?'<b class="bad">schlechter</b>':'unverändert'):'')+'</span>' : '';
         h += '<div class="sichtz" data-id="'+esc(i.id)+'"><a href="indikator.html?id='+encodeURIComponent(i.id)+'">'+esc(i.name)+'</a>'
-          + '<span class="sichtw" role="group" aria-label="Was ist besser?"><button type="button" data-d="h" class="'+(d==="h"?"on":"")+'" aria-pressed="'+(d==="h")+'">höher ist besser</button><button type="button" data-d="n" class="'+(d==="n"?"on":"")+'" aria-pressed="'+(d==="n")+'">niedriger ist besser</button><button type="button" data-d="" class="'+(d===""?"on":"")+'" aria-pressed="'+(d==="")+'">egal</button></span>'+info+'</div>'; });
+          + '<span class="note sichtmass">'+masz(i)+'</span>'
+          + '<span class="sichtw" role="group" aria-label="Was ist besser?"><button type="button" data-d="h" class="'+(d==="h"?"on":"")+'" aria-pressed="'+(d==="h")+'">höherer Wert besser</button><button type="button" data-d="n" class="'+(d==="n"?"on":"")+'" aria-pressed="'+(d==="n")+'">niedrigerer Wert besser</button><button type="button" data-d="" class="'+(d===""?"on":"")+'" aria-pressed="'+(d==="")+'">egal</button></span>'+info+'</div>'; });
       h += '</details>'; });
     h += '<p><button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button></p>';
     box.innerHTML = h;
