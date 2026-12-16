@@ -2,6 +2,7 @@
 // (Wertung, Zusammenlegung, Schwelle, Quelle, neue oder entfernte Kennzahl). Kein Layout, keine Textkorrekturen, keine laufenden Datenaktualisierungen.
 // Eine Zeile pro Änderung, neueste zuerst. Beim Ändern einer Wertung, Gruppe, Schwelle oder Quelle im selben Commit hier ergänzen.
 window.AENDERUNGEN = [
+  { d: "2026-12-16", t: "Begriff „umstritten“ nur noch für gewertete Kennzahlen (10). Kennzahlen ohne Wertung heißen so nicht mehr, ihre Richtung gilt als Ansichtssache. Keine Änderung an Zahlen oder Wertungen." },
   { d: "2026-12-16", t: "Neue Gruppe „Unterschiede Frauen und Männer“ (Beschäftigungslücke, Lohnunterschied): zählt in den Listen Ganz vorne / Ganz hinten als eine Kennzahl mit dem Mittel der Plätze. Beide ohne Wertung." },
   { d: "2026-12-16", t: "Zählung der Gruppen-Zähler (besser, schlechter, ohne Wertung) auf der Startseite: Varianten einer Kachel zählen jetzt in der Gruppe der Kachel (vorher in ihrer eigenen Gruppe)." },
   { d: "2026-12-15", t: "Ärztinnen und Ärzte sind ohne Wertung (vorher: mehr ist besser, Platz 3 zählte als Stärke). Folge: Eine Stärke weniger in der Bilanz." },

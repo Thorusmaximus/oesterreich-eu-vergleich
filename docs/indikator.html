@@ -245,7 +245,7 @@ function detailVerlauf(i){
      + (i.veraltet ? '<p class="warn">Aktualisierung fehlgeschlagen ('+i.fehler+'). Es werden die letzten Daten gezeigt.</p>' : '')
      + '<div class="grid"><div><div class="k">Vorjahr ('+i.vorherPeriode+')</div><div class="v">'+f(a.wertVorher)+'</div></div>'
      + '<div><div class="k">Veränderung zum Vorjahr</div><div class="v"><span class="ar" aria-hidden="true">'+pfeil(a.richtung)+'</span> '+prozent(a.veraenderungProzent)+'</div></div></div>'
-     + '<p class="note">Ohne Wertung: Ob mehr oder weniger Förderung besser ist, ist umstritten. Die Kennzahl zählt in der Gesamtbilanz nicht mit.</p></div>';
+     + '<p class="note">Ohne Wertung: Ob mehr oder weniger Förderung besser ist, ist Ansichtssache. Die Kennzahl zählt in der Gesamtbilanz nicht mit.</p></div>';
   var W=640, H=200, pl=44, pr=10, pt=14, pb=24, mx=Math.max.apply(null,J.map(function(y){return y.gesamt;})), top=Math.ceil(mx/50)*50, bw=(W-pl-pr)/J.length, Y=function(v){return pt+(H-pt-pb)*(1-v/top);};
   var o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Parteienförderung pro Jahr in Millionen Euro" style="width:100%;height:auto">';
   for(var v=0; v<=top; v+=50){ o+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="var(--line)"/><text x="'+(pl-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+v+'</text>'; }
