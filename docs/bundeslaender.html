@@ -35,8 +35,8 @@
 <script src="bl-karte.js"></script>
 <script>window.DATEN = { beispiel: !!(window.BL && window.BL.beispiel), quelle: "Eurostat", quellen: "Eurostat (Regionaldaten), Statistik Austria, AMS, Bundeskriminalamt, KSV1870, Sozialministerium und weitere", aktualisiert: (window.BL && window.BL.aktualisiert) || new Date().toISOString().slice(0,10) };</script>
 <script src="i18n.js"></script>
-<script src="common.js?v=12797917"></script>
-<script src="bl-common.js?v=6bc5e08d"></script>
+<script src="common.js?v=10d0bce7"></script>
+<script src="bl-common.js?v=f73111b6"></script>
 <script src="bl-karte-ui.js"></script>
 <script>
 // Ganze Landesregierungs-Kachel öffnet die Detailseite (außer Parteien, ⓘ und Links)
@@ -190,7 +190,7 @@ function seite(){
   } else
   B.gruppen.forEach(function(g){ var l = B.indikatoren.filter(function(i){ return i.gruppe===g && !i.ausgeblendet; }), vl = versteckt.filter(function(i){ return i.gruppe===g; }); if(!l.length && !vl.length) return;
     var gs = gruppenSieger(l); h += '<section class="gruppe" data-g="'+g+'"><h2 class="gh">'+g+(gs?' <span class="gpk" title="Bestes Bundesland dieser Gruppe: bester Durchschnittsplatz der Kennzahlen mit Wertung (Ø '+String(gs.v).replace('.',',')+')">'+pokal(1)+gs.namen.join(', ')+'</span>':'')+'</h2>'+kartenListe(l, g==="Wohnen und Kosten" && !ZSTL ? gebTile() : "")+(vl.length?'<div class="vtiles"><p class="note vnote"><span class="vt">Ältere Daten (vor 2024)</span><small>zählen nicht im Gesamtbild</small></p>'+kartenListe(vl)+'</div>':'')+'</section>'; });
-  h += '<div class="card"><p class="note">Quellen: Eurostat (Regionaldaten, NUTS 2) und weitere, je nach Kennzahl im jeweiligen Fenster genannt. Die Werte liegen später vor als bei den EU-Zahlen, meist mit zwei bis drei Jahren Verzögerung, und kommen zum Teil aus Stichproben, die pro Bundesland klein sind. Der Einfachheit halber werden im Bundesländer-Vergleich alle Werte als vergleichbar betrachtet. Der Vergleich zeigt, wo ein Land steht, nicht, wer dafür verantwortlich ist. Mehr dazu in der <a href="methodik.html">Methodik</a>. Kartengrundlage: Statistik Austria (data.statistik.gv.at), CC BY 4.0, vereinfacht von Flooh Perlot.</p></div>';
+  h += '<div class="card"><p class="note">Quellen: Eurostat (Regionaldaten, NUTS 2) und weitere, je nach Kennzahl bei dieser genannt. Die Werte liegen später vor als bei den EU-Zahlen, meist mit zwei bis drei Jahren Verzögerung, und kommen zum Teil aus Stichproben, die pro Bundesland klein sind. Der Einfachheit halber werden im Bundesländer-Vergleich alle Werte als vergleichbar betrachtet. Der Vergleich zeigt, wo ein Land steht, nicht, wer dafür verantwortlich ist. Mehr dazu in der <a href="methodik.html">Methodik</a>. Kartengrundlage: Statistik Austria (data.statistik.gv.at), CC BY 4.0, vereinfacht von Flooh Perlot.</p></div>';
   h += fussnote();
   app.innerHTML = h;
   app.onclick = function(e){ var an = e.target.closest && e.target.closest('[data-ans]'); if(an){ var u = new URL(location.href); if(an.getAttribute('data-ans')) u.searchParams.set('zst','land'); else u.searchParams.delete('zst'); location.href = u.toString(); return; } var zb = e.target.closest && e.target.closest('[data-z]');
@@ -234,7 +234,7 @@ function quizInit(){
   var draw = function(){
     quizSave(); var n = QZ.a.length, Q = QZ.q;
     if(n<5){
-      var q = Q[n], i = byId(q.id), l = land(i,q.code), N = i.laender.length, rt = (i.rangText||"").replace(/^Rang 1 = /,"");
+      var q = Q[n], i = byId(q.id), l = land(i,q.code), N = i.laender.length, rt = (i.rangText||"").replace(/^Platz 1 = /,"");
       var h = '<p class="note">'+T('Frage '+(n+1)+' von 5 · bis zu 5 Punkte (ein Platz daneben: 3, zwei: 1)','Question '+(n+1)+' of 5 · up to 5 points (one off: 3, two off: 1)')+'</p><p class="rf">'+T('Auf welchem Platz liegt ','Where does ')+'<b>'+esc(l.name)+'</b>'+T(' bei ',' rank on ')+'<b>'+esc(i.name)+'</b>?</p><p class="note">'+(i.einheit?T('Gemessen wird: ','Measured: ')+esc(i.einheit)+'<br>':'')+'<b>'+T('Platz 1 = ','Rank 1 = ')+esc(rt)+'</b>'+(i.typ!=="neutral" && !/^best/.test(rt)?T(' (der beste Wert)',' (the best value)'):'')+T(', Platz ',', rank ')+N+T(' = das Gegenteil',' = the opposite')+'<br>'+N+T(' Bundesländer',' states')+(i.periode?' · '+T('Stand ','as of ')+esc(i.periode):'')+'</p>'
         +'<div class="rs"><span class="rw" id="rw">'+T('Platz ','Rank ')+Math.ceil(N/2)+'</span><input type="range" id="rr" min="1" max="'+N+'" value="'+Math.ceil(N/2)+'" aria-label="Rank"></div><p><button type="button" class="rb" id="rok">'+T('Antworten','Answer')+'</button></p>';
       body.innerHTML = h; var r = body.querySelector("#rr"), w = body.querySelector("#rw");

@@ -25,7 +25,7 @@
 <script src="daten.js"></script>
 <script src="aenderungen.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=12797917"></script>
+<script src="common.js?v=10d0bce7"></script>
 <script>
 var app = document.getElementById("app");
 if(!D){ app.innerHTML = '<p class="warn">Keine Daten gefunden.</p>'; }
@@ -37,8 +37,8 @@ else {
     + '<p>Österreich wird mit den 27 EU-Ländern verglichen. Die meisten Zahlen kommen automatisch von Eurostat, dem Statistikamt der EU. Weil dort alle Länder nach denselben Regeln zählen, sind die Werte vergleichbar. Einige Kennzahlen stammen aus anderen Quellen und werden von Hand eingetragen. Die Quelle steht bei jeder Kennzahl unten in der Liste.</p>'
     + '<p>Als Vergleichszeitpunkt dient der Amtsantritt der '+R.name+' ('+R.parteien+') am '+S+'. Die Seite zeigt, <b>was sich verändert hat</b>, nicht, wer dafür verantwortlich ist. Viele Entwicklungen hängen von der Weltwirtschaft, von früheren Entscheidungen oder von Ländern und Gemeinden ab.</p></div>';
 
-  h += '<div class="card"><h2>Rang</h2>'
-    + '<p>Rang 1 ist immer der beste Wert. Bei Kennzahlen mit Wertung (zum Beispiel Arbeitslosigkeit) ist das der niedrigste oder höchste Wert, je nachdem, was als besser gilt. Bei Kennzahlen ohne Wertung (zum Beispiel Bevölkerung) steht im Fenster, was Rang 1 bedeutet. Bei gleichen Werten teilen sich Länder den Platz. Länder ohne Daten für den Zeitraum fehlen im Ranking. Dann steht „von N“ mit dem Zusatz, wie viele Länder Daten liefern.</p></div>';
+  h += '<div class="card"><h2>Platz</h2>'
+    + '<p>Platz 1 ist immer der beste Wert. Bei Kennzahlen mit Wertung (zum Beispiel Arbeitslosigkeit) ist das der niedrigste oder höchste Wert, je nachdem, was als besser gilt. Bei Kennzahlen ohne Wertung (zum Beispiel Bevölkerung) steht bei der Kennzahl, was Platz 1 bedeutet. Bei gleichen Werten teilen sich Länder den Platz. Länder ohne Daten für den Zeitraum fehlen im Ranking. Dann steht „von N“ mit dem Zusatz, wie viele Länder Daten liefern.</p></div>';
 
   h += '<div class="card"><h2>Trend: besser, schlechter, unverändert</h2>'
     + '<p>Verglichen wird der aktuelle Wert mit dem Wert der Vorperiode. Bei Monatswerten gilt der Durchschnitt der letzten 3 Monate gegen die 3 Monate davor, damit einzelne Ausreißer nicht zählen. Bei Quartalen, Halbjahren und Jahren wird je nach Kennzahl mit der Vorperiode oder dem gleichen Zeitraum des Vorjahres verglichen. Das steht im Fenster in Klammern.</p>'
@@ -50,7 +50,7 @@ else {
     + '<p>Bei Jahreswerten dient das letzte volle Jahr vor dem Amtsantritt als Ausgangspunkt. Bei Einkommen und ähnlichen Geldwerten wird mit den Preisen bereinigt (real), wo es dazugeschrieben ist.</p></div>';
 
   h += '<div class="card"><h2>Die Zahlen oben auf der Startseite</h2>'
-    + '<p>Die Zähler oben (besser, schlechter, unverändert, ohne Wertung) zählen Kennzahlen. <b>Jede Kennzahl zählt gleich viel.</b> Das ist eine Vereinfachung: Staatsschulden und Immobilienpreise wiegen dort genauso viel wie eine kleinere Kennzahl, und zusammengelegte Fenster (zum Beispiel Median- und Durchschnittseinkommen) zählen mit jeder Kennzahl einzeln. Die Zähler sind ein Einstieg und ersetzen keine Gesamtnote. Ein Klick darauf zeigt, welche Fenster dahinterstehen.</p></div>';
+    + '<p>Die Zähler oben (besser, schlechter, unverändert, ohne Wertung) zählen Kennzahlen. <b>Jede Kennzahl zählt gleich viel.</b> Das ist eine Vereinfachung: Staatsschulden und Immobilienpreise wiegen dort genauso viel wie eine kleinere Kennzahl, und zusammengelegte Kennzahlen (zum Beispiel Median- und Durchschnittseinkommen) zählen mit jeder Kennzahl einzeln. Die Zähler sind ein Einstieg und ersetzen keine Gesamtnote. Ein Klick darauf zeigt, welche Fenster dahinterstehen.</p></div>';
 
   h += '<div class="card"><h2>Durchschnittsranking und Stärken/Schwächen</h2>'
     + '<p>Das <b>Durchschnittsranking</b> der EU-Länder bildet für jedes Land den Mittelwert seiner Plätze über alle Kennzahlen mit Wertung. Bei Kennzahlen mit weniger als 27 Ländern wird der Platz auf eine Skala von 27 Ländern umgerechnet, damit sie vergleichbar bleiben. Ein Land kommt in die Liste, wenn es bei mindestens 60 % der gewerteten Kennzahlen (mindestens 10) einen Platz hat. Kennzahlen ohne Wertung zählen nicht mit.</p>'
@@ -67,7 +67,7 @@ else {
 
   h += '<div class="card"><h2>Datenstand und Amtsantritt</h2>'
     + '<p>Statistiken erscheinen mit Verzögerung. Bei manchen Kennzahlen liegt der jüngste Wert deshalb noch vor dem Amtsantritt. Diese tragen den Vermerk <span class="lage vor">vor Amtsantritt</span> und zeigen die Lage davor, nicht die Entwicklung seither. Liegt der Datenstand im Jahr des Amtsantritts (etwa das Gesamtjahr 2025), gibt es keinen Vermerk. Der Wert enthält dann aber auch Monate vor dem 3.3.2025.</p>'
-    + '<p>Gibt es von Eurostat noch keine Daten ab 2025, wird das Fenster ausgeblendet. Über den Filter „ausgeblendet“ und den Hinweis bei der jeweiligen Gruppe lässt es sich auf der Startseite trotzdem anzeigen. Wo Statistik Austria oder eine andere österreichische Quelle neuere Zahlen hat, steht sie mit österreichischer Flagge zusätzlich im Fenster. Sie fließt nicht ins Ranking ein, weil es für die anderen Länder kein Gegenstück gibt.</p></div>';
+    + '<p>Gibt es von Eurostat noch keine Daten ab 2025, wird die Kennzahl ausgeblendet. Über den Filter „ausgeblendet“ und den Hinweis bei der jeweiligen Gruppe lässt es sich auf der Startseite trotzdem anzeigen. Wo Statistik Austria oder eine andere österreichische Quelle neuere Zahlen hat, steht sie mit österreichischer Flagge zusätzlich bei der Kennzahl. Sie fließt nicht ins Ranking ein, weil es für die anderen Länder kein Gegenstück gibt.</p></div>';
 
   h += '<div class="card"><h2>Bundesländer</h2>'
     + '<p>Die Seite „Bundesländer“ vergleicht die neun Länder untereinander, nicht mit der EU. Die Zahlen sind Regionaldaten von Eurostat (NUTS 2). Sie kommen meist zwei bis drei Jahre später als die nationalen Werte, und manche stammen aus Stichproben, die pro Bundesland klein sind. Der Einfachheit halber werden alle Werte als vergleichbar betrachtet, auch wenn Besonderheiten wie Pendlerströme, Tourismus oder die Lage in den Alpen sie beeinflussen.</p>'

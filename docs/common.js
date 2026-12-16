@@ -84,13 +84,13 @@ function rangChart(rv){
   for(var r=lo+stp;r<hi;r+=stp){ if(hi-r>=stp*0.6) tv.push(r); }
   tv.push(hi);
   tv.forEach(function(r){ ticks+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(r)+'" y2="'+Y(r)+'" stroke="var(--line)"/><text x="'+(pl-6)+'" y="'+(Y(r)+4)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+r+'</text>'; });
-  return '<div class="hvwrap" style="position:relative"><svg class="hv" data-w="'+W+'" data-info="'+JSON.stringify(info).replace(/"/g,"&quot;")+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Rang von Österreich im Zeitverlauf" style="touch-action:pan-y">'+ticks
+  return '<div class="hvwrap" style="position:relative"><svg class="hv" data-w="'+W+'" data-info="'+JSON.stringify(info).replace(/"/g,"&quot;")+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Platz von Österreich im Zeitverlauf" style="touch-action:pan-y">'+ticks
     +'<path d="'+path+'" fill="none" stroke="var(--at)" stroke-width="2"/>'+dots
     +'<line class="hl" x1="0" x2="0" y1="'+pt+'" y2="'+(H-pb)+'" stroke="var(--mut)" stroke-dasharray="3 3" style="display:none"/><circle class="hc" r="6" fill="none" stroke="var(--at)" stroke-width="2" style="display:none"/>'
     +'<text x="'+pl+'" y="'+(H-4)+'" font-size="11" fill="var(--mut)">'+periode(rv[0].t)+'</text><text x="'+(W-pr)+'" y="'+(H-4)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+periode(rv[rv.length-1].t)+'</text></svg>'
     +'<div class="hvtip" style="display:none;position:absolute;top:0;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:13px;white-space:nowrap"></div></div>';
 }
-// Hover/Touch über dem Rang-Diagramm: zeigt Zeitpunkt und Platz des nächsten Punkts
+// Hover/Touch über dem Platz-Diagramm: zeigt Zeitpunkt und Platz des nächsten Punkts
 (function(){
   function move(e){
     var svg = e.target.closest ? e.target.closest("svg.hv") : null;

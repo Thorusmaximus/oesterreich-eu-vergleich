@@ -25,7 +25,7 @@
 <script src="daten.js"></script>
 <script src="deko.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=12797917"></script>
+<script src="common.js?v=10d0bce7"></script>
 <script>
 var app = document.getElementById("app");
 var id = new URLSearchParams(location.search).get("id");
@@ -85,8 +85,8 @@ function detail(i){ window.__ind = i;
      + '<div class="grid">'
      + '<div><div class="k">Österreich</div><div class="v">'+f(a.wert)+SUF+'</div>'+(function(){ var at=(i.laender||[]).filter(function(q){return q.code==="AT";})[0]; return at&&at.zus ? '<div class="k">'+at.zus+'</div>' : ""; })()+'</div>'
      + (i.eu!=null ? '<div><div class="k">EU-Durchschnitt'+(i.euMittelwert?' (ungewichtet)':'')+'</div><div class="v">'+f(i.eu)+SUF+'</div></div>' : '')
-     + '<div><div class="k">'+(i.typ==='neutral'?(i.beste.value>=i.schlechteste.value?'Höchster Wert':'Niedrigster Wert'):'Bester Rang')+'</div><div class="v">'+f(i.beste.value)+SUF+'</div><div class="k">'+i.beste.name+'</div></div>'
-     + '<div><div class="k">'+(i.typ==='neutral'?(i.beste.value>=i.schlechteste.value?'Niedrigster Wert':'Höchster Wert'):'Schlechtester Rang')+'</div><div class="v">'+f(i.schlechteste.value)+SUF+'</div><div class="k">'+i.schlechteste.name+'</div></div>'
+     + '<div><div class="k">'+(i.typ==='neutral'?(i.beste.value>=i.schlechteste.value?'Höchster Wert':'Niedrigster Wert'):'Bester Platz')+'</div><div class="v">'+f(i.beste.value)+SUF+'</div><div class="k">'+i.beste.name+'</div></div>'
+     + '<div><div class="k">'+(i.typ==='neutral'?(i.beste.value>=i.schlechteste.value?'Niedrigster Wert':'Höchster Wert'):'Schlechtester Platz')+'</div><div class="v">'+f(i.schlechteste.value)+SUF+'</div><div class="k">'+i.schlechteste.name+'</div></div>'
      + '</div></div>';
   if(i.zusatz){
     var z = i.zusatz, jj = Object.keys(z.reihen[0].werte).sort(), last = jj[jj.length-1], cols = ["var(--at)","var(--eu)"];
@@ -97,14 +97,14 @@ function detail(i){ window.__ind = i;
   }
   var rv = (i.rangVergleich||[]).filter(Boolean);
   if(rv.length || startPlatz(i) || (i.rangVerlauf||[]).length>1){
-    h += '<div class="card"><h2>Entwicklung des Rangs'+infoIcon('Der Rang zeigt, wo Österreich unter den EU-Ländern stand. Verglichen wird jeweils mit den damaligen Werten aller Länder.')+'</h2>'
+    h += '<div class="card"><h2>Entwicklung des Rangs'+infoIcon('Der Platz zeigt, wo Österreich unter den EU-Ländern stand. Verglichen wird jeweils mit den damaligen Werten aller Länder.')+'</h2>'
        + rv.map(function(v){ var r=rangTrend(a.rang,v.rang); return '<div class="v '+urteilCls(r.u)+'"><span class="ar" aria-hidden="true">'+r.pfeil+'</span> Platz '+a.rang+' statt Platz '+v.rang+' '+v.label.replace(/^seit /,'bei ')+' <span class="k">('+periode(v.t)+', '+r.text+')</span></div>'; }).join('')
        + (startPlatz(i) ? '<div class="v">Platz '+a.rang+' <span class="k">(heute), Platz '+startPlatz(i).rang+' bei Regierungsantritt ('+periode(startPlatz(i).t)+')</span></div>' : '')
        + rangChart(i.rangVerlauf||[]) + '</div>';
   }
   if(!i.ohneTrend) h += '<div class="card"><h2>'+trendTitel+infoIcon(i.realText||trendText)+'</h2>'
      + '<div class="v '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,a.urteil,a.richtung)+'</span> '+trendWort(a.urteil,i)+' <span class="k">('+sgn(a.veraenderung)+' '+DIFF+', '+a.richtung+')</span></div>'
-     + (rangDiff ? '<p class="note">Der Rang hat sich seit '+periode(i.vorherPeriode)+' '+rangDiff+'.</p>' : '')+'</div>';
+     + (rangDiff ? '<p class="note">Der Platz hat sich seit '+periode(i.vorherPeriode)+' '+rangDiff+'.</p>' : '')+'</div>';
   var ss = i.seitStart;
   if(ss && D.regierung){
     var euZeile = '';
@@ -135,7 +135,7 @@ function detail(i){ window.__ind = i;
   }
   h += '<div class="card"><h2>Alle EU-Länder'+infoIcon('Ein Tipp auf den Wert oder den Pfeil eines Landes zeigt den Vergleichswert, mit dem der Trend berechnet wird.'+(function(){ var m=/\b(je|pro)\s+([\d.]+\s*(Mio\.\s*)?)?(Einwohner|Person|Frau|Menschen)/.exec(i.einheit||''); var t = m ? (m[4]==='Menschen' ? ' Die Werte zeigen, wie viele Menschen ab 65 auf 100 Menschen im Erwerbsalter (15 bis 64 Jahre) kommen.' : ' Die Werte gelten '+m[0]+'.') : (i.einheit ? ' Einheit: '+String(i.einheit).replace(/\.\s*$/,'')+'.' : ''); if((i.laender||[]).some(function(x){ return x.zus && /(€|Personen)/.test(x.zus); })) t += ' Die kleine Zahl hinter dem Ländernamen ist der absolute Wert (Mrd. = Milliarden, Mio. = Millionen, Tsd. = Tausend).'+(i.absolutHochgerechnet ? ' Sie ist für '+periode(i.periode)+' hochgerechnet (Quote mal Wirtschaftsleistung).' : ''); return t + (i.kontextHinweis ? ' '+i.kontextHinweis : ''); })())+' <span class="note">(Datenstand: '+periode(i.periode)+')</span></h2>'+ranking(i)+'</div>';
   if(i.laender && i.laender.some(function(x){ return !!x.mix; })) h += mixKarte(i);
-  if(i.laender && i.laender.length && i.art!=='rating') h += '<p class="csvl"><button type="button" onclick="csvLaden()">Daten als CSV herunterladen</button> <span class="note">(alle Länder dieser Kennzahl mit Rang, Wert und Quelle; Gesamtdaten: <a href="daten.json">daten.json</a>)</span></p>';
+  if(i.laender && i.laender.length && i.art!=='rating') h += '<p class="csvl"><button type="button" onclick="csvLaden()">Daten als CSV herunterladen</button> <span class="note">(alle Länder dieser Kennzahl mit Platz, Wert und Quelle; Gesamtdaten: <a href="daten.json">daten.json</a>)</span></p>';
   h += fussnote(true);
   app.innerHTML = h;
   bindChart();
@@ -150,7 +150,7 @@ function stichprobeHinweis(i){
 function csvLaden(){
   var i = window.__ind; if(!i) return;
   var q = function(v){ v = v==null ? "" : String(v); return /[;"\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; };
-  var rows = [["Land","Code","Rang","Wert","Einheit","Periode","Kennzahl","Quelle","Stand der Daten"]];
+  var rows = [["Land","Code","Platz","Wert","Einheit","Periode","Kennzahl","Quelle","Stand der Daten"]];
   i.laender.forEach(function(x){ rows.push([x.name,x.code,x.rank,x.value==null?"":String(x.value).replace(".",","),(i.suffix||"").trim(),i.periode||"",i.name,i.quelleName||"Eurostat",(window.DATEN&&window.DATEN.aktualisiert ? "Stand "+window.DATEN.aktualisiert : "")]); });
   var csv = "\ufeff"+rows.map(function(r){ return r.map(q).join(";"); }).join("\r\n");
   var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download = i.id+".csv"; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500);
@@ -204,7 +204,7 @@ function detailInsolvenz(i){
      + (i.warnung ? '<p class="warn">'+i.warnung+'</p>' : '')
      + (i.veraltet ? '<p class="warn">Aktualisierung fehlgeschlagen ('+i.fehler+'). Es werden die letzten Daten gezeigt.</p>' : '')
      + '<div class="grid">'
-     + '<div><div class="k">Rang seit '+i.ersteJahr+'</div><div class="v">Platz '+a.platzHoechste+' von '+i.anzahlJahre+'</div><div class="k">'+infoIcon('Platz 1 = Jahr mit den meisten Insolvenzen.')+'</div></div>'
+     + '<div><div class="k">Platz seit '+i.ersteJahr+'</div><div class="v">Platz '+a.platzHoechste+' von '+i.anzahlJahre+'</div><div class="k">'+infoIcon('Platz 1 = Jahr mit den meisten Insolvenzen.')+'</div></div>'
      + '<div><div class="k">Vorjahr ('+i.vorherPeriode+')</div><div class="v">'+zahl(a.wertVorher)+'</div></div>'
      + '<div><div class="k">Durchschnitt '+i.ersteJahr+' bis '+i.periode+'</div><div class="v">'+zahl(a.schnitt)+'</div></div>'
      + '<div><div class="k">Höchster Wert</div><div class="v bad">'+zahl(a.hoechstes.wert)+'</div><div class="k">'+a.hoechstes.jahr+'</div></div>'
@@ -227,7 +227,7 @@ function detailInsolvenz(i){
 }
 function detailVerurteilungen(i){
   var h = banner();
-  h += '<div class="card"><h2>'+i.name+infoIcon('Weniger Verurteilungen gelten hier als besser, eine Veränderung unter '+i.schwelleProzent+' % als unverändert. Grün = besser, rot = schlechter. Weniger Verurteilungen können auch heißen, dass weniger aufgeklärt oder verurteilt wird. Das Fenster zählt deshalb in der Gesamtbilanz der Startseite nicht mit.')+'</h2><p class="note">'+i.einheit+'. Stand: '+periode(i.periode)+'. Nur Österreich, kein EU-Vergleich.</p>'
+  h += '<div class="card"><h2>'+i.name+infoIcon('Weniger Verurteilungen gelten hier als besser, eine Veränderung unter '+i.schwelleProzent+' % als unverändert. Grün = besser, rot = schlechter. Weniger Verurteilungen können auch heißen, dass weniger aufgeklärt oder verurteilt wird. Die Kennzahl zählt deshalb in der Gesamtbilanz der Startseite nicht mit.')+'</h2><p class="note">'+i.einheit+'. Stand: '+periode(i.periode)+'. Nur Österreich, kein EU-Vergleich.</p>'
      + '<table class="rt"><thead><tr><th>Delikt</th><th>'+i.vorherPeriode+'</th><th>'+i.periode+'</th><th>Veränderung</th></tr></thead><tbody>'
      + i.delikte.map(function(d){ return '<tr><td>'+d.name+'</td><td>'+zahl(d.wertVorher)+'</td><td><b>'+zahl(d.wert)+'</b></td><td class="'+urteilCls(d.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(d.richtung)+'</span> '+prozent(d.veraenderungProzent)+' <span class="note">('+trendWort(d.urteil)+')</span></td></tr>'; }).join('')
      + '</tbody></table>'

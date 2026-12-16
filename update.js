@@ -154,7 +154,7 @@ const ERKLAERUNG = {
   asylRueckstau: "Wie viele Monate es dauern würde, alle laufenden Asylverfahren zu entscheiden, wenn pro Monat so viele neue Anträge eingehen wie im aktuellen Monat. Das zeigt, wie schnell die Behörden Anträge abarbeiten, unabhängig davon, wie viele Menschen Anträge stellen. Nach einem plötzlichen Anstieg der Anträge steigt der Wert vorübergehend.",
   asylOffen: "Wie viele Menschen pro 100.000 Einwohner am Monatsende auf eine Entscheidung über ihren Asylantrag im Land warten. Gezählt wird, wo der Antrag gestellt wurde. Wer schon Schutz erhalten hat oder abgelehnt wurde, zählt nicht mehr dazu.",
   gefaengnis: "Wie viel Prozent der vorhandenen Haftplätze belegt sind. Über 100 % heißt, dass mehr Menschen inhaftiert sind, als Plätze vorhanden sind (Überbelegung). Das zeigt, wie ausgelastet das Strafvollzugssystem ist.",
-  verurteilungen: "Wie viele Delikte in Österreich pro Jahr zu einer rechtskräftigen Verurteilung geführt haben, getrennt nach Mord, Körperverletzung, Sexualdelikten und Raub. Weniger Verurteilungen gelten hier als besser, in der Gesamtbilanz auf der Startseite zählt das Fenster aber nicht mit.",
+  verurteilungen: "Wie viele Delikte in Österreich pro Jahr zu einer rechtskräftigen Verurteilung geführt haben, getrennt nach Mord, Körperverletzung, Sexualdelikten und Raub. Weniger Verurteilungen gelten hier als besser, in der Gesamtbilanz auf der Startseite zählt die Kennzahl aber nicht mit.",
   koerperverletzung: "Wie viele Fälle schwerer Körperverletzung die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Der Vergleich zwischen den Ländern ist schwierig: Die Zählweise und die Bereitschaft, Anzeige zu erstatten, unterscheiden sich stark. Die Zahl zeigt also nur bedingt, wo mehr Gewalt passiert.",
   betrug: "Wie viele Betrugsfälle die Polizei pro 100.000 Einwohner und Jahr erfasst hat, gleich ob Privatpersonen, Unternehmen oder der Staat betroffen sind. Die Länder definieren und zählen Betrug unterschiedlich, und gerade bei Internetbetrug ist die Anzeigebereitschaft verschieden. Ein höherer Wert heißt nicht automatisch mehr Taten.",
   diebstahl: "Wie viele Diebstähle ohne Gewalt und ohne Einbruch (zum Beispiel Taschen-, Fahrrad-, Laden- und Autodiebstahl) die Polizei pro 100.000 Einwohner und Jahr erfasst hat. Das ist die häufigste Deliktart. Länder zählen unterschiedlich, und bei kleinen Diebstählen entscheidet oft die Anzeigebereitschaft. Ein höherer Wert heißt nicht automatisch mehr Taten.",
@@ -168,8 +168,8 @@ const ERKLAERUNG = {
   lohnanpassungen: "Um wie viel Prozent die Löhne und Gehälter je geleisteter Arbeitsstunde im Vergleich zum Vorjahr gestiegen sind, ohne Abzug der Inflation. Die Höhe der Lohnabschlüsse verhandeln die Sozialpartner, der Bund bestimmt direkt nur die Gehälter im öffentlichen Dienst.",
   durchschnittseinkommen: "Das durchschnittliche Nettoeinkommen je Person nach Steuern und Abgaben, einschließlich Pensionen und Sozialleistungen. Sehr hohe Einkommen ziehen den Durchschnitt nach oben, deshalb liegt er über dem mittleren Einkommen (Median). Der Trend wird um die Inflation bereinigt: Das Einkommen muss stärker steigen als die Preise, damit er als besser gilt.",
   kaufkraft: "Das mittlere Nettoeinkommen, umgerechnet in Kaufkraftstandards. Ein Euro ist nicht überall gleich viel wert: In einem teuren Land kauft man dafür weniger als in einem günstigen. Kaufkraftstandards rechnen das heraus und zeigen, was man sich mit dem Einkommen tatsächlich leisten kann, gemessen an einem EU-weiten Warenkorb. Der Trend wird um die EU-Inflation bereinigt.",
-  terror: "Wie viele Terroranschläge (vollendete, gescheiterte und von den Behörden vereitelte) ein Land pro Jahr an Europol gemeldet hat, umgerechnet auf 10 Millionen Einwohner. Die Zahlen stammen aus dem jährlichen EU-Lagebericht zum Terrorismus (TE-SAT) und werden von Hand eingetragen. Die Zahlen sind klein, einzelne Anschläge verändern den Rang stark.",
-  rating: "Wie zuverlässig ein Staat nach Einschätzung der Ratingagenturen S&P, Moody's und Fitch seine Schulden zurückzahlt. AAA ist die beste Note. Je besser die Note, desto niedriger sind die Zinsen, die das Land für seine Schulden zahlen muss. Der Rang beruht auf dem Durchschnitt der drei Agenturen.",
+  terror: "Wie viele Terroranschläge (vollendete, gescheiterte und von den Behörden vereitelte) ein Land pro Jahr an Europol gemeldet hat, umgerechnet auf 10 Millionen Einwohner. Die Zahlen stammen aus dem jährlichen EU-Lagebericht zum Terrorismus (TE-SAT) und werden von Hand eingetragen. Die Zahlen sind klein, einzelne Anschläge verändern den Platz stark.",
+  rating: "Wie zuverlässig ein Staat nach Einschätzung der Ratingagenturen S&P, Moody's und Fitch seine Schulden zurückzahlt. AAA ist die beste Note. Je besser die Note, desto niedriger sind die Zinsen, die das Land für seine Schulden zahlen muss. Der Platz beruht auf dem Durchschnitt der drei Agenturen.",
   erwerbsdauer: "Wie viele Jahre ein heute 15-Jähriger nach der Statistik im Lauf seines Lebens voraussichtlich am Arbeitsmarkt aktiv ist, also erwerbstätig oder arbeitssuchend. Das Ergebnis hängt vom Pensionsantritt, vom Berufseinstieg und von Unterbrechungen ab. Es ist nicht das gesetzliche Pensionsantrittsalter. Ob ein längeres Erwerbsleben besser ist, ist Ansichtssache: Es entlastet die Pensionskassen, bedeutet aber mehr Arbeitsjahre für den Einzelnen.",
   pensionsausgaben: "Wie viel Prozent der Wirtschaftsleistung ein Land für Pensionen und ähnliche Alters- und Hinterbliebenenleistungen ausgibt. 15 % heißt: Von jedem erwirtschafteten Euro gehen 15 Cent in Pensionen. Der Wert hängt davon ab, wie alt die Bevölkerung ist und wie hoch die Pensionen sind.",
   ersatzquote: "Wie hoch die Pensionen der 65- bis 74-Jährigen im Vergleich zu den Einkommen der 50- bis 59-Jährigen sind (Ersatzquote). 60 % heißt: Die Pension beträgt im Schnitt 60 % des Einkommens, das man vor der Pension hatte, vor Steuern.",
@@ -184,7 +184,7 @@ const ERKLAERUNG = {
   gesundeJahre: "Wie viele Jahre ein neugeborenes Kind im Durchschnitt ohne gesundheitliche Einschränkungen im Alltag leben wird (Healthy Life Years). Beruht auf Umfrageantworten in einer EU-Befragung. Das sind meist deutlich weniger Jahre als die Lebenserwartung insgesamt.",
   abhaengigkeit: "Wie viele Menschen ab 65 auf 100 Menschen zwischen 15 und 64 Jahren kommen. 30 heißt: Auf 100 Menschen im erwerbsfähigen Alter kommen 30 über 65. Je höher der Wert, desto mehr Ältere müssen von den Jüngeren mitgetragen werden, etwa über das Pensionssystem.",
   aktionaersquote: "Wie viele von 100 Haushalten börsennotierte Aktien besitzen (direkt gehalten, ohne Fonds), laut der Haushaltsbefragung der EZB und der Notenbanken. Die Erhebung gibt es nur alle paar Jahre und nicht für alle EU-Länder. Der Wert zeigt, wie verbreitet das Investieren in Aktien ist.",
-  vermoegenssteuern: "Wie viel der Staat über Vermögenssteuern im weiteren Sinn einnimmt: Grundsteuern, Steuern auf Vermögen und Kapitalsteuern wie die Erbschafts- und Schenkungssteuer, gemessen an der Wirtschaftsleistung (BIP). Rang 1 hat die höchsten Steuern auf Vermögen. Ob das gut oder schlecht ist, hängt von der politischen Sicht ab.",
+  vermoegenssteuern: "Wie viel der Staat über Vermögenssteuern im weiteren Sinn einnimmt: Grundsteuern, Steuern auf Vermögen und Kapitalsteuern wie die Erbschafts- und Schenkungssteuer, gemessen an der Wirtschaftsleistung (BIP). Platz 1 hat die höchsten Steuern auf Vermögen. Ob das gut oder schlecht ist, hängt von der politischen Sicht ab.",
   eigentumsquote: "Wie viele von 100 Menschen in der eigenen Wohnung oder im eigenen Haus leben (Eigentum, auch mit laufendem Kredit). Der Rest wohnt zur Miete oder mietfrei. Gemessen wird der Anteil der Personen, nicht der Haushalte.",
   nettovermoegen: "Was ein Haushalt im Schnitt besitzt, nachdem alle Schulden abgezogen sind: Immobilien, Konten, Wertpapiere, Fahrzeuge und Firmenanteile. Der Durchschnitt wird von sehr reichen Haushalten stark nach oben gezogen und liegt deshalb deutlich über dem Median. Die Zahlen stammen aus der Haushaltsbefragung der EZB und der Notenbanken (22 EU-Länder, Welle 2023).",
   nettovermoegenMedian: "Das Nettovermögen (Besitz minus Schulden) des mittleren Haushalts: Die Hälfte der Haushalte hat weniger, die Hälfte mehr. Der Median zeigt die typische Lage besser als der Durchschnitt, weil sehr reiche Haushalte ihn nicht verzerren. Quelle ist die Haushaltsbefragung der EZB und der Notenbanken (22 EU-Länder, Welle 2023).",
@@ -197,33 +197,33 @@ const ERKLAERUNG = {
 const INDICATORS = [
   { id: "arbeitslosigkeit", name: "Arbeitslosenquote", pfeilModus: "wert", takt: "monat", dataset: "une_rt_m",
     filter: "s_adj=SA&age=TOTAL&unit=PC_ACT&sex=T", absolut: { art: "personen", filter: "s_adj=SA&age=TOTAL&unit=THS_PER&sex=T" },
-    einheit: "% der Erwerbspersonen, saisonbereinigt", rangText: "Rang 1 = niedrigste Arbeitslosenquote",
+    einheit: "% der Erwerbspersonen, saisonbereinigt", rangText: "Platz 1 = niedrigste Arbeitslosenquote",
     typ: "niedrig", schwelle: 0.1, mock: { base: 3, step: 0.7 } },
   { id: "inflation", name: "Inflation", takt: "monat",
     dataset: "prc_hicp_minr", // ab Jan 2026 ECOICOP 2 (Dimension coicop18); der alte Datensatz prc_hicp_manr endet im Dez 2025
     filter: "unit=RCH_A&coicop18=TOTAL",
-    einheit: "% Veränderung zum Vorjahresmonat", rangText: "Rang 1 = niedrigste Inflation",
+    einheit: "% Veränderung zum Vorjahresmonat", rangText: "Platz 1 = niedrigste Inflation",
     typ: "niedrig", schwelle: 0.2, mock: { base: 0.2, step: 0.35 } },
   { id: "wachstum", name: "Wirtschaftswachstum", takt: "quartal", dataset: "namq_10_gdp",
     filter: "unit=CLV_PCH_SM&s_adj=SCA&na_item=B1GQ", // BIP, preisbereinigt, saison- und kalenderbereinigt, Veränderung zum Vorjahresquartal
     einheit: "% Veränderung des BIP zum Vorjahresquartal (preis-, saison- und kalenderbereinigt)",
-    rangText: "Rang 1 = höchstes Wirtschaftswachstum",
+    rangText: "Platz 1 = höchstes Wirtschaftswachstum",
     typ: "hoch", schwelle: 0.2, mock: { base: -0.4, step: 0.35 } },
   { id: "industrie", name: "Industriewachstum", takt: "quartal", dataset: "namq_10_a10",
     filter: "nace_r2=B-E&na_item=B1G&unit=CLV_PCH_SM&s_adj=SCA", // Bruttowertschöpfung Industrie (inkl. Energie, ohne Bau), preisbereinigt, Veränderung zum Vorjahresquartal
     alternativen: [ { dataset: "namq_10_a10", filter: "nace_r2=B-E&na_item=B1G&unit=CLV_PCH_SM&s_adj=SCA" }, { dataset: "namq_10_a10", filter: "nace_r2=B-E&na_item=B1G&unit=CLV_PCH_SM&s_adj=SA" }, { dataset: "namq_10_a10", filter: "nace_r2=B-E&na_item=B1G&unit=CLV_PCH_SM" } ],
     einheit: "% Veränderung der Wertschöpfung der Industrie zum Vorjahresquartal (preis-, saison- und kalenderbereinigt)",
-    rangText: "Rang 1 = höchstes Industriewachstum", maxAlter: 8, minLaender: 20,
+    rangText: "Platz 1 = höchstes Industriewachstum", maxAlter: 8, minLaender: 20,
     hinweis: "Gemessen wird die Wertschöpfung von Bergbau, Industrie, Energie- und Wasserversorgung (ohne Bau). In kleinen Ländern können einzelne Großbetriebe die Zahl stark bewegen.",
     typ: "hoch", schwelle: 0.3, mock: { base: -1.2, step: 0.4 } },
   { id: "schulden", name: "Schuldenstand", takt: "quartal", dataset: "gov_10q_ggdebt", // Quartalsdaten sind aktueller als die Jahresdaten (gov_10dd_edpt1)
     filter: "unit=PC_GDP&sector=S13&na_item=GD", absolut: {}, // Maastricht-Schuldenstand des Staates
-    einheit: "% des BIP, Staat insgesamt, Stand am Quartalsende", rangText: "Rang 1 = niedrigster Schuldenstand",
+    einheit: "% des BIP, Staat insgesamt, Stand am Quartalsende", rangText: "Platz 1 = niedrigster Schuldenstand",
     typ: "niedrig", schwelle: 0.5, schwelleFix: true, mock: { base: 40, step: 5 } },
   { id: "defizit", name: "Defizit", takt: "jahr", dataset: "gov_10dd_edpt1",
     filter: "unit=PC_GDP&sector=S13&na_item=B9", absolut: { hochrechnen: true }, // Finanzierungssaldo des Staates, negativ = Defizit
     einheit: "% des BIP, Staat insgesamt (negativ = Defizit)",
-    rangText: "Rang 1 = bester Budgetsaldo (höchster Überschuss bzw. kleinstes Defizit)",
+    rangText: "Platz 1 = bester Budgetsaldo (höchster Überschuss bzw. kleinstes Defizit)",
     typ: "hoch", schwelle: 0.5, schwelleFix: true, mock: { base: -6, step: 0.6 } },
   { id: "geburtenrate", name: "Geburtenrate", takt: "jahr", dataset: "demo_find",
     filter: "indic_de=TOTFERRATE", // Gesamtfertilitätsrate: durchschnittliche Kinderzahl pro Frau
@@ -233,13 +233,13 @@ const INDICATORS = [
       { dataset: "tps00199", filter: "indic_de=TOTFERRT" } ],
     maxAlter: 26, // Jahresdaten erscheinen mit 1 bis 2 Jahren Verzögerung
     einheit: "Kinder pro Frau (Gesamtfertilitätsrate)", suffix: "", diffEinheit: "Kinder pro Frau", dez: 2,
-    rangText: "Rang 1 = höchste Geburtenrate (ohne Wertung, ob eine höhere oder niedrigere Geburtenrate besser ist)",
+    rangText: "Platz 1 = höchste Geburtenrate (ohne Wertung, ob eine höhere oder niedrigere Geburtenrate besser ist)",
     typ: "neutral", schwelle: 0.03, zusatzDatei: "zusatz-geburten.json", mock: { base: 1.1, step: 0.05 } },
   { id: "staatsquote", name: "Staatsquote", takt: "jahr", dataset: "gov_10a_main",
     alternativen: [ { dataset: "gov_10a_exp", filter: "unit=PC_GDP&sector=S13&cofog99=TOTAL&na_item=TE" } ],
     filter: "unit=PC_GDP&sector=S13&na_item=TE", // Gesamtausgaben des Staates in % des BIP (gov_10a_main ist aktueller als gov_10a_exp)
     einheit: "% des BIP: gesamte Staatsausgaben", diffEinheit: "%",
-    rangText: "Rang 1 = niedrigste Staatsquote (ohne Wertung, ob eine höhere oder niedrigere Quote besser ist)",
+    rangText: "Platz 1 = niedrigste Staatsquote (ohne Wertung, ob eine höhere oder niedrigere Quote besser ist)",
     typ: "neutral", rangNiedrigZuerst: true, trendNeutral: true, // Trend und Ranking ohne Wertung
     umstritten: true, // Wertung ist politisch umstritten: Hinweis wird angezeigt. typ "neutral" statt "niedrig" schaltet die Wertung ab.
     hinweis: "Der Trend wird neutral als höher oder niedriger angezeigt. Andere sehen einen hohen Staatsanteil als Vorteil, etwa für soziale Absicherung, Gesundheit und Bildung. Die Staatsquote zeigt, welcher Anteil der Wirtschaftsleistung (BIP) über den Staat ausgegeben wird.",
@@ -256,7 +256,7 @@ const INDICATORS = [
     entdecke: { basis: "unit=PC_GDP", sektoren: ["S13_S212", "S13"], // Notlösung: Codes bei Eurostat nachschlagen (Summe aus Steuern D2, D5 und Sozialbeiträgen D61)
       passt: c => /D2/.test(c) && /D5/.test(c) && /D61/.test(c) } ,
     einheit: "% des BIP: Steuern und Sozialbeiträge (Quartalswerte: Summe der letzten 4 Quartale, ohne EU-Steuern)",
-    rangText: "Rang 1 = niedrigste Steuer- und Abgabenquote (ohne Wertung, ob eine höhere oder niedrigere Quote besser ist)",
+    rangText: "Platz 1 = niedrigste Steuer- und Abgabenquote (ohne Wertung, ob eine höhere oder niedrigere Quote besser ist)",
     typ: "neutral", rangNiedrigZuerst: true, trendNeutral: true, // Trend und Ranking ohne Wertung
     umstritten: true,
     hinweis: "Der Trend wird neutral als höher oder niedriger angezeigt. Andere sehen hohe Abgaben als Voraussetzung für Leistungen wie Pensionen, Gesundheit und Bildung. Die Quote zeigt, welcher Anteil der Wirtschaftsleistung (BIP) als Steuern und Sozialbeiträge an den Staat geht.",
@@ -266,17 +266,17 @@ const INDICATORS = [
     alternativen: [
       { dataset: "lfsi_emp_q", filter: "indic_em=EMP_LFS&sex=T&age=Y20-64&unit=PC_POP&s_adj=SA" },
       { dataset: "lfsi_emp_a", filter: "indic_em=EMP_LFS&sex=T&age=Y20-64&unit=PC_POP" } ],
-    einheit: "% der 20- bis 64-Jährigen, saisonbereinigt", rangText: "Rang 1 = höchste Beschäftigungsquote",
+    einheit: "% der 20- bis 64-Jährigen, saisonbereinigt", rangText: "Platz 1 = höchste Beschäftigungsquote",
     maxAlter: 12, typ: "hoch", schwelle: 0.2, schwelleFix: true, mock: { base: 66, step: 1.2 } }
   ,{ id: "bevoelkerung", name: "Bevölkerungswachstum", takt: "jahr", dataset: "demo_gind",
     filter: "indic_de=JAN", // Einwohner am 1. Jänner (demo_gind ist aktueller als demo_pjan); daraus wird das Wachstum zum Vorjahr berechnet
     alternativen: [ { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ],
     wachstum: true, dez: 2, suffix: " %", diffEinheit: "%",
-    einheit: "% Veränderung der Einwohnerzahl (1. Jänner gegenüber 1. Jänner des Vorjahres)", rangText: "Rang 1 = stärkstes Bevölkerungswachstum",
+    einheit: "% Veränderung der Einwohnerzahl (1. Jänner gegenüber 1. Jänner des Vorjahres)", rangText: "Platz 1 = stärkstes Bevölkerungswachstum",
     maxAlter: 26, typ: "neutral", schwelle: 0.15, mock: { base: 5000000, step: 1900000 } }
   ,{ id: "wachstum-pro-kopf", name: "Wachstum pro Kopf", takt: "jahr", dataset: "nama_10_pc",
     filter: "unit=CLV_PCH_PRE_HAB&na_item=B1GQ", // reales BIP je Einwohner (preisbereinigt), Veränderung zum Vorjahr
-    einheit: "% Veränderung des realen BIP je Einwohner zum Vorjahr (preisbereinigt)", rangText: "Rang 1 = höchstes Wachstum pro Kopf",
+    einheit: "% Veränderung des realen BIP je Einwohner zum Vorjahr (preisbereinigt)", rangText: "Platz 1 = höchstes Wachstum pro Kopf",
     maxAlter: 26, typ: "hoch", schwelle: 0.3, mock: { base: -1, step: 0.4 } }
   ,{ id: "lebenshaltung", name: "Lebenshaltungskosten", takt: "jahr", dataset: "prc_ppp_ind",
     filter: "na_item=PLI_EU27_2020&ppp_cat=A01", // Preisniveau-Index: EU-27 = 100, gesamte Wirtschaftsleistung
@@ -285,8 +285,8 @@ const INDICATORS = [
       { dataset: "prc_ppp_ind", filter: "na_item=PLI_EU27_2020&ppp_cat=A0102" },
       { dataset: "prc_ppp_ind_1", filter: "na_item=PLI_EU27_2020&ppp_cat=A01" } ],
     einheit: "Preisniveau-Index, EU-27 = 100 (Preise gegenüber dem EU-Durchschnitt)", suffix: "", diffEinheit: "Indexpunkte", dez: 1,
-    rangText: "Rang 1 = niedrigstes Preisniveau", maxAlter: 26,
-    ausblenden2025: true, // Fenster verschwindet, solange Eurostat keine Daten ab 2025 hat (ein Nachtrag fehlt)
+    rangText: "Platz 1 = niedrigstes Preisniveau", maxAlter: 26,
+    ausblenden2025: true, // Kennzahl verschwindet, solange Eurostat keine Daten ab 2025 hat (ein Nachtrag fehlt)
     umstritten: true, // Wertung: höheres Preisniveau = schlechter (auch im Trend), aber mit Hinweis
     hinweis: "Ein höheres Preisniveau gilt hier als schlechter (höhere Lebenshaltungskosten). Es geht aber oft mit hohen Einkommen einher, und ein Anstieg gegenüber dem EU-Schnitt kann auch Aufholen bedeuten. Der Index vergleicht die Preise zwischen den Ländern, nicht die Teuerung über die Zeit (dafür siehe Inflation).",
     typ: "niedrig", schwelle: 1, schwelleFix: true, mock: { base: 70, step: 3.5 } }
@@ -294,10 +294,10 @@ const INDICATORS = [
     filter: "unit=I15_Q&purchase=TOTAL", // Preisindex für Wohnimmobilien (gekaufte Wohnungen und Häuser, neu und gebraucht), 2015 = 100
     alternativen: [ { dataset: "prc_hpi_q", filter: "unit=I15_Q&purchase=DW_EXST" } ],
     seitRegierung: true, // gezeigt wird die Preisänderung seit dem Amtsantritt der Regierung (Basis: Quartal des Amtsantritts = 0 %)
-    keinStart: true, // der Rang beim Amtsantritt wäre für alle gleich, deshalb kein Vergleich "seit Regierungsantritt"
+    keinStart: true, // der Platz beim Amtsantritt wäre für alle gleich, deshalb kein Vergleich "seit Regierungsantritt"
     maxAlter: 8, dez: 1, suffix: " %", diffEinheit: "%",
     einheit: "% Preisänderung von Wohnimmobilien seit dem Quartal des Regierungsantritts (Preisindex, ohne Inflationsbereinigung)",
-    rangText: "Rang 1 = geringster Preisanstieg seit Regierungsantritt",
+    rangText: "Platz 1 = geringster Preisanstieg seit Regierungsantritt",
     typ: "neutral", rangNiedrigZuerst: true, umstritten: true,
     hinweis: "Steigende Immobilienpreise nützen Eigentümern und belasten Käufer, Mieter und Familien, die erst kaufen wollen. Gezeigt wird die Veränderung des Preisindex der Wohnimmobilien (Wohnungen und Häuser, neu und gebraucht) gegenüber dem Quartal des Regierungsantritts.",
     schwelle: 0.5, mock: { base: 100, step: 3 } }
@@ -308,20 +308,20 @@ const INDICATORS = [
       { dataset: "ilc_di03", filter: "statinfo=MED_EI&age=Y_GE18&sex=T&unit=EUR" } ],
     maxAlter: 26, dez: 0, suffix: " €", diffEinheit: "Euro",
     einheit: "Euro pro Jahr: Median des verfügbaren Nettoeinkommens je Person (nach Haushaltsgröße gewichtet), EU-SILC-Erhebung",
-    rangText: "Rang 1 = höchstes Medianeinkommen (in Euro)", typ: "hoch", schwelle: 250, schwelleFix: true, mock: { base: 8000, step: 2400 } }
+    rangText: "Platz 1 = höchstes Medianeinkommen (in Euro)", typ: "hoch", schwelle: 250, schwelleFix: true, mock: { base: 8000, step: 2400 } }
   ,{ id: "durchschnittseinkommen", name: "Durchschnittseinkommen", takt: "jahr", dataset: "ilc_di03", real: true,
     filter: "statinfo=MEAN_EI&age=TOTAL&sex=T&unit=EUR", // durchschnittliches Nettoeinkommen je Person (EU-SILC), nach Haushaltsgröße gewichtet
     alternativen: [ { dataset: "ilc_di03", filter: "statinfo=MEAN_EI&age=Y_GE16&sex=T&unit=EUR" } ],
     maxAlter: 26, dez: 0, suffix: " €", diffEinheit: "Euro",
     einheit: "Euro pro Jahr: Durchschnitt des verfügbaren Nettoeinkommens je Person (nach Haushaltsgröße gewichtet), EU-SILC-Erhebung",
-    rangText: "Rang 1 = höchstes Durchschnittseinkommen (in Euro)", typ: "hoch", schwelle: 300, schwelleFix: true,
+    rangText: "Platz 1 = höchstes Durchschnittseinkommen (in Euro)", typ: "hoch", schwelle: 300, schwelleFix: true,
     hinweis: "Der Durchschnitt liegt meist über dem Median, weil wenige sehr hohe Einkommen ihn nach oben ziehen. Je größer der Abstand zum Median, desto ungleicher sind die Einkommen verteilt. Beide Werte stehen als eigene Kennzahlen bereit.",
     mock: { base: 9000, step: 2500 } }
   ,{ id: "lohnanpassungen", name: "Lohnanpassungen", takt: "jahr", dataset: "lc_lci_r2_a",
     filter: "lcstruct=D11&nace_r2=B-S&unit=PCH_PRE", // Löhne und Gehälter je geleistete Stunde, Industrie, Bau und Dienstleistungen, Veränderung zum Vorjahr
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte",
     einheit: "% Veränderung der Löhne und Gehälter je geleistete Stunde gegenüber dem Vorjahr (Industrie, Bau und Dienstleistungen)",
-    rangText: "Rang 1 = höchstes Lohnwachstum", typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.5, schwelleFix: true,
+    rangText: "Platz 1 = höchstes Lohnwachstum", typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.5, schwelleFix: true,
     hinweis: "Gezeigt wird der nominale Lohnanstieg ohne Abzug der Inflation. In Ländern mit hoher Inflation ist er meist höher, ohne dass die Löhne real stärker steigen. Er sagt auch nichts darüber, ob der Anstieg für Beschäftigte und für die Wettbewerbsfähigkeit der Betriebe gut ist, deshalb gibt es keine Wertung. Es sind Stundenlöhne, die Jahreseinkommen können sich wegen geänderter Arbeitszeit anders entwickeln.",
     mock: { base: 4, step: 0.4 } }
   ,{ id: "kaufkraft", name: "Kaufkraft", takt: "jahr", dataset: "ilc_di03", real: "EU",
@@ -329,45 +329,45 @@ const INDICATORS = [
     alternativen: [ { dataset: "ilc_di03", filter: "statinfo=MED_EI&age=Y_GE16&sex=T&unit=PPS" } ],
     maxAlter: 26, dez: 0, suffix: " PPS", diffEinheit: "PPS",
     einheit: "PPS (Kaufkraftstandard) pro Jahr: Median des verfügbaren Nettoeinkommens je Person, bereinigt um die Preisunterschiede zwischen den Ländern",
-    rangText: "Rang 1 = höchste Kaufkraft", typ: "hoch", schwelle: 250, schwelleFix: true, mock: { base: 8500, step: 2000 } }
+    rangText: "Platz 1 = höchste Kaufkraft", typ: "hoch", schwelle: 250, schwelleFix: true, mock: { base: 8500, step: 2000 } }
   ,{ id: "wachstum-privat", name: "Wachstum ohne Staat", takt: "quartal", dataset: "namq_10_gdp",
     filter: "unit=CLV_PCH_SM&s_adj=SCA&na_item=B1GQ", // Platzhalter (im Test), echte Berechnung: berechnePrivat()
     privat: true, // BIP-Wachstum minus Beitrag des Staatskonsums (Anteil am BIP x Wachstum des Staatskonsums)
     einheit: "%: BIP-Wachstum zum Vorjahresquartal minus Wachstumsbeitrag des Staatskonsums (preis- und saisonbereinigt)", suffix: " %", diffEinheit: "%",
-    rangText: "Rang 1 = höchstes Wachstum ohne den Beitrag des Staates", maxAlter: 8,
+    rangText: "Platz 1 = höchstes Wachstum ohne den Beitrag des Staates", maxAlter: 8,
     umstritten: true,
     hinweis: "Die Rechnung ist eine Näherung: Der Beitrag des Staates wird über die Kosten gemessen (Gehälter und Käufe des Staates), nicht über den Nutzen von Schulen, Spitälern oder Polizei. Staatsinvestitionen sind in den Quartalsdaten nicht getrennt ausgewiesen und fehlen deshalb. Pensionen und andere Sozialleistungen zählen nicht als Staatsausgaben im BIP, sie wirken erst über den Konsum der Empfänger.",
     typ: "hoch", schwelle: 0.3, mock: { base: -0.6, step: 0.3 } }
   ,{ id: "benzin", name: "Benzinpreise", takt: "monat", dataset: "une_rt_m", filter: "x=y", // Platzhalter, echte Quelle: Ölbulletin (berechneOel)
     oel: { produkt: "euro95" }, // Euro-super 95
     einheit: "Cent pro Liter Euro-super 95 an der Tankstelle, inklusive Steuern, Monatsdurchschnitt", suffix: " ct", diffEinheit: "Cent pro Liter", dez: 1,
-    rangText: "Rang 1 = niedrigster Benzinpreis", maxAlter: 3,
+    rangText: "Platz 1 = niedrigster Benzinpreis", maxAlter: 3,
     hinweis: "Quelle ist das Weekly Oil Bulletin der EU-Kommission (Wochenpreise, hier als Monatsdurchschnitt). Ein großer Teil des Preises sind Steuern und Abgaben, die sich zwischen den Ländern stark unterscheiden. Der laufende Monat ist ein Durchschnitt der bisher gemeldeten Wochen.",
     typ: "niedrig", schwelle: 2, mock: { base: 130, step: 4 } }
   ,{ id: "diesel", name: "Dieselpreise", takt: "monat", dataset: "une_rt_m", filter: "x=y",
     oel: { produkt: "diesel" },
     einheit: "Cent pro Liter Diesel an der Tankstelle, inklusive Steuern, Monatsdurchschnitt", suffix: " ct", diffEinheit: "Cent pro Liter", dez: 1,
-    rangText: "Rang 1 = niedrigster Dieselpreis", maxAlter: 3,
+    rangText: "Platz 1 = niedrigster Dieselpreis", maxAlter: 3,
     hinweis: "Quelle ist das Weekly Oil Bulletin der EU-Kommission (Wochenpreise, hier als Monatsdurchschnitt). Ein großer Teil des Preises sind Steuern und Abgaben, die sich zwischen den Ländern stark unterscheiden. Der laufende Monat ist ein Durchschnitt der bisher gemeldeten Wochen.",
     typ: "niedrig", schwelle: 2, mock: { base: 135, step: 4 } }
   ,{ id: "heizoel", name: "Heizölpreise", takt: "monat", dataset: "une_rt_m", filter: "x=y",
     oel: { produkt: "heating_oil" },
     einheit: "Cent pro Liter Heizöl (extraleicht), inklusive Steuern, Monatsdurchschnitt", suffix: " ct", diffEinheit: "Cent pro Liter", dez: 1,
-    rangText: "Rang 1 = niedrigster Heizölpreis", maxAlter: 3,
+    rangText: "Platz 1 = niedrigster Heizölpreis", maxAlter: 3,
     hinweis: "Quelle ist das Weekly Oil Bulletin der EU-Kommission (Wochenpreise, hier als Monatsdurchschnitt). Steuern und Abgaben unterscheiden sich zwischen den Ländern stark. Wie wichtig Heizöl ist, ist von Land zu Land sehr verschieden: Bei den Ländern in der Tabelle zeigt ein Tipp auf den Wert, wie viel Prozent des Energieverbrauchs der Haushalte auf Erdöl und Erdölprodukte (überwiegend Heizöl) entfallen.",
     typ: "niedrig", schwelle: 2, mock: { base: 100, step: 4 } }
   ,{ id: "gaspreis", name: "Gaspreise für Haushalte", takt: "halbjahr", dataset: "nrg_pc_202",
     filter: "siec=G3000&nrg_cons=GJ20-199&unit=KWH&tax=I_TAX&currency=EUR", // Haushalte mit 20 bis 200 GJ Jahresverbrauch, inklusive aller Steuern und Abgaben
     faktor: 100, dez: 1, suffix: " ct", diffEinheit: "Cent pro kWh",
     einheit: "Cent pro kWh, Haushalte mit 20 bis 200 Gigajoule Jahresverbrauch, inklusive Steuern und Abgaben (Halbjahreswerte)",
-    rangText: "Rang 1 = niedrigster Gaspreis", maxAlter: 14, minLaender: 20,
+    rangText: "Platz 1 = niedrigster Gaspreis", maxAlter: 14, minLaender: 20,
     hinweis: "Verglichen wird der Gaspreis. Fernwärme, die in Österreich viele Haushalte nutzen, ist in dieser Statistik nicht enthalten.",
     typ: "niedrig", schwelle: 1, mock: { base: 7, step: 1 } }
   ,{ id: "sicherheitsgefuehl", name: "Wahrgenommene Kriminalität im Wohnumfeld", takt: "jahr", dataset: "sdg_16_20",
     umfrage: "Umfragewert: Wie viele Menschen Kriminalität in ihrer Wohngegend als Problem empfinden. Das muss nicht der tatsächlichen Kriminalität entsprechen.",
     filter: "hhcomp=TOTAL&rskpovth=TOTAL&unit=PC", alternativen: [ { dataset: "sdg_16_20", filter: "hhcomp=TOTAL&rskpovth=TOTAL&unit=PC" } ],
     maxAlter: 48, rueckblick: 3, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
-    einheit: "Anteil der Bevölkerung, der Kriminalität, Gewalt oder Vandalismus in der Wohngegend meldet (Befragung EU-SILC)", rangText: "Rang 1 = geringster Anteil, der Kriminalität in der Gegend meldet",
+    einheit: "Anteil der Bevölkerung, der Kriminalität, Gewalt oder Vandalismus in der Wohngegend meldet (Befragung EU-SILC)", rangText: "Platz 1 = geringster Anteil, der Kriminalität in der Gegend meldet",
     hinweis: "Subjektives Empfinden aus einer Haushaltsbefragung, kein Maß für tatsächliche Straftaten. Das Sicherheitsgefühl hängt auch von Medien, Stadtanteil und Erwartungen ab.",
     typ: "niedrig", umstritten: true, schwelle: 1, mock: { base: 12, step: 1 } }
   ,{ id: "insolvenzenEU", name: "Insolvenzen im EU-Vergleich", takt: "quartal", dataset: "sts_rb_q",
@@ -379,85 +379,85 @@ const INDICATORS = [
       { dataset: "sts_rb_q", filter: "indic_bt=BKRT&nace_r2=B-S_X_O_S94&s_adj=NSA&unit=I21" },
       { dataset: "sts_rb_q", filter: "indic_bt=BKRT&nace_r2=B-S_X_O_S94&s_adj=SCA&unit=I21" } ],
     maxAlter: 12, minLaender: 12, dez: 0, suffix: "", diffEinheit: "Indexpunkte",
-    einheit: "Index der Insolvenzanmeldungen, 2015 = 100", rangText: "Rang 1 = niedrigster Index (geringster Anstieg der Insolvenzen seit 2015)",
+    einheit: "Index der Insolvenzanmeldungen, 2015 = 100", rangText: "Platz 1 = niedrigster Index (geringster Anstieg der Insolvenzen seit 2015)",
     hinweis: "Zählweise und Insolvenzrecht unterscheiden sich je Land, deshalb vergleicht dieser Index nur die Entwicklung gegenüber dem jeweils eigenen Land im Jahr 2015. Die Hilfen und Aussetzungen in der Corona-Zeit haben die Zahlen 2020 bis 2022 gedrückt, der Anstieg danach ist daher teils ein Aufholeffekt.",
     typ: "niedrig", umstritten: true, schwelle: 5, mock: { base: 110, step: 6 } }
   ,{ id: "erwerbsdauer", name: "Dauer des Erwerbslebens", takt: "jahr", dataset: "lfsi_exi_a",
     filter: "sex=T", alternativen: [ { dataset: "lfsi_dwl_a", filter: "sex=T" } ],
     maxAlter: 26, dez: 1, suffix: " Jahre", diffEinheit: "Jahre", minLaender: 20,
-    einheit: "Erwartete Jahre im Erwerbsleben (Erwerbstätige und Arbeitssuchende), in Jahren", rangText: "Rang 1 = längstes Erwerbsleben",
+    einheit: "Erwartete Jahre im Erwerbsleben (Erwerbstätige und Arbeitssuchende), in Jahren", rangText: "Platz 1 = längstes Erwerbsleben",
     typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.1, schwelleFix: true, mock: { base: 61, step: 0.4 } }
   ,{ id: "pensionsausgaben", name: "Pensionsausgaben", takt: "jahr", dataset: "spr_exp_pens",
     filter: "unit=PC_GDP&spdepb=TOTAL&spdepm=TOTAL", absolut: { hochrechnen: true }, alternativen: [ { dataset: "spr_exp_pens", filter: "unit=PC_GDP&spdepb=TOTAL&spdepm=TOTAL" } ],
     maxAlter: 36, dez: 1, suffix: " %", diffEinheit: "% des BIP", minLaender: 20,
-    einheit: "Pensionsausgaben in % des BIP", rangText: "Rang 1 = niedrigste Pensionsausgaben (ohne Wertung, ob höhere oder niedrigere Ausgaben besser sind)",
+    einheit: "Pensionsausgaben in % des BIP", rangText: "Platz 1 = niedrigste Pensionsausgaben (ohne Wertung, ob höhere oder niedrigere Ausgaben besser sind)",
     hinweis: "Der Trend wird neutral als höher oder niedriger angezeigt. Niedrigere Ausgaben entlasten den Staatshaushalt, höhere Ausgaben können aber auch höhere Pensionen bedeuten. Die Ausgaben hängen außerdem vom Altersaufbau der Bevölkerung ab, und hohe Ausgaben bedeuten nicht automatisch hohe Pensionen.",
     typ: "neutral", rangNiedrigZuerst: true, trendNeutral: true, umstritten: true, schwelleFix: true, schwelle: 0.2, mock: { base: 11, step: 0.4 } }
   ,{ id: "ersatzquote", name: "Pensionshöhe (Ersatzquote)", takt: "jahr", dataset: "ilc_pnp3", faktor: 100,
     filter: "sex=T", alternativen: [ { dataset: "ilc_pnp3", filter: "sex=T&indic_il=AGG_RR" }, { dataset: "ilc_pnp3", filter: "sex=T&unit=PC" } ],
     maxAlter: 26, dez: 0, suffix: " %", diffEinheit: "%", minLaender: 20,
-    einheit: "Pensionen (65 bis 74 Jahre) in % der Einkommen der 50- bis 59-Jährigen", rangText: "Rang 1 = höchste Ersatzquote (ohne Wertung)",
+    einheit: "Pensionen (65 bis 74 Jahre) in % der Einkommen der 50- bis 59-Jährigen", rangText: "Platz 1 = höchste Ersatzquote (ohne Wertung)",
     hinweis: "Eine höhere Ersatzquote bedeutet höhere Pensionen im Verhältnis zum früheren Einkommen, kostet das System aber mehr. Ob höhere Pensionen besser sind, hängt davon ab, wie viel Beitragszahler und Staat dafür aufbringen sollen, deshalb steht die Kennzahl ohne Wertung.",
     typ: "neutral", umstritten: true, schwelle: 1, schwelleFix: true, mock: { base: 55, step: 3 } }
   ,{ id: "altersarmut", name: "Armutsgefährdung ab 65", takt: "jahr", dataset: "ilc_li02",
     filter: "statinfo=MED_EI&age=Y_GE65&sex=T&unit=PC&rskpovth=B_60", alternativen: [ { dataset: "ilc_li02", filter: "statinfo=MEAN_EI&age=Y_GE65&sex=T&unit=PC&rskpovth=B_60" } ],
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
-    einheit: "Anteil der Menschen ab 65 mit weniger als 60 % des mittleren Einkommens", rangText: "Rang 1 = niedrigste Armutsgefährdung ab 65",
+    einheit: "Anteil der Menschen ab 65 mit weniger als 60 % des mittleren Einkommens", rangText: "Platz 1 = niedrigste Armutsgefährdung ab 65",
     hinweis: "Die Armutsgefährdungsschwelle liegt bei 60 % des mittleren Einkommens im jeweiligen Land. Das misst die Ungleichheit im Land, nicht den absoluten Lebensstandard.",
     typ: "niedrig", schwelle: 0.3, mock: { base: 15, step: 1.2 } }
   ,{ id: "teilzeit", name: "Teilzeitquote", takt: "jahr", dataset: "lfsa_eppgan",
     filter: "sex=T&age=Y20-64&unit=PC&citizen=TOTAL", alternativen: [ { dataset: "lfsa_eppgan", filter: "sex=T&age=Y20-64&unit=PC&citizen=TOTAL" }, { dataset: "lfsa_eppgan", filter: "sex=T&age=Y20-64&citizen=TOTAL" }, { dataset: "lfsi_pt_a", filter: "indic_em=PT_PC_EMP&sex=T&age=Y20-64&unit=PC_EMP" } ],
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 24,
-    einheit: "Teilzeitbeschäftigte 20 bis 64 Jahre in % aller Erwerbstätigen dieser Altersgruppe", rangText: "Rang 1 = höchste Teilzeitquote",
+    einheit: "Teilzeitbeschäftigte 20 bis 64 Jahre in % aller Erwerbstätigen dieser Altersgruppe", rangText: "Platz 1 = höchste Teilzeitquote",
     hinweis: "Eine hohe Teilzeitquote kann freiwillig gewählt sein (etwa wegen Kinderbetreuung oder Work-Life-Balance) oder an fehlenden Vollzeitstellen liegen. Die Statistik unterscheidet das nicht.",
     typ: "neutral", trendNeutral: true, schwelle: 0.3, schwelleFix: true, mock: { base: 28, step: 0.6 } }
   ,{ id: "beschaeftigung5564", name: "Beschäftigung der 55- bis 64-Jährigen", takt: "jahr", dataset: "lfsi_emp_a",
     filter: "indic_em=EMP_LFS&sex=T&age=Y55-64&unit=PC_POP", alternativen: [ { dataset: "lfsa_ergan", filter: "sex=T&age=Y55-64&unit=PC" }, { dataset: "lfsa_ergan", filter: "sex=T&age=Y55-64" } ],
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
-    einheit: "Erwerbstätige 55 bis 64 Jahre in % der Bevölkerung dieser Altersgruppe", rangText: "Rang 1 = höchste Beschäftigungsquote Älterer",
+    einheit: "Erwerbstätige 55 bis 64 Jahre in % der Bevölkerung dieser Altersgruppe", rangText: "Platz 1 = höchste Beschäftigungsquote Älterer",
     typ: "hoch", schwelle: 0.5, schwelleFix: true, mock: { base: 55, step: 1.5 } }
   ,{ id: "durchschnittsalter", name: "Alter der Bevölkerung", takt: "jahr", dataset: "demo_pjanind",
     filter: "indic_de=MEDAGEPOP", alternativen: [ { dataset: "demo_pjanind", filter: "indic_de=MEDAGEPOP" }, { dataset: "demo_pjanind", filter: "indic_de=MEANAGEPOP" }, { dataset: "demo_pjanind", filter: "indic_de=MEDAGE" } ],
     maxAlter: 26, dez: 1, suffix: " Jahre", diffEinheit: "Jahre", minLaender: 20,
-    einheit: "Medianalter der Bevölkerung zum 1. Jänner (die Hälfte ist jünger, die Hälfte älter)", rangText: "Rang 1 = höchstes Alter",
+    einheit: "Medianalter der Bevölkerung zum 1. Jänner (die Hälfte ist jünger, die Hälfte älter)", rangText: "Platz 1 = höchstes Alter",
     hinweis: "Es ist das Medianalter, nicht der Durchschnitt: Die eine Hälfte der Bevölkerung ist jünger, die andere älter. Eine ältere Bevölkerung belastet das Pensionssystem, bedeutet aber auch Wohlstand und gute Gesundheitsversorgung.",
     typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.1, schwelleFix: true, mock: { base: 43, step: 0.4 } }
   ,{ id: "lebenserwartung", name: "Lebenserwartung", takt: "jahr", dataset: "demo_mlexpec",
     filter: "sex=T&age=Y_LT1&unit=YR", alternativen: [ { dataset: "demo_mlexpec", filter: "sex=T&age=Y_LT1" }, { dataset: "demo_mlexpec", filter: "sex=T&age=Y0" } ],
     maxAlter: 26, dez: 1, suffix: " Jahre", diffEinheit: "Jahre", minLaender: 20,
-    einheit: "Lebenserwartung bei der Geburt in Jahren, Frauen und Männer zusammen", rangText: "Rang 1 = höchste Lebenserwartung",
+    einheit: "Lebenserwartung bei der Geburt in Jahren, Frauen und Männer zusammen", rangText: "Platz 1 = höchste Lebenserwartung",
     typ: "hoch", schwelle: 0.1, schwelleFix: true, mock: { base: 79, step: 0.5 } }
   ,{ id: "gesundeJahre", name: "Gesunde Lebensjahre", takt: "jahr", dataset: "hlth_hlye",
     umfrage: "Umfragewert: Ob man sich im Alltag wegen eines Gesundheitsproblems dauerhaft eingeschränkt fühlt. Länder sind nur eingeschränkt vergleichbar.",
     filter: "sex=T&unit=YR&hlth_hle=HLY_Y0", alternativen: [ { dataset: "hlth_hlye", filter: "sex=T&unit=YR&hlth_hle=HLY_Y0" } ],
     maxAlter: 26, dez: 1, suffix: " Jahre", diffEinheit: "Jahre", minLaender: 20,
-    einheit: "Gesunde Lebensjahre bei der Geburt (Jahre ohne gesundheitliche Einschränkung), Frauen und Männer zusammen", rangText: "Rang 1 = meiste gesunde Lebensjahre",
+    einheit: "Gesunde Lebensjahre bei der Geburt (Jahre ohne gesundheitliche Einschränkung), Frauen und Männer zusammen", rangText: "Platz 1 = meiste gesunde Lebensjahre",
     hinweis: "Beruht auf Umfrageantworten in der EU-Haushaltsbefragung (EU-SILC), nicht auf ärztlichen Untersuchungen. Die Fragestellung wird in den Ländern unterschiedlich verstanden.",
     ausblenden2025: true,
     typ: "hoch", schwelle: 0.3, schwelleFix: true, mock: { base: 62, step: 1.2 } }
   ,{ id: "abhaengigkeit", name: "Altersabhängigkeitsquote", takt: "jahr", dataset: "demo_pjanind",
     filter: "indic_de=OLDDEP1", alternativen: [ { dataset: "demo_pjanind", filter: "indic_de=OLDDEP1" }, { dataset: "demo_pjanind", filter: "indic_de=OLDDEP" }, { dataset: "demo_pjanind", filter: "indic_de=OLDDEP2" } ],
     maxAlter: 26, dez: 1, suffix: "", diffEinheit: "Personen je 100", minLaender: 20,
-    einheit: "Menschen ab 65 je 100 Menschen im Alter von 15 bis 64 Jahren", rangText: "Rang 1 = niedrigste Quote",
+    einheit: "Menschen ab 65 je 100 Menschen im Alter von 15 bis 64 Jahren", rangText: "Platz 1 = niedrigste Quote",
     hinweis: "Zeigt die Altersstruktur. Eine höhere Quote bedeutet mehr Ältere je Erwerbsfähigem und damit mehr Druck auf das Pensionssystem. Sie hängt auch von der Zuwanderung und der Beschäftigung ab.",
     typ: "niedrig", schwelle: 0.5, schwelleFix: true, mock: { base: 28, step: 1.5 } }
   ,{ id: "toetung", name: "Tötungsdelikte", takt: "jahr", dataset: "crim_off_cat",
     filter: "iccs=ICCS0101&unit=P_HTHAB", // vorsätzliche Tötung, von der Polizei erfasst, pro 100.000 Einwohner
     alternativen: [ { dataset: "crim_off_cat", filter: "iccs=ICCS0101&unit=P_HTHAB" } ],
     maxAlter: 26, dez: 2, suffix: "", diffEinheit: "Fälle pro 100.000 Einwohner", minLaender: 20,
-    einheit: "Von der Polizei erfasste Fälle vorsätzlicher Tötung pro 100.000 Einwohner", rangText: "Rang 1 = wenigste Tötungsdelikte pro Einwohner",
+    einheit: "Von der Polizei erfasste Fälle vorsätzlicher Tötung pro 100.000 Einwohner", rangText: "Platz 1 = wenigste Tötungsdelikte pro Einwohner",
     typ: "niedrig", schwelle: 0.05, mock: { base: 0.5, step: 0.2 } }
   ,{ id: "raub", name: "Raubdelikte", takt: "jahr", dataset: "crim_off_cat",
     filter: "iccs=ICCS0401&unit=P_HTHAB", // Raub, von der Polizei erfasst, pro 100.000 Einwohner
     maxAlter: 26, dez: 1, suffix: "", diffEinheit: "Fälle pro 100.000 Einwohner", minLaender: 20,
-    einheit: "Von der Polizei erfasste Raubdelikte pro 100.000 Einwohner", rangText: "Rang 1 = wenigste Raubdelikte pro Einwohner",
+    einheit: "Von der Polizei erfasste Raubdelikte pro 100.000 Einwohner", rangText: "Platz 1 = wenigste Raubdelikte pro Einwohner",
     hinweis: "Die Zahlen beruhen auf Polizeistatistiken. Wie Delikte gezählt und erfasst werden, unterscheidet sich zwischen den Ländern, ein hoher Wert kann auch an besserer Erfassung oder höherer Anzeigebereitschaft liegen.",
     typ: "niedrig", schwelle: 2, mock: { base: 15, step: 6 } }
   ,{ id: "einbruch", name: "Wohnungseinbrüche", takt: "jahr", dataset: "crim_off_cat",
     filter: "iccs=ICCS050211&unit=P_HTHAB", // Einbruch in Privatwohnungen, pro 100.000 Einwohner
     alternativen: [ { dataset: "crim_off_cat", filter: "iccs=ICCS05012&unit=P_HTHAB" }, { dataset: "crim_off_cat", filter: "iccs=ICCS0501&unit=P_HTHAB" } ],
     maxAlter: 26, dez: 0, suffix: "", diffEinheit: "Fälle pro 100.000 Einwohner", minLaender: 20,
-    einheit: "Von der Polizei erfasste Einbrüche pro 100.000 Einwohner", rangText: "Rang 1 = wenigste Einbrüche pro Einwohner",
+    einheit: "Von der Polizei erfasste Einbrüche pro 100.000 Einwohner", rangText: "Platz 1 = wenigste Einbrüche pro Einwohner",
     hinweis: "Die Zahlen beruhen auf Polizeistatistiken. Wie Delikte gezählt und erfasst werden, unterscheidet sich zwischen den Ländern, ein hoher Wert kann auch an besserer Erfassung oder höherer Anzeigebereitschaft liegen.",
     typ: "niedrig", schwelle: 15, mock: { base: 100, step: 60 } }
   ,{ id: "unternehmen", name: "Unternehmen pro 1.000 Einwohner", takt: "jahr", dataset: "bd_size",
@@ -469,41 +469,41 @@ const INDICATORS = [
         { dataset: "bd_9bd_sz_cl_r2", zaehler: ["indic_sb=V11910&nace_r2=B-S_X_K642&sizeclas=TOTAL"] } ],
       zaehler: [], diagnose: true, nenner: [ { dataset: "demo_gind", filter: "indic_de=AVG" }, { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ], faktor: 1000, plausibel: [5, 400], minLaender: 18 },
     maxAlter: 30, dez: 0, suffix: "", diffEinheit: "Unternehmen je 1.000 Einwohner", minLaender: 18, typ: "hoch", umstritten: true, schwelle: 2, ausblenden2025: false,
-    einheit: "Aktive Unternehmen je 1.000 Einwohner (Industrie, Bau und marktbestimmte Dienstleistungen, ohne Landwirtschaft und öffentlichen Sektor)", rangText: "Rang 1 = meiste Unternehmen je 1.000 Einwohner",
+    einheit: "Aktive Unternehmen je 1.000 Einwohner (Industrie, Bau und marktbestimmte Dienstleistungen, ohne Landwirtschaft und öffentlichen Sektor)", rangText: "Platz 1 = meiste Unternehmen je 1.000 Einwohner",
     hinweis: "Gezählt werden alle aktiven Unternehmen, auch Einzelunternehmen und Selbständige ohne Beschäftigte. In manchen Ländern ist Selbständigkeit häufiger, auch weil Beschäftigte dort als Selbständige arbeiten oder weil es wenige Angestelltenstellen gibt. Mehr Unternehmen heißt deshalb nicht immer mehr Wohlstand. Die Daten erscheinen mit etwa zwei Jahren Verzögerung.",
     mock: { base: 60, step: 7 } }
   ,{ id: "gruendungen", name: "Unternehmensgründungen", takt: "jahr", dataset: "bd_size",
     filter: "indic_sbs=ENT_BRTHR_PC&age=TOTAL&sizeclas=TOTAL&nace_r2=B-S_X_O_S94",
     vorreihe: { dataset: "bd_9bd_sz_cl_r2", filter: "indic_sb=V97020&sizeclas=TOTAL&nace_r2=B-S_X_K642" }, // ältere Jahre (bis 2020) aus der früheren Datenreihe
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "Prozentpunkte", minLaender: 18, typ: "hoch", schwelle: 0.5, schwelleFix: true, ausblenden2025: false,
-    einheit: "Neu gegründete Unternehmen im Jahr in % aller aktiven Unternehmen (Gründungsrate; Industrie, Bau und marktbestimmte Dienstleistungen)", rangText: "Rang 1 = höchste Gründungsrate",
+    einheit: "Neu gegründete Unternehmen im Jahr in % aller aktiven Unternehmen (Gründungsrate; Industrie, Bau und marktbestimmte Dienstleistungen)", rangText: "Platz 1 = höchste Gründungsrate",
     hinweis: "Gezählt werden echte Neugründungen, auch Einzelunternehmen und Selbständige ohne Beschäftigte. Für „Startups“ im engeren Sinn gibt es keine EU-weit vergleichbare Zahl. Die Jahre bis 2020 stammen aus einer früheren Eurostat-Datenreihe mit leicht anderer Abgrenzung (ohne Holdinggesellschaften), im Verlauf kann es deshalb einen kleinen Sprung geben. Die Daten erscheinen mit etwa zwei Jahren Verzögerung. Viele Gründungen sind nicht automatisch gut: Kleine Firmen scheitern häufiger, und in manchen Ländern gründen Menschen aus Mangel an Angestelltenstellen.",
     mock: { base: 9, step: 0.6 } }
   ,{ id: "alNat", name: "Arbeitslosenquote Inländer", takt: "jahr", dataset: "lfsa_urgan",
     filter: "sex=T&age=Y20-64&unit=PC&citizen=NAT", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20, typ: "niedrig", zaehltNicht: true, rangNiedrigZuerst: true, schwelle: 0.3, schwelleFix: true,
-    einheit: "Arbeitslose Inländer (Staatsbürger des Landes), 20 bis 64 Jahre, in % der Erwerbspersonen", rangText: "Rang 1 = niedrigste Arbeitslosenquote",
+    einheit: "Arbeitslose Inländer (Staatsbürger des Landes), 20 bis 64 Jahre, in % der Erwerbspersonen", rangText: "Platz 1 = niedrigste Arbeitslosenquote",
     hinweis: "Aufschlüsselung der Arbeitslosenquote: Sie wird bewertet (weniger Arbeitslose sind besser), zählt aber nicht im Durchschnittsranking und bei den Stärken und Schwächen mit. Dort gilt nur die Arbeitslosenquote gesamt. Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stärker. Sie unterscheiden sich von der Arbeitslosenquote des AMS, weil anders gezählt wird. Die Gruppen sind unterschiedlich zusammengesetzt, etwa nach Bildung und Alter. Das beeinflusst die Quoten. Die Zusammensetzung steht auf der Detailseite, die Quote selbst ist nicht um diese Faktoren bereinigt.",
     mock: { base: 5, step: 0.3 } }
   ,{ id: "alEU", name: "Arbeitslosenquote EU-Ausländer", takt: "jahr", dataset: "lfsa_urgan",
     filter: "sex=T&age=Y20-64&unit=PC&citizen=EU27_2020_FOR", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 12, typ: "niedrig", zaehltNicht: true, rangNiedrigZuerst: true, schwelle: 0.5, schwelleFix: true,
-    einheit: "Arbeitslose mit Staatsbürgerschaft eines anderen EU-Landes, 20 bis 64 Jahre, in % der Erwerbspersonen dieser Gruppe", rangText: "Rang 1 = niedrigste Arbeitslosenquote",
+    einheit: "Arbeitslose mit Staatsbürgerschaft eines anderen EU-Landes, 20 bis 64 Jahre, in % der Erwerbspersonen dieser Gruppe", rangText: "Platz 1 = niedrigste Arbeitslosenquote",
     hinweis: "Aufschlüsselung der Arbeitslosenquote: Sie wird bewertet (weniger Arbeitslose sind besser), zählt aber nicht im Durchschnittsranking und bei den Stärken und Schwächen mit. Dort gilt nur die Arbeitslosenquote gesamt. Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stark. Länder mit wenigen Personen dieser Gruppe haben keine Werte, deshalb ist die Länderzahl kleiner. Die Gruppen unterscheiden sich in Alter, Ausbildung und Branche. Die Gruppen sind unterschiedlich zusammengesetzt, etwa nach Bildung und Alter. Das beeinflusst die Quoten. Die Zusammensetzung steht auf der Detailseite, die Quote selbst ist nicht um diese Faktoren bereinigt.",
     mock: { base: 7, step: 0.4 } }
   ,{ id: "alNichtEU", name: "Arbeitslosenquote Nicht-EU-Ausländer", takt: "jahr", dataset: "lfsa_urgan",
     filter: "sex=T&age=Y20-64&unit=PC&citizen=NEU27_2020_FOR", maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 15, typ: "niedrig", zaehltNicht: true, rangNiedrigZuerst: true, schwelle: 0.5, schwelleFix: true,
-    einheit: "Arbeitslose mit Staatsbürgerschaft eines Nicht-EU-Landes, 20 bis 64 Jahre, in % der Erwerbspersonen dieser Gruppe", rangText: "Rang 1 = niedrigste Arbeitslosenquote",
+    einheit: "Arbeitslose mit Staatsbürgerschaft eines Nicht-EU-Landes, 20 bis 64 Jahre, in % der Erwerbspersonen dieser Gruppe", rangText: "Platz 1 = niedrigste Arbeitslosenquote",
     hinweis: "Aufschlüsselung der Arbeitslosenquote: Sie wird bewertet (weniger Arbeitslose sind besser), zählt aber nicht im Durchschnittsranking und bei den Stärken und Schwächen mit. Dort gilt nur die Arbeitslosenquote gesamt. Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und schwanken bei kleinen Gruppen stark. Länder mit wenigen Personen dieser Gruppe haben keine Werte, deshalb ist die Länderzahl kleiner. Die Gruppe umfasst sehr unterschiedliche Personen, etwa Fachkräfte, Studierende und Schutzsuchende. Die Gruppen sind unterschiedlich zusammengesetzt, etwa nach Bildung und Alter. Das beeinflusst die Quoten. Die Zusammensetzung steht auf der Detailseite, die Quote selbst ist nicht um diese Faktoren bereinigt.",
     mock: { base: 11, step: 0.6 } }
   ,{ id: "investitionen", name: "Staatsinvestitionen", takt: "jahr", dataset: "gov_10a_main",
     filter: "unit=PC_GDP&sector=S13&na_item=P51G", absolut: { hochrechnen: true }, // Bruttoanlageinvestitionen des Staates (Straßen, Schienen, Gebäude, Netze, Ausrüstung)
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "% des BIP", typ: "neutral", umstritten: true, schwelle: 0.2, schwelleFix: true,
-    einheit: "Bruttoanlageinvestitionen des Staates, % des BIP", rangText: "Rang 1 = höchste Staatsinvestitionen im Verhältnis zur Wirtschaftsleistung (ohne Wertung)",
+    einheit: "Bruttoanlageinvestitionen des Staates, % des BIP", rangText: "Platz 1 = höchste Staatsinvestitionen im Verhältnis zur Wirtschaftsleistung (ohne Wertung)",
     hinweis: "Gemessen wird, wie viel der Staat (Bund, Länder, Gemeinden und Sozialversicherung) in Anlagen wie Straßen, Schienen, Schulen und Netze investiert. Ausgegliederte Gesellschaften wie die ÖBB zählen teils nicht zum Staat, deshalb sind Vergleiche zwischen Ländern nur grob. Ob mehr Staatsinvestitionen besser sind, hängt auch von der Finanzierung ab, deshalb steht die Kennzahl ohne Wertung.",
     mock: { base: 3, step: 0.2 } }
   ,{ id: "breitband", name: "Gigabit-Anschluss in Unternehmen", takt: "jahr", dataset: "isoc_ci_it_en2",
     filter: "size_emp=GE10&nace_r2=C10-S951_X_K&indic_is=E_ISPDF_GE1G&unit=PC_ENT",
     maxAlter: 30, dez: 0, suffix: " %", diffEinheit: "%", minLaender: 18, typ: "hoch", schwelle: 3, ausblenden2025: false,
-    einheit: "Unternehmen (ab 10 Beschäftigten), deren schnellster Festnetz-Anschluss mindestens 1 Gigabit pro Sekunde hat, in %", rangText: "Rang 1 = höchster Anteil an Unternehmen mit Gigabit-Anschluss",
+    einheit: "Unternehmen (ab 10 Beschäftigten), deren schnellster Festnetz-Anschluss mindestens 1 Gigabit pro Sekunde hat, in %", rangText: "Platz 1 = höchster Anteil an Unternehmen mit Gigabit-Anschluss",
     hinweis: "Die Zahl misst den vertraglich gebuchten Anschluss der Unternehmen, nicht die Netzabdeckung im Land. Ein Unternehmen kann ein Gigabit-Netz vor der Tür haben und trotzdem einen langsameren Tarif buchen.",
     mock: { base: 20, step: 2 } }
   ,{ id: "bahn", name: "Bahnfahrten pro Einwohner", takt: "jahr", dataset: "rail_pa_total",
@@ -511,13 +511,13 @@ const INDICATORS = [
     proKopf: { zaehler: ["unit=MIO_PKM"], nenner: [ { dataset: "demo_gind", filter: "indic_de=AVG" }, { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ], faktor: 1e6, plausibel: [20, 4000], minLaender: 20 },
     absolut: { art: "anzahl", einheit: "Mio. Personenkilometer", filter: "unit=MIO_PKM" },
     maxAlter: 30, dez: 0, suffix: " km", diffEinheit: "km pro Einwohner", minLaender: 20, typ: "hoch", umstritten: true, schwelle: 100, schwelleFix: true, ausblenden2025: false,
-    einheit: "Personenkilometer auf der Schiene pro Einwohner und Jahr", rangText: "Rang 1 = meiste Bahnkilometer pro Einwohner",
+    einheit: "Personenkilometer auf der Schiene pro Einwohner und Jahr", rangText: "Platz 1 = meiste Bahnkilometer pro Einwohner",
     hinweis: "Gezählt werden die Kilometer, die alle Fahrgäste im Land auf der Schiene zurücklegen (Fern-, Regional- und Nahverkehr). Große Länder mit weiten Strecken haben dabei Vorteile, die Zahl sagt nichts über Pünktlichkeit oder Qualität. Ungarns Wert hat sich laut der nationalen Statistik von 2022 auf 2024 fast verdoppelt, teilweise wegen einer geänderten Zählweise. Der Spitzenplatz ist daher mit Vorsicht zu lesen.",
     mock: { base: 800, step: 70 } }
   ,{ id: "oepnv", name: "Anteil öffentlicher Verkehr (Bahn und Bus)", takt: "jahr", dataset: "tran_hv_psmod",
     filter: "unit=PC&vehicle=TRN_BUS_TOT_AVD",
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20, typ: "hoch", umstritten: true, schwelle: 1, schwelleFix: true, ausblenden2025: false,
-    einheit: "Anteil von Bahn und Bus am Personenverkehr (Pkw, Bus, Bahn), in % der Personenkilometer", rangText: "Rang 1 = höchster Anteil von Bahn und Bus",
+    einheit: "Anteil von Bahn und Bus am Personenverkehr (Pkw, Bus, Bahn), in % der Personenkilometer", rangText: "Platz 1 = höchster Anteil von Bahn und Bus",
     hinweis: "Gezählt wird nur der motorisierte Inlandsverkehr mit Pkw, Bus und Bahn nach Personenkilometern. Fuß- und Radverkehr, Straßenbahn und U-Bahn sind nicht enthalten. Ein höherer Anteil ist nicht überall besser: In dünn besiedelten Ländern ist das Auto oft die einzige Möglichkeit.",
     mock: { base: 20, step: 1.5 } }
   ,{ id: "autobahn", name: "Autobahnen pro Einwohner", takt: "jahr", dataset: "road_if_motorwa",
@@ -525,7 +525,7 @@ const INDICATORS = [
     proKopf: { zaehler: ["tra_infr=MWAY&unit=KM"], nenner: [ { dataset: "demo_gind", filter: "indic_de=AVG" }, { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ], faktor: 1e5, plausibel: [1, 1000], minLaender: 20 },
     absolut: { art: "anzahl", einheit: "km", filter: "tra_infr=MWAY&unit=KM" },
     maxAlter: 30, dez: 0, suffix: "", diffEinheit: "km je 100.000 Einwohner", minLaender: 20, typ: "neutral", schwelle: 2, schwelleFix: true, ausblenden2025: false,
-    einheit: "Autobahn-Kilometer je 100.000 Einwohner", rangText: "Rang 1 = meiste Autobahn-Kilometer je Einwohner (ohne Wertung, ob mehr oder weniger Autobahn besser ist)",
+    einheit: "Autobahn-Kilometer je 100.000 Einwohner", rangText: "Platz 1 = meiste Autobahn-Kilometer je Einwohner (ohne Wertung, ob mehr oder weniger Autobahn besser ist)",
     hinweis: "Länge der Autobahnen im Verhältnis zur Einwohnerzahl. Ob mehr Autobahn besser ist, hängt vom Land ab: Fläche, Gelände, Bevölkerungsdichte und Verkehrspolitik unterscheiden sich stark.",
     mock: { base: 20, step: 3 } }
   ,{ id: "kapitalmarkt", name: "Börsenwert pro Einwohner", takt: "jahr", dataset: "nasa_10_f_bs",
@@ -533,7 +533,7 @@ const INDICATORS = [
     proKopf: { zaehler: ["unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S11&na_item=F511", "unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S12&na_item=F511"],
       nenner: [ { dataset: "demo_gind", filter: "indic_de=AVG" }, { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ], plausibel: [2000, 60000], minLaender: 20 },
     maxAlter: 30, dez: 0, suffix: " €", diffEinheit: "Euro", minLaender: 20, typ: "hoch", umstritten: true, schwelle: 500,
-    einheit: "Euro pro Einwohner (Börsenwert der börsennotierten Aktien von Unternehmen im Land, Stand Jahresende)", rangText: "Rang 1 = höchster Börsenwert pro Einwohner",
+    einheit: "Euro pro Einwohner (Börsenwert der börsennotierten Aktien von Unternehmen im Land, Stand Jahresende)", rangText: "Platz 1 = höchster Börsenwert pro Einwohner",
     hinweis: "Der Börsenwert schwankt stark mit den Aktienkursen. In kleinen Ländern mit wenigen, aber großen und international tätigen Konzernen ist der Wert pro Einwohner oft besonders hoch, ohne dass das etwas über den Wohlstand der Einwohner aussagt. Luxemburg, Malta und Irland ziehen mit niedrigen Steuern und günstigen Regeln gezielt Konzern-, Holding- und Fondsgesellschaften an. Das ist gewollter Standortwettbewerb und bringt diesen Ländern Einnahmen, deshalb bleiben sie in der Wertung. Ihre Werte sind mit denen großer Länder aber nur eingeschränkt vergleichbar.",
     mock: { base: 8000, step: 3000 } }
   ,{ id: "kapitalNichtBoerse", name: "Nicht börsennotierte Unternehmen pro Einwohner", takt: "jahr", dataset: "nasa_10_f_bs",
@@ -541,7 +541,7 @@ const INDICATORS = [
     proKopf: { zaehler: ["unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S11&na_item=F512", "unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S12&na_item=F512"],
       nenner: [ { dataset: "demo_gind", filter: "indic_de=AVG" }, { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ], plausibel: [1000, 1000000], minLaender: 15 },
     maxAlter: 30, dez: 0, suffix: " €", diffEinheit: "Euro", minLaender: 15, typ: "hoch", umstritten: true, schwelle: 500,
-    einheit: "Euro pro Einwohner (geschätzter Wert nicht börsennotierter Kapitalgesellschaften im Land, Stand Jahresende)", rangText: "Rang 1 = höchster Unternehmenswert pro Einwohner",
+    einheit: "Euro pro Einwohner (geschätzter Wert nicht börsennotierter Kapitalgesellschaften im Land, Stand Jahresende)", rangText: "Platz 1 = höchster Unternehmenswert pro Einwohner",
     hinweis: "Der Wert nicht börsennotierter Unternehmen wird von den Statistikämtern geschätzt, weil es keinen Börsenkurs gibt. Die Verfahren unterscheiden sich zwischen den Ländern. Der Vergleich ist daher weniger genau als beim Börsenwert. Luxemburg liegt weit vorn, weil dort viele internationale Holdinggesellschaften ihren Sitz haben. Das sagt wenig über die heimische Wirtschaft. Luxemburg, Malta und Irland ziehen mit niedrigen Steuern und günstigen Regeln gezielt Konzern-, Holding- und Fondsgesellschaften an. Das ist gewollter Standortwettbewerb und bringt diesen Ländern Einnahmen, deshalb bleiben sie in der Wertung. Ihre Werte sind mit denen großer Länder aber nur eingeschränkt vergleichbar.",
     mock: { base: 12000, step: 4000 } }
   ,{ id: "kapitalGesamt", name: "Kapitalgesellschaften gesamt pro Einwohner", takt: "jahr", dataset: "nasa_10_f_bs",
@@ -549,14 +549,14 @@ const INDICATORS = [
     proKopf: { zaehler: ["unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S11&na_item=F511", "unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S12&na_item=F511", "unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S11&na_item=F512", "unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S12&na_item=F512"],
       nenner: [ { dataset: "demo_gind", filter: "indic_de=AVG" }, { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ], plausibel: [2000, 1500000], minLaender: 15 },
     maxAlter: 30, dez: 0, suffix: " €", diffEinheit: "Euro", minLaender: 15, typ: "hoch", umstritten: true, schwelle: 1000,
-    einheit: "Euro pro Einwohner (börsennotierte und nicht börsennotierte Kapitalgesellschaften im Land, Stand Jahresende)", rangText: "Rang 1 = höchster Unternehmenswert pro Einwohner",
+    einheit: "Euro pro Einwohner (börsennotierte und nicht börsennotierte Kapitalgesellschaften im Land, Stand Jahresende)", rangText: "Platz 1 = höchster Unternehmenswert pro Einwohner",
     hinweis: "Der nicht börsennotierte Teil wird von den Statistikämtern geschätzt. In kleinen Ländern mit wenigen großen, international tätigen Konzernen ist der Wert pro Einwohner oft besonders hoch, ohne dass das etwas über den Wohlstand der Einwohner aussagt. Luxemburg liegt weit vorn, weil dort viele internationale Holdinggesellschaften ihren Sitz haben. Luxemburg, Malta und Irland ziehen mit niedrigen Steuern und günstigen Regeln gezielt Konzern-, Holding- und Fondsgesellschaften an. Das ist gewollter Standortwettbewerb und bringt diesen Ländern Einnahmen, deshalb bleiben sie in der Wertung. Ihre Werte sind mit denen großer Länder aber nur eingeschränkt vergleichbar.",
     mock: { base: 20000, step: 6000 } }
   ,{ id: "armut", name: "Armutsgefährdung", takt: "jahr", dataset: "ilc_li02",
     filter: "statinfo=MED_EI&age=TOTAL&sex=T&unit=PC&rskpovth=B_60",
     alternativen: [ { dataset: "ilc_li02", filter: "statinfo=MEAN_EI&age=TOTAL&sex=T&unit=PC&rskpovth=B_60" }, { dataset: "ilc_li02", filter: "indic_il=LI_R_MD60&age=TOTAL&sex=T&unit=PC" } ],
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
-    einheit: "Anteil der Menschen mit weniger als 60 % des mittleren Einkommens (nach Sozialleistungen)", rangText: "Rang 1 = niedrigste Armutsgefährdung",
+    einheit: "Anteil der Menschen mit weniger als 60 % des mittleren Einkommens (nach Sozialleistungen)", rangText: "Platz 1 = niedrigste Armutsgefährdung",
     hinweis: "Die Armutsgefährdungsschwelle liegt bei 60 % des mittleren Einkommens im jeweiligen Land. Das misst die Ungleichheit im Land, nicht den absoluten Lebensstandard.",
     ausblenden2025: true,
     typ: "niedrig", schwelle: 0.3, mock: { base: 10, step: 1 } }
@@ -564,147 +564,147 @@ const INDICATORS = [
     filter: "age=TOTAL&sex=T&unit=PC", absolut: { art: "personen" },
     alternativen: [ { dataset: "ilc_peps01n", filter: "age=TOTAL&sex=T" }, { dataset: "ilc_peps01", filter: "age=TOTAL&sex=T&unit=PC" } ],
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
-    einheit: "Anteil der Menschen, die von Armut oder sozialer Ausgrenzung bedroht sind (AROPE)", rangText: "Rang 1 = niedrigster Anteil",
+    einheit: "Anteil der Menschen, die von Armut oder sozialer Ausgrenzung bedroht sind (AROPE)", rangText: "Platz 1 = niedrigster Anteil",
     ausblenden2025: true,
     typ: "niedrig", schwelle: 0.5, mock: { base: 10, step: 1 } }
   ,{ id: "wohnkosten", name: "Wohnkostenbelastung", takt: "jahr", dataset: "ilc_lvho07a",
     filter: "age=TOTAL&sex=T&unit=PC&rskpovth=TOTAL",
     alternativen: [ { dataset: "ilc_lvho07a", filter: "age=TOTAL&sex=T&rskpovth=TOTAL" } ],
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
-    einheit: "Anteil der Menschen in Haushalten, die mehr als 40 % ihres Einkommens fürs Wohnen ausgeben", rangText: "Rang 1 = geringste Wohnkostenbelastung",
+    einheit: "Anteil der Menschen in Haushalten, die mehr als 40 % ihres Einkommens fürs Wohnen ausgeben", rangText: "Platz 1 = geringste Wohnkostenbelastung",
     hinweis: "Gemessen wird nur, wie viele Menschen mehr als 40 % ihres Einkommens fürs Wohnen ausgeben. Das hängt auch davon ab, ob Menschen Eigentümer oder Mieter sind und wie hoch ihr Einkommen ist.",
     ausblenden2025: true,
     typ: "niedrig", schwelle: 0.5, mock: { base: 10, step: 1 } }
   ,{ id: "eigentumsquote", name: "Eigentumsquote", takt: "jahr", dataset: "ilc_lvho02",
     filter: "unit=PC&tenure=OWN&hhcomp=TOTAL&rskpovth=TOTAL",
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
-    einheit: "Anteil der Bevölkerung, der in der eigenen Wohnung oder im eigenen Haus wohnt", rangText: "Rang 1 = höchste Eigentumsquote (ohne Wertung)",
+    einheit: "Anteil der Bevölkerung, der in der eigenen Wohnung oder im eigenen Haus wohnt", rangText: "Platz 1 = höchste Eigentumsquote (ohne Wertung)",
     hinweis: "Eigentum schafft Vermögen und Sicherheit, ein großer Mietmarkt bietet dagegen mehr Flexibilität. Österreich liegt mit seinem großen Miet- und Genossenschaftssektor weit unten. Die Quote bezieht sich auf Personen, die Befragung der EZB zum Nettovermögen (Haushalte) kommt auf andere Werte.",
     ausblenden2025: true,
     typ: "neutral", umstritten: true, trendNeutral: true, schwelleFix: true, schwelle: 0.5, mock: { base: 70, step: 1 } }
   ,{ id: "vermoegenssteuern", name: "Vermögensbezogene Steuern", takt: "jahr", dataset: "gov_10a_taxag",
     filter: "unit=PC_GDP&sector=S13", summeItems: ["D29A", "D59A", "D91"], // Steuern auf Grund und Gebäude (D29A), laufende Steuern auf Vermögen (D59A) und Kapitalsteuern wie Erbschafts- und Schenkungssteuer (D91)
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
-    einheit: "% des BIP: Steuern auf Grund und Gebäude, auf Vermögen sowie Erbschafts- und Schenkungssteuern", rangText: "Rang 1 = höchste Steuern auf Vermögen",
+    einheit: "% des BIP: Steuern auf Grund und Gebäude, auf Vermögen sowie Erbschafts- und Schenkungssteuern", rangText: "Platz 1 = höchste Steuern auf Vermögen",
     hinweis: "Gezählt werden Grundsteuern, Steuern auf Vermögen und Kapitalsteuern wie die Erbschafts- und Schenkungssteuer, jeweils als Anteil an der Wirtschaftsleistung (BIP). Ob hohe oder niedrige Vermögenssteuern besser sind, ist Ansichtssache, deshalb gibt es keine Wertung. Österreich erhebt weder Vermögen- noch Erbschaftssteuer und hat eine niedrige Grundsteuer.",
     ausblenden2025: true, typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.1, schwelleFix: true, mock: { base: 1, step: 0.1 } }
   ,{ id: "mieten", name: "Mieten", takt: "monat", dataset: "prc_hicp_minr",
     filter: "unit=RCH_A&coicop18=CP041",
     alternativen: [ { dataset: "prc_hicp_minr", filter: "unit=RCH_A&coicop18=CP0411" }, { dataset: "prc_hicp_manr", filter: "unit=RCH_A&coicop=CP041" } ],
     maxAlter: 8, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 24,
-    einheit: "% Veränderung der tatsächlich gezahlten Mieten zum Vorjahresmonat", rangText: "Rang 1 = geringster Mietanstieg",
+    einheit: "% Veränderung der tatsächlich gezahlten Mieten zum Vorjahresmonat", rangText: "Platz 1 = geringster Mietanstieg",
     hinweis: "Gemessen wird die Veränderung der tatsächlich gezahlten Mieten, nicht die Höhe. Regulierte Mieten steigen langsamer, was für Mieter günstig ist, aber das Angebot an Wohnungen einschränken kann. Neuvermietungen werden nicht getrennt gezeigt.",
     typ: "niedrig", schwelle: 0.5, mock: { base: 2, step: 0.4 } }
   ,{ id: "jugendarbeitslosigkeit", name: "Jugendarbeitslosigkeit", takt: "monat", dataset: "une_rt_m",
     filter: "s_adj=SA&age=Y_LT25&unit=PC_ACT&sex=T",
     alternativen: [ { dataset: "une_rt_m", filter: "s_adj=SA&age=Y_LT25&sex=T&unit=PC_ACT" } ],
     maxAlter: 8, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
-    einheit: "% der Erwerbspersonen unter 25, saisonbereinigt", rangText: "Rang 1 = niedrigste Jugendarbeitslosigkeit",
+    einheit: "% der Erwerbspersonen unter 25, saisonbereinigt", rangText: "Platz 1 = niedrigste Jugendarbeitslosigkeit",
     hinweis: "Die Quote misst nur junge Menschen, die arbeiten wollen.",
     typ: "niedrig", schwelle: 0.5, mock: { base: 8, step: 1.5 } }
   ,{ id: "schulabbrecher", name: "Frühe Schulabgänger", takt: "jahr", dataset: "edat_lfse_14",
     filter: "age=Y18-24&sex=T&unit=PC&wstatus=POP", // 18- bis 24-Jährige ohne Abschluss über der Pflichtschule, die nicht mehr in Ausbildung sind
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
     einheit: "Anteil der 18- bis 24-Jährigen, die höchstens die Pflichtschule abgeschlossen haben und nicht mehr in Aus- oder Weiterbildung sind",
-    rangText: "Rang 1 = geringster Anteil", ausblenden2025: false, typ: "niedrig", schwelle: 0.5, schwelleFix: true, mock: { base: 8, step: 0.4 } }
+    rangText: "Platz 1 = geringster Anteil", ausblenden2025: false, typ: "niedrig", schwelle: 0.5, schwelleFix: true, mock: { base: 8, step: 0.4 } }
   ,{ id: "sekundarabschluss", name: "Abschluss über der Pflichtschule", takt: "jahr", dataset: "edat_lfse_03",
     filter: "age=Y25-64&sex=T&unit=PC&isced11=ED3-8", // mindestens Sekundarstufe II (Matura, Lehre, Fachschule) oder höher
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
     einheit: "Anteil der 25- bis 64-Jährigen mit mindestens einem Abschluss der Sekundarstufe II (zum Beispiel Lehre, Matura oder Fachschule) oder höher",
-    rangText: "Rang 1 = höchster Anteil", ausblenden2025: false, typ: "hoch", schwelle: 0.5, schwelleFix: true, mock: { base: 85, step: 0.3 } }
+    rangText: "Platz 1 = höchster Anteil", ausblenden2025: false, typ: "hoch", schwelle: 0.5, schwelleFix: true, mock: { base: 85, step: 0.3 } }
   ,{ id: "hochschulabschluss", name: "Anteil mit Hochschulabschluss", takt: "jahr", dataset: "edat_lfse_03",
     filter: "age=Y25-34&sex=T&unit=PC&isced11=ED5-8",
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
     einheit: "Anteil der 25- bis 34-Jährigen mit einem tertiären Abschluss (Universität, Fachhochschule, Kolleg, Meister- und Werkmeisterschulen zählen je nach Land mit)",
-    rangText: "Rang 1 = höchster Anteil", ausblenden2025: false, typ: "neutral", rangNiedrigZuerst: false, umstritten: true, schwelle: 1, schwelleFix: true,
+    rangText: "Platz 1 = höchster Anteil", ausblenden2025: false, typ: "neutral", rangNiedrigZuerst: false, umstritten: true, schwelle: 1, schwelleFix: true,
     hinweis: "Ohne Wertung: Ein hoher Akademikeranteil ist nicht automatisch besser. In Österreich übernimmt zum Beispiel die Lehre mit dualer Ausbildung einen großen Teil der Berufsbildung, und Fachkräfte mit Lehre sind sehr gefragt. Gezeigt wird nur, wie der Anteil im EU-Vergleich liegt.",
     mock: { base: 40, step: 0.8 } }
   ,{ id: "ungedeckterBedarf", name: "Verzicht auf Arztbesuch", takt: "jahr", dataset: "hlth_silc_08",
     filter: "unit=PC&quant_inc=TOTAL&reason=TXP_TFAR_WLIST&age=Y_GE16&sex=T", // ungedeckter Bedarf an ärztlicher Untersuchung wegen Kosten, Entfernung oder Wartezeit
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
     einheit: "Anteil der Personen ab 16 Jahren, die auf nötige ärztliche Untersuchungen verzichteten, weil sie zu teuer, zu weit entfernt oder die Wartezeit zu lang war",
-    rangText: "Rang 1 = geringster Anteil", ausblenden2025: false, typ: "niedrig", schwelle: 0.3, schwelleFix: true,
+    rangText: "Platz 1 = geringster Anteil", ausblenden2025: false, typ: "niedrig", schwelle: 0.3, schwelleFix: true,
     hinweis: "Grundlage ist eine Befragung (EU-SILC), die Angaben beruhen auf der Selbsteinschätzung der Befragten.", mock: { base: 2, step: 0.3 } }
   ,{ id: "wartezeitVerzicht", name: "Verzicht wegen Wartezeit", takt: "jahr", dataset: "hlth_silc_08",
     filter: "unit=PC&quant_inc=TOTAL&reason=WLIST&age=Y_GE16&sex=T", // Verzicht auf nötige ärztliche Untersuchung, Hauptgrund Warteliste
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
     einheit: "Anteil der Personen ab 16 Jahren, die auf nötige ärztliche Untersuchungen verzichteten, weil die Wartezeit zu lang war",
-    rangText: "Rang 1 = geringster Anteil", ausblenden2025: false, typ: "niedrig", schwelle: 0.3, schwelleFix: true,
+    rangText: "Platz 1 = geringster Anteil", ausblenden2025: false, typ: "niedrig", schwelle: 0.3, schwelleFix: true,
     hinweis: "Die Zahl ist ein Teil von „Verzicht auf Arztbesuch“ (Hauptgrund Wartezeit). Beide zählen im Durchschnittsranking zusammen als eine Kennzahl. Grundlage ist eine Befragung (EU-SILC), die Angaben beruhen auf der Selbsteinschätzung. Die Werte sind klein, kleine Unterschiede sind daher kaum aussagekräftig.", mock: { base: 0.5, step: 0.1 } }
   ,{ id: "langzeitAL", name: "Langzeitarbeitslosigkeit", takt: "jahr", dataset: "une_ltu_a",
     filter: "indic_em=LTU&age=Y15-74&sex=T&unit=PC_ACT", // seit mindestens 12 Monaten arbeitslos, in % der Erwerbspersonen
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
-    einheit: "% der Erwerbspersonen (15 bis 74 Jahre), die seit mindestens 12 Monaten arbeitslos sind", rangText: "Rang 1 = niedrigster Anteil",
+    einheit: "% der Erwerbspersonen (15 bis 74 Jahre), die seit mindestens 12 Monaten arbeitslos sind", rangText: "Platz 1 = niedrigster Anteil",
     typ: "niedrig", schwelle: 0.3, schwelleFix: true, ausblenden2025: false,
     hinweis: "Die Zahlen stammen aus einer Stichprobenbefragung (Arbeitskräfteerhebung) und unterscheiden sich von den Zahlen des AMS. Langzeitarbeitslos ist, wer seit mindestens zwölf Monaten arbeitslos ist.", mock: { base: 1.5, step: 0.2 } }
   ,{ id: "aerzte", name: "Ärztinnen und Ärzte", takt: "jahr", dataset: "hlth_rs_prs2",
     filter: "unit=P_HTHAB&wstatus=PRACT&med_spec=PHYS", // praktizierende Ärzte je 100.000 Einwohner
     maxAlter: 30, dez: 0, suffix: "", diffEinheit: "je 100.000 Einwohner", minLaender: 18,
-    einheit: "Praktizierende Ärztinnen und Ärzte je 100.000 Einwohner", rangText: "Rang 1 = meiste Ärzte je Einwohner",
+    einheit: "Praktizierende Ärztinnen und Ärzte je 100.000 Einwohner", rangText: "Platz 1 = meiste Ärzte je Einwohner",
     typ: "neutral", schwelle: 5, schwelleFix: true, ausblenden2025: false,
     hinweis: "Gezählt werden praktizierende Ärztinnen und Ärzte. Die Zahl sagt nichts über Wartezeiten oder die Qualität der Versorgung. In Ländern mit vielen Wahlärzten oder Teilzeitstellen kann die tatsächliche Behandlungskapazität kleiner sein, als die Zahl vermuten lässt.", mock: { base: 400, step: 10 } }
   ,{ id: "pflegekraefte", name: "Pflegekräfte", takt: "jahr", dataset: "hlth_rs_prs2",
     filter: "unit=P_HTHAB&wstatus=PRACT&med_spec=NRS", // praktizierende Pflegefachkräfte je 100.000 Einwohner
     maxAlter: 30, dez: 0, suffix: "", diffEinheit: "je 100.000 Einwohner", minLaender: 15,
-    einheit: "Praktizierende Pflegefachkräfte je 100.000 Einwohner", rangText: "Rang 1 = meiste Pflegekräfte je Einwohner",
+    einheit: "Praktizierende Pflegefachkräfte je 100.000 Einwohner", rangText: "Platz 1 = meiste Pflegekräfte je Einwohner",
     typ: "neutral", schwelle: 10, schwelleFix: true, ausblenden2025: false,
     hinweis: "Die Länder melden unterschiedliche Gruppen (zum Beispiel nur Spitalspersonal oder auch Pflege in Heimen und zu Hause). Der Vergleich ist deshalb nur grob, die Kennzahl steht ohne Wertung. Sie zeigt nicht, wie hoch der Pflegebedarf ist.", mock: { base: 800, step: 40 } }
   ,{ id: "verkehrstote", name: "Verkehrstote", takt: "jahr", dataset: "sdg_11_40",
     filter: "tra_infr=TOTAL&unit=RT", alternativen: [ { dataset: "sdg_11_40", filter: "tra_infr=TOTAL&unit=RT" } ], // Getötete im Straßenverkehr je 100.000 Einwohner
     maxAlter: 30, dez: 1, suffix: "", diffEinheit: "je 100.000 Einwohner", minLaender: 22,
-    einheit: "Verkehrstote je 100.000 Einwohner", rangText: "Rang 1 = wenigste Verkehrstote",
+    einheit: "Verkehrstote je 100.000 Einwohner", rangText: "Platz 1 = wenigste Verkehrstote",
     typ: "niedrig", schwelle: 0.2, schwelleFix: true, ausblenden2025: false,
     hinweis: "Gezählt werden Menschen, die innerhalb von 30 Tagen nach einem Unfall im Straßenverkehr sterben. Die Zahl hängt auch von Verkehrsmenge, Wetter und Straßennetz ab und schwankt von Jahr zu Jahr.", mock: { base: 4.5, step: 0.2 } }
   ,{ id: "leistungsbilanz", name: "Leistungsbilanz", takt: "jahr", dataset: "tipsbp20",
     filter: "unit=PC_GDP&bop_item=CA&sector10=S1&sectpart=S1&stk_flow=BAL&partner=WRL_REST&s_adj=NSA", // Saldo der Leistungsbilanz in % des BIP
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "% des BIP", minLaender: 22,
-    einheit: "Leistungsbilanzsaldo in % der Wirtschaftsleistung", rangText: "Rang 1 = höchster Überschuss",
+    einheit: "Leistungsbilanzsaldo in % der Wirtschaftsleistung", rangText: "Platz 1 = höchster Überschuss",
     typ: "neutral", schwelle: 0.5, schwelleFix: true, ausblenden2025: false,
     hinweis: "Die Leistungsbilanz zeigt, ob ein Land mit dem Ausland mehr einnimmt als es ausgibt (Überschuss) oder umgekehrt (Defizit). Dazu zählen Waren, Dienstleistungen und Einkommen aus dem Ausland. Ein Überschuss ist nicht automatisch besser, ein Defizit nicht automatisch schlechter, deshalb steht die Kennzahl ohne Wertung.", mock: { base: 1, step: 0.5 } }
   ,{ id: "unternehmensinvestitionen", name: "Unternehmensinvestitionen", takt: "jahr", dataset: "tec00132",
     filter: "unit=PC&indic=INV_BSN", // Investitionen der Unternehmen in % des BIP
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "% des BIP", minLaender: 22,
-    einheit: "Investitionen der Unternehmen in % der Wirtschaftsleistung", rangText: "Rang 1 = höchste Investitionsquote",
+    einheit: "Investitionen der Unternehmen in % der Wirtschaftsleistung", rangText: "Platz 1 = höchste Investitionsquote",
     typ: "hoch", schwelle: 0.5, schwelleFix: true, ausblenden2025: false,
     hinweis: "Gezählt werden Investitionen der Unternehmen in Maschinen, Gebäude und Ausrüstung im Verhältnis zur Wirtschaftsleistung. Die Quote hängt stark von der Branchenstruktur ab und schwankt mit der Konjunktur.", mock: { base: 14, step: 0.5 } }
   ,{ id: "egovernment", name: "Behördenwege im Internet", takt: "jahr", dataset: "isoc_ciegi_ac",
     filter: "indic_is=I_IUGOV1&unit=PC_IND&ind_type=IND_TOTAL", alternativen: [ { dataset: "isoc_ciegi_ac", filter: "indic_is=I_IUGOV1&unit=PC_IND&ind_type=IND_TOTAL" } ], // Kontakt mit Behörden im Internet in den letzten 12 Monaten (Reihe ab 2022; die ältere Reihe I_IUGOV12 endet 2021)
     maxAlter: 30, dez: 0, suffix: " %", diffEinheit: "%", minLaender: 22,
-    einheit: "% der 16- bis 74-Jährigen, die in den letzten zwölf Monaten Behörden im Internet genutzt haben", rangText: "Rang 1 = höchster Anteil",
+    einheit: "% der 16- bis 74-Jährigen, die in den letzten zwölf Monaten Behörden im Internet genutzt haben", rangText: "Platz 1 = höchster Anteil",
     typ: "hoch", schwelle: 2, schwelleFix: true, ausblenden2025: false,
     hinweis: "Grundlage ist eine Befragung. Gezählt wird, wer im Internet mit Behörden zu tun hatte, etwa für Informationen, Formulare oder Anträge. Eurostat hat die Befragung 2022 umgestellt, die Reihe beginnt deshalb erst 2022. Die Zahl sagt nichts über die Qualität der Angebote.", mock: { base: 65, step: 2 } }
   ,{ id: "gesundheitsausgaben", name: "Gesundheitsausgaben je Einwohner", takt: "jahr", dataset: "hlth_sha11_hf",
     filter: "unit=PPS_HAB&icha11_hf=TOT_HF", alternativen: [ { dataset: "hlth_sha11_hf", filter: "unit=EUR_HAB&icha11_hf=TOT_HF" } ], // laufende Gesundheitsausgaben, kaufkraftbereinigt
     maxAlter: 30, dez: 0, suffix: "", diffEinheit: "Kaufkrafteinheiten", minLaender: 22,
-    einheit: "Gesundheitsausgaben je Einwohner in Kaufkraftstandards", rangText: "Rang 1 = höchste Ausgaben je Einwohner",
+    einheit: "Gesundheitsausgaben je Einwohner in Kaufkraftstandards", rangText: "Platz 1 = höchste Ausgaben je Einwohner",
     typ: "neutral", schwelle: 50, schwelleFix: true, ausblenden2025: false,
     hinweis: "Gezählt werden öffentliche und private Ausgaben für Gesundheit je Einwohner, bereinigt um Preisunterschiede. Hohe Ausgaben können gute Versorgung heißen, aber auch hohe Kosten, deshalb steht die Kennzahl ohne Wertung.", mock: { base: 3500, step: 100 } }
   ,{ id: "pisaLesen", name: "PISA Lesen", takt: "jahr", dataset: "educ_outc_pisa",
     filter: "levels=LOW&field=READ&sex=T&unit=PC", alternativen: [ { dataset: "educ_outc_pisa", filter: "levels=LOW&field=READ&sex=T&unit=PC" } ], // Anteil der 15-Jährigen unter der Mindestkompetenz
     umfrage: "Stichprobenwert aus dem PISA-Test der OECD, der alle drei Jahre an einer Auswahl von 15-Jährigen durchgeführt wird. Kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
     fuellen: true, maxAlter: 60, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
-    einheit: "% der 15-Jährigen mit schwachen Leistungen in Lesen (unter Kompetenzstufe 2, PISA)", rangText: "Rang 1 = geringster Anteil",
+    einheit: "% der 15-Jährigen mit schwachen Leistungen in Lesen (unter Kompetenzstufe 2, PISA)", rangText: "Platz 1 = geringster Anteil",
     typ: "niedrig", schwelle: 1, schwelleFix: true, ausblenden2025: false,
     hinweis: "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Lesen nicht erreichen. Die Daten kommen alle drei Jahre. Zwischen zwei Erhebungen bleibt der Wert der letzten Erhebung stehen, der Trend zeigt deshalb den Vergleich mit der vorigen Erhebung.", mock: { base: 22, step: 1 } }
   ,{ id: "pisaMathe", name: "PISA Mathematik", takt: "jahr", dataset: "educ_outc_pisa",
     filter: "levels=LOW&field=EF461&sex=T&unit=PC", alternativen: [ { dataset: "educ_outc_pisa", filter: "levels=LOW&field=EF461&sex=T&unit=PC" } ], // Anteil der 15-Jährigen unter der Mindestkompetenz
     umfrage: "Stichprobenwert aus dem PISA-Test der OECD, der alle drei Jahre an einer Auswahl von 15-Jährigen durchgeführt wird. Kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
     fuellen: true, maxAlter: 60, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
-    einheit: "% der 15-Jährigen mit schwachen Leistungen in Mathematik (unter Kompetenzstufe 2, PISA)", rangText: "Rang 1 = geringster Anteil",
+    einheit: "% der 15-Jährigen mit schwachen Leistungen in Mathematik (unter Kompetenzstufe 2, PISA)", rangText: "Platz 1 = geringster Anteil",
     typ: "niedrig", schwelle: 1, schwelleFix: true, ausblenden2025: false,
     hinweis: "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Mathematik nicht erreichen. Die Daten kommen alle drei Jahre. Zwischen zwei Erhebungen bleibt der Wert der letzten Erhebung stehen, der Trend zeigt deshalb den Vergleich mit der vorigen Erhebung.", mock: { base: 23, step: 1 } }
   ,{ id: "pisaNaturwissenschaft", name: "PISA Naturwissenschaft", takt: "jahr", dataset: "educ_outc_pisa",
     filter: "levels=LOW&field=SCI&sex=T&unit=PC", alternativen: [ { dataset: "educ_outc_pisa", filter: "levels=LOW&field=SCI&sex=T&unit=PC" } ], // Anteil der 15-Jährigen unter der Mindestkompetenz
     umfrage: "Stichprobenwert aus dem PISA-Test der OECD, der alle drei Jahre an einer Auswahl von 15-Jährigen durchgeführt wird. Kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
     fuellen: true, maxAlter: 60, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
-    einheit: "% der 15-Jährigen mit schwachen Leistungen in Naturwissenschaft (unter Kompetenzstufe 2, PISA)", rangText: "Rang 1 = geringster Anteil",
+    einheit: "% der 15-Jährigen mit schwachen Leistungen in Naturwissenschaft (unter Kompetenzstufe 2, PISA)", rangText: "Platz 1 = geringster Anteil",
     typ: "niedrig", schwelle: 1, schwelleFix: true, ausblenden2025: false,
     hinweis: "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Naturwissenschaft nicht erreichen. Die Daten kommen alle drei Jahre. Zwischen zwei Erhebungen bleibt der Wert der letzten Erhebung stehen, der Trend zeigt deshalb den Vergleich mit der vorigen Erhebung.", mock: { base: 20, step: 1 } }
   ,{ id: "korruptionswahrnehmung", name: "Korruptionswahrnehmung", takt: "jahr", dataset: "sdg_16_50",
     filter: "unit=SC", alternativen: [ { dataset: "sdg_16_50", filter: "unit=SC" } ], // Korruptionswahrnehmungsindex von Transparency International
     umfrage: "Der Index misst nicht Korruption selbst, sondern wie Fachleute und Führungskräfte sie einschätzen. Grundlage sind mehrere Befragungen und Expertenbewertungen.",
     maxAlter: 30, dez: 0, suffix: " Punkte", diffEinheit: "Punkte", minLaender: 22,
-    einheit: "Korruptionswahrnehmungsindex von Transparency International (0 = sehr korrupt, 100 = sehr sauber)", rangText: "Rang 1 = geringste wahrgenommene Korruption",
+    einheit: "Korruptionswahrnehmungsindex von Transparency International (0 = sehr korrupt, 100 = sehr sauber)", rangText: "Platz 1 = geringste wahrgenommene Korruption",
     typ: "hoch", schwelle: 1, schwelleFix: true, ausblenden2025: false,
     hinweis: "Eurostat übernimmt die Werte von Transparency International. Der Wert beruht auf Einschätzungen, nicht auf gezählten Fällen. Die tatsächlich erfassten Korruptionsdelikte stehen bei „Korruption“ unter Sicherheit.", mock: { base: 70, step: 1 } }
   ,{ id: "neubau", name: "Baugenehmigungen für Wohngebäude", takt: "jahr", dataset: "sts_cobp_a",
@@ -712,99 +712,99 @@ const INDICATORS = [
     proKopf: { zaehler: ["indic_bt=BPRM_SQM&cpa2_1=CPA_F41001&unit=MIO_M2&s_adj=NSA"], nenner: [ { dataset: "demo_gind", filter: "indic_de=AVG" }, { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ], faktor: 1e9, plausibel: [20, 3000], minLaender: 20 },
     absolut: { art: "anzahl", einheit: "Mio. m²", filter: "indic_bt=BPRM_SQM&cpa2_1=CPA_F41001&unit=MIO_M2&s_adj=NSA" },
     maxAlter: 30, dez: 0, suffix: "", diffEinheit: "m² je 1.000 Einwohner", minLaender: 20, typ: "neutral", schwelle: 15, schwelleFix: true, ausblenden2025: false,
-    einheit: "Genehmigte Nutzfläche neuer Wohngebäude in m² je 1.000 Einwohner", rangText: "Rang 1 = meiste genehmigte Wohnfläche je Einwohner (ohne Wertung)",
+    einheit: "Genehmigte Nutzfläche neuer Wohngebäude in m² je 1.000 Einwohner", rangText: "Platz 1 = meiste genehmigte Wohnfläche je Einwohner (ohne Wertung)",
     hinweis: "Gezählt wird die Nutzfläche der Wohngebäude, für die im Jahr eine Baugenehmigung erteilt wurde. Genehmigt ist nicht gebaut, und die Zahl der Wohnungen liegt bei Eurostat nicht vor. Wie viel Neubau nötig ist, hängt von Bevölkerungswachstum, Leerstand und Bestand ab, deshalb steht die Kennzahl ohne Wertung.",
     mock: { base: 400, step: 20 } }
   ,{ id: "wohnbauinvestitionen", name: "Investitionen in Wohnbauten", takt: "jahr", dataset: "nama_10_an6",
     filter: "asset10=N111G&unit=PC_GDP", // Investitionen in Wohnbauten in % des BIP
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "% des BIP", minLaender: 22, typ: "neutral", schwelle: 0.2, schwelleFix: true, ausblenden2025: false,
-    einheit: "Bruttoanlageinvestitionen in Wohnbauten in % der Wirtschaftsleistung", rangText: "Rang 1 = höchste Wohnbauinvestitionen (ohne Wertung)",
+    einheit: "Bruttoanlageinvestitionen in Wohnbauten in % der Wirtschaftsleistung", rangText: "Platz 1 = höchste Wohnbauinvestitionen (ohne Wertung)",
     hinweis: "Gezählt werden Neubau, Umbau und größere Sanierungen von Wohnungen im Verhältnis zur Wirtschaftsleistung. Ob mehr Wohnbauinvestitionen besser sind, hängt vom Bedarf ab, deshalb steht die Kennzahl ohne Wertung.", mock: { base: 5, step: 0.2 } }
   ,{ id: "krankenhausbetten", name: "Krankenhausbetten", takt: "jahr", dataset: "hlth_rs_bds1",
     filter: "unit=P_HTHAB&facility=HBEDT&hlthcare=TOTAL", // Krankenhausbetten je 100.000 Einwohner
     maxAlter: 30, dez: 0, suffix: "", diffEinheit: "je 100.000 Einwohner", minLaender: 20,
-    einheit: "Krankenhausbetten je 100.000 Einwohner", rangText: "Rang 1 = meiste Betten je Einwohner",
+    einheit: "Krankenhausbetten je 100.000 Einwohner", rangText: "Platz 1 = meiste Betten je Einwohner",
     typ: "neutral", schwelle: 5, schwelleFix: true, ausblenden2025: false,
     hinweis: "Viele Betten können für guten Zugang zur Versorgung stehen, aber auch für viele und teure Spitalsaufenthalte. Deshalb steht die Kennzahl ohne Wertung.", mock: { base: 500, step: 20 } }
   ,{ id: "ueberbelegung", name: "Überbelegte Wohnungen", takt: "jahr", dataset: "ilc_lvho05a",
     filter: "unit=PC&rskpovth=TOTAL&age=TOTAL&sex=T", // Anteil der Bevölkerung in überbelegten Wohnungen
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
-    einheit: "% der Bevölkerung, die in einer überbelegten Wohnung lebt", rangText: "Rang 1 = geringster Anteil",
+    einheit: "% der Bevölkerung, die in einer überbelegten Wohnung lebt", rangText: "Platz 1 = geringster Anteil",
     typ: "niedrig", schwelle: 1, schwelleFix: true, ausblenden2025: false,
     hinweis: "Eine Wohnung gilt als überbelegt, wenn sie nach einer EU-Formel zu wenige Räume für die Haushaltsmitglieder hat (nach Zahl, Alter und Geschlecht der Personen). Grundlage ist eine Befragung (EU-SILC).", mock: { base: 10, step: 1 } }
   ,{ id: "weiterbildung", name: "Weiterbildung Erwachsener", takt: "jahr", dataset: "trng_lfse_01",
     filter: "unit=PC&sex=T&age=Y25-64", // Teilnahme an Aus- und Weiterbildung in den letzten 4 Wochen
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
-    einheit: "% der 25- bis 64-Jährigen, die in den letzten vier Wochen an Aus- oder Weiterbildung teilgenommen haben", rangText: "Rang 1 = höchster Anteil",
+    einheit: "% der 25- bis 64-Jährigen, die in den letzten vier Wochen an Aus- oder Weiterbildung teilgenommen haben", rangText: "Platz 1 = höchster Anteil",
     typ: "hoch", schwelle: 1, schwelleFix: true, ausblenden2025: false,
     hinweis: "Grundlage ist die Arbeitskräfteerhebung (Stichprobe). Gezählt werden auch kurze Kurse und Weiterbildung im Betrieb. Die Zahl sagt nichts über Dauer oder Qualität.", mock: { base: 12, step: 1 } }
   ,{ id: "zinsen", name: "Zinsen auf Staatsanleihen", takt: "monat", dataset: "irt_lt_mcby_m",
     filter: "int_rt=MCBY", // Rendite zehnjähriger Staatsanleihen (Konvergenzkriterium)
     maxAlter: 4, dez: 2, suffix: " %", diffEinheit: "%", minLaender: 22,
-    einheit: "% Rendite zehnjähriger Staatsanleihen", rangText: "Rang 1 = niedrigste Zinsen",
+    einheit: "% Rendite zehnjähriger Staatsanleihen", rangText: "Platz 1 = niedrigste Zinsen",
     typ: "niedrig", schwelle: 0.1, schwelleFix: true,
     hinweis: "Die Zinsen zeigen, was der Staat am Markt für zehnjährige Kredite zahlen muss. Sie hängen auch von der Geldpolitik der Europäischen Zentralbank ab und gelten für alle Euro-Länder gemeinsam. Unterschiede zwischen Ländern zeigen, wie die Märkte das jeweilige Risiko einschätzen.", mock: { base: 3, step: 0.1 } }
   ,{ id: "beschaeftigungsluecke", name: "Beschäftigungslücke Frauen und Männer", takt: "jahr", dataset: "tesem060",
     filter: "indic_em=EMP_LFS&age=Y20-64&unit=PC_POP", // Differenz der Beschäftigungsquoten Männer minus Frauen in Prozentpunkten
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 24,
-    einheit: "Differenz in %, um die die Beschäftigungsquote der Männer (20 bis 64 Jahre) über der der Frauen liegt", rangText: "Rang 1 = kleinste Lücke",
+    einheit: "Differenz in %, um die die Beschäftigungsquote der Männer (20 bis 64 Jahre) über der der Frauen liegt", rangText: "Platz 1 = kleinste Lücke",
     typ: "neutral", rangNiedrigZuerst: true, schwelle: 0.05, schwelleFix: true, ausblenden2025: false,
     hinweis: "Die Lücke hat viele Gründe, zum Beispiel Kinderbetreuung, Teilzeit und persönliche Entscheidungen. Deshalb steht sie ohne Wertung. Grundlage ist die Arbeitskräfteerhebung (Stichprobe).", mock: { base: 8, step: 1 } }
   ,{ id: "energieintensitaet", name: "Energieintensität der Wirtschaft", takt: "jahr", dataset: "nrg_ind_ei",
     filter: "nrg_bal=EI_GDP_PPS&unit=KGOE_TEUR_PPS", // Energieverbrauch je 1.000 Euro BIP, kaufkraftbereinigt
     maxAlter: 30, dez: 0, suffix: "", diffEinheit: "kg Öläquivalent je 1.000 Euro", minLaender: 24,
-    einheit: "Kilogramm Öläquivalent je 1.000 Euro BIP (kaufkraftbereinigt)", rangText: "Rang 1 = geringster Energieeinsatz je Euro",
+    einheit: "Kilogramm Öläquivalent je 1.000 Euro BIP (kaufkraftbereinigt)", rangText: "Platz 1 = geringster Energieeinsatz je Euro",
     typ: "niedrig", schwelle: 1, schwelleFix: true, ausblenden2025: false,
     hinweis: "Ein niedriger Wert heißt, dass die Wirtschaft aus der eingesetzten Energie mehr Leistung herausholt. Länder mit viel Schwerindustrie haben dabei strukturelle Nachteile, auch ohne dass dort weniger sparsam gewirtschaftet wird.", mock: { base: 120, step: 5 } }
   ,{ id: "kinderbetreuung", name: "Kinderbetreuung unter 3 Jahren", takt: "jahr", dataset: "ilc_caindform25",
     filter: "unit=PC&yn_arope=TOTAL&duration=H_GE25&age=Y_LT3", // Kinder unter 3 Jahren mit mindestens 25 Stunden formaler Betreuung pro Woche
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
     einheit: "Anteil der Kinder unter 3 Jahren, die mindestens 25 Stunden pro Woche formal betreut werden (Krippe, Kindergruppe, Tageseltern)",
-    rangText: "Rang 1 = höchster Anteil", ausblenden2025: false, typ: "hoch", schwelle: 1, schwelleFix: true,
+    rangText: "Platz 1 = höchster Anteil", ausblenden2025: false, typ: "hoch", schwelle: 1, schwelleFix: true,
     hinweis: "Grundlage ist eine Befragung (EU-SILC). Gezählt wird nur formale Betreuung ab 25 Wochenstunden, Betreuung durch Verwandte zählt nicht. Das ist ein Messwert für das Angebot und die Nutzung, nicht für die Qualität.", mock: { base: 25, step: 1 } }
   ,{ id: "verguenstigtesWohnen", name: "Mieter mit reduzierter Miete", takt: "jahr", dataset: "ilc_lvho02",
     filter: "unit=PC&tenure=RENT_FR&hhcomp=TOTAL&rskpovth=TOTAL", // Mieter zu reduziertem Preis oder mietfrei
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
     einheit: "Anteil der Bevölkerung, der zur Miete zu einem reduzierten Preis oder mietfrei wohnt (Näherung für geförderte Wohnungen)",
-    rangText: "Rang 1 = höchster Anteil", ausblenden2025: false, typ: "neutral", schwelle: 0.5, schwelleFix: true,
+    rangText: "Platz 1 = höchster Anteil", ausblenden2025: false, typ: "neutral", schwelle: 0.5, schwelleFix: true,
     hinweis: "Eurostat weist keinen eigenen Anteil geförderter Wohnungen aus. Gezeigt wird der nächstliegende Wert: Mieter, die weniger als den Marktpreis zahlen oder gar keine Miete. Dazu gehören Gemeinde-, Genossenschafts- und geförderte Wohnungen, aber auch mietfreies Wohnen etwa bei Verwandten. Gemeinnützige Wohnungen mit Marktmieten sind nicht enthalten.", mock: { base: 10, step: 1 } }
   ,{ id: "vermeidbareSterblichkeit", name: "Vermeidbare Sterbefälle", takt: "jahr", dataset: "hlth_cd_apr",
     filter: "mortalit=PRVT&sex=T&icd10=TOTAL&unit=RT", // durch Vorsorge und Gesundheitspolitik vermeidbare Todesfälle je 100.000 Einwohner (altersstandardisiert)
     maxAlter: 48, dez: 0, suffix: "", diffEinheit: "Fälle je 100.000 Einwohner", minLaender: 20,
     einheit: "Vermeidbare Todesfälle je 100.000 Einwohner (altersstandardisiert, zum Beispiel durch Vorsorge, Impfung oder gesündere Lebensweise)",
-    rangText: "Rang 1 = geringste Sterberate", ausblenden2025: false, typ: "niedrig", schwelle: 5, schwelleFix: true, mock: { base: 150, step: 6 } }
+    rangText: "Platz 1 = geringste Sterberate", ausblenden2025: false, typ: "niedrig", schwelle: 5, schwelleFix: true, mock: { base: 150, step: 6 } }
   ,{ id: "digitalkompetenz", name: "Digitale Grundkompetenz", takt: "jahr", dataset: "isoc_sk_dskl_i21",
     filter: "ind_type=IND_TOTAL&indic_is=I_DSK2_BAB&unit=PC_IND", // mindestens grundlegende digitale Fähigkeiten (Erhebung alle 2 Jahre)
     maxAlter: 36, rueckblick: 2, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
     einheit: "Anteil der 16- bis 74-Jährigen mit mindestens grundlegenden digitalen Fähigkeiten (Erhebung alle zwei Jahre)",
-    rangText: "Rang 1 = höchster Anteil", ausblenden2025: false, typ: "hoch", schwelle: 2, schwelleFix: true, mock: { base: 60, step: 3 } }
+    rangText: "Platz 1 = höchster Anteil", ausblenden2025: false, typ: "hoch", schwelle: 2, schwelleFix: true, mock: { base: 60, step: 3 } }
   ,{ id: "einkommensverhaeltnis", name: "Einkommensverteilung", takt: "jahr", dataset: "ilc_di11",
     filter: "age=TOTAL&sex=T&unit=RAT", // S80/S20-Verhältnis
     maxAlter: 30, dez: 1, suffix: "", diffEinheit: "Verhältnis", minLaender: 20,
     einheit: "Einkommen der reichsten 20 % im Verhältnis zu den ärmsten 20 % (nach Steuern und Sozialleistungen). Ein Wert von 4 heißt: Die reichsten 20 % haben viermal so viel.",
-    rangText: "Rang 1 = geringster Unterschied", ausblenden2025: false, typ: "neutral", rangNiedrigZuerst: true, umstritten: true, schwelle: 0.1, schwelleFix: true,
+    rangText: "Platz 1 = geringster Unterschied", ausblenden2025: false, typ: "neutral", rangNiedrigZuerst: true, umstritten: true, schwelle: 0.1, schwelleFix: true,
     hinweis: "Ohne Wertung: Wie groß der Einkommensunterschied sein soll, ist eine politische Frage. Manche sehen mehr Gleichheit als Ziel, andere betonen Leistungsanreize. Gezeigt wird nur, wie das Verhältnis im EU-Vergleich liegt.",
     mock: { base: 4.5, step: 0.15 } }
   ,{ id: "recycling", name: "Recyclingquote", takt: "jahr", dataset: "sdg_11_60",
     filter: "unit=PC",
     maxAlter: 36, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
     einheit: "Anteil des Siedlungsabfalls (Haushalts- und ähnlicher Abfall), der recycelt oder kompostiert wird",
-    rangText: "Rang 1 = höchster Anteil", ausblenden2025: false, typ: "hoch", schwelle: 1, schwelleFix: true,
+    rangText: "Platz 1 = höchster Anteil", ausblenden2025: false, typ: "hoch", schwelle: 1, schwelleFix: true,
     hinweis: "Die Länder messen die Recyclingquote nicht ganz einheitlich, Vergleiche sind deshalb nur eine Orientierung.", mock: { base: 45, step: 1.2 } }
   ,{ id: "feinstaubTode", name: "Todesfälle durch Feinstaub", takt: "jahr", dataset: "sdg_11_52",
     filter: "airpol=PM2_5&effect=PMD&unit=RT", // vorzeitige Todesfälle durch Feinstaub (PM2,5) je 100.000 Einwohner
     maxAlter: 48, dez: 0, suffix: "", diffEinheit: "Fälle je 100.000 Einwohner", minLaender: 20,
     einheit: "Vorzeitige Todesfälle durch Feinstaub (PM2,5) je 100.000 Einwohner, ein Maß für die Luftqualität",
-    rangText: "Rang 1 = wenigste Todesfälle", ausblenden2025: false, typ: "niedrig", schwelle: 3, schwelleFix: true, mock: { base: 40, step: 3 } }
+    rangText: "Platz 1 = wenigste Todesfälle", ausblenden2025: false, typ: "niedrig", schwelle: 3, schwelleFix: true, mock: { base: 40, step: 3 } }
   ,{ id: "produktivitaet", name: "Arbeitsproduktivität", takt: "jahr", dataset: "tesem160",
     filter: "unit=PC_EU27_2020_MPPS_CP&na_item=NLPR_HW", // Wirtschaftsleistung je geleisteter Arbeitsstunde, EU-27 = 100
     maxAlter: 30, dez: 1, suffix: "", diffEinheit: "Indexpunkte", minLaender: 20,
     einheit: "Wirtschaftsleistung je geleisteter Arbeitsstunde, kaufkraftbereinigt (EU-27 = 100)",
-    rangText: "Rang 1 = höchste Produktivität", ausblenden2025: false, typ: "hoch", schwelle: 1, schwelleFix: true, mock: { base: 100, step: 4 } }
+    rangText: "Platz 1 = höchste Produktivität", ausblenden2025: false, typ: "hoch", schwelle: 1, schwelleFix: true, mock: { base: 100, step: 4 } }
   ,{ id: "exporte", name: "Exporte", takt: "jahr", dataset: "nama_10_gdp",
     filter: "unit=PC_GDP&na_item=P6", // Exporte von Waren und Dienstleistungen in % der Wirtschaftsleistung
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
-    einheit: "Exporte von Waren und Dienstleistungen in % der Wirtschaftsleistung (BIP)", rangText: "Rang 1 = höchster Exportanteil",
+    einheit: "Exporte von Waren und Dienstleistungen in % der Wirtschaftsleistung (BIP)", rangText: "Platz 1 = höchster Exportanteil",
     ausblenden2025: false, typ: "neutral", umstritten: true, schwelle: 1, schwelleFix: true,
     hinweis: "Ohne Wertung: Ein hoher Exportanteil zeigt starke Verflechtung mit dem Ausland, macht ein Land aber auch abhängiger von der Weltwirtschaft. Kleine Länder haben fast immer höhere Anteile als große. Gezeigt wird nur der Vergleich.",
     mock: { base: 55, step: 4 } }
@@ -812,21 +812,21 @@ const INDICATORS = [
     filter: "age=Y15-29&sex=T&unit=PC&wstatus=NEMP",
     alternativen: [ { dataset: "edat_lfse_20", filter: "age=Y15-29&sex=T&wstatus=NEMP" } ],
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
-    einheit: "Anteil der 15- bis 29-Jährigen, die weder erwerbstätig sind noch in Ausbildung stehen", rangText: "Rang 1 = geringster Anteil",
+    einheit: "Anteil der 15- bis 29-Jährigen, die weder erwerbstätig sind noch in Ausbildung stehen", rangText: "Platz 1 = geringster Anteil",
     ausblenden2025: true,
     typ: "niedrig", schwelle: 0.5, mock: { base: 10, step: 1 } }
   ,{ id: "forschung", name: "Forschung und Entwicklung", takt: "jahr", dataset: "rd_e_gerdtot",
     filter: "sectperf=TOTAL&unit=PC_GDP",
     alternativen: [ { dataset: "rd_e_gerdtot", filter: "unit=PC_GDP" }, { dataset: "rd_e_gerdtot", filter: "sectperf=TOTAL&unit=PC_GDP&freq=A" } ],
     maxAlter: 36, dez: 2, suffix: " %", diffEinheit: "%", minLaender: 20,
-    einheit: "Ausgaben für Forschung und Entwicklung in % des BIP", rangText: "Rang 1 = höchste Forschungsquote",
+    einheit: "Ausgaben für Forschung und Entwicklung in % des BIP", rangText: "Platz 1 = höchste Forschungsquote",
     ausblenden2025: true, absolut: { filter: "sectperf=TOTAL&unit=MIO_EUR", hochrechnen: true },
     typ: "hoch", schwelle: 0.1, mock: { base: 10, step: 1 } }
   ,{ id: "ausgabenBildung", name: "Staatsausgaben Bildung", takt: "jahr", dataset: "gov_10a_exp",
     filter: "unit=PC_GDP&sector=S13&cofog99=GF09&na_item=TE", absolut: { hochrechnen: true },
     alternativen: [ { dataset: "gov_10a_exp", filter: "unit=PC_GDP&cofog99=GF09&na_item=TE&sector=S13&freq=A" } ],
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
-    einheit: "Staatsausgaben für Bildung in % des BIP", rangText: "Rang 1 = höchste Ausgaben",
+    einheit: "Staatsausgaben für Bildung in % des BIP", rangText: "Platz 1 = höchste Ausgaben",
     hinweis: "Höhere Ausgaben heißen nicht automatisch bessere Leistungen. Ein Land kann mit geringeren Ausgaben mehr erreichen oder mit höheren weniger.",
     ausblenden2025: true,
     typ: "neutral", trendNeutral: true, schwelle: 0.1, mock: { base: 10, step: 1 } }
@@ -834,7 +834,7 @@ const INDICATORS = [
     filter: "unit=PC_GDP&sector=S13&cofog99=GF07&na_item=TE", absolut: { hochrechnen: true },
     alternativen: [ { dataset: "gov_10a_exp", filter: "unit=PC_GDP&cofog99=GF07&na_item=TE&sector=S13&freq=A" } ],
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
-    einheit: "Staatsausgaben für Gesundheit in % des BIP", rangText: "Rang 1 = höchste Ausgaben",
+    einheit: "Staatsausgaben für Gesundheit in % des BIP", rangText: "Platz 1 = höchste Ausgaben",
     hinweis: "Höhere Ausgaben heißen nicht automatisch bessere Leistungen. Ein Land kann mit geringeren Ausgaben mehr erreichen oder mit höheren weniger.",
     ausblenden2025: true,
     typ: "neutral", trendNeutral: true, schwelle: 0.1, mock: { base: 10, step: 1 } }
@@ -842,7 +842,7 @@ const INDICATORS = [
     filter: "unit=PC_GDP&sector=S13&cofog99=GF02&na_item=TE", absolut: { hochrechnen: true },
     alternativen: [ { dataset: "gov_10a_exp", filter: "unit=PC_GDP&cofog99=GF02&na_item=TE&sector=S13&freq=A" } ],
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
-    einheit: "Staatsausgaben für Verteidigung in % des BIP", rangText: "Rang 1 = höchste Ausgaben",
+    einheit: "Staatsausgaben für Verteidigung in % des BIP", rangText: "Platz 1 = höchste Ausgaben",
     hinweis: "Höhere Ausgaben heißen nicht automatisch bessere Leistungen. Ein Land kann mit geringeren Ausgaben mehr erreichen oder mit höheren weniger.",
     ausblenden2025: true,
     typ: "neutral", trendNeutral: true, schwelle: 0.1, mock: { base: 10, step: 1 } }
@@ -850,7 +850,7 @@ const INDICATORS = [
     filter: "unit=PC_GDP&sector=S13&cofog99=GF10&na_item=TE", absolut: { hochrechnen: true },
     alternativen: [ { dataset: "gov_10a_exp", filter: "unit=PC_GDP&cofog99=GF10&na_item=TE&sector=S13&freq=A" } ],
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 22,
-    einheit: "Staatsausgaben für soziale Sicherung in % des BIP", rangText: "Rang 1 = höchste Ausgaben",
+    einheit: "Staatsausgaben für soziale Sicherung in % des BIP", rangText: "Platz 1 = höchste Ausgaben",
     hinweis: "Höhere Ausgaben heißen nicht automatisch bessere Leistungen. Ein Land kann mit geringeren Ausgaben mehr erreichen oder mit höheren weniger.",
     ausblenden2025: true,
     typ: "neutral", trendNeutral: true, schwelle: 0.1, mock: { base: 10, step: 1 } }
@@ -858,7 +858,7 @@ const INDICATORS = [
     filter: "nace_r2=B-S_X_O&unit=PC",
     alternativen: [ { dataset: "earn_gr_gpgr2", filter: "unit=PC" }, { dataset: "earn_gr_gpgr2", filter: "nace_r2=B-S_X_O" } ],
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
-    einheit: "% Unterschied im durchschnittlichen Stundenverdienst (unbereinigt), Frauen im Vergleich zu Männern", rangText: "Rang 1 = geringster Lohnunterschied",
+    einheit: "% Unterschied im durchschnittlichen Stundenverdienst (unbereinigt), Frauen im Vergleich zu Männern", rangText: "Platz 1 = geringster Lohnunterschied",
     hinweis: "Der unbereinigte Wert vergleicht alle Frauen mit allen Männern. Er vergleicht Stundenverdienste und rechnet Unterschiede bei Branche, Beruf, Position und Berufserfahrung nicht heraus.",
     ausblenden2025: true,
     typ: "neutral", rangNiedrigZuerst: true, schwelle: 0.5, mock: { base: 10, step: 1 } }
@@ -866,7 +866,7 @@ const INDICATORS = [
     filter: "nrg_bal=REN&unit=PC",
     alternativen: [ { dataset: "nrg_ind_ren", filter: "nrg_bal=REN" }, { dataset: "nrg_ind_ren", filter: "nrg_bal=REN&unit=PC&freq=A" } ],
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
-    einheit: "Anteil erneuerbarer Quellen am gesamten Energieverbrauch in %", rangText: "Rang 1 = höchster Anteil erneuerbarer Energie",
+    einheit: "Anteil erneuerbarer Quellen am gesamten Energieverbrauch in %", rangText: "Platz 1 = höchster Anteil erneuerbarer Energie",
         ausblenden2025: true,
     typ: "neutral", trendNeutral: true, schwelle: 0.5, mock: { base: 10, step: 1 } }
   ,{ id: "treibhausgase", name: "Treibhausgasemissionen je Einwohner", takt: "jahr", dataset: "sdg_13_10",
@@ -874,28 +874,28 @@ const INDICATORS = [
     alternativen: [ { dataset: "env_air_gge", filter: "unit=T_HAB&airpol=GHG&src_crf=TOTX4_MEMO" }, { dataset: "sdg_13_10", filter: "unit=T_HAB&src_crf=TOTX4_MEMO&freq=A" } ],
     absolut: { art: "mt", dataset: "env_air_gge", filter: "unit=MIO_T&airpol=GHG&src_crf=TOTX4_MEMO" },
     maxAlter: 40, dez: 1, suffix: " t", diffEinheit: "Tonnen je Einwohner", minLaender: 22,
-    ausblenden2025: true, // Fenster verschwindet, solange Eurostat keine Daten ab 2025 hat
-    einheit: "Tonnen CO2-Äquivalent je Einwohner und Jahr (ohne Landnutzung und Forstwirtschaft)", rangText: "Rang 1 = niedrigste Emissionen je Einwohner",
+    ausblenden2025: true, // Kennzahl verschwindet, solange Eurostat keine Daten ab 2025 hat
+    einheit: "Tonnen CO2-Äquivalent je Einwohner und Jahr (ohne Landnutzung und Forstwirtschaft)", rangText: "Platz 1 = niedrigste Emissionen je Einwohner",
     hinweis: "Gezählt werden die Emissionen, die im Land entstehen. Emissionen aus importierten Waren sind nicht enthalten. Industrie, Energiemix, Klima und Verkehr unterscheiden sich zwischen den Ländern stark.",
     typ: "niedrig", schwelle: 0.2, mock: { base: 6, step: 0.6 } }
   ,{ id: "energieabhaengigkeit", name: "Energieabhängigkeit", takt: "jahr", dataset: "nrg_ind_id",
     filter: "siec=TOTAL&unit=PC",
     alternativen: [ { dataset: "nrg_ind_id", filter: "siec=TOTAL" }, { dataset: "nrg_ind_id", filter: "siec=TOTAL&unit=PC&freq=A" } ],
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
-    einheit: "% des Energiebedarfs, die aus dem Ausland importiert werden", rangText: "Rang 1 = niedrigste Importabhängigkeit", rangNiedrigZuerst: true,
+    einheit: "% des Energiebedarfs, die aus dem Ausland importiert werden", rangText: "Platz 1 = niedrigste Importabhängigkeit", rangNiedrigZuerst: true,
     ausblenden2025: true,
     typ: "niedrig", schwelle: 1, mock: { base: 10, step: 1 } }
   ,{ id: "nettozuwanderung", name: "Nettozuwanderung", takt: "jahr", dataset: "demo_gind",
     filter: "indic_de=CNMIGRATRT",
     alternativen: [ { dataset: "demo_gind", filter: "indic_de=CNMIGRATRT&freq=A" }, { dataset: "demo_gind", filter: "indic_de=CNMIGRAT" } ],
     maxAlter: 18, dez: 1, suffix: "", diffEinheit: "je 1.000 Einwohner", minLaender: 20,
-    einheit: "Zuzüge minus Wegzüge je 1.000 Einwohner (einschließlich statistischer Korrekturen)", rangText: "Rang 1 = niedrigste Nettozuwanderung",
+    einheit: "Zuzüge minus Wegzüge je 1.000 Einwohner (einschließlich statistischer Korrekturen)", rangText: "Platz 1 = niedrigste Nettozuwanderung",
     ausblenden2025: true,
     typ: "neutral", rangNiedrigZuerst: true, trendNeutral: true, schwelle: 0.5, mock: { base: 10, step: 1 } }
   ,{ id: "asyl", name: "Asylanträge", takt: "jahr", dataset: "migr_asyappctza",
     filter: "citizen=TOTAL&sex=T&age=TOTAL&applicant=TOTAL&unit=PER",
     maxAlter: 26, dez: 0, suffix: "", diffEinheit: "je 100.000 Einwohner", minLaender: 22,
-    einheit: "Asylanträge je 100.000 Einwohner", rangText: "Rang 1 = wenigste Asylanträge je Einwohner",
+    einheit: "Asylanträge je 100.000 Einwohner", rangText: "Platz 1 = wenigste Asylanträge je Einwohner",
     hinweis: "Gezählt werden Anträge, nicht Entscheidungen, und zwar in dem Land, in dem sie gestellt wurden. Ob ein Antrag bewilligt wird, zeigt diese Zahl nicht.",
     proKopf: { zaehler: ["citizen=TOTAL&sex=T&age=TOTAL&applicant=TOTAL&unit=PER"], nenner: [ { dataset: "demo_gind", filter: "indic_de=AVG" }, { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ], faktor: 1e5, plausibel: [1, 8000], minLaender: 22 },
     absolut: { art: "anzahl", einheit: "Anträge", filter: "citizen=TOTAL&sex=T&age=TOTAL&applicant=TOTAL&unit=PER" },
@@ -905,7 +905,7 @@ const INDICATORS = [
     filter: "citizen=TOTAL&sex=T&age=TOTAL&unit=PER",
     proKopf: { zaehler: ["citizen=TOTAL&sex=T&age=TOTAL&unit=PER"], nenner: [ { dataset: "demo_gind", filter: "indic_de=AVG" }, { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ], faktor: 1e5, plausibel: [1, 10000], minLaender: 22 },
     maxAlter: 8, dez: 0, suffix: "", diffEinheit: "je 100.000 Einwohner", minLaender: 22,
-    einheit: "Personen mit laufendem Asylverfahren je 100.000 Einwohner (Stand Monatsende)", rangText: "Rang 1 = wenigste laufende Verfahren je Einwohner",
+    einheit: "Personen mit laufendem Asylverfahren je 100.000 Einwohner (Stand Monatsende)", rangText: "Platz 1 = wenigste laufende Verfahren je Einwohner",
     absolut: { art: "anzahl", einheit: "Personen", filter: "citizen=TOTAL&sex=T&age=TOTAL&unit=PER" },
     hinweis: "Gezählt werden Personen, deren Asylantrag im jeweiligen Land noch nicht entschieden ist. Wer bereits Schutz erhalten hat oder abgelehnt wurde, zählt nicht mehr mit. Die Zahl zeigt also nicht, wie viele Schutzberechtigte im Land leben.",
     typ: "neutral", rangNiedrigZuerst: true, trendNeutral: true, schwelle: 5, mock: { base: 100, step: 10 } }
@@ -913,7 +913,7 @@ const INDICATORS = [
     filter: "citizen=TOTAL&sex=T&age=TOTAL&unit=PER",
     proKopf: { zaehler: ["citizen=TOTAL&sex=T&age=TOTAL&unit=PER"], nenner: [ { dataset: "migr_asyappctzm", filter: "citizen=TOTAL&sex=T&age=TOTAL&applicant=TOTAL&unit=PER" } ], faktor: 1, plausibel: [0.2, 400], minLaender: 20 },
     maxAlter: 8, dez: 1, suffix: " Monate", diffEinheit: "Monate", minLaender: 20,
-    einheit: "Laufende Asylverfahren im Verhältnis zu den neuen Anträgen pro Monat (Monate, die es bei gleichbleibenden Anträgen dauern würde, den Rückstau abzubauen)", rangText: "Rang 1 = kleinster Rückstau",
+    einheit: "Laufende Asylverfahren im Verhältnis zu den neuen Anträgen pro Monat (Monate, die es bei gleichbleibenden Anträgen dauern würde, den Rückstau abzubauen)", rangText: "Platz 1 = kleinster Rückstau",
     hinweis: "Gezählt wird, wie viele Monate es dauern würde, alle laufenden Verfahren zu entscheiden, wenn weiter so viele Anträge pro Monat eingehen wie im jeweiligen Monat. Das ist ein Maß dafür, wie schnell ein Land Anträge abarbeitet, unabhängig davon, wie viele Menschen Anträge stellen. Es ist keine genaue Verfahrensdauer: Nach einem starken Anstieg der Anträge steigt der Wert vorübergehend, auch wenn die Behörden schnell arbeiten. Bewertet wird nur die Abarbeitung, nicht die Zahl der Anträge.",
     typ: "niedrig", schwelle: 10, mock: { base: 12, step: 1 } }
   ,{ id: "lebenszufriedenheit", name: "Lebenszufriedenheit", takt: "jahr", dataset: "ilc_pw01",
@@ -921,7 +921,7 @@ const INDICATORS = [
     filter: "age=Y_GE16&sex=T&isced11=TOTAL&unit=RTG",
     alternativen: [ { dataset: "ilc_pw01", filter: "age=Y_GE16&sex=T&isced11=TOTAL" }, { dataset: "ilc_pw01", filter: "age=Y_GE16&sex=T&unit=RTG" } ],
     maxAlter: 48, dez: 1, suffix: "", diffEinheit: "Punkte", minLaender: 20,
-    einheit: "Durchschnitt auf einer Skala von 0 (gar nicht zufrieden) bis 10 (völlig zufrieden)", rangText: "Rang 1 = höchste Lebenszufriedenheit",
+    einheit: "Durchschnitt auf einer Skala von 0 (gar nicht zufrieden) bis 10 (völlig zufrieden)", rangText: "Platz 1 = höchste Lebenszufriedenheit",
     hinweis: "Die Zahl stammt aus einer Befragung, die nur alle paar Jahre durchgeführt wird.",
     ausblenden2025: true,
     typ: "hoch", schwelle: 0.15, schwelleFix: true, mock: { base: 10, step: 1 } }
@@ -929,63 +929,63 @@ const INDICATORS = [
     filter: "indic_cr=PRIS_ACT_CAP&unit=NR", // Platzhalter (im Test); echte Berechnung: Häftlinge geteilt durch offizielle Haftplätze
     verhaeltnis: { zaehler: "indic_cr=PRIS_ACT_CAP&unit=NR", nenner: "indic_cr=PRIS_OFF_CAP&unit=NR" },
     maxAlter: 26, dez: 0, suffix: " %", diffEinheit: "%", minLaender: 15,
-    einheit: "% der Haftplätze, die belegt sind (über 100 % = überbelegt)", rangText: "Rang 1 = geringste Auslastung",
-    ausblenden2025: true, // Fenster verschwindet, solange weder Eurostat noch der Österreich-Nachtrag Daten ab 2025 hat
+    einheit: "% der Haftplätze, die belegt sind (über 100 % = überbelegt)", rangText: "Platz 1 = geringste Auslastung",
+    ausblenden2025: true, // Kennzahl verschwindet, solange weder Eurostat noch der Österreich-Nachtrag Daten ab 2025 hat
     typ: "niedrig", schwelle: 2, mock: { base: 70, step: 6 } }
   ,{ id: "koerperverletzung", name: "Schwere Körperverletzung", takt: "jahr", dataset: "crim_off_cat",
     filter: "iccs=ICCS02011&unit=P_HTHAB", // schwere Körperverletzung (Polizeistatistik), pro 100.000 Einwohner
     alternativen: [ { dataset: "crim_off_cat", filter: "iccs=ICCS0201&unit=P_HTHAB" }, { dataset: "crim_off_cat", filter: "iccs=ICCS020111&unit=P_HTHAB" } ],
     maxAlter: 26, dez: 0, suffix: "", diffEinheit: "Fälle pro 100.000 Einwohner", minLaender: 18,
-    einheit: "Von der Polizei erfasste Fälle schwerer Körperverletzung pro 100.000 Einwohner", rangText: "Rang 1 = niedrigste Quote", rangNiedrigZuerst: true,
+    einheit: "Von der Polizei erfasste Fälle schwerer Körperverletzung pro 100.000 Einwohner", rangText: "Platz 1 = niedrigste Quote", rangNiedrigZuerst: true,
     hinweis: "Die Polizeizahlen messen auch mit, wie viel angezeigt wird und wo die Grenze zwischen leichter und schwerer Körperverletzung gezogen wird. Ein höherer Wert heißt nicht automatisch mehr Taten.",
     typ: "neutral", schwelle: 10, mock: { base: 40, step: 12 } }
   ,{ id: "sexualdelikte", name: "Sexualdelikte", takt: "jahr", dataset: "crim_off_cat",
     filter: "iccs=ICCS0301&unit=P_HTHAB", // sexuelle Gewalt (Vergewaltigung und sexuelle Übergriffe), pro 100.000 Einwohner
     alternativen: [ { dataset: "crim_off_cat", filter: "iccs=ICCS03&unit=P_HTHAB" }, { dataset: "crim_off_cat", filter: "iccs=ICCS03011&unit=P_HTHAB" } ],
     maxAlter: 26, dez: 0, suffix: "", diffEinheit: "Fälle pro 100.000 Einwohner", minLaender: 18,
-    einheit: "Von der Polizei erfasste Sexualdelikte (sexuelle Gewalt) pro 100.000 Einwohner", rangText: "Rang 1 = niedrigste Quote", rangNiedrigZuerst: true,
+    einheit: "Von der Polizei erfasste Sexualdelikte (sexuelle Gewalt) pro 100.000 Einwohner", rangText: "Platz 1 = niedrigste Quote", rangNiedrigZuerst: true,
     hinweis: "Die Länder definieren und zählen Sexualdelikte unterschiedlich (etwa pro Tat oder pro Opfer), und die Dunkelziffer ist hoch. Länder mit hoher Anzeigebereitschaft und weiter Definition haben oft höhere Werte. Ein höherer Wert heißt nicht automatisch mehr Taten.",
     typ: "neutral", schwelle: 5, mock: { base: 30, step: 14 } }
   ,{ id: "betrug", name: "Betrugsdelikte", takt: "jahr", dataset: "crim_off_cat",
     filter: "iccs=ICCS0701&unit=P_HTHAB", // Betrug (Polizeistatistik), pro 100.000 Einwohner
     alternativen: [ { dataset: "crim_off_cat", filter: "iccs=ICCS07011&unit=P_HTHAB" }, { dataset: "crim_off_cat", filter: "iccs=ICCS07&unit=P_HTHAB" } ],
     maxAlter: 26, dez: 0, suffix: "", diffEinheit: "Fälle pro 100.000 Einwohner", minLaender: 15,
-    einheit: "Von der Polizei erfasste Betrugsfälle pro 100.000 Einwohner", rangText: "Rang 1 = niedrigste Quote", rangNiedrigZuerst: true,
+    einheit: "Von der Polizei erfasste Betrugsfälle pro 100.000 Einwohner", rangText: "Platz 1 = niedrigste Quote", rangNiedrigZuerst: true,
     hinweis: "Die Länder definieren und zählen Betrug unterschiedlich, und bei Internetbetrug ist die Anzeigebereitschaft sehr verschieden. Ein höherer Wert heißt nicht automatisch mehr Taten.",
     ausblenden2025: true,
     typ: "neutral", schwelle: 20, mock: { base: 250, step: 40 } }
   ,{ id: "korruption", name: "Korruption", takt: "jahr", dataset: "crim_off_cat",
     filter: "iccs=ICCS0703&unit=P_HTHAB", // Korruption (Polizeistatistik), pro 100.000 Einwohner
     maxAlter: 26, dez: 0, suffix: "", diffEinheit: "Fälle pro 100.000 Einwohner", minLaender: 12,
-    einheit: "Von der Polizei erfasste Fälle (Korruption) pro 100.000 Einwohner", rangText: "Rang 1 = niedrigste Quote", rangNiedrigZuerst: true,
+    einheit: "Von der Polizei erfasste Fälle (Korruption) pro 100.000 Einwohner", rangText: "Platz 1 = niedrigste Quote", rangNiedrigZuerst: true,
     hinweis: "Die Länder fassen Korruption unterschiedlich weit, und Taten werden oft erst durch Ermittlungen sichtbar. Ein höherer Wert kann auch heißen, dass intensiver ermittelt wird.",
     ausblenden2025: true,
     typ: "neutral", schwelle: 5, mock: { base: 30, step: 10 } }
   ,{ id: "bestechung", name: "Bestechung", takt: "jahr", dataset: "crim_off_cat",
     filter: "iccs=ICCS07031&unit=P_HTHAB", // Bestechung (Polizeistatistik), pro 100.000 Einwohner
     maxAlter: 26, dez: 0, suffix: "", diffEinheit: "Fälle pro 100.000 Einwohner", minLaender: 12,
-    einheit: "Von der Polizei erfasste Fälle (Bestechung) pro 100.000 Einwohner", rangText: "Rang 1 = niedrigste Quote", rangNiedrigZuerst: true,
+    einheit: "Von der Polizei erfasste Fälle (Bestechung) pro 100.000 Einwohner", rangText: "Platz 1 = niedrigste Quote", rangNiedrigZuerst: true,
     hinweis: "Die Zahlen sind klein und schwanken von Jahr zu Jahr stark. Ein höherer Wert kann auch heißen, dass intensiver ermittelt wird.",
     ausblenden2025: true,
     typ: "neutral", schwelle: 1, mock: { base: 8, step: 3 } }
   ,{ id: "geldwaesche", name: "Geldwäsche", takt: "jahr", dataset: "crim_off_cat",
     filter: "iccs=ICCS07041&unit=P_HTHAB", // Geldwäsche (Polizeistatistik), pro 100.000 Einwohner
     maxAlter: 26, dez: 0, suffix: "", diffEinheit: "Fälle pro 100.000 Einwohner", minLaender: 12,
-    einheit: "Von der Polizei erfasste Fälle (Geldwäsche) pro 100.000 Einwohner", rangText: "Rang 1 = niedrigste Quote", rangNiedrigZuerst: true,
+    einheit: "Von der Polizei erfasste Fälle (Geldwäsche) pro 100.000 Einwohner", rangText: "Platz 1 = niedrigste Quote", rangNiedrigZuerst: true,
     hinweis: "Die Zahlen hängen stark davon ab, wie intensiv kontrolliert wird und wie Verdachtsfälle gemeldet werden. Ein höherer Wert heißt nicht automatisch mehr Geldwäsche.",
     ausblenden2025: true,
     typ: "neutral", schwelle: 2, mock: { base: 10, step: 4 } }
   ,{ id: "diebstahl", name: "Diebstahl", takt: "jahr", dataset: "crim_off_cat",
     filter: "iccs=ICCS0502&unit=P_HTHAB", // Diebstahl (Polizeistatistik), pro 100.000 Einwohner
     maxAlter: 26, dez: 0, suffix: "", diffEinheit: "Fälle pro 100.000 Einwohner", minLaender: 15,
-    einheit: "Von der Polizei erfasste Diebstähle ohne Gewalt und ohne Einbruch pro 100.000 Einwohner", rangText: "Rang 1 = niedrigste Quote", rangNiedrigZuerst: true,
+    einheit: "Von der Polizei erfasste Diebstähle ohne Gewalt und ohne Einbruch pro 100.000 Einwohner", rangText: "Platz 1 = niedrigste Quote", rangNiedrigZuerst: true,
     hinweis: "Länder zählen unterschiedlich, und bei kleinen Diebstählen entscheidet oft die Anzeigebereitschaft. Ein höherer Wert heißt nicht automatisch mehr Taten.",
     ausblenden2025: true,
     typ: "neutral", schwelle: 50, mock: { base: 1000, step: 120 } }
   ,{ id: "computerdelikte", name: "Delikte gegen Computersysteme", takt: "jahr", dataset: "crim_off_cat",
     filter: "iccs=ICCS0903&unit=P_HTHAB", // Delikte gegen Computersysteme (Polizeistatistik), pro 100.000 Einwohner
     maxAlter: 26, dez: 0, suffix: "", diffEinheit: "Fälle pro 100.000 Einwohner", minLaender: 15,
-    einheit: "Von der Polizei erfasste Delikte gegen Computersysteme pro 100.000 Einwohner", rangText: "Rang 1 = niedrigste Quote", rangNiedrigZuerst: true,
+    einheit: "Von der Polizei erfasste Delikte gegen Computersysteme pro 100.000 Einwohner", rangText: "Platz 1 = niedrigste Quote", rangNiedrigZuerst: true,
     hinweis: "Länder fassen den Begriff unterschiedlich weit, und viele Taten werden nicht angezeigt. Ein höherer Wert heißt nicht automatisch mehr Taten.",
     ausblenden2025: true,
     typ: "neutral", schwelle: 10, mock: { base: 150, step: 40 } }
@@ -993,14 +993,14 @@ const INDICATORS = [
     filter: "siec=E7000&nrg_cons=KWH2500-4999&unit=KWH&tax=I_TAX&currency=EUR", // Haushalte mit 2.500 bis 5.000 kWh Jahresverbrauch, inklusive aller Steuern und Abgaben
     faktor: 100, dez: 1, suffix: " ct", diffEinheit: "Cent pro kWh",
     einheit: "Cent pro kWh, Haushalte mit 2.500 bis 5.000 kWh Jahresverbrauch, inklusive Steuern und Abgaben (Halbjahreswerte)",
-    rangText: "Rang 1 = niedrigster Strompreis", maxAlter: 14,
+    rangText: "Platz 1 = niedrigster Strompreis", maxAlter: 14,
     hinweis: "Der Preis enthält Steuern und Abgaben, die sich zwischen den Ländern stark unterscheiden. Ein niedriger Preis kann auch durch Förderungen entstehen und ist nicht automatisch besser.",
     typ: "niedrig", schwelle: 1, mock: { base: 14, step: 2.2 } }
   ,{ id: "strompreis-industrie", name: "Strompreise für Industrie", takt: "halbjahr", dataset: "nrg_pc_205",
     filter: "siec=E7000&nrg_cons=MWH2000-19999&unit=KWH&tax=X_VAT&currency=EUR", // mittlere Industrie, 2.000 bis 19.999 MWh Jahresverbrauch, ohne MwSt. und andere erstattungsfähige Steuern
     faktor: 100, dez: 1, suffix: " ct", diffEinheit: "Cent pro kWh",
     einheit: "Cent pro kWh, Unternehmen mit 2.000 bis 19.999 MWh Jahresverbrauch, ohne Mehrwertsteuer und andere erstattungsfähige Steuern (Halbjahreswerte)",
-    rangText: "Rang 1 = niedrigster Strompreis", maxAlter: 14,
+    rangText: "Platz 1 = niedrigster Strompreis", maxAlter: 14,
     hinweis: "Verglichen wird ein mittlerer Industrieverbrauch ohne Mehrwertsteuer. Große Stromverbraucher bekommen in vielen Ländern Ermäßigungen, die hier nur teilweise erfasst sind.",
     typ: "niedrig", schwelle: 1, mock: { base: 9, step: 1.4 } }
 ];
@@ -1069,9 +1069,9 @@ const REGIERUNG = { name: "Regierung Stocker", kurz: "Stocker", parteien: "ÖVP,
 const SCHWELLE_ANTEIL = 0.03; // Trend gilt als besser/schlechter ab 3 % des EU-Durchschnitts
 let DEZ = 1; // Dezimalstellen des aktuellen Kennzahl (Geburtenrate: 2)
 const r1 = x => Math.round(x * 10 ** DEZ) / 10 ** DEZ;
-const scoreOf = ind => v => ind.typ === "niedrig" || ind.rangNiedrigZuerst ? v : -v; // kleiner = besser; neutral: höchster Wert = Rang 1
+const scoreOf = ind => v => ind.typ === "niedrig" || ind.rangNiedrigZuerst ? v : -v; // kleiner = besser; neutral: höchster Wert = Platz 1
 
-// Rang 1 = bester Score; gleiche (auf eine Dezimale gerundete) Scores teilen sich den Platz
+// Platz 1 = bester Score; gleiche (auf eine Dezimale gerundete) Scores teilen sich den Platz
 function rankAt(data, t, sc) {
   const list = Object.keys(NAMES).filter(c => data[c] && data[c][t] !== undefined)
     .map(c => ({ code: c, name: NAMES[c], value: data[c][t], score: sc(data[c][t]) }));
@@ -1154,13 +1154,13 @@ function berechne(ind0, js) {
     x.urteil = urt(d, dv);
     x.wertJetzt = Math.round(a * 1000) / 1000; x.wertVorher = Math.round(b * 1000) / 1000; // Vergleichswerte für die Tabelle
   });
-  // Rang-Entwicklung von Österreich über den ganzen Verlauf (nur Perioden mit genug Ländern)
+  // Platz-Entwicklung von Österreich über den ganzen Verlauf (nur Perioden mit genug Ländern)
   const rangVerlauf = [];
   for (let i = cfg.verlaufN - 1; i >= 0; i--) {
-    const t = shift(latest, -i, takt), rk = rankAt(data, t, sc), m = rk.length >= MIN_LAENDER && rk.some(x => x.value !== rk[0].value) ? rk.find(x => x.code === "AT") : null; // ohne Unterschiede (alle gleich) kein Rang
+    const t = shift(latest, -i, takt), rk = rankAt(data, t, sc), m = rk.length >= MIN_LAENDER && rk.some(x => x.value !== rk[0].value) ? rk.find(x => x.code === "AT") : null; // ohne Unterschiede (alle gleich) kein Platz
     rangVerlauf.push({ t, rang: m ? m.rank : null, n: rk.length });
   }
-  // Vergleichspunkte für den Rang: ein halbes Jahr und 3 Jahre zurück (bei Jahresdaten: 1 Jahr und 3 Jahre)
+  // Vergleichspunkte für den Platz: ein halbes Jahr und 3 Jahre zurück (bei Jahresdaten: 1 Jahr und 3 Jahre)
   const sch = { monat: [6, 36], quartal: [2, 12], halbjahr: [1, 6], jahr: [1, 3] }[takt];
   const lbl = ["vor einem halben Jahr", "vor 3 Jahren"]; if (takt === "jahr") lbl[0] = "vor einem Jahr";
   const vgl = sch.map((k, n) => {
@@ -1253,7 +1253,7 @@ function berechneRating() {
   return {
     id: "rating", name: "Kreditrating", art: "rating", typ: "niedrig", stand: raw.stand, quelle: raw.quelle, warnung, anzahlUnsicher: rows.reduce((n, x) => n + x.unsicher.length, 0),
     einheit: "Durchschnitt der Ratings von S&P, Moody's und Fitch",
-    rangText: "Rang 1 = beste durchschnittliche Bonitätsnote. Gleichstand teilt den Platz",
+    rangText: "Platz 1 = beste durchschnittliche Bonitätsnote. Gleichstand teilt den Platz",
     hinweis: "Viele Länder haben dieselbe oder eine fast gleiche Note, deshalb gibt es viele Gleichstände. Ein Platz unterscheidet sich oft nur um eine Notenstufe.",
     anzahlLaender: rows.length, oesterreich: { ...me, rang: me.rank, rangMid: me.rankMid }, beste: rows[0], schlechteste: rows[rows.length - 1],
     laender: rows, schweiz: raw.schweiz ? zeile("CH", "Schweiz", raw.schweiz) : null
@@ -1519,13 +1519,13 @@ const WGI_ISO = { AT:"AUT", BE:"BEL", BG:"BGR", CY:"CYP", CZ:"CZE", DE:"DEU", DK
 const WGI_TEXT = "Der Index fasst viele Umfragen und Expertenbewertungen zu einer Schätzung zusammen (Weltbank, Worldwide Governance Indicators). Er misst Wahrnehmung, keine gezählten Fälle. Die Werte reichen ungefähr von -2,5 bis +2,5, höher ist besser. Kleine Unterschiede zwischen Ländern liegen innerhalb der Fehlerspanne.";
 const WGI_IND = {
   rechtsstaat: { code: "RL", ind: { id: "rechtsstaat", name: "Rechtsstaatlichkeit", takt: "jahr", pfeilModus: "wert", dez: 2, suffix: " Punkte", diffEinheit: "Punkte",
-    einheit: "Weltbank-Index zur Rechtsstaatlichkeit (ca. -2,5 bis +2,5): Vertrauen in Regeln, Vertragsdurchsetzung, Polizei und Gerichte", rangText: "Rang 1 = höchster Wert",
+    einheit: "Weltbank-Index zur Rechtsstaatlichkeit (ca. -2,5 bis +2,5): Vertrauen in Regeln, Vertragsdurchsetzung, Polizei und Gerichte", rangText: "Platz 1 = höchster Wert",
     hinweis: WGI_TEXT, typ: "hoch", schwelle: 0.05, schwelleFix: true, maxAlter: 30, minLaender: 22 } },
   regierungswirksamkeit: { code: "GE", ind: { id: "regierungswirksamkeit", name: "Qualität der Verwaltung", takt: "jahr", pfeilModus: "wert", dez: 2, suffix: " Punkte", diffEinheit: "Punkte",
-    einheit: "Weltbank-Index zur Regierungswirksamkeit (ca. -2,5 bis +2,5): Qualität von Verwaltung, öffentlichen Diensten und Umsetzung von Politik", rangText: "Rang 1 = höchster Wert",
+    einheit: "Weltbank-Index zur Regierungswirksamkeit (ca. -2,5 bis +2,5): Qualität von Verwaltung, öffentlichen Diensten und Umsetzung von Politik", rangText: "Platz 1 = höchster Wert",
     hinweis: WGI_TEXT, typ: "hoch", schwelle: 0.05, schwelleFix: true, maxAlter: 30, minLaender: 22 } },
   mitsprache: { code: "VA", ind: { id: "mitsprache", name: "Mitsprache und Medienfreiheit", takt: "jahr", pfeilModus: "wert", dez: 2, suffix: " Punkte", diffEinheit: "Punkte",
-    einheit: "Weltbank-Index „Voice and Accountability“ (ca. -2,5 bis +2,5): Mitbestimmung bei Wahlen, Meinungs-, Vereinigungs- und Medienfreiheit", rangText: "Rang 1 = höchster Wert",
+    einheit: "Weltbank-Index „Voice and Accountability“ (ca. -2,5 bis +2,5): Mitbestimmung bei Wahlen, Meinungs-, Vereinigungs- und Medienfreiheit", rangText: "Platz 1 = höchster Wert",
     hinweis: WGI_TEXT, typ: "hoch", schwelle: 0.05, schwelleFix: true, maxAlter: 30, minLaender: 22 } }
 };
 async function berechneWGI(w) {
@@ -1546,7 +1546,7 @@ async function berechneWGI(w) {
 // ===== Abgaben auf Arbeit: OECD Revenue Statistics (nur OECD-Mitglieder, also 22 der 27 EU-Länder) =====
 const OECD_IND = { abgabenArbeit: { id: "abgabenArbeit", name: "Abgaben auf Arbeit", takt: "jahr", pfeilModus: "wert", dez: 1, suffix: " % des BIP", diffEinheit: "Prozentpunkte",
   einheit: "Einkommensteuer (einschließlich Steuern auf Pensionen und Kapitalerträge der Haushalte), Sozialversicherungsbeiträge und Lohnsummenabgaben zusammen, in % des BIP",
-  rangText: "Rang 1 = niedrigste Abgaben", hinweis: "Die Zahlen stammen von der OECD und gelten nur für OECD-Mitglieder: Bulgarien, Kroatien, Zypern, Malta und Rumänien fehlen. Die Einkommensteuer enthält auch Steuern auf Kapitalerträge und Pensionen der Haushalte, nicht nur auf Löhne. Das jüngste Jahr ist teils noch vorläufig.",
+  rangText: "Platz 1 = niedrigste Abgaben", hinweis: "Die Zahlen stammen von der OECD und gelten nur für OECD-Mitglieder: Bulgarien, Kroatien, Zypern, Malta und Rumänien fehlen. Die Einkommensteuer enthält auch Steuern auf Kapitalerträge und Pensionen der Haushalte, nicht nur auf Löhne. Das jüngste Jahr ist teils noch vorläufig.",
   typ: "neutral", rangNiedrigZuerst: true, trendNeutral: true, umstritten: true, schwelle: 0.2, schwelleFix: true, maxAlter: 30, minLaender: 20 } };
 async function berechneOECD(ind) {
   const codes = Object.keys(NAMES), rev = Object.fromEntries(Object.entries(WGI_ISO).map(([a, b]) => [b, a]));
@@ -1572,7 +1572,7 @@ async function berechneOECD(ind) {
 // ===== Zivilgesellschaft: V-Dem Core Civil Society Index (v2xcs_ccsi), über Our World in Data =====
 const OWID_IND = { zivilgesellschaft: { id: "zivilgesellschaft", name: "Zivilgesellschaft", takt: "jahr", pfeilModus: "wert", dez: 2, suffix: "", diffEinheit: "Punkte",
   einheit: "Index von 0 bis 1 (V-Dem Core Civil Society Index): wie frei und unabhängig vom Staat Vereine, Initiativen und Organisationen arbeiten können (Einschätzung von Fachleuten)",
-  rangText: "Rang 1 = höchster Index", hinweis: "Der Index beruht auf der Einschätzung von Länderexperten, nicht auf einer Zählung. Kleine Unterschiede zwischen Ländern sind kaum aussagekräftig. Die Daten kommen von V-Dem (Universität Göteborg) und werden einmal im Jahr aktualisiert, meist im März.",
+  rangText: "Platz 1 = höchster Index", hinweis: "Der Index beruht auf der Einschätzung von Länderexperten, nicht auf einer Zählung. Kleine Unterschiede zwischen Ländern sind kaum aussagekräftig. Die Daten kommen von V-Dem (Universität Göteborg) und werden einmal im Jahr aktualisiert, meist im März.",
   slug: "strong-civil-society-index", typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.02, schwelleFix: true, maxAlter: 30, minLaender: 25 } };
 async function berechneOWID(ind) {
   const codes = Object.keys(NAMES), rev = Object.fromEntries(Object.entries(WGI_ISO).map(([a, b]) => [b, a]));
@@ -1599,24 +1599,24 @@ const ZUSTAENDIG_KAUM = ["lohnanpassungen", "wachstum", "wachstum-pro-kopf", "wa
 const zustaendigVon = id => ZUSTAENDIG_DIREKT.includes(id) ? "direkt" : ZUSTAENDIG_KAUM.includes(id) ? "kaum" : "teils";
 const HAND_IND = {
   pensionsantrittsalter: { id: "pensionsantrittsalter", name: "Gesetzliches Pensionsantrittsalter", takt: "jahr", pfeilModus: "wert", dez: 1, suffix: " Jahre", diffEinheit: "Jahre",
-    einheit: "Gesetzliches Regelpensionsalter in Jahren (Männer, Stand 2026)", rangText: "Rang 1 = höchstes Pensionsalter",
+    einheit: "Gesetzliches Regelpensionsalter in Jahren (Männer, Stand 2026)", rangText: "Platz 1 = höchstes Pensionsalter",
     hinweis: "Verglichen wird das Alter der Männer, weil es in fast allen Ländern auch für Frauen gilt. Ausnahmen stehen in der Länderliste.",
     typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.1, maxAlter: 26, minLaender: 20 },
   aktionaersquote: { id: "aktionaersquote", name: "Aktionärsquote", takt: "jahr", pfeilModus: "wert", dez: 1, suffix: " %", diffEinheit: "%",
-    einheit: "Anteil der Haushalte mit börsennotierten Aktien in % (Befragung, Welle 2023)", rangText: "Rang 1 = höchster Anteil",
+    einheit: "Anteil der Haushalte mit börsennotierten Aktien in % (Befragung, Welle 2023)", rangText: "Platz 1 = höchster Anteil",
     typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.5, maxAlter: 80, minLaender: 18 },
   nettovermoegen: { id: "nettovermoegen", name: "Nettovermögen (Durchschnitt)", takt: "jahr", pfeilModus: "wert", dez: 0, suffix: " €", diffEinheit: "Euro",
-    einheit: "Durchschnittliches Nettovermögen je Haushalt in Euro (Befragung, Welle 2023)", rangText: "Rang 1 = höchstes Vermögen",
+    einheit: "Durchschnittliches Nettovermögen je Haushalt in Euro (Befragung, Welle 2023)", rangText: "Platz 1 = höchstes Vermögen",
     typ: "hoch", schwelle: 0.5, maxAlter: 80, minLaender: 18 },
   nettovermoegenMedian: { id: "nettovermoegenMedian", name: "Nettovermögen (Median)", takt: "jahr", pfeilModus: "wert", dez: 0, suffix: " €", diffEinheit: "Euro",
-    einheit: "Mittleres Nettovermögen (Median) je Haushalt in Euro (Befragung, Welle 2023)", rangText: "Rang 1 = höchstes Vermögen",
+    einheit: "Mittleres Nettovermögen (Median) je Haushalt in Euro (Befragung, Welle 2023)", rangText: "Platz 1 = höchstes Vermögen",
     typ: "hoch", schwelle: 0.5, maxAlter: 80, minLaender: 18 },
   verfahrensdauer: { id: "verfahrensdauer", name: "Dauer von Zivilprozessen", takt: "jahr", pfeilModus: "wert", dez: 0, suffix: " Tage", diffEinheit: "Tage",
-    einheit: "Geschätzte Dauer von Zivil- und Handelsverfahren in erster Instanz in Tagen (Daten 2023)", rangText: "Rang 1 = kürzeste Verfahrensdauer",
+    einheit: "Geschätzte Dauer von Zivil- und Handelsverfahren in erster Instanz in Tagen (Daten 2023)", rangText: "Platz 1 = kürzeste Verfahrensdauer",
     hinweis: "Die Dauer ist ein Maß für die Effizienz der Justiz, sagt aber nichts über die Qualität der Urteile.",
     typ: "niedrig", trendNeutral: false, schwelle: 10, maxAlter: 60, minLaender: 20 },
   marsh: { id: "marsh", name: "Finanzierbarkeit des Pensionssystems", takt: "jahr", pfeilModus: "wert", dez: 1, suffix: " Punkte", diffEinheit: "Punkte",
-    einheit: "Teilindex Nachhaltigkeit des Marsh CFA Institute Global Pension Index (0 bis 100 Punkte)", rangText: "Rang 1 = beste Nachhaltigkeitsbewertung",
+    einheit: "Teilindex Nachhaltigkeit des Marsh CFA Institute Global Pension Index (0 bis 100 Punkte)", rangText: "Platz 1 = beste Nachhaltigkeitsbewertung",
     hinweis: "Einschätzung einer privaten Studie, keine amtliche Statistik.",
     typ: "hoch", schwelle: 1, maxAlter: 26, minLaender: 12 }
 };
@@ -1651,7 +1651,7 @@ function berechneTerror(result) {
   return r;
 }
 const TERROR_IND = { id: "terror", name: "Terroranschläge", takt: "jahr", pfeilModus: "wert", dez: 1, suffix: "", diffEinheit: "Anschläge pro 10 Mio. Einwohner",
-  einheit: "Gemeldete Fälle (vollendete, gescheiterte und vereitelte Anschläge) pro 10 Mio. Einwohner, laut Europol", rangText: "Rang 1 = niedrigste Quote",
+  einheit: "Gemeldete Fälle (vollendete, gescheiterte und vereitelte Anschläge) pro 10 Mio. Einwohner, laut Europol", rangText: "Platz 1 = niedrigste Quote",
   hinweis: "Gezählt werden auch vereitelte Anschläge, eine hohe Zahl kann also auch für erfolgreiche Terrorabwehr sprechen. Die Länder melden unterschiedlich, und die Einzelzahlen sind klein, ein einzelner Anschlag verändert das Ergebnis deutlich. Gemeldet sind nur Anschläge, die den Terrorismus-Definitionen der Mitgliedstaaten entsprechen. Wegen dieser Unschärfe wird die Kennzahl nicht gewertet.",
   typ: "neutral", rangNiedrigZuerst: true, trendNeutral: true, schwelle: 0.5, schwelleFix: true, maxAlter: 26 };
 
@@ -1799,7 +1799,7 @@ async function summeJs(dataset, filter, items, seit) {
         r.bestandVerlauf = Object.keys(pop.AT || {}).sort().slice(-6).map(t => ({ t, wert: mio("AT", t) }));
         r.bestandEU = mio("EU27_2020", r.periode);
       }
-      if (ind.absolut) { // absolute Zahlen zusätzlich in Klammern (nur Anzeige, geht nicht in Rang oder Trend ein)
+      if (ind.absolut) { // absolute Zahlen zusätzlich in Klammern (nur Anzeige, geht nicht in Platz oder Trend ein)
         try {
           const A = ind.absolut, art = A.art || "euro", ds = A.dataset || ind.dataset;
           const filter = A.filter || (art === "personen" ? ind.filter.replace(/unit=[A-Z_]+/, "unit=THS_PER") : ind.filter.replace("unit=PC_GDP", "unit=MIO_EUR"));
@@ -1899,7 +1899,7 @@ async function summeJs(dataset, filter, items, seit) {
     for (const r of result) { const e = nt.eintraege[r.id], jahr = /^\d{4}/.test(String(r.periode)) ? +String(r.periode).slice(0, 4) : 0;
       if ((r.datenHinweis || r.ohneTrend) && e && e.jahr > jahr) r.nachtrag = { ...e, stand: nt.stand, gesamtAufklaerung: ["toetung","raub","einbruch","sexualdelikte"].includes(r.id) ? nt.gesamtAufklaerung : null }; }
   } catch (e) { console.log("   (at-nachtrag.json nicht lesbar: " + e.message + ")"); }
-  // Fenster ohne Daten ab 2025 (weder Eurostat noch Österreich-Nachtrag): ausblenden, erscheinen automatisch wieder, sobald neuere Daten vorliegen
+  // Kennzahlen ohne Daten ab 2025 (weder Eurostat noch Österreich-Nachtrag): ausblenden, erscheinen automatisch wieder, sobald neuere Daten vorliegen
   // Einheitliche Regel für alle Kennzahlen mit Jahresangabe (außer Bewertungen, Anteile, reine Österreich-Reihen); Ausnahme nur mit ausblenden2025: false
   for (const r of result) { const ind = INDICATORS.find(x => x.id === r.id) || HAND_IND[r.id] || {}, jahr = /^\d{4}/.test(String(r.periode)) ? +String(r.periode).slice(0, 4) : 0;
     if (ind.ausblenden2025 !== false && !["rating", "anteile", "nurAT", "verurteilungen", "verlauf"].includes(r.art) && jahr && jahr < 2025 && !r.nachtrag) { r.ausgeblendet = true; console.log(`   AUSGEBLENDET: ${r.name} (jüngste Daten: ${jahr}, kein Nachtrag ab 2025)`); } }
@@ -1919,7 +1919,7 @@ async function summeJs(dataset, filter, items, seit) {
     if (geaendert) fs.writeFileSync("docs/erstmals.json", JSON.stringify(reg, null, 0).replace(/,"/g, ',\n"')); }
   for (const r of result) { if (ERKLAERUNG[r.id]) r.erklaerung = ERKLAERUNG[r.id]; if (r.absolutHochgerechnet && r.erklaerung) r.erklaerung += " Die Euro-Beträge in der Tabelle sind für " + r.periode + " hochgerechnet (Forschungsquote mal Wirtschaftsleistung), weil Eurostat die tatsächlichen Beträge erst später veröffentlicht."; if (GRUPPE_VON[r.id] !== undefined) r.gruppe = GRUPPEN[GRUPPE_VON[r.id]]; }
   // Kennzahlen ohne Wertung: einheitlicher Hinweis im Info-Text, sofern nicht schon vorhanden
-  // Kontext je Land (nur Anzeige im Tipp auf den Wert, geht nicht in Rang oder Trend ein): Wie viele Menschen eine Preis-Kennzahl überhaupt betrifft
+  // Kontext je Land (nur Anzeige im Tipp auf den Wert, geht nicht in Platz oder Trend ein): Wie viele Menschen eine Preis-Kennzahl überhaupt betrifft
   const pz = (p, d = 0) => p.toLocaleString("de-DE", { maximumFractionDigits: p < 1 ? 1 : d });
   const eurostat = (ds, filter) => TEST ? null : fetch(`${BASE}${ds}?format=JSON&lang=EN&freq=A&${filter}&sinceTimePeriod=${new Date().getFullYear() - 4}`).then(async r => { if (!r.ok) throw new Error("HTTP " + r.status); return parse(await r.json()); });
   const KONTEXT = [
@@ -1959,7 +1959,7 @@ async function summeJs(dataset, filter, items, seit) {
       console.log(`OK  Kontext ${K.id}: bei ${n} Ländern`);
     } catch (e) { console.error(`Hinweis: Kontext ${K.id} nicht berechnet: ${e.message}`); }
   }
-  // Zusammensetzung der Gruppen (Bildung und Alter) neben den Arbeitslosenquoten nach Staatsbürgerschaft: nur Anzeige, geht nicht in Rang oder Trend ein
+  // Zusammensetzung der Gruppen (Bildung und Alter) neben den Arbeitslosenquoten nach Staatsbürgerschaft: nur Anzeige, geht nicht in Platz oder Trend ein
   for (const [id, cz] of [["alNat", "NAT"], ["alEU", "EU27_2020_FOR"], ["alNichtEU", "NEU27_2020_FOR"]]) {
     try {
       const r0 = result.find(x => x.id === id && x.laender); if (!r0 || TEST) continue;
