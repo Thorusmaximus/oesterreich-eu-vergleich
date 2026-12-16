@@ -3,6 +3,7 @@
 // Eine Zeile pro Änderung, neueste zuerst. Beim Ändern einer Wertung, Gruppe, Schwelle oder Quelle im selben Commit hier ergänzen.
 window.AENDERUNGEN = [
   { d: "2026-12-16", t: "Neu: Gesetzesbeschlüsse sind mit Kennzahlen verknüpft (Zuordnung nach Stichwörtern im Titel). Keine Änderung an Zahlen oder Wertungen." },
+  { d: "2026-12-16", t: "Neu: „Meine Sicht“ auch bei den Bundesländern. Kennzahlen ohne Wertung selbst werten, das Gesamtbild wird mit der eigenen Auswahl zusätzlich berechnet. Nur lokal im Browser, das Standard-Gesamtbild bleibt unverändert." },
   { d: "2026-12-16", t: "Neu: „Meine Sicht“ auf der Startseite. Bei Kennzahlen ohne Wertung kann jeder selbst festlegen, was besser ist. Nur lokal im Browser, die Standardansicht und alle Wertungen bleiben unverändert." },
   { d: "2026-12-16", t: "Bundesländer: Methodik ausgebaut (Wertung, Datenjahre, nominale Werte, Wien, Quellenqualität). Neu: Kennzeichen zur Quellenqualität je Kennzahl und CSV-Export. Keine Änderung an Zahlen oder Wertungen." },
   { d: "2026-12-16", t: "Zehn umstrittene Kennzahlen stehen jetzt ohne Wertung: Lebenshaltungskosten, Wachstum ohne Staat, Wahrgenommene Kriminalität, Insolvenzen im EU-Vergleich, Unternehmen pro 1.000 Einwohner, Bahnfahrten, Anteil öffentlicher Verkehr, Börsenwert, nicht börsennotierte Unternehmen, Kapitalgesellschaften gesamt. Sie zählen nicht mehr in Bilanz und Durchschnittsranking." },

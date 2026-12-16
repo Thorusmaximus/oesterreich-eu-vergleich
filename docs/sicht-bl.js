@@ -1,0 +1,102 @@
+/* „Meine Sicht“ für die Bundesländer: eigene Wertung für Kennzahlen ohne Wertung.
+   Rein lokal im Browser (localStorage "sichtBL"), ändert nichts am Gesamtbild der Standardansicht. */
+window.sichtBLInit = function(){
+  var B = window.BL, fb = document.getElementById("fbox"), zst = document.getElementById("zstl"); if(!B || !fb || !zst || !B.indikatoren) return;
+  var esc = function(x){ return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); };
+  var S = {}; try{ S = JSON.parse(localStorage.getItem("sichtBL")||"{}")||{}; }catch(e){}
+  var save = function(){ try{ localStorage.setItem("sichtBL", JSON.stringify(S)); }catch(e){} };
+  var IND = B.indikatoren.filter(function(i){ return !i.ausgeblendet; });
+  var mitRang = function(i){ return (i.laender||[]).filter(function(z){ return z.rang!=null; }); };
+  var istGew = function(i){ return i.typ && i.typ!=="neutral"; };
+  var cand = IND.filter(function(i){ return i.typ==="neutral" && mitRang(i).length>=8 && i.anzahl; });
+  if(!cand.length) return;
+  var ZS = B.zusammen || [], gid = function(id){ for(var k=0;k<ZS.length;k++) if(ZS[k].ids.indexOf(id)>=0) return ZS[k].name; return null; };
+  // Kennzahlen, deren höherer Wert das Gegenteil der anderen Mitglieder ihrer Gruppe bedeutet (Rückgang statt Ausstoß)
+  var INVERS = {treibhausgaseRueckgang:1};
+  var gruppeHatGew = {}; IND.forEach(function(i){ var g = gid(i.id); if(g && istGew(i)) gruppeHatGew[g] = 1; });
+  var wahlKey = function(i){ var g = gid(i.id); return (g && !gruppeHatGew[g]) ? "g"+g : "i"+i.id; };
+  var mean = function(x){ return x.reduce(function(s,v){ return s+v; },0)/x.length; };
+  var r1 = function(v){ return Math.round(Math.round(v*100)/100*10)/10; };
+  var f1 = function(v){ return v==null ? "–" : v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1}); };
+  var fz = function(i,v){ if(v==null) return "–"; var d = i.dez!=null ? i.dez : 1; return Number(v).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})+(i.suffix||""); };
+  var niedrigEins = function(i){ var L = mitRang(i), mn = Math.min.apply(null,L.map(function(z){return z.rang;})), mx = Math.max.apply(null,L.map(function(z){return z.rang;})), a = L.filter(function(z){return z.rang===mn;})[0], b = L.filter(function(z){return z.rang===mx;})[0];
+    if(a && b && a.wert!==b.wert) return a.wert<b.wert; return /niedrig|wenig|klein|gering|günstig/.test(i.rangText||""); };
+  var meinR = function(i, r, d){ return (niedrigEins(i)===(d==="n")) ? r : i.anzahl+1-r; };
+  var masz = function(i){ var e = String(i.einheit||""), k = e.search(/[.!?](\s|$)/); if(k>0 && k<260) e = e.slice(0,k); else if(e.length>200) e = e.slice(0,e.lastIndexOf(" ",197))+" …"; return esc(e); };
+  var zst0 = function(vor){ // Standard: Einheiten je Land (zusammengehörige Kennzahlen mit Wertung zählen als eine)
+    var out = {}; B.laender.forEach(function(l){ var roh = IND.filter(istGew).map(function(i){ var z = (i.laender||[]).filter(function(x){ return x.code===l.code; })[0], r = z && (vor ? z.rangVor : z.rang); return {i:i,r:r}; }).filter(function(a){ return a.r!=null && (!vor || (i2(a.i) >= 8)); }), u = {};
+      roh.forEach(function(a){ var k = gid(a.i.id) || a.i.id; (u[k] = u[k] || []).push(a.r); }); out[l.code] = Object.keys(u).map(function(k){ return mean(u[k]); }); });
+    return out; };
+  var i2 = function(i){ return (i.laender||[]).filter(function(z){ return z.rangVor!=null; }).length; };
+  var platz = function(av){ var o = {}; Object.keys(av).forEach(function(c){ o[c] = 1 + Object.keys(av).filter(function(d){ return av[d]!=null && r1(av[d]) < r1(av[c]); }).length; }); return o; };
+  var avg = function(a){ return a.length ? mean(a) : null; };
+  function rechne(){
+    var std = zst0(false), stdV = zst0(true), mine = {}, mineV = {}, k = 0, keys = {}, nu = {besser:0,schlechter:0,gleich:0}, gew = [];
+    cand.forEach(function(i){ var d = S[i.id]; if(d!=="h" && d!=="n") return; gew.push(i); k++; keys[wahlKey(i)] = 1;
+      B.laender.forEach(function(l){ var z = (i.laender||[]).filter(function(x){ return x.code===l.code; })[0]; if(!z || z.rang==null) return; var w = wahlKey(i);
+        ((mine[l.code] = mine[l.code] || {})[w] = (mine[l.code][w] || [])).push(meinR(i,z.rang,d));
+        if(z.rangVor!=null) ((mineV[l.code] = mineV[l.code] || {})[w] = (mineV[l.code][w] || [])).push(meinR(i,z.rangVor,d)); }); });
+    var out = {}, outV = {}, outS = {}, outSV = {};
+    B.laender.forEach(function(l){ var a = std[l.code].slice(), b = stdV[l.code].slice(); outS[l.code] = avg(a); outSV[l.code] = avg(b);
+      Object.keys(mine[l.code]||{}).forEach(function(w){ a.push(mean(mine[l.code][w])); }); Object.keys(mineV[l.code]||{}).forEach(function(w){ b.push(mean(mineV[l.code][w])); });
+      out[l.code] = avg(a); outV[l.code] = avg(b); });
+    return {k:Object.keys(keys).length, nk:k, gew:gew, a:out, b:outV, pa:platz(out), pb:platz(outV), sa:outS, pS:platz(outS), nStd:Math.max.apply(null,B.laender.map(function(l){ return std[l.code].length; }))};
+  }
+  var btn = function(cls){ var b = document.createElement("button"); b.type = "button"; b.className = cls; b.setAttribute("aria-expanded","false"); b.textContent = "Meine Sicht"; return b; };
+  var b1 = btn("csvb"); b1.id = "sichtbtn"; fb.appendChild(document.createTextNode(" ")); fb.appendChild(b1);
+  var b2 = btn("sichtnav"); b2.id = "sichtbtn2"; var ic = zst.querySelector(".info"); if(ic) zst.insertBefore(b2, ic); else zst.appendChild(b2);
+  var box = document.createElement("div"); box.id = "sichtbox"; box.className = "card sichtbox"; box.hidden = true; zst.parentNode.insertBefore(box, zst.nextSibling);
+  var knoepfe = function(d, attr){ return '<span class="sichtw" role="group" aria-label="Was ist besser?"><button type="button" '+attr+'="h" class="'+(d==="h"?"on":"")+'" aria-pressed="'+(d==="h")+'">höherer Wert besser</button><button type="button" '+attr+'="n" class="'+(d==="n"?"on":"")+'" aria-pressed="'+(d==="n")+'">niedrigerer Wert besser</button><button type="button" '+attr+'="x" class="'+(d===""?"on":"")+'" aria-pressed="'+(d==="")+'">egal</button></span>'; };
+  var norm = function(i){ var d = S[i.id]||""; return (d && INVERS[i.id]) ? (d==="h"?"n":"h") : d; };
+  var hinweis = function(i){ var g = gid(i.id); if(!g || !gruppeHatGew[g]) return ""; var G = ZS.filter(function(x){ return x.name===g; })[0], L = [];
+    G.ids.forEach(function(id){ var m = IND.filter(function(x){ return x.id===id; })[0]; if(m && istGew(m)) L.push(esc(m.name)+" ("+(m.typ==="hoch"?"höherer":"niedrigerer")+" Wert besser)"); });
+    return L.length ? '<span class="note sichthinw">Gehört zur Gruppe „'+esc(g)+'“, in der die Seite bereits wertet: '+L.join(", ")+'. Achte darauf, dass deine Wahl dazu passt.</span>' : ""; };
+  function render(){
+    var R = rechne(), gr = {}; cand.forEach(function(i){ (gr[i.gruppe||"Weitere"] = gr[i.gruppe||"Weitere"] || []).push(i); });
+    var h = '<h2>Meine Sicht'+(window.infoIcon?infoIcon("Die Seite wertet manche Kennzahlen bewusst nicht, weil die gewünschte Richtung Ansichtssache ist oder der Wert stark von der Struktur des Landes abhängt. Hier legst du selbst fest, ob ein höherer oder niedrigerer Wert für dich besser ist. Die Auswahl gilt nur für diese Ansicht, bleibt in deinem Browser gespeichert und verändert das Gesamtbild der Standardansicht nicht."):"")+'</h2>'
+      + '<p>Bei den Kennzahlen unten wertet die Seite nicht. <b>Sag, was für dich besser ist</b>: Die Seite rechnet dann das Gesamtbild der Bundesländer mit deiner Wertung neu. Die Auswahl hier gilt für die Bundesländer, nicht für die Startseite.</p>';
+    if(R.nk){
+      var rows = B.laender.filter(function(l){ return R.a[l.code]!=null; }).sort(function(x,y){ return R.a[x.code]-R.a[y.code]; });
+      h += '<div class="sichtres"><p><b>Gesamtbild mit deiner Sicht</b> ('+R.nk+' Kennzahl'+(R.nk===1?'':'en')+' gewählt'+(R.k<R.nk?', zusammengehörige zählen als eine':'')+'): Es zählen die '+R.nStd+' Kennzahlen mit Wertung plus deine Auswahl. Der Platz vor fünf Jahren nutzt nur Kennzahlen, für die es Zahlen von damals gibt.</p>'
+        + '<table class="sichttab"><caption class="note">Durchschnittsplatz der Bundesländer (niedriger ist besser)</caption><thead><tr><th>Land</th><th>Ø</th><th>Platz mit deiner Sicht</th><th>Standard</th><th>Seit 5 Jahren</th></tr></thead><tbody>'
+        + rows.map(function(l){ var p = R.pa[l.code], pv = R.pb[l.code], s = R.pS[l.code], d = (R.b[l.code]!=null) ? pv-p : null; return '<tr'+(window.hl===l.code?' class="at"':'')+'><td>'+esc(l.name)+'</td><td>'+f1(R.a[l.code])+'</td><td><b>'+p+'</b></td><td>'+s+'</td><td>'+(d==null?'–':d===0?'±0':(d>0?'▲ ':'▼ ')+Math.abs(d))+'</td></tr>'; }).join("")
+        + '</tbody></table><p class="note">Seit 5 Jahren: ▲/▼ = so viele Plätze besser/schlechter als vor fünf Jahren, bei gleicher Wertung.</p></div>';
+    }
+    h += '<p class="note">„Höherer Wert besser“ heißt: Ein höherer Wert der Kennzahl (siehe Einheit darunter) ist für dich besser, das Land mit dem höchsten Wert bekommt Platz 1. Bei „niedrigerer Wert besser“ ist es umgekehrt.</p>';
+    var zeile = function(i){ var d = S[i.id]||"", L = mitRang(i).slice(), info = "";
+      if(d){ var rk = L.map(function(z){ return {z:z, r:meinR(i,z.rang,d)}; }).sort(function(a,b){ return a.r-b.r; }); var best = rk[0], last = rk[rk.length-1], me = window.hl ? rk.filter(function(a){ return a.z.code===window.hl; })[0] : null;
+        info = '<span class="note sichtinfo">Nach deiner Wertung: <b>Platz 1 '+esc(best.z.name)+'</b> ('+fz(i,best.z.wert)+'), letzter '+esc(last.z.name)+' ('+fz(i,last.z.wert)+')'+(me?'; <b>'+esc(me.z.name)+' Platz '+me.r+' von '+i.anzahl+'</b>':'')+'.</span>'; }
+      var hi = L.slice().sort(function(a,b){ return a.rang-b.rang; });
+      return '<div class="sichtz" data-id="'+esc(i.id)+'"><a href="bundesland.html?id='+encodeURIComponent(i.id)+'">'+esc(i.name)+'</a><span class="note sichtmass">'+masz(i)+'</span>'+knoepfe(d,"data-d")+hinweis(i)+info+'</div>'; };
+    var gesehen = {};
+    (B.gruppen||Object.keys(gr)).forEach(function(g){ if(!gr[g]) return;
+      var teile = "", cnt = 0, offen = gr[g].some(function(i){ return S[i.id]; });
+      gr[g].forEach(function(i){ var w = wahlKey(i), gi = gid(i.id);
+        if(w.charAt(0)==="g"){ if(gesehen[gi]) return; var mem = cand.filter(function(c){ return gid(c.id)===gi; });
+          if(mem.length>1){ gesehen[gi] = 1; cnt++; var ds = mem.map(norm), gd = ds.every(function(x){ return x===ds[0]; }) ? ds[0] : null, misch = ds.indexOf("h")>=0 && ds.indexOf("n")>=0, einz = ds.some(function(x){ return x; });
+            if(einz) offen = true;
+            teile += '<div class="sichtgr"><div class="sichtz sichtall" data-gruppe="'+esc(gi)+'"><span class="sichtgn"><b>'+esc(gi)+'</b> <span class="note">(ganze Gruppe wählen: '+mem.length+' zusammengehörige Kennzahlen, zählen im Gesamtbild als eine)</span></span>'+knoepfe(gd==null?"?":gd,"data-gd")
+              + (mem.some(function(m){ return INVERS[m.id]; })?'<span class="note">Gegenläufige Kennzahlen (weniger Ausstoß ist gleichbedeutend mit mehr Rückgang) berücksichtigt die Gruppenwahl automatisch.</span>':'')
+              + (misch?'<span class="note sichtwarn">Achtung: In dieser Gruppe ist „höherer Wert besser“ und „niedrigerer Wert besser“ gemischt gewählt. Die Gruppe zählt als eine und wird im Mittel verrechnet, das kann sich widersprechen.</span>':'')+'</div>'
+              + '<details class="sichtein"'+(misch?' open':'')+'><summary>Einzelne Kennzahlen anzeigen und ändern: '+mem.map(function(m){ return esc(m.name); }).join(", ")+'</summary>'+mem.map(zeile).join("")+'</details></div>'; return; } }
+        cnt++; teile += zeile(i); });
+      h += '<details class="sichtg"'+(offen?' open':'')+'><summary><b>'+esc(g)+'</b> <span class="note">('+cnt+')</span></summary>'+teile+'</details>'; });
+    h += '<div class="sichtbar"><button type="button" class="csvb" id="sichtzu">▲ Meine Sicht zuklappen</button><button type="button" class="csvb" id="sichtgrzu">Alle Gruppen einklappen</button></div>';
+    h += '<p><button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button></p>';
+    box.innerHTML = h;
+  }
+  var toggle = function(still){ box.hidden = !box.hidden; window.__sichtBLOffen = !box.hidden; [b1,b2].forEach(function(x){ x.setAttribute("aria-expanded", String(!box.hidden)); x.classList.toggle("on", !box.hidden); }); if(!box.hidden){ render(); if(still!==true) box.scrollIntoView({behavior:"smooth",block:"nearest"}); } };
+  box.addEventListener("click", function(e){
+    var t = e.target.closest("button"); if(!t) return;
+    if(t.id==="sichtzu"){ toggle(); b2.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+    if(t.id==="sichtgrzu"){ box.querySelectorAll("details").forEach(function(d){ d.open = false; }); return; }
+    if(t.id==="sichtreset"){ S = {}; save(); render(); return; }
+    var z = t.closest(".sichtz"); if(!z) return;
+    if(t.dataset.gd!=null){ var v = t.dataset.gd; cand.forEach(function(c){ if(gid(c.id)===z.dataset.gruppe){ if(v==="x") delete S[c.id]; else S[c.id] = INVERS[c.id] ? (v==="h"?"n":"h") : v; } }); }
+    else if(t.dataset.d!=null){ if(t.dataset.d==="x") delete S[z.dataset.id]; else S[z.dataset.id] = t.dataset.d; }
+    else return;
+    save(); var key = function(d){ var m = d.querySelector("summary"); return m ? m.textContent.slice(0,50) : ""; }, open = {}; box.querySelectorAll("details").forEach(function(d){ open[key(d)] = d.open; }); render(); box.querySelectorAll("details").forEach(function(d){ var k = key(d); if(k in open) d.open = open[k]; });
+  });
+  b1.addEventListener("click", function(){ toggle(); }); b2.addEventListener("click", function(){ toggle(); });
+  if(window.__sichtBLOffen){ box.hidden = true; toggle(true); }
+};

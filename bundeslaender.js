@@ -545,6 +545,8 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
     { name: "Treibhausgase", ids: ["treibhausgase", "treibhausgaseRueckgang"] },
     { name: "Bevölkerungswachstum", ids: ["bevoelkerung", "bevoelkerung1"] },
     { name: "Vermeidbare Sterblichkeit", ids: ["sterblichkeitBehandelbar", "sterblichkeitPraeventabel"] },
+    { name: "Kaufpreise Wohnimmobilien", ids: ["kaufpreise", "kaufpreisWohnungen", "kaufpreisHaeuser"] },
+    { name: "Baubewilligungen", ids: ["baubewilligungen", "baubewilligungenNeubau"] },
   ];
   const einheitVon = id => ZUSAMMEN.find(g => g.ids.includes(id));
   const vor = u => u === "besser" ? 1 : u === "schlechter" ? -1 : 0;
@@ -620,6 +622,6 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
   const GA = rechneGesamt(ergebnis), GL = rechneGesamt(ergebnis.filter(i => i.zustaendig !== "kaum"));
   const { bilanz, seitAntritt, seitBund } = GA;
   return { aktualisiert: new Date().toISOString().slice(0, 10), beispiel: TEST, quelle: "Eurostat (Regionaldaten, NUTS 2)", jahreTrend: JAHRE_TREND, gruppen: GRUPPEN,
-    laender: LAENDER.map(l => ({ ...l, regierung: REGIERUNGEN[l.code] })), staedte: STAEDTE, regierungenStand: REGIERUNGEN_STAND, gebuehren: (() => { try { return JSON.parse(require("fs").readFileSync(__dirname + "/handdaten-bl.json", "utf8")).gebuehrenStaedte || null; } catch (e) { return null; } })(), indikatoren: ergebnis, bilanz, staedteBilanz, seitAntritt, seitBund, bilanzLand: GL.bilanz, seitAntrittLand: GL.seitAntritt, seitBundLand: GL.seitBund };
+    laender: LAENDER.map(l => ({ ...l, regierung: REGIERUNGEN[l.code] })), staedte: STAEDTE, regierungenStand: REGIERUNGEN_STAND, gebuehren: (() => { try { return JSON.parse(require("fs").readFileSync(__dirname + "/handdaten-bl.json", "utf8")).gebuehrenStaedte || null; } catch (e) { return null; } })(), indikatoren: ergebnis, zusammen: ZUSAMMEN, bilanz, staedteBilanz, seitAntritt, seitBund, bilanzLand: GL.bilanz, seitAntrittLand: GL.seitAntritt, seitBundLand: GL.seitBund };
 }
 module.exports = { berechneBundeslaender };

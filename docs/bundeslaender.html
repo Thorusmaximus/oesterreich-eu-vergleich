@@ -32,6 +32,7 @@
 <div id="app"><p>Lade Daten …</p></div>
 </main>
 <script src="bl-daten.js"></script>
+<script src="sicht-bl.js"></script>
 <script src="bl-karte.js"></script>
 <script>window.DATEN = { beispiel: !!(window.BL && window.BL.beispiel), quelle: "Eurostat", quellen: "Eurostat (Regionaldaten), Statistik Austria, AMS, Bundeskriminalamt, KSV1870, Sozialministerium und weitere", aktualisiert: (window.BL && window.BL.aktualisiert) || new Date().toISOString().slice(0,10) };</script>
 <script src="i18n.js"></script>
@@ -196,6 +197,7 @@ function seite(){
   h += '<div class="card"><p class="note">Quellen: Eurostat (Regionaldaten, NUTS 2) und weitere, je nach Kennzahl bei dieser genannt. Die Werte liegen später vor als bei den EU-Zahlen, meist mit zwei bis drei Jahren Verzögerung, und kommen zum Teil aus Stichproben, die pro Bundesland klein sind. Der Einfachheit halber werden im Bundesländer-Vergleich alle Werte als vergleichbar betrachtet. Der Vergleich zeigt, wo ein Land steht, nicht, wer dafür verantwortlich ist. Mehr dazu in der <a href="methodik.html">Methodik</a>. Kartengrundlage: Statistik Austria (data.statistik.gv.at), CC BY 4.0, vereinfacht von Flooh Perlot.</p></div>';
   h += fussnote();
   app.innerHTML = h;
+  if(window.sichtBLInit) sichtBLInit();
   app.onclick = function(e){ var an = e.target.closest && e.target.closest('[data-ans]'); if(an){ var u = new URL(location.href); if(an.getAttribute('data-ans')) u.searchParams.set('zst','land'); else u.searchParams.delete('zst'); location.href = u.toString(); return; } var zb = e.target.closest && e.target.closest('[data-z]');
   var fa = e.target.closest && e.target.closest('[data-fa]'); if(fa){ FANS = fa.getAttribute('data-fa'); FOFF = true; var yy = window.scrollY; seite(); window.scrollTo(0,yy); return; } var bt = e.target.closest && e.target.closest('.btile'); if(bt && !window.getSelection().toString() && !e.target.closest('a,button,select,input,label,.infopop,[data-i],.i,.umsch,.tabs')){ var mo = bt.querySelector('.zfoot .more'); if(mo){ if(mo.tagName==='A') location.href = mo.href; else detail(mo.getAttribute('data-id')); return; } }
   if(!zb && e.target.closest && !e.target.closest('a,button,.infopop,[data-sa],.i,[data-i]')){ var cd = e.target.closest('#app>.card'); var zc = cd && cd.querySelector(':scope>.zbtn'); if(zc && (zc.getAttribute('aria-expanded')!=='true' || e.target.closest('h2'))) zb = zc; }
