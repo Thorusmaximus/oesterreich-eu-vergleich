@@ -30,17 +30,32 @@ window.sichtInit = function(){
       res.push({i:i, d:d, jetzt:jetzt, vor:vor, tr:tr}); });
     return {res:res, nu:nu, ja:normMean(a), jb:normMean(b), a0:normMean(a0), b0:normMean(b0)};
   }
+  // Durchschnittsranking aller EU-Länder mit den gewählten Kennzahlen (Grundlage: dasselbe Ranking wie oben, ergänzt um die eigene Wahl)
+  function rangEU(){
+    var A = window.AVGBASIS; if(!A) return null; var T = {}, N = A.N, r1 = function(v){ return Math.round(v*10)/10; };
+    Object.keys(A.S).forEach(function(k){ T[k] = {name:A.S[k].name, sum:A.S[k].sum, n:A.S[k].n}; });
+    var k = 0;
+    cand.forEach(function(i){ var d = S[i.id]; if(d!=="h"&&d!=="n") return; if(!(i.laender||[]).length) return; k++; N++;
+      i.laender.forEach(function(c){ if(c.rank==null) return; var r = (c.rankMid!=null?c.rankMid:c.rank), niedrigEins = i.beste.value < i.schlechteste.value; if(niedrigEins !== (d==="n")) r = i.anzahlLaender + 1 - r;
+        var s = T[c.code] || (T[c.code] = {name:c.name,sum:0,n:0}); s.sum += r/i.anzahlLaender; s.n++; }); });
+    var mk = function(St, NN){ var L = Object.keys(St).map(function(c){ return {code:c,name:St[c].name,avg:St[c].sum/St[c].n*27,n:St[c].n}; }).filter(function(x){ return x.n >= Math.max(10, NN*0.6); }).sort(function(a,b){ return a.avg-b.avg; });
+      L.forEach(function(x){ x.pl = L.filter(function(y){ return r1(y.avg) < r1(x.avg); }).length + 1; }); return L; };
+    return {mit: mk(T,N), std: A.L, k:k, N:N};
+  }
   function render(){
     var R = rechne(), gr = {}; cand.forEach(function(i){ (gr[i.gruppe||"Weitere"] = gr[i.gruppe||"Weitere"] || []).push(i); });
     var h = '<h2>Meine Sicht'+(window.infoIcon?infoIcon("Die Seite wertet manche Kennzahlen bewusst nicht, weil die gewünschte Richtung Ansichtssache ist. Hier legst du selbst fest, ob ein höherer oder niedrigerer Wert für dich besser ist. Die Auswahl gilt nur für diese Ansicht, bleibt in deinem Browser gespeichert und verändert die Standardansicht nicht."):"")+'</h2>'
       + '<p>Bei den Kennzahlen unten wertet die Seite nicht, weil die Meinungen auseinandergehen. <b>Sag, was für dich besser ist</b>: Die Seite rechnet dann Österreichs Platz in der EU und die Entwicklung seit dem Amtsantritt nach deiner Wertung neu.</p>';
+    var eu = ""; try{ var E = R.res.length ? rangEU() : null; if(E){ var f1 = function(v){ return v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1}); }, at = E.mit.filter(function(x){ return x.code==="AT"; })[0], at0 = E.std.filter(function(x){ return x.code==="AT"; })[0];
+      if(at && at0) eu = '<p><b>Durchschnittsranking der EU-Länder mit deiner Sicht:</b> Österreich liegt auf <b>Platz '+at.pl+' von '+E.mit.length+'</b> (Ø '+f1(at.avg)+'), im Standard-Ranking auf Platz '+at0.pl+' von '+E.std.length+'. Es zählen alle Kennzahlen mit Wertung plus deine '+E.k+' gewählten.</p>'
+        + '<details class="sichtg"><summary>Alle Länder mit deiner Sicht anzeigen</summary><ol class="sichtrang">'+E.mit.map(function(x){ var s0 = E.std.filter(function(y){ return y.code===x.code; })[0]; return '<li'+(x.code==="AT"?' class="at"':'')+'><span class="p">'+x.pl+'</span> <span class="n">'+esc(x.name)+'</span> <b>Ø '+f1(x.avg)+'</b>'+(s0?'<small class="note"> Standard: Platz '+s0.pl+'</small>':'')+'</li>'; }).join("")+'</ol></details>'; } }catch(err){ eu = ""; }
     var n = R.res.length, dif = function(a,b){ if(a==null||b==null) return "–"; var d=a-b; return (d>0?"+":d<0?"−":"±")+Math.abs(d).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2}); };
     if(n){
       h += '<div class="sichtres"><p><b>Seit dem Amtsantritt, nach deiner Wertung</b> ('+n+' Kennzahl'+(n===1?'':'en')+' gewählt): <b class="good">'+R.nu.besser+' besser</b> · <b class="bad">'+R.nu.schlechter+' schlechter</b> · '+R.nu.gleich+' unverändert</p>'
         + '<table class="sichttab"><caption class="note">Österreichs Durchschnittsplatz in der EU (umgerechnet auf 27 Länder, niedriger ist besser)</caption><thead><tr><th></th><th>bei Amtsantritt</th><th>heute</th><th>Änderung</th></tr></thead><tbody>'
         + '<tr><td>Nur Kennzahlen mit Wertung</td><td>'+f1(R.b0)+'</td><td>'+f1(R.a0)+'</td><td>'+dif(R.a0,R.b0)+'</td></tr>'
         + '<tr><td><b>Mit deiner Sicht</b></td><td>'+f1(R.jb)+'</td><td>'+f1(R.ja)+'</td><td>'+dif(R.ja,R.jb)+'</td></tr></tbody></table>'
-        + '<p class="note">Plus bedeutet: im Durchschnitt ein schlechterer Platz als beim Amtsantritt.</p></div>';
+        + '<p class="note">Plus bedeutet: im Durchschnitt ein schlechterer Platz als beim Amtsantritt.</p>'+eu+'</div>';
     }
     h += '<p class="note">„Höherer Wert besser“ heißt: Ein höherer Wert der Kennzahl (siehe Zahl und Einheit darunter) ist für dich besser, der höchste Wert bekommt Platz 1. Bei „niedrigerer Wert besser“ ist es umgekehrt.</p>';
     var gr2 = gr;
