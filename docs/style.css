@@ -810,3 +810,8 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 #zst .sichtnav{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:600}
 #zst .sichtnav::before{content:"✦ ";color:var(--eu)}
 #zst .sichtnav.on{background:var(--card);color:var(--ink);border-color:var(--eu);font-weight:700}
+
+.sichttab{width:100%;border-collapse:collapse;font-size:.85rem;margin:6px 0}.sichttab caption{text-align:left;padding-bottom:4px}
+.sichttab th,.sichttab td{padding:4px 6px;text-align:right;border-bottom:1px solid var(--line)}.sichttab th:first-child,.sichttab td:first-child{text-align:left}.sichttab th{font-weight:600;font-size:.76rem;color:var(--mut)}
+.sichtbox{color:var(--ink);background:var(--card)}
+.sichttab td:first-child,.sichttab th:first-child{width:34%}

@@ -31,16 +31,21 @@ window.sichtInit = function(){
   function render(){
     var R = rechne(), gr = {}; cand.forEach(function(i){ (gr[i.gruppe||"Weitere"] = gr[i.gruppe||"Weitere"] || []).push(i); });
     var h = '<h2>Meine Sicht'+(window.infoIcon?infoIcon("Die Seite wertet manche Kennzahlen bewusst nicht, weil die gewünschte Richtung Ansichtssache ist. Hier legst du selbst fest, ob ein höherer oder niedrigerer Wert für dich besser ist. Die Auswahl gilt nur für diese Ansicht, bleibt in deinem Browser gespeichert und verändert die Standardansicht nicht."):"")+'</h2>'
-      + '<p class="note">Für Kennzahlen ohne Wertung kannst du festlegen, was für dich besser ist. Daraus rechnet die Seite Platz und Entwicklung seit dem Amtsantritt neu. Die Standardansicht der Seite bleibt unverändert, die Auswahl bleibt nur in deinem Browser.</p>';
-    var n = R.res.length;
+      + '<p>Bei den Kennzahlen unten wertet die Seite nicht, weil die Meinungen auseinandergehen. <b>Sag, was für dich besser ist</b>: Die Seite rechnet dann Österreichs Platz in der EU und die Entwicklung seit dem Amtsantritt nach deiner Wertung neu.</p>';
+    var n = R.res.length, dif = function(a,b){ if(a==null||b==null) return "–"; var d=a-b; return (d>0?"+":d<0?"−":"±")+Math.abs(d).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2}); };
     if(n){
-      h += '<div class="sichtres"><p><b>Nach deiner Sicht ('+n+' Kennzahlen gewählt):</b> seit dem Amtsantritt <b class="good">'+R.nu.besser+' besser</b>, <b class="bad">'+R.nu.schlechter+' schlechter</b>, '+R.nu.gleich+' unverändert.</p>'
-        + '<p class="note">Durchschnittsplatz über alle Kennzahlen mit Wertung und deine gewählten, umgerechnet auf 27 Länder: <b>heute '+f1(R.ja)+'</b>, bei Amtsantritt '+f1(R.jb)+'. Nur mit den gewerteten Kennzahlen: heute '+f1(R.a0)+', bei Amtsantritt '+f1(R.b0)+'. Platz 1 ist der beste.</p></div>';
+      h += '<div class="sichtres"><p><b>Seit dem Amtsantritt, nach deiner Wertung</b> ('+n+' Kennzahl'+(n===1?'':'en')+' gewählt): <b class="good">'+R.nu.besser+' besser</b> · <b class="bad">'+R.nu.schlechter+' schlechter</b> · '+R.nu.gleich+' unverändert</p>'
+        + '<table class="sichttab"><caption class="note">Österreichs Durchschnittsplatz in der EU (umgerechnet auf 27 Länder, niedriger ist besser)</caption><thead><tr><th></th><th>bei Amtsantritt</th><th>heute</th><th>Änderung</th></tr></thead><tbody>'
+        + '<tr><td>Nur Kennzahlen mit Wertung</td><td>'+f1(R.b0)+'</td><td>'+f1(R.a0)+'</td><td>'+dif(R.a0,R.b0)+'</td></tr>'
+        + '<tr><td><b>Mit deiner Sicht</b></td><td>'+f1(R.jb)+'</td><td>'+f1(R.ja)+'</td><td>'+dif(R.ja,R.jb)+'</td></tr></tbody></table>'
+        + '<p class="note">Plus bedeutet: im Durchschnitt ein schlechterer Platz als beim Amtsantritt.</p></div>';
     }
+    h += '<p class="note">Bei jeder Kennzahl gilt dein Platz 1 = der beste Wert nach deiner Wahl.</p>';
+    var gr2 = gr;
     Object.keys(gr).forEach(function(g){
       h += '<details class="sichtg"'+(gr[g].some(function(i){ return S[i.id]; })?' open':'')+'><summary><b>'+esc(g)+'</b> <span class="note">('+gr[g].length+')</span></summary>';
       gr[g].forEach(function(i){ var d = S[i.id]||"", r = R.res.filter(function(x){ return x.i===i; })[0];
-        var info = r ? '<span class="note sichtinfo">Platz '+r.jetzt+' von '+i.anzahlLaender+(r.vor!=null?' (bei Amtsantritt '+r.vor+')':'')+(r.tr?', '+(r.tr==="besser"?'<b class="good">besser</b>':r.tr==="schlechter"?'<b class="bad">schlechter</b>':'unverändert'):'')+'</span>' : '';
+        var info = r ? '<span class="note sichtinfo">Österreich nach deiner Wertung: <b>Platz '+r.jetzt+' von '+i.anzahlLaender+'</b>'+(r.vor!=null?', beim Amtsantritt Platz '+r.vor:'')+(r.tr?' → '+(r.tr==="besser"?'<b class="good">besser</b>':r.tr==="schlechter"?'<b class="bad">schlechter</b>':'unverändert'):'')+'</span>' : '';
         h += '<div class="sichtz" data-id="'+esc(i.id)+'"><a href="indikator.html?id='+encodeURIComponent(i.id)+'">'+esc(i.name)+'</a>'
           + '<span class="sichtw" role="group" aria-label="Was ist besser?"><button type="button" data-d="h" class="'+(d==="h"?"on":"")+'" aria-pressed="'+(d==="h")+'">höher ist besser</button><button type="button" data-d="n" class="'+(d==="n"?"on":"")+'" aria-pressed="'+(d==="n")+'">niedriger ist besser</button><button type="button" data-d="" class="'+(d===""?"on":"")+'" aria-pressed="'+(d==="")+'">egal</button></span>'+info+'</div>'; });
       h += '</details>'; });
