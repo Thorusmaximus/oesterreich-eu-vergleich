@@ -130,7 +130,7 @@ var FQ="", FG="", FW="", FZ="", FOFF=false, FANS="", NEU_TAGE=30;
 (function(){ try{ var nv=(performance.getEntriesByType("navigation")[0]||{}).type, s=sessionStorage.getItem("blf"); if(s && nv==="back_forward"){ var o=JSON.parse(s); FQ=o.q||""; FG=o.g||""; FW=o.w||""; FZ=o.z||""; FANS=o.a||""; FOFF=!!o.o; if(o.h && !hl) hl=o.h; } else if(nv!=="back_forward") sessionStorage.removeItem("blf"); }catch(e){} })();
 function blfSpeichern(){ try{ sessionStorage.setItem("blf", JSON.stringify({q:FQ,g:FG,w:FW,z:FZ,a:FANS,o:FOFF,h:hl})); }catch(e){} }
 function istNeuK(i){ return !!i.seit && (Date.now()-new Date(i.seit+"T12:00:00Z").getTime()) <= NEU_TAGE*864e5; }
-function istNeuBL(i){ return !!i.geaendert && (Date.now()-new Date(i.geaendert+"T12:00:00Z").getTime()) <= NEU_TAGE*864e5; }
+function istNeuBL(i){ return istNeuK(i); }
 function gruppenSieger(l){ // Bundesland(er) mit dem besten Durchschnittsplatz der Kennzahlen mit Wertung in dieser Gruppe
   var s = {}, n = {};
   l.forEach(function(i){ if(i.typ==="neutral") return; i.laender.forEach(function(z){ if(z.rang==null) return; s[z.code]=(s[z.code]||0)+z.rang; n[z.code]=(n[z.code]||0)+1; }); });
@@ -189,8 +189,8 @@ function seite(){
   h += '<div class="leiste">'+filterBar()+'</div><p class="note fzahl" id="fzahl" aria-live="polite"></p>';
   var versteckt = B.indikatoren.filter(function(i){ return i.ausgeblendet; });
   if(FANS){ var al = B.indikatoren.filter(function(i){ return !i.ausgeblendet && (FANS==="az" || istNeuBL(i)); });
-    al.sort(function(x,y){ if(FANS==="neu" && x.geaendert!==y.geaendert) return x.geaendert<y.geaendert?1:-1; var px=paarBL(x.id), py=paarBL(y.id); return (px?px.titel:x.name).localeCompare(py?py.titel:y.name,"de"); });
-    h += '<section class="gruppe" data-g="'+FANS+'"><h2 class="gh">'+(FANS==="az"?"Alle Kennzahlen (A–Z)":"Neu")+'</h2>'+(FANS==="neu"?'<p class="note">Kennzahlen, deren Zahlen in den letzten '+NEU_TAGE+' Tagen neu aufgenommen oder geändert wurden.</p>':'')+(al.length?kartenListe(al):'<p class="note">Keine neuen Kennzahlen in den letzten '+NEU_TAGE+' Tagen.</p>')+'</section>';
+    al.sort(function(x,y){ if(FANS==="neu" && x.seit!==y.seit) return x.seit<y.seit?1:-1; var px=paarBL(x.id), py=paarBL(y.id); return (px?px.titel:x.name).localeCompare(py?py.titel:y.name,"de"); });
+    h += '<section class="gruppe" data-g="'+FANS+'"><h2 class="gh">'+(FANS==="az"?"Alle Kennzahlen (A–Z)":"Neu")+'</h2>'+(FANS==="neu"?'<p class="note">Kennzahlen, die in den letzten '+NEU_TAGE+' Tagen neu auf die Seite gekommen sind.</p>':'')+(al.length?kartenListe(al):'<p class="note">Keine neuen Kennzahlen in den letzten '+NEU_TAGE+' Tagen.</p>')+'</section>';
   } else
   B.gruppen.forEach(function(g){ var l = B.indikatoren.filter(function(i){ return i.gruppe===g && !i.ausgeblendet; }), vl = versteckt.filter(function(i){ return i.gruppe===g; }); if(!l.length && !vl.length) return;
     var gs = gruppenSieger(l); h += '<section class="gruppe" data-g="'+g+'"><h2 class="gh">'+g+(gs?' <span class="gpk" title="Bestes Bundesland dieser Gruppe: bester Durchschnittsplatz der Kennzahlen mit Wertung (Ø '+String(gs.v).replace('.',',')+')">'+pokal(1)+gs.namen.join(', ')+'</span>':'')+'</h2>'+kartenListe(l, g==="Wohnen und Kosten" && !ZSTL ? gebTile() : "")+(vl.length?'<div class="vtiles"><p class="note vnote"><span class="vt">Ältere Daten (vor 2024)</span><small>zählen nicht im Gesamtbild</small></p>'+kartenListe(vl)+'</div>':'')+'</section>'; });
