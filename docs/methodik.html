@@ -15,7 +15,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=a5c77e8b">
+<link rel="stylesheet" href="style.css?v=20255249">
 </head>
 <body>
 <main>
@@ -23,9 +23,10 @@
 <div id="app"><p>Lade Daten …</p></div>
 </main>
 <script src="daten.js"></script>
+<script src="bl-daten.js"></script>
 <script src="aenderungen.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=10d0bce7"></script>
+<script src="common.js?v=2ff7f1b7"></script>
 <script>
 var app = document.getElementById("app");
 if(!D){ app.innerHTML = '<p class="warn">Keine Daten gefunden.</p>'; }
@@ -69,6 +70,14 @@ else {
     + '<p>Statistiken erscheinen mit Verzögerung. Bei manchen Kennzahlen liegt der jüngste Wert deshalb noch vor dem Amtsantritt. Diese tragen den Vermerk <span class="lage vor">vor Amtsantritt</span> und zeigen die Lage davor, nicht die Entwicklung seither. Liegt der Datenstand im Jahr des Amtsantritts (etwa das Gesamtjahr 2025), gibt es keinen Vermerk. Der Wert enthält dann aber auch Monate vor dem 3.3.2025.</p>'
     + '<p>Gibt es von Eurostat noch keine Daten ab 2025, wird die Kennzahl ausgeblendet. Über den Filter „ausgeblendet“ und den Hinweis bei der jeweiligen Gruppe lässt es sich auf der Startseite trotzdem anzeigen. Wo Statistik Austria oder eine andere österreichische Quelle neuere Zahlen hat, steht sie mit österreichischer Flagge zusätzlich bei der Kennzahl. Sie fließt nicht ins Ranking ein, weil es für die anderen Länder kein Gegenstück gibt.</p></div>';
 
+  (function(){ var n={}, nb={}; D.indikatoren.forEach(function(i){ var k=qualitaetKey(i); n[k]=(n[k]||0)+1; }); (window.BL?BL.indikatoren:[]).forEach(function(i){ var k=qualitaetKey(i,true); nb[k]=(nb[k]||0)+1; });
+    var li=function(c){ return '<ul>'+Object.keys(QUALITAET).filter(function(k){ return c[k]; }).map(function(k){ return '<li><b>'+QUALITAET[k][0]+'</b> ('+c[k]+'): '+QUALITAET[k][1]+'</li>'; }).join('')+'</ul>'; };
+    h += '<div class="card" id="qualitaet"><h2>Quellenqualität und Daten herunterladen</h2>'
+      + '<p>Jede Kennzahl trägt ein Kennzeichen, wie belastbar ihre Quelle ist. Es steht in der Methodik der Kennzahl und bei den Bundesländern unter „Einordnung und Quelle“. Es sagt nichts über die Richtigkeit eines einzelnen Wertes, sondern über die Art der Quelle.</p>'
+      + '<p><b>Österreich im EU-Vergleich ('+D.indikatoren.length+' Kennzahlen):</b></p>'+li(n)
+      + (window.BL ? '<p><b>Bundesländer ('+BL.indikatoren.length+' Kennzahlen):</b></p>'+li(nb) : '')
+      + '<p>Alle Kennzahlen mit Wert, Platz, Wertung, Datenstand, Quelle und Quellenqualität gibt es als CSV (Semikolon, Dezimalkomma, UTF-8, für Excel geeignet):</p>'
+      + '<p><button type="button" class="csvb" onclick="csvAlleAT()">Österreich im EU-Vergleich (CSV)</button> <button type="button" class="csvb" onclick="csvAlleBL()">Bundesländer (CSV)</button></p></div>'; })();
   h += '<div class="card"><h2>Bundesländer</h2>'
     + '<p>Die Seite „Bundesländer“ vergleicht die neun Länder untereinander, nicht mit der EU. Die Zahlen sind Regionaldaten von Eurostat (NUTS 2). Sie kommen meist zwei bis drei Jahre später als die nationalen Werte, und manche stammen aus Stichproben, die pro Bundesland klein sind. Der Einfachheit halber werden alle Werte als vergleichbar betrachtet, auch wenn Besonderheiten wie Pendlerströme, Tourismus oder die Lage in den Alpen sie beeinflussen.</p>'
     + '<p>Der <b>Trend</b> vergleicht den jüngsten Wert mit dem von vor fünf Jahren, für alle Länder im selben Zeitraum, unabhängig davon, wann die jeweilige Landesregierung ins Amt kam. Als Schwelle gilt wie bei den EU-Werten 3 % des österreichischen Werts, die Bevölkerung wird ohne Wertung nach Prozent verglichen.</p>'
@@ -108,10 +117,11 @@ else {
       var quelle = (i.art==="rating" ? "Presseberichte, Agenturen (von Hand)" : (i.quelle || D.quelle)) + (i.datensatz ? ' (Tabelle '+i.datensatz+')' : '');
       if(i.quelleUrl) quelle = '<a href="'+i.quelleUrl+'" rel="noopener">'+quelle+'</a>';
       var l = amtsLage(i);
+      var ql = qualitaet(i);
       var stand = i.periode ? 'Stand '+periode(i.periode)+(l==="vor" ? ' <span class="lage vor">vor Amtsantritt</span>' : l==="teil" ? ' (Zeitraum enthält den Amtsantritt)' : '') : '';
       h += '<div class="mi"><a href="indikator.html?id='+encodeURIComponent(i.id)+'"><b>'+i.name+'</b></a>'
         + (i.ausgeblendet ? ' <span class="lage">ausgeblendet</span>' : '')
-        + '<div class="note"><b>Besser:</b> '+besser+(i.umstritten && i.typ!=='neutral' ? ' (umstritten, siehe Hinweis bei der Kennzahl)' : '')
+        + '<div class="note"><b>Besser:</b> '+besser+(i.umstritten && i.typ!=='neutral' ? ' (umstritten, siehe Hinweis bei der Kennzahl)' : '')+' · <b>Quellenqualität:</b> '+ql[0]
         + (i.schwelle!=null && i.typ!=="neutral" ? '. <b>Schwelle:</b> '+i.schwelle.toLocaleString("de-DE")+' '+(i.diffEinheit||"%")+(i.schwelleArt==="relativ" ? ' (3 % des EU-Durchschnitts)' : ' (fest)') : '')
         + (i.rangText ? '. '+i.rangText : '')+'</div>'
         + '<div class="note">'+stand+(stand ? '. ' : '')+'<b>Quelle:</b> '+quelle+'</div></div>';

@@ -50,7 +50,7 @@
   };
 
   var UI = {
-    "Regierungstracker Österreich":"Austria Government Tracker","Österreich im EU-Vergleich: Platz unter 27 Ländern und Entwicklung seit dem Regierungsantritt.":"Austria in the EU comparison: rank among 27 countries and development since the government took office.",
+    "Daten als CSV":"Data as CSV","Quellenqualität":"Source quality","Quellenqualität und Daten herunterladen":"Source quality and data download","Österreich im EU-Vergleich (CSV)":"Austria in the EU comparison (CSV)","Bundesländer (CSV)":"Federal states (CSV)","Regierungstracker Österreich":"Austria Government Tracker","Österreich im EU-Vergleich: Platz unter 27 Ländern und Entwicklung seit dem Regierungsantritt.":"Austria in the EU comparison: rank among 27 countries and development since the government took office.",
     "Österreich":"Austria","Bundesländer":"Federal states","Beschlüsse":"Decisions","Impressum":"Imprint","Methodik":"Methodology",
     "Wie steht Österreich seit dem Regierungswechsel (3.3.2025) da?":"How is Austria doing since the change of government (3 Mar 2025)?",
     "verbessert":"improved","verschlechtert":"worsened","unverändert":"unchanged","ohne Wertung":"not rated","Ohne Wertung":"Not rated","Unverändert":"Unchanged",

@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=a5c77e8b">
+<link rel="stylesheet" href="style.css?v=20255249">
 </head>
 <body>
 <main>
@@ -37,7 +37,7 @@
 <script src="daten.js"></script>
 <script src="deko.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=10d0bce7"></script>
+<script src="common.js?v=2ff7f1b7"></script>
 <script>
 var app = document.getElementById("app");
 // Kennzahlen ohne Daten ab 2025 sind ausgeblendet (sie erscheinen automatisch wieder, sobald es neuere Daten gibt)
@@ -170,7 +170,7 @@ else {
   h += '<div class="leiste"><button class="fbtn" id="fbtn" aria-expanded="false" aria-controls="fbox" aria-label="Kennzahlen filtern"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 6h5M14 6h7M3 12h9M18 12h3M3 18h3M12 18h9"/><circle cx="11" cy="6" r="2.4"/><circle cx="15" cy="12" r="2.4"/><circle cx="9" cy="18" r="2.4"/></svg><span>Filter</span><i class="fdot" id="fdot" hidden></i></button><div class="fbox bfbox" id="fbox">'
   + '<span class="note fans" role="group" aria-label="Anzeige">Anzeige <button type="button" data-fa="" class="on">Nach Gruppen</button><button type="button" data-fa="__az">Alle (A–Z)</button><button type="button" data-fa="__neu">Neu</button></span> '
   + '<label class="note">Gruppe <select id="fg"><option value="">alle</option>'+GRUPPEN.map(function(g){ return '<option value="'+g+'">'+g+'</option>'; }).join('')+'</select></label> '
-  + '<label class="note">Wertung <select id="fw"><option value="">alle</option><option value="__bew">mit Wertung</option><option value="__neutral">ohne Wertung</option></select></label></div>'
+  + '<label class="note">Wertung <select id="fw"><option value="">alle</option><option value="__bew">mit Wertung</option><option value="__neutral">ohne Wertung</option></select></label> <button type="button" class="csvb" onclick="csvAlleAT()">Daten als CSV</button></div>'
   + '<div class="suche"><input type="search" id="suche" placeholder="Kennzahl suchen" aria-label="Kennzahl suchen" autocomplete="off"></div></div>' + gruppenHtml;
   h += fussnote();
   app.innerHTML = h;

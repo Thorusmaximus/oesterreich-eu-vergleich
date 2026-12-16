@@ -15,7 +15,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=a5c77e8b">
+<link rel="stylesheet" href="style.css?v=20255249">
 </head>
 <body>
 <main>
@@ -25,7 +25,7 @@
 <script src="daten.js"></script>
 <script src="deko.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=10d0bce7"></script>
+<script src="common.js?v=2ff7f1b7"></script>
 <script>
 var app = document.getElementById("app");
 var id = new URLSearchParams(location.search).get("id");
@@ -457,6 +457,7 @@ function bindChart(){
   else if(ind.quelle){ q=ind.quelleUrl?'<a href="'+esc(ind.quelleUrl)+'" target="_blank" rel="noopener">'+esc(ind.quelle)+'</a>':esc(ind.quelle); }
   if(ind.erklaerung) rows.push(["Was wird gemessen", esc(ind.erklaerung)]);
   if(q) rows.push(["Datenquelle", q+(ds.length?' (EU-Statistikamt, Meldungen der nationalen Statistikämter)':'')]);
+  if(ind.oesterreich||ind.art){ var ql=qualitaet(ind); rows.push(["Quellenqualität", '<b>'+ql[0]+'.</b> '+ql[1]]); }
   var takt={monat:"monatlich",quartal:"vierteljährlich",halbjahr:"halbjährlich",jahr:"jährlich"}[ind.takt]||"";
   var z=[], pp=function(t){ return /^\d{4}/.test(String(t)) ? periode(t) : String(t); }; if(takt && (ds.length||ind.quelleName)) z.push("Die Daten werden "+takt+" veröffentlicht.");
   if(ind.periode) z.push("Aktueller Stand: "+pp(ind.periode)+(ind.vorherPeriode&&ind.oesterreich?", Vergleichsstand davor: "+pp(ind.vorherPeriode):"")+".");

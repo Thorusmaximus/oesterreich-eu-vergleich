@@ -16,7 +16,7 @@
 <meta property="og:description" content="Die neun Bundesländer im Vergleich.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=a5c77e8b">
+<link rel="stylesheet" href="style.css?v=20255249">
 </head>
 <body>
 <main>
@@ -35,7 +35,7 @@
 <script src="bl-karte.js"></script>
 <script>window.DATEN = { beispiel: !!(window.BL && window.BL.beispiel), quelle: "Eurostat", quellen: "Eurostat (Regionaldaten), Statistik Austria, AMS, Bundeskriminalamt, KSV1870, Sozialministerium und weitere", aktualisiert: (window.BL && window.BL.aktualisiert) || new Date().toISOString().slice(0,10) };</script>
 <script src="i18n.js"></script>
-<script src="common.js?v=10d0bce7"></script>
+<script src="common.js?v=2ff7f1b7"></script>
 <script src="bl-common.js?v=f73111b6"></script>
 <script src="bl-karte-ui.js"></script>
 <script>
@@ -66,14 +66,15 @@ function gesamt(){
   var n = B.bilanz.length ? B.bilanz[0].n : 0;
   var h = '<div class="card" id="gesamtbild"><h2>Gesamtbild'+infoIcon("Ø = Durchschnitt der Plätze eines Landes über alle Kennzahlen mit Wertung (derzeit "+n+"). Ein niedriger Durchschnitt heißt: häufig weit vorne. Jede Kennzahl zählt gleich viel, ähnliche Kennzahlen (zum Beispiel die Lebenserwartung bei Geburt und mit 65) zählen zusammen als eine, mit dem Mittel ihrer Plätze. Platz 1 hat den besten Durchschnitt aller Plätze. Verglichen wird, wo ein Land steht, nicht, wie es zu der Lage kam. Die meisten Kennzahlen (zum Beispiel Lebenserwartung, Armut oder Wirtschaftsleistung) hängen nur teilweise von der Landespolitik ab, das Gesamtbild bewertet deshalb nicht die Arbeit einer Landesregierung. Wie weit das Land eine Kennzahl beeinflussen kann (direkt, teils, kaum), steht bei jeder Kennzahl. Der Pokal gilt für die ersten drei Plätze. Länder mit gleichem Durchschnitt (auf eine Dezimalstelle gerundet, wie angezeigt) teilen sich den besseren Platz und damit auch den Pokal. Kennzahlen ohne Wertung (zum Beispiel Bevölkerung oder Ärzte) gehen nicht ein. Die Platzveränderung (▲ besser, ▼ schlechter) vergleicht mit dem Gesamtbild vor fünf Jahren, berechnet aus den damaligen Plätzen derselben Kennzahlen. Die Zahlen rechts zählen, bei wie vielen Kennzahlen sich das Land in den letzten fünf Jahren verbessert (↑) oder verschlechtert (↓) hat. Ein Tipp auf ein Land zeigt, bei welchen Kennzahlen.")+'</h2>';
   h += '<div class="gz gzh" aria-hidden="true"><span></span><span class="note">Heute</span><span class="gzs note">Seit 5 Jahren</span></div>';
+  h += '<div class="gz gzh gzh2" aria-hidden="true"><span></span><span></span><span class="note gzp">Platz</span><span class="note gzk">Kennzahlen</span></div>';
   h += B.bilanz.filter(function(b,ix){ return AUF.ges || ix===0; }).map(function(b){ var l = B.laender.filter(function(x){return x.code===b.code})[0];
     var key = "gesamt|"+b.code, klick = !!b.besserListe, offen = klick && SA_OFFEN===key;
-    var z = '<div class="gz'+(klick?" sg":"")+(hl===b.code?" at":"")+'"'+(klick?' data-sa="'+key+'" tabindex="0" role="button" aria-expanded="'+offen+'"':'')+'><span><b>'+b.platz+'.</b> '+pokal(b.platz)+b.name+'</span><span class="note">Ø '+b.durchschnittsrang.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1})+'</span><span class="note">'+(b.platzVor!=null?(b.platzVor===b.platz?'±0':(b.platzVor>b.platz?'▲ ':'▼ ')+Math.abs(b.platzVor-b.platz)):'')+'</span><span class="good">'+b.besser+' ↑</span><span class="bad">'+b.schlechter+' ↓</span></div>';
+    var z = '<div class="gz'+(klick?" sg":"")+(hl===b.code?" at":"")+'"'+(klick?' data-sa="'+key+'" tabindex="0" role="button" aria-expanded="'+offen+'"':'')+'><span><b>'+b.platz+'.</b> '+pokal(b.platz)+b.name+'</span><span class="note">Ø '+b.durchschnittsrang.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1})+'</span><span class="note gzpl'+(b.platzVor!=null&&b.platzVor!==b.platz?(b.platzVor>b.platz?' up':' dn'):'')+'">'+(b.platzVor!=null?(b.platzVor===b.platz?'±0':(b.platzVor>b.platz?'▲ ':'▼ ')+Math.abs(b.platzVor-b.platz)):'')+'</span><span class="gzc"><span class="good">'+b.besser+' ↑</span> <span class="bad">'+b.schlechter+' ↓</span></span></div>';
     if(offen){ var lk = function(l,t){ return l.length ? l.map(function(i){ return kmLink(i,t); }).join(", ") : "keine"; };
       z += '<p class="note sad"><b>Letzte fünf Jahre, '+b.n+' Kennzahlen ('+b.unveraendert+' unverändert).</b><br><b>Verbessert:</b> '+lk(b.besserListe,"gut")+'<br><b>Verschlechtert:</b> '+lk(b.schlechterListe,"schlecht")+'</p>'; }
     return z;
   }).join("");
-  h += '<p class="note gslegende"><b>Seit 5 Jahren:</b> ▲/▼ = Platz besser/schlechter als vor fünf Jahren, ↑/↓ = Zahl der Kennzahlen, bei denen sich das Land verbessert/verschlechtert hat.</p>';
+  h += '<p class="note gslegende"><b>Seit 5 Jahren, Spalte „Platz“:</b> ▲/▼ = so viele Plätze besser/schlechter im Gesamtbild als vor fünf Jahren. <b>Spalte „Kennzahlen“:</b> ↑/↓ = bei so vielen einzelnen Kennzahlen hat sich das Land verbessert/verschlechtert.</p>';
   return h + '<p class="note gshint">Beschreibt, wo ein Land steht, nicht die Arbeit der Landesregierung: Die meisten Kennzahlen hängen nur teilweise von der Landespolitik ab.</p>' + zbtn("ges",0,"Alle "+B.bilanz.length) + '</div>';
 }
 var SA_OFFEN = "";
@@ -141,7 +142,7 @@ function filterBar(){
    + '<div class="fbox bfbox'+(FOFF?" offen":"")+'" id="fbox"><span class="note fans" role="group" aria-label="Anzeige">Anzeige <button type="button" data-fa="" class="'+(FANS===""?"on":"")+'">Nach Gruppen</button><button type="button" data-fa="az" class="'+(FANS==="az"?"on":"")+'">Alle (A–Z)</button><button type="button" data-fa="neu" class="'+(FANS==="neu"?"on":"")+'">Neu</button></span> <label class="note">Gruppe <select id="fg"><option value="">alle</option>'+B.gruppen.map(function(g){return o(g,g,FG);}).join("")+'</select></label> '
    + '<label class="note">Wertung <select id="fw">'+o("","alle",FW)+o("mit","mit Wertung",FW)+o("ohne","ohne Wertung",FW)+'</select></label> '
    + '<label class="note">Zuständigkeit des Landes <select id="fz">'+o("","alle",FZ)+o("direkt","direkt",FZ)+o("teils","teilweise",FZ)+o("kaum","kaum",FZ)+'</select></label> '
-   + '<label class="note hlw">Bundesland hervorheben <select id="hl"><option value="">keines</option>'+B.laender.map(function(l){ return '<option value="'+l.code+'"'+(hl===l.code?" selected":"")+'>'+l.name+'</option>'; }).join("")+'</select></label></div>';
+   + '<label class="note hlw">Bundesland hervorheben <select id="hl"><option value="">keines</option>'+B.laender.map(function(l){ return '<option value="'+l.code+'"'+(hl===l.code?" selected":"")+'>'+l.name+'</option>'; }).join("")+'</select></label> <button type="button" class="csvb" onclick="csvAlleBL()">Daten als CSV</button></div>';
 }
 function nrm(s){ return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss'); }
 function filtere(){

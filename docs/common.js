@@ -295,3 +295,44 @@ window.RANKGRUPPEN = [
       {id:"arztverzicht",name:"Verzicht auf Arztbesuch",ids:["ungedeckterBedarf","wartezeitVerzicht"]},
       {id:"bildung",name:"Bildungsniveau",ids:["schulabbrecher","sekundarabschluss"]}
     ];
+
+/* Quellenqualität und CSV-Export (gemeinsam für alle Seiten) */
+window.QUALITAET = {
+  amtlich: ["Amtlich, EU-weit einheitlich", "Amtliche Statistik, von Eurostat nach einheitlicher Definition gesammelt. Die Werte der Länder sind direkt vergleichbar."],
+  berechnet: ["Amtlich, von dieser Seite berechnet", "Amtliche Eurostat-Daten, von dieser Seite weiterverrechnet (zum Beispiel Verhältnis zweier Zahlen oder Zusammenfassung mehrerer Tabellen). Die Rechenschritte stehen unter „Berechnung“."],
+  befragung: ["Befragung", "Ergebnis einer Befragung. Stichprobenfehler und unterschiedliche Befragungsarten können die Werte verschieben."],
+  statamt: ["Amtlich, nur Österreich", "Amtliche Statistik oder Behördenangabe, nicht EU-weit einheitlich definiert."],
+  hand: ["Von Hand erfasst", "Aus einer öffentlichen Quelle von Hand eingetragen und nicht automatisch aktualisiert. Vor Weiterverwendung die Originalquelle prüfen."],
+  rating: ["Presseberichte, von Hand erfasst", "Aus Medienberichten über Ratingagenturen von Hand erfasst, ändert sich nur gelegentlich."]
+};
+window.qualitaetKey = function(i, bl){
+  if(bl){ var d=String(i.dataset||""), q=String(i.quelle||""); if(d==="Handdaten" || i.ohneTrend && !/^Statistik Austria/.test(d)) return "hand"; if(/^Statistik Austria/.test(d)||/^Statistik Austria/.test(q)) return "statamt"; return "amtlich"; }
+  if(i.art==="rating") return "rating";
+  if(i.umfrage) return "befragung";
+  var ds=(i.datensaetze&&i.datensaetze.length)||i.datensatz;
+  if(!ds) return i.ohneTrend ? "hand" : (i.anzahlLaender>1 ? "amtlich" : "statamt");
+  return i.berechnung ? "berechnet" : "amtlich";
+};
+window.qualitaet = function(i, bl){ return window.QUALITAET[window.qualitaetKey(i,bl)]; };
+window.csvDownload = function(rows, name){
+  var q=function(v){ v=v==null?"":String(v); return /[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
+  var csv="﻿"+rows.map(function(r){ return r.map(q).join(";"); }).join("\r\n");
+  var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500);
+};
+window.csvZahl = function(v){ return v==null||v==="" ? "" : String(v).replace(".",","); };
+window.csvAlleAT = function(){
+  var D=window.DATEN, base=location.href.replace(/[^\/]*([?#].*)?$/,""), W={hoch:"höher ist besser",niedrig:"niedriger ist besser",neutral:"ohne Wertung"};
+  var rows=[["Gruppe","Kennzahl","ID","Einheit","Datenstand","Wert Österreich","EU-Durchschnitt","Platz","Länder verglichen","Wertung","Trend (Urteil)","Platz bei Amtsantritt","Quelle","Quellenqualität","Link"]];
+  D.indikatoren.forEach(function(i){ var o=i.oesterreich||{}, ss=i.seitStart||{};
+    var wt=(i.typ==="neutral"||i.trendNeutral)?"ohne Wertung":(W[i.typ]||"ohne Wertung");
+    var qu=i.quelleName||(i.datensatz?"Eurostat, Datensatz "+i.datensatz:(i.quelle||D.quelle));
+    rows.push([i.gruppe||"",i.name,i.id,i.einheit||i.suffix||"",i.periode||"",csvZahl(o.wert),csvZahl(i.eu),o.rang==null?"":o.rang,i.anzahlLaender||"",wt,o.urteil||"",ss.rang==null?"":ss.rang,qu,window.qualitaet(i)[0],base+"indikator.html?id="+encodeURIComponent(i.id)]); });
+  csvDownload(rows,"oesterreich-eu-vergleich-"+D.aktualisiert+".csv");
+};
+window.csvAlleBL = function(){
+  var B=window.BL, W={hoch:"höher ist besser",niedrig:"niedriger ist besser",neutral:"ohne Wertung"}, ZL={direkt:"direkt",teils:"teils",kaum:"kaum"};
+  var rows=[["Bundesland","Code","Gruppe","Kennzahl","ID","Einheit","Datenstand","Wert","Platz","Vergleichsstand","Wert damals","Platz damals","Wertung","Einfluss des Landes","Quelle","Quellenqualität"]];
+  B.indikatoren.forEach(function(i){ var wt=W[i.typ]||"ohne Wertung", qu=i.quelle||B.quelle;
+    (i.laender||[]).forEach(function(l){ rows.push([l.name,l.code,i.gruppe||"",i.name,i.id,i.einheit||i.suffix||"",i.periode||"",csvZahl(l.wert),l.rang==null?"":l.rang,i.vorPeriode||"",csvZahl(l.wertVor),l.rangVor==null?"":l.rangVor,wt,ZL[i.zustaendig]||"",qu,window.qualitaet(i,true)[0]]); }); });
+  csvDownload(rows,"bundeslaender-"+B.aktualisiert+".csv");
+};
