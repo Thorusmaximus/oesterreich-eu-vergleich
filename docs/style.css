@@ -832,3 +832,5 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .sichtgr>summary{cursor:pointer;padding:4px 0}
 .sichtall{background:var(--soft,#8881);border-radius:8px;padding:8px}
 .sichtbar{position:sticky;top:8px;z-index:20;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:6px 0;margin:0 0 6px;background:var(--card);border-bottom:1px solid var(--line,#8884)}
+.hb.neutral b{display:inline-flex;align-items:center;gap:10px}
+.hb b .sichtstern{margin:0;flex:none;font-family:"Segoe UI Symbol","DejaVu Sans",sans-serif;font-size:1rem;line-height:0;text-align:center;box-sizing:border-box}
