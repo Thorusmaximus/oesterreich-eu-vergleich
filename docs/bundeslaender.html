@@ -140,7 +140,8 @@ function filterBar(){
    + '<div class="suche"><input type="search" id="suche" placeholder="Kennzahl suchen" aria-label="Kennzahl suchen" autocomplete="off" value="'+FQ.replace(/"/g,"&quot;")+'"></div>'
    + '<div class="fbox bfbox'+(FOFF?" offen":"")+'" id="fbox"><span class="note fans" role="group" aria-label="Anzeige">Anzeige <button type="button" data-fa="" class="'+(FANS===""?"on":"")+'">Nach Gruppen</button><button type="button" data-fa="az" class="'+(FANS==="az"?"on":"")+'">Alle (A–Z)</button><button type="button" data-fa="neu" class="'+(FANS==="neu"?"on":"")+'">Neu</button></span> <label class="note">Gruppe <select id="fg"><option value="">alle</option>'+B.gruppen.map(function(g){return o(g,g,FG);}).join("")+'</select></label> '
    + '<label class="note">Wertung <select id="fw">'+o("","alle",FW)+o("mit","mit Wertung",FW)+o("ohne","ohne Wertung",FW)+'</select></label> '
-   + '<label class="note">Zuständigkeit des Landes <select id="fz">'+o("","alle",FZ)+o("direkt","direkt",FZ)+o("teils","teilweise",FZ)+o("kaum","kaum",FZ)+'</select></label></div>';
+   + '<label class="note">Zuständigkeit des Landes <select id="fz">'+o("","alle",FZ)+o("direkt","direkt",FZ)+o("teils","teilweise",FZ)+o("kaum","kaum",FZ)+'</select></label> '
+   + '<label class="note hlw">Bundesland hervorheben <select id="hl"><option value="">keines</option>'+B.laender.map(function(l){ return '<option value="'+l.code+'"'+(hl===l.code?" selected":"")+'>'+l.name+'</option>'; }).join("")+'</select></label></div>';
 }
 function nrm(s){ return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss'); }
 function filtere(){
@@ -181,7 +182,7 @@ function gebTile(){ var G = B.gebuehren; if(!G || !G.zeilen) return "";
 function seite(){
   if(!B || !B.indikatoren || !B.indikatoren.length){ app.innerHTML = '<div class="card"><p>Die Bundesländer-Daten werden beim nächsten Datenabruf geladen. Bitte später wiederkommen.</p></div>' + fussnote(); return; }
   var h = (B.beispiel ? banner() : "") + ansicht() + regierungen() + gesamt() + antritt() + kmHtml();
-  h += '<div class="leiste">'+filterBar()+'<span class="hlw"><label class="note" for="hl">Bundesland hervorheben: </label><select id="hl"><option value="">keines</option>'+B.laender.map(function(l){ return '<option value="'+l.code+'"'+(hl===l.code?" selected":"")+'>'+l.name+'</option>'; }).join("")+'</select></span></div><p class="note fzahl" id="fzahl" aria-live="polite"></p>';
+  h += '<div class="leiste">'+filterBar()+'</div><p class="note fzahl" id="fzahl" aria-live="polite"></p>';
   var versteckt = B.indikatoren.filter(function(i){ return i.ausgeblendet; });
   if(FANS){ var al = B.indikatoren.filter(function(i){ return !i.ausgeblendet && (FANS==="az" || istNeuBL(i)); });
     al.sort(function(x,y){ if(FANS==="neu" && x.geaendert!==y.geaendert) return x.geaendert<y.geaendert?1:-1; var px=paarBL(x.id), py=paarBL(y.id); return (px?px.titel:x.name).localeCompare(py?py.titel:y.name,"de"); });
