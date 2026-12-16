@@ -820,3 +820,7 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .sichtstern:hover{border-color:var(--eu)}
 
 .sichtmass{flex:1 1 100%;margin-top:-2px}
+
+.hb.neutral{position:relative}.hb .sichtstern{display:inline-block;margin:4px 0 0;padding:1px 8px;font-size:.72rem;font-weight:600;border:1px solid var(--eu);border-radius:999px;color:var(--eu);background:transparent;cursor:pointer;vertical-align:baseline}
+/* Info-Symbol überall gleich groß und gleich ausgerichtet */
+.info:not(.pille),.lh .info:not(.pille),.hero .hk .info:not(.pille),.zst .info{width:17px!important;height:17px!important;font-size:11px!important;border-width:1.5px!important;margin-left:7px!important;vertical-align:middle!important;display:inline-flex!important;flex:none}
