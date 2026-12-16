@@ -84,7 +84,7 @@ svg{width:100%;height:auto;display:block}
 }
 /* PC: Übersicht breiter, vier Kacheln pro Zeile */
 @media (min-width:900px){
-  main:has(.tiles){max-width:1020px}
+  main:has(.tiles),main.breit{max-width:1020px}
   .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
   .tile .r{font-size:2.2rem}
 }
