@@ -790,3 +790,15 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .sichtw{display:inline-flex;gap:4px;flex-wrap:wrap}.sichtw button{padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:.78rem;cursor:pointer}
 .sichtw button.on{border-color:var(--eu);color:var(--eu);font-weight:700}.sichtinfo{flex:1 1 100%}
 .gruppe>.gh .gi{flex:none;margin-right:10px;display:inline-flex}.gruppe>.gh .gi svg{flex:none}
+
+/* Gesamtbild: feste Spaltenbreiten, damit Kopfzeile und Zeilen exakt untereinander stehen */
+.gz:not(.sa):not(.gzh),.gz.gzh,.gz.gzh2{grid-template-columns:minmax(0,1fr) 3.4em 3.4em 6.4em;gap:0 6px}
+.gz:not(.sa):not(.gzh)>span:nth-child(2),.gz.gzh>span:nth-child(2),.gz.gzh2>span:nth-child(2){text-align:right}
+.gz:not(.sa):not(.gzh)>span:nth-child(3),.gz.gzh2 .gzp{text-align:right}
+.gz.gzh .gzs{grid-column:3 / span 2;text-align:center}
+.gz.gzh2{padding:0 0 4px;border-bottom:1px solid var(--line)}
+.gz.gzh2 span{text-align:right;font-size:.72rem}.gz.gzh2 .gzk{text-align:left;padding-left:12px}
+.gz.gzh2 + .gz{border-top:0}
+.gz .gzc{display:block;padding-left:12px;border-left:1px solid var(--line)}
+@media (max-width:420px){.gz:not(.sa):not(.gzh),.gz.gzh,.gz.gzh2{grid-template-columns:minmax(0,1fr) 3em 3.2em 5.8em;gap:0 4px}.gz .gzc,.gz.gzh2 .gzk{padding-left:8px}}
+.gz.gzh2 span{white-space:nowrap}.gz.gzh2 .gzo{margin-left:-1.5em}

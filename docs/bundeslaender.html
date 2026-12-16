@@ -16,7 +16,7 @@
 <meta property="og:description" content="Die neun Bundesländer im Vergleich.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=5bcd38b3">
+<link rel="stylesheet" href="style.css?v=de1c4c09">
 </head>
 <body>
 <main>
@@ -66,7 +66,7 @@ function gesamt(){
   var n = B.bilanz.length ? B.bilanz[0].n : 0;
   var h = '<div class="card" id="gesamtbild"><h2>Gesamtbild'+infoIcon("Ø = Durchschnitt der Plätze eines Landes über alle Kennzahlen mit Wertung (derzeit "+n+"). Ein niedriger Durchschnitt heißt: häufig weit vorne. Jede Kennzahl zählt gleich viel, ähnliche Kennzahlen (zum Beispiel die Lebenserwartung bei Geburt und mit 65) zählen zusammen als eine, mit dem Mittel ihrer Plätze. Platz 1 hat den besten Durchschnitt aller Plätze. Verglichen wird, wo ein Land steht, nicht, wie es zu der Lage kam. Die meisten Kennzahlen (zum Beispiel Lebenserwartung, Armut oder Wirtschaftsleistung) hängen nur teilweise von der Landespolitik ab, das Gesamtbild bewertet deshalb nicht die Arbeit einer Landesregierung. Wie weit das Land eine Kennzahl beeinflussen kann (direkt, teils, kaum), steht bei jeder Kennzahl. Der Pokal gilt für die ersten drei Plätze. Länder mit gleichem Durchschnitt (auf eine Dezimalstelle gerundet, wie angezeigt) teilen sich den besseren Platz und damit auch den Pokal. Kennzahlen ohne Wertung (zum Beispiel Bevölkerung oder Ärzte) gehen nicht ein. Die Platzveränderung (▲ besser, ▼ schlechter) vergleicht mit dem Gesamtbild vor fünf Jahren, berechnet aus den damaligen Plätzen derselben Kennzahlen. Die Zahlen rechts zählen, bei wie vielen Kennzahlen sich das Land in den letzten fünf Jahren verbessert (↑) oder verschlechtert (↓) hat. Ein Tipp auf ein Land zeigt, bei welchen Kennzahlen.")+'</h2>';
   h += '<div class="gz gzh" aria-hidden="true"><span></span><span class="note">Heute</span><span class="gzs note">Seit 5 Jahren</span></div>';
-  h += '<div class="gz gzh gzh2" aria-hidden="true"><span></span><span></span><span class="note gzp">Platz</span><span class="note gzk">Kennzahlen</span></div>';
+  h += '<div class="gz gzh gzh2" aria-hidden="true"><span></span><span class="note gzo">Ø-Platz</span><span class="note gzp">Platz</span><span class="note gzk">Kennzahlen</span></div>';
   h += B.bilanz.filter(function(b,ix){ return AUF.ges || ix===0; }).map(function(b){ var l = B.laender.filter(function(x){return x.code===b.code})[0];
     var key = "gesamt|"+b.code, klick = !!b.besserListe, offen = klick && SA_OFFEN===key;
     var z = '<div class="gz'+(klick?" sg":"")+(hl===b.code?" at":"")+'"'+(klick?' data-sa="'+key+'" tabindex="0" role="button" aria-expanded="'+offen+'"':'')+'><span><b>'+b.platz+'.</b> '+pokal(b.platz)+b.name+'</span><span class="note">Ø '+b.durchschnittsrang.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1})+'</span><span class="note gzpl'+(b.platzVor!=null&&b.platzVor!==b.platz?(b.platzVor>b.platz?' up':' dn'):'')+'">'+(b.platzVor!=null?(b.platzVor===b.platz?'±0':(b.platzVor>b.platz?'▲ ':'▼ ')+Math.abs(b.platzVor-b.platz)):'')+'</span><span class="gzc"><span class="good">'+b.besser+' ↑</span> <span class="bad">'+b.schlechter+' ↓</span></span></div>';
