@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=20255249">
+<link rel="stylesheet" href="style.css?v=c8c212c2">
 </head>
 <body>
 <main>
@@ -38,6 +38,7 @@
 <script src="deko.js"></script>
 <script src="i18n.js"></script>
 <script src="common.js?v=2ff7f1b7"></script>
+<script src="sicht.js"></script>
 <script>
 var app = document.getElementById("app");
 // Kennzahlen ohne Daten ab 2025 sind ausgeblendet (sie erscheinen automatisch wieder, sobald es neuere Daten gibt)
@@ -497,6 +498,7 @@ else {
     fAn=b.getAttribute("data-fa"); document.querySelectorAll(".fans button").forEach(function(x){ x.classList.toggle("on", x===b); });
     zOff(); fAnw(); filtere(); }); });
   document.getElementById("fg").addEventListener("change", function(){ fGrp=this.value; zOff(); fAnw(); filtere(); });
+  if(window.sichtInit) sichtInit();
   document.getElementById("fw").addEventListener("change", function(){ fWe=this.value; zOff(); fAnw(); filtere(); });
   var bgOeffnen=function(li){
     var gn=li.getAttribute("data-bg"), sg=document.getElementById("fg");
