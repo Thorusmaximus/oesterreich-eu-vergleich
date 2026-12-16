@@ -17,7 +17,7 @@ window.sichtInit = function(){
   var normMean = function(a){ return a.length ? a.reduce(function(s,x){ return s+x; },0)/a.length*27 : null; };
   var f1 = function(v){ return v==null ? "–" : v.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2}); };
   var fz = function(i,v){ if(v==null) return "–"; var d = i.dez!=null ? i.dez : 1; return Number(v).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})+(i.suffix||""); };
-  var masz = function(i){ var e = String(i.einheit||""); if(e.length>120) e = e.slice(0,117)+"…"; return 'Österreich '+fz(i,i.oesterreich.wert)+(i.eu!=null?' · EU '+fz(i,i.eu):'')+(e?' ('+esc(e)+')':''); };
+  var masz = function(i){ var e = String(i.einheit||""), k = e.search(/[.!?](\s|$)/); if(k>0 && k<260) e = e.slice(0,k); else if(e.length>200) e = e.slice(0,e.lastIndexOf(" ",197))+" …"; return 'Österreich '+fz(i,i.oesterreich.wert)+(i.eu!=null?' · EU '+fz(i,i.eu):'')+(e?' ('+esc(e)+')':''); };
   function rechne(){
     var res = [], nu = {besser:0,schlechter:0,gleich:0}, a = [], b = [];
     D.indikatoren.forEach(function(i){ if(i.typ && i.typ!=="neutral" && !i.trendNeutral && !i.zaehltNicht && !i.ausgeblendet && i.oesterreich && i.oesterreich.rang && i.anzahlLaender){ a.push(i.oesterreich.rang/i.anzahlLaender); if(i.seitStart && i.seitStart.rang) b.push(i.seitStart.rang/i.anzahlLaender); } });
