@@ -13309,6 +13309,35 @@
     "baubewilligungen",
     "baubewilligungenNeubau"
    ]
+  },
+  {
+   "name": "Alter der Bevölkerung",
+   "ids": [
+    "medianAlter",
+    "altersabhaengigkeit"
+   ]
+  },
+  {
+   "name": "Zuwanderung",
+   "ids": [
+    "nettozuwanderung",
+    "zuzug",
+    "wegzug"
+   ]
+  },
+  {
+   "name": "Mietwohnungen (gemeinnützig)",
+   "ids": [
+    "gemeindewohnungen",
+    "genossenschaftswohnungen"
+   ]
+  },
+  {
+   "name": "Öffentlicher Verkehr",
+   "ids": [
+    "oeffiJahreskarte",
+    "oeffiHaushalte"
+   ]
   }
  ],
  "bilanz": [
