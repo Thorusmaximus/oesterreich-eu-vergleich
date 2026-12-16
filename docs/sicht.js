@@ -68,24 +68,28 @@ window.sichtInit = function(){
         + '<p class="note">Plus bedeutet: im Durchschnitt ein schlechterer Platz als beim Amtsantritt.</p>'+eu+'</div>';
     }
     h += '<p class="note">„Höherer Wert besser“ heißt: Ein höherer Wert der Kennzahl (siehe Zahl und Einheit darunter) ist für dich besser, der höchste Wert bekommt Platz 1. Bei „niedrigerer Wert besser“ ist es umgekehrt.</p>';
+    var hinweis = function(i){ var g = gid(i.id); if(!g || !gruppeHatGew[g]) return ""; var G = GRP.filter(function(x){ return x.id===g; })[0], L = [];
+      G.ids.forEach(function(id){ var m = D.indikatoren.filter(function(x){ return x.id===id; })[0]; if(m && istGew(m) && !m.ausgeblendet) L.push(esc(m.name)+" ("+(m.typ==="hoch"?"höherer":"niedrigerer")+" Wert besser)"); });
+      return L.length ? '<span class="note sichthinw">Gehört zur Gruppe „'+esc(G.name)+'“, in der die Seite bereits wertet: '+L.join(", ")+'. Achte darauf, dass deine Wahl dazu passt.</span>' : ""; };
     var zeile = function(i){ var d = S[i.id]||"", r = R.res.filter(function(x){ return x.i===i; })[0];
         var pd = r && r.vor!=null ? r.vor - r.jetzt : null, pdt = pd==null ? "" : pd===0 ? "Platz unverändert" : (pd>0 ? "Platz "+pd+" besser" : "Platz "+(-pd)+" schlechter");
         var wt = r && r.tr ? (r.tr==="gleich" ? "Wert nahezu unverändert" : "Wert "+(r.tr==="besser" ? '<b class="good">zu deinen Gunsten verändert</b>' : '<b class="bad">zu deinen Ungunsten verändert</b>')) : "";
         var info = r ? '<span class="note sichtinfo">Österreich nach deiner Wertung: <b>Platz '+r.jetzt+' von '+i.anzahlLaender+'</b>'+(r.vor!=null?' (beim Amtsantritt Platz '+r.vor+(pdt?', '+pdt:'')+')':'')+(wt?'. Seit Amtsantritt: '+wt:'')+'.</span>' : '';
         return '<div class="sichtz" data-id="'+esc(i.id)+'"><a href="indikator.html?id='+encodeURIComponent(i.id)+'">'+esc(i.name)+'</a>'
           + '<span class="note sichtmass">'+masz(i)+'</span>'
-          + knoepfe(d,"data-d")+info+'</div>'; };
+          + knoepfe(d,"data-d")+hinweis(i)+info+'</div>'; };
     var knoepfe = function(d, attr){ return '<span class="sichtw" role="group" aria-label="Was ist besser?"><button type="button" '+attr+'="h" class="'+(d==="h"?"on":"")+'" aria-pressed="'+(d==="h")+'">höherer Wert besser</button><button type="button" '+attr+'="n" class="'+(d==="n"?"on":"")+'" aria-pressed="'+(d==="n")+'">niedrigerer Wert besser</button><button type="button" '+attr+'="x" class="'+(d===""?"on":"")+'" aria-pressed="'+(d==="")+'">egal</button></span>'; };
     var gesehen = {};
     Object.keys(gr).forEach(function(g){
       var teile = "", cnt = 0, offen = gr[g].some(function(i){ return S[i.id]; });
       gr[g].forEach(function(i){ var w = wahlKey(i), gi = gid(i.id);
         if(w.charAt(0)==="g"){ if(gesehen[gi]) return; var mem = cand.filter(function(c){ return gid(c.id)===gi; });
-          if(mem.length>1){ gesehen[gi] = 1; cnt++; var G = GRP.filter(function(x){ return x.id===gi; })[0], ds = mem.map(function(m){ return S[m.id]||""; }), gd = ds.every(function(x){ return x===ds[0]; }) ? ds[0] : null;
-            if(ds.some(function(x){ return x; })) offen = true;
-            teile += '<details class="sichtgr"'+(ds.some(function(x){ return x; })?' open':'')+'><summary><b>'+esc(G.name)+'</b> <span class="note">('+mem.length+' zusammengehörige Kennzahlen, zählen im Ranking als eine)</span></summary>'
-              + '<div class="sichtz sichtall" data-gruppe="'+esc(gi)+'"><span class="note sichtmass">Ganze Gruppe wählen: '+mem.map(function(m){ return esc(m.name); }).join(", ")+'</span>'+knoepfe(gd==null?"?":gd,"data-gd")+'</div>'
-              + mem.map(zeile).join("")+'</details>'; return; } }
+          if(mem.length>1){ gesehen[gi] = 1; cnt++; var G = GRP.filter(function(x){ return x.id===gi; })[0], ds = mem.map(function(m){ return S[m.id]||""; }), gd = ds.every(function(x){ return x===ds[0]; }) ? ds[0] : null,
+              misch = ds.indexOf("h")>=0 && ds.indexOf("n")>=0, einz = ds.some(function(x){ return x; });
+            if(einz) offen = true;
+            teile += '<div class="sichtgr"><div class="sichtz sichtall" data-gruppe="'+esc(gi)+'"><span class="sichtgn"><b>'+esc(G.name)+'</b> <span class="note">(ganze Gruppe wählen: '+mem.length+' zusammengehörige Kennzahlen, zählen im Ranking als eine)</span></span>'+knoepfe(gd==null?"?":gd,"data-gd")
+              + (misch?'<span class="note sichtwarn">Achtung: In dieser Gruppe ist „höherer Wert besser“ und „niedrigerer Wert besser“ gemischt gewählt. Die Gruppe zählt als eine und wird im Mittel verrechnet, das kann sich widersprechen.</span>':'')+'</div>'
+              + '<details class="sichtein"'+(misch?' open':'')+'><summary>Einzelne Kennzahlen anzeigen und ändern: '+mem.map(function(m){ return esc(m.name); }).join(", ")+'</summary>'+mem.map(zeile).join("")+'</details></div>'; return; } }
         cnt++; teile += zeile(i); });
       h += '<details class="sichtg"'+(offen?' open':'')+'><summary><b>'+esc(g)+'</b> <span class="note">('+cnt+')</span></summary>'+teile+'</details>'; });
     h += '<p><button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button></p>';
@@ -100,7 +104,7 @@ window.sichtInit = function(){
     if(t.dataset.gd!=null){ var v = t.dataset.gd; cand.forEach(function(c){ if(gid(c.id)===z.dataset.gruppe){ if(v==="x") delete S[c.id]; else S[c.id] = v; } }); }
     else if(t.dataset.d!=null){ if(t.dataset.d==="x") delete S[z.dataset.id]; else S[z.dataset.id] = t.dataset.d; }
     else return;
-    save(); var open = Array.prototype.map.call(box.querySelectorAll("details"), function(d){ return d.open; }); render(); box.querySelectorAll("details").forEach(function(d,k){ if(open[k]) d.open = true; });
+    save(); var key = function(d){ var m = d.querySelector("summary"); return m ? m.textContent.slice(0,50) : ""; }, open = {}; box.querySelectorAll("details").forEach(function(d){ open[key(d)] = d.open; }); render(); box.querySelectorAll("details").forEach(function(d){ var k = key(d); if(k in open) d.open = open[k]; });
   });
   var toggle = function(){ box.hidden = !box.hidden; [btn,btn2].forEach(function(x){ if(x){ x.setAttribute("aria-expanded", String(!box.hidden)); x.classList.toggle("on", !box.hidden); } }); if(!box.hidden){ render(); box.scrollIntoView({behavior:"smooth",block:"nearest"}); } };
   window.sichtOeffnen = function(){ if(box.hidden) toggle(); else box.scrollIntoView({behavior:"smooth",block:"nearest"}); };
