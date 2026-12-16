@@ -839,3 +839,4 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .sichtwarn,.sichthinw{display:block;margin-top:4px}
 .sichtwarn{color:var(--bad,#c0392b)}
 .sichtein>summary{cursor:pointer;padding:6px 0;font-size:.9rem}
+.sichtbar{top:auto;bottom:8px;border-bottom:0;border-top:1px solid var(--line,#8884);box-shadow:0 -6px 10px -8px #0006}

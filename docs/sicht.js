@@ -55,7 +55,6 @@ window.sichtInit = function(){
     var R = rechne(), gr = {}; cand.forEach(function(i){ (gr[i.gruppe||"Weitere"] = gr[i.gruppe||"Weitere"] || []).push(i); });
     var h = '<h2>Meine Sicht'+(window.infoIcon?infoIcon("Die Seite wertet manche Kennzahlen bewusst nicht, weil die gewünschte Richtung Ansichtssache ist. Hier legst du selbst fest, ob ein höherer oder niedrigerer Wert für dich besser ist. Die Auswahl gilt nur für diese Ansicht, bleibt in deinem Browser gespeichert und verändert die Standardansicht nicht."):"")+'</h2>'
       + '<p>Bei den Kennzahlen unten wertet die Seite nicht, weil die Meinungen auseinandergehen. <b>Sag, was für dich besser ist</b>: Die Seite rechnet dann Österreichs Platz in der EU und die Entwicklung seit dem Amtsantritt nach deiner Wertung neu.</p>';
-    h += '<div class="sichtbar"><button type="button" class="csvb" id="sichtzu">▲ Meine Sicht zuklappen</button><button type="button" class="csvb" id="sichtgrzu">Alle Gruppen einklappen</button></div>';
     var eu = ""; try{ var E = R.res.length ? rangEU() : null; if(E){ var f1 = function(v){ return v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1}); }, at = E.mit.filter(function(x){ return x.code==="AT"; })[0], at0 = E.std.filter(function(x){ return x.code==="AT"; })[0];
       if(at && at0) eu = '<p><b>Durchschnittsranking der EU-Länder mit deiner Sicht:</b> Österreich liegt auf <b>Platz '+at.pl+' von '+E.mit.length+'</b> (Ø '+f1(at.avg)+'), im Standard-Ranking auf Platz '+at0.pl+' von '+E.std.length+'. Es zählen alle Kennzahlen mit Wertung plus deine '+E.k+' gewählten'+(E.N-E.baseN<E.k?' (zusammengehörige Kennzahlen zählen wie im Standard-Ranking als eine)':'')+'.</p>'
         + '<details class="sichtg"><summary>Alle Länder mit deiner Sicht anzeigen</summary><ol class="sichtrang">'+E.mit.map(function(x){ var s0 = E.std.filter(function(y){ return y.code===x.code; })[0]; return '<li'+(x.code==="AT"?' class="at"':'')+'><span class="p">'+x.pl+'</span> <span class="n">'+esc(x.name)+'</span> <b>Ø '+f1(x.avg)+'</b>'+(s0?'<small class="note"> Standard: Platz '+s0.pl+'</small>':'')+'</li>'; }).join("")+'</ol></details>'; } }catch(err){ eu = ""; }
@@ -92,6 +91,7 @@ window.sichtInit = function(){
               + '<details class="sichtein"'+(misch?' open':'')+'><summary>Einzelne Kennzahlen anzeigen und ändern: '+mem.map(function(m){ return esc(m.name); }).join(", ")+'</summary>'+mem.map(zeile).join("")+'</details></div>'; return; } }
         cnt++; teile += zeile(i); });
       h += '<details class="sichtg"'+(offen?' open':'')+'><summary><b>'+esc(g)+'</b> <span class="note">('+cnt+')</span></summary>'+teile+'</details>'; });
+    h += '<div class="sichtbar"><button type="button" class="csvb" id="sichtzu">▲ Meine Sicht zuklappen</button><button type="button" class="csvb" id="sichtgrzu">Alle Gruppen einklappen</button></div>';
     h += '<p><button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button></p>';
     box.innerHTML = h;
   }
