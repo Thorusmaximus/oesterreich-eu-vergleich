@@ -71964,7 +71964,7 @@
    "berechnung": null,
    "zusatz": null,
    "takt": "jahr",
-   "einheit": "Index von 0 bis 1 (V-Dem Core Civil Society Index): wie frei und unabhängig vom Staat Vereine, Initiativen und Organisationen arbeiten können (Einschätzung von Fachleuten)",
+   "einheit": "Index von 0 bis 1 (V-Dem Core Civil Society Index): wie frei und unabhängig vom Staat Vereine, Initiativen und Organisationen arbeiten können (Einschätzung von Fachleuten). 1 bedeutet am freisten, 0 am wenigsten frei",
    "rangText": "Platz 1 = höchster Index",
    "periode": "2025",
    "vorherPeriode": "2024",
