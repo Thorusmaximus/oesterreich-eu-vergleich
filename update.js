@@ -4,7 +4,6 @@
 //         node update.js --test   (Beispieldaten, ohne Internet)
 const fs = require("fs");
 const TEST = process.argv.includes("--test");
-if (!TEST) { try { require("./diag.js"); } catch (e) {} } // TEMPORÄR: Fehlersuche
 const BASE = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/";
 
 // Eurostat liefert gelegentlich kurzzeitig eine HTML-Fehlerseite statt JSON: bis zu 4 Versuche mit Wartezeit
@@ -52,11 +51,12 @@ const GRUPPE_VON = {
   wachstum: 1, "wachstum-pro-kopf": 1, "wachstum-privat": 1, arbeitslosigkeit: 10, beschaeftigung: 10, insolvenzen: 1, insolvenzenEU: 1, einkommen: 11, durchschnittseinkommen: 11, lohnanpassungen: 11, zivilgesellschaft: 3, parteifoerderung: 2, kaufkraft: 11,
   teilzeit: 10, industrie: 1, unternehmen: 1, gruendungen: 1,
   schulden: 2, defizit: 2, staatsquote: 2, abgabenquote: 2, abgabenArbeit: 2, vermoegenssteuern: 2, rating: 2,
-  inflation: 0, preisLebensmittel: 0, preisWohnen: 0, preisVerkehr: 0, preisRestaurants: 0, inflationLebensmittel: 0, inflationWohnen: 0, inflationVerkehr: 0, inflationRestaurants: 0, benzin: 0, diesel: 0, lebenshaltung: 0, immobilien: 9, strompreis: 0, "strompreis-industrie": 0, heizoel: 0, gaspreis: 0,
+  inflation: 0, warenkorb: 0, preisLebensmittel: 0, preisWohnen: 0, preisVerkehr: 0, preisRestaurants: 0, inflationLebensmittel: 0, inflationWohnen: 0, inflationVerkehr: 0, inflationRestaurants: 0, benzin: 0, diesel: 0, lebenshaltung: 0, immobilien: 9, strompreis: 0, "strompreis-industrie": 0, heizoel: 0, gaspreis: 0,
   alNat: 10, alEU: 10, alNichtEU: 10, investitionen: 7, breitband: 7, bahn: 7, oepnv: 7, autobahn: 7,
   bevoelkerung: 4, geburtenrate: 4, treibhausgase: 6, erneuerbare: 6, terror: 3, betrug: 3, diebstahl: 3, computerdelikte: 3, korruption: 3, bestechung: 3, geldwaesche: 3, aktionaersquote: 11, nettovermoegen: 11, nettovermoegenMedian: 11, vermoegenAlter: 11, eigentumsquote: 9, kapitalmarkt: 1, armut: 4, ausgrenzung: 4, wohnkosten: 9, mieten: 9, jugendarbeitslosigkeit: 10, neet: 10, forschung: 1, ausgabenBildung: 2, ausgabenGesundheit: 2, ausgabenVerteidigung: 2, ausgabenSoziales: 2, genderPayGap: 4, energieabhaengigkeit: 6, nettozuwanderung: 4, asyl: 4, asylOffen: 4, asylRueckstau: 4, lebenszufriedenheit: 4, kapitalNichtBoerse: 1, kapitalGesamt: 1, religion: 4, durchschnittsalter: 5, lebenserwartung: 5, gesundeJahre: 5, abhaengigkeit: 5, pensionsantrittsalter: 5, marsh: 5, erwerbsdauer: 5, pensionsausgaben: 5, ersatzquote: 5, altersarmut: 5, beschaeftigung5564: 5, sicherheitsgefuehl: 3, toetung: 3, koerperverletzung: 3, sexualdelikte: 3, raub: 3, einbruch: 3, gefaengnis: 3, verurteilungen: 3 };
 // Kurze Erklärung je Kennzahl (wird auf der Detailseite gezeigt)
 const ERKLAERUNG = {
+  warenkorb: "Wie sich die Preise des täglichen Einkaufs (Mikrowarenkorb, etwa 20 Waren und Dienstleistungen) und des wöchentlichen Einkaufs (Miniwarenkorb) gegenüber dem Vorjahresmonat verändert haben. Das ist näher an dem, was man im Alltag spürt, als die Gesamtinflation. Nur Österreich, ohne Wertung und ohne EU-Vergleich.",
   preisLebensmittel: "Wie teuer für Nahrungsmittel und alkoholfreie Getränke im Land im Vergleich zum EU-Durchschnitt sind. 100 ist der EU-Schnitt, 120 heißt: 20 % teurer als im Schnitt. Es werden die Preise desselben Warenkorbs verglichen, nicht die Teuerung. Ohne Wertung, weil hohe Preise oft mit hohen Einkommen einhergehen. Jahreswert von Eurostat.",
   inflationLebensmittel: "Um wie viel Prozent die Preise für Nahrungsmittel und alkoholfreie Getränke höher sind als vor einem Jahr (harmonisierte Inflation von Eurostat). Weniger ist besser. Zählt nicht zusätzlich im Ranking, weil der Teilbereich schon in der Inflation insgesamt steckt.",
   preisWohnen: "Wie teuer für Wohnen (inklusive Mieten), Wasser, Strom und Gas im Land im Vergleich zum EU-Durchschnitt sind. 100 ist der EU-Schnitt, 120 heißt: 20 % teurer als im Schnitt. Es werden die Preise desselben Warenkorbs verglichen, nicht die Teuerung. Ohne Wertung, weil hohe Preise oft mit hohen Einkommen einhergehen. Jahreswert von Eurostat.",
@@ -1744,6 +1744,33 @@ function berechneVerurteilungen() {
     gesamtPersonen: raw.gesamtPersonen, oesterreich: { wert: raw.gesamtPersonen[last], wertVorher: raw.gesamtPersonen[prevY], rang: null, urteil: null, richtung: null } };
 }
 
+// ===== Mikro- und Miniwarenkorb: nur Österreich (Statistik Austria, laut WKO-Bericht), Verlauf in warenkorb.json wächst monatlich =====
+const WK_MONATE = { jänner: 1, jän: 1, januar: 1, februar: 2, feb: 2, märz: 3, mär: 3, april: 4, apr: 4, mai: 5, juni: 6, jun: 6, juli: 7, jul: 7, august: 8, aug: 8, september: 9, sep: 9, oktober: 10, okt: 10, november: 11, nov: 11, dezember: 12, dez: 12 };
+async function berechneWarenkorb() {
+  const raw = JSON.parse(fs.readFileSync("warenkorb.json", "utf8"));
+  if (!TEST) {
+    try {
+      const res = await fetch(raw.url); if (!res.ok) throw new Error("WKO HTTP " + res.status);
+      fs.writeFileSync("/tmp/wko-warenkorb.pdf", Buffer.from(await res.arrayBuffer()));
+      const txt = require("child_process").execSync("pdftotext -layout /tmp/wko-warenkorb.pdf -").toString();
+      const kopf = txt.match(/Inflation in Österreich\s+(\p{L}+)\s+(\d{4})/u); if (!kopf) throw new Error("Berichtsmonat nicht gefunden");
+      const zeile = (name) => { const m = txt.match(new RegExp(name + "[^\\n]*?((?:[+-]\\s*\\d+,\\d+\\s*){3,6})")); if (!m) throw new Error(name + " nicht gefunden"); return m[1].match(/[+-]\s*\d+,\d+/g).map(x => +x.replace(/\s/g, "").replace(",", ".")); };
+      const mi = zeile("VPI - Mikrowarenkorb"), ma = zeile("VPI - Miniwarenkorb"), vp = zeile("VPI - Nationaler Verbraucherpreisindex");
+      if (mi.length !== ma.length || mi.length !== vp.length) throw new Error("Spaltenzahl passt nicht");
+      let m = WK_MONATE[kopf[1].toLowerCase()], y = +kopf[2]; if (!m) throw new Error("Monat unbekannt: " + kopf[1]);
+      for (let k = mi.length - 1; k >= 0; k--) { const key = y + "-" + String(m).padStart(2, "0"); raw.monate[key] = { mikro: mi[k], mini: ma[k], vpi: vp[k] }; if (--m === 0) { m = 12; y--; } }
+      raw.stand = new Date().toISOString().slice(0, 10); fs.writeFileSync("warenkorb.json", JSON.stringify(raw, null, 1));
+    } catch (e) { console.error("WARNUNG Warenkorb: " + e.message + " (es gelten die zuletzt gespeicherten Werte)"); }
+  }
+  const keys = Object.keys(raw.monate).sort(), last = keys[keys.length - 1], pk = keys[keys.length - 2];
+  const L = raw.monate[last], P = raw.monate[pk], r1 = x => Math.round(x * 10) / 10;
+  const mk = (a, b) => { const d = r1(a - b); return { wert: a, wertVorher: b, veraenderung: d, richtung: d > 0.2 ? "steigend" : d < -0.2 ? "sinkend" : "stabil" }; };
+  return { id: "warenkorb", name: "Warenkorb Einkauf", art: "warenkorb", takt: "monat", typ: "neutral", pfeilModus: "wert", stand: raw.stand, quelle: raw.quelle, quelleUrl: raw.url, hinweis: raw.hinweis,
+    einheit: "Preisveränderung des täglichen (Mikro) und wöchentlichen (Mini) Einkaufs zum Vorjahresmonat in %", periode: last, vorherPeriode: pk,
+    mikro: mk(L.mikro, P.mikro), mini: mk(L.mini, P.mini), vpi: L.vpi, verlauf: keys.map(k => ({ monat: k, ...raw.monate[k] })),
+    oesterreich: { wert: L.mikro, wertVorher: P.mikro, rang: null, urteil: null, richtung: null } };
+}
+
 // ===== Parteienförderung: nur Österreich, von Hand gepflegt (parteifoerderung.json, Quelle APA/ORF) =====
 function berechneParteifoerderung() {
   const raw = JSON.parse(fs.readFileSync("parteifoerderung.json", "utf8")), ys = Object.keys(raw.jahre).sort(), last = ys[ys.length - 1], prevY = ys[ys.length - 2], g = y => raw.jahre[y].gesamt;
@@ -1925,6 +1952,8 @@ async function summeJs(dataset, filter, items, seit) {
     fehler++; console.error(`FEHLER Insolvenzen: ${e.message}`);
     result.push(prev.insolvenzen ? { ...prev.insolvenzen, veraltet: true, fehler: e.message } : { id: "insolvenzen", name: "Insolvenzen", fehler: e.message });
   }
+  try { const r = await berechneWarenkorb(); result.push(r); console.log(`OK  Warenkorb: ${r.periode}, Mikro ${r.mikro.wert} %, Mini ${r.mini.wert} %`); }
+  catch (e) { fehler++; console.error(`FEHLER Warenkorb: ${e.message}`); result.push(prev.warenkorb ? { ...prev.warenkorb, veraltet: true, fehler: e.message } : { id: "warenkorb", name: "Warenkorb Einkauf", fehler: e.message }); }
   try { const r = berechneParteifoerderung(); result.push(r); console.log(`OK  ${r.name}: ${r.periode}, ${r.oesterreich.wert} Mio. €`); }
   catch (e) { fehler++; console.error(`FEHLER Parteienförderung: ${e.message}`); result.push(prev.parteifoerderung ? { ...prev.parteifoerderung, veraltet: true, fehler: e.message } : { id: "parteifoerderung", name: "Parteienförderung", fehler: e.message }); }
   try { const r = berechneVerurteilungen(); result.push(r); console.log(`OK  Verurteilungen: ${r.periode}, ${r.delikte.map(d => d.name + " " + d.wert).join(", ")}`); }

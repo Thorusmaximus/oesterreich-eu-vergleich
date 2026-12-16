@@ -36,7 +36,7 @@ var CS = null;
 if(!D){ app.innerHTML = '<p class="bad">Keine Daten gefunden. Bitte zuerst „node update.js" ausführen.</p>'; }
 else if(!ind){ app.innerHTML = '<p>Diese Kennzahl gibt es nicht. Zurück zum <a href="index.html">Überblick</a>.</p>'; }
 else if(!ind.oesterreich){ app.innerHTML = '<h1>'+ind.name+'</h1><p class="warn">Keine Daten verfügbar: '+(ind.fehler||"")+'</p>'; }
-else { document.title = ind.name + " | Regierungstracker Österreich"; if(ind.art==="rating") detailRating(ind); else if(ind.art==="nurAT") detailInsolvenz(ind); else if(ind.art==="verurteilungen") detailVerurteilungen(ind); else if(ind.art==="verlauf") detailVerlauf(ind); else if(ind.art==="anteile") detailAnteile(ind); else if(ind.art==="profil") detailProfil(ind); else detail(ind); }
+else { document.title = ind.name + " | Regierungstracker Österreich"; if(ind.art==="rating") detailRating(ind); else if(ind.art==="nurAT") detailInsolvenz(ind); else if(ind.art==="verurteilungen") detailVerurteilungen(ind); else if(ind.art==="verlauf") detailVerlauf(ind); else if(ind.art==="warenkorb") detailWarenkorb(ind); else if(ind.art==="anteile") detailAnteile(ind); else if(ind.art==="profil") detailProfil(ind); else detail(ind); }
 
 // Zum Einordnen: Wie hat sich die Kennzahl im gleich langen Zeitraum VOR dem Amtsantritt verändert? (Rohwerte des Verlaufs)
 function davorZeile(i, ss){
@@ -236,6 +236,22 @@ function detailVerurteilungen(i){
      + '</div>';
   h += '<div class="card"><h2>Verurteilte Personen insgesamt'+infoIcon('Alle Delikte zusammen. Eine Person kann wegen mehrerer Delikte verurteilt werden, deshalb ist die Zahl der Delikte höher.')+'</h2><table class="rt"><thead><tr><th>Jahr</th><th>Personen</th></tr></thead><tbody>'
      + Object.keys(i.gesamtPersonen).sort().reverse().map(function(y){ return '<tr><td>'+y+'</td><td>'+zahl(i.gesamtPersonen[y])+'</td></tr>'; }).join('')+'</tbody></table></div>';
+  h += '<div class="card"><p class="note">'+i.hinweis+' Quelle: <a href="'+i.quelleUrl+'" target="_blank" rel="noopener">'+i.quelle+'</a>.</p></div>';
+  h += fussnote(true);
+  app.innerHTML = h;
+}
+function detailWarenkorb(i){
+  var h = banner(), J = i.verlauf, f = function(v){ return (v>0?"+":"")+v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1})+" %"; };
+  var mn=["Jän","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"], lab=function(k){ var p=k.split("-"); return mn[+p[1]-1]+" "+p[0].slice(2); };
+  h += '<div class="card"><h2>'+i.name+'</h2><p class="note">'+i.einheit+'. Stand: '+periode(i.periode)+'. Nur Österreich, kein EU-Vergleich.</p>'
+     + (i.veraltet ? '<p class="warn">Aktualisierung fehlgeschlagen ('+i.fehler+'). Es werden die letzten Daten gezeigt.</p>' : '')
+     + '<div class="grid"><div><div class="k">Täglicher Einkauf (Mikrowarenkorb)</div><div class="v">'+f(i.mikro.wert)+'</div></div>'
+     + '<div><div class="k">Wöchentlicher Einkauf (Miniwarenkorb)</div><div class="v">'+f(i.mini.wert)+'</div></div>'
+     + '<div><div class="k">Gesamte Inflation (VPI)</div><div class="v">'+f(i.vpi)+'</div></div></div>'
+     + '<p class="note">Ohne Wertung: Die Kennzahl gibt es nur für Österreich und zählt in der Gesamtbilanz nicht mit.</p></div>';
+  h += '<div class="card"><details open><summary><strong>Verlauf der Monate</strong></summary><table class="rt"><thead><tr><th>Monat</th><th>Mikrowarenkorb</th><th>Miniwarenkorb</th><th>VPI gesamt</th></tr></thead><tbody>'
+     + J.slice().reverse().map(function(y){ return '<tr><td>'+lab(y.monat)+'</td><td>'+f(y.mikro)+'</td><td>'+f(y.mini)+'</td><td>'+f(y.vpi)+'</td></tr>'; }).join('')
+     + '</tbody></table><p class="note">Veränderung zum Vorjahresmonat. Der Verlauf wächst mit jeder Aktualisierung, der Wert des letzten Monats ist vorläufig.</p></details></div>';
   h += '<div class="card"><p class="note">'+i.hinweis+' Quelle: <a href="'+i.quelleUrl+'" target="_blank" rel="noopener">'+i.quelle+'</a>.</p></div>';
   h += fussnote(true);
   app.innerHTML = h;

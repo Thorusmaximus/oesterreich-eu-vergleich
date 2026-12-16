@@ -92,6 +92,17 @@ else {
         + '<div class="more">Details →</div></a>';
       return k;
     }
+    if(i.art==="warenkorb"){
+      var pf=function(x){return (x>0?"+":"")+x.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";};
+      k += '<a class="card tile" href="indikator.html?id='+encodeURIComponent(i.id)+'">'
+        + '<div class="t">'+(kombiVon(i) ? kombiKopf(i) : i.name)+'</div>'
+        + '<div class="note"><b>Täglicher Einkauf</b> (Mikrowarenkorb)</div><div class="r">'+pf(i.mikro.wert)+' <small>zum Vorjahr</small></div>'
+        + '<div class="note"><b>Wöchentlicher Einkauf</b> (Miniwarenkorb)</div><div class="r">'+pf(i.mini.wert)+' <small>zum Vorjahr</small></div>'
+        + '<div class="note">Stand: '+periode(i.periode)+' '+amtsPille(i)+'</div>'
+        + '<div class="note">Nur Österreich, kein EU-Vergleich</div>'
+        + '<div class="more">Details →</div></a>';
+      return k;
+    }
     if(i.art==="verlauf"){
       k += '<a class="card tile" href="indikator.html?id='+encodeURIComponent(i.id)+'">'
         + '<div class="t">'+(kombiVon(i) ? kombiKopf(i) : i.name)+'</div>'
