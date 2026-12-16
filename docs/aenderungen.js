@@ -2,6 +2,7 @@
 // (Wertung, Zusammenlegung, Schwelle, Quelle, neue oder entfernte Kennzahl). Kein Layout, keine Textkorrekturen, keine laufenden Datenaktualisierungen.
 // Eine Zeile pro Änderung, neueste zuerst. Beim Ändern einer Wertung, Gruppe, Schwelle oder Quelle im selben Commit hier ergänzen.
 window.AENDERUNGEN = [
+  { d: "2026-12-16", t: "Zehn umstrittene Kennzahlen stehen jetzt ohne Wertung: Lebenshaltungskosten, Wachstum ohne Staat, Wahrgenommene Kriminalität, Insolvenzen im EU-Vergleich, Unternehmen pro 1.000 Einwohner, Bahnfahrten, Anteil öffentlicher Verkehr, Börsenwert, nicht börsennotierte Unternehmen, Kapitalgesellschaften gesamt. Sie zählen nicht mehr in Bilanz und Durchschnittsranking." },
   { d: "2026-12-16", t: "Einheitliche Begriffe: „Platz“ statt „Rang“, „Kennzahl“ statt „Fenster“. Keine Änderung an Zahlen oder Wertungen." },
   { d: "2026-12-16", t: "Begriff „umstritten“ nur noch für gewertete Kennzahlen (10). Kennzahlen ohne Wertung heißen so nicht mehr, ihre Richtung gilt als Ansichtssache. Keine Änderung an Zahlen oder Wertungen." },
   { d: "2026-12-16", t: "Neue Gruppe „Unterschiede Frauen und Männer“ (Beschäftigungslücke, Lohnunterschied): zählt in den Listen Ganz vorne / Ganz hinten als eine Kennzahl mit dem Mittel der Plätze. Beide ohne Wertung." },

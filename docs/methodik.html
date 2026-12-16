@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Regierungstracker Österreich">
-<meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
+<meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css?v=a5c77e8b">
@@ -85,7 +85,7 @@ else {
     + '<p><b>Was gewertet wird und was nicht:</b> Die Linie dieser Seite ist, Leistung und Qualität zu werten (zum Beispiel Rechtsstaat, Verwaltung, Korruptionswahrnehmung, Lebenszufriedenheit), aber keine politischen Zielgrößen, bei denen die gewünschte Richtung Ansichtssache ist. Themen wie Zuwanderung, Asylanträge, Geburtenrate, Staatsquote oder Pensionsausgaben stehen daher mit Zahl und Trend auf der Seite, bleiben aber ohne Wertung. Das hat eine Folge: Der Bereich Gesellschaft sieht gewertet gut aus, weil dort vor allem Rechtsstaat, Verwaltung und Zufriedenheit zählen. Wie viele Kennzahlen je Bereich gewertet sind und wie viele nicht, steht in der Liste „Österreich nach Bereichen“ auf der Startseite.</p>';
   (function(){ var mit=D.indikatoren.filter(function(i){ return i.umstritten && i.typ!=='neutral'; }), ohne=D.indikatoren.filter(function(i){ return i.typ==='neutral'; });
     var li=function(a){ return '<ul>'+a.map(function(i){ return '<li><a href="indikator.html?id='+encodeURIComponent(i.id)+'">'+i.name+'</a></li>'; }).join('')+'</ul>'; };
-    h += '<p><b>Umstrittene Wertungen ('+mit.length+'):</b> Bei diesen Kennzahlen ist umstritten, ob mehr oder weniger besser ist. Sie sind trotzdem gewertet und zählen im Ranking mit. Die Richtung ist hier eine Entscheidung dieser Seite. Wer sie anders sieht, kann das Ranking im Kopf ohne diese Kennzahlen lesen.</p>'+li(mit)
+    h += (mit.length ? '<p><b>Umstrittene Wertungen ('+mit.length+'):</b> Bei diesen Kennzahlen ist umstritten, ob mehr oder weniger besser ist. Sie sind trotzdem gewertet und zählen im Ranking mit. Wer die Richtung anders sieht, kann das Ranking im Kopf ohne diese Kennzahlen lesen.</p>'+li(mit) : '<p><b>Umstrittene Kennzahlen:</b> Wo die gewünschte Richtung politisch umstritten ist, wird nicht gewertet. Aktuell zählt keine umstrittene Kennzahl im Ranking mit.</p>')
       + '<p><b>Ohne Wertung, zählen nicht im Ranking ('+ohne.length+'):</b> Bei diesen Kennzahlen ist die gewünschte Richtung Ansichtssache oder sie beschreiben nur einen Zustand. Sie erscheinen mit Zahl und Trend, aber ohne „besser“ oder „schlechter“. Enthalten sind auch ausgeblendete Kennzahlen (Daten vor 2025), deshalb ist die Zahl höher als bei den Zählern auf der Startseite.</p>'+li(ohne); })();
   h += '</div>';
   (function(){ var Z=D.indikatoren.filter(function(i){ return i.zustaendig; }), g=function(z){ return Z.filter(function(i){ return i.zustaendig===z; }); };

@@ -289,7 +289,7 @@ const INDICATORS = [
     ausblenden2025: true, // Kennzahl verschwindet, solange Eurostat keine Daten ab 2025 hat (ein Nachtrag fehlt)
     umstritten: true, // Wertung: höheres Preisniveau = schlechter (auch im Trend), aber mit Hinweis
     hinweis: "Ein höheres Preisniveau gilt hier als schlechter (höhere Lebenshaltungskosten). Es geht aber oft mit hohen Einkommen einher, und ein Anstieg gegenüber dem EU-Schnitt kann auch Aufholen bedeuten. Der Index vergleicht die Preise zwischen den Ländern, nicht die Teuerung über die Zeit (dafür siehe Inflation).",
-    typ: "niedrig", schwelle: 1, schwelleFix: true, mock: { base: 70, step: 3.5 } }
+    typ: "neutral", schwelle: 1, schwelleFix: true, mock: { base: 70, step: 3.5 } }
   ,{ id: "immobilien", name: "Immobilienpreis-Entwicklung", takt: "quartal", dataset: "prc_hpi_q",
     filter: "unit=I15_Q&purchase=TOTAL", // Preisindex für Wohnimmobilien (gekaufte Wohnungen und Häuser, neu und gebraucht), 2015 = 100
     alternativen: [ { dataset: "prc_hpi_q", filter: "unit=I15_Q&purchase=DW_EXST" } ],
@@ -337,7 +337,7 @@ const INDICATORS = [
     rangText: "Platz 1 = höchstes Wachstum ohne den Beitrag des Staates", maxAlter: 8,
     umstritten: true,
     hinweis: "Die Rechnung ist eine Näherung: Der Beitrag des Staates wird über die Kosten gemessen (Gehälter und Käufe des Staates), nicht über den Nutzen von Schulen, Spitälern oder Polizei. Staatsinvestitionen sind in den Quartalsdaten nicht getrennt ausgewiesen und fehlen deshalb. Pensionen und andere Sozialleistungen zählen nicht als Staatsausgaben im BIP, sie wirken erst über den Konsum der Empfänger.",
-    typ: "hoch", schwelle: 0.3, mock: { base: -0.6, step: 0.3 } }
+    typ: "neutral", schwelle: 0.3, mock: { base: -0.6, step: 0.3 } }
   ,{ id: "benzin", name: "Benzinpreise", takt: "monat", dataset: "une_rt_m", filter: "x=y", // Platzhalter, echte Quelle: Ölbulletin (berechneOel)
     oel: { produkt: "euro95" }, // Euro-super 95
     einheit: "Cent pro Liter Euro-super 95 an der Tankstelle, inklusive Steuern, Monatsdurchschnitt", suffix: " ct", diffEinheit: "Cent pro Liter", dez: 1,
@@ -369,7 +369,7 @@ const INDICATORS = [
     maxAlter: 48, rueckblick: 3, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
     einheit: "Anteil der Bevölkerung, der Kriminalität, Gewalt oder Vandalismus in der Wohngegend meldet (Befragung EU-SILC)", rangText: "Platz 1 = geringster Anteil, der Kriminalität in der Gegend meldet",
     hinweis: "Subjektives Empfinden aus einer Haushaltsbefragung, kein Maß für tatsächliche Straftaten. Das Sicherheitsgefühl hängt auch von Medien, Stadtanteil und Erwartungen ab.",
-    typ: "niedrig", umstritten: true, schwelle: 1, mock: { base: 12, step: 1 } }
+    typ: "neutral", umstritten: true, schwelle: 1, mock: { base: 12, step: 1 } }
   ,{ id: "insolvenzenEU", name: "Insolvenzen im EU-Vergleich", takt: "quartal", dataset: "sts_rb_q",
     filter: "indic_bt=BKRT&nace_r2=B-S_X_O&s_adj=NSA&unit=I15", // Insolvenzanmeldungen, Index 2015 = 100 (Rückfall auf 2021 = 100 siehe alternativen)
     alternativen: [
@@ -381,7 +381,7 @@ const INDICATORS = [
     maxAlter: 12, minLaender: 12, dez: 0, suffix: "", diffEinheit: "Indexpunkte",
     einheit: "Index der Insolvenzanmeldungen, 2015 = 100", rangText: "Platz 1 = niedrigster Index (geringster Anstieg der Insolvenzen seit 2015)",
     hinweis: "Zählweise und Insolvenzrecht unterscheiden sich je Land, deshalb vergleicht dieser Index nur die Entwicklung gegenüber dem jeweils eigenen Land im Jahr 2015. Die Hilfen und Aussetzungen in der Corona-Zeit haben die Zahlen 2020 bis 2022 gedrückt, der Anstieg danach ist daher teils ein Aufholeffekt.",
-    typ: "niedrig", umstritten: true, schwelle: 5, mock: { base: 110, step: 6 } }
+    typ: "neutral", umstritten: true, schwelle: 5, mock: { base: 110, step: 6 } }
   ,{ id: "erwerbsdauer", name: "Dauer des Erwerbslebens", takt: "jahr", dataset: "lfsi_exi_a",
     filter: "sex=T", alternativen: [ { dataset: "lfsi_dwl_a", filter: "sex=T" } ],
     maxAlter: 26, dez: 1, suffix: " Jahre", diffEinheit: "Jahre", minLaender: 20,
@@ -468,7 +468,7 @@ const INDICATORS = [
         { dataset: "bd_9bd_sz_cl_r2", zaehler: ["indic_sb=V11910&nace_r2=B-S_X_K642&sizeclas=TOTAL&unit=NR"] },
         { dataset: "bd_9bd_sz_cl_r2", zaehler: ["indic_sb=V11910&nace_r2=B-S_X_K642&sizeclas=TOTAL"] } ],
       zaehler: [], diagnose: true, nenner: [ { dataset: "demo_gind", filter: "indic_de=AVG" }, { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ], faktor: 1000, plausibel: [5, 400], minLaender: 18 },
-    maxAlter: 30, dez: 0, suffix: "", diffEinheit: "Unternehmen je 1.000 Einwohner", minLaender: 18, typ: "hoch", umstritten: true, schwelle: 2, ausblenden2025: false,
+    maxAlter: 30, dez: 0, suffix: "", diffEinheit: "Unternehmen je 1.000 Einwohner", minLaender: 18, typ: "neutral", umstritten: true, schwelle: 2, ausblenden2025: false,
     einheit: "Aktive Unternehmen je 1.000 Einwohner (Industrie, Bau und marktbestimmte Dienstleistungen, ohne Landwirtschaft und öffentlichen Sektor)", rangText: "Platz 1 = meiste Unternehmen je 1.000 Einwohner",
     hinweis: "Gezählt werden alle aktiven Unternehmen, auch Einzelunternehmen und Selbständige ohne Beschäftigte. In manchen Ländern ist Selbständigkeit häufiger, auch weil Beschäftigte dort als Selbständige arbeiten oder weil es wenige Angestelltenstellen gibt. Mehr Unternehmen heißt deshalb nicht immer mehr Wohlstand. Die Daten erscheinen mit etwa zwei Jahren Verzögerung.",
     mock: { base: 60, step: 7 } }
@@ -510,13 +510,13 @@ const INDICATORS = [
     filter: "unit=MIO_PKM", // Platzhalter (im Test); echte Berechnung: berechneProKopf()
     proKopf: { zaehler: ["unit=MIO_PKM"], nenner: [ { dataset: "demo_gind", filter: "indic_de=AVG" }, { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ], faktor: 1e6, plausibel: [20, 4000], minLaender: 20 },
     absolut: { art: "anzahl", einheit: "Mio. Personenkilometer", filter: "unit=MIO_PKM" },
-    maxAlter: 30, dez: 0, suffix: " km", diffEinheit: "km pro Einwohner", minLaender: 20, typ: "hoch", umstritten: true, schwelle: 100, schwelleFix: true, ausblenden2025: false,
+    maxAlter: 30, dez: 0, suffix: " km", diffEinheit: "km pro Einwohner", minLaender: 20, typ: "neutral", umstritten: true, schwelle: 100, schwelleFix: true, ausblenden2025: false,
     einheit: "Personenkilometer auf der Schiene pro Einwohner und Jahr", rangText: "Platz 1 = meiste Bahnkilometer pro Einwohner",
     hinweis: "Gezählt werden die Kilometer, die alle Fahrgäste im Land auf der Schiene zurücklegen (Fern-, Regional- und Nahverkehr). Große Länder mit weiten Strecken haben dabei Vorteile, die Zahl sagt nichts über Pünktlichkeit oder Qualität. Ungarns Wert hat sich laut der nationalen Statistik von 2022 auf 2024 fast verdoppelt, teilweise wegen einer geänderten Zählweise. Der Spitzenplatz ist daher mit Vorsicht zu lesen.",
     mock: { base: 800, step: 70 } }
   ,{ id: "oepnv", name: "Anteil öffentlicher Verkehr (Bahn und Bus)", takt: "jahr", dataset: "tran_hv_psmod",
     filter: "unit=PC&vehicle=TRN_BUS_TOT_AVD",
-    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20, typ: "hoch", umstritten: true, schwelle: 1, schwelleFix: true, ausblenden2025: false,
+    maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20, typ: "neutral", umstritten: true, schwelle: 1, schwelleFix: true, ausblenden2025: false,
     einheit: "Anteil von Bahn und Bus am Personenverkehr (Pkw, Bus, Bahn), in % der Personenkilometer", rangText: "Platz 1 = höchster Anteil von Bahn und Bus",
     hinweis: "Gezählt wird nur der motorisierte Inlandsverkehr mit Pkw, Bus und Bahn nach Personenkilometern. Fuß- und Radverkehr, Straßenbahn und U-Bahn sind nicht enthalten. Ein höherer Anteil ist nicht überall besser: In dünn besiedelten Ländern ist das Auto oft die einzige Möglichkeit.",
     mock: { base: 20, step: 1.5 } }
@@ -532,7 +532,7 @@ const INDICATORS = [
     filter: "unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S11&na_item=F511", // Platzhalter (im Test); echte Berechnung: berechneProKopf()
     proKopf: { zaehler: ["unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S11&na_item=F511", "unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S12&na_item=F511"],
       nenner: [ { dataset: "demo_gind", filter: "indic_de=AVG" }, { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ], plausibel: [2000, 60000], minLaender: 20 },
-    maxAlter: 30, dez: 0, suffix: " €", diffEinheit: "Euro", minLaender: 20, typ: "hoch", umstritten: true, schwelle: 500,
+    maxAlter: 30, dez: 0, suffix: " €", diffEinheit: "Euro", minLaender: 20, typ: "neutral", umstritten: true, schwelle: 500,
     einheit: "Euro pro Einwohner (Börsenwert der börsennotierten Aktien von Unternehmen im Land, Stand Jahresende)", rangText: "Platz 1 = höchster Börsenwert pro Einwohner",
     hinweis: "Der Börsenwert schwankt stark mit den Aktienkursen. In kleinen Ländern mit wenigen, aber großen und international tätigen Konzernen ist der Wert pro Einwohner oft besonders hoch, ohne dass das etwas über den Wohlstand der Einwohner aussagt. Luxemburg, Malta und Irland ziehen mit niedrigen Steuern und günstigen Regeln gezielt Konzern-, Holding- und Fondsgesellschaften an. Das ist gewollter Standortwettbewerb und bringt diesen Ländern Einnahmen, deshalb bleiben sie in der Wertung. Ihre Werte sind mit denen großer Länder aber nur eingeschränkt vergleichbar.",
     mock: { base: 8000, step: 3000 } }
@@ -540,7 +540,7 @@ const INDICATORS = [
     filter: "unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S11&na_item=F512", // Platzhalter (im Test); echte Berechnung: berechneProKopf()
     proKopf: { zaehler: ["unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S11&na_item=F512", "unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S12&na_item=F512"],
       nenner: [ { dataset: "demo_gind", filter: "indic_de=AVG" }, { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ], plausibel: [1000, 1000000], minLaender: 15 },
-    maxAlter: 30, dez: 0, suffix: " €", diffEinheit: "Euro", minLaender: 15, typ: "hoch", umstritten: true, schwelle: 500,
+    maxAlter: 30, dez: 0, suffix: " €", diffEinheit: "Euro", minLaender: 15, typ: "neutral", umstritten: true, schwelle: 500,
     einheit: "Euro pro Einwohner (geschätzter Wert nicht börsennotierter Kapitalgesellschaften im Land, Stand Jahresende)", rangText: "Platz 1 = höchster Unternehmenswert pro Einwohner",
     hinweis: "Der Wert nicht börsennotierter Unternehmen wird von den Statistikämtern geschätzt, weil es keinen Börsenkurs gibt. Die Verfahren unterscheiden sich zwischen den Ländern. Der Vergleich ist daher weniger genau als beim Börsenwert. Luxemburg liegt weit vorn, weil dort viele internationale Holdinggesellschaften ihren Sitz haben. Das sagt wenig über die heimische Wirtschaft. Luxemburg, Malta und Irland ziehen mit niedrigen Steuern und günstigen Regeln gezielt Konzern-, Holding- und Fondsgesellschaften an. Das ist gewollter Standortwettbewerb und bringt diesen Ländern Einnahmen, deshalb bleiben sie in der Wertung. Ihre Werte sind mit denen großer Länder aber nur eingeschränkt vergleichbar.",
     mock: { base: 12000, step: 4000 } }
@@ -548,7 +548,7 @@ const INDICATORS = [
     filter: "unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S11&na_item=F511", // Platzhalter (im Test); echte Berechnung: berechneProKopf()
     proKopf: { zaehler: ["unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S11&na_item=F511", "unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S12&na_item=F511", "unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S11&na_item=F512", "unit=MIO_EUR&co_nco=NCO&finpos=LIAB&sector=S12&na_item=F512"],
       nenner: [ { dataset: "demo_gind", filter: "indic_de=AVG" }, { dataset: "demo_pjan", filter: "age=TOTAL&sex=T&unit=NR" } ], plausibel: [2000, 1500000], minLaender: 15 },
-    maxAlter: 30, dez: 0, suffix: " €", diffEinheit: "Euro", minLaender: 15, typ: "hoch", umstritten: true, schwelle: 1000,
+    maxAlter: 30, dez: 0, suffix: " €", diffEinheit: "Euro", minLaender: 15, typ: "neutral", umstritten: true, schwelle: 1000,
     einheit: "Euro pro Einwohner (börsennotierte und nicht börsennotierte Kapitalgesellschaften im Land, Stand Jahresende)", rangText: "Platz 1 = höchster Unternehmenswert pro Einwohner",
     hinweis: "Der nicht börsennotierte Teil wird von den Statistikämtern geschätzt. In kleinen Ländern mit wenigen großen, international tätigen Konzernen ist der Wert pro Einwohner oft besonders hoch, ohne dass das etwas über den Wohlstand der Einwohner aussagt. Luxemburg liegt weit vorn, weil dort viele internationale Holdinggesellschaften ihren Sitz haben. Luxemburg, Malta und Irland ziehen mit niedrigen Steuern und günstigen Regeln gezielt Konzern-, Holding- und Fondsgesellschaften an. Das ist gewollter Standortwettbewerb und bringt diesen Ländern Einnahmen, deshalb bleiben sie in der Wertung. Ihre Werte sind mit denen großer Länder aber nur eingeschränkt vergleichbar.",
     mock: { base: 20000, step: 6000 } }
