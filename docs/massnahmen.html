@@ -30,6 +30,7 @@
 </main>
 <script src="daten.js"></script>
 <script src="beschluesse.js"></script>
+<script src="verknuepfung.js"></script>
 <script src="i18n.js"></script>
 <script src="common.js?v=2ff7f1b7"></script>
 <script>
@@ -40,6 +41,8 @@ var B=window.BESCHLUESSE, AMT="2025-03-03", SEITE=40;
 var ALLE=B?B.liste.filter(function(b){ return b.d>=AMT; }):[];
 ALLE.forEach(function(b){ b.g=b.p.length<5&&!b.ein&&!b.n; });
 var fT="alle", fK="alle", fS="neu", fQ="", fM=SEITE;
+var KZ=(new URLSearchParams(location.search).get("k")||""), KZN={}; (window.DATEN?DATEN.indikatoren:[]).forEach(function(i){ KZN[i.id]=i.name; }); if(!KZN[KZ]) KZ="";
+function chips(b){ var v=window.verknuepft(b).filter(function(id){ return KZN[id]; }); return v.length?'<p class="note vk">Berührt die Kennzahl: '+v.map(function(id){ return '<a href="indikator.html?id='+encodeURIComponent(id)+'">'+KZN[id]+'</a>'; }).join(" · ")+'</p>':""; }
 var HAT_SN=ALLE.some(function(b){ return b.sn!=null; });
 var REG=["ÖVP","SPÖ","NEOS"];
 // Abstimmungs-Filter: rein sachlich nach dem Abstimmungsverhalten, ohne Aussage über Bedeutung oder Wert eines Gesetzes
@@ -80,12 +83,12 @@ function seite(){
 function fbText(){ var fc=document.getElementById("fc"), n=(fT!=="alle"?1:0)+(fK!=="alle"?1:0)+(fS!=="neu"?1:0); document.getElementById("fbt").textContent="Filter"+(n?" ("+n+" aktiv)":""); }
 function liste(){
   fbText();
-  var L=ALLE.filter(function(b){ return (fT==="alle"||(fT==="ein"?b.ein:!b.ein))&&kfun(fK)(b)&&(!fQ||b.t.toLowerCase().indexOf(fQ)>=0); });
+  var L=ALLE.filter(function(b){ return (fT==="alle"||(fT==="ein"?b.ein:!b.ein))&&kfun(fK)(b)&&(!KZ||window.verknuepft(b).indexOf(KZ)>=0)&&(!fQ||b.t.toLowerCase().indexOf(fQ)>=0); });
   L.sort(function(a,b){ if(fS==="sn"){ var x=(b.sn==null?-1:b.sn)-(a.sn==null?-1:a.sn); if(x) return x; } return a.d<b.d?1:a.d>b.d?-1:0; });
-  document.getElementById("tx").textContent=L.length+(L.length===1?" Beschluss":" Beschlüsse")+(fQ?' mit „'+fQ+'“ im Titel':'')+(fS==="sn"?", nach Zahl der Stellungnahmen, meiste zuerst.":", neueste zuerst.");
+  document.getElementById("tx").textContent=L.length+(L.length===1?" Beschluss":" Beschlüsse")+(fQ?' mit „'+fQ+'“ im Titel':'')+(KZ?' zur Kennzahl „'+KZN[KZ]+'“ (Zuordnung nach Stichwörtern im Titel)':'')+(fS==="sn"?", nach Zahl der Stellungnahmen, meiste zuerst.":", neueste zuerst.");
   document.getElementById("ml").innerHTML=L.length?L.slice(0,fM).map(function(b){
     var art=b.art==="A"?"Initiativantrag":b.art==="RV"?"Regierungsvorlage":"Ausschussbericht";
-    return '<div class="card mn"><div class="md">'+datum(b.d)+' <span class="mg">'+art+'</span></div><h3>'+b.t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</h3><p class="mst">'+klubs(b)+'</p><p class="note">'+(b.u?'<a href="'+b.u+'" rel="noopener">Zum Beschluss auf parlament.gv.at</a>':'Im Beschlussverzeichnis des Parlaments nachschlagen: '+b.id)+(b.nam?' · namentliche Abstimmung':'')+(b.sn!=null?' · Stellungnahmen: '+(b.sn?b.sn.toLocaleString("de-DE"):'keine'):'')+'</p></div>';
+    return '<div class="card mn"><div class="md">'+datum(b.d)+' <span class="mg">'+art+'</span></div><h3>'+b.t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</h3><p class="mst">'+klubs(b)+'</p>'+chips(b)+'<p class="note">'+(b.u?'<a href="'+b.u+'" rel="noopener">Zum Beschluss auf parlament.gv.at</a>':'Im Beschlussverzeichnis des Parlaments nachschlagen: '+b.id)+(b.nam?' · namentliche Abstimmung':'')+(b.sn!=null?' · Stellungnahmen: '+(b.sn?b.sn.toLocaleString("de-DE"):'keine'):'')+'</p></div>';
   }).join(""):'<p class="note">Keine Einträge.</p>';
   document.getElementById("mehr").style.display=L.length>fM?"inline-block":"none";
 }
