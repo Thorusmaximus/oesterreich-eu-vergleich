@@ -547,6 +547,10 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
     { name: "Vermeidbare Sterblichkeit", ids: ["sterblichkeitBehandelbar", "sterblichkeitPraeventabel"] },
     { name: "Kaufpreise Wohnimmobilien", ids: ["kaufpreise", "kaufpreisWohnungen", "kaufpreisHaeuser"] },
     { name: "Baubewilligungen", ids: ["baubewilligungen", "baubewilligungenNeubau"] },
+    { name: "Alter der Bevölkerung", ids: ["medianAlter", "altersabhaengigkeit"] },
+    { name: "Zuwanderung", ids: ["nettozuwanderung", "zuzug", "wegzug"] },
+    { name: "Mietwohnungen (gemeinnützig)", ids: ["gemeindewohnungen", "genossenschaftswohnungen"] },
+    { name: "Öffentlicher Verkehr", ids: ["oeffiJahreskarte", "oeffiHaushalte"] },
   ];
   const einheitVon = id => ZUSAMMEN.find(g => g.ids.includes(id));
   const vor = u => u === "besser" ? 1 : u === "schlechter" ? -1 : 0;

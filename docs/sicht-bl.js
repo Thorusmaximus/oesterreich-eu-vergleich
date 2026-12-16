@@ -11,8 +11,8 @@ window.sichtBLInit = function(){
   var cand = IND.filter(function(i){ return i.typ==="neutral" && mitRang(i).length>=8 && i.anzahl; });
   if(!cand.length) return;
   var ZS = B.zusammen || [], gid = function(id){ for(var k=0;k<ZS.length;k++) if(ZS[k].ids.indexOf(id)>=0) return ZS[k].name; return null; };
-  // Kennzahlen, deren höherer Wert das Gegenteil der anderen Mitglieder ihrer Gruppe bedeutet (Rückgang statt Ausstoß)
-  var INVERS = {treibhausgaseRueckgang:1};
+  // Kennzahlen, deren höherer Wert das Gegenteil der anderen Mitglieder ihrer Gruppe bedeutet (Rückgang statt Ausstoß, Wegzug statt Zuzug, Preis statt Anteil)
+  var INVERS = {treibhausgaseRueckgang:1, wegzug:1, oeffiJahreskarte:1};
   var gruppeHatGew = {}; IND.forEach(function(i){ var g = gid(i.id); if(g && istGew(i)) gruppeHatGew[g] = 1; });
   var wahlKey = function(i){ var g = gid(i.id); return (g && !gruppeHatGew[g]) ? "g"+g : "i"+i.id; };
   var mean = function(x){ return x.reduce(function(s,v){ return s+v; },0)/x.length; };
@@ -76,7 +76,7 @@ window.sichtBLInit = function(){
           if(mem.length>1){ gesehen[gi] = 1; cnt++; var ds = mem.map(norm), gd = ds.every(function(x){ return x===ds[0]; }) ? ds[0] : null, misch = ds.indexOf("h")>=0 && ds.indexOf("n")>=0, einz = ds.some(function(x){ return x; });
             if(einz) offen = true;
             teile += '<div class="sichtgr"><div class="sichtz sichtall" data-gruppe="'+esc(gi)+'"><span class="sichtgn"><b>'+esc(gi)+'</b> <span class="note">(ganze Gruppe wählen: '+mem.length+' zusammengehörige Kennzahlen, zählen im Gesamtbild als eine)</span></span>'+knoepfe(gd==null?"?":gd,"data-gd")
-              + (mem.some(function(m){ return INVERS[m.id]; })?'<span class="note">Gegenläufige Kennzahlen (weniger Ausstoß ist gleichbedeutend mit mehr Rückgang) berücksichtigt die Gruppenwahl automatisch.</span>':'')
+              + (mem.some(function(m){ return INVERS[m.id]; })?'<span class="note">Gegenläufige Kennzahlen (zum Beispiel Wegzug gegenüber Zuzug, Preis gegenüber Anteil) berücksichtigt die Gruppenwahl automatisch.</span>':'')
               + (misch?'<span class="note sichtwarn">Achtung: In dieser Gruppe ist „höherer Wert besser“ und „niedrigerer Wert besser“ gemischt gewählt. Die Gruppe zählt als eine und wird im Mittel verrechnet, das kann sich widersprechen.</span>':'')+'</div>'
               + '<details class="sichtein"'+(misch?' open':'')+'><summary>Einzelne Kennzahlen anzeigen und ändern: '+mem.map(function(m){ return esc(m.name); }).join(", ")+'</summary>'+mem.map(zeile).join("")+'</details></div>'; return; } }
         cnt++; teile += zeile(i); });
