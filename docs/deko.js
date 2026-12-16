@@ -71,7 +71,7 @@
     var fw=function(v){ return window.f(v)+(window.SUF||""); };
     var eu=(typeof i.eu==="number") ? '<div class="spz">Österreich <b>'+fw(a.wert)+'</b> · EU <b>'+fw(i.eu)+'</b></div>' : '<div class="spz">Österreich <b>'+fw(a.wert)+'</b></div>';
     var x=(4+pos*92).toFixed(1);
-    return '<div class="spanne"><svg viewBox="0 0 100 10" role="img" aria-label="Position Österreichs zwischen erstem und letztem Land"><line x1="4" y1="5" x2="96" y2="5" stroke="currentColor" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/><circle cx="'+x+'" cy="5" r="3.6" fill="var(--acc,#4f7cff)" stroke="var(--bg,#0f1630)" stroke-width="1"/></svg>'
+    return '<div class="spanne">'
       +'<div class="spz"><span>Erster: '+best.name+' <b>'+fw(best.value)+'</b></span></div><div class="spz"><span>Letzter: '+worst.name+' <b>'+fw(worst.value)+'</b></span></div>'+eu+'</div>';
   }
   window.dekoriere=function(D){
