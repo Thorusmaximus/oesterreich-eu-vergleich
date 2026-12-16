@@ -13223,6 +13223,94 @@
    "seit": null
   }
  ],
+ "zusammen": [
+  {
+   "name": "Kriminalität",
+   "ids": [
+    "straftaten",
+    "raub"
+   ]
+  },
+  {
+   "name": "Lebenserwartung",
+   "ids": [
+    "lebenserwartung",
+    "lebenserwartung65"
+   ]
+  },
+  {
+   "name": "Beschäftigungsquote",
+   "ids": [
+    "beschaeftigung",
+    "beschaeftigung5564",
+    "frauenbeschaeftigung"
+   ]
+  },
+  {
+   "name": "Einkommen und Produktivität",
+   "ids": [
+    "einkommen",
+    "bipErwerbstaetige"
+   ]
+  },
+  {
+   "name": "Schulden",
+   "ids": [
+    "schulden",
+    "schuldenGebarung"
+   ]
+  },
+  {
+   "name": "Insolvenzen",
+   "ids": [
+    "insolvenzen",
+    "insolvenzenEinwohner"
+   ]
+  },
+  {
+   "name": "Schulleistung",
+   "ids": [
+    "schulMathe",
+    "schulLesen"
+   ]
+  },
+  {
+   "name": "Treibhausgase",
+   "ids": [
+    "treibhausgase",
+    "treibhausgaseRueckgang"
+   ]
+  },
+  {
+   "name": "Bevölkerungswachstum",
+   "ids": [
+    "bevoelkerung",
+    "bevoelkerung1"
+   ]
+  },
+  {
+   "name": "Vermeidbare Sterblichkeit",
+   "ids": [
+    "sterblichkeitBehandelbar",
+    "sterblichkeitPraeventabel"
+   ]
+  },
+  {
+   "name": "Kaufpreise Wohnimmobilien",
+   "ids": [
+    "kaufpreise",
+    "kaufpreisWohnungen",
+    "kaufpreisHaeuser"
+   ]
+  },
+  {
+   "name": "Baubewilligungen",
+   "ids": [
+    "baubewilligungen",
+    "baubewilligungenNeubau"
+   ]
+  }
+ ],
  "bilanz": [
   {
    "code": "AT33",
