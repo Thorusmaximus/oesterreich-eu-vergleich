@@ -52,11 +52,19 @@ const GRUPPE_VON = {
   wachstum: 1, "wachstum-pro-kopf": 1, "wachstum-privat": 1, arbeitslosigkeit: 10, beschaeftigung: 10, insolvenzen: 1, insolvenzenEU: 1, einkommen: 11, durchschnittseinkommen: 11, lohnanpassungen: 11, zivilgesellschaft: 3, parteifoerderung: 2, kaufkraft: 11,
   teilzeit: 10, industrie: 1, unternehmen: 1, gruendungen: 1,
   schulden: 2, defizit: 2, staatsquote: 2, abgabenquote: 2, abgabenArbeit: 2, vermoegenssteuern: 2, rating: 2,
-  inflation: 0, benzin: 0, diesel: 0, lebenshaltung: 0, immobilien: 9, strompreis: 0, "strompreis-industrie": 0, heizoel: 0, gaspreis: 0,
+  inflation: 0, preisLebensmittel: 0, preisWohnen: 0, preisVerkehr: 0, preisRestaurants: 0, inflationLebensmittel: 0, inflationWohnen: 0, inflationVerkehr: 0, inflationRestaurants: 0, benzin: 0, diesel: 0, lebenshaltung: 0, immobilien: 9, strompreis: 0, "strompreis-industrie": 0, heizoel: 0, gaspreis: 0,
   alNat: 10, alEU: 10, alNichtEU: 10, investitionen: 7, breitband: 7, bahn: 7, oepnv: 7, autobahn: 7,
   bevoelkerung: 4, geburtenrate: 4, treibhausgase: 6, erneuerbare: 6, terror: 3, betrug: 3, diebstahl: 3, computerdelikte: 3, korruption: 3, bestechung: 3, geldwaesche: 3, aktionaersquote: 11, nettovermoegen: 11, nettovermoegenMedian: 11, vermoegenAlter: 11, eigentumsquote: 9, kapitalmarkt: 1, armut: 4, ausgrenzung: 4, wohnkosten: 9, mieten: 9, jugendarbeitslosigkeit: 10, neet: 10, forschung: 1, ausgabenBildung: 2, ausgabenGesundheit: 2, ausgabenVerteidigung: 2, ausgabenSoziales: 2, genderPayGap: 4, energieabhaengigkeit: 6, nettozuwanderung: 4, asyl: 4, asylOffen: 4, asylRueckstau: 4, lebenszufriedenheit: 4, kapitalNichtBoerse: 1, kapitalGesamt: 1, religion: 4, durchschnittsalter: 5, lebenserwartung: 5, gesundeJahre: 5, abhaengigkeit: 5, pensionsantrittsalter: 5, marsh: 5, erwerbsdauer: 5, pensionsausgaben: 5, ersatzquote: 5, altersarmut: 5, beschaeftigung5564: 5, sicherheitsgefuehl: 3, toetung: 3, koerperverletzung: 3, sexualdelikte: 3, raub: 3, einbruch: 3, gefaengnis: 3, verurteilungen: 3 };
 // Kurze Erklärung je Kennzahl (wird auf der Detailseite gezeigt)
 const ERKLAERUNG = {
+  preisLebensmittel: "Wie teuer für Nahrungsmittel und alkoholfreie Getränke im Land im Vergleich zum EU-Durchschnitt sind. 100 ist der EU-Schnitt, 120 heißt: 20 % teurer als im Schnitt. Es werden die Preise desselben Warenkorbs verglichen, nicht die Teuerung. Ohne Wertung, weil hohe Preise oft mit hohen Einkommen einhergehen. Jahreswert von Eurostat.",
+  inflationLebensmittel: "Um wie viel Prozent die Preise für Nahrungsmittel und alkoholfreie Getränke höher sind als vor einem Jahr (harmonisierte Inflation von Eurostat). Weniger ist besser. Zählt nicht zusätzlich im Ranking, weil der Teilbereich schon in der Inflation insgesamt steckt.",
+  preisWohnen: "Wie teuer für Wohnen (inklusive Mieten), Wasser, Strom und Gas im Land im Vergleich zum EU-Durchschnitt sind. 100 ist der EU-Schnitt, 120 heißt: 20 % teurer als im Schnitt. Es werden die Preise desselben Warenkorbs verglichen, nicht die Teuerung. Ohne Wertung, weil hohe Preise oft mit hohen Einkommen einhergehen. Jahreswert von Eurostat.",
+  inflationWohnen: "Um wie viel Prozent die Preise für Wohnen (inklusive Mieten), Wasser, Strom und Gas höher sind als vor einem Jahr (harmonisierte Inflation von Eurostat). Weniger ist besser. Zählt nicht zusätzlich im Ranking, weil der Teilbereich schon in der Inflation insgesamt steckt.",
+  preisVerkehr: "Wie teuer für Verkehr (Fahrzeuge, Treibstoffe, Verkehrsdienste) im Land im Vergleich zum EU-Durchschnitt sind. 100 ist der EU-Schnitt, 120 heißt: 20 % teurer als im Schnitt. Es werden die Preise desselben Warenkorbs verglichen, nicht die Teuerung. Ohne Wertung, weil hohe Preise oft mit hohen Einkommen einhergehen. Jahreswert von Eurostat.",
+  inflationVerkehr: "Um wie viel Prozent die Preise für Verkehr (Fahrzeuge, Treibstoffe, Verkehrsdienste) höher sind als vor einem Jahr (harmonisierte Inflation von Eurostat). Weniger ist besser. Zählt nicht zusätzlich im Ranking, weil der Teilbereich schon in der Inflation insgesamt steckt.",
+  preisRestaurants: "Wie teuer für Restaurants und Beherbergung im Land im Vergleich zum EU-Durchschnitt sind. 100 ist der EU-Schnitt, 120 heißt: 20 % teurer als im Schnitt. Es werden die Preise desselben Warenkorbs verglichen, nicht die Teuerung. Ohne Wertung, weil hohe Preise oft mit hohen Einkommen einhergehen. Jahreswert von Eurostat.",
+  inflationRestaurants: "Um wie viel Prozent die Preise für Restaurants und Beherbergung höher sind als vor einem Jahr (harmonisierte Inflation von Eurostat). Weniger ist besser. Zählt nicht zusätzlich im Ranking, weil der Teilbereich schon in der Inflation insgesamt steckt.",
   neubau: "Wie viel Wohnfläche in neuen Wohngebäuden im Jahr je 1.000 Einwohner genehmigt wurde. Genehmigt ist nicht gebaut. Ohne Wertung, weil der Bedarf von Land zu Land verschieden ist.",
   wohnbauinvestitionen: "Wie viel Prozent der Wirtschaftsleistung in Neubau, Umbau und größere Sanierungen von Wohnungen investiert werden. Ohne Wertung, weil der Bedarf von Land zu Land verschieden ist.",
   pisaLesen: "Wie viele von 100 15-Jährigen beim PISA-Test der OECD im Lesen unter der Mindestkompetenz (Stufe 2) bleiben. Weniger ist besser. Stichprobe alle drei Jahre, kleine Unterschiede zwischen Ländern sind nicht aussagekräftig.",
@@ -291,6 +299,50 @@ const INDICATORS = [
     umstritten: true, // Wertung: höheres Preisniveau = schlechter (auch im Trend), aber mit Hinweis
     hinweis: "Ein höheres Preisniveau gilt hier als schlechter (höhere Lebenshaltungskosten). Es geht aber oft mit hohen Einkommen einher, und ein Anstieg gegenüber dem EU-Schnitt kann auch Aufholen bedeuten. Der Index vergleicht die Preise zwischen den Ländern, nicht die Teuerung über die Zeit (dafür siehe Inflation).",
     typ: "neutral", schwelle: 1, schwelleFix: true, mock: { base: 70, step: 3.5 } }
+,{ id: "preisLebensmittel", name: "Preisniveau Lebensmittel", takt: "jahr", dataset: "prc_ppp_ind_1",
+    filter: "indic_ppp=PLI_EU27_2020&ppp_cat18=A0101", // Preisniveau-Index, EU-27 = 100, Kategorie Nahrungsmittel und alkoholfreie Getränke
+    einheit: "Preisniveau-Index, EU-27 = 100 (Preise für Nahrungsmittel und alkoholfreie Getränke gegenüber dem EU-Durchschnitt)", suffix: "", diffEinheit: "Indexpunkte", dez: 1,
+    rangText: "Platz 1 = niedrigstes Preisniveau", maxAlter: 26,
+    hinweis: "Verglichen werden Preise für denselben Warenkorb in Euro, nicht die Teuerung über die Zeit (dafür siehe Inflation). Hohe Preise gehen oft mit hohen Einkommen einher, deshalb zählt die Kennzahl nicht im Ranking, außer du wertest sie unter „Meine Sicht“ selbst.",
+    typ: "neutral", schwelle: 1, schwelleFix: true, mock: { base: 80, step: 4 } }
+,{ id: "preisWohnen", name: "Preisniveau Wohnen und Energie", takt: "jahr", dataset: "prc_ppp_ind_1",
+    filter: "indic_ppp=PLI_EU27_2020&ppp_cat18=A0104", // Preisniveau-Index, EU-27 = 100, Kategorie Wohnung, Wasser, Strom, Gas und andere Brennstoffe (inklusive Mieten)
+    einheit: "Preisniveau-Index, EU-27 = 100 (Preise für Wohnung, Wasser, Strom, Gas und andere Brennstoffe (inklusive Mieten) gegenüber dem EU-Durchschnitt)", suffix: "", diffEinheit: "Indexpunkte", dez: 1,
+    rangText: "Platz 1 = niedrigstes Preisniveau", maxAlter: 26,
+    hinweis: "Verglichen werden Preise für denselben Warenkorb in Euro, nicht die Teuerung über die Zeit (dafür siehe Inflation). Hohe Preise gehen oft mit hohen Einkommen einher, deshalb zählt die Kennzahl nicht im Ranking, außer du wertest sie unter „Meine Sicht“ selbst.",
+    typ: "neutral", schwelle: 1, schwelleFix: true, mock: { base: 80, step: 4 } }
+,{ id: "preisVerkehr", name: "Preisniveau Verkehr", takt: "jahr", dataset: "prc_ppp_ind_1",
+    filter: "indic_ppp=PLI_EU27_2020&ppp_cat18=A0107", // Preisniveau-Index, EU-27 = 100, Kategorie Verkehr (Fahrzeuge, Treibstoffe, Verkehrsdienste)
+    einheit: "Preisniveau-Index, EU-27 = 100 (Preise für Verkehr (Fahrzeuge, Treibstoffe, Verkehrsdienste) gegenüber dem EU-Durchschnitt)", suffix: "", diffEinheit: "Indexpunkte", dez: 1,
+    rangText: "Platz 1 = niedrigstes Preisniveau", maxAlter: 26,
+    hinweis: "Verglichen werden Preise für denselben Warenkorb in Euro, nicht die Teuerung über die Zeit (dafür siehe Inflation). Hohe Preise gehen oft mit hohen Einkommen einher, deshalb zählt die Kennzahl nicht im Ranking, außer du wertest sie unter „Meine Sicht“ selbst.",
+    typ: "neutral", schwelle: 1, schwelleFix: true, mock: { base: 80, step: 4 } }
+,{ id: "preisRestaurants", name: "Preisniveau Restaurants und Hotels", takt: "jahr", dataset: "prc_ppp_ind_1",
+    filter: "indic_ppp=PLI_EU27_2020&ppp_cat18=A0111", // Preisniveau-Index, EU-27 = 100, Kategorie Restaurants und Beherbergung
+    einheit: "Preisniveau-Index, EU-27 = 100 (Preise für Restaurants und Beherbergung gegenüber dem EU-Durchschnitt)", suffix: "", diffEinheit: "Indexpunkte", dez: 1,
+    rangText: "Platz 1 = niedrigstes Preisniveau", maxAlter: 26,
+    hinweis: "Verglichen werden Preise für denselben Warenkorb in Euro, nicht die Teuerung über die Zeit (dafür siehe Inflation). Hohe Preise gehen oft mit hohen Einkommen einher, deshalb zählt die Kennzahl nicht im Ranking, außer du wertest sie unter „Meine Sicht“ selbst.",
+    typ: "neutral", schwelle: 1, schwelleFix: true, mock: { base: 80, step: 4 } }
+,{ id: "inflationLebensmittel", name: "Inflation Lebensmittel", takt: "monat", dataset: "prc_hicp_minr",
+    filter: "unit=RCH_A&coicop18=CP01", // harmonisierte Inflation, Hauptgruppe Nahrungsmittel und alkoholfreie Getränke
+    einheit: "% Veränderung der Preise für Nahrungsmittel und alkoholfreie Getränke zum Vorjahresmonat", rangText: "Platz 1 = niedrigste Teuerung",
+    hinweis: "Teilbereich der Gesamt-Inflation. Zählt nicht zusätzlich im Ranking, weil er schon in der Inflation insgesamt steckt.",
+    typ: "niedrig", zaehltNicht: true, schwelle: 0.2, mock: { base: 0.5, step: 0.4 } }
+,{ id: "inflationWohnen", name: "Inflation Wohnen und Energie", takt: "monat", dataset: "prc_hicp_minr",
+    filter: "unit=RCH_A&coicop18=CP04", // harmonisierte Inflation, Hauptgruppe Wohnung, Wasser, Strom, Gas und andere Brennstoffe (inklusive Mieten)
+    einheit: "% Veränderung der Preise für Wohnung, Wasser, Strom, Gas und andere Brennstoffe (inklusive Mieten) zum Vorjahresmonat", rangText: "Platz 1 = niedrigste Teuerung",
+    hinweis: "Teilbereich der Gesamt-Inflation. Zählt nicht zusätzlich im Ranking, weil er schon in der Inflation insgesamt steckt.",
+    typ: "niedrig", zaehltNicht: true, schwelle: 0.2, mock: { base: 0.5, step: 0.4 } }
+,{ id: "inflationVerkehr", name: "Inflation Verkehr", takt: "monat", dataset: "prc_hicp_minr",
+    filter: "unit=RCH_A&coicop18=CP07", // harmonisierte Inflation, Hauptgruppe Verkehr (Fahrzeuge, Treibstoffe, Verkehrsdienste)
+    einheit: "% Veränderung der Preise für Verkehr (Fahrzeuge, Treibstoffe, Verkehrsdienste) zum Vorjahresmonat", rangText: "Platz 1 = niedrigste Teuerung",
+    hinweis: "Teilbereich der Gesamt-Inflation. Zählt nicht zusätzlich im Ranking, weil er schon in der Inflation insgesamt steckt.",
+    typ: "niedrig", zaehltNicht: true, schwelle: 0.2, mock: { base: 0.5, step: 0.4 } }
+,{ id: "inflationRestaurants", name: "Inflation Restaurants und Hotels", takt: "monat", dataset: "prc_hicp_minr",
+    filter: "unit=RCH_A&coicop18=CP11", // harmonisierte Inflation, Hauptgruppe Restaurants und Beherbergung
+    einheit: "% Veränderung der Preise für Restaurants und Beherbergung zum Vorjahresmonat", rangText: "Platz 1 = niedrigste Teuerung",
+    hinweis: "Teilbereich der Gesamt-Inflation. Zählt nicht zusätzlich im Ranking, weil er schon in der Inflation insgesamt steckt.",
+    typ: "niedrig", zaehltNicht: true, schwelle: 0.2, mock: { base: 0.5, step: 0.4 } }
   ,{ id: "immobilien", name: "Immobilienpreis-Entwicklung", takt: "quartal", dataset: "prc_hpi_q",
     filter: "unit=I15_Q&purchase=TOTAL", // Preisindex für Wohnimmobilien (gekaufte Wohnungen und Häuser, neu und gebraucht), 2015 = 100
     alternativen: [ { dataset: "prc_hpi_q", filter: "unit=I15_Q&purchase=DW_EXST" } ],

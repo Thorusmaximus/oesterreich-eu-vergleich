@@ -7,7 +7,14 @@ async function holen(ds, q) {
     return JSON.parse(t);
   } catch (e) { console.error(`DIAG ${ds}: ${e.message}`); return null; }
 }
+async function wko() {
+  try { const res = await fetch("https://www.wko.at/statistik/indizes/PreiKoOester.pdf"); console.error("DIAG wko HTTP " + res.status);
+    if (!res.ok) return; require("fs").writeFileSync("/tmp/wko.pdf", Buffer.from(await res.arrayBuffer()));
+    const out = require("child_process").execSync("pdftotext -layout /tmp/wko.pdf - | head -60").toString(); out.split("\n").forEach(l => console.error("DIAG wkotext " + l));
+  } catch (e) { console.error("DIAG wko: " + e.message); }
+}
 (async () => {
+  await wko(); return;
   let js = await holen("prc_ppp_ind_1", "geo=AT&sinceTimePeriod=2024");
   if (js) for (const d of js.id) { const c = js.dimension[d].category, l = c.label || {}; console.error(`DIAG ppp1 ${d}: ` + Object.keys(c.index).map(k => k + "=" + (l[k] || "").slice(0, 40)).join("; ")); }
   js = await holen("prc_hicp_minr", "geo=AT&unit=RCH_A&sinceTimePeriod=2026-10");
