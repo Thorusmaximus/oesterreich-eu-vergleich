@@ -266,3 +266,32 @@ function startPlatz(i){ var s=i.seitStart; return (i.typ==="neutral" && !(i.rang
 // Zuständigkeit des Bundes je Kennzahl (Feld "zustaendig" aus update.js, Regel siehe Methodik)
 window.ZST_TEXT={direkt:["Bund: direkt","Der Bund legt diese Größe selbst fest (Budget, Steuern, Pensionssystem, Bundesjustiz)."],teils:["Bund: teils","Der Bund setzt den Rahmen. Länder, EU, Wirtschaft und Gesellschaft wirken wesentlich mit."],kaum:["Bund: kaum","Bestimmt überwiegend von Weltwirtschaft, Demografie, Verhalten oder wirkt erst nach Jahren."]};
 window.zstBadge=function(i){ var z=i&&i.zustaendig, t=window.ZST_TEXT[z]; return t ? '<span class="zst-b z-'+z+'" title="'+t[1]+'">'+t[0]+'</span>' : ''; };
+
+// Zusammengelegte Kennzahlen im Ranking (zählen als eine Kennzahl, Mittel der Plätze). Einzige Definition: Startseite und Methodikseite lesen sie von hier.
+// alle:true = auch ausgeblendete Mitglieder (Daten vor 2025) bleiben in der Gruppe.
+window.RANKGRUPPEN = [
+      {id:"verkehr",name:"Öffentlicher Verkehr",ids:["bahn","oepnv"]},
+      {id:"kapital",name:"Kapitalmarkt und Unternehmenswert",ids:["kapitalmarkt","kapitalNichtBoerse","kapitalGesamt"]},
+      {id:"energie",name:"Energiepreise",ids:["benzin","diesel","heizoel","gaspreis","strompreis","strompreis-industrie"]},
+      {id:"einkommen",name:"Einkommen",ids:["einkommen","durchschnittseinkommen","kaufkraft"]},
+      {id:"armut",name:"Armut",ids:["armut","ausgrenzung","altersarmut"]},
+      {id:"vermoegen",name:"Nettovermögen",ids:["nettovermoegen","nettovermoegenMedian"]},
+      {id:"bip",name:"Wirtschaftswachstum (BIP)",ids:["wachstum","wachstum-pro-kopf"]},
+      {id:"eigentum",name:"Eigentumsdelikte",ids:["raub","einbruch"]},
+      {id:"wirtschaftskrim",name:"Wirtschaftskriminalität",ids:["korruption","bestechung","geldwaesche"]},
+      {id:"arbeitsmarkt",name:"Arbeitsmarkt",ids:["arbeitslosigkeit","alNat","alEU","alNichtEU","beschaeftigung","beschaeftigung5564","jugendarbeitslosigkeit","neet","langzeitAL"]},
+      {id:"gesundheit",name:"Lebenserwartung und Gesundheit",ids:["lebenserwartung","gesundeJahre","vermeidbareSterblichkeit"]},
+      {id:"wohnen",name:"Wohnen",ids:["mieten","wohnkosten","ueberbelegung"]},
+      {id:"frauenmaenner",name:"Unterschiede Frauen und Männer",ids:["beschaeftigungsluecke","genderPayGap"],alle:true},
+      {id:"gesundheitssystem",name:"Gesundheitssystem",ids:["ausgabenGesundheit","gesundheitsausgaben","krankenhausbetten","aerzte","pflegekraefte"],alle:true},
+      {id:"pension",name:"Pensionssystem",ids:["pensionsausgaben","marsh"]},
+      {id:"asyl",name:"Asyl",ids:["asyl","asylOffen","asylRueckstau"]},
+      {id:"bevoelkerung",name:"Bevölkerungsentwicklung",ids:["bevoelkerung","nettozuwanderung"]},
+      {id:"staatsgroesse",name:"Staatsquote und Abgaben",ids:["staatsquote","abgabenquote","abgabenArbeit"]},
+      {id:"pisa",name:"PISA-Leistungen",ids:["pisaLesen","pisaMathe","pisaNaturwissenschaft"]},
+      {id:"regierungsfuehrung",name:"Rechtsstaat und Verwaltung",ids:["rechtsstaat","regierungswirksamkeit","mitsprache","korruptionswahrnehmung"]},
+      {id:"gewalt",name:"Gewaltdelikte",ids:["koerperverletzung","sexualdelikte"]},
+      {id:"sektoren",name:"Wachstum von Industrie und Privatwirtschaft",ids:["industrie","wachstum-privat"]},
+      {id:"arztverzicht",name:"Verzicht auf Arztbesuch",ids:["ungedeckterBedarf","wartezeitVerzicht"]},
+      {id:"bildung",name:"Bildungsniveau",ids:["schulabbrecher","sekundarabschluss"]}
+    ];

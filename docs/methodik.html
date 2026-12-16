@@ -15,7 +15,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: echte Zahlen, entspannt serviert. Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=097c4626">
+<link rel="stylesheet" href="style.css?v=76c83b37">
 </head>
 <body>
 <main>
@@ -23,8 +23,9 @@
 <div id="app"><p>Lade Daten …</p></div>
 </main>
 <script src="daten.js"></script>
+<script src="aenderungen.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=ded2cbaf"></script>
+<script src="common.js?v=12797917"></script>
 <script>
 var app = document.getElementById("app");
 if(!D){ app.innerHTML = '<p class="warn">Keine Daten gefunden.</p>'; }
@@ -54,7 +55,9 @@ else {
   h += '<div class="card"><h2>Durchschnittsranking und Stärken/Schwächen</h2>'
     + '<p>Das <b>Durchschnittsranking</b> der EU-Länder bildet für jedes Land den Mittelwert seiner Plätze über alle Kennzahlen mit Wertung. Bei Kennzahlen mit weniger als 27 Ländern wird der Platz auf eine Skala von 27 Ländern umgerechnet, damit sie vergleichbar bleiben. Ein Land kommt in die Liste, wenn es bei mindestens 60 % der gewerteten Kennzahlen (mindestens 10) einen Platz hat. Kennzahlen ohne Wertung zählen nicht mit.</p>'
     + '<p><b>Jede Kennzahl zählt gleich viel.</b> Das ist eine Vereinfachung: Staatsschulden wiegen dort genauso viel wie eine kleinere Kennzahl, und die Auswahl der Kennzahlen bestimmt das Ergebnis mit. Eng verwandte Kennzahlen (zum Beispiel Benzin und Diesel, Verzicht auf Arztbesuch und Verzicht wegen Wartezeit) werden zu einer zusammengelegt, ihr Platz ist der Mittelwert, damit sie nicht doppelt zählen. Eine andere Gewichtung würde die Reihenfolge verändern. Die Platzierungen im Mittelfeld liegen oft nur wenige Zehntel Plätze auseinander. Ein Platz ist deshalb ein Hinweis, keine feste Aussage.</p>'
-    + '<p><b>Welche Kennzahlen zusammengelegt werden</b> (jede Gruppe zählt im Ranking als eine Kennzahl, mit dem Mittel der Plätze ihrer Mitglieder): Öffentlicher Verkehr (Bahnfahrten, Anteil Bahn und Bus), Kapitalmarkt (drei Kennzahlen), Energiepreise (Benzin, Diesel, Heizöl, Gas, Strom Haushalte und Industrie), Einkommen (Median, Durchschnitt, Kaufkraft), Armut (Armutsgefährdung, Ausgrenzung, Altersarmut), Nettovermögen (Durchschnitt, Median), Wirtschaftswachstum (gesamt und pro Kopf), Eigentumsdelikte (Raub, Einbruch), Wirtschaftskriminalität, Arbeitsmarkt (Arbeitslosigkeit, Beschäftigung, Jugend, NEET, Langzeitarbeitslosigkeit u. a.), Lebenserwartung und Gesundheit (mit vermeidbaren Sterbefällen), Wohnen (Mieten, Wohnkosten, Überbelegung), Pensionssystem, Verzicht auf Arztbesuch (gesamt und wegen Wartezeit), Bildungsniveau (frühe Schulabgänger, Abschluss über der Pflichtschule), Asyl, Bevölkerungsentwicklung, Staats- und Abgabenquote, Gewaltdelikte sowie Wachstum von Industrie und Privatwirtschaft. Die Zusammenlegung ist eine Entscheidung dieser Seite. Sie verhindert, dass ein Thema nur wegen mehrerer verwandter Kennzahlen mehrfach zählt. Sie bedeutet aber auch: Ein großes Thema wie der Arbeitsmarkt zählt im Ranking so viel wie ein kleines wie Asyl. Eine andere Einteilung würde das Ergebnis verändern.</p>'
+    + '<p><b>Welche Kennzahlen zusammengelegt werden</b> (jede Gruppe zählt im Ranking als eine Kennzahl, mit dem Mittel der Plätze ihrer Mitglieder): '+(function(){ var G=window.RANKGRUPPEN||[], nm={}; D.indikatoren.forEach(function(i){ nm[i.id]=i.name; });
+      var L=G.map(function(g){ var n=g.ids.map(function(id){ return nm[id]; }).filter(Boolean); return g.name+(n.length>1 ? ' ('+n.slice(0,5).join(', ')+(n.length>5?' u. a.':'')+')' : ''); });
+      return (L.length>1 ? L.slice(0,-1).join(', ')+' sowie '+L[L.length-1] : L.join(''))+'.'; })()+' Die Zusammenlegung ist eine Entscheidung dieser Seite. Sie verhindert, dass ein Thema nur wegen mehrerer verwandter Kennzahlen mehrfach zählt. Sie bedeutet aber auch: Ein großes Thema wie der Arbeitsmarkt zählt im Ranking so viel wie ein kleines wie Asyl. Eine andere Einteilung würde das Ergebnis verändern.</p>'
     + '<p><b>Gleichstand:</b> Länder mit demselben Durchschnitt (auf eine Dezimalstelle gerundet, wie in der Liste angezeigt) teilen sich den besseren Platz. Der nächste Platz bleibt dann frei, zum Beispiel zweimal Platz 5, danach Platz 7.</p>'
     + '<p><b>Österreich nach Bereichen:</b> Für jeden der neun Bereiche wird derselbe Durchschnittsplatz berechnet, aber nur über die Kennzahlen mit Wertung dieses Bereichs. Ein Land wird gezeigt, wenn es für mindestens 60 % dieser Kennzahlen (mindestens 3) einen Wert hat. Bereiche mit nur drei bis fünf gezählten Kennzahlen reagieren stark auf einen einzelnen Wert, und die Plätze liegen oft eng beieinander. Die Zuordnung einer Kennzahl zu einem Bereich ist eine Entscheidung dieser Seite.</p>'
     + '<p><b>Stärken und Schwächen</b> sind die Kennzahlen mit Wertung, bei denen Österreich ganz vorne oder ganz hinten liegt: bei 21 bis 27 verglichenen Ländern die ersten oder letzten fünf, bei 16 bis 20 vier, bei weniger drei.</p>'
@@ -73,12 +76,16 @@ else {
     + '<p>Bei jeder Kennzahl steht, wie weit die <b>Landesregierung</b> sie beeinflussen kann: <b>Land: direkt</b> (das Land legt die Größe weitgehend selbst fest, etwa die Landesfinanzen), <b>Land: teils</b> (das Land setzt einen Teil des Rahmens, zum Beispiel bei Pflichtschulen, Spitälern, Wohnbauförderung oder Sozialhilfe) und <b>Land: kaum</b> (Struktur, Bevölkerung, Bundesrecht oder Weltwirtschaft bestimmen den Wert, zum Beispiel Lebenserwartung, Wirtschaftsleistung oder Straftaten). Die Einordnung ist eine Entscheidung dieser Seite und kann strittig sein. Sie sagt nur, wie viel Spielraum ein Land hat, nicht, ob eine Entwicklung gut oder schlecht ist.</p></div>';
   h += '<div class="card"><h2>Fehler und Überprüfung</h2>'
     + '<p>Die Zahlen werden zum Teil automatisch abgerufen und zum Teil von Hand eingetragen. Trotz sorgfältiger Arbeit kann die Seite Fehler enthalten, etwa bei Zuordnungen, Rundungen oder veralteten Werten. Bitte prüfe Zahlen, die du weiterverwenden möchtest, vor der Verwendung anhand der angegebenen Originalquelle. Hinweise auf Fehler sind willkommen.</p></div>';
+  (function(){ var A=window.AENDERUNGEN||[]; if(!A.length) return; var fd=function(d){ var x=d.split("-"); return x[2]+"."+x[1]+"."+x[0]; };
+    var li=function(e){ return '<li><b>'+fd(e.d)+'</b> '+e.t+'</li>'; };
+    h += '<div class="card"><h2>Änderungen an Wertung und Methodik</h2><p>Hier steht, was die Zahlen der Seite verschieben kann: Wertungen, Zusammenlegungen, Schwellen, Quellen, neue oder entfernte Kennzahlen. Nicht aufgeführt sind Gestaltung, Textkorrekturen und die laufende Datenaktualisierung. Neueste zuerst.</p><ul class="aend">'+A.slice(0,5).map(li).join('')+'</ul>'
+      + (A.length>5 ? '<details class="aendm"><summary>Ältere Änderungen ('+(A.length-5)+')</summary><ul class="aend">'+A.slice(5).map(li).join('')+'</ul></details>' : '') + '</div>'; })();
   h += '<div class="card"><h2>Wertungen sind Entscheidungen</h2>'
     + '<p>Ob ein höherer oder niedrigerer Wert besser ist, ist bei manchen Kennzahlen nicht eindeutig. Wo es Streit darüber gibt, steht ein Hinweis bei der Kennzahl, zum Beispiel bei Staatsquote und Abgabenquote. Manche Kennzahlen (zum Beispiel Teilzeitquote, Bevölkerung oder Durchschnittsalter) werden bewusst ohne Wertung. Die Liste unten zeigt für jede Kennzahl, wie gewertet wird.</p>'
     + '<p><b>Was gewertet wird und was nicht:</b> Die Linie dieser Seite ist, Leistung und Qualität zu werten (zum Beispiel Rechtsstaat, Verwaltung, Korruptionswahrnehmung, Lebenszufriedenheit), aber keine politisch umstrittenen Zielgrößen. Themen wie Zuwanderung, Asylanträge, Geburtenrate, Staatsquote oder Pensionsausgaben stehen daher mit Zahl und Trend auf der Seite, bleiben aber ohne Wertung. Das hat eine Folge: Der Bereich Gesellschaft sieht gewertet gut aus, weil dort vor allem Rechtsstaat, Verwaltung und Zufriedenheit zählen. Wie viele Kennzahlen je Bereich gewertet sind und wie viele nicht, steht in der Liste „Österreich nach Bereichen“ auf der Startseite.</p>';
   (function(){ var u=D.indikatoren.filter(function(i){ return i.umstritten; }), ohne=u.filter(function(i){ return i.typ==='neutral' || i.trendNeutral; }), mit=u.filter(function(i){ return !(i.typ==='neutral' || i.trendNeutral); });
     var li=function(a){ return '<ul>'+a.map(function(i){ return '<li><a href="indikator.html?id='+encodeURIComponent(i.id)+'">'+i.name+'</a></li>'; }).join('')+'</ul>'; };
-    h += '<p><b>Umstrittene Wertungen ('+u.length+'):</b> Bei diesen Kennzahlen ist umstritten, ob mehr oder weniger besser ist.</p>'
+    h += '<p><b>Umstrittene Kennzahlen ('+u.length+'):</b> Bei diesen ist umstritten, ob mehr oder weniger besser ist. '+ohne.length+' davon stehen deshalb ohne Wertung und zählen nirgends mit, '+mit.length+' sind trotzdem gewertet.</p>'
       + '<p><b>Ohne Wertung, zählen nicht im Ranking ('+ohne.length+'):</b></p>'+li(ohne)
       + '<p><b>Mit Wertung, zählen im Ranking mit ('+mit.length+'):</b> Hier ist die Richtung eine Entscheidung dieser Seite. Wer sie anders sieht, kann das Ranking im Kopf ohne diese Kennzahlen lesen.</p>'+li(mit); })();
   h += '</div>';

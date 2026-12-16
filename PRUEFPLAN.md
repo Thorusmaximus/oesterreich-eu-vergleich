@@ -37,5 +37,10 @@ Je Datei: Gibt es eine neuere Ausgabe der Quelle? Wenn ja, melden (nicht automat
 - update.js: Listen ZUSTAENDIG_DIREKT und ZUSTAENDIG_KAUM, GRUPPE_VON, ERKLAERUNG. Auffälligkeiten melden (zum Beispiel neue Kennzahl ohne Einordnung).
 - Fragen an Thor sammeln, die eine zweite Person gegenlesen sollte (die Zuständigkeitseinordnung ist eine Setzung der Seite).
 
+## F. Änderungsprotokoll (docs/aenderungen.js)
+- Jede Änderung an einer Wertung, Gruppe (GR in docs/index.html), Schwelle, Quelle oder neue/entfernte Kennzahl bekommt im selben Commit einen Eintrag (eine Zeile, Datum, neueste zuerst). Kein Layout, keine Textkorrektur, keine laufende Datenaktualisierung.
+- **Regel (Thor, 16.12.2026): Die Methodik (docs/methodik.html) wird bei jeder Änderung, die dort beschrieben ist, im selben Commit aktualisiert.** Gruppen (window.RANKGRUPPEN in docs/common.js) und die Listen der Wertungen kommen automatisch aus den Daten. Von Hand geschriebene Absätze (Rang, Trend, Schwelle, Bundesländer, Gesamtbild, Zuständigkeit) bei Änderungen an Regeln selbst anpassen.
+- Beim Monatslauf prüfen: Gibt es Wertungs- oder Gruppenänderungen im Git-Verlauf seit dem letzten Lauf ohne Eintrag? Nachtragen.
+
 ## Ergebnis
 Kurzbericht auf Deutsch: Was ist aktuell, was ist veraltet, was wurde geändert (nur klare Fakten mit zwei Quellen), was braucht eine Entscheidung. Eindeutige Korrekturen direkt auf main, wenn kein Datenlauf läuft. Alles andere nur melden.

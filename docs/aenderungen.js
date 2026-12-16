@@ -1,0 +1,12 @@
+// Änderungsprotokoll der Methodik. Nur Änderungen, die Zahlen, Wertungen, Plätze oder Zählungen verschieben können
+// (Wertung, Zusammenlegung, Schwelle, Quelle, neue oder entfernte Kennzahl). Kein Layout, keine Textkorrekturen, keine laufenden Datenaktualisierungen.
+// Eine Zeile pro Änderung, neueste zuerst. Beim Ändern einer Wertung, Gruppe, Schwelle oder Quelle im selben Commit hier ergänzen.
+window.AENDERUNGEN = [
+  { d: "2026-12-16", t: "Neue Gruppe „Unterschiede Frauen und Männer“ (Beschäftigungslücke, Lohnunterschied): zählt in den Listen Ganz vorne / Ganz hinten als eine Kennzahl mit dem Mittel der Plätze. Beide ohne Wertung." },
+  { d: "2026-12-16", t: "Zählung der Gruppen-Zähler (besser, schlechter, ohne Wertung) auf der Startseite: Varianten einer Kachel zählen jetzt in der Gruppe der Kachel (vorher in ihrer eigenen Gruppe)." },
+  { d: "2026-12-15", t: "Ärztinnen und Ärzte sind ohne Wertung (vorher: mehr ist besser, Platz 3 zählte als Stärke). Folge: Eine Stärke weniger in der Bilanz." },
+  { d: "2026-12-15", t: "Neue Gruppe „Gesundheitssystem“: Staatsausgaben Gesundheit, Gesundheitsausgaben je Einwohner, Krankenhausbetten, Ärztinnen und Ärzte, Pflegekräfte zählen in den Listen als eine Kennzahl (Mittel der Plätze). Alle ohne Wertung." },
+  { d: "2026-12-15", t: "Bundesländer: Immobilienpreise und Straftaten sind ohne Wertung." },
+  { d: "2026-12-15", t: "Wirtschaftsleistung pro Kopf ohne Wertung; neu: Wirtschaftsleistung je Erwerbstätigem (ohne Wertung)." },
+  { d: "2026-12-15", t: "Bundesländer neu, alle ohne Wertung: Baubewilligungen, Gemeinde- und Genossenschaftswohnungen, Öffi-Jahreskarte des Landes, Kommunale Gebühren in vier Landeshauptstädten." }
+];
