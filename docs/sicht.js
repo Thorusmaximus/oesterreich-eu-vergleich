@@ -7,9 +7,11 @@ window.sichtInit = function(){
   var save = function(){ try{ localStorage.setItem("sicht", JSON.stringify(S)); }catch(e){} };
   var cand = D.indikatoren.filter(function(i){ return i.typ==="neutral" && !i.ausgeblendet && !i.zaehltNicht && i.oesterreich && i.oesterreich.rang && i.anzahlLaender && i.beste && i.schlechteste && !i.ohneTrend; });
   if(!cand.length) return;
-  var btn = document.createElement("button"); btn.type = "button"; btn.className = "csvb"; btn.id = "sichtbtn"; btn.setAttribute("aria-expanded","false"); btn.textContent = "Meine Sicht";
-  fb.appendChild(document.createTextNode(" ")); fb.appendChild(btn);
-  var box = document.createElement("div"); box.id = "sichtbox"; box.className = "card sichtbox"; box.hidden = true; leiste.parentNode.insertBefore(box, leiste.nextSibling);
+  var zst = document.getElementById("zst");
+  var mk = function(cls){ var b = document.createElement("button"); b.type = "button"; b.className = cls; b.setAttribute("aria-expanded","false"); b.textContent = "Meine Sicht"; return b; };
+  var btn = mk("csvb"); btn.id = "sichtbtn"; fb.appendChild(document.createTextNode(" ")); fb.appendChild(btn);
+  var btn2 = null; if(zst){ btn2 = mk("sichtnav"); btn2.id = "sichtbtn2"; var ic = zst.querySelector(".info"); if(ic) zst.insertBefore(btn2, ic); else zst.appendChild(btn2); }
+  var box = document.createElement("div"); box.id = "sichtbox"; box.className = "card sichtbox"; box.hidden = true; var anker = zst || leiste; anker.parentNode.insertBefore(box, anker.nextSibling);
   // Platz aus Sicht der Wahl: Platz 1 = bester Wert nach eigener Richtung
   var meinPlatz = function(i, r, d){ var niedrigEins = i.beste.value < i.schlechteste.value; var wantLow = d==="n"; return (niedrigEins===wantLow) ? r : i.anzahlLaender + 1 - r; };
   var normMean = function(a){ return a.length ? a.reduce(function(s,x){ return s+x; },0)/a.length*27 : null; };
@@ -52,6 +54,7 @@ window.sichtInit = function(){
     if(t.dataset.d) S[z.dataset.id] = t.dataset.d; else delete S[z.dataset.id];
     save(); var open = Array.prototype.map.call(box.querySelectorAll("details"), function(d){ return d.open; }); render(); box.querySelectorAll("details").forEach(function(d,k){ if(open[k]) d.open = true; });
   });
-  btn.addEventListener("click", function(){ box.hidden = !box.hidden; btn.setAttribute("aria-expanded", String(!box.hidden)); if(!box.hidden){ render(); } });
+  var toggle = function(){ box.hidden = !box.hidden; [btn,btn2].forEach(function(x){ if(x){ x.setAttribute("aria-expanded", String(!box.hidden)); x.classList.toggle("on", !box.hidden); } }); if(!box.hidden){ render(); box.scrollIntoView({behavior:"smooth",block:"nearest"}); } };
+  btn.addEventListener("click", toggle); if(btn2) btn2.addEventListener("click", toggle);
   if(Object.keys(S).length){ render(); }
 };

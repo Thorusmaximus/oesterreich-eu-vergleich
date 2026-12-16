@@ -802,3 +802,11 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .gz .gzc{display:block;padding-left:12px;border-left:1px solid var(--line)}
 @media (max-width:420px){.gz:not(.sa):not(.gzh),.gz.gzh,.gz.gzh2{grid-template-columns:minmax(0,1fr) 3em 3.2em 5.8em;gap:0 4px}.gz .gzc,.gz.gzh2 .gzk{padding-left:8px}}
 .gz.gzh2 span{white-space:nowrap}.gz.gzh2 .gzo{margin-left:-1.5em}
+
+#zst .sichtnav{font:inherit;cursor:pointer;border:1px dashed var(--eu);color:var(--eu);background:transparent;border-radius:999px;padding:5px 12px;font-weight:600}
+#zst .sichtnav.on{background:var(--eu);color:#fff;border-style:solid}
+#zst .sichtnav{font-size:.8rem;padding:4px 11px;white-space:nowrap}
+@media(max-width:480px){.zst{flex-wrap:wrap}#zst .sichtnav{font-size:.76rem;padding:4px 9px}}
+#zst .sichtnav{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:600}
+#zst .sichtnav::before{content:"✦ ";color:var(--eu)}
+#zst .sichtnav.on{background:var(--card);color:var(--ink);border-color:var(--eu);font-weight:700}
