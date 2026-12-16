@@ -81500,6 +81500,60 @@
    "gruppe": "Wirtschaft"
   },
   {
+   "id": "warenkorb",
+   "name": "Warenkorb Einkauf",
+   "art": "warenkorb",
+   "takt": "monat",
+   "typ": "neutral",
+   "pfeilModus": "wert",
+   "stand": "2026-12-16",
+   "quelle": "Statistik Austria, Verbraucherpreisindex (Mikro- und Miniwarenkorb), laut Wirtschaftskammer Österreich",
+   "quelleUrl": "https://www.wko.at/statistik/indizes/PreiKoOester.pdf",
+   "hinweis": "Der Mikrowarenkorb bildet den täglichen Einkauf ab (etwa 20 Waren und Dienstleistungen wie Brot, Milch, Kaffee, Kraftstoff), der Miniwarenkorb den wöchentlichen Einkauf (etwa 60 Positionen inklusive Haushaltsenergie). Gezeigt wird die Veränderung zum Vorjahresmonat in Prozent. Die Werte werden monatlich aus dem Bericht der Wirtschaftskammer Österreich übernommen, die Statistik Austria als Quelle nennt. Seit 1. Juli 2026 gilt für Grundnahrungsmittel ein Mehrwertsteuersatz von 4,9 statt 10 Prozent, das drückt vor allem den Mikrowarenkorb.",
+   "einheit": "Preisveränderung des täglichen (Mikro) und wöchentlichen (Mini) Einkaufs zum Vorjahresmonat in %",
+   "periode": "2026-10",
+   "vorherPeriode": "2026-09",
+   "mikro": {
+    "wert": -0.6,
+    "wertVorher": -0.2,
+    "veraenderung": -0.4,
+    "richtung": "sinkend"
+   },
+   "mini": {
+    "wert": 5.3,
+    "wertVorher": 6,
+    "veraenderung": -0.7,
+    "richtung": "sinkend"
+   },
+   "vpi": 3.6,
+   "verlauf": [
+    {
+     "monat": "2026-09",
+     "mikro": -0.2,
+     "mini": 6,
+     "vpi": 3.6
+    },
+    {
+     "monat": "2026-10",
+     "mikro": -0.6,
+     "mini": 5.3,
+     "vpi": 3.6
+    }
+   ],
+   "oesterreich": {
+    "wert": -0.6,
+    "wertVorher": -0.2,
+    "rang": null,
+    "urteil": null,
+    "richtung": null
+   },
+   "geaendert": "2026-12-16",
+   "zustaendig": "teils",
+   "seit": "2026-12-16",
+   "erklaerung": "Wie sich die Preise des täglichen Einkaufs (Mikrowarenkorb, etwa 20 Waren und Dienstleistungen) und des wöchentlichen Einkaufs (Miniwarenkorb) gegenüber dem Vorjahresmonat verändert haben. Das ist näher an dem, was man im Alltag spürt, als die Gesamtinflation. Nur Österreich, ohne Wertung und ohne EU-Vergleich.",
+   "gruppe": "Preise und Kosten"
+  },
+  {
    "id": "parteifoerderung",
    "name": "Parteienförderung",
    "art": "verlauf",
