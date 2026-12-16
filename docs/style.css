@@ -844,3 +844,11 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .t .nurat{display:flex;align-items:center;gap:.4em;width:fit-content;margin:8px 0 0;padding:.2em .7em;font-size:.76rem;font-weight:700;letter-spacing:.01em;color:#93acff;border:1.5px solid #93acff;background:rgba(147,172,255,.14);vertical-align:baseline}
 .t .nurat::before{content:"";width:1.1em;height:.75em;flex:none;border-radius:2px;background:linear-gradient(#ed2939 0 33.3%,#fff 33.3% 66.6%,#ed2939 66.6%);box-shadow:0 0 0 1px #0003}
 @media (prefers-color-scheme:light){.t .nurat{color:#2440b8;border-color:#2440b8;background:rgba(36,64,184,.08)}}
+/* Meine Sicht: Rangliste als Raster, damit Platz, Land, Ø und Standard in festen Spalten stehen und nichts umbricht */
+.sichtrang li{display:grid;grid-template-columns:2em minmax(0,1fr) 4.2em 7.6em;gap:6px;align-items:baseline}
+.sichtrang .p{width:auto}.sichtrang .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sichtrang b,.sichtrang small{white-space:nowrap}.sichtrang b{text-align:right}.sichtrang small{text-align:right;font-size:.78rem}
+@media(max-width:560px){.sichtbox{padding-left:10px;padding-right:10px}.sichtbox details.sichtg{margin-left:-4px;margin-right:-4px}.sichtrang{font-size:.82rem}.sichtrang li{grid-template-columns:1.8em minmax(0,1fr) 3.6em 6.6em;gap:4px}}
+@media(max-width:560px){.sichtres{padding:8px 6px 8px 8px}}
+.sichtrang li.at small{font-weight:600}
+@media(max-width:560px){.sichtrang li{grid-template-columns:1.8em minmax(0,1fr) 3.6em 7.6em}.sichtrang small{font-size:.74rem}}
