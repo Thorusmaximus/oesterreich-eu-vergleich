@@ -60,6 +60,7 @@ window.sichtInit = function(){
     save(); var open = Array.prototype.map.call(box.querySelectorAll("details"), function(d){ return d.open; }); render(); box.querySelectorAll("details").forEach(function(d,k){ if(open[k]) d.open = true; });
   });
   var toggle = function(){ box.hidden = !box.hidden; [btn,btn2].forEach(function(x){ if(x){ x.setAttribute("aria-expanded", String(!box.hidden)); x.classList.toggle("on", !box.hidden); } }); if(!box.hidden){ render(); box.scrollIntoView({behavior:"smooth",block:"nearest"}); } };
+  window.sichtOeffnen = function(){ if(box.hidden) toggle(); else box.scrollIntoView({behavior:"smooth",block:"nearest"}); };
   btn.addEventListener("click", toggle); if(btn2) btn2.addEventListener("click", toggle);
   if(Object.keys(S).length){ render(); }
 };
