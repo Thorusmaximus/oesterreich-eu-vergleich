@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=8cd9f598">
+<link rel="stylesheet" href="style.css?v=6835c216">
 </head>
 <body>
 <main>
@@ -45,7 +45,7 @@ var app = document.getElementById("app");
 var versteckt = [];
 if(D && D.indikatoren){ versteckt = D.indikatoren.filter(function(i){ return i.ausgeblendet; }); D.indikatoren = D.indikatoren.filter(function(i){ return !i.ausgeblendet; });
   var zq=new URLSearchParams(location.search).get("zst"); window.ZST = zq==="bund"||zq==="neu" ? zq : "";
-  window.NEU_TAGE=45; window.istNeu=function(i){ if(!i||!i.seit) return false; return (Date.now()-new Date(i.seit+"T12:00:00Z").getTime())<=window.NEU_TAGE*864e5; }; window.ZST_ALLE = D.indikatoren.length; // Ansicht "nur mit Bund-Zuständigkeit": ohne Kennzahlen, auf die der Bund kaum Einfluss hat
+  window.NEU_TAGE=10; window.istNeu=function(i){ if(!i||!i.seit) return false; return (Date.now()-new Date(i.seit+"T12:00:00Z").getTime())<=window.NEU_TAGE*864e5; }; window.ZST_ALLE = D.indikatoren.length; // Ansicht "nur mit Bund-Zuständigkeit": ohne Kennzahlen, auf die der Bund kaum Einfluss hat
   window.ZST_N={alle:D.indikatoren.length, bund:D.indikatoren.filter(function(i){ return i.zustaendig!=="kaum"; }).length, neu:D.indikatoren.filter(window.istNeu).length};
   if(window.ZST){ var nk=window.ZST==="neu" ? window.istNeu : function(i){ return i.zustaendig!=="kaum"; }; versteckt = versteckt.filter(nk); D.indikatoren = D.indikatoren.filter(nk); }
   window.VERSTECKT = versteckt; }

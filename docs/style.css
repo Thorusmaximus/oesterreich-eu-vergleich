@@ -828,3 +828,7 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .sichtrang{list-style:none;margin:6px 0;padding:0;font-size:.85rem}.sichtrang li{display:flex;gap:8px;align-items:baseline;padding:3px 0;border-bottom:1px solid var(--line)}.sichtrang .p{width:1.8em;text-align:right;font-weight:700}.sichtrang .n{flex:1}.sichtrang li.at{font-weight:700;color:var(--at,inherit)}
 
 .hb b .sichtstern{display:inline-flex;align-items:center;justify-content:center;margin:0 0 0 10px;padding:0;width:26px;height:26px;font-size:.9rem;font-weight:700;line-height:1;vertical-align:middle;border-radius:50%}
+.sichtgr{margin:6px 0 6px 10px;border-left:3px solid var(--line,#8884);padding-left:10px}
+.sichtgr>summary{cursor:pointer;padding:4px 0}
+.sichtall{background:var(--soft,#8881);border-radius:8px;padding:8px}
+.sichtbar{position:sticky;top:8px;z-index:20;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:6px 0;margin:0 0 6px;background:var(--card);border-bottom:1px solid var(--line,#8884)}

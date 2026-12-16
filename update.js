@@ -1571,7 +1571,7 @@ async function berechneOECD(ind) {
 }
 // ===== Zivilgesellschaft: V-Dem Core Civil Society Index (v2xcs_ccsi), über Our World in Data =====
 const OWID_IND = { zivilgesellschaft: { id: "zivilgesellschaft", name: "Zivilgesellschaft", takt: "jahr", pfeilModus: "wert", dez: 2, suffix: "", diffEinheit: "Punkte",
-  einheit: "Index von 0 bis 1 (V-Dem Core Civil Society Index): wie frei und unabhängig vom Staat Vereine, Initiativen und Organisationen arbeiten können (Einschätzung von Fachleuten)",
+  einheit: "Index von 0 bis 1 (V-Dem Core Civil Society Index): wie frei und unabhängig vom Staat Vereine, Initiativen und Organisationen arbeiten können (Einschätzung von Fachleuten). 1 bedeutet am freisten, 0 am wenigsten frei",
   rangText: "Platz 1 = höchster Index", hinweis: "Der Index beruht auf der Einschätzung von Länderexperten, nicht auf einer Zählung. Kleine Unterschiede zwischen Ländern sind kaum aussagekräftig. Die Daten kommen von V-Dem (Universität Göteborg) und werden einmal im Jahr aktualisiert, meist im März.",
   slug: "strong-civil-society-index", typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.02, schwelleFix: true, maxAlter: 30, minLaender: 25 } };
 async function berechneOWID(ind) {

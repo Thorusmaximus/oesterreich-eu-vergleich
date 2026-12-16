@@ -55,35 +55,51 @@ window.sichtInit = function(){
     var R = rechne(), gr = {}; cand.forEach(function(i){ (gr[i.gruppe||"Weitere"] = gr[i.gruppe||"Weitere"] || []).push(i); });
     var h = '<h2>Meine Sicht'+(window.infoIcon?infoIcon("Die Seite wertet manche Kennzahlen bewusst nicht, weil die gewünschte Richtung Ansichtssache ist. Hier legst du selbst fest, ob ein höherer oder niedrigerer Wert für dich besser ist. Die Auswahl gilt nur für diese Ansicht, bleibt in deinem Browser gespeichert und verändert die Standardansicht nicht."):"")+'</h2>'
       + '<p>Bei den Kennzahlen unten wertet die Seite nicht, weil die Meinungen auseinandergehen. <b>Sag, was für dich besser ist</b>: Die Seite rechnet dann Österreichs Platz in der EU und die Entwicklung seit dem Amtsantritt nach deiner Wertung neu.</p>';
+    h += '<div class="sichtbar"><button type="button" class="csvb" id="sichtzu">▲ Meine Sicht zuklappen</button><button type="button" class="csvb" id="sichtgrzu">Alle Gruppen einklappen</button></div>';
     var eu = ""; try{ var E = R.res.length ? rangEU() : null; if(E){ var f1 = function(v){ return v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1}); }, at = E.mit.filter(function(x){ return x.code==="AT"; })[0], at0 = E.std.filter(function(x){ return x.code==="AT"; })[0];
       if(at && at0) eu = '<p><b>Durchschnittsranking der EU-Länder mit deiner Sicht:</b> Österreich liegt auf <b>Platz '+at.pl+' von '+E.mit.length+'</b> (Ø '+f1(at.avg)+'), im Standard-Ranking auf Platz '+at0.pl+' von '+E.std.length+'. Es zählen alle Kennzahlen mit Wertung plus deine '+E.k+' gewählten'+(E.N-E.baseN<E.k?' (zusammengehörige Kennzahlen zählen wie im Standard-Ranking als eine)':'')+'.</p>'
         + '<details class="sichtg"><summary>Alle Länder mit deiner Sicht anzeigen</summary><ol class="sichtrang">'+E.mit.map(function(x){ var s0 = E.std.filter(function(y){ return y.code===x.code; })[0]; return '<li'+(x.code==="AT"?' class="at"':'')+'><span class="p">'+x.pl+'</span> <span class="n">'+esc(x.name)+'</span> <b>Ø '+f1(x.avg)+'</b>'+(s0?'<small class="note"> Standard: Platz '+s0.pl+'</small>':'')+'</li>'; }).join("")+'</ol></details>'; } }catch(err){ eu = ""; }
     var n = R.res.length, dif = function(a,b){ if(a==null||b==null) return "–"; var d=a-b; return (d>0?"+":d<0?"−":"±")+Math.abs(d).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2}); };
     if(n){
-      h += '<div class="sichtres"><p><b>Seit dem Amtsantritt, nach deiner Wertung</b> ('+n+' Kennzahl'+(n===1?'':'en')+' gewählt): <b class="good">'+R.nu.besser+' besser</b> · <b class="bad">'+R.nu.schlechter+' schlechter</b> · '+R.nu.gleich+' unverändert</p>'
+      h += '<div class="sichtres"><p><b>Seit dem Amtsantritt hat sich der Wert nach deiner Wertung</b> ('+n+' Kennzahl'+(n===1?'':'en')+' gewählt) bei <b class="good">'+R.nu.besser+' zu deinen Gunsten</b>, bei <b class="bad">'+R.nu.schlechter+' zu deinen Ungunsten</b> und bei '+R.nu.gleich+' kaum verändert. Die Plätze stehen jeweils darunter.</p>'
         + '<table class="sichttab"><caption class="note">Österreichs Durchschnittsplatz in der EU (umgerechnet auf 27 Länder, niedriger ist besser)</caption><thead><tr><th></th><th>bei Amtsantritt</th><th>heute</th><th>Änderung</th></tr></thead><tbody>'
         + '<tr><td>Nur Kennzahlen mit Wertung</td><td>'+f1(R.b0)+'</td><td>'+f1(R.a0)+'</td><td>'+dif(R.a0,R.b0)+'</td></tr>'
         + '<tr><td><b>Mit deiner Sicht</b></td><td>'+f1(R.jb)+'</td><td>'+f1(R.ja)+'</td><td>'+dif(R.ja,R.jb)+'</td></tr></tbody></table>'
         + '<p class="note">Plus bedeutet: im Durchschnitt ein schlechterer Platz als beim Amtsantritt.</p>'+eu+'</div>';
     }
     h += '<p class="note">„Höherer Wert besser“ heißt: Ein höherer Wert der Kennzahl (siehe Zahl und Einheit darunter) ist für dich besser, der höchste Wert bekommt Platz 1. Bei „niedrigerer Wert besser“ ist es umgekehrt.</p>';
-    var gr2 = gr;
-    Object.keys(gr).forEach(function(g){
-      h += '<details class="sichtg"'+(gr[g].some(function(i){ return S[i.id]; })?' open':'')+'><summary><b>'+esc(g)+'</b> <span class="note">('+gr[g].length+')</span></summary>';
-      gr[g].forEach(function(i){ var d = S[i.id]||"", r = R.res.filter(function(x){ return x.i===i; })[0];
-        var info = r ? '<span class="note sichtinfo">Österreich nach deiner Wertung: <b>Platz '+r.jetzt+' von '+i.anzahlLaender+'</b>'+(r.vor!=null?', beim Amtsantritt Platz '+r.vor:'')+(r.tr?' → '+(r.tr==="besser"?'<b class="good">besser</b>':r.tr==="schlechter"?'<b class="bad">schlechter</b>':'unverändert'):'')+'</span>' : '';
-        h += '<div class="sichtz" data-id="'+esc(i.id)+'"><a href="indikator.html?id='+encodeURIComponent(i.id)+'">'+esc(i.name)+'</a>'
+    var zeile = function(i){ var d = S[i.id]||"", r = R.res.filter(function(x){ return x.i===i; })[0];
+        var pd = r && r.vor!=null ? r.vor - r.jetzt : null, pdt = pd==null ? "" : pd===0 ? "Platz unverändert" : (pd>0 ? "Platz "+pd+" besser" : "Platz "+(-pd)+" schlechter");
+        var wt = r && r.tr ? (r.tr==="gleich" ? "Wert nahezu unverändert" : "Wert "+(r.tr==="besser" ? '<b class="good">zu deinen Gunsten verändert</b>' : '<b class="bad">zu deinen Ungunsten verändert</b>')) : "";
+        var info = r ? '<span class="note sichtinfo">Österreich nach deiner Wertung: <b>Platz '+r.jetzt+' von '+i.anzahlLaender+'</b>'+(r.vor!=null?' (beim Amtsantritt Platz '+r.vor+(pdt?', '+pdt:'')+')':'')+(wt?'. Seit Amtsantritt: '+wt:'')+'.</span>' : '';
+        return '<div class="sichtz" data-id="'+esc(i.id)+'"><a href="indikator.html?id='+encodeURIComponent(i.id)+'">'+esc(i.name)+'</a>'
           + '<span class="note sichtmass">'+masz(i)+'</span>'
-          + '<span class="sichtw" role="group" aria-label="Was ist besser?"><button type="button" data-d="h" class="'+(d==="h"?"on":"")+'" aria-pressed="'+(d==="h")+'">höherer Wert besser</button><button type="button" data-d="n" class="'+(d==="n"?"on":"")+'" aria-pressed="'+(d==="n")+'">niedrigerer Wert besser</button><button type="button" data-d="" class="'+(d===""?"on":"")+'" aria-pressed="'+(d==="")+'">egal</button></span>'+info+'</div>'; });
-      h += '</details>'; });
+          + knoepfe(d,"data-d")+info+'</div>'; };
+    var knoepfe = function(d, attr){ return '<span class="sichtw" role="group" aria-label="Was ist besser?"><button type="button" '+attr+'="h" class="'+(d==="h"?"on":"")+'" aria-pressed="'+(d==="h")+'">höherer Wert besser</button><button type="button" '+attr+'="n" class="'+(d==="n"?"on":"")+'" aria-pressed="'+(d==="n")+'">niedrigerer Wert besser</button><button type="button" '+attr+'="x" class="'+(d===""?"on":"")+'" aria-pressed="'+(d==="")+'">egal</button></span>'; };
+    var gesehen = {};
+    Object.keys(gr).forEach(function(g){
+      var teile = "", cnt = 0, offen = gr[g].some(function(i){ return S[i.id]; });
+      gr[g].forEach(function(i){ var w = wahlKey(i), gi = gid(i.id);
+        if(w.charAt(0)==="g"){ if(gesehen[gi]) return; var mem = cand.filter(function(c){ return gid(c.id)===gi; });
+          if(mem.length>1){ gesehen[gi] = 1; cnt++; var G = GRP.filter(function(x){ return x.id===gi; })[0], ds = mem.map(function(m){ return S[m.id]||""; }), gd = ds.every(function(x){ return x===ds[0]; }) ? ds[0] : null;
+            if(ds.some(function(x){ return x; })) offen = true;
+            teile += '<details class="sichtgr"'+(ds.some(function(x){ return x; })?' open':'')+'><summary><b>'+esc(G.name)+'</b> <span class="note">('+mem.length+' zusammengehörige Kennzahlen, zählen im Ranking als eine)</span></summary>'
+              + '<div class="sichtz sichtall" data-gruppe="'+esc(gi)+'"><span class="note sichtmass">Ganze Gruppe wählen: '+mem.map(function(m){ return esc(m.name); }).join(", ")+'</span>'+knoepfe(gd==null?"?":gd,"data-gd")+'</div>'
+              + mem.map(zeile).join("")+'</details>'; return; } }
+        cnt++; teile += zeile(i); });
+      h += '<details class="sichtg"'+(offen?' open':'')+'><summary><b>'+esc(g)+'</b> <span class="note">('+cnt+')</span></summary>'+teile+'</details>'; });
     h += '<p><button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button></p>';
     box.innerHTML = h;
   }
   box.addEventListener("click", function(e){
     var t = e.target.closest("button"); if(!t) return;
+    if(t.id==="sichtzu"){ toggle(); var a = document.getElementById("sichtbtn2")||btn; a.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+    if(t.id==="sichtgrzu"){ box.querySelectorAll("details").forEach(function(d){ d.open = false; }); return; }
     if(t.id==="sichtreset"){ S = {}; save(); render(); return; }
-    var z = t.closest(".sichtz"); if(!z || t.dataset.d==null) return;
-    if(t.dataset.d) S[z.dataset.id] = t.dataset.d; else delete S[z.dataset.id];
+    var z = t.closest(".sichtz"); if(!z) return;
+    if(t.dataset.gd!=null){ var v = t.dataset.gd; cand.forEach(function(c){ if(gid(c.id)===z.dataset.gruppe){ if(v==="x") delete S[c.id]; else S[c.id] = v; } }); }
+    else if(t.dataset.d!=null){ if(t.dataset.d==="x") delete S[z.dataset.id]; else S[z.dataset.id] = t.dataset.d; }
+    else return;
     save(); var open = Array.prototype.map.call(box.querySelectorAll("details"), function(d){ return d.open; }); render(); box.querySelectorAll("details").forEach(function(d,k){ if(open[k]) d.open = true; });
   });
   var toggle = function(){ box.hidden = !box.hidden; [btn,btn2].forEach(function(x){ if(x){ x.setAttribute("aria-expanded", String(!box.hidden)); x.classList.toggle("on", !box.hidden); } }); if(!box.hidden){ render(); box.scrollIntoView({behavior:"smooth",block:"nearest"}); } };
