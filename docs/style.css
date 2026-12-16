@@ -766,3 +766,9 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 /* Methodik: Änderungsprotokoll */
 .aend{list-style:none;margin:8px 0 0;padding:0}.aend li{padding:6px 0;border-top:1px solid var(--line);font-size:.92rem;line-height:1.45}.aend li:first-child{border-top:0}
 .aendm{margin-top:6px}.aendm summary{cursor:pointer;color:var(--eu);font-weight:600;font-size:.9rem}
+
+/* Quiz-Knopf: dezent und schmal, gleiche Stelle auf Österreich und Bundesländer (unter den Tabs) */
+.qstart{display:inline-flex;width:auto;max-width:100%;gap:8px;padding:7px 14px;font-size:.9rem;font-weight:600;color:var(--eu);background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgba(35,60,130,.06);margin:0 0 14px}
+.qstart:hover{filter:none;border-color:var(--eu)}
+.qstart .qi{width:20px;height:20px}.qstart .qc{width:14px;height:14px}
+@media(max-width:480px){.qstart{font-size:.9rem;padding:7px 14px;gap:8px}.qstart .qi{width:20px;height:20px}}
