@@ -780,8 +780,8 @@ const INDICATORS = [
     rangText: "Platz 1 = höchster Anteil", ausblenden2025: false, typ: "hoch", schwelle: 2, schwelleFix: true, mock: { base: 60, step: 3 } }
   ,{ id: "einkommensverhaeltnis", name: "Einkommensverteilung", takt: "jahr", dataset: "ilc_di11",
     filter: "age=TOTAL&sex=T&unit=RAT", // S80/S20-Verhältnis
-    maxAlter: 30, dez: 1, suffix: "", diffEinheit: "Verhältnis", minLaender: 20,
-    einheit: "Einkommen der reichsten 20 % im Verhältnis zu den ärmsten 20 % (nach Steuern und Sozialleistungen). Ein Wert von 4 heißt: Die reichsten 20 % haben viermal so viel.",
+    maxAlter: 30, dez: 1, suffix: " ×", diffEinheit: "Verhältnis", minLaender: 20,
+    einheit: "Faktor: So viel mal so viel Einkommen haben die reichsten 20 % wie die ärmsten 20 % (nach Steuern und Sozialleistungen). Ein Wert von 4 heißt: Die reichsten 20 % haben viermal so viel.",
     rangText: "Platz 1 = geringster Unterschied", ausblenden2025: false, typ: "neutral", rangNiedrigZuerst: true, umstritten: true, schwelle: 0.1, schwelleFix: true,
     hinweis: "Ohne Wertung: Wie groß der Einkommensunterschied sein soll, ist eine politische Frage. Manche sehen mehr Gleichheit als Ziel, andere betonen Leistungsanreize. Gezeigt wird nur, wie das Verhältnis im EU-Vergleich liegt.",
     mock: { base: 4.5, step: 0.15 } }
