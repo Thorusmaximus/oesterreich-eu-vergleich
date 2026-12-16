@@ -112,7 +112,7 @@ function detail(i){ window.__ind = i;
     var euZeile = '';
     if(ss.euUrteil){
       var eu = ss.euUrteil, euPf = eu==="besser" ? "↑" : eu==="schlechter" ? "↓" : "→";
-      euZeile = '<div class="v '+urteilCls(eu)+'"><span class="ar" aria-hidden="true">'+euPf+'</span> '+(eu==="besser"?(PREIS_IDS[i.id]?"günstiger":"besser")+" als der EU-Schnitt":eu==="schlechter"?(PREIS_IDS[i.id]?"teurer":"schlechter")+" als der EU-Schnitt":"wie der EU-Schnitt")+'</div>';
+      euZeile = '<div class="v '+urteilCls(eu)+'"><span class="ar" aria-hidden="true">'+euPf+'</span> '+(eu==="besser"?(PREIS_IDS[i.id]?"günstiger":"besser")+" als der EU-Schnitt":eu==="schlechter"?(PREIS_IDS[i.id]?"teurer":"schlechter")+" als der EU-Schnitt":"wie der EU-Schnitt")+'</div><div class="v"><span class="k">EU-Durchschnitt'+(i.euMittelwert?' (ungewichtet)':'')+' seit Amtsantritt: '+sgn(ss.euVeraenderung)+' '+DIFF+'</span></div>';
     }
     h += '<div class="card"><h2>Seit Regierungsantritt'+infoIcon('Verglichen wird der Wert bei Amtsantritt ('+periode(ss.t)+': '+f(ss.schnitt)+SUF+(i.takt==="jahr"?', letztes volles Jahr davor':'')+') mit dem aktuellen Wert ('+periode(i.periode)+': '+f(a.schnitt)+SUF+').'+(ss.euUrteil?' „Besser als der EU-Schnitt“ heißt: Österreich hat sich seit dem Amtsantritt günstiger entwickelt als die EU insgesamt. „Schlechter als der EU-Schnitt“ heißt: ungünstiger. „Wie der EU-Schnitt“ heißt: ähnlich. Österreich kann sich verschlechtert haben und trotzdem besser als der EU-Schnitt abschneiden, wenn sich der EU-Schnitt noch stärker verschlechtert hat.':'')+' Die Zahlen zeigen, was sich seit dem Amtsantritt verändert hat. Sie sagen nichts darüber, wie viel davon auf politische Entscheidungen zurückgeht.')+'</h2>'
        + '<div class="v '+urteilCls(ss.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,ss.urteil,ss.richtung)+'</span> '+trendWort(ss.urteil,i)+' <span class="k">('+sgn(ss.veraenderung)+' '+DIFF+', '+ss.richtung+')</span></div>'
@@ -374,6 +374,7 @@ function bezug(i){
 function ranking(i){
   var vals = i.laender.map(function(x){return x.value});
   if(i.schweiz) vals.push(i.schweiz.wert);
+  if(i.eu!=null) vals.push(i.eu);
   var mn = Math.min.apply(null, vals.concat([0])), mx = Math.max.apply(null, vals.concat([0])), span = (mx-mn)||1;
   var bar = function(v){
     if(i.id==='pensionsantrittsalter'){ var b0=60, sp=(mx-b0)||1; return '<span class="trk"><span class="bb" style="left:0%;width:'+Math.max(.8,(v-b0)/sp*100)+'%"></span></span>'; } // Balken beginnen bei 60 Jahren, damit Unterschiede sichtbar sind
@@ -389,6 +390,11 @@ function ranking(i){
   s += i.laender.map(function(x){
     return '<div class="row'+(x.code==="AT"?" at":"")+(x.bestand!=null||x.zus||zusAny?" mitb":"")+(zusAny?" mz":"")+'"'+st+'><span>'+x.rank+'. '+(x.kontext?'<span title="'+x.kontext.replace(/"/g,'&quot;')+'">'+x.name+'</span>':x.name)+(x.zus?' <small class="note">'+x.zus+'</small>':'')+(x.bestand!=null?' <small class="note">'+mioText(x.bestand)+' Mio.</small>':'')+'</span>'+bar(x.value)+(function(){ var t = x.urteil && x.wertJetzt!=null && !i.ohneTrend ? vt(x) : (x.kontext||''); return '<span class="n'+(t?' vgl':'')+'"'+(t?' tabindex="0" role="button" data-info="'+t.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")+'"':'')+'>'+fv(x.value)+'</span>'; })()+(i.ohneTrend ? '<span class="ta"></span>' : pfeilSpan(x.urteil, i.pfeilModus==='wert'?pfeil(x.richtung):null, x.wertJetzt!=null ? vt(x) : ''))+'</div>';
   }).join("");
+  if(i.eu!=null){
+    var mitbE = i.laender.some(function(x){ return x.bestand!=null||x.zus; }), ssE = i.seitStart, euU = ssE && ssE.euUrteil && !i.ohneTrend ? ssE.euUrteil : null;
+    var euInfo = 'Durchschnitt aller EU-Länder'+(i.euMittelwert?' (ungewichtet, jedes Land zählt gleich)':' (EU-Aggregat von Eurostat)')+'. Er zählt nicht zum Ranking.'+(euU ? ' Der Pfeil zeigt die Entwicklung des EU-Durchschnitts seit dem Regierungsantritt ('+sgn(ssE.euVeraenderung)+' '+(i.diffEinheit||'')+').' : '');
+    s += '<div class="row eu'+(mitbE?" mitb":"")+'"'+st+'><span>'+infoIcon(euInfo)+' EU-Schnitt</span>'+bar(i.eu)+'<span class="n">'+fv(i.eu)+'</span>'+(euU ? pfeilSpan(euU, pfeilFuer(i,euU,ssE.euVeraenderung>0?"steigend":ssE.euVeraenderung<0?"sinkend":"stabil")) : '<span class="ta"></span>')+'</div>';
+  }
   if(i.schweiz){
     var mitb = i.schweiz.bestand!=null || i.laender.some(function(x){ return x.bestand!=null||x.zus; });
     s += '<div class="row ch'+(mitb?" mitb":"")+'"'+st+'><span>'+infoIcon('Die Schweiz ist kein EU-Mitglied und zählt nicht zum Ranking. Der Wert dient nur zum Vergleich'+(i.schweiz.periode!==i.periode ? ' (Stand: '+periode(i.schweiz.periode)+')' : '')+'.')+' Schweiz'+(i.schweiz.bestand!=null?' <small class="note">'+mioText(i.schweiz.bestand)+' Mio.</small>':'')+'</span>'+bar(i.schweiz.wert)+'<span class="n">'+fv(i.schweiz.wert)+'</span><span class="ta"></span></div>';
