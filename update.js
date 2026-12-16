@@ -4,6 +4,7 @@
 //         node update.js --test   (Beispieldaten, ohne Internet)
 const fs = require("fs");
 const TEST = process.argv.includes("--test");
+if (!TEST) { try { require("./diag.js"); } catch (e) {} } // TEMPORÄR: Fehlersuche
 const BASE = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/";
 
 // Eurostat liefert gelegentlich kurzzeitig eine HTML-Fehlerseite statt JSON: bis zu 4 Versuche mit Wartezeit
