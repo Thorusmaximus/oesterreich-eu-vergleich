@@ -954,4 +954,4 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .leiste .fpanel{order:3;width:100%}
 .blhero .zst{position:relative;z-index:2}
 .blhero .zst .zwrap{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.tile .z-neu.eck{position:absolute;top:-9px;right:14px;margin:0;background:var(--card);box-shadow:0 0 0 3px var(--bg,var(--card));z-index:1}
+.tile .z-neu.eck{position:absolute;top:40px;right:12px;margin:0;font-size:.62rem;line-height:1.2;padding:1px 6px;z-index:1}
