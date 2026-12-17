@@ -16,7 +16,7 @@
 <meta property="og:description" content="Die neun Bundesländer im Vergleich.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=938c0e38">
+<link rel="stylesheet" href="style.css?v=8060bb77">
 </head>
 <body>
 <main>
@@ -116,20 +116,6 @@ function kartenListe(l, extra){
   });
   return '<div class="tiles">'+out.join("")+(extra||"")+'</div>';
 }
-// Mini-Verlauf in der Kachel: alle Länder dünn grau, hervorgehobenes Land (oder Platz 1 und letzter Platz) kräftig
-function miniVerlauf(i, x, a, z){
-  var R = i.reihe; if(!R || !R.laender || !R.jahre || R.jahre.length<3) return "";
-  var codes = Object.keys(R.laender), all = [];
-  codes.forEach(function(c){ R.laender[c].forEach(function(v){ if(typeof v==="number") all.push(v); }); });
-  if(!all.length) return "";
-  var mn = Math.min.apply(null,all), mx = Math.max.apply(null,all), sp = (mx-mn)||1, n = R.jahre.length;
-  var pfad = function(c){ var pts = R.laender[c].map(function(v,k){ return typeof v==="number" ? (k/(n-1)*100).toFixed(1)+","+(30-(v-mn)/sp*28).toFixed(1) : null; }).filter(Boolean); return pts.length>1 ? "M"+pts.join("L") : ""; };
-  var grau = codes.map(function(c){ return '<path d="'+pfad(c)+'" class="mv0"/>'; }).join("");
-  var fett = x ? [[x.code,"mv1"]] : [[a.code,"mv1"],[z.code,"mv2"]];
-  fett = fett.filter(function(e){ return R.laender[e[0]]; }).map(function(e){ return '<path d="'+pfad(e[0])+'" class="'+e[1]+'"/>'; }).join("");
-  var leg = x ? x.name : a.name+' und '+z.name;
-  return '<div class="mvw" role="img" aria-label="Verlauf '+R.jahre[0]+' bis '+R.jahre[n-1]+', hervorgehoben: '+leg+'"><svg viewBox="0 0 100 32" preserveAspectRatio="none">'+grau+fett+'</svg><span class="note mvj"><span>'+R.jahre[0]+'</span><span>'+R.jahre[n-1]+'</span></span></div>';
-}
 function tile(i, kopf, tabs){
   var L = i.laender, x = hl ? L.filter(function(z){return z.code===hl;})[0] : null, a = L[0], z = L[L.length-1];
   var t = '<div class="card tile btile" id="f-'+i.id+'"><div class="t">'+(kopf||i.name)+'</div>'+(tabs?tabs+'<p class="note nm"><b>'+i.name+'</b></p>':'');
@@ -138,7 +124,6 @@ function tile(i, kopf, tabs){
     if(x.urteil) t += '<p class="trend '+urteilCls(x.urteil)+'"><b>'+pfeil(x.richtung)+' '+trendWort(x.urteil)+'</b> <span class="note">(seit '+(i.vorPeriode||'?')+')</span></p>';
     else if(x.richtung) t += '<p class="trend"><b>'+pfeil(x.richtung)+'</b> <span class="note">seit '+(i.vorPeriode||'?')+'</span></p>'; }
   else { var g = i.typ==='neutral' ? '' : ' pg', s = i.typ==='neutral' ? '' : ' ps'; t += '<p class="pl'+g+'"><b>Platz 1</b> <span class="ln">'+a.name+'</span><br><b>('+fw(i,a.wert)+')</b></p><p class="pl'+s+'"><b>Platz '+z.rang+'</b> <span class="ln">'+z.name+'</span><br><b>('+fw(i,z.wert)+')</b></p>'; }
-  t += miniVerlauf(i, x, a, z);
   t += '<p class="note">Stand: '+periode(i.periode)+(i.typ==="neutral"?', ohne Wertung':'')+'</p>';
   return t + '<div class="zfoot"><span class="zbg">'+zstBadgeL(i)+(istNeuK(i)?'<span class="zst-b z-neu">Neu</span>':'')+'</span>'+(i.reihe ? '<a class="more" href="bundesland.html?id='+encodeURIComponent(i.id)+(hl?'&hl='+hl:'')+'">Details →</a>' : '<button type="button" class="more bmore" data-id="'+i.id+'">Details →</button>')+'</div></div>';
 }
