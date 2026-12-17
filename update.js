@@ -1229,7 +1229,8 @@ function berechne(ind0, js) {
   if (!ind.keinStart && meS && a0 != null && toIdx(startP, takt) < toIdx(latest, takt)) {
     const dd = avgNow - a0, ds = sc(avgNow) - sc(a0);
     // Zweite Zeile: Entwicklung im Vergleich zum EU-Durchschnitt (gleiche Periode), unabhängig vom eigenen Trend
-    const euAt = t => { const e = data.EU27_2020?.[t]; if (e != null) return e; const v = rankAt(data, t, sc).map(x => x.value).filter(x => x != null); return v.length >= MIN_LAENDER ? v.reduce((p, q) => p + q, 0) / v.length : null; };
+    // Wichtig: gleiche Glättung wie bei Österreich (Durchschnitt der letzten Perioden), sonst wird ein Durchschnitt mit einem Einzelwert verglichen
+    const euAt = t => { const e = data.EU27_2020 ? avg(data, "EU27_2020", t, cfg.glaettung, takt) : null; if (e != null) return e; const v = Object.keys(NAMES).map(c => avg(data, c, t, cfg.glaettung, takt)).filter(x => x != null); return v.length >= MIN_LAENDER ? v.reduce((p, q) => p + q, 0) / v.length : null; };
     const e0 = euAt(startP), e1 = euAt(latest);
     let euDd = null, euUrteil = null;
     if (e0 != null && e1 != null) {
@@ -1717,11 +1718,11 @@ function berechneInsolvenzen() {
   const pj = proz(g(last), g(prevY));
   const sortiert = ys.slice().sort((a, b) => g(b) - g(a)), platz = sortiert.indexOf(last) + 1;
   const schnitt = Math.round(ys.reduce((n, y) => n + g(y), 0) / ys.length);
-  const hj = raw.halbjahr, hy = Object.keys(hj || {}).sort(), hNow = hy[hy.length - 1], hPrev = hy[hy.length - 2];
+  const hj = raw.halbjahr, hy = Object.keys(hj || {}).sort().filter(y => y < last), hNow = hy[hy.length - 1], hPrev = hy[hy.length - 2];
   const hp = hj && hPrev ? proz(hj[hNow].gesamt, hj[hPrev].gesamt) : null;
   const tage = Math.round((Date.now() - new Date(raw.stand + "T12:00:00Z").getTime()) / 86400000);
   return {
-    id: "insolvenzen", name: "Insolvenzen", art: "nurAT", takt: "jahr", pfeilModus: "wert", stand: raw.stand, quelle: raw.quelle, quelleUrl: raw.url, hinweis: raw.hinweis,
+    id: "insolvenzen", name: "Insolvenzen", art: "nurAT", hochrechnung: !!raw.jahre[last].hochrechnung, takt: "jahr", pfeilModus: "wert", stand: raw.stand, quelle: raw.quelle, quelleUrl: raw.url, hinweis: raw.hinweis,
     einheit: "Unternehmensinsolvenzen pro Jahr in Österreich (eröffnete und mangels Vermögen nicht eröffnete Verfahren)",
     periode: last, vorherPeriode: prevY, anzahlJahre: ys.length, ersteJahr: ys[0], krisen: raw.krisen || {},
     warnung: tage > 200 ? `Die Insolvenzzahlen wurden zuletzt vor ${tage} Tagen eingetragen. Bitte insolvenzen.json aktualisieren.` : null,

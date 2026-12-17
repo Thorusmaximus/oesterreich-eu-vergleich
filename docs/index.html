@@ -127,7 +127,7 @@ else {
       var hj = i.halbjahr;
       k += '<a class="card tile" href="indikator.html?id='+encodeURIComponent(i.id)+'">'
         + '<div class="t">'+(kombiVon(i) ? kombiKopf(i) : i.name)+'</div>'
-        + '<div class="r">'+zahl(a.wert)+' <small>Firmen '+i.periode+'</small></div>'
+        + '<div class="r">'+zahl(a.wert)+' <small>Firmen '+i.periode+(i.hochrechnung?' (Hochrechnung)':'')+'</small></div>'
         + '<div class="note">Höchster Wert seit '+i.ersteJahr+': Platz '+a.platzHoechste+' von '+i.anzahlJahre+' Jahren</div>'
         + '<div class="note">Stand: '+periode(i.periode)+' '+amtsPille(i)+'</div>'
         + '<div class="trend '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(a.richtung)+'</span> Trend: '+trendWort(a.urteil,i)+' <span class="note">(zum Vorjahr, '+prozent(a.veraenderungProzent)+')</span></div>'

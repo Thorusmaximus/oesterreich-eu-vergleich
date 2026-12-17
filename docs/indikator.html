@@ -201,8 +201,8 @@ function detailProfil(i){
 }
 function detailInsolvenz(i){
   var a = i.oesterreich, hj = i.halbjahr, h = banner() + einkommenTabs(i);
-  h += '<div class="card"><h2>'+i.name+'</h2>'+'<div class="rank">'+zahl(a.wert)+' <small>Firmen '+i.periode+'</small></div>'
-     + '<p class="note">'+i.einheit+'. Stand: '+periode(i.periode)+'.</p>'
+  h += '<div class="card"><h2>'+i.name+'</h2>'+'<div class="rank">'+zahl(a.wert)+' <small>Firmen '+i.periode+(i.hochrechnung?' (Hochrechnung)':'')+'</small></div>'
+     + '<p class="note">'+i.einheit+'. Stand: '+periode(i.periode)+(i.hochrechnung?' (Hochrechnung des KSV1870, das Jahr ist noch nicht vorbei, Datenstand 7.12.2026)':'')+'.</p>'
      + (i.warnung ? '<p class="warn">'+i.warnung+'</p>' : '')
      + (i.veraltet ? '<p class="warn">Aktualisierung fehlgeschlagen ('+i.fehler+'). Es werden die letzten Daten gezeigt.</p>' : '')
      + '<div class="grid">'

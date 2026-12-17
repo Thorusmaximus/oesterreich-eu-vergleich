@@ -1,8 +1,8 @@
 {
- "stand": "2026-07-16",
- "url": "https://www.ksv.at/KSV1870_Insolvenzstatistik_Unternehmen_2025_final",
-  "quelle": "KSV1870 Insolvenzstatistik (Jahreswerte 2006 bis 2025 laut WKO-Statistikjahrbuch, Stand Jänner 2026; Halbjahr 2026 laut KSV1870 vom 16.7.2026)",
- "hinweis": "Gezählt werden Unternehmensinsolvenzen: eröffnete Verfahren plus Verfahren, die mangels Vermögen nicht eröffnet wurden. Die Passiva des Jahres 2025 sind vorläufig.",
+ "stand": "2026-12-17",
+ "url": "https://www.ksv.at/pressemeldungen/hoechststand-seit-2005-7000-unternehmensinsolvenzen-0",
+ "quelle": "KSV1870 Insolvenzstatistik (Jahreswerte 2006 bis 2025 laut WKO-Statistikjahrbuch, Stand Jänner 2026; Jahr 2026 laut KSV1870-Hochrechnung vom 16.12.2026, Datenstand 7.12.2026)",
+ "hinweis": "Gezählt werden Unternehmensinsolvenzen: eröffnete Verfahren plus Verfahren, die mangels Vermögen nicht eröffnet wurden. Die Passiva des Jahres 2025 sind vorläufig. Das Jahr 2026 ist eine Hochrechnung des KSV1870 (Datenstand 7.12.2026), die Passiva sind vorläufig. Die Aufteilung in eröffnete und nicht eröffnete Verfahren ist aus den veröffentlichten Veränderungen (eröffnet −3,7 %, nicht eröffnet +13,3 %) berechnet und auf etwa 10 Fälle genau.",
  "jahre": {
   "2006": {
    "eroeffnet": 3084,
@@ -143,6 +143,14 @@
    "gesamt": 6810,
    "passivaMrd": 8.5,
    "dienstnehmer": 21900
+  },
+  "2026": {
+   "eroeffnet": 4031,
+   "nichtEroeffnet": 2976,
+   "gesamt": 7007,
+   "passivaMrd": 7.8,
+   "dienstnehmer": 23100,
+   "hochrechnung": true
   }
  },
  "halbjahr": {
