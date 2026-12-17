@@ -56,12 +56,26 @@ function verlaufTeile(i){
   [0,.5,1].forEach(function(f){ var v=mn+(mx-mn)*f; svg+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" class="vg"/><text x="'+(L-4)+'" y="'+(Y(v)+3)+'" text-anchor="end" class="vt">'+vw(i,v)+'</text>'; });
   [0,R.jahre.length-1].forEach(function(k){ svg+='<text x="'+X(k)+'" y="'+(H-6)+'" text-anchor="'+(k?'end':'start')+'" class="vt">'+R.jahre[k]+'</text>'; });
   B.laender.forEach(function(l,n){ var pts=[]; (R.laender[l.code]||[]).forEach(function(v,k){ if(v!=null) pts.push(X(k).toFixed(1)+","+Y(v).toFixed(1)); });
-    var an = hl===l.code, dim = hl && !an; svg+='<polyline points="'+pts.join(" ")+'" fill="none" stroke="'+FARBEN[n]+'" stroke-width="'+(an?3.2:1.8)+'" opacity="'+(dim?.25:1)+'"/>'; });
+    var an = hl===l.code, dim = hl && !an; svg+='<polyline data-c="'+l.code+'" points="'+pts.join(" ")+'" fill="none" stroke="'+FARBEN[n]+'" stroke-width="'+(an?3.2:1.8)+'" opacity="'+(dim?.25:1)+'"/>'; });
   svg+='</svg>';
   var leg='<div class="vleg">'+B.laender.map(function(l,n){ var arr=R.laender[l.code]||[], last=arr[arr.length-1];
-    return '<span class="'+(hl===l.code?"at":"")+'"><i style="background:'+FARBEN[n]+'"></i>'+l.kurz+' <b>'+vw(i,last)+'</b></span>'; }).join("")+'</div>';
-  var tab='<div class="vtab"><table><thead><tr><th></th>'+R.jahre.map(function(y){return '<th>'+y+'</th>';}).join("")+'</tr></thead><tbody>'+B.laender.map(function(l){ return '<tr'+(hl===l.code?' class="at"':'')+'><th>'+l.kurz+'</th>'+(R.laender[l.code]||[]).map(function(v){return '<td>'+vw(i,v)+'</td>';}).join("")+'</tr>'; }).join("")+'</tbody></table></div>';
+    return '<button type="button" class="vl'+(hl===l.code?" at":"")+'" data-c="'+l.code+'" aria-pressed="'+(hl===l.code)+'"><i style="background:'+FARBEN[n]+'"></i>'+l.kurz+' <b>'+vw(i,last)+'</b></button>'; }).join("")+'</div><p class="note vhint">Auf ein Bundesland tippen, um es hervorzuheben (mehrere möglich).</p>';
+  var tab='<div class="vtab"><table><thead><tr><th></th>'+R.jahre.map(function(y){return '<th>'+y+'</th>';}).join("")+'</tr></thead><tbody>'+B.laender.map(function(l){ return '<tr data-c="'+l.code+'"'+(hl===l.code?' class="at"':'')+'><th>'+l.kurz+'</th>'+(R.laender[l.code]||[]).map(function(v){return '<td>'+vw(i,v)+'</td>';}).join("")+'</tr>'; }).join("")+'</tbody></table></div>';
   return { svg: svg, leg: leg, tab: tab };
+}
+// Länder im Verlauf per Tippen auf die Legende hervorheben (Mehrfachauswahl)
+function verlaufStart(root){
+  var sel = {}; if(hl) sel[hl] = true;
+  var mal = function(){
+    var any = Object.keys(sel).length>0;
+    [].forEach.call(root.querySelectorAll("polyline[data-c]"), function(e){ var an = !!sel[e.getAttribute("data-c")]; e.setAttribute("stroke-width", an?3.2:1.8); e.setAttribute("opacity", any&&!an?.2:1); });
+    [].forEach.call(root.querySelectorAll(".vl"), function(e){ var an = !!sel[e.getAttribute("data-c")]; e.classList.toggle("at", an); e.setAttribute("aria-pressed", an); });
+    [].forEach.call(root.querySelectorAll(".vtab tr[data-c]"), function(e){ e.classList.toggle("at", !!sel[e.getAttribute("data-c")]); });
+    // hervorgehobene Linien nach vorn
+    var sv = root.querySelector(".vsvg"); if(sv) [].forEach.call(sv.querySelectorAll("polyline[data-c]"), function(e){ if(sel[e.getAttribute("data-c")]) sv.appendChild(e); });
+  };
+  [].forEach.call(root.querySelectorAll(".vl"), function(b){ b.onclick = function(){ var c = b.getAttribute("data-c"); if(sel[c]) delete sel[c]; else sel[c] = true; mal(); }; });
+  mal();
 }
 var PARTEI = {
   "SPÖ": "SPÖ (Sozialdemokratische Partei Österreichs): Sozialdemokratische Partei, seit 1889 (ab 1945 unter diesem Namen). Auf Bundesebene seit März 2025 in der Regierung (mit ÖVP und NEOS).",
