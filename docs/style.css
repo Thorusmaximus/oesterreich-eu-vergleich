@@ -917,3 +917,9 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 /* Mini-Karte der Bundesländer: gewähltes Land mit kräftigem Rand in Schriftfarbe (auch im Dunkelmodus sichtbar) */
 .blmk .kmp.sel,.blmk .kmp:hover,.blmk .kmp:focus{stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}
 .blmk-sel{margin:8px 0 2px}
+/* Gesamtbild-Tabelle: Spaltenköpfe und Werte zentriert untereinander (Spaltenbreiten in rem, damit Kopf und Zeilen gleich breit sind) */
+.gz:not(.sa):not(.gzh),.gz.gzh,.gz.gzh2{grid-template-columns:minmax(0,1fr) 4.2rem 3.2rem 5.6rem;gap:0 6px}
+.gz:not(.sa):not(.gzh)>span:nth-child(2),.gz:not(.sa):not(.gzh)>span:nth-child(3),.gz.gzh>span:nth-child(2),.gz.gzh2>span:nth-child(2),.gz.gzh2 .gzo,.gz.gzh2 .gzp,.gz.gzh2 .gzk{text-align:center}
+.gz.gzh2 .gzo{margin-left:0}
+.gz .gzc,.gz.gzh2 .gzk{padding-left:0;padding-right:0;text-align:center!important}
+@media (max-width:420px){.gz:not(.sa):not(.gzh),.gz.gzh,.gz.gzh2{grid-template-columns:minmax(0,1fr) 3.7rem 2.9rem 5rem;gap:0 4px}.gz .gzc,.gz.gzh2 .gzk{padding-left:0}}
