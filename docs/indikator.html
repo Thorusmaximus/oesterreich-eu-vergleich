@@ -48,7 +48,7 @@ function davorZeile(i, ss){
   var neutral = i.typ==="neutral" || i.trendNeutral, gutOf = function(x){ return i.typ==="niedrig" ? x<0 : x>0; };
   var beschr = function(x){ return x===0 ? "unverändert geblieben" : (x>0?"gestiegen":"gesunken")+" ("+sgn(x)+" "+DIFF+(neutral?"":", "+(gutOf(x)?"besser":"schlechter")+" geworden")+")"; };
   var gleich = d!==0 && jetzt!==0 && (d>0)===(jetzt>0);
-  return '<div class="v"><span class="k">Zum Einordnen: Davor ('+periode(v[s-k].t)+' bis '+periode(v[s].t)+') ist die Kennzahl '+beschr(d)+'. Seit dem Amtsantritt ist sie '+beschr(jetzt)+'.'+(d!==0&&jetzt!==0?(gleich?' Die Entwicklung läuft also schon seit vor dem Amtsantritt in dieselbe Richtung.':' Die Entwicklung hat sich also gedreht.'):'')+'</span></div>';
+  return '<div class="v"><span class="k">Zum Einordnen: Davor ('+periode(v[s-k].t)+' bis '+periode(v[s].t)+') ist die Kennzahl '+beschr(d)+'. Seit dem Amtsantritt ist sie '+beschr(jetzt)+'.'+(d!==0&&jetzt!==0?(gleich?' Die Entwicklung läuft also schon seit vor dem Amtsantritt in dieselbe Richtung.':' Die Entwicklung hat sich also gedreht.'):'')+(i.takt==="monat"?' Basis sind die einzelnen Monatswerte, die Veränderung oben nutzt Dreimonatsdurchschnitte, daher können die Zahlen leicht abweichen.':'')+'</span></div>';
 }
 function erkl(i){ return i.erklaerung ? '<p class="erkl">'+i.erklaerung+'</p>' : ''; }
 function einkommenTabs(i){
