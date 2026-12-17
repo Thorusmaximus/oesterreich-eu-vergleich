@@ -297,31 +297,31 @@ const INDICATORS = [
     ausblenden2025: true, // Kennzahl verschwindet, solange Eurostat keine Daten ab 2025 hat (ein Nachtrag fehlt)
     umstritten: true, // Wertung: höheres Preisniveau = schlechter (auch im Trend), aber mit Hinweis
     hinweis: "Ein höheres Preisniveau gilt hier als schlechter (höhere Lebenshaltungskosten). Es geht aber oft mit hohen Einkommen einher, und ein Anstieg gegenüber dem EU-Schnitt kann auch Aufholen bedeuten. Der Index vergleicht die Preise zwischen den Ländern, nicht die Teuerung über die Zeit (dafür siehe Inflation).",
-    typ: "neutral", schwelle: 1, schwelleFix: true, mock: { base: 70, step: 3.5 } }
+    typ: "neutral", rangNiedrigZuerst: true, schwelle: 1, schwelleFix: true, mock: { base: 70, step: 3.5 } }
 ,{ id: "preisLebensmittel", name: "Preisniveau Lebensmittel", takt: "jahr", dataset: "prc_ppp_ind_1",
     filter: "indic_ppp=PLI_EU27_2020&ppp_cat18=A0101", // Preisniveau-Index, EU-27 = 100, Kategorie Nahrungsmittel und alkoholfreie Getränke
     einheit: "Preisniveau-Index, EU-27 = 100 (Preise für Nahrungsmittel und alkoholfreie Getränke gegenüber dem EU-Durchschnitt)", suffix: "", diffEinheit: "Indexpunkte", dez: 1,
     rangText: "Platz 1 = niedrigstes Preisniveau", maxAlter: 26,
     hinweis: "Verglichen werden Preise für denselben Warenkorb in Euro, nicht die Teuerung über die Zeit (dafür siehe Inflation). Hohe Preise gehen oft mit hohen Einkommen einher, deshalb zählt die Kennzahl nicht im Ranking, außer du wertest sie unter „Meine Sicht“ selbst.",
-    typ: "neutral", schwelle: 1, schwelleFix: true, mock: { base: 80, step: 4 } }
+    typ: "neutral", rangNiedrigZuerst: true, schwelle: 1, schwelleFix: true, mock: { base: 80, step: 4 } }
 ,{ id: "preisWohnen", name: "Preisniveau Wohnen und Energie", takt: "jahr", dataset: "prc_ppp_ind_1",
     filter: "indic_ppp=PLI_EU27_2020&ppp_cat18=A0104", // Preisniveau-Index, EU-27 = 100, Kategorie Wohnung, Wasser, Strom, Gas und andere Brennstoffe (inklusive Mieten)
     einheit: "Preisniveau-Index, EU-27 = 100 (Preise für Wohnung, Wasser, Strom, Gas und andere Brennstoffe (inklusive Mieten) gegenüber dem EU-Durchschnitt)", suffix: "", diffEinheit: "Indexpunkte", dez: 1,
     rangText: "Platz 1 = niedrigstes Preisniveau", maxAlter: 26,
     hinweis: "Verglichen werden Preise für denselben Warenkorb in Euro, nicht die Teuerung über die Zeit (dafür siehe Inflation). Hohe Preise gehen oft mit hohen Einkommen einher, deshalb zählt die Kennzahl nicht im Ranking, außer du wertest sie unter „Meine Sicht“ selbst.",
-    typ: "neutral", schwelle: 1, schwelleFix: true, mock: { base: 80, step: 4 } }
+    typ: "neutral", rangNiedrigZuerst: true, schwelle: 1, schwelleFix: true, mock: { base: 80, step: 4 } }
 ,{ id: "preisVerkehr", name: "Preisniveau Verkehr", takt: "jahr", dataset: "prc_ppp_ind_1",
     filter: "indic_ppp=PLI_EU27_2020&ppp_cat18=A0107", // Preisniveau-Index, EU-27 = 100, Kategorie Verkehr (Fahrzeuge, Treibstoffe, Verkehrsdienste)
     einheit: "Preisniveau-Index, EU-27 = 100 (Preise für Verkehr (Fahrzeuge, Treibstoffe, Verkehrsdienste) gegenüber dem EU-Durchschnitt)", suffix: "", diffEinheit: "Indexpunkte", dez: 1,
     rangText: "Platz 1 = niedrigstes Preisniveau", maxAlter: 26,
     hinweis: "Verglichen werden Preise für denselben Warenkorb in Euro, nicht die Teuerung über die Zeit (dafür siehe Inflation). Hohe Preise gehen oft mit hohen Einkommen einher, deshalb zählt die Kennzahl nicht im Ranking, außer du wertest sie unter „Meine Sicht“ selbst.",
-    typ: "neutral", schwelle: 1, schwelleFix: true, mock: { base: 80, step: 4 } }
+    typ: "neutral", rangNiedrigZuerst: true, schwelle: 1, schwelleFix: true, mock: { base: 80, step: 4 } }
 ,{ id: "preisRestaurants", name: "Preisniveau Restaurants und Hotels", takt: "jahr", dataset: "prc_ppp_ind_1",
     filter: "indic_ppp=PLI_EU27_2020&ppp_cat18=A0111", // Preisniveau-Index, EU-27 = 100, Kategorie Restaurants und Beherbergung
     einheit: "Preisniveau-Index, EU-27 = 100 (Preise für Restaurants und Beherbergung gegenüber dem EU-Durchschnitt)", suffix: "", diffEinheit: "Indexpunkte", dez: 1,
     rangText: "Platz 1 = niedrigstes Preisniveau", maxAlter: 26,
     hinweis: "Verglichen werden Preise für denselben Warenkorb in Euro, nicht die Teuerung über die Zeit (dafür siehe Inflation). Hohe Preise gehen oft mit hohen Einkommen einher, deshalb zählt die Kennzahl nicht im Ranking, außer du wertest sie unter „Meine Sicht“ selbst.",
-    typ: "neutral", schwelle: 1, schwelleFix: true, mock: { base: 80, step: 4 } }
+    typ: "neutral", rangNiedrigZuerst: true, schwelle: 1, schwelleFix: true, mock: { base: 80, step: 4 } }
 ,{ id: "inflationLebensmittel", name: "Inflation Lebensmittel", takt: "monat", dataset: "prc_hicp_minr",
     filter: "unit=RCH_A&coicop18=CP01", // harmonisierte Inflation, Hauptgruppe Nahrungsmittel und alkoholfreie Getränke
     einheit: "% Veränderung der Preise für Nahrungsmittel und alkoholfreie Getränke zum Vorjahresmonat", rangText: "Platz 1 = niedrigste Teuerung",
@@ -417,7 +417,7 @@ const INDICATORS = [
     maxAlter: 48, rueckblick: 3, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
     einheit: "Anteil der Bevölkerung, der Kriminalität, Gewalt oder Vandalismus in der Wohngegend meldet (Befragung EU-SILC)", rangText: "Platz 1 = geringster Anteil, der Kriminalität in der Gegend meldet",
     hinweis: "Subjektives Empfinden aus einer Haushaltsbefragung, kein Maß für tatsächliche Straftaten. Das Sicherheitsgefühl hängt auch von Medien, Stadtanteil und Erwartungen ab.",
-    typ: "neutral", umstritten: true, schwelle: 1, mock: { base: 12, step: 1 } }
+    typ: "neutral", rangNiedrigZuerst: true, umstritten: true, schwelle: 1, mock: { base: 12, step: 1 } }
   ,{ id: "insolvenzenEU", name: "Insolvenzen im EU-Vergleich", takt: "quartal", dataset: "sts_rb_q",
     filter: "indic_bt=BKRT&nace_r2=B-S_X_O&s_adj=NSA&unit=I15", // Insolvenzanmeldungen, Index 2015 = 100 (Rückfall auf 2021 = 100 siehe alternativen)
     alternativen: [
@@ -429,7 +429,7 @@ const INDICATORS = [
     maxAlter: 12, minLaender: 12, dez: 0, suffix: "", diffEinheit: "Indexpunkte",
     einheit: "Index der Insolvenzanmeldungen, 2015 = 100", rangText: "Platz 1 = niedrigster Index (geringster Anstieg der Insolvenzen seit 2015)",
     hinweis: "Zählweise und Insolvenzrecht unterscheiden sich je Land, deshalb vergleicht dieser Index nur die Entwicklung gegenüber dem jeweils eigenen Land im Jahr 2015. Die Hilfen und Aussetzungen in der Corona-Zeit haben die Zahlen 2020 bis 2022 gedrückt, der Anstieg danach ist daher teils ein Aufholeffekt.",
-    typ: "neutral", umstritten: true, schwelle: 5, mock: { base: 110, step: 6 } }
+    typ: "neutral", rangNiedrigZuerst: true, umstritten: true, schwelle: 5, mock: { base: 110, step: 6 } }
   ,{ id: "erwerbsdauer", name: "Dauer des Erwerbslebens", takt: "jahr", dataset: "lfsi_exi_a",
     filter: "sex=T", alternativen: [ { dataset: "lfsi_dwl_a", filter: "sex=T" } ],
     maxAlter: 26, dez: 1, suffix: " Jahre", diffEinheit: "Jahre", minLaender: 20,
