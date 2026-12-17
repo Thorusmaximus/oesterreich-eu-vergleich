@@ -58,7 +58,7 @@
       var keep = [main, seit, verlauf, kc2].filter(Boolean);
       var box = app.querySelector(".profi");
       if(!box){ box = document.createElement("section"); box.className = "profi"; box.id = "profi"; box.innerHTML = '<h2 class="profih">Für Profis <small>Daten, Methodik und Quellen im Detail</small></h2>'; app.appendChild(box);
-        var hinw = document.createElement("a"); hinw.className = "profilink"; hinw.href = "#profi"; hinw.textContent = "Weiter zu den Details für Profis ↓"; box.parentNode.insertBefore(hinw, box); }
+      }
       // Hinweise aus der Hauptkarte in den Profi-Bereich
       if(!box.querySelector(".profihinw")){
         var ps = Array.prototype.slice.call(main.querySelectorAll(":scope > p.note, :scope > p.altdaten, :scope > p.umfr, :scope > .umfr"));
@@ -67,11 +67,11 @@
       }
       var idx = kids.indexOf(main);
       kids.forEach(function(c, k){
-        if(c===box || c.classList.contains("profilink") || keep.indexOf(c)>=0 || k<idx) return;
+        if(c===box || keep.indexOf(c)>=0 || k<idx) return;
         box.appendChild(c);
       });
       // Reihenfolge oben: Hauptkarte, Seit Regierungsantritt, Verlauf, Karte
-      var cur = box.previousSibling; // profilink
+      var cur = box;
       [seit, verlauf, kc2].filter(Boolean).reverse().forEach(function(c){ if(cur.previousElementSibling!==c) app.insertBefore(c, cur); cur = c; });
     } finally { busy = false; obs.takeRecords(); obs.observe(app,{childList:true}); }
   }
