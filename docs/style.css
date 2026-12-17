@@ -951,3 +951,4 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
   .hero>.heroart.blart.parl{left:50%;right:auto;top:auto;bottom:0;width:231px;height:100px;transform:translateX(-50%);opacity:.75;-webkit-mask-image:none;mask-image:none}
 }
 .blart.parl .fm{display:none}
+.leiste .fpanel{order:3;width:100%}
