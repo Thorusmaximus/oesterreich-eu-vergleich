@@ -979,3 +979,4 @@ details.sust[open]>summary .vorsch{display:none}
 @media(max-width:600px){ .qbr{display:none} }
 @media(min-width:601px){ .hero>.heroart.blart.parl{width:min(40%,400px)} }
 .hero>.heroart.blart.bls{opacity:.8}
+.hero>.heroart.blart.bls{opacity:1}.hero>.heroart.blart.bls svg>path{opacity:.8}
