@@ -873,7 +873,7 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .gruppe>.gh .gi svg,.hi svg{width:24px;height:24px}
 /* Kopfbild Startseite */
 .hero{position:relative;overflow:hidden}.hero>*{position:relative;z-index:1}
-.hero>.heroart{position:absolute;z-index:0;left:0;right:0;top:0;height:130px;pointer-events:none;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+.hero>.heroart{position:absolute;z-index:0;left:0;right:0;top:0;height:190px;pointer-events:none;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
 .heroart svg{width:100%;height:100%;display:block}
 .hero .frage{padding-top:34px}
 /* Gruppenüberschrift: Kachel + Name in einer Zeile, Sieger und Zähler darunter (kein Überlappen mehr) */
@@ -891,7 +891,7 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .suche input:focus{outline:none;box-shadow:0 0 0 4px rgba(90,122,224,.30),0 6px 16px rgba(35,60,130,.14)}
 .suche input::placeholder{font-weight:500}
 /* Breite Bildschirme: Kopfbild in natürlicher Größe rechts, damit Flagge und Berge nicht über den Text wandern */
-@media(min-width:700px){.hero>.heroart{left:auto;right:0;width:420px;height:130px;-webkit-mask-image:linear-gradient(#000 40%,transparent),linear-gradient(90deg,transparent,#000 30%);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 40%,transparent),linear-gradient(90deg,transparent,#000 30%);mask-composite:intersect}}
+@media(min-width:700px){.hero>.heroart{left:auto;right:0;width:420px;height:190px;-webkit-mask-image:linear-gradient(#000 40%,transparent),linear-gradient(90deg,transparent,#000 30%);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 40%,transparent),linear-gradient(90deg,transparent,#000 30%);mask-composite:intersect}}
 /* Startseite: Gruppen-Symbole wieder farblos (die farbigen Kacheln gibt es nur in der Detailansicht) */
 .gruppe>.gh .gi{width:auto;height:auto;background:none;border:0;border-radius:0;color:var(--ic,#3a5fc8);margin-right:10px}
 .gruppe>.gh .gi svg{width:22px;height:22px}
