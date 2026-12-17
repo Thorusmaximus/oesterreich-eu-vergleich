@@ -2,6 +2,7 @@
 // (Wertung, Zusammenlegung, Schwelle, Quelle, neue oder entfernte Kennzahl). Kein Layout, keine Textkorrekturen, keine laufenden Datenaktualisierungen.
 // Eine Zeile pro Änderung, neueste zuerst. Beim Ändern einer Wertung, Gruppe, Schwelle oder Quelle im selben Commit hier ergänzen.
 window.AENDERUNGEN = [
+  { d: "2026-12-17", t: "Bundesländer: Die Beschäftigung der 55- bis 64-Jährigen wird jetzt mit dem Vorjahr statt mit fünf Jahren davor verglichen (die Reihe entwickelt sich gleichmäßig, Jahressprünge sind selten Zufall). Trend, Bilanz und Gesamtbild können sich dadurch verschieben." },
   { d: "2026-12-17", t: "Korrektur: Beim Vergleich mit dem EU-Durchschnitt seit Amtsantritt („besser/schlechter als der EU-Schnitt“) wurde bei Monats- und Quartalsdaten der Durchschnitt Österreichs mit einem Einzelwert der EU verglichen. Jetzt wird für die EU derselbe Durchschnitt über die letzten Perioden gebildet. Bewertungen können sich dadurch verschieben." },
   { d: "2026-12-17", t: "Insolvenzen: Das Jahr 2026 wird als Hochrechnung des KSV1870 (7.007 Unternehmen, Datenstand 7.12.2026) angezeigt und ersetzt den Halbjahresvergleich. Der Vorjahresvergleich basiert damit auf einem noch nicht abgeschlossenen Jahr." },
   { d: "2026-12-16", t: "Neu: Warenkorb Einkauf (Mikro- und Miniwarenkorb, Statistik Austria), nur Österreich, ohne Wertung, zählt nicht im Ranking und in der Bilanz." },

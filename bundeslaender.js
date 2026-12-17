@@ -122,7 +122,7 @@ const IND = [
     einheit: "Anteil der 25- bis 64-Jährigen, die in den letzten vier Wochen an Aus- oder Weiterbildung teilgenommen haben", rangText: "Platz 1 = höchste Weiterbildungsbeteiligung",
     erklaerung: "Wie viele Erwachsene sich aktuell weiterbilden, etwa in Kursen oder Lehrgängen.", mock: { base: 13, step: 0.7 } },
   { id: "beschaeftigung5564", name: "Beschäftigung der 55- bis 64-Jährigen", gruppe: 0, dataset: "lfst_r_lfe2emprt", filter: "sex=T&age=Y55-64&unit=PC",
-    alternativen: [{ dataset: "lfst_r_lfe2emprt", filter: "sex=T&age=Y55-64" }], dez: 1, suffix: " %", typ: "hoch", diffEinheit: "Prozentpunkte",
+    alternativen: [{ dataset: "lfst_r_lfe2emprt", filter: "sex=T&age=Y55-64" }], dez: 1, suffix: " %", typ: "hoch", diffEinheit: "Prozentpunkte", trendMax: 1, trendMin: 1,
     einheit: "Erwerbstätige in % der Bevölkerung von 55 bis 64 Jahren", rangText: "Platz 1 = höchste Beschäftigungsquote der Älteren",
     erklaerung: "Wie viele Menschen zwischen 55 und 64 Jahren erwerbstätig sind. Zeigt, wie lange Menschen im Berufsleben bleiben. Teilzeit zählt voll mit.", mock: { base: 55, step: 1.5 } },
   { id: "einkommen", gegenSchnitt: true, realInflation: true, name: "Haushaltseinkommen pro Kopf", gruppe: 0, dataset: "nama_10r_2hhinc", filter: "direct=BAL&na_item=B6N&unit=EUR_HAB",
