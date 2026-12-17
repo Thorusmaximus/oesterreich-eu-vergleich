@@ -886,3 +886,7 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .ekarte .ek.ekr1{stroke:var(--ink);stroke-width:1.5}
 .ekarte .ekfl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;margin:2px 0 6px}
 .ekarte .ekfl .eus{color:var(--mut)}.ekarte .ekfl .eus b{color:var(--ink)}
+/* Suche auffälliger: Lupe, kräftiger Rand, leichter Schein */
+.suche input{padding:12px 16px 12px 44px;font-size:1rem;font-weight:500;border:2px solid var(--eu);background-color:var(--card);background-repeat:no-repeat;background-position:14px 50%;background-size:19px 19px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a7ae0' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");box-shadow:0 0 0 4px rgba(90,122,224,.14),0 6px 16px rgba(35,60,130,.10)}
+.suche input:focus{outline:none;box-shadow:0 0 0 4px rgba(90,122,224,.30),0 6px 16px rgba(35,60,130,.14)}
+.suche input::placeholder{font-weight:500}
