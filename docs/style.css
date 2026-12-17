@@ -980,3 +980,11 @@ details.sust[open]>summary .vorsch{display:none}
 @media(min-width:601px){ .hero>.heroart.blart.parl{width:min(40%,400px)} }
 .hero>.heroart.blart.bls{opacity:.8}
 .hero>.heroart.blart.bls{opacity:1}.hero>.heroart.blart.bls svg>path{opacity:.8}
+/* Mini-Verlauf in den Bundesländer-Kacheln */
+.mvw{margin:8px 0 2px}
+.mvw svg{display:block;width:100%;height:52px;overflow:visible}
+.mvw path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.mvw .mv0{stroke:var(--muted,#8a94b3);stroke-width:1;opacity:.35}
+.mvw .mv1{stroke:var(--eu,#93acff);stroke-width:2.2}
+.mvw .mv2{stroke:#fff;stroke-width:1.6;opacity:.75;stroke-dasharray:4 3}
+.mvj{display:flex;justify-content:space-between;font-size:.66rem;margin-top:2px}
