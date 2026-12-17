@@ -892,3 +892,6 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .suche input::placeholder{font-weight:500}
 /* Breite Bildschirme: Kopfbild in natürlicher Größe rechts, damit Flagge und Berge nicht über den Text wandern */
 @media(min-width:700px){.hero>.heroart{left:auto;right:0;width:420px;height:130px;-webkit-mask-image:linear-gradient(#000 40%,transparent),linear-gradient(90deg,transparent,#000 30%);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 40%,transparent),linear-gradient(90deg,transparent,#000 30%);mask-composite:intersect}}
+/* Startseite: Gruppen-Symbole wieder farblos (die farbigen Kacheln gibt es nur in der Detailansicht) */
+.gruppe>.gh .gi{width:auto;height:auto;background:none;border:0;border-radius:0;color:var(--ic,#3a5fc8);margin-right:10px}
+.gruppe>.gh .gi svg{width:22px;height:22px}
