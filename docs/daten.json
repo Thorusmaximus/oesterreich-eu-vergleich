@@ -699,7 +699,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2025-03",
      "rang": 13,
      "rangMid": 13,
@@ -2374,7 +2374,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2025-03",
      "rang": 15,
      "rangMid": 15.5,
@@ -3636,7 +3636,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2025-Q1",
      "rang": 22,
      "rangMid": 22.5,
@@ -4498,7 +4498,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2025-Q1",
      "rang": 23,
      "rangMid": 23,
@@ -5362,7 +5362,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2025-Q1",
      "rang": 20,
      "rangMid": 20,
@@ -6100,7 +6100,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 22,
      "rangMid": 22,
@@ -8764,7 +8764,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2025-Q1",
      "rang": 16,
      "rangMid": 16,
@@ -10088,7 +10088,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 27,
      "rangMid": 27,
@@ -13657,7 +13657,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2025-03",
      "rang": 10,
      "rangMid": 10,
@@ -15319,7 +15319,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2025-03",
      "rang": 24,
      "rangMid": 24,
@@ -16981,7 +16981,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2025-03",
      "rang": 13,
      "rangMid": 13,
@@ -17977,7 +17977,7 @@
    "dez": 1,
    "suffix": " %",
    "diffEinheit": "%",
-   "hinweis": "Steigende Immobilienpreise nützen Eigentümern und belasten Käufer, Mieter und Familien, die erst kaufen wollen. Gezeigt wird die Veränderung des Preisindex der Wohnimmobilien (Wohnungen und Häuser, neu und gebraucht) gegenüber dem Quartal des Regierungsantritts.",
+   "hinweis": "Steigende Immobilienpreise nützen Eigentümern und belasten Käufer, Mieter und Familien, die erst kaufen wollen. Gezeigt wird die Veränderung des Preisindex der Wohnimmobilien (Wohnungen und Häuser, neu und gebraucht) gegenüber dem Quartal des Amtsantritts.",
    "umfrage": null,
    "umstritten": true,
    "trendNeutral": true,
@@ -17992,8 +17992,8 @@
    "berechnung": null,
    "zusatz": null,
    "takt": "quartal",
-   "einheit": "% Preisänderung von Wohnimmobilien seit dem Quartal des Regierungsantritts (Preisindex, ohne Inflationsbereinigung)",
-   "rangText": "Platz 1 = geringster Preisanstieg seit Regierungsantritt",
+   "einheit": "% Preisänderung von Wohnimmobilien seit dem Quartal des Amtsantritts (Preisindex, ohne Inflationsbereinigung)",
+   "rangText": "Platz 1 = geringster Preisanstieg seit Amtsantritt",
    "periode": "2026-Q2",
    "vorherPeriode": "2026-Q1",
    "anzahlLaender": 26,
@@ -18546,7 +18546,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 3,
      "rangMid": 3,
@@ -19109,7 +19109,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 3,
      "rangMid": 3,
@@ -20209,7 +20209,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 2,
      "rangMid": 2,
@@ -22181,7 +22181,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2025-03",
      "rang": 13,
      "rangMid": 13,
@@ -23866,7 +23866,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2025-03",
      "rang": 13,
      "rangMid": 13,
@@ -25551,7 +25551,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2025-03",
      "rang": 14,
      "rangMid": 14,
@@ -26695,7 +26695,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2025-S1",
      "rang": 16,
      "rangMid": 16.5,
@@ -30135,7 +30135,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 12,
      "rangMid": 12,
@@ -31250,7 +31250,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 21,
      "rangMid": 21,
@@ -33334,7 +33334,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 6,
      "rangMid": 6,
@@ -36270,7 +36270,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 8,
      "rangMid": 8,
@@ -37072,7 +37072,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 9,
      "rangMid": 9,
@@ -37610,7 +37610,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 13,
      "rangMid": 13,
@@ -38846,7 +38846,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 24,
      "rangMid": 24.5,
@@ -42531,7 +42531,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 9,
      "rangMid": 9.5,
@@ -43095,7 +43095,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 6,
      "rangMid": 6,
@@ -43684,7 +43684,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 11,
      "rangMid": 11,
@@ -45904,7 +45904,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2025-03",
      "rang": 13,
      "rangMid": 13,
@@ -47594,7 +47594,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2025-03",
      "rang": 9,
      "rangMid": 9,
@@ -48628,7 +48628,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 15,
      "rangMid": 15,
@@ -49190,7 +49190,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 14,
      "rangMid": 14,
@@ -50305,7 +50305,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 6,
      "rangMid": 7,
@@ -50867,7 +50867,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 11,
      "rangMid": 11,
@@ -51429,7 +51429,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 8,
      "rangMid": 8.5,
@@ -53949,7 +53949,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 6,
      "rangMid": 6,
@@ -54468,7 +54468,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 17,
      "rangMid": 17,
@@ -55481,7 +55481,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 14,
      "rangMid": 14.5,
@@ -56043,7 +56043,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 7,
      "rangMid": 7.5,
@@ -56605,7 +56605,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 14,
      "rangMid": 14,
@@ -57167,7 +57167,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 10,
      "rangMid": 10.5,
@@ -59347,7 +59347,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 14,
      "rangMid": 14,
@@ -59909,7 +59909,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 8,
      "rangMid": 8,
@@ -61021,7 +61021,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2025-03",
      "rang": 11,
      "rangMid": 11,
@@ -62683,7 +62683,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 8,
      "rangMid": 8.5,
@@ -63242,7 +63242,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 24,
      "rangMid": 24,
@@ -66784,7 +66784,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 7,
      "rangMid": 7,
@@ -67896,7 +67896,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 10,
      "rangMid": 10,
@@ -68460,7 +68460,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 2,
      "rangMid": 2,
@@ -72143,7 +72143,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 17,
      "rangMid": 17.5,
@@ -72732,7 +72732,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 13,
      "rangMid": 13,
@@ -76649,7 +76649,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2025-03",
      "rang": 16,
      "rangMid": 16,
@@ -77738,7 +77738,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 4,
      "rangMid": 6,
@@ -82575,7 +82575,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2025-S1",
      "rang": 20,
      "rangMid": 20,
@@ -83234,7 +83234,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2025-S1",
      "rang": 20,
      "rangMid": 20,
@@ -87568,7 +87568,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 6,
      "rangMid": 6,
@@ -88125,7 +88125,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 8,
      "rangMid": 8,
@@ -88682,7 +88682,7 @@
    ],
    "rangVergleich": [
     {
-     "label": "bei Regierungsantritt",
+     "label": "bei Amtsantritt",
      "t": "2024",
      "rang": 9,
      "rangMid": 9,

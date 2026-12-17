@@ -342,12 +342,12 @@ const INDICATORS = [
     filter: "unit=I15_Q&purchase=TOTAL", // Preisindex für Wohnimmobilien (gekaufte Wohnungen und Häuser, neu und gebraucht), 2015 = 100
     alternativen: [ { dataset: "prc_hpi_q", filter: "unit=I15_Q&purchase=DW_EXST" } ],
     seitRegierung: true, // gezeigt wird die Preisänderung seit dem Amtsantritt der Regierung (Basis: Quartal des Amtsantritts = 0 %)
-    keinStart: true, // der Platz beim Amtsantritt wäre für alle gleich, deshalb kein Vergleich "seit Regierungsantritt"
+    keinStart: true, // der Platz beim Amtsantritt wäre für alle gleich, deshalb kein Vergleich "seit Amtsantritt"
     maxAlter: 8, dez: 1, suffix: " %", diffEinheit: "%",
-    einheit: "% Preisänderung von Wohnimmobilien seit dem Quartal des Regierungsantritts (Preisindex, ohne Inflationsbereinigung)",
-    rangText: "Platz 1 = geringster Preisanstieg seit Regierungsantritt",
+    einheit: "% Preisänderung von Wohnimmobilien seit dem Quartal des Amtsantritts (Preisindex, ohne Inflationsbereinigung)",
+    rangText: "Platz 1 = geringster Preisanstieg seit Amtsantritt",
     typ: "neutral", rangNiedrigZuerst: true, umstritten: true,
-    hinweis: "Steigende Immobilienpreise nützen Eigentümern und belasten Käufer, Mieter und Familien, die erst kaufen wollen. Gezeigt wird die Veränderung des Preisindex der Wohnimmobilien (Wohnungen und Häuser, neu und gebraucht) gegenüber dem Quartal des Regierungsantritts.",
+    hinweis: "Steigende Immobilienpreise nützen Eigentümern und belasten Käufer, Mieter und Familien, die erst kaufen wollen. Gezeigt wird die Veränderung des Preisindex der Wohnimmobilien (Wohnungen und Häuser, neu und gebraucht) gegenüber dem Quartal des Amtsantritts.",
     schwelle: 0.5, mock: { base: 100, step: 3 } }
   ,{ id: "einkommen", name: "Medianeinkommen", takt: "jahr", dataset: "ilc_di03", real: true,
     filter: "statinfo=MED_EI&age=TOTAL&sex=T&unit=EUR", // mittleres (Median-)Nettoeinkommen je Person, nach Haushaltsgröße gewichtet (EU-SILC)
@@ -1237,7 +1237,7 @@ function berechne(ind0, js) {
       urteil: urt(ds, dd), euVeraenderung: euDd != null ? r1(euDd) : null, euUrteil };
   }
   if (seitStart) ranks.forEach(x => { const q = rkS.find(y => y.code === x.code); x.rankStart = q ? q.rank : null; x.rankStartMid = q ? q.rankMid : null; }); // Platz jedes Landes beim Amtsantritt (für das Durchschnittsranking)
-  const rangVergleich = seitStart && ind.typ !== "neutral" ? [{ label: "bei Regierungsantritt", t: startP, rang: seitStart.rang, rangMid: seitStart.rangMid, n: seitStart.n, regierung: true }] : [];
+  const rangVergleich = seitStart && ind.typ !== "neutral" ? [{ label: "bei Amtsantritt", t: startP, rang: seitStart.rang, rangMid: seitStart.rangMid, n: seitStart.n, regierung: true }] : [];
   // Gibt es bei Eurostat keinen EU-Gesamtwert (z. B. Kriminalität), nehmen wir den einfachen Mittelwert der EU-Länder
   const euMittel = t => { const v = rankAt(data, t, sc).map(x => x.value).filter(x => x != null); return v.length >= MIN_LAENDER ? Math.round(v.reduce((p, q) => p + q, 0) / v.length * 100) / 100 : null; };
   const verlauf = [];
@@ -1309,7 +1309,7 @@ function berechneRating() {
   };
 }
 
-// Preisindex -> Änderung in % seit dem Quartal des Regierungsantritts (Basis = 0 %)
+// Preisindex -> Änderung in % seit dem Quartal des Amtsantritts (Basis = 0 %)
 function seitStartJs(js, ind) {
   const A = parse(js), sy = +REGIERUNG.start.slice(0, 4), sm = +REGIERUNG.start.slice(5, 7), base = `${sy}-Q${Math.ceil(sm / 3)}`, geos = Object.keys(A), times = new Set(), val = {};
   for (const g of geos) { val[g] = {}; const b = A[g][base]; if (!b) continue; for (const t of Object.keys(A[g])) if (toIdx(t, "quartal") >= toIdx(base, "quartal")) { val[g][t] = (A[g][t] / b - 1) * 100; times.add(t); } }

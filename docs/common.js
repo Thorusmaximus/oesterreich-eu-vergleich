@@ -51,7 +51,7 @@ function pfeilFuer(i, u, r){ return i.pfeilModus==="wert" ? (r ? pfeil(r) : "") 
 function pfeilHinweis(i){ return i.trendNeutral ? "" : i.pfeilModus==="wert" ? "Grün = besser, rot = schlechter." : "↑ besser, → unverändert, ↓ schlechter."; }
 var PREIS_IDS={benzin:1,diesel:1,heizoel:1,gaspreis:1,strompreis:1,"strompreis-industrie":1,lebenshaltung:1}; // Preise: günstiger/teurer statt besser/schlechter
 function trendWort(u,i){ if(i && PREIS_IDS[i.id] && (u==="besser"||u==="schlechter")) return u==="besser" ? "günstiger" : "teurer"; return u==="besser" ? "besser" : u==="schlechter" ? "schlechter" : u==="höher" ? "höher" : u==="niedriger" ? "niedriger" : "unverändert"; }
-function trendVergleich(i){ return i.art==="rating" ? "seit Regierungsantritt" : i.takt==="quartal" ? (i.rueckblick===4 ? "zum gleichen Quartal des Vorjahres" : "zum Vorquartal") : i.takt==="jahr" ? "zum Vorjahr" : i.takt==="halbjahr" ? "zum gleichen Halbjahr des Vorjahres" : "zu vor 3 Monaten"; }
+function trendVergleich(i){ return i.art==="rating" ? "seit Amtsantritt" : i.takt==="quartal" ? (i.rueckblick===4 ? "zum gleichen Quartal des Vorjahres" : "zum Vorquartal") : i.takt==="jahr" ? "zum Vorjahr" : i.takt==="halbjahr" ? "zum gleichen Halbjahr des Vorjahres" : "zu vor 3 Monaten"; }
 function urteilCls(u){ return u==="besser" ? "good" : u==="schlechter" ? "bad" : ""; }
 function banner(){
   return D.beispiel ? '<div class="banner">Beispieldaten. Das sind keine echten Zahlen. Mit „node update.js" lädst du die aktuellen Eurostat-Daten.</div>' : "";
@@ -214,7 +214,7 @@ var PAARE = [
 ];
 function paarFuer(id){ for(var k=0;k<PAARE.length;k++) if(PAARE[k].ids.indexOf(id)>=0) return PAARE[k]; return null; }
 
-// Kennzahlen ohne Wertung: Platz bei Regierungsantritt als reine Information (ohne Pfeil und Farbe)
+// Kennzahlen ohne Wertung: Platz bei Amtsantritt als reine Information (ohne Pfeil und Farbe)
 function startPlatz(i){ var s=i.seitStart; return (i.typ==="neutral" && !(i.rangVergleich||[]).length && s && s.rang!=null && s.n) ? s : null; }
 
 // Automatische Aktualisierung: Die Version der geladenen Skripte (?v=...) wird mit der Seite auf dem Server verglichen.

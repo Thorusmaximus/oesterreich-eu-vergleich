@@ -60,7 +60,7 @@
         if(kh){ var t = document.createElement("div"); t.innerHTML = kh; var kc = t.firstChild; (istProfi && verlauf ? verlauf.nextSibling : alle).parentNode.insertBefore(kc, istProfi && verlauf ? verlauf.nextSibling : alle); wire(kc); }
       }
       if(!istProfi) return;
-      var seit = kids.filter(function(c){ return /^Seit Regierungsantritt/.test(titel(c)); })[0];
+      var seit = kids.filter(function(c){ return /^Seit Amtsantritt/.test(titel(c)); })[0];
       var kc2 = app.querySelector(".ekarte");
       var extra = kids.filter(function(c){ return /^(Nur Österreich|So setzt sich|Österreich \d{4} \(nationale)/.test(titel(c)); });
       var keep = [main, seit, verlauf, kc2].concat(extra).filter(Boolean);
@@ -78,7 +78,7 @@
         if(c===box || keep.indexOf(c)>=0 || k<idx) return;
         box.appendChild(c);
       });
-      // Reihenfolge oben: Hauptkarte, Seit Regierungsantritt, Verlauf, Karte
+      // Reihenfolge oben: Hauptkarte, Seit Amtsantritt, Verlauf, Karte
       var cur = box;
       [seit, verlauf, kc2].filter(Boolean).reverse().forEach(function(c){ if(cur.previousElementSibling!==c) app.insertBefore(c, cur); cur = c; });
     } finally { busy = false; obs.takeRecords(); obs.observe(app,{childList:true}); }

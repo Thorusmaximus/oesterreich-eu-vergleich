@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Regierungstracker Österreich">
-<meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
+<meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css?v=f8915867">
@@ -28,7 +28,7 @@
 <script src="deko.js"></script>
 <script src="eu-karte.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=a05d5c03"></script>
+<script src="common.js?v=40b1e06f"></script>
 <script>
 var app = document.getElementById("app");
 var id = new URLSearchParams(location.search).get("id");
@@ -103,7 +103,7 @@ function detail(i){ window.__ind = i;
   if(rv.length || startPlatz(i) || (i.rangVerlauf||[]).length>1){
     h += '<div class="card"><h2>Entwicklung des Rangs'+infoIcon('Der Platz zeigt, wo Österreich unter den EU-Ländern stand. Verglichen wird jeweils mit den damaligen Werten aller Länder.')+'</h2>'
        + rv.map(function(v){ var r=rangTrend(a.rang,v.rang); return '<div class="v '+urteilCls(r.u)+'"><span class="ar" aria-hidden="true">'+r.pfeil+'</span> Platz '+a.rang+' statt Platz '+v.rang+' '+v.label.replace(/^seit /,'bei ')+' <span class="k">('+periode(v.t)+', '+r.text+')</span></div>'; }).join('')
-       + (startPlatz(i) ? '<div class="v">Platz '+a.rang+' <span class="k">(heute), Platz '+startPlatz(i).rang+' bei Regierungsantritt ('+periode(startPlatz(i).t)+')</span></div>' : '')
+       + (startPlatz(i) ? '<div class="v">Platz '+a.rang+' <span class="k">(heute), Platz '+startPlatz(i).rang+' bei Amtsantritt ('+periode(startPlatz(i).t)+')</span></div>' : '')
        + '<div id="rch">'+rangChart((i.rangVerlauf||[]).slice(-(i.takt==="jahr"?10:5)*ppyR(i)))+'</div></div>';
   }
   if(!i.ohneTrend) h += '<div class="card"><h2>'+trendTitel+infoIcon(i.realText||trendText)+'</h2>'
@@ -116,7 +116,7 @@ function detail(i){ window.__ind = i;
       var eu = ss.euUrteil, euPf = eu==="besser" ? "↑" : eu==="schlechter" ? "↓" : "→";
       euZeile = '<div class="v '+urteilCls(eu)+'"><span class="ar" aria-hidden="true">'+euPf+'</span> '+(eu==="besser"?(PREIS_IDS[i.id]?"günstiger":"besser")+" als der EU-Schnitt":eu==="schlechter"?(PREIS_IDS[i.id]?"teurer":"schlechter")+" als der EU-Schnitt":"wie der EU-Schnitt")+'</div><div class="v"><span class="k">EU-Durchschnitt'+(i.euMittelwert?' (ungewichtet)':'')+' seit Amtsantritt: '+sgn(ss.euVeraenderung)+' '+DIFF+'</span></div>';
     }
-    h += '<div class="card"><h2>Seit Regierungsantritt'+infoIcon('Verglichen wird der Wert bei Amtsantritt ('+periode(ss.t)+': '+f(ss.schnitt)+SUF+(i.takt==="jahr"?', letztes volles Jahr davor':'')+') mit dem aktuellen Wert ('+periode(i.periode)+': '+f(a.schnitt)+SUF+').'+(ss.euUrteil?' „Besser als der EU-Schnitt“ heißt: Österreich hat sich seit dem Amtsantritt günstiger entwickelt als die EU insgesamt. „Schlechter als der EU-Schnitt“ heißt: ungünstiger. „Wie der EU-Schnitt“ heißt: ähnlich. Österreich kann sich verschlechtert haben und trotzdem besser als der EU-Schnitt abschneiden, wenn sich der EU-Schnitt noch stärker verschlechtert hat.':'')+' Die Zahlen zeigen, was sich seit dem Amtsantritt verändert hat. Sie sagen nichts darüber, wie viel davon auf politische Entscheidungen zurückgeht.')+'</h2>'
+    h += '<div class="card"><h2>Seit Amtsantritt'+infoIcon('Verglichen wird der Wert bei Amtsantritt ('+periode(ss.t)+': '+f(ss.schnitt)+SUF+(i.takt==="jahr"?', letztes volles Jahr davor':'')+') mit dem aktuellen Wert ('+periode(i.periode)+': '+f(a.schnitt)+SUF+').'+(ss.euUrteil?' „Besser als der EU-Schnitt“ heißt: Österreich hat sich seit dem Amtsantritt günstiger entwickelt als die EU insgesamt. „Schlechter als der EU-Schnitt“ heißt: ungünstiger. „Wie der EU-Schnitt“ heißt: ähnlich. Österreich kann sich verschlechtert haben und trotzdem besser als der EU-Schnitt abschneiden, wenn sich der EU-Schnitt noch stärker verschlechtert hat.':'')+' Die Zahlen zeigen, was sich seit dem Amtsantritt verändert hat. Sie sagen nichts darüber, wie viel davon auf politische Entscheidungen zurückgeht.')+'</h2>'
        + '<div class="v '+urteilCls(ss.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,ss.urteil,ss.richtung)+'</span> '+trendWort(ss.urteil,i)+' <span class="k">('+sgn(ss.veraenderung)+' '+DIFF+', '+ss.richtung+')</span></div>'
        + euZeile + davorZeile(i, ss)
        + '<p class="note">Amtsantritt: '+datum(D.regierung.start)+' ('+D.regierung.parteien+').</p></div>';
@@ -337,8 +337,8 @@ function detailRating(i){
      + '<div><div class="k">Fitch</div><div class="v">'+(a.fitch||"–")+mark(a,"fitch")+'</div></div>'
      + '</div></div>';
   if(a.urteil){
-    h += '<div class="card"><h2>Trend seit Regierungsantritt</h2><div class="v '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+trendPfeil(a.urteil)+'</span> '+trendWort(a.urteil,i)+' <span class="k">(Notenstufe '+f2(a.schnittVorher)+' auf '+f2(a.schnitt)+')</span></div>'
-       + '<p class="note">Verglichen wird der Durchschnitt heute mit dem Stand vom '+datum(a.vorherStand)+' (Amtsantritt der Regierung). Eine kleinere Stufe ist besser. Der Vergleich ist nur für Länder hinterlegt, deren damalige Ratings belegt sind (siehe Tabelle). Einen Platz bei Regierungsantritt gibt es deshalb nicht: Die damaligen Ratings sind erst für wenige EU-Länder hinterlegt.</p></div>';
+    h += '<div class="card"><h2>Trend seit Amtsantritt</h2><div class="v '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+trendPfeil(a.urteil)+'</span> '+trendWort(a.urteil,i)+' <span class="k">(Notenstufe '+f2(a.schnittVorher)+' auf '+f2(a.schnitt)+')</span></div>'
+       + '<p class="note">Verglichen wird der Durchschnitt heute mit dem Stand vom '+datum(a.vorherStand)+' (Amtsantritt der Regierung). Eine kleinere Stufe ist besser. Der Vergleich ist nur für Länder hinterlegt, deren damalige Ratings belegt sind (siehe Tabelle). Einen Platz bei Amtsantritt gibt es deshalb nicht: Die damaligen Ratings sind erst für wenige EU-Länder hinterlegt.</p></div>';
   }
   h += '<div class="card"><h2>Die Notenskala</h2>'
      + '<div class="grid"><div><div class="k">Bestwert</div><div class="v good">AAA</div><div class="k">Moody\'s: Aaa (Stufe 1). Ein „AAA+“ gibt es nicht.</div></div>'
@@ -346,7 +346,7 @@ function detailRating(i){
      + '<div><div class="k">Beste EU-Note jetzt</div><div class="v">'+i.beste.schnittText+'</div><div class="k">'+i.beste.name+(i.laender.filter(function(x){return x.rank===1;}).length>1?' u. a.':'')+'</div></div>'
      + '<div><div class="k">Schlechteste EU-Note jetzt</div><div class="v">'+i.schlechteste.schnittText+'</div><div class="k">'+i.schlechteste.name+'</div></div></div>'
      + '<p class="note">Die Skala von S&amp;P und Fitch: AAA, AA+, AA, AA-, A+, A, A-, BBB+, BBB, BBB-, dann BB+ bis B- und CCC bis C, am Ende D. Bei Moody\'s: Aaa, Aa1 bis Aa3, A1 bis A3, Baa1 bis Baa3, dann Ba, B, Caa, Ca, C. Ab BBB- (Moody\'s Baa3) gilt ein Staat als „Investment Grade“, also als solide. Alles darunter heißt „Ramschniveau“. Alle EU-Länder liegen derzeit im Investment-Grade-Bereich.</p></div>';
-  h += '<div class="card"><h2>Alle EU-Länder'+infoIcon('Alle Länder sortiert nach der durchschnittlichen Note der Ratingagenturen. Der Pfeil in der Spalte Trend zeigt die Veränderung seit dem Regierungsantritt.')+' <span class="note">(Datenstand: '+datum(i.stand)+')</span></h2>'+ratingTabelle(i)+'</div>';
+  h += '<div class="card"><h2>Alle EU-Länder'+infoIcon('Alle Länder sortiert nach der durchschnittlichen Note der Ratingagenturen. Der Pfeil in der Spalte Trend zeigt die Veränderung seit dem Amtsantritt.')+' <span class="note">(Datenstand: '+datum(i.stand)+')</span></h2>'+ratingTabelle(i)+'</div>';
   h += '<div class="card"><h2>So wird gerechnet</h2><p class="note">Jede Note wird in eine Stufe von 1 (AAA bzw. Aaa) abwärts umgerechnet: AA+ ist 2, AA ist 3, AA- ist 4 und so weiter. Daraus wird der Mittelwert der drei Agenturen S&amp;P, Moody\'s und Fitch gebildet, und nach diesem Mittelwert werden die Länder gereiht. Wer denselben Mittelwert hat, teilt sich den Platz. Beispiel Österreich: '
      + [["S&P",a.sp,0],["Moody\'s",a.moodys,1],["Fitch",a.fitch,2]].filter(function(t){return t[1];}).map(function(t){return t[1]+' ('+a.stufen[t[2]]+')';}).join(', ')+' ergeben im Schnitt '+f2(a.schnitt)+', also etwa '+a.schnittText+'.'+((a.sp&&a.moodys&&a.fitch)?'':' Eine Agentur bewertet das Land derzeit nicht, der Schnitt stützt sich auf die übrigen.')+'</p></div>';
   h += '<p class="note">Ratings ändern sich nur gelegentlich und werden von Hand gepflegt, nicht automatisch aktualisiert. Quelle: '+i.quelle+'</p>';
@@ -358,7 +358,7 @@ function ratingTabelle(i){
       + '<td>'+(x.sp||"–")+mark(x,"sp")+'</td><td>'+(x.moodys||"–")+mark(x,"moodys")+'</td><td>'+(x.fitch||"–")+mark(x,"fitch")+'</td>'
       + '<td><strong>'+x.schnittText+'</strong></td><td>'+pfeilSpan(x.urteil)+'</td></tr>';
   };
-  var s = '<div class="rtw"><table class="rt"><thead><tr><th></th><th>Land</th><th>S&amp;P</th><th>Moody\'s</th><th>Fitch</th><th>Ø</th><th title="seit Regierungsantritt">Trend</th></tr></thead><tbody>'
+  var s = '<div class="rtw"><table class="rt"><thead><tr><th></th><th>Land</th><th>S&amp;P</th><th>Moody\'s</th><th>Fitch</th><th>Ø</th><th title="seit Amtsantritt">Trend</th></tr></thead><tbody>'
         + i.laender.map(function(x){return zeilen(x);}).join("")
         + (i.schweiz ? zeilen(i.schweiz,"ch") : "") + '</tbody></table></div>';
   s += '<p class="note">† Die Quellen widersprachen sich oder der Wert ließ sich nicht bestätigen. Bitte bei der Agentur prüfen.</p>';
@@ -394,7 +394,7 @@ function ranking(i){
   }).join("");
   if(i.eu!=null){
     var mitbE = i.laender.some(function(x){ return x.bestand!=null||x.zus; }), ssE = i.seitStart, euU = ssE && ssE.euUrteil && !i.ohneTrend ? ssE.euUrteil : null;
-    var euInfo = 'Durchschnitt aller EU-Länder'+(i.euMittelwert?' (ungewichtet, jedes Land zählt gleich)':' (EU-Aggregat von Eurostat)')+'. Er zählt nicht zum Ranking.'+(euU ? ' Der Pfeil zeigt die Entwicklung des EU-Durchschnitts seit dem Regierungsantritt ('+sgn(ssE.euVeraenderung)+' '+(i.diffEinheit||'')+').' : '');
+    var euInfo = 'Durchschnitt aller EU-Länder'+(i.euMittelwert?' (ungewichtet, jedes Land zählt gleich)':' (EU-Aggregat von Eurostat)')+'. Er zählt nicht zum Ranking.'+(euU ? ' Der Pfeil zeigt die Entwicklung des EU-Durchschnitts seit dem Amtsantritt ('+sgn(ssE.euVeraenderung)+' '+(i.diffEinheit||'')+').' : '');
     s += '<div class="row eu'+(mitbE?" mitb":"")+'"'+st+'><span>'+infoIcon(euInfo)+' EU-Schnitt</span>'+bar(i.eu)+'<span class="n">'+fv(i.eu)+'</span>'+(euU ? pfeilSpan(euU, pfeilFuer(i,euU,ssE.euVeraenderung>0?"steigend":ssE.euVeraenderung<0?"sinkend":"stabil")) : '<span class="ta"></span>')+'</div>';
   }
   if(i.schweiz){
