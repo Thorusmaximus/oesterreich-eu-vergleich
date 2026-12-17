@@ -2,7 +2,7 @@
 (function(){
   if(!window.ind || !document.getElementById("app")) return;
   var app = document.getElementById("app"), i = window.ind;
-  var PROFI = { arbeitslosigkeit:1, alNat:1, alEU:1, alNichtEU:1 }; // Prototyp: erst bei der Arbeitslosenquote
+  var istProfi = !i.art; // alle Standard-Kennzahlen; Sonderseiten (Rating, nur Österreich, Verläufe …) bleiben wie sie sind
   var KLEIN = { MT:1, LU:1, CY:1 };
   function lerp(a,b,t){ return Math.round(a+(b-a)*t); }
   function mix(c1,c2,t){ return "rgb("+lerp(c1[0],c2[0],t)+","+lerp(c1[1],c2[1],t)+","+lerp(c1[2],c2[2],t)+")"; }
@@ -57,12 +57,13 @@
       // Karte einmalig einfügen
       if(!app.querySelector(".ekarte") && alle){
         var kh = karte();
-        if(kh){ var t = document.createElement("div"); t.innerHTML = kh; var kc = t.firstChild; (PROFI[i.id] && verlauf ? verlauf.nextSibling : alle).parentNode.insertBefore(kc, PROFI[i.id] && verlauf ? verlauf.nextSibling : alle); wire(kc); }
+        if(kh){ var t = document.createElement("div"); t.innerHTML = kh; var kc = t.firstChild; (istProfi && verlauf ? verlauf.nextSibling : alle).parentNode.insertBefore(kc, istProfi && verlauf ? verlauf.nextSibling : alle); wire(kc); }
       }
-      if(!PROFI[i.id]) return;
+      if(!istProfi) return;
       var seit = kids.filter(function(c){ return /^Seit Regierungsantritt/.test(titel(c)); })[0];
       var kc2 = app.querySelector(".ekarte");
-      var keep = [main, seit, verlauf, kc2].filter(Boolean);
+      var extra = kids.filter(function(c){ return /^(Nur Österreich|So setzt sich|Österreich \d{4} \(nationale)/.test(titel(c)); });
+      var keep = [main, seit, verlauf, kc2].concat(extra).filter(Boolean);
       var box = app.querySelector(".profi");
       if(!box){ box = document.createElement("section"); box.className = "profi"; box.id = "profi"; box.innerHTML = '<h2 class="profih">Für Profis <small>Daten, Methodik und Quellen im Detail</small></h2>'; app.appendChild(box);
       }
