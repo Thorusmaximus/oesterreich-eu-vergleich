@@ -135,3 +135,27 @@
     return box;
   };
 })();
+// Kacheln nebeneinander: Kopfbereich (Titel, Tabs) gleich hoch, damit „Platz“ in einer Reihe steht
+(function(){
+  var t=null, busy=false;
+  function ausrichten(){
+    if(busy) return; busy=true;
+    try{
+      document.querySelectorAll(".tiles").forEach(function(g){
+        var it=Array.prototype.slice.call(g.children).filter(function(c){ return c.offsetParent; }).map(function(c){
+          var tl=c.classList.contains("tile") ? c : Array.prototype.slice.call(c.querySelectorAll(".tile")).filter(function(x){ return x.offsetParent; })[0];
+          return { c:c, t:tl ? tl.querySelector(":scope > .t") : null }; }).filter(function(x){ return x.t; });
+        it.forEach(function(x){ x.t.style.minHeight=""; });
+        var reihen={}; it.forEach(function(x){ var k=Math.round(x.c.offsetTop/4); (reihen[k]=reihen[k]||[]).push(x); });
+        Object.keys(reihen).forEach(function(k){ var r=reihen[k]; if(r.length<2) return;
+          var m=0; r.forEach(function(x){ m=Math.max(m,x.t.offsetHeight); });
+          r.forEach(function(x){ x.t.style.minHeight=m+"px"; }); });
+      });
+    } finally { busy=false; }
+  }
+  function spaeter(){ if(t) cancelAnimationFrame(t); t=requestAnimationFrame(ausrichten); }
+  var app=document.getElementById("app");
+  if(app){ new MutationObserver(spaeter).observe(app,{childList:true,subtree:true}); }
+  window.addEventListener("resize",spaeter); window.addEventListener("load",spaeter); document.addEventListener("toggle",spaeter,true); document.addEventListener("click",function(){ setTimeout(spaeter,60); },true);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(spaeter);
+})();
