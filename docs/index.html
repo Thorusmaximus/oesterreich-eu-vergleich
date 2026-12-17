@@ -591,7 +591,9 @@ else {
   var ap=document.getElementById("app"); if(ap){ badges(); new MutationObserver(badges).observe(ap,{childList:true,subtree:true}); }
 
   // Was sich seit dem Amtsantritt bewegt hat
-  var gew=function(i){ return i.oesterreich && i.typ && i.typ!=="neutral" && !i.trendNeutral && !i.zaehltNicht && i.anzahlLaender && i.seitStart && i.seitStart.rang!=null && i.seitStart.n; };
+  // Ausgangswert nur fortgeschrieben (z. B. PISA: Test 2022, in den Jahren 2023 und 2024 derselbe Wert)? Dann ist es kein Stand von 2025, der Vergleich zählt hier nicht
+  var fortgeschr=function(i){ var v=i.verlauf||[], k=-1; v.forEach(function(x,n){ if(i.seitStart && x.t===i.seitStart.t) k=n; }); return i.takt==="jahr" && k>=2 && v[k].at!=null && v[k].at===v[k-1].at && v[k-1].at===v[k-2].at; };
+  var gew=function(i){ return i.oesterreich && i.typ && i.typ!=="neutral" && !i.trendNeutral && !i.zaehltNicht && i.anzahlLaender && i.seitStart && i.seitStart.rang!=null && i.seitStart.n && !(window.altDaten&&window.altDaten(i)) && !fortgeschr(i); };
   var L=D.indikatoren.filter(gew), seen={}, eins=function(i){ var g=window.gruppeVon&&window.gruppeVon(i.id), k=g?"g"+g.id:i.id; if(seen[k]) return false; seen[k]=1; return true; };
   var dR=function(i){ return (i.seitStart.rang/i.seitStart.n-i.oesterreich.rang/i.anzahlLaender)*27; }; // positiv = Platz verbessert
   var wende=function(i){ var v=(i.verlauf||[]).filter(function(x){ return x.at!=null; }), ss=i.seitStart; if(v.length<3||!ss||!ss.t||ss.urteil!=="besser"&&ss.urteil!=="schlechter") return null;
