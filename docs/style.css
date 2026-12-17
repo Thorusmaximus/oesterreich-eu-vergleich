@@ -946,4 +946,5 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .hero .sub a{color:#c3d3ff;text-decoration:underline;text-underline-offset:2px}
 .blhero>.sub:last-child{margin-bottom:0}
 .hero>.heroart.blart.parl{opacity:.8}
-@media(max-width:600px){.hero>.heroart.blart.parl{top:auto;bottom:0;height:62%;width:90%;right:0;opacity:.5}.blart.parl rect,.blart.parl path[fill=none]{display:none}}
+@media(max-width:600px){.hero>.heroart.blart.parl{top:auto;bottom:0;height:62%;width:90%;right:0;opacity:.5}.hero .blart.parl .fd{display:none}.hero .blart.parl .fm{display:inline}}
+.blart.parl .fm{display:none}
