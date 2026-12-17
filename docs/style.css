@@ -896,7 +896,7 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .gruppe>.gh .gi{width:auto;height:auto;background:none;border:0;border-radius:0;color:var(--ic,#3a5fc8);margin-right:10px}
 .gruppe>.gh .gi svg{width:22px;height:22px}
 /* Sonne mit Sternenkranz: fester Abstand von oben und rechts */
-.hero>.heroring{position:absolute;top:10px;right:10px;width:56px;height:56px;z-index:0;pointer-events:none}
+.hero>.heroring{position:absolute;top:10px;right:10px;width:56px;height:56px;z-index:0;pointer-events:none;opacity:.8}
 /* Quiz-Auswertung: Platz und Tipp in festen Spalten */
 .rtl .rl li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 10px}
 .rtl .rl li b{display:grid;grid-template-columns:4.7em 7.6em;gap:6px;justify-items:start;white-space:nowrap}
