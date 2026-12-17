@@ -974,3 +974,8 @@ details.sust[open]>summary .vorsch{display:none}
   .hero>.heroart.blart.bls{left:0;right:0;bottom:0;width:100%;height:auto;aspect-ratio:360/112;-webkit-mask-image:none;mask-image:none}
 }
 .blhero .zst .zwrap{margin-right:0}
+/* Beschlüsse-Hero am Desktop: Parlament unter dem Text statt dahinter */
+@media(min-width:601px){
+  .blhero.ph{padding-bottom:128px}
+  .hero>.heroart.blart.parl{left:50%;right:auto;top:auto;bottom:0;width:276px;height:120px;transform:translateX(-50%);opacity:.8;-webkit-mask-image:none;mask-image:none}
+}
