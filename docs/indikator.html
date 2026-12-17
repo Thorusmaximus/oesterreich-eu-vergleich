@@ -15,7 +15,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=7065cd05">
+<link rel="stylesheet" href="style.css?v=0f694f2c">
 </head>
 <body>
 <main>
@@ -26,6 +26,7 @@
 <script src="beschluesse.js"></script>
 <script src="verknuepfung.js"></script>
 <script src="deko.js"></script>
+<script src="eu-karte.js"></script>
 <script src="i18n.js"></script>
 <script src="common.js?v=f6b2f225"></script>
 <script>
@@ -529,9 +530,10 @@ function bindChart(){
 </script>
 <script>
 (function(){ if(!window.ind) return; var done=false;
-  function setze(){ if(done) return; var h=document.querySelector("#app h1, #app .card h2"); if(!h||h.querySelector(".hi")) return; done=true; h.insertAdjacentHTML("afterbegin",'<span class="hi">'+symbolFuer(ind.id,ind.gruppe||"Weitere",28)+'</span>'); }
+  function setze(){ if(done) return; var h=document.querySelector("#app h1, #app .card h2"); if(!h||h.querySelector(".hi")) return; done=true; h.insertAdjacentHTML("afterbegin",'<span class="hi" style="--gh:'+window.gruppenHue(ind.gruppe||"Weitere")+'">'+symbolFuer(ind.id,ind.gruppe||"Weitere",28)+'</span>'); }
   setze(); new MutationObserver(setze).observe(document.getElementById("app"),{childList:true,subtree:true});
 })();
 </script>
+<script src="detail-extra.js"></script>
 </body>
 </html>

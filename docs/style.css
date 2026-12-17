@@ -854,3 +854,25 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 @media(max-width:560px){.sichtrang li{grid-template-columns:1.8em minmax(0,1fr) 3.6em 7.6em}.sichtrang small{font-size:.74rem}}
 /* Handy: Ergebnisfeld von „Meine Sicht“ über die ganze Breite der Box */
 @media(max-width:560px){.sichtbox{padding-left:12px;padding-right:12px}.sichtres{margin-left:-12px;margin-right:-12px;padding:10px 12px;border-radius:0 10px 10px 0}.sichtres table{width:100%}}
+/* Europakarte */
+.ekarte .eusvg{width:100%;height:auto;display:block;margin:6px 0 4px}
+.ekarte .ekr path{fill:var(--line);opacity:.55;stroke:var(--card);stroke-width:.5}
+.ekarte .ek{stroke:var(--card);stroke-width:.7;cursor:pointer;outline:none;transition:opacity .15s}
+.ekarte .ek.at{stroke:var(--ink);stroke-width:1.8}
+.ekarte .ek.sel{stroke:var(--ink);stroke-width:2.2}
+.ekarte .ek:focus-visible{stroke:var(--ink);stroke-width:2.2}
+@media(hover:hover){.ekarte .ek:hover{opacity:.82}}
+.ekarte .ekl{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--mut);margin:2px 0 6px}.ekarte .ekl i{flex:1;height:8px;border-radius:5px}
+.ekarte .ekinfo{min-height:1.4em;margin:4px 0 0;font-size:.92rem}
+/* Aufteilung Kurzübersicht / Für Profis */
+.profilink{display:block;margin:6px 0 18px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;text-align:center;font-weight:600;color:var(--eu);text-decoration:none}
+.profi{margin-top:8px;padding-top:6px;border-top:2px solid var(--line)}
+.profih{margin:14px 0 12px;font-size:1.25rem}.profih small{display:block;font-weight:500;font-size:.82rem;color:var(--mut);margin-top:2px}
+/* Gruppen-Symbole als farbige Kacheln */
+.gruppe>.gh .gi,.hi{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;flex:none;color:hsl(var(--gh,220) 75% 62%);background:linear-gradient(135deg,hsl(var(--gh,220) 80% 60%/.28),hsl(var(--gh,220) 80% 50%/.10));border:1px solid hsl(var(--gh,220) 75% 60%/.38);margin-right:10px;vertical-align:middle}
+.gruppe>.gh .gi svg,.hi svg{width:24px;height:24px}
+/* Kopfbild Startseite */
+.hero{position:relative;overflow:hidden}.hero>*{position:relative;z-index:1}
+.hero>.heroart{position:absolute;z-index:0;left:0;right:0;top:0;height:130px;pointer-events:none;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+.heroart svg{width:100%;height:100%;display:block}
+.hero .frage{padding-top:34px}
