@@ -191,7 +191,7 @@ else {
   + '<span class="note fans" role="group" aria-label="Anzeige">Anzeige <button type="button" data-fa="" class="on">Nach Gruppen</button><button type="button" data-fa="__az">Alle (A–Z)</button><button type="button" data-fa="__neu">Neu</button></span> '
   + '<label class="note">Gruppe <select id="fg"><option value="">alle</option>'+GRUPPEN.map(function(g){ return '<option value="'+g+'">'+g+'</option>'; }).join('')+'</select></label> '
   + '<label class="note">Wertung <select id="fw"><option value="">alle</option><option value="__bew">mit Wertung</option><option value="__neutral">ohne Wertung</option></select></label> <button type="button" class="csvb" onclick="csvAlleAT()">Daten als CSV</button></div>'
-  + '<div class="suche"><input type="search" id="suche" placeholder="Kennzahl suchen" aria-label="Kennzahl suchen" autocomplete="off"></div></div>' + gruppenHtml;
+  + '<div class="suche"><input type="search" id="suche" placeholder="Thema suchen" aria-label="Thema suchen" autocomplete="off"></div></div>' + gruppenHtml;
   h += fussnote();
   app.innerHTML = h;
   if(window.dekoriere) dekoriere(D);
