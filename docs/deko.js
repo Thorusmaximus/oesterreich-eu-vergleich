@@ -73,7 +73,7 @@
     var eu=(typeof i.eu==="number") ? '<div class="spz">Österreich <b>'+fw(a.wert)+'</b> · EU <b>'+fw(i.eu)+'</b></div>' : '<div class="spz">Österreich <b>'+fw(a.wert)+'</b></div>';
     var x=(4+pos*92).toFixed(1);
     return '<div class="spanne">'
-      +'<div class="spz"><span>Erster: '+best.name+' <b>'+fw(best.value)+'</b></span></div><div class="spz"><span>Letzter: '+worst.name+' <b>'+fw(worst.value)+'</b></span></div>'+eu+'</div>';
+      +'<div class="spz"><span>Erster: '+best.name+' <b>'+fw(best.value)+'</b></span></div>'+eu+'</div>';
   }
   window.dekoriere=function(D){
     var byId={}; (D.indikatoren||[]).concat(window.VERSTECKT||[]).forEach(function(i){ byId[i.id]=i; });

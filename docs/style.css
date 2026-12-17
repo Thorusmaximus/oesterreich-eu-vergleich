@@ -910,3 +910,7 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .kw .umsch:has(>:nth-child(2)):not(.zwei) button,.kwv .umsch:has(>:nth-child(2)):not(.zwei) button{white-space:normal;text-align:center;line-height:1.15;display:flex;align-items:center;justify-content:center;font-size:.68rem;padding:4px 6px;border-radius:14px}
 .kw .umsch,.kwv .umsch{grid-auto-rows:1fr}
 .kw .umsch button,.kwv .umsch button,.umsch.umsch.umsch:has(>:nth-child(3)) button{hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal;min-height:2.1em}
+/* Kacheln: Stichprobe/Neu klein in der Stand-Zeile */
+.tile .note .umfr.stp{font-size:.62rem;padding:0 6px;margin-left:2px;vertical-align:middle}
+.tile .note .zst-b.z-neu{margin-left:2px}
+.tile .trend.rneutral{color:var(--mut)}
