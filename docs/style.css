@@ -905,3 +905,8 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .rtl .rl li>span{min-width:0;overflow-wrap:anywhere;hyphens:auto}
 .rtl .rl li b{grid-template-columns:4.1em 6.9em;gap:4px}
 @media(max-width:380px){.rtl .rl li b{grid-template-columns:4em 6.6em}}
+/* Tab-Buttons in Kacheln: einheitlich hoch, keine Silbentrennung, auch bei nur zwei Tabs */
+.kw .umsch:has(>:nth-child(2)):not(.zwei),.kwv .umsch:has(>:nth-child(2)):not(.zwei){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-left:0;margin-right:0;width:100%;box-sizing:border-box}
+.kw .umsch:has(>:nth-child(2)):not(.zwei) button,.kwv .umsch:has(>:nth-child(2)):not(.zwei) button{white-space:normal;text-align:center;line-height:1.15;display:flex;align-items:center;justify-content:center;font-size:.68rem;padding:4px 6px;border-radius:14px}
+.kw .umsch,.kwv .umsch{grid-auto-rows:1fr}
+.kw .umsch button,.kwv .umsch button,.umsch.umsch.umsch:has(>:nth-child(3)) button{hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal;min-height:2.1em}
