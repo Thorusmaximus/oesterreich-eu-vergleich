@@ -928,3 +928,5 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
   .gruppe>.gh .gsieger,.gruppe>.gh .gpk{flex:0 1 auto;margin:0 0 0 14px;padding:0;white-space:nowrap;min-width:0}
   .gruppe>.gh .bil{flex:0 0 100%;margin:0}
 }
+/* Web-Ansicht: Titel ganz oben, Bergbild schmaler, damit die Fahne rechts neben dem Titel steht */
+@media(min-width:700px){.hero .frage{padding-top:0}.hero>.heroart{width:270px}}
