@@ -1,6 +1,6 @@
 {
  "beispiel": false,
- "aktualisiert": "2026-12-16",
+ "aktualisiert": "2026-12-17",
  "quelle": "Eurostat",
  "regierung": {
   "name": "Regierung Stocker",
@@ -1492,7 +1492,7 @@
     "veraenderung": 0,
     "richtung": "stabil",
     "urteil": "unverändert",
-    "euVeraenderung": 1.5,
+    "euVeraenderung": 1,
     "euUrteil": "besser"
    },
    "rueckblick": null,
@@ -6494,7 +6494,7 @@
      "eu": 40.6324
     }
    ],
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "zustaendig": "direkt",
    "seit": null,
    "erklaerung": "Wie viel von der Wirtschaftsleistung als Steuern und Sozialversicherungsbeiträge beim Staat landet. 43 % heißt: Von je 100 Euro, die im Land erwirtschaftet werden, gehen 43 Euro als Abgaben an Staat und Sozialversicherung. Gebühren für bestimmte Leistungen zählen nicht dazu.",
@@ -7768,7 +7768,7 @@
     }
    ],
    "bestandEU": 451.99,
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "zustaendig": "kaum",
    "seit": null,
    "erklaerung": "Um wie viel Prozent die Einwohnerzahl im Vergleich zum Vorjahr (jeweils zum 1. Jänner) gewachsen oder geschrumpft ist. Das Wachstum entsteht aus Geburten, Sterbefällen und der Zuwanderung abzüglich der Abwanderung. Die Einwohnerzahl selbst steht darunter.",
@@ -11185,7 +11185,7 @@
     "veraenderung": -2.9,
     "richtung": "sinkend",
     "urteil": "besser",
-    "euVeraenderung": -2.5,
+    "euVeraenderung": -2.3,
     "euUrteil": "besser"
    },
    "rueckblick": null,
@@ -12247,7 +12247,7 @@
     "veraenderung": -1.9,
     "richtung": "sinkend",
     "urteil": "besser",
-    "euVeraenderung": 3.3,
+    "euVeraenderung": 2,
     "euUrteil": "besser"
    },
    "rueckblick": null,
@@ -13309,8 +13309,8 @@
     "veraenderung": 8,
     "richtung": "steigend",
     "urteil": "schlechter",
-    "euVeraenderung": 9.5,
-    "euUrteil": "besser"
+    "euVeraenderung": 7.9,
+    "euUrteil": "unverändert"
    },
    "rueckblick": null,
    "zaehltNicht": true,
@@ -14371,7 +14371,7 @@
     "veraenderung": -1.7,
     "richtung": "sinkend",
     "urteil": "besser",
-    "euVeraenderung": -0.1,
+    "euVeraenderung": -0.2,
     "euUrteil": "besser"
    },
    "rueckblick": null,
@@ -15487,7 +15487,7 @@
      "eu": 6.3806
     }
    ],
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "zustaendig": "teils",
    "seit": null,
    "erklaerung": "Wie stark sich die Preise für gekaufte Wohnungen und Häuser (neu und gebraucht) seit dem Amtsantritt der Regierung verändert haben. Gezeigt wird die Veränderung, nicht der Preis pro Quadratmeter. 10 % heißt: Eine Immobilie kostet im Schnitt 10 % mehr als zu Beginn. Die Preise sind nicht um die Inflation bereinigt.",
@@ -18373,7 +18373,7 @@
     "privat": 0,
     "anteil": 22
    },
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "zustaendig": "kaum",
    "seit": null,
    "erklaerung": "Wie stark die Wirtschaft ohne den Beitrag des Staates gewachsen wäre. Vom Wirtschaftswachstum wird abgezogen, was der Staat selbst durch seine Ausgaben für Verwaltung, Gesundheit und Bildung dazu beigetragen hat. Spart der Staat, steigt der Wert. Das ist eine eigene Berechnung auf Basis von Eurostat-Daten und keine amtliche Kennzahl.",
@@ -18771,7 +18771,7 @@
     "veraenderung": 13.9,
     "richtung": "steigend",
     "urteil": "schlechter",
-    "euVeraenderung": 8.8,
+    "euVeraenderung": 17.2,
     "euUrteil": "unverändert"
    },
    "rueckblick": null,
@@ -19856,8 +19856,8 @@
     "veraenderung": 45.5,
     "richtung": "steigend",
     "urteil": "schlechter",
-    "euVeraenderung": 34.3,
-    "euUrteil": "schlechter"
+    "euVeraenderung": 42.9,
+    "euUrteil": "unverändert"
    },
    "rueckblick": null,
    "zaehltNicht": false,
@@ -20941,8 +20941,8 @@
     "veraenderung": 56.2,
     "richtung": "steigend",
     "urteil": "schlechter",
-    "euVeraenderung": 44.4,
-    "euUrteil": "schlechter"
+    "euVeraenderung": 52.4,
+    "euUrteil": "unverändert"
    },
    "rueckblick": null,
    "zaehltNicht": false,
@@ -24867,7 +24867,7 @@
      "eu": 60
     }
    ],
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "zustaendig": "direkt",
    "seit": null,
    "erklaerung": "Wie hoch die Pensionen der 65- bis 74-Jährigen im Vergleich zu den Einkommen der 50- bis 59-Jährigen sind (Ersatzquote). 60 % heißt: Die Pension beträgt im Schnitt 60 % des Einkommens, das man vor der Pension hatte, vor Steuern.",
@@ -30499,7 +30499,7 @@
      "eu": 75.8617
     }
    ],
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "zustaendig": "teils",
    "seit": null,
@@ -34656,7 +34656,7 @@
      "eu": 786.97
     }
    ],
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "zustaendig": "teils",
    "seit": null,
    "erklaerung": "Wie viele Kilometer jeder Einwohner im Schnitt pro Jahr mit der Bahn fährt (alle Fahrgäste im Land, geteilt durch die Einwohnerzahl). Ein Fahrgast, der 100 km fährt, zählt 100 Kilometer.",
@@ -35606,7 +35606,7 @@
      "eu": 17.44
     }
    ],
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "zustaendig": "teils",
    "seit": null,
@@ -36159,7 +36159,7 @@
      "eu": 29565.4358
     }
    ],
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "zustaendig": "kaum",
    "seit": null,
    "erklaerung": "Wie viel die börsennotierten Unternehmen eines Landes an der Börse zusammen wert sind (Börsenwert aller ihrer Aktien), geteilt durch die Zahl der Einwohner. Gezählt werden Unternehmen mit Sitz im Land, einschließlich Banken und Versicherungen. Die Zahl sagt nicht, wie viel davon den Einwohnern gehört, denn viele Aktien halten Anleger aus dem Ausland.",
@@ -36711,7 +36711,7 @@
      "eu": 74733.7659
     }
    ],
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "zustaendig": "kaum",
    "seit": null,
    "erklaerung": "Wie viel Unternehmen wert sind, die nicht an der Börse gehandelt werden (zum Beispiel Familienunternehmen, GmbHs und Firmen im Staatsbesitz), geteilt durch die Zahl der Einwohner. Weil diese Firmen keinen Börsenkurs haben, schätzen die Statistikämter den Wert nach eigenen Verfahren. Der Vergleich zwischen den Ländern ist deshalb weniger genau als beim Börsenwert.",
@@ -37263,7 +37263,7 @@
      "eu": 104299.2016
     }
    ],
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "zustaendig": "kaum",
    "seit": null,
    "erklaerung": "Der Wert aller Kapitalgesellschaften eines Landes, börsennotiert und nicht börsennotiert zusammen, geteilt durch die Zahl der Einwohner. Der nicht börsennotierte Teil beruht auf Schätzungen der Statistikämter und ist weniger genau als der Börsenwert.",
@@ -40484,7 +40484,7 @@
     "veraenderung": -0.2,
     "richtung": "sinkend",
     "urteil": "besser",
-    "euVeraenderung": -0.2,
+    "euVeraenderung": -0.3,
     "euUrteil": "unverändert"
    },
    "rueckblick": null,
@@ -41574,7 +41574,7 @@
     "veraenderung": 1.9,
     "richtung": "steigend",
     "urteil": "schlechter",
-    "euVeraenderung": 0.8,
+    "euVeraenderung": 0.7,
     "euUrteil": "schlechter"
    },
    "rueckblick": null,
@@ -51842,7 +51842,7 @@
      "eu": 377.958
     }
    ],
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "zustaendig": "teils",
    "seit": "2026-12-10",
    "erklaerung": "Wie viel Wohnfläche in neuen Wohngebäuden im Jahr je 1.000 Einwohner genehmigt wurde. Genehmigt ist nicht gebaut. Ohne Wertung, weil der Bedarf von Land zu Land verschieden ist.",
@@ -54401,8 +54401,8 @@
     "veraenderung": 0.67,
     "richtung": "steigend",
     "urteil": "schlechter",
-    "euVeraenderung": 0.63,
-    "euUrteil": "unverändert"
+    "euVeraenderung": 0.81,
+    "euUrteil": "besser"
    },
    "rueckblick": null,
    "zaehltNicht": false,
@@ -67360,7 +67360,7 @@
      "eu": 177.7776
     }
    ],
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "zustaendig": "teils",
    "seit": null,
    "erklaerung": "Wie viele Menschen pro 100.000 Einwohner in einem Jahr erstmals oder wiederholt einen Antrag auf Asyl stellen. Das zählt Anträge, nicht Entscheidungen und nicht, wie viele Menschen tatsächlich bleiben.",
@@ -68430,7 +68430,7 @@
      "eu": 270.33
     }
    ],
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "zustaendig": "teils",
    "seit": null,
    "erklaerung": "Wie viele Menschen pro 100.000 Einwohner am Monatsende auf eine Entscheidung über ihren Asylantrag im Land warten. Gezählt wird, wo der Antrag gestellt wurde. Wer schon Schutz erhalten hat oder abgelehnt wurde, zählt nicht mehr dazu.",
@@ -68829,7 +68829,7 @@
     "veraenderung": -1.1,
     "richtung": "sinkend",
     "urteil": "besser",
-    "euVeraenderung": 4.6,
+    "euVeraenderung": 7,
     "euUrteil": "besser"
    },
    "rueckblick": null,
@@ -69480,7 +69480,7 @@
      "eu": 23.64
     }
    ],
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "zustaendig": "direkt",
    "seit": "2026-12-10",
    "erklaerung": "Wie viele Monate es dauern würde, alle laufenden Asylverfahren zu entscheiden, wenn pro Monat so viele neue Anträge eingehen wie im aktuellen Monat. Das zeigt, wie schnell die Behörden Anträge abarbeiten, unabhängig davon, wie viele Menschen Anträge stellen. Nach einem plötzlichen Anstieg der Anträge steigt der Wert vorübergehend.",
@@ -70505,7 +70505,7 @@
      "eu": 101.53
     }
    ],
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "nachtrag": {
     "jahr": 2026,
@@ -75375,7 +75375,7 @@
      "eu": 15.59
     }
    ],
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "zustaendig": "teils",
    "seit": null,
    "erklaerung": "Was ein mittelgroßer Industriebetrieb (2 bis 20 Millionen kWh pro Jahr) ohne Mehrwertsteuer für eine Kilowattstunde Strom bezahlt, in Cent. Die Werte kommen halbjährlich. Verglichen wird mit dem gleichen Halbjahr des Vorjahres. Der Preis ist ein Kostenfaktor für die Unternehmen im Land.",
@@ -79102,7 +79102,7 @@
      "eu": 21.6
     }
    ],
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "zustaendig": "direkt",
    "seit": "2026-12-12",
    "erklaerung": "Wie stark Arbeit mit Abgaben belastet wird: Einkommensteuer, Sozialversicherungsbeiträge (Arbeitnehmer und Arbeitgeber) und Lohnsummenabgaben zusammen, im Verhältnis zur gesamten Wirtschaftsleistung. 28 % heißt: Von je 100 Euro Wirtschaftsleistung gehen 28 Euro als Abgaben auf Arbeit an Staat und Sozialversicherung. Das ist nicht der Steuersatz, den ein einzelner Beschäftigter zahlt.",
@@ -79659,7 +79659,7 @@
      "eu": 1.05
     }
    ],
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "zustaendig": "kaum",
    "seit": "2026-12-09",
    "erklaerung": "Wie stark Menschen und Fachleute Regeln, Verträgen, Polizei und Gerichten eines Landes vertrauen (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung aus vielen Umfragen.",
@@ -80216,7 +80216,7 @@
      "eu": 1.14
     }
    ],
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "zustaendig": "kaum",
    "seit": "2026-12-09",
    "erklaerung": "Wie gut Verwaltung, öffentliche Dienste und die Umsetzung von Politik laut Umfragen und Expertenbewertungen funktionieren (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung.",
@@ -80773,7 +80773,7 @@
      "eu": 1.14
     }
    ],
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "zustaendig": "kaum",
    "seit": "2026-12-09",
    "erklaerung": "Wie stark Menschen laut Umfragen und Expertenbewertungen bei Wahlen mitbestimmen können und Meinungs-, Vereinigungs- und Medienfreiheit genießen (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung.",
@@ -81276,7 +81276,7 @@
    "quelle": "Europol, EU Terrorism Situation and Trend Report (TE-SAT) 2025 und 2026",
    "hinweisDaten": "Anzahl der von den Mitgliedstaaten an Europol gemeldeten Anschläge (vollendet, gescheitert und vereitelt) pro Jahr. Länder, die nicht aufgeführt sind, haben keine Anschläge gemeldet (Wert 0).",
    "euGesamt": 45,
-   "geaendert": "2026-12-16",
+   "geaendert": "2026-12-17",
    "zustaendig": "kaum",
    "seit": null,
    "erklaerung": "Wie viele Terroranschläge (vollendete, gescheiterte und von den Behörden vereitelte) ein Land pro Jahr an Europol gemeldet hat, umgerechnet auf 10 Millionen Einwohner. Die Zahlen stammen aus dem jährlichen EU-Lagebericht zum Terrorismus (TE-SAT) und werden von Hand eingetragen. Die Zahlen sind klein, einzelne Anschläge verändern den Platz stark.",
@@ -81286,16 +81286,17 @@
    "id": "insolvenzen",
    "name": "Insolvenzen",
    "art": "nurAT",
+   "hochrechnung": true,
    "takt": "jahr",
    "pfeilModus": "wert",
-   "stand": "2026-07-16",
-   "quelle": "KSV1870 Insolvenzstatistik (Jahreswerte 2006 bis 2025 laut WKO-Statistikjahrbuch, Stand Jänner 2026; Halbjahr 2026 laut KSV1870 vom 16.7.2026)",
-   "quelleUrl": "https://www.ksv.at/KSV1870_Insolvenzstatistik_Unternehmen_2025_final",
-   "hinweis": "Gezählt werden Unternehmensinsolvenzen: eröffnete Verfahren plus Verfahren, die mangels Vermögen nicht eröffnet wurden. Die Passiva des Jahres 2025 sind vorläufig.",
+   "stand": "2026-12-17",
+   "quelle": "KSV1870 Insolvenzstatistik (Jahreswerte 2006 bis 2025 laut WKO-Statistikjahrbuch, Stand Jänner 2026; Jahr 2026 laut KSV1870-Hochrechnung vom 16.12.2026, Datenstand 7.12.2026)",
+   "quelleUrl": "https://www.ksv.at/pressemeldungen/hoechststand-seit-2005-7000-unternehmensinsolvenzen-0",
+   "hinweis": "Gezählt werden Unternehmensinsolvenzen: eröffnete Verfahren plus Verfahren, die mangels Vermögen nicht eröffnet wurden. Die Passiva des Jahres 2025 sind vorläufig. Das Jahr 2026 ist eine Hochrechnung des KSV1870 (Datenstand 7.12.2026), die Passiva sind vorläufig. Die Aufteilung in eröffnete und nicht eröffnete Verfahren ist aus den veröffentlichten Veränderungen (eröffnet −3,7 %, nicht eröffnet +13,3 %) berechnet und auf etwa 10 Fälle genau.",
    "einheit": "Unternehmensinsolvenzen pro Jahr in Österreich (eröffnete und mangels Vermögen nicht eröffnete Verfahren)",
-   "periode": "2025",
-   "vorherPeriode": "2024",
-   "anzahlJahre": 20,
+   "periode": "2026",
+   "vorherPeriode": "2025",
+   "anzahlJahre": 21,
    "ersteJahr": "2006",
    "krisen": {
     "2009": "Finanzkrise",
@@ -81304,33 +81305,23 @@
    },
    "warnung": null,
    "oesterreich": {
-    "wert": 6810,
-    "wertVorher": 6587,
-    "veraenderungProzent": 3.4,
-    "richtung": "steigend",
-    "urteil": "schlechter",
-    "platzHoechste": 2,
-    "schnitt": 5523,
+    "wert": 7007,
+    "wertVorher": 6810,
+    "veraenderungProzent": 2.9,
+    "richtung": "stabil",
+    "urteil": "unverändert",
+    "platzHoechste": 1,
+    "schnitt": 5594,
     "hoechstes": {
-     "jahr": "2009",
-     "wert": 6902
+     "jahr": "2026",
+     "wert": 7007
     },
     "niedrigstes": {
      "jahr": "2021",
      "wert": 3034
     }
    },
-   "halbjahr": {
-    "jahr": "2026",
-    "vorjahr": "2025",
-    "wert": 3449,
-    "wertVorher": 3491,
-    "eroeffnet": 2005,
-    "nichtEroeffnet": 1444,
-    "veraenderungProzent": -1.2,
-    "richtung": "stabil",
-    "urteil": "unverändert"
-   },
+   "halbjahr": null,
    "jahre": [
     {
      "jahr": "2006",
@@ -81491,9 +81482,18 @@
      "gesamt": 6810,
      "passivaMrd": 8.5,
      "dienstnehmer": 21900
+    },
+    {
+     "jahr": "2026",
+     "eroeffnet": 4031,
+     "nichtEroeffnet": 2976,
+     "gesamt": 7007,
+     "passivaMrd": 7.8,
+     "dienstnehmer": 23100,
+     "hochrechnung": true
     }
    ],
-   "geaendert": "2026-12-01",
+   "geaendert": "2026-12-17",
    "zustaendig": "kaum",
    "seit": null,
    "erklaerung": "Wie viele Unternehmen in Österreich pro Jahr insolvent werden, laut KSV1870. Ein Vergleich mit anderen Ländern ist hier nicht möglich.",
@@ -81506,7 +81506,7 @@
    "takt": "monat",
    "typ": "neutral",
    "pfeilModus": "wert",
-   "stand": "2026-12-16",
+   "stand": "2026-12-17",
    "quelle": "Statistik Austria, Verbraucherpreisindex (Mikro- und Miniwarenkorb), laut Wirtschaftskammer Österreich",
    "quelleUrl": "https://www.wko.at/statistik/indizes/PreiKoOester.pdf",
    "hinweis": "Der Mikrowarenkorb bildet den täglichen Einkauf ab (etwa 20 Waren und Dienstleistungen wie Brot, Milch, Kaffee, Kraftstoff), der Miniwarenkorb den wöchentlichen Einkauf (etwa 60 Positionen inklusive Haushaltsenergie). Gezeigt wird die Veränderung zum Vorjahresmonat in Prozent. Die Werte werden monatlich aus dem Bericht der Wirtschaftskammer Österreich übernommen, die Statistik Austria als Quelle nennt. Seit 1. Juli 2026 gilt für Grundnahrungsmittel ein Mehrwertsteuersatz von 4,9 statt 10 Prozent, das drückt vor allem den Mikrowarenkorb.",
