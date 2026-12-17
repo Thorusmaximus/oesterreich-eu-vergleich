@@ -895,3 +895,5 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 /* Startseite: Gruppen-Symbole wieder farblos (die farbigen Kacheln gibt es nur in der Detailansicht) */
 .gruppe>.gh .gi{width:auto;height:auto;background:none;border:0;border-radius:0;color:var(--ic,#3a5fc8);margin-right:10px}
 .gruppe>.gh .gi svg{width:22px;height:22px}
+/* Sonne mit Sternenkranz: fester Abstand von oben und rechts */
+.hero>.heroring{position:absolute;top:10px;right:10px;width:56px;height:56px;z-index:0;pointer-events:none}
