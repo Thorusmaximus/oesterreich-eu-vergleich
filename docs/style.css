@@ -923,3 +923,8 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .gz.gzh2 .gzo{margin-left:0}
 .gz .gzc,.gz.gzh2 .gzk{padding-left:0;padding-right:0;text-align:center!important}
 @media (max-width:420px){.gz:not(.sa):not(.gzh),.gz.gzh,.gz.gzh2{grid-template-columns:minmax(0,1fr) 3.7rem 2.9rem 5rem;gap:0 4px}.gz .gzc,.gz.gzh2 .gzk{padding-left:0}}
+/* Web-Ansicht: Sieger-Zeile (Pokal) direkt hinter dem Gruppentitel, Zähler darunter */
+@media (min-width:700px){
+  .gruppe>.gh .gsieger,.gruppe>.gh .gpk{flex:0 1 auto;margin:0 0 0 14px;padding:0;white-space:nowrap;min-width:0}
+  .gruppe>.gh .bil{flex:0 0 100%;margin:0}
+}
