@@ -960,3 +960,8 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .sust .vorsch b{color:var(--ink);font-weight:600}
 .sust .vorsch b.good{color:var(--good)}.sust .vorsch b.bad{color:var(--bad)}
 details.sust[open]>summary .vorsch{display:none}
+/* Bundesländer-Hero mobil: Platz für die Wappen unter den Buttons, damit nichts verdeckt wird */
+@media(max-width:600px){
+  .blhero:has(.bls){padding-bottom:96px}
+  .hero>.heroart.blart.bls{top:auto;bottom:6px;height:84px;width:min(100%,330px);right:8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+}
