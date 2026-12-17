@@ -44,7 +44,7 @@ window.sichtBLInit = function(){
   }
   var btn = function(cls){ var b = document.createElement("button"); b.type = "button"; b.className = cls; b.setAttribute("aria-expanded","false"); b.textContent = "Meine Sicht"; return b; };
   var b1 = btn("csvb"); b1.id = "sichtbtn"; fb.appendChild(document.createTextNode(" ")); fb.appendChild(b1);
-  var b2 = btn("sichtnav"); b2.id = "sichtbtn2"; var ic = zst.querySelector(".info"); if(ic) zst.insertBefore(b2, ic); else zst.appendChild(b2);
+  var b2 = btn("sichtnav"); b2.id = "sichtbtn2"; zst.appendChild(b2);
   var box = document.createElement("div"); box.id = "sichtbox"; box.className = "card sichtbox"; box.hidden = true; zst.parentNode.insertBefore(box, zst.nextSibling);
   var knoepfe = function(d, attr){ return '<span class="sichtw" role="group" aria-label="Was ist besser?"><button type="button" '+attr+'="h" class="'+(d==="h"?"on":"")+'" aria-pressed="'+(d==="h")+'">höherer Wert besser</button><button type="button" '+attr+'="n" class="'+(d==="n"?"on":"")+'" aria-pressed="'+(d==="n")+'">niedrigerer Wert besser</button><button type="button" '+attr+'="x" class="'+(d===""?"on":"")+'" aria-pressed="'+(d==="")+'">egal</button></span>'; };
   var norm = function(i){ var d = S[i.id]||""; return (d && INVERS[i.id]) ? (d==="h"?"n":"h") : d; };
