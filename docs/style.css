@@ -952,3 +952,5 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 }
 .blart.parl .fm{display:none}
 .leiste .fpanel{order:3;width:100%}
+.blhero .zst{position:relative;z-index:2}
+.blhero .zst .info{background:#27346a;color:#dbe5ff;border-color:#93acff;opacity:1}
