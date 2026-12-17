@@ -930,3 +930,5 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 }
 /* Web-Ansicht: Titel ganz oben, Bergbild schmaler, damit die Fahne rechts neben dem Titel steht */
 @media(min-width:700px){.hero .frage{padding-top:0}.hero>.heroart{width:270px}}
+/* Große Web-Ansicht: ganze Bergkette über die volle Breite, Gipfel rechts vom Titel */
+@media(min-width:960px){.hero>.heroart{left:0;right:0;width:auto;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent);-webkit-mask-composite:initial;mask-composite:initial}}
