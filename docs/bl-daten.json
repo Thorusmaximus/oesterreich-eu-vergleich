@@ -2031,13 +2031,13 @@
    "ohneTrend": false,
    "trendInfo": null,
    "periode": "2025",
-   "vorPeriode": "2020",
+   "vorPeriode": "2024",
    "schwelle": 1.8,
    "schwelleArt": "absolut",
    "dataset": "lfst_r_lfe2emprt",
    "oesterreich": {
     "wert": 60.9,
-    "wertVor": 54.7
+    "wertVor": 58.8
    },
    "anzahl": 9,
    "laender": [
@@ -2046,117 +2046,117 @@
      "name": "Tirol",
      "kurz": "Tirol",
      "wert": 67,
-     "wertVor": 57.8,
-     "diff": 9.2,
+     "wertVor": 63.4,
+     "diff": 3.6,
      "richtung": "steigend",
      "urteil": "besser",
      "rang": 1,
-     "rangVor": 2,
-     "prozent": 15.9
+     "rangVor": 1,
+     "prozent": 5.7
     },
     {
      "code": "AT32",
      "name": "Salzburg",
      "kurz": "Sbg.",
      "wert": 65,
-     "wertVor": 57,
-     "diff": 8,
+     "wertVor": 62.2,
+     "diff": 2.8,
      "richtung": "steigend",
      "urteil": "besser",
      "rang": 2,
-     "rangVor": 4,
-     "prozent": 14
+     "rangVor": 3,
+     "prozent": 4.5
     },
     {
      "code": "AT31",
      "name": "Oberösterreich",
      "kurz": "OÖ",
      "wert": 63.9,
-     "wertVor": 57.7,
-     "diff": 6.2,
+     "wertVor": 61,
+     "diff": 2.9,
      "richtung": "steigend",
      "urteil": "besser",
      "rang": 3,
-     "rangVor": 3,
-     "prozent": 10.7
+     "rangVor": 4,
+     "prozent": 4.8
     },
     {
      "code": "AT34",
      "name": "Vorarlberg",
      "kurz": "Vbg.",
      "wert": 62.1,
-     "wertVor": 60.2,
-     "diff": 1.9,
-     "richtung": "steigend",
-     "urteil": "besser",
+     "wertVor": 62.5,
+     "diff": -0.4,
+     "richtung": "stabil",
+     "urteil": "unverändert",
      "rang": 4,
-     "rangVor": 1,
-     "prozent": 3.2
+     "rangVor": 2,
+     "prozent": -0.6
     },
     {
      "code": "AT12",
      "name": "Niederösterreich",
      "kurz": "NÖ",
      "wert": 60.4,
-     "wertVor": 54.6,
-     "diff": 5.8,
-     "richtung": "steigend",
-     "urteil": "besser",
+     "wertVor": 59,
+     "diff": 1.4,
+     "richtung": "stabil",
+     "urteil": "unverändert",
      "rang": 5,
      "rangVor": 5,
-     "prozent": 10.6
+     "prozent": 2.4
     },
     {
      "code": "AT22",
      "name": "Steiermark",
      "kurz": "Stmk.",
      "wert": 59.1,
-     "wertVor": 53.5,
-     "diff": 5.6,
-     "richtung": "steigend",
-     "urteil": "besser",
+     "wertVor": 58.2,
+     "diff": 0.9,
+     "richtung": "stabil",
+     "urteil": "unverändert",
      "rang": 6,
      "rangVor": 6,
-     "prozent": 10.5
+     "prozent": 1.5
     },
     {
      "code": "AT13",
      "name": "Wien",
      "kurz": "Wien",
      "wert": 58.4,
-     "wertVor": 52.5,
-     "diff": 5.9,
+     "wertVor": 54.8,
+     "diff": 3.6,
      "richtung": "steigend",
      "urteil": "besser",
      "rang": 7,
-     "rangVor": 7,
-     "prozent": 11.2
+     "rangVor": 8,
+     "prozent": 6.6
     },
     {
      "code": "AT21",
      "name": "Kärnten",
      "kurz": "Ktn.",
      "wert": 56.5,
-     "wertVor": 50.2,
-     "diff": 6.3,
-     "richtung": "steigend",
-     "urteil": "besser",
+     "wertVor": 56.7,
+     "diff": -0.2,
+     "richtung": "stabil",
+     "urteil": "unverändert",
      "rang": 8,
-     "rangVor": 8,
-     "prozent": 12.5
+     "rangVor": 7,
+     "prozent": -0.4
     },
     {
      "code": "AT11",
      "name": "Burgenland",
      "kurz": "Bgld.",
      "wert": 55.6,
-     "wertVor": 49.6,
-     "diff": 6,
-     "richtung": "steigend",
-     "urteil": "besser",
+     "wertVor": 54.5,
+     "diff": 1.1,
+     "richtung": "stabil",
+     "urteil": "unverändert",
      "rang": 9,
      "rangVor": 9,
-     "prozent": 12.1
+     "prozent": 2
     }
    ],
    "reihe": {
@@ -13396,7 +13396,7 @@
      "name": "Kriminalität"
     }
    ],
-   "durchschnittsrangVor": 3.64,
+   "durchschnittsrangVor": 3.61,
    "platzVor": 1,
    "platz": 1
   },
@@ -13455,8 +13455,8 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 3.86,
-   "platzVor": 4,
+   "durchschnittsrangVor": 3.82,
+   "platzVor": 3,
    "platz": 2
   },
   {
@@ -13465,16 +13465,12 @@
    "kurz": "Vbg.",
    "n": 20,
    "durchschnittsrang": 4.28,
-   "besser": 6,
+   "besser": 5,
    "schlechter": 4,
-   "unveraendert": 6,
+   "unveraendert": 7,
    "erste": 2,
    "letzte": 0,
    "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -13514,7 +13510,7 @@
      "name": "Vermeidbare Sterblichkeit"
     }
    ],
-   "durchschnittsrangVor": 3.75,
+   "durchschnittsrangVor": 3.79,
    "platzVor": 3,
    "platz": 3
   },
@@ -13573,7 +13569,7 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 3.57,
+   "durchschnittsrangVor": 3.61,
    "platzVor": 1,
    "platz": 4
   },
@@ -13624,7 +13620,7 @@
      "name": "Armut oder soziale Ausgrenzung"
     }
    ],
-   "durchschnittsrangVor": 5.29,
+   "durchschnittsrangVor": 5.25,
    "platzVor": 6,
    "platz": 5
   },
@@ -13634,16 +13630,12 @@
    "kurz": "NÖ",
    "n": 20,
    "durchschnittsrang": 4.97,
-   "besser": 7,
+   "besser": 6,
    "schlechter": 3,
-   "unveraendert": 7,
+   "unveraendert": 8,
    "erste": 0,
    "letzte": 0,
    "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -13693,16 +13685,12 @@
    "kurz": "Stmk.",
    "n": 20,
    "durchschnittsrang": 5.28,
-   "besser": 8,
+   "besser": 7,
    "schlechter": 4,
-   "unveraendert": 5,
+   "unveraendert": 6,
    "erste": 1,
    "letzte": 1,
    "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -13760,16 +13748,12 @@
    "kurz": "Bgld.",
    "n": 19,
    "durchschnittsrang": 5.58,
-   "besser": 6,
+   "besser": 5,
    "schlechter": 3,
-   "unveraendert": 6,
+   "unveraendert": 7,
    "erste": 3,
    "letzte": 2,
    "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -13868,7 +13852,7 @@
      "name": "Mindestsicherung und Sozialhilfe"
     }
    ],
-   "durchschnittsrangVor": 7.43,
+   "durchschnittsrangVor": 7.46,
    "platzVor": 9,
    "platz": 9
   }
@@ -14505,7 +14489,7 @@
     }
    ],
    "schlechterListe": [],
-   "durchschnittsrangVor": 3.5,
+   "durchschnittsrangVor": 3.44,
    "platzVor": 2,
    "platz": 1
   },
@@ -14548,7 +14532,7 @@
      "name": "Vermeidbare Sterblichkeit"
     }
    ],
-   "durchschnittsrangVor": 3.5,
+   "durchschnittsrangVor": 3.44,
    "platzVor": 2,
    "platz": 2
   },
@@ -14599,7 +14583,7 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 2.88,
+   "durchschnittsrangVor": 2.94,
    "platzVor": 1,
    "platz": 3
   },
@@ -14609,16 +14593,12 @@
    "kurz": "Vbg.",
    "n": 14,
    "durchschnittsrang": 4.71,
-   "besser": 4,
+   "besser": 3,
    "schlechter": 4,
-   "unveraendert": 2,
+   "unveraendert": 3,
    "erste": 1,
    "letzte": 0,
    "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -14650,7 +14630,7 @@
      "name": "Vermeidbare Sterblichkeit"
     }
    ],
-   "durchschnittsrangVor": 4.38,
+   "durchschnittsrangVor": 4.44,
    "platzVor": 4,
    "platz": 4
   },
@@ -14660,16 +14640,12 @@
    "kurz": "NÖ",
    "n": 14,
    "durchschnittsrang": 4.86,
-   "besser": 5,
+   "besser": 4,
    "schlechter": 3,
-   "unveraendert": 3,
+   "unveraendert": 4,
    "erste": 0,
    "letzte": 0,
    "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -14711,16 +14687,12 @@
    "kurz": "Stmk.",
    "n": 14,
    "durchschnittsrang": 5.43,
-   "besser": 5,
+   "besser": 4,
    "schlechter": 3,
-   "unveraendert": 3,
+   "unveraendert": 4,
    "erste": 1,
    "letzte": 1,
    "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -14791,7 +14763,7 @@
      "name": "Armut oder soziale Ausgrenzung"
     }
    ],
-   "durchschnittsrangVor": 6.25,
+   "durchschnittsrangVor": 6.19,
    "platzVor": 8,
    "platz": 7
   },
@@ -14801,16 +14773,12 @@
    "kurz": "Bgld.",
    "n": 13,
    "durchschnittsrang": 5.62,
-   "besser": 4,
+   "besser": 3,
    "schlechter": 1,
-   "unveraendert": 4,
+   "unveraendert": 5,
    "erste": 2,
    "letzte": 2,
    "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -14881,7 +14849,7 @@
      "name": "Mindestsicherung und Sozialhilfe"
     }
    ],
-   "durchschnittsrangVor": 6.75,
+   "durchschnittsrangVor": 6.81,
    "platzVor": 9,
    "platz": 9
   }
