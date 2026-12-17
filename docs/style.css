@@ -881,3 +881,11 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .gruppe>.gh .gpk{flex:0 0 100%;margin:0;padding:0;display:flex;white-space:normal}
 .gruppe>.gh .bil{flex:0 0 100%;margin:0}
 .gruppe>.gh .gi{margin-right:10px}
+
+/* Erster und letzter Platz auf der Karte */
+.ekarte .ekm circle{stroke:#fff;stroke-width:1.5}.ekarte .ekm text{font:700 10px system-ui,sans-serif;fill:#101828}
+.ekarte .ekm.m1 circle{fill:#f2c94c}.ekarte .ekm.mn circle{fill:#fff}
+.ekarte .ekfl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;margin:2px 0 6px}
+.ekarte .ekfl .mk{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 3px;border-radius:10px;font:700 .68rem system-ui,sans-serif;font-style:normal;color:#101828;border:1.5px solid var(--card);box-shadow:0 0 0 1px var(--line);vertical-align:middle}
+.ekarte .ekfl .m1{background:#f2c94c}.ekarte .ekfl .mn{background:#fff}
+.ekarte .ekfl .eus{color:var(--mut)}.ekarte .ekfl .eus b{color:var(--ink)}

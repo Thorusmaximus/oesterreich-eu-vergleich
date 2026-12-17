@@ -27,6 +27,9 @@
     var h = '<div class="card ekarte"><h2>Europakarte'+(typeof infoIcon==="function"?infoIcon('Jedes EU-Land ist nach seinem Platz bei dieser Kennzahl eingefärbt'+(neutral?' (ohne Wertung: dunkler = höherer Platz in der Reihenfolge, nicht „besser“)':' (grün = vorne, rot = hinten)')+'. Ein Tipp auf ein Land zeigt Platz und Wert. Österreich ist umrandet. Länder außerhalb der EU sind grau.'):'')+'</h2>'
       + '<svg viewBox="0 0 '+K.W+' '+K.H+'" role="group" aria-label="Europakarte mit den EU-Ländern nach Platz" class="eusvg"><g class="ekr">'+rest+'</g><g>'+paths+'</g></svg>'
       + '<div class="ekl"><span>Platz 1</span><i style="background:linear-gradient(90deg,'+farbe(0,neutral)+','+(neutral?'':farbe(.5,neutral)+',')+farbe(1,neutral)+')"></i><span>Platz '+n+'</span></div>'
+      + (function(){ var a=L.slice().sort(function(x,y){ return x.rank-y.rank; }), f=a[0], l=a[a.length-1];
+          return '<div class="ekfl"><span><i class="mk m1">1</i> '+esc(f.name)+' <b>'+fw(f.value)+'</b></span><span><i class="mk mn">'+n+'</i> '+esc(l.name)+' <b>'+fw(l.value)+'</b></span>'
+            + (i.eu!=null ? '<span class="eus">EU-Schnitt <b>'+fw(i.eu)+'</b>'+(i.euMittelwert?' <small>(ungewichtet)</small>':'')+'</span>' : '')+'</div>'; })()
       + '<p class="note ekinfo" aria-live="polite"></p></div>';
     return h;
   }
@@ -35,6 +38,14 @@
     function zeige(c){ var x = by[c]; card.querySelectorAll(".ek.sel").forEach(function(e){ e.classList.remove("sel"); }); var el = card.querySelector('.ek[data-c="'+c+'"]'); if(el) el.classList.add("sel"); info.innerHTML = x ? '<b>'+esc(x.name)+'</b>: Platz '+x.rank+' von '+i.laender.length+', Wert '+fw(x.value) : ''; }
     card.querySelectorAll(".ek").forEach(function(e){ var c=e.getAttribute("data-c"); e.addEventListener("click",function(){ zeige(c); }); e.addEventListener("keydown",function(ev){ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); zeige(c); } }); });
     zeige("AT");
+    // Erster und letzter Platz auf der Karte markieren
+    var svg = card.querySelector(".eusvg"), srt = i.laender.slice().sort(function(x,y){ return x.rank-y.rank; }), NS="http://www.w3.org/2000/svg";
+    [[srt[0],"m1","1"],[srt[srt.length-1],"mn",String(i.laender.length)]].forEach(function(m){
+      var el = card.querySelector('.ek[data-c="'+m[0].code+'"]'); if(!el) return; var b = el.getBBox(); if(!b.width) return;
+      var g = document.createElementNS(NS,"g"); g.setAttribute("class","ekm "+m[1]); g.setAttribute("pointer-events","none");
+      var c = document.createElementNS(NS,"circle"); c.setAttribute("cx",b.x+b.width/2); c.setAttribute("cy",b.y+b.height/2); c.setAttribute("r",m[2].length>1?9:8);
+      var t = document.createElementNS(NS,"text"); t.setAttribute("x",b.x+b.width/2); t.setAttribute("y",b.y+b.height/2+3.5); t.setAttribute("text-anchor","middle"); t.textContent = m[2];
+      g.appendChild(c); g.appendChild(t); svg.appendChild(g); });
   }
   var busy = false;
   var obs = new MutationObserver(function(){ lauf(); });
