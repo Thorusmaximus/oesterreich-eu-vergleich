@@ -914,3 +914,6 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .tile .note .umfr.stp{font-size:.62rem;padding:0 6px;margin-left:2px;vertical-align:middle}
 .tile .note .zst-b.z-neu{margin-left:2px}
 .tile .trend.rneutral{color:var(--mut)}
+/* Mini-Karte der Bundesländer: gewähltes Land mit kräftigem Rand in Schriftfarbe (auch im Dunkelmodus sichtbar) */
+.blmk .kmp.sel,.blmk .kmp:hover,.blmk .kmp:focus{stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}
+.blmk-sel{margin:8px 0 2px}
