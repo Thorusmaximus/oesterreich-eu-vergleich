@@ -16,7 +16,7 @@
 <meta property="og:description" content="Die neun Bundesländer im Vergleich.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=07cc2398">
+<link rel="stylesheet" href="style.css?v=972d6d32">
 </head>
 <body>
 <main>
@@ -27,8 +27,6 @@
 <div class="tabs seiten seg" role="tablist"><a role="tab" aria-selected="false" href="index.html">Österreich</a><a role="tab" aria-selected="true" class="on" href="bundeslaender.html">Bundesländer</a><a role="tab" aria-selected="false" href="massnahmen.html">Beschlüsse</a></div>
 </header>
 <div id="quizmount"></div>
-<p class="frage">Wie stehen die Bundesländer da?</p>
-<p class="sub">Wer liegt vorne, wer holt auf, wer fällt zurück? Platz im Vergleich und Entwicklung in fünf Jahren.</p>
 <div id="app"><p>Lade Daten …</p></div>
 </main>
 <script src="bl-daten.js"></script>
@@ -46,6 +44,9 @@ var app = document.getElementById("app"), B = window.BL, hl = new URLSearchParam
 var ZSTL = new URLSearchParams(location.search).get("zst") === "land" && B && B.bilanzLand; // Ansicht: nur Kennzahlen mit Landeseinfluss
 var N_ALLE = B ? B.indikatoren.filter(function(i){ return !i.ausgeblendet; }).length : 0, N_LAND = B ? B.indikatoren.filter(function(i){ return !i.ausgeblendet && i.zustaendig !== "kaum"; }).length : 0;
 if(ZSTL){ B.indikatoren = B.indikatoren.filter(function(i){ return i.zustaendig !== "kaum"; }); B.bilanz = B.bilanzLand; B.seitAntritt = B.seitAntrittLand; B.seitBund = B.seitBundLand; }
+function kopfBL(){ var K = window.BLKARTE, art = "";
+  if(K){ art = '<div class="heroart blart" aria-hidden="true"><svg viewBox="'+K.viewBox+'" preserveAspectRatio="xMaxYMid meet">'+Object.keys(K.pfade).map(function(c){ return '<path d="'+K.pfade[c]+'"'+(c==="AT13" ? ' class="w"' : '')+'/>'; }).join("")+'</svg></div>'; }
+  return '<section class="hero blhero">'+art+'<p class="frage">Wie stehen die Bundesländer da?</p><p class="sub">Wer liegt vorne, wer holt auf, wer fällt zurück? Platz im Vergleich und Entwicklung in fünf Jahren.</p>'+ansicht()+'</section>'; }
 function ansicht(){ return '<div class="zst" id="zstl" role="group" aria-label="Ansicht"><span class="zl">Ansicht:</span><button type="button" data-ans=""'+(ZSTL||FANS==="neu"?'':' class="on"')+'>Alle Kennzahlen <span class="note">('+N_ALLE+')</span></button><button type="button" data-ans="land"'+(ZSTL&&FANS!=="neu"?' class="on"':'')+'>Nur mit Landeseinfluss <span class="note">('+N_LAND+')</span></button><button type="button" data-fa="'+(FANS==="neu"?'':'neu')+'"'+(FANS==="neu"?' class="on"':'')+'>Neu <span class="note">('+(B.indikatoren.filter(function(i){ return !i.ausgeblendet && istNeuBL(i); }).length)+')</span></button>'+infoIcon("Nur Kennzahlen, bei denen das Land direkt oder teilweise Einfluss hat (Land: direkt oder teils). Gesamtbild, Entwicklung seit Landesregierungsantritt und Karte rechnen dann nur mit diesen Kennzahlen. Das sind weniger Kennzahlen, das Ergebnis ist also gröber.")+'</div>'; }
 var PROPORZ = 'Proporz: Alle Parteien im Landtag ab einer bestimmten Stärke bekommen automatisch Sitze in der Landesregierung, im Verhältnis zu ihrem Wahlergebnis. Es wird keine Koalition verhandelt. In Niederösterreich und Oberösterreich gilt das bis heute, die übrigen Länder haben es abgeschafft.';
 var AUF = {};
@@ -185,7 +186,7 @@ function gebTile(){ var G = B.gebuehren; if(!G || !G.zeilen) return "";
 
 function seite(){
   if(!B || !B.indikatoren || !B.indikatoren.length){ app.innerHTML = '<div class="card"><p>Die Bundesländer-Daten werden beim nächsten Datenabruf geladen. Bitte später wiederkommen.</p></div>' + fussnote(); return; }
-  var h = (B.beispiel ? banner() : "") + ansicht() + regierungen() + gesamt() + antritt() + kmHtml();
+  var h = (B.beispiel ? banner() : "") + kopfBL() + regierungen() + gesamt() + antritt() + kmHtml();
   h += '<div class="leiste">'+filterBar()+'</div><p class="note fzahl" id="fzahl" aria-live="polite"></p>';
   var versteckt = B.indikatoren.filter(function(i){ return i.ausgeblendet; });
   if(FANS){ var al = B.indikatoren.filter(function(i){ return !i.ausgeblendet && (FANS==="az" || istNeuBL(i)); });

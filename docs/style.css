@@ -932,3 +932,18 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 @media(min-width:700px){.hero .frage{padding-top:0}.hero>.heroart{width:270px}}
 /* Große Web-Ansicht: ganze Bergkette über die volle Breite, Gipfel rechts vom Titel */
 @media(min-width:960px){.hero>.heroart{left:0;right:0;width:auto;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent);-webkit-mask-composite:initial;mask-composite:initial}}
+/* Bundesländer: Kopfkarte wie auf der Österreich-Seite, Hintergrund: Umriss der neun Länder, Wien im Rot der Fahne */
+.blhero .frage{padding-top:0}
+.blhero .zst{margin:0}
+.blhero .zst button{background:rgba(255,255,255,.08);color:#eaf0ff;border-color:rgba(255,255,255,.22)}
+.blhero .zst button.on{border-color:#93acff;background:rgba(147,172,255,.18)}
+.hero>.heroart.blart{left:auto;right:6px;top:8px;bottom:8px;width:min(70%,480px);height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%);-webkit-mask-composite:initial;mask-composite:initial}
+.blart svg{width:100%;height:100%;display:block}
+.blart path{fill:rgba(147,172,255,.16);stroke:rgba(255,255,255,.34);stroke-width:1;stroke-linejoin:round}
+.blart path.w{fill:#e8344d;stroke:#e8344d}
+@media(max-width:600px){.hero>.heroart.blart{top:auto;bottom:4px;height:62%;width:70%}}
+.blhero .zst button .note{color:inherit;opacity:.72}
+.hero .sub a{color:#c3d3ff;text-decoration:underline;text-underline-offset:2px}
+.blhero>.sub:last-child{margin-bottom:0}
+.hero>.heroart.blart.parl{opacity:.8}
+@media(max-width:600px){.hero>.heroart.blart.parl{display:none}}
