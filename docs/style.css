@@ -879,7 +879,7 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 /* Gruppenüberschrift: Kachel + Name in einer Zeile, Sieger und Zähler darunter (kein Überlappen mehr) */
 .gruppe>.gh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0}
 .gruppe>.gh .gpk{flex:0 0 100%;margin:0;padding:0;display:flex;white-space:normal}
-.gruppe>.gh .bil{flex:0 0 100%;margin:0}
+.gruppe>.gh .bil{flex:0 1 auto;flex-wrap:wrap;margin:0 6px 0 0}.gruppe>.gh .bil+.info{align-self:flex-end;margin-bottom:2px}
 .gruppe>.gh .gi{margin-right:10px}
 
 /* Erster und letzter Platz: dezente Umrandung wie bei Österreich */
