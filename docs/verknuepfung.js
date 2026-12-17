@@ -32,3 +32,10 @@ window.verknuepft = function(b){
   window.VERKNUEPFUNG_REGELN.forEach(function(x){ if(x[0].test(t)) x[1].forEach(function(id){ if(r.indexOf(id)<0) r.push(id); }); });
   return (b.__vk=r);
 };
+
+// Welches Stichwort im Titel hat die Zuordnung ausgelöst (für die Anzeige)
+window.verknuepftStichwort = function(b){
+  var t=String(b.t||"").toLowerCase(), r=[];
+  window.VERKNUEPFUNG_REGELN.forEach(function(x){ var m=t.match(x[0]); if(m && r.indexOf(m[0])<0) r.push(m[0]); });
+  return r;
+};

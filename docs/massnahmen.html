@@ -42,7 +42,7 @@ var ALLE=B?B.liste.filter(function(b){ return b.d>=AMT; }):[];
 ALLE.forEach(function(b){ b.g=b.p.length<5&&!b.ein&&!b.n; });
 var fT="alle", fK="alle", fS="neu", fQ="", fM=SEITE;
 var KZ=(new URLSearchParams(location.search).get("k")||""), KZN={}; (window.DATEN?DATEN.indikatoren:[]).forEach(function(i){ KZN[i.id]=i.name; }); if(!KZN[KZ]) KZ="";
-function chips(b){ var v=window.verknuepft(b).filter(function(id){ return KZN[id]; }); return v.length?'<p class="note vk">Berührt die Kennzahl: '+v.map(function(id){ return '<a href="indikator.html?id='+encodeURIComponent(id)+'">'+KZN[id]+'</a>'; }).join(" · ")+'</p>':""; }
+function chips(b){ var v=window.verknuepft(b).filter(function(id){ return KZN[id]; }); return v.length?'<p class="note vk">Berührt die Kennzahl: '+v.map(function(id){ return '<a href="indikator.html?id='+encodeURIComponent(id)+'">'+KZN[id]+'</a>'; }).join(" · ")+(window.verknuepftStichwort?' <span class="stw">(Stichwort im Titel: „'+window.verknuepftStichwort(b).join("“, „").replace(/&/g,"&amp;").replace(/</g,"&lt;")+'“)</span>':"")+'</p>':""; }
 var HAT_SN=ALLE.some(function(b){ return b.sn!=null; });
 var REG=["ÖVP","SPÖ","NEOS"];
 // Abstimmungs-Filter: rein sachlich nach dem Abstimmungsverhalten, ohne Aussage über Bedeutung oder Wert eines Gesetzes
