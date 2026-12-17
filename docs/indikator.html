@@ -394,6 +394,8 @@ function ranking(i){
   }).join("");
   if(i.eu!=null){
     var mitbE = i.laender.some(function(x){ return x.bestand!=null||x.zus; }), ssE = i.seitStart, euU = ssE && ssE.euUrteil && !i.ohneTrend ? ssE.euUrteil : null;
+    // euUrteil vergleicht Österreichs Entwicklung mit der EU; der Pfeil in der EU-Zeile zeigt aber die Entwicklung des EU-Schnitts selbst
+    if(euU && ssE.euVeraenderung!=null && i.schwelle!=null && i.typ && i.typ!=="neutral"){ var evv=ssE.euVeraenderung, eds=(i.typ==="hoch"?-evv:evv); euU = Math.abs(evv)<i.schwelle ? "unverändert" : (eds<0?"besser":"schlechter"); }
     var euInfo = 'Durchschnitt aller EU-Länder'+(i.euMittelwert?' (ungewichtet, jedes Land zählt gleich)':' (EU-Aggregat von Eurostat)')+'. Er zählt nicht zum Ranking.'+(euU ? ' Der Pfeil zeigt die Entwicklung des EU-Durchschnitts seit dem Amtsantritt ('+sgn(ssE.euVeraenderung)+' '+(i.diffEinheit||'')+').' : '');
     s += '<div class="row eu'+(mitbE?" mitb":"")+'"'+st+'><span>'+infoIcon(euInfo)+' EU-Schnitt</span>'+bar(i.eu)+'<span class="n">'+fv(i.eu)+'</span>'+(euU ? pfeilSpan(euU, pfeilFuer(i,euU,ssE.euVeraenderung>0?"steigend":ssE.euVeraenderung<0?"sinkend":"stabil")) : '<span class="ta"></span>')+'</div>';
   }
