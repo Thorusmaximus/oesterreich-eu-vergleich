@@ -95,7 +95,6 @@ else {
         + '<div class="t">'+(kombiVon(i) ? kombiKopf(i) : i.name)+'</div>'
         + '<div class="note"><b>'+i.anteileTitel+'</b> ('+i.periode+')</div>'
         + '<div class="note" style="font-size:.95rem;line-height:1.5;color:var(--fg,inherit)">'+i.anteile.slice(0,3).map(function(x){return x.name+' <b>'+x.wert.toLocaleString("de-DE")+' %</b>';}).join('<br>')+'</div>'
-        + '<div class="note">Nur Wien, kein EU-Vergleich</div>'
         + '<div class="more">Details →</div></a>';
       return k;
     }
@@ -103,9 +102,9 @@ else {
       var pf=function(x){return (x>0?"+":"")+x.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";};
       k += '<a class="card tile" href="indikator.html?id='+encodeURIComponent(i.id)+'">'
         + '<div class="t">'+(kombiVon(i) ? kombiKopf(i) : i.name)+'</div>'
+        + '<div class="note">Stand: '+periode(i.periode)+' '+amtsPille(i)+'</div>'
         + '<div class="note"><b>Täglicher Einkauf</b> (Mikrowarenkorb)</div><div class="r">'+pf(i.mikro.wert)+' <small>zum Vorjahr</small></div>'
         + '<div class="note"><b>Wöchentlicher Einkauf</b> (Miniwarenkorb)</div><div class="r">'+pf(i.mini.wert)+' <small>zum Vorjahr</small></div>'
-        + '<div class="note">Stand: '+periode(i.periode)+' '+amtsPille(i)+'</div>'
         + '<div class="more">Details →</div></a>';
       return k;
     }
