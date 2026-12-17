@@ -47,10 +47,10 @@ var HAT_SN=ALLE.some(function(b){ return b.sn!=null; });
 var REG=["ÖVP","SPÖ","NEOS"];
 // Abstimmungs-Filter: rein sachlich nach dem Abstimmungsverhalten, ohne Aussage über Bedeutung oder Wert eines Gesetzes
 var KF=[["alle","Alle Abstimmungen",function(b){ return true; }],
- ["reg","Nur Regierungsparteien dafür",function(b){ return !b.n&&b.p.length===3&&REG.every(function(k){ return b.p.indexOf(k)>=0; }); }],
- ["fpoe","Mit Stimmen der FPÖ",function(b){ return b.p.indexOf("FPÖ")>=0; }],
- ["gru","Mit Stimmen der Grünen",function(b){ return b.p.indexOf("Grüne")>=0; }],
- ["nam","Namentliche Abstimmung",function(b){ return !!b.nam; }]];
+ ["reg","Nur Regierung dafür",function(b){ return !b.n&&b.p.length===3&&REG.every(function(k){ return b.p.indexOf(k)>=0; }); }],
+ ["fpoe","FPÖ dafür",function(b){ return b.p.indexOf("FPÖ")>=0; }],
+ ["gru","Grüne dafür",function(b){ return b.p.indexOf("Grüne")>=0; }],
+ ["nam","Namentlich",function(b){ return !!b.nam; }]];
 function kfun(k){ return KF.filter(function(x){ return x[0]===k; })[0][2]; }
 function stand(){ return B&&B.stand?datum(B.stand.split(".").reverse().join("-")):"unbekannt"; }
 function klubs(b){
