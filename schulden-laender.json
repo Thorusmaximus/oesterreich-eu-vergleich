@@ -1,9 +1,9 @@
 {
- "stand": "2026-11-25",
+ "stand": "2026-12-17",
  "jahr": "2024",
  "quelle": "Statistik Austria (Öffentlicher Schuldenstand nach Teilsektoren des Staates und Bundesländern), wiedergegeben von staatsschulden.at, Stand April 2025",
  "url": "https://staatsschulden.at/bundeslaender",
- "hinweis": "Schulden des Landes (ohne Gemeinden), in Mio. Euro, geteilt durch die Einwohner am 1. Jänner. Ausgelagerte Landesunternehmen sind je nach Land unterschiedlich enthalten, deshalb ist der Vergleich nur eingeschränkt aussagekräftig. Es gibt hier nur ein Jahr und damit keinen Trend. Andere Statistiken rechnen mit Gemeinden und kommen auf höhere Werte.",
+ "hinweis": "Schulden des Landes (ohne Gemeinden), in Mio. Euro, geteilt durch die Einwohner am 1. Jänner. Ausgelagerte Landesunternehmen sind je nach Land unterschiedlich enthalten, deshalb ist der Vergleich nur eingeschränkt aussagekräftig. Stand 2024, ein Jahr und damit kein Trend.",
  "mio": {
   "AT11": 1379,
   "AT12": 9584,
@@ -15,19 +15,22 @@
   "AT33": 1307,
   "AT34": 713
  },
- "gebarung": {
-  "quelle": "Statistik Austria, Gebarungsübersichten der Länder 2024 (Schuldenstand der Länder laut Landeshaushalt, ohne Wien), zusammengestellt von der WKÖ",
-  "url": "https://www.wko.at/oe/statistik/bundesland/laender.pdf",
-  "hinweis": "Schulden laut Landeshaushalt (Rechnungsabschlüsse der Länder), in Mio. Euro, geteilt durch die Einwohner am 1. Jänner. Ausgelagerte Landesunternehmen sind hier voraussichtlich nicht enthalten, Wien fehlt in der Quelle. Es gibt hier nur ein Jahr und damit keinen Trend.",
-  "mio": {
-   "AT11": 785.6,
-   "AT21": 4480.2,
-   "AT12": 7911.2,
-   "AT31": 1191.2,
-   "AT32": 1691.7,
-   "AT22": 6384.1,
-   "AT33": 1175.7,
-   "AT34": 576.8
+ "gemeinden": {
+  "jahr": "2025",
+  "quelle": "Statistik Austria (Schuldenstand der Länder und Gemeinden je Einwohner, Auswertung vom 2.9.2026, Stichtag 31.3.2026), Werte laut Berichten der ORF-Landesstudios und der Tiroler Landesmeldung",
+  "url": "https://www.statistik.at/statistiken/volkswirtschaft-und-oeffentliche-finanzen/oeffentliche-finanzen/oeffentlicher-schuldenstand",
+  "hinweis": "Schulden von Land und Gemeinden zusammen (nach der europäischen Berechnung ESVG, einschließlich ausgelagerter Einheiten), in Euro pro Einwohner, für Wien Land und Gemeinde in einem. Einheitliche Methode für alle neun Länder. Die Originaltabelle konnte nicht geöffnet werden, die Werte stammen aus Berichten, die sich auf sie beziehen. Es gibt keinen Trend, weil die Vorjahreswerte nicht für alle Länder vorliegen.",
+  "oesterreich": 6311,
+  "proKopf": {
+   "AT22": 8611,
+   "AT21": 8201,
+   "AT11": 7783,
+   "AT12": 7507,
+   "AT13": 7342,
+   "AT34": 5012,
+   "AT32": 4297,
+   "AT31": 3336,
+   "AT33": 3285
   }
  }
 }

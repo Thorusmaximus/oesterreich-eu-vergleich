@@ -21,8 +21,8 @@ const REGIERUNGEN = {
 const GRUPPEN = ["Wirtschaft und Arbeit", "Wohnen und Kosten", "Bevölkerung und Gesellschaft", "Bildung und Forschung", "Gesundheit", "Sicherheit"];
 // Zuständigkeit der Landesregierung je Kennzahl (direkt / teils / kaum), von Hand gesetzt wie bei der Österreich-Seite für den Bund
 const ZUST_LAND = {
-  schulden: ["direkt", "Landesfinanzen: Budget, Schulden und Haftungen legt das Land (mit seinen Beteiligungen) selbst fest."],
-  schuldenGebarung: ["direkt", "Landesfinanzen: Budget, Schulden und Haftungen legt das Land (mit seinen Beteiligungen) selbst fest."],
+  schulden: ["teils", "Das Land bestimmt seine eigenen Schulden weitgehend selbst, die Gemeinden nur zum Teil. Sie stehen unter Aufsicht des Landes, ihre Einnahmen hängen aber vom Finanzausgleich des Bundes ab."],
+  schuldenLand: ["direkt", "Landesfinanzen: Budget, Schulden und Haftungen legt das Land (mit seinen Beteiligungen) selbst fest."],
   armut: ["teils", "Das Land gestaltet Sozialhilfe, Wohnbeihilfe und Kinderbetreuung, Steuern, Pensionen und Arbeitsmarkt liegen beim Bund."],
   schulabbruch: ["teils", "Pflichtschulen und Kinderbetreuung sind Landessache, Lehrpläne und Gesetze kommen vom Bund."],
   verkehrstote: ["teils", "Das Land baut und erhält Landesstraßen, Verkehrsrecht und Kontrollen sind Bundessache."],
@@ -262,24 +262,32 @@ function auswerten(ind, daten) {
 }
 
 
-// Schulden pro Einwohner: von Hand gepflegt (schulden-laender.json), Einwohner von Eurostat; nur ein Jahr, ohne Trend
+// Schulden pro Einwohner: von Hand gepflegt (schulden-laender.json); nur ein Jahr, ohne Trend.
+// "gemeinden": Land und Gemeinden 2025 (Statistik Austria, je Einwohner, mit Wien), gewertet. "land": nur Land 2024, ohne Wertung.
 async function schuldenProKopf({ TEST, BASE, parse }, variante) {
   const fs = require("fs"), datei = JSON.parse(fs.readFileSync(__dirname + "/schulden-laender.json", "utf8"));
-  const raw = variante === "gebarung" ? { ...datei.gebarung, jahr: datei.jahr } : datei;
-  const vid = variante === "gebarung" ? "schuldenGebarung" : "schulden", vname = variante === "gebarung" ? "Schulden pro Einwohner (Landeshaushalt)" : "Schulden pro Einwohner (weit gefasst)";
-  let pop;
-  if (TEST) pop = Object.fromEntries(LAENDER.map((l, i) => [l.code, 300000 + i * 150000]));
+  const gem = variante === "gemeinden", raw = gem ? datei.gemeinden : datei;
+  let wertLand;
+  if (gem) wertLand = raw.proKopf;
   else {
-    const res = await fetch(`${BASE}demo_r_d2jan?format=JSON&lang=EN&sex=T&age=TOTAL&time=${raw.jahr}&${LAENDER.map(l => "geo=" + l.code).join("&")}`);
-    if (!res.ok) throw new Error("Einwohner: HTTP " + res.status);
-    const d = parse(await res.json()); pop = Object.fromEntries(LAENDER.map(l => [l.code, d[l.code]?.[raw.jahr]]));
+    let pop;
+    if (TEST) pop = Object.fromEntries(LAENDER.map((l, i) => [l.code, 300000 + i * 150000]));
+    else {
+      const res = await fetch(`${BASE}demo_r_d2jan?format=JSON&lang=EN&sex=T&age=TOTAL&time=${raw.jahr}&${LAENDER.map(l => "geo=" + l.code).join("&")}`);
+      if (!res.ok) throw new Error("Einwohner: HTTP " + res.status);
+      const d = parse(await res.json()); pop = Object.fromEntries(LAENDER.map(l => [l.code, d[l.code]?.[raw.jahr]]));
+    }
+    wertLand = Object.fromEntries(LAENDER.filter(l => raw.mio[l.code] != null && pop[l.code]).map(l => [l.code, Math.round(raw.mio[l.code] * 1e6 / pop[l.code])]));
   }
-  let laender = LAENDER.filter(l => raw.mio[l.code] != null && pop[l.code]).map(l => ({ code: l.code, name: l.name, kurz: l.kurz, wert: Math.round(raw.mio[l.code] * 1e6 / pop[l.code]), wertVor: null, diff: null, richtung: null, urteil: null, prozent: null }));
+  let laender = LAENDER.filter(l => wertLand[l.code] != null).map(l => ({ code: l.code, name: l.name, kurz: l.kurz, wert: wertLand[l.code], wertVor: null, diff: null, richtung: null, urteil: null, prozent: null }));
   if (laender.length < 8) throw new Error("Zu wenige Länder");
   laender.sort((a, b) => a.wert - b.wert); laender.forEach(x => { x.rang = 1 + laender.filter(z => z.wert < x.wert).length; x.rangVor = null; });
-  return { id: vid, name: vname, gruppe: GRUPPEN[1], typ: variante === "gebarung" ? "neutral" : "niedrig", dez: 0, suffix: " €", diffEinheit: "Euro", einheit: variante === "gebarung" ? "Schulden des Landes laut Landeshaushalt in Euro pro Einwohner (ohne Gemeinden, ohne ausgelagerte Einheiten, ohne Wien)" : "Schulden des Landes in Euro pro Einwohner (ohne Gemeinden, mit ausgelagerten Einheiten)",
-    rangText: "Platz 1 = niedrigste Schulden pro Einwohner", erklaerung: raw.hinweis + (variante === "gebarung" ? " Ohne Wertung, weil Wien in dieser Zusammenstellung fehlt. Gewertet wird die weit gefasste Variante, in der Wien enthalten ist. Es gibt keinen Trend." : " Gewertet wird: niedriger ist besser, aber nur im Platz, es gibt keinen Trend. Wien ist enthalten, deshalb wird diese Variante gewertet.") + " Quelle: " + raw.quelle + ".", relativ: false, periode: raw.jahr, vorPeriode: null, schwelle: 0, schwelleArt: "absolut", dataset: "Statistik Austria",
-    oesterreich: null, anzahl: laender.length, laender, ohneTrend: true, quelleUrl: raw.url };
+  return { id: gem ? "schulden" : "schuldenLand", name: gem ? "Schulden pro Einwohner (Land und Gemeinden)" : "Schulden pro Einwohner (nur Land)", gruppe: GRUPPEN[1], typ: gem ? "niedrig" : "neutral", dez: 0, suffix: " €", diffEinheit: "Euro",
+    einheit: gem ? "Schulden von Land und Gemeinden in Euro pro Einwohner (ESVG, mit ausgelagerten Einheiten)" : "Schulden des Landes in Euro pro Einwohner (ohne Gemeinden, mit ausgelagerten Einheiten)",
+    rangText: "Platz 1 = niedrigste Schulden pro Einwohner",
+    erklaerung: raw.hinweis + (gem ? " Gewertet wird: niedriger ist besser, aber nur im Platz, es gibt keinen Trend. Diese Variante wird gewertet, weil sie die aktuellste ist (2025), für alle Länder dieselbe Methode nutzt und Wien enthält." : " Ohne Wertung: Sie zeigt nur die Landesebene und ist älter (2024). Gewertet wird die Variante mit Land und Gemeinden.") + " Quelle: " + raw.quelle + ".",
+    relativ: false, periode: raw.jahr, vorPeriode: null, schwelle: 0, schwelleArt: "absolut", dataset: "Statistik Austria",
+    oesterreich: gem ? { wert: raw.oesterreich } : null, anzahl: laender.length, laender, ohneTrend: true, quelleUrl: raw.url };
 }
 
 // Von Hand gepflegte Landesdaten (handdaten-bl.json): Kaufpreise, Insolvenzen, Kriminalität. Eine Jahresveränderung, Einwohner von Eurostat.
@@ -528,7 +536,7 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
   }
   try { for (const r of await handIndikatoren({ TEST, BASE, parse })) { ergebnis.push(r); console.log(`OK  Bundesland ${r.name}: ${r.periode}, ${r.anzahl} Länder, Platz 1 ${r.laender[0].name}`); } }
   catch (e) { console.error("FEHLER Bundesland Handdaten: " + e.message); }
-  for (const v of ["weit", "gebarung"]) try { const r = await schuldenProKopf({ TEST, BASE, parse }, v); ergebnis.push(r); console.log(`OK  Bundesland ${r.name}: ${r.periode}, ${r.anzahl} Länder, Platz 1 ${r.laender[0].name}`); }
+  for (const v of ["gemeinden", "land"]) try { const r = await schuldenProKopf({ TEST, BASE, parse }, v); ergebnis.push(r); console.log(`OK  Bundesland ${r.name}: ${r.periode}, ${r.anzahl} Länder, Platz 1 ${r.laender[0].name}`); }
   catch (e) { console.error("FEHLER Bundesland Schulden " + v + ": " + e.message); }
   ergebnis.forEach(i => { const z = ZUST_LAND[i.id]; i.zustaendig = z ? z[0] : "teils"; i.zustaendigText = z ? z[1] : ""; if (!z) console.log(`   KEINE Zuständigkeit gesetzt (teils): ${i.id}`); });
   ergebnis.forEach(i => { i.ausgeblendet = +String(i.periode).slice(0, 4) < MIN_JAHR; if (i.ausgeblendet) console.log(`   AUSGEBLENDET Bundesland: ${i.name} (jüngste Daten: ${i.periode})`); });
@@ -539,7 +547,7 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
     { name: "Lebenserwartung", ids: ["lebenserwartung", "lebenserwartung65"] },
     { name: "Beschäftigungsquote", ids: ["beschaeftigung", "beschaeftigung5564", "frauenbeschaeftigung"] },
     { name: "Einkommen und Produktivität", ids: ["einkommen", "bipErwerbstaetige"] },
-    { name: "Schulden", ids: ["schulden", "schuldenGebarung"] },
+    { name: "Schulden", ids: ["schulden", "schuldenLand"] },
     { name: "Insolvenzen", ids: ["insolvenzen", "insolvenzenEinwohner"] },
     { name: "Schulleistung", ids: ["schulMathe", "schulLesen"] },
     { name: "Treibhausgase", ids: ["treibhausgase", "treibhausgaseRueckgang"] },
