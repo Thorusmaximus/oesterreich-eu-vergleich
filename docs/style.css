@@ -876,3 +876,8 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .hero>.heroart{position:absolute;z-index:0;left:0;right:0;top:0;height:130px;pointer-events:none;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
 .heroart svg{width:100%;height:100%;display:block}
 .hero .frage{padding-top:34px}
+/* Gruppenüberschrift: Kachel + Name in einer Zeile, Sieger und Zähler darunter (kein Überlappen mehr) */
+.gruppe>.gh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0}
+.gruppe>.gh .gpk{flex:0 0 100%;margin:0;padding:0;display:flex;white-space:normal}
+.gruppe>.gh .bil{flex:0 0 100%;margin:0}
+.gruppe>.gh .gi{margin-right:10px}
