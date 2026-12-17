@@ -15,7 +15,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Regierungsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=2ff5f590">
+<link rel="stylesheet" href="style.css?v=c9ac7007">
 </head>
 <body>
 <main>
@@ -57,6 +57,7 @@ function einkommenTabs(i){
   if(ids.length<2) return '';
   return '<div class="tabs" role="tablist">'+ids.map(function(id){ var on = i.id===id; return '<a role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" href="indikator.html?id='+encodeURIComponent(id)+'">'+p.labels[p.ids.indexOf(id)]+'</a>'; }).join('')+'</div>';
 }
+function ppyR(i){ return ({monat:12,quartal:4,halbjahr:2,jahr:1}[i.takt]||1); }
 function detail(i){ window.__ind = i;
   setzeEinheit(i);
   var a = i.oesterreich, q = i.takt==="quartal", j = i.takt==="jahr", hb = i.takt==="halbjahr";
@@ -103,7 +104,7 @@ function detail(i){ window.__ind = i;
     h += '<div class="card"><h2>Entwicklung des Rangs'+infoIcon('Der Platz zeigt, wo Österreich unter den EU-Ländern stand. Verglichen wird jeweils mit den damaligen Werten aller Länder.')+'</h2>'
        + rv.map(function(v){ var r=rangTrend(a.rang,v.rang); return '<div class="v '+urteilCls(r.u)+'"><span class="ar" aria-hidden="true">'+r.pfeil+'</span> Platz '+a.rang+' statt Platz '+v.rang+' '+v.label.replace(/^seit /,'bei ')+' <span class="k">('+periode(v.t)+', '+r.text+')</span></div>'; }).join('')
        + (startPlatz(i) ? '<div class="v">Platz '+a.rang+' <span class="k">(heute), Platz '+startPlatz(i).rang+' bei Regierungsantritt ('+periode(startPlatz(i).t)+')</span></div>' : '')
-       + rangChart(i.rangVerlauf||[]) + '</div>';
+       + '<div id="rch">'+rangChart((i.rangVerlauf||[]).slice(-(i.takt==="jahr"?10:5)*ppyR(i)))+'</div></div>';
   }
   if(!i.ohneTrend) h += '<div class="card"><h2>'+trendTitel+infoIcon(i.realText||trendText)+'</h2>'
      + '<div class="v '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,a.urteil,a.richtung)+'</span> '+trendWort(a.urteil,i)+' <span class="k">('+sgn(a.veraenderung)+' '+DIFF+', '+a.richtung+')</span></div>'
@@ -121,11 +122,11 @@ function detail(i){ window.__ind = i;
        + '<p class="note">Amtsantritt: '+datum(D.regierung.start)+' ('+D.regierung.parteien+').</p></div>';
   }
   if(i.verlauf && i.verlauf.length>1){
-    var lang = i.takt==="jahr" && i.verlauf.filter(function(p){return p.at!=null}).length>6, J = lang ? 10 : 5;
+    var ppy = {monat:12,quartal:4,halbjahr:2,jahr:1}[i.takt]||1, lang = i.verlauf.filter(function(p){return p.at!=null}).length>5*ppy+2, J = ppy===1 && lang ? 10 : 5; // Jahreswerte zeigen 10 Jahre, Monats- und Quartalswerte 5 Jahre; bei langen Reihen kann umgeschaltet werden
     h += '<div class="card"><h2><span id="vjt">Verlauf der letzten '+J+' Jahre</span>'+infoIcon('Wie sich der Wert Österreichs in den letzten Jahren entwickelt hat. Bei Jahreswerten kann zwischen 5 und 10 Jahren umgeschaltet werden, weil sich viele Größen nur langsam ändern.')+'</h2>'
-      + (lang ? '<div class="vsw" role="group" aria-label="Zeitraum"><button type="button" data-n="5" aria-pressed="false" onclick="__vch(5)">5 Jahre</button><button type="button" data-n="10" aria-pressed="true" onclick="__vch(10)">10 Jahre</button></div>' : '')
-      + '<div id="vch">'+chart(i, lang ? 10 : null)+'</div></div>';
-    window.__vch = function(n){ document.getElementById("vch").innerHTML = chart(i, n); document.getElementById("vjt").textContent = "Verlauf der letzten "+n+" Jahre";
+      + (lang ? '<div class="vsw" role="group" aria-label="Zeitraum"><button type="button" data-n="5" aria-pressed="'+(J===5)+'" onclick="__vch(5)">5 Jahre</button><button type="button" data-n="10" aria-pressed="'+(J===10)+'" onclick="__vch(10)">10 Jahre</button></div>' : '')
+      + '<div id="vch">'+chart(i, lang ? J*ppy : null)+'</div></div>';
+    window.__vch = function(n){ document.getElementById("vch").innerHTML = chart(i, n*ppy); var rc=document.getElementById("rch"); if(rc) rc.innerHTML = rangChart((i.rangVerlauf||[]).slice(-n*ppy)); document.getElementById("vjt").textContent = "Verlauf der letzten "+n+" Jahre";
       document.querySelectorAll(".vsw button").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-n")===n)); }); try{ bindChart(); }catch(e){} };
   }
   if(i.komponenten){

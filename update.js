@@ -29,12 +29,12 @@ let MIN_LAENDER = 24; // Berichtsperiode: neueste Periode mit mindestens so viel
 
 // Zeitraster: monatlich ("2026-08"), quartalsweise ("2026-Q3"), halbjährlich ("2026-S1") oder jährlich ("2025")
 //  seit: ab wann Daten geholt werden, glaettung: Zahl der Perioden für den Trend-Durchschnitt,
-//  rueckblick: wie viele Perioden zurück verglichen wird, verlaufN: Länge des Diagramms (5 Jahre),
+//  rueckblick: wie viele Perioden zurück verglichen wird, verlaufN: Länge des Diagramms (10 Jahre, die Seite zeigt standardmäßig 5),
 //  maxAlter: ab wie vielen Monaten Verzögerung eine Warnung erscheint
 const TAKT = {
-  monat:   { seit: "2021-01", glaettung: 3, rueckblick: 3, verlaufN: 60, maxAlter: 4 },
-  quartal: { seit: "2020-Q1", glaettung: 1, rueckblick: 1, verlaufN: 20, maxAlter: 8 },
-  halbjahr:{ seit: "2019-S1", glaettung: 1, rueckblick: 2, verlaufN: 10, maxAlter: 12 },
+  monat:   { seit: "2016-01", glaettung: 3, rueckblick: 3, verlaufN: 120, maxAlter: 4 },
+  quartal: { seit: "2016-Q1", glaettung: 1, rueckblick: 1, verlaufN: 40, maxAlter: 8 },
+  halbjahr:{ seit: "2016-S1", glaettung: 1, rueckblick: 2, verlaufN: 20, maxAlter: 12 },
   jahr:    { seit: "2014",    glaettung: 1, rueckblick: 1, verlaufN: 10, maxAlter: 18 }
 };
 
