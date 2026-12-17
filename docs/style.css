@@ -973,3 +973,4 @@ details.sust[open]>summary .vorsch{display:none}
   .blhero:has(.bls){padding-bottom:122px}
   .hero>.heroart.blart.bls{left:0;right:0;bottom:0;width:100%;height:auto;aspect-ratio:360/112;-webkit-mask-image:none;mask-image:none}
 }
+.blhero .zst .zwrap{margin-right:0}
