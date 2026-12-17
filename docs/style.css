@@ -955,3 +955,8 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .blhero .zst{position:relative;z-index:2}
 .blhero .zst .zwrap{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .tile .z-neu.eck{position:absolute;top:40px;right:12px;margin:0;font-size:.62rem;line-height:1.2;padding:1px 6px;z-index:1}
+
+.sust .vorsch{display:block;margin-top:4px;font-size:.78rem;line-height:1.4;font-weight:400;color:var(--mut)}
+.sust .vorsch b{color:var(--ink);font-weight:600}
+.sust .vorsch b.good{color:var(--good)}.sust .vorsch b.bad{color:var(--bad)}
+details.sust[open]>summary .vorsch{display:none}
