@@ -280,7 +280,7 @@ window.RANKGRUPPEN = [
       {id:"bip",name:"Wirtschaftswachstum (BIP)",ids:["wachstum","wachstum-pro-kopf"]},
       {id:"eigentum",name:"Eigentumsdelikte",ids:["raub","einbruch"]},
       {id:"wirtschaftskrim",name:"Wirtschaftskriminalität",ids:["korruption","bestechung","geldwaesche"]},
-      {id:"arbeitsmarkt",name:"Arbeitsmarkt",ids:["arbeitslosigkeit","alNat","alEU","alNichtEU","beschaeftigung","beschaeftigung5564","jugendarbeitslosigkeit","neet","langzeitAL","teilzeit"]},
+      {id:"arbeitsmarkt",name:"Arbeitsmarkt",ids:["arbeitslosigkeit","alNat","alEU","alNichtEU","beschaeftigung","beschaeftigung5564","jugendarbeitslosigkeit","neet","langzeitAL"]},
       {id:"gesundheit",name:"Lebenserwartung und Gesundheit",ids:["lebenserwartung","gesundeJahre","vermeidbareSterblichkeit"]},
       {id:"wohnen",name:"Wohnen",ids:["mieten","wohnkosten","ueberbelegung","immobilien","eigentumsquote","verguenstigtesWohnen"]},
       {id:"frauenmaenner",name:"Unterschiede Frauen und Männer",ids:["beschaeftigungsluecke","genderPayGap"],alle:true},

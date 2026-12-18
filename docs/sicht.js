@@ -139,4 +139,18 @@ window.sichtInit = function(){
   window.sichtOeffnen = function(){ if(box.hidden) toggle(); else box.scrollIntoView({behavior:"smooth",block:"nearest"}); };
   btn.addEventListener("click", toggle); if(btn2) btn2.addEventListener("click", toggle);
   if(Object.keys(S).length){ render(); }
+  // Klickt man in „Meine Sicht“ auf eine Kennzahl und kommt zurück, öffnet sich die Ansicht wieder an genau derselben Stelle (Scrollposition, offene Gruppen)
+  var PK = "sichtPos", dkey = function(d){ var m = d.querySelector("summary"); return m ? m.textContent.slice(0,50) : ""; };
+  box.addEventListener("click", function(e){ var l = e.target.closest("a[href]"); if(!l) return;
+    try{ var o = []; box.querySelectorAll("details").forEach(function(d){ if(d.open) o.push(dkey(d)); }); sessionStorage.setItem(PK, JSON.stringify({y:window.scrollY, o:o, t:Date.now()})); }catch(err){} });
+  try{
+    var sp = JSON.parse(sessionStorage.getItem(PK)||"null"), nv = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    sessionStorage.removeItem(PK);
+    if(sp && nv && nv.type==="back_forward" && Date.now()-sp.t < 6*36e5){
+      box.hidden = false; [btn,btn2].forEach(function(x){ if(x){ x.setAttribute("aria-expanded","true"); x.classList.add("on"); } }); render();
+      box.querySelectorAll("details").forEach(function(d){ d.open = sp.o.indexOf(dkey(d))>=0; });
+      if("scrollRestoration" in history) history.scrollRestoration = "manual";
+      [0,150,400,900,1600].forEach(function(ms){ setTimeout(function(){ window.scrollTo(0, sp.y); }, ms); });
+    }
+  }catch(err){}
 };
