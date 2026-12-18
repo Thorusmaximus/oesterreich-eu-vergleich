@@ -24,26 +24,33 @@ window.sichtInit = function(){
   var gruppeHatGew = {}; D.indikatoren.forEach(function(i){ var g = gid(i.id); if(g && istGew(i) && !i.ausgeblendet) gruppeHatGew[g] = 1; });
   // Gewählte Kennzahlen einer rein ungewerteten Gruppe werden zusammengefasst; liegt die Gruppe schon mit gewerteten Mitgliedern im Standard-Ranking, zählt jede gewählte einzeln.
   var wahlKey = function(i){ var g = gid(i.id); return (g && !gruppeHatGew[g]) ? "g"+g : "i"+i.id; };
+  // Gehört eine gewählte Kennzahl zu einer Gruppe, die die Seite schon wertet, wird sie in diese Gruppe eingerechnet (die Gruppe zählt weiter als eine Kennzahl).
+  var mergeG = function(i){ var g = gid(i.id); return (g && gruppeHatGew[g]) ? g : null; };
   var mean = function(x){ return x.reduce(function(s,v){ return s+v; },0)/x.length; };
   function rechne(){
-    var res = [], nu = {besser:0,schlechter:0,gleich:0}, std = {}, mine = {};
+    var res = [], nu = {besser:0,schlechter:0,gleich:0}, std = {}, mine = {}, ext = {};
     D.indikatoren.forEach(function(i){ if(istGew(i) && !i.ausgeblendet && i.oesterreich && i.oesterreich.rang && i.anzahlLaender){ var k = gid(i.id) || i.id, e = std[k] || (std[k] = {a:[],b:[]}); e.a.push(i.oesterreich.rang/i.anzahlLaender); if(i.seitStart && i.seitStart.rang) e.b.push(i.seitStart.rang/i.anzahlLaender); } });
     cand.forEach(function(i){ var d = S[i.id]; if(d!=="h" && d!=="n") return; var o = i.oesterreich, s = i.seitStart;
       var jetzt = meinPlatz(i,o.rang,d), vor = s && s.rang ? meinPlatz(i,s.rang,d) : null, u = s && s.urteil;
       var tr = (u==="höher") ? (d==="h"?"besser":"schlechter") : (u==="niedriger") ? (d==="h"?"schlechter":"besser") : (u==="unverändert" ? "gleich" : null);
       if(tr) nu[tr]++;
-      var k = wahlKey(i), e = mine[k] || (mine[k] = {a:[],b:[]}); e.a.push(jetzt/i.anzahlLaender); if(vor!=null) e.b.push(vor/i.anzahlLaender);
+      var mg = mergeG(i), tgt = mg ? ext : mine, k = mg || wahlKey(i), e = tgt[k] || (tgt[k] = {a:[],b:[]}); e.a.push(jetzt/i.anzahlLaender); if(vor!=null) e.b.push(vor/i.anzahlLaender);
       res.push({i:i, d:d, jetzt:jetzt, vor:vor, tr:tr}); });
     var agg = function(o, f){ return Object.keys(o).filter(function(k){ return o[k][f].length; }).map(function(k){ return mean(o[k][f]); }); };
-    var a0 = agg(std,"a"), b0 = agg(std,"b");
-    return {res:res, nu:nu, ja:normMean(a0.concat(agg(mine,"a"))), jb:normMean(b0.concat(agg(mine,"b"))), a0:normMean(a0), b0:normMean(b0)};
+    var a0 = agg(std,"a"), b0 = agg(std,"b"), std2 = {};
+    Object.keys(std).forEach(function(k){ std2[k] = {a:std[k].a.concat(ext[k]?ext[k].a:[]), b:std[k].b.concat(ext[k]?ext[k].b:[])}; });
+    Object.keys(ext).forEach(function(k){ if(!std2[k]) std2[k] = {a:ext[k].a.slice(), b:ext[k].b.slice()}; });
+    return {res:res, nu:nu, ja:normMean(agg(std2,"a").concat(agg(mine,"a"))), jb:normMean(agg(std2,"b").concat(agg(mine,"b"))), a0:normMean(a0), b0:normMean(b0)};
   }
   // Durchschnittsranking aller EU-Länder mit den gewählten Kennzahlen (Grundlage: dasselbe Ranking wie oben, ergänzt um die eigene Wahl)
   function rangEU(){
     var A = window.AVGBASIS; if(!A) return null; var T = {}, N = A.N, r1 = function(v){ return Math.round(v*10)/10; };
     Object.keys(A.S).forEach(function(k){ T[k] = {name:A.S[k].name, sum:A.S[k].sum, n:A.S[k].n}; });
-    var k = 0, G = {};
-    cand.forEach(function(i){ var d = S[i.id]; if(d!=="h"&&d!=="n") return; if(!(i.laender||[]).length) return; k++; (G[wahlKey(i)] = G[wahlKey(i)] || []).push({i:i,d:d}); });
+    var k = 0, G = {}, GC = {};
+    cand.forEach(function(i){ var d = S[i.id]; if(d!=="h"&&d!=="n") return; if(!(i.laender||[]).length) return; k++; var mg = mergeG(i); if(mg && A.GM && A.GM[mg]) (GC[mg] = GC[mg] || []).push({i:i,d:d}); else (G[wahlKey(i)] = G[wahlKey(i)] || []).push({i:i,d:d}); });
+    Object.keys(GC).forEach(function(g){ var per = {};
+      GC[g].forEach(function(m){ var i = m.i; i.laender.forEach(function(c){ if(c.rank==null) return; var r = (c.rankMid!=null?c.rankMid:c.rank), niedrigEins = i.beste.value < i.schlechteste.value; if(niedrigEins !== (m.d==="n")) r = i.anzahlLaender + 1 - r; (per[c.code] = per[c.code] || {name:c.name, v:[]}).v.push(r/i.anzahlLaender); }); });
+      Object.keys(per).forEach(function(code){ var old = A.GM[g][code]; if(!old || !T[code]) return; var v = per[code].v; T[code].sum += (old.sum + v.reduce(function(a,b){ return a+b; },0))/(old.n + v.length) - old.sum/old.n; }); });
     Object.keys(G).forEach(function(key){ N++; var per = {};
       G[key].forEach(function(m){ var i = m.i; i.laender.forEach(function(c){ if(c.rank==null) return; var r = (c.rankMid!=null?c.rankMid:c.rank), niedrigEins = i.beste.value < i.schlechteste.value; if(niedrigEins !== (m.d==="n")) r = i.anzahlLaender + 1 - r; (per[c.code] = per[c.code] || {name:c.name, v:[]}).v.push(r/i.anzahlLaender); }); });
       Object.keys(per).forEach(function(code){ var s = T[code] || (T[code] = {name:per[code].name,sum:0,n:0}); s.sum += mean(per[code].v); s.n++; }); });
@@ -55,7 +62,7 @@ window.sichtInit = function(){
     var R = rechne(), gr = {}; cand.forEach(function(i){ (gr[i.gruppe||"Weitere"] = gr[i.gruppe||"Weitere"] || []).push(i); });
     var h = '<h2>Meine Sicht'+(window.infoIcon?infoIcon("Die Seite wertet manche Kennzahlen bewusst nicht, weil die gewünschte Richtung Ansichtssache ist. Hier legst du selbst fest, ob ein höherer oder niedrigerer Wert für dich besser ist. Die Auswahl gilt nur für diese Ansicht, bleibt in deinem Browser gespeichert und verändert die Standardansicht nicht."):"")+'</h2>'
       + '<p>Bei den Kennzahlen unten wertet die Seite nicht, weil die Meinungen auseinandergehen. <b>Sag, was für dich besser ist</b>: Die Seite berechnet dann das Durchschnittsranking aller EU-Länder und Österreichs Entwicklung seit dem Amtsantritt nach deiner Wertung neu.</p>'
-      + '<div class="sichterkl"><b>So rechnet die Seite</b><ol><li>Jede Kennzahl bekommt einen Platz im EU-Vergleich (Platz 1 = bester Wert). Das Durchschnittsranking ist der Durchschnitt dieser Plätze, jede Kennzahl zählt gleich viel.</li><li>Zusammengehörige Kennzahlen (etwa mehrere Zahlen zur Abgabenquote) zählen <b>zusammen nur als eine</b>, mit dem Mittel ihrer Plätze, damit ein Thema nicht mehrfach zählt.</li><li>Deine Auswahl kommt <b>zusätzlich</b> zu den Kennzahlen mit Wertung dazu. Wählst du mehrere aus einer Gruppe, die die Seite sonst nicht wertet, zählen sie ebenfalls zusammen als eine. Gehört eine zu einer Gruppe, die die Seite schon wertet, zählt sie einzeln und wird nicht mit der Gruppe verrechnet.</li><li>Die Standardansicht bleibt unverändert, deine Auswahl gilt nur für dich in diesem Browser.</li></ol></div>';
+      + '<div class="sichterkl"><b>So rechnet die Seite</b><ol><li>Jede Kennzahl bekommt einen Platz im EU-Vergleich (Platz 1 = bester Wert). Das Durchschnittsranking ist der Durchschnitt dieser Plätze, jede Kennzahl zählt gleich viel.</li><li>Zusammengehörige Kennzahlen (etwa mehrere Zahlen zur Abgabenquote) zählen <b>zusammen nur als eine</b>, mit dem Mittel ihrer Plätze, damit ein Thema nicht mehrfach zählt.</li><li>Deine Auswahl kommt zu den Kennzahlen mit Wertung dazu, aber <b>Gruppen bleiben Gruppen</b>: Gehört eine gewählte Kennzahl zu einer Gruppe, wird sie in deren Mittel der Plätze eingerechnet, die Gruppe zählt weiter nur einmal. Nur Kennzahlen ohne Gruppe zählen zusätzlich einzeln.</li><li>Die Standardansicht bleibt unverändert, deine Auswahl gilt nur für dich in diesem Browser.</li></ol></div>';
     var eu = ""; try{ var E = R.res.length ? rangEU() : null; if(E){ var f1 = function(v){ return v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1}); }, at = E.mit.filter(function(x){ return x.code==="AT"; })[0], at0 = E.std.filter(function(x){ return x.code==="AT"; })[0];
       if(at && at0) eu = '<p><b>Durchschnittsranking der EU-Länder mit deiner Sicht:</b> Österreich liegt auf <b>Platz '+at.pl+' von '+E.mit.length+'</b> (Ø '+f1(at.avg)+'), im Standard-Ranking auf Platz '+at0.pl+' von '+E.std.length+'. Es zählen alle Kennzahlen mit Wertung plus deine '+E.k+' gewählten'+(E.N-E.baseN<E.k?' (zusammengehörige Kennzahlen zählen wie im Standard-Ranking als eine)':'')+'.</p>'
         + '<details class="sichtg sichteu"><summary>Alle '+E.mit.length+' Länder mit deiner Sicht anzeigen</summary><ol class="sichtrang">'+E.mit.map(function(x){ var s0 = E.std.filter(function(y){ return y.code===x.code; })[0]; return '<li'+(x.code==="AT"?' class="at"':'')+'><span class="p">'+x.pl+'</span> <span class="n">'+esc(x.name)+'</span> <b>Ø '+f1(x.avg)+'</b>'+(s0?'<small class="note"> Standard: Platz '+s0.pl+'</small>':'')+'</li>'; }).join("")+'</ol></details>'; } }catch(err){ eu = ""; }
@@ -70,7 +77,7 @@ window.sichtInit = function(){
     h += '<p class="note">„Höherer Wert besser“ heißt: Ein höherer Wert der Kennzahl (siehe Zahl und Einheit darunter) ist für dich besser, der höchste Wert bekommt Platz 1. Bei „niedrigerer Wert besser“ ist es umgekehrt.</p>';
     var hinweis = function(i){ var g = gid(i.id); if(!g || !gruppeHatGew[g]) return ""; var G = GRP.filter(function(x){ return x.id===g; })[0], L = [];
       G.ids.forEach(function(id){ var m = D.indikatoren.filter(function(x){ return x.id===id; })[0]; if(m && istGew(m) && !m.ausgeblendet) L.push(esc(m.name)+" ("+(m.typ==="hoch"?"höherer":"niedrigerer")+" Wert besser)"); });
-      return L.length ? '<span class="note sichthinw"><b>So zählt das:</b> Diese Kennzahl gehört zur Gruppe „'+esc(G.name)+'“. Die Seite wertet dort schon: '+L.join(", ")+'. Diese Gruppe zählt im Ranking nur als eine Kennzahl (Mittel der Plätze). Deine Wahl kommt <b>zusätzlich als eigene Kennzahl</b> dazu und wird nicht mit der Gruppe verrechnet. Wählst du die entgegengesetzte Richtung, widerspricht deine Wertung der der Seite.</span>' : ""; };
+      return L.length ? '<span class="note sichthinw"><b>So zählt das:</b> Diese Kennzahl gehört zur Gruppe „'+esc(G.name)+'“. Die Seite wertet dort schon: '+L.join(", ")+'. Die Gruppe zählt weiter nur als <b>eine</b> Kennzahl. Deine Wahl wird in ihr Mittel der Plätze eingerechnet und zählt nicht zusätzlich. Wählst du die entgegengesetzte Richtung, widerspricht deine Wertung der der Seite.</span>' : ""; };
     var zeile = function(i){ var d = S[i.id]||"", r = R.res.filter(function(x){ return x.i===i; })[0];
         var pd = r && r.vor!=null ? r.vor - r.jetzt : null, pdt = pd==null ? "" : pd===0 ? "Platz unverändert" : (pd>0 ? "Platz "+pd+" besser" : "Platz "+(-pd)+" schlechter");
         var wt = r && r.tr ? (r.tr==="gleich" ? "Wert nahezu unverändert" : "Wert "+(r.tr==="besser" ? '<b class="good">zu deinen Gunsten verändert</b>' : '<b class="bad">zu deinen Ungunsten verändert</b>')) : "";

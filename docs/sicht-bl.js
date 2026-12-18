@@ -23,21 +23,26 @@ window.sichtBLInit = function(){
     if(a && b && a.wert!==b.wert) return a.wert<b.wert; return /niedrig|wenig|klein|gering|günstig/.test(i.rangText||""); };
   var meinR = function(i, r, d){ return (niedrigEins(i)===(d==="n")) ? r : i.anzahl+1-r; };
   var masz = function(i){ var e = String(i.einheit||""), k = e.search(/[.!?](\s|$)/); if(k>0 && k<260) e = e.slice(0,k); else if(e.length>200) e = e.slice(0,e.lastIndexOf(" ",197))+" …"; return esc(e); };
-  var zst0 = function(vor){ // Standard: Einheiten je Land (zusammengehörige Kennzahlen mit Wertung zählen als eine)
+  var zst0 = function(vor, ex){ // Standard: Einheiten je Land (zusammengehörige Kennzahlen mit Wertung zählen als eine)
     var out = {}; B.laender.forEach(function(l){ var roh = IND.filter(istGew).map(function(i){ var z = (i.laender||[]).filter(function(x){ return x.code===l.code; })[0], r = z && (vor ? z.rangVor : z.rang); return {i:i,r:r}; }).filter(function(a){ return a.r!=null && (!vor || (i2(a.i) >= 8)); }), u = {};
-      roh.forEach(function(a){ var k = gid(a.i.id) || a.i.id; (u[k] = u[k] || []).push(a.r); }); out[l.code] = Object.keys(u).map(function(k){ return mean(u[k]); }); });
+      roh.forEach(function(a){ var k = gid(a.i.id) || a.i.id; (u[k] = u[k] || []).push(a.r); });
+      if(ex && ex[l.code]) Object.keys(ex[l.code]).forEach(function(k){ (u[k] = u[k] || []); ex[l.code][k].forEach(function(r){ u[k].push(r); }); });
+      out[l.code] = Object.keys(u).map(function(k){ return mean(u[k]); }); });
     return out; };
   var i2 = function(i){ return (i.laender||[]).filter(function(z){ return z.rangVor!=null; }).length; };
   var platz = function(av){ var o = {}; Object.keys(av).forEach(function(c){ o[c] = 1 + Object.keys(av).filter(function(d){ return av[d]!=null && r1(av[d]) < r1(av[c]); }).length; }); return o; };
   var avg = function(a){ return a.length ? mean(a) : null; };
   function rechne(){
-    var std = zst0(false), stdV = zst0(true), mine = {}, mineV = {}, k = 0, keys = {}, nu = {besser:0,schlechter:0,gleich:0}, gew = [];
-    cand.forEach(function(i){ var d = S[i.id]; if(d!=="h" && d!=="n") return; gew.push(i); k++; keys[wahlKey(i)] = 1;
+    var std = zst0(false), stdV = zst0(true), mine = {}, mineV = {}, k = 0, keys = {}, nu = {besser:0,schlechter:0,gleich:0}, gew = [], exA = {}, exB = {};
+    // Gehört eine gewählte Kennzahl zu einer Gruppe, die die Seite schon wertet, wird sie in deren Mittel eingerechnet (die Gruppe zählt weiter als eine)
+    var mg = function(i){ var g = gid(i.id); return (g && gruppeHatGew[g]) ? g : null; };
+    cand.forEach(function(i){ var d = S[i.id]; if(d!=="h" && d!=="n") return; gew.push(i); k++; var g0 = mg(i); if(!g0) keys[wahlKey(i)] = 1;
       B.laender.forEach(function(l){ var z = (i.laender||[]).filter(function(x){ return x.code===l.code; })[0]; if(!z || z.rang==null) return; var w = wahlKey(i);
+        if(g0){ ((exA[l.code] = exA[l.code] || {})[g0] = (exA[l.code][g0] || [])).push(meinR(i,z.rang,d)); if(z.rangVor!=null) ((exB[l.code] = exB[l.code] || {})[g0] = (exB[l.code][g0] || [])).push(meinR(i,z.rangVor,d)); return; }
         ((mine[l.code] = mine[l.code] || {})[w] = (mine[l.code][w] || [])).push(meinR(i,z.rang,d));
         if(z.rangVor!=null) ((mineV[l.code] = mineV[l.code] || {})[w] = (mineV[l.code][w] || [])).push(meinR(i,z.rangVor,d)); }); });
-    var out = {}, outV = {}, outS = {}, outSV = {};
-    B.laender.forEach(function(l){ var a = std[l.code].slice(), b = stdV[l.code].slice(); outS[l.code] = avg(a); outSV[l.code] = avg(b);
+    var out = {}, outV = {}, outS = {}, outSV = {}, stdC = zst0(false, exA), stdVC = zst0(true, exB);
+    B.laender.forEach(function(l){ var a = stdC[l.code].slice(), b = stdVC[l.code].slice(); outS[l.code] = avg(std[l.code]); outSV[l.code] = avg(stdV[l.code]);
       Object.keys(mine[l.code]||{}).forEach(function(w){ a.push(mean(mine[l.code][w])); }); Object.keys(mineV[l.code]||{}).forEach(function(w){ b.push(mean(mineV[l.code][w])); });
       out[l.code] = avg(a); outV[l.code] = avg(b); });
     return {k:Object.keys(keys).length, nk:k, gew:gew, a:out, b:outV, pa:platz(out), pb:platz(outV), sa:outS, pS:platz(outS), nStd:Math.max.apply(null,B.laender.map(function(l){ return std[l.code].length; }))};
@@ -50,12 +55,12 @@ window.sichtBLInit = function(){
   var norm = function(i){ var d = S[i.id]||""; return (d && INVERS[i.id]) ? (d==="h"?"n":"h") : d; };
   var hinweis = function(i){ var g = gid(i.id); if(!g || !gruppeHatGew[g]) return ""; var G = ZS.filter(function(x){ return x.name===g; })[0], L = [];
     G.ids.forEach(function(id){ var m = IND.filter(function(x){ return x.id===id; })[0]; if(m && istGew(m)) L.push(esc(m.name)+" ("+(m.typ==="hoch"?"höherer":"niedrigerer")+" Wert besser)"); });
-    return L.length ? '<span class="note sichthinw"><b>So zählt das:</b> Diese Kennzahl gehört zur Gruppe „'+esc(g)+'“. Die Seite wertet dort schon: '+L.join(", ")+'. Diese Gruppe zählt im Ranking nur als eine Kennzahl (Mittel der Plätze). Deine Wahl kommt <b>zusätzlich als eigene Kennzahl</b> dazu und wird nicht mit der Gruppe verrechnet. Wählst du die entgegengesetzte Richtung, widerspricht deine Wertung der der Seite.</span>' : ""; };
+    return L.length ? '<span class="note sichthinw"><b>So zählt das:</b> Diese Kennzahl gehört zur Gruppe „'+esc(g)+'“. Die Seite wertet dort schon: '+L.join(", ")+'. Die Gruppe zählt weiter nur als <b>eine</b> Kennzahl. Deine Wahl wird in ihr Mittel der Plätze eingerechnet und zählt nicht zusätzlich. Wählst du die entgegengesetzte Richtung, widerspricht deine Wertung der der Seite.</span>' : ""; };
   function render(){
     var R = rechne(), gr = {}; cand.forEach(function(i){ (gr[i.gruppe||"Weitere"] = gr[i.gruppe||"Weitere"] || []).push(i); });
     var h = '<h2>Meine Sicht'+(window.infoIcon?infoIcon("Die Seite wertet manche Kennzahlen bewusst nicht, weil die gewünschte Richtung Ansichtssache ist oder der Wert stark von der Struktur des Landes abhängt. Hier legst du selbst fest, ob ein höherer oder niedrigerer Wert für dich besser ist. Die Auswahl gilt nur für diese Ansicht, bleibt in deinem Browser gespeichert und verändert das Gesamtbild der Standardansicht nicht."):"")+'</h2>'
       + '<p>Bei den Kennzahlen unten wertet die Seite nicht. <b>Sag, was für dich besser ist</b>: Die Seite rechnet dann das Gesamtbild der Bundesländer mit deiner Wertung neu. Die Auswahl hier gilt für die Bundesländer, nicht für die Startseite.</p>'
-      + '<div class="sichterkl"><b>So rechnet die Seite</b><ol><li>Jede Kennzahl bekommt einen Platz unter den Bundesländern (Platz 1 = bester Wert). Das Gesamtbild ist der Durchschnitt dieser Plätze, jede Kennzahl zählt gleich viel.</li><li>Zusammengehörige Kennzahlen zählen <b>zusammen nur als eine</b>, mit dem Mittel ihrer Plätze, damit ein Thema nicht mehrfach zählt.</li><li>Deine Auswahl kommt <b>zusätzlich</b> zu den Kennzahlen mit Wertung dazu. Mehrere Kennzahlen aus einer Gruppe, die die Seite sonst nicht wertet, zählen zusammen als eine. Gehört eine zu einer Gruppe, die die Seite schon wertet, zählt sie einzeln und wird nicht mit der Gruppe verrechnet.</li><li>Die Standardansicht bleibt unverändert, deine Auswahl gilt nur für dich in diesem Browser.</li></ol></div>';
+      + '<div class="sichterkl"><b>So rechnet die Seite</b><ol><li>Jede Kennzahl bekommt einen Platz unter den Bundesländern (Platz 1 = bester Wert). Das Gesamtbild ist der Durchschnitt dieser Plätze, jede Kennzahl zählt gleich viel.</li><li>Zusammengehörige Kennzahlen zählen <b>zusammen nur als eine</b>, mit dem Mittel ihrer Plätze, damit ein Thema nicht mehrfach zählt.</li><li>Deine Auswahl kommt zu den Kennzahlen mit Wertung dazu, aber <b>Gruppen bleiben Gruppen</b>: Gehört eine gewählte Kennzahl zu einer Gruppe, wird sie in deren Mittel der Plätze eingerechnet, die Gruppe zählt weiter nur einmal. Nur Kennzahlen ohne Gruppe zählen zusätzlich einzeln.</li><li>Die Standardansicht bleibt unverändert, deine Auswahl gilt nur für dich in diesem Browser.</li></ol></div>';
     if(R.nk){
       var rows = B.laender.filter(function(l){ return R.a[l.code]!=null; }).sort(function(x,y){ return R.a[x.code]-R.a[y.code]; });
       h += '<div class="sichtres"><p><b>Gesamtbild mit deiner Sicht</b> ('+R.nk+' Kennzahl'+(R.nk===1?'':'en')+' gewählt'+(R.k<R.nk?', zusammengehörige zählen als eine':'')+'): Es zählen die '+R.nStd+' Kennzahlen mit Wertung plus deine Auswahl. Der Platz vor fünf Jahren nutzt nur Kennzahlen, für die es Zahlen von damals gibt.</p>'

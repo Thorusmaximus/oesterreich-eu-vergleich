@@ -45,7 +45,7 @@
 <script src="daten.js"></script>
 <script src="deko.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=40b1e06f"></script>
+<script src="common.js?v=9d533093"></script>
 <script src="sicht.js"></script>
 <script>
 var app = document.getElementById("app");
@@ -343,14 +343,14 @@ else {
     box.querySelector("summary").addEventListener("click", function(e){ if(e.target.closest(".info")) e.preventDefault(); });
     var ap=document.getElementById("app"); ap.parentNode.insertBefore(box,ap);
     (function(){ // Durchschnittsranking: Ø Platz aller Länder über alle Kennzahlen mit Wertung (heute)
-      var S={}, N=0, SG={};
-      gruppiere(D.indikatoren.concat(versteckt).filter(neuGenug)).forEach(function(i){ if(!i.typ || (i.typ==="neutral"||i.zaehltNicht) || i.trendNeutral || !i.anzahlLaender || !(i.laender||[]).length) return; N++;
+      var S={}, N=0, SG={}, GM={};
+      gruppiere(D.indikatoren.concat(versteckt).filter(neuGenug)).forEach(function(i){ if(!i.typ || (i.typ==="neutral"||i.zaehltNicht) || i.trendNeutral || !i.anzahlLaender || !(i.laender||[]).length) return; N++; if(i.grp && i.mem && i.typ!=="neutral") i.mem.forEach(function(x){ (x.laender||[]).forEach(function(c){ if(c.rank==null||!x.anzahlLaender) return; var g=GM[i.grp]||(GM[i.grp]={}), q=g[c.code]||(g[c.code]={sum:0,n:0}); q.sum+=(c.rankMid!=null?c.rankMid:c.rank)/x.anzahlLaender; q.n++; }); });
         i.laender.forEach(function(c){ if(c.rank==null) return; var s=S[c.code] || (S[c.code]={name:c.name,sum:0,n:0}); s.sum+=(c.rankMid!=null?c.rankMid:c.rank)/i.anzahlLaender; s.n++; if(i.gruppe){ var gg=SG[i.gruppe]||(SG[i.gruppe]={N:0,c:{}}), q=gg.c[c.code]||(gg.c[c.code]={sum:0,n:0}); q.sum+=(c.rankMid!=null?c.rankMid:c.rank)/i.anzahlLaender; q.n++; } }); if(i.gruppe){ (SG[i.gruppe]||(SG[i.gruppe]={N:0,c:{}})).N++; } });
       var P={}; gruppiere(D.indikatoren.concat(versteckt).filter(neuGenug)).forEach(function(i){ if(!i.typ || (i.typ==="neutral"||i.zaehltNicht) || !i.anzahlLaender || !i.seitStart || !i.seitStart.n || !(i.laender||[]).length) return; // Veränderung seit Amtsantritt: nur Kennzahlen, für die es Plätze heute und beim Amtsantritt gibt
         i.laender.forEach(function(c){ if(c.rank==null || c.rankStart==null) return; var q=P[c.code]||(P[c.code]={a:0,b:0,n:0}); q.a+=(c.rankMid!=null?c.rankMid:c.rank)/i.anzahlLaender*27; q.b+=(c.rankStartMid!=null?c.rankStartMid:c.rankStart)/i.seitStart.n*27; q.n++; }); });
       var L=Object.keys(S).map(function(k){ var s=S[k], q=P[k]; return {code:k,name:s.name,avg:s.sum/s.n*27,n:s.n,dl:(q && q.n>=10) ? (q.a-q.b)/q.n : null}; }).filter(function(x){ return x.n>=Math.max(10,N*0.6); }).sort(function(a,b){ return a.avg-b.avg; });
       if(L.length<10) return;
-      window.AVGBASIS={S:S,N:N,L:L};
+      window.AVGBASIS={S:S,N:N,L:L,GM:GM};
       var r1=function(v){ return Math.round(v*10)/10; };
       L.forEach(function(x){ x.pl=L.filter(function(y){ return r1(y.avg)<r1(x.avg); }).length+1; }); // gleicher angezeigter Ø = gleicher (besserer) Platz
       var atPl=L.filter(function(x){return x.code==="AT";})[0].pl;
