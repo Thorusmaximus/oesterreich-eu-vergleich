@@ -58,6 +58,27 @@ window.sichtInit = function(){
       L.forEach(function(x){ x.pl = L.filter(function(y){ return r1(y.avg) < r1(x.avg); }).length + 1; }); return L; };
     return {mit: mk(T,N), std: A.L, k:k, N:N, baseN:A.N};
   }
+  // Gruppenranking: Länder nach dem Mittel der Plätze der Gruppenmitglieder (Kennzahlen mit Wertung plus deine Wahl)
+  function gruppenRang(gi, mitWahl){
+    var G = GRP.filter(function(x){ return x.id===gi; })[0], mem = [], r1 = function(v){ return Math.round(v*10)/10; };
+    G.ids.forEach(function(id){ var m = D.indikatoren.filter(function(x){ return x.id===id; })[0]; if(!m || m.ausgeblendet || !(m.laender||[]).length || !m.anzahlLaender) return;
+      if(istGew(m)) mem.push({i:m, flip:false}); else if(mitWahl && (S[id]==="h"||S[id]==="n") && m.beste) mem.push({i:m, flip:(m.beste.value < m.schlechteste.value) !== (S[id]==="n")}); });
+    if(!mem.length) return null;
+    var per = {};
+    mem.forEach(function(x){ x.i.laender.forEach(function(c){ if(c.rank==null) return; var r = (c.rankMid!=null?c.rankMid:c.rank); if(x.flip) r = x.i.anzahlLaender + 1 - r; (per[c.code] = per[c.code] || {name:c.name, v:[]}).v.push(r/x.i.anzahlLaender); }); });
+    var L = Object.keys(per).filter(function(c){ return per[c].v.length >= Math.ceil(mem.length*0.6); }).map(function(c){ return {code:c, name:per[c].name, avg:mean(per[c].v)*27}; }).sort(function(a,b){ return a.avg-b.avg; });
+    L.forEach(function(x){ x.pl = L.filter(function(y){ return r1(y.avg) < r1(x.avg); }).length + 1; });
+    return {name:G.name, L:L, n:mem.length, namen:mem.map(function(x){ return x.i.name; })};
+  }
+  function gruppenBlock(){
+    var gs = {}; cand.forEach(function(i){ var d = S[i.id]; if((d==="h"||d==="n") && gid(i.id)) gs[gid(i.id)] = 1; });
+    var ks = Object.keys(gs); if(!ks.length) return "";
+    var f1 = function(v){ return v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1}); }, out = [];
+    ks.forEach(function(g){ var a = gruppenRang(g,true), b = gruppeHatGew[g] ? gruppenRang(g,false) : null; if(!a || a.L.length<10) return;
+      var at = a.L.filter(function(x){ return x.code==="AT"; })[0]; if(!at) return; var at0 = b ? b.L.filter(function(x){ return x.code==="AT"; })[0] : null;
+      out.push('<details class="sichtg sichtgrk"><summary><b>'+esc(a.name)+':</b> Österreich Platz '+at.pl+' von '+a.L.length+(at0?' <span class="note">(Standard: Platz '+at0.pl+')</span>':'')+'</summary><p class="note">Mittel der Plätze von '+a.n+' Kennzahl'+(a.n===1?'':'en')+': '+a.namen.map(esc).join(", ")+'.</p><ol class="sichtrang">'+a.L.map(function(x){ var s0 = b ? b.L.filter(function(y){ return y.code===x.code; })[0] : null; return '<li'+(x.code==="AT"?' class="at"':'')+'><span class="p">'+x.pl+'</span> <span class="n">'+esc(x.name)+'</span> <b>Ø '+f1(x.avg)+'</b>'+(s0?'<small class="note"> Standard: Platz '+s0.pl+'</small>':'')+'</li>'; }).join("")+'</ol></details>'); });
+    return out.length ? '<p><b>Gruppenrankings mit deiner Sicht</b> <span class="note">(Länder nach dem Mittel der Plätze der Gruppe)</span></p>'+out.join("") : "";
+  }
   function render(){
     var R = rechne(), gr = {}; cand.forEach(function(i){ (gr[i.gruppe||"Weitere"] = gr[i.gruppe||"Weitere"] || []).push(i); });
     var h = '<h2>Meine Sicht'+(window.infoIcon?infoIcon("Die Seite wertet manche Kennzahlen bewusst nicht, weil die gewünschte Richtung Ansichtssache ist. Hier legst du selbst fest, ob ein höherer oder niedrigerer Wert für dich besser ist. Die Auswahl gilt nur für diese Ansicht, bleibt in deinem Browser gespeichert und verändert die Standardansicht nicht."):"")+'</h2>'
@@ -72,7 +93,7 @@ window.sichtInit = function(){
         + '<table class="sichttab"><caption class="note">Österreichs Durchschnittsplatz in der EU (umgerechnet auf 27 Länder, niedriger ist besser)</caption><thead><tr><th></th><th>bei Amtsantritt</th><th>heute</th><th>Änderung</th></tr></thead><tbody>'
         + '<tr><td>Nur Kennzahlen mit Wertung</td><td>'+f1(R.b0)+'</td><td>'+f1(R.a0)+'</td><td>'+dif(R.a0,R.b0)+'</td></tr>'
         + '<tr><td><b>Mit deiner Sicht</b></td><td>'+f1(R.jb)+'</td><td>'+f1(R.ja)+'</td><td>'+dif(R.ja,R.jb)+'</td></tr></tbody></table>'
-        + '<p class="note">Plus bedeutet: im Durchschnitt ein schlechterer Platz als beim Amtsantritt.</p>'+eu+'</div>';
+        + '<p class="note">Plus bedeutet: im Durchschnitt ein schlechterer Platz als beim Amtsantritt.</p>'+eu+gruppenBlock()+'</div>';
     }
     h += '<p class="note">„Höherer Wert besser“ heißt: Ein höherer Wert der Kennzahl (siehe Zahl und Einheit darunter) ist für dich besser, der höchste Wert bekommt Platz 1. Bei „niedrigerer Wert besser“ ist es umgekehrt.</p>';
     var hinweis = function(i){ var g = gid(i.id); if(!g || !gruppeHatGew[g]) return ""; var G = GRP.filter(function(x){ return x.id===g; })[0], L = [];
