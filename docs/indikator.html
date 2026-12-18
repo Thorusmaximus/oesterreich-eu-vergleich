@@ -15,7 +15,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=1273b4c9">
+<link rel="stylesheet" href="style.css?v=ea011296">
 </head>
 <body>
 <main>
@@ -40,16 +40,20 @@ else if(!ind.oesterreich){ app.innerHTML = '<h1>'+ind.name+'</h1><p class="warn"
 else { document.title = ind.name + " | Regierungstracker Österreich"; if(ind.art==="rating") detailRating(ind); else if(ind.art==="nurAT") detailInsolvenz(ind); else if(ind.art==="verurteilungen") detailVerurteilungen(ind); else if(ind.art==="verlauf") detailVerlauf(ind); else if(ind.art==="warenkorb") detailWarenkorb(ind); else if(ind.art==="anteile") detailAnteile(ind); else if(ind.art==="profil") detailProfil(ind); else detail(ind); }
 
 // Zum Einordnen: Wie hat sich die Kennzahl im gleich langen Zeitraum VOR dem Amtsantritt verändert? (Rohwerte des Verlaufs)
-function davorZeile(i, ss){
-  var v=(i.verlauf||[]).filter(function(x){ return x.at!=null; }); if(v.length<3 || !ss || !ss.t) return "";
-  var s=-1; v.forEach(function(x,k){ if(x.t===ss.t) s=k; }); var k=v.length-1-s; if(s>=0 && i.takt==="jahr") k=Math.max(k,3); if(s<0 || k<1 || s-k<0) return "";
+function davorDaten(i, ss){
+  var v=(i.verlauf||[]).filter(function(x){ return x.at!=null; }); if(v.length<3 || !ss || !ss.t) return null;
+  var s=-1; v.forEach(function(x,k){ if(x.t===ss.t) s=k; }); var k=v.length-1-s; if(s>=0 && i.takt==="jahr") k=Math.max(k,3); if(s<0 || k<1 || s-k<0) return null;
   var d=Math.round((v[s].at-v[s-k].at)*1000)/1000, jetzt=Math.round((v[v.length-1].at-v[s].at)*1000)/1000;
   setzeEinheit(i);
   var neutral = i.typ==="neutral" || i.trendNeutral, gutOf = function(x){ return i.typ==="niedrig" ? x<0 : x>0; };
-  var beschr = function(x){ return x===0 ? "unverändert geblieben" : (x>0?"gestiegen":"gesunken")+" ("+sgn(x)+" "+DIFF+(neutral?"":", "+(gutOf(x)?"besser":"schlechter")+" geworden")+")"; };
+  var beschr = function(x){ return x===0 ? "unverändert geblieben" : (x>0?"gestiegen":"gesunken")+" ("+sgn(x)+"\u00a0"+DIFF+(neutral?"":", "+(gutOf(x)?"besser":"schlechter")+" geworden")+")"; };
   var gleich = d!==0 && jetzt!==0 && (d>0)===(jetzt>0);
-  return '<div class="v"><span class="k">Zum Einordnen: Davor ('+periode(v[s-k].t)+' bis '+periode(v[s].t)+') ist die Kennzahl '+beschr(d)+'. Seit dem Amtsantritt ist sie '+beschr(jetzt)+'.'+(d!==0&&jetzt!==0?(gleich?' Die Entwicklung läuft also schon seit vor dem Amtsantritt in dieselbe Richtung.':' Die Entwicklung hat sich also gedreht.'):'')+(i.takt==="monat"?' Basis sind die einzelnen Monatswerte, die Veränderung oben nutzt Dreimonatsdurchschnitte, daher können die Zahlen leicht abweichen.':'')+'</span></div>';
+  var info = 'Zum Einordnen wird der gleich lange Zeitraum vor dem Amtsantritt verglichen ('+periode(v[s-k].t)+' bis '+periode(v[s].t)+').'+(i.takt==="monat"?' Basis sind die einzelnen Monatswerte, die Veränderung oben nutzt Dreimonatsdurchschnitte, daher können die Zahlen leicht abweichen.':'');
+  var text = '<div class="v"><span class="k">Zum Einordnen: Davor ist die Kennzahl '+beschr(d)+'.'+(d!==0&&jetzt!==0?(gleich?' Die Entwicklung läuft in dieselbe Richtung weiter.':' Die Entwicklung hat sich gedreht.'):'')+'</span></div>';
+  return {text:text, info:info};
 }
+function davorZeile(i, ss){ var r = davorDaten(i, ss); return r ? r.text : ""; }
+function davorInfo(i, ss){ var r = davorDaten(i, ss); return r ? ' '+r.info : ""; }
 function erkl(i){ return i.erklaerung ? '<p class="erkl">'+i.erklaerung+'</p>' : ''; }
 function einkommenTabs(i){
   var p = paarFuer(i.id); if(!p) return '';
@@ -116,7 +120,7 @@ function detail(i){ window.__ind = i;
       var eu = ss.euUrteil, euPf = eu==="besser" ? "↑" : eu==="schlechter" ? "↓" : "→";
       euZeile = '<div class="v '+urteilCls(eu)+'"><span class="ar" aria-hidden="true">'+euPf+'</span> '+(eu==="besser"?(PREIS_IDS[i.id]?"günstiger":"besser")+" als der EU-Schnitt":eu==="schlechter"?(PREIS_IDS[i.id]?"teurer":"schlechter")+" als der EU-Schnitt":"wie der EU-Schnitt")+'</div><div class="v"><span class="k">EU-Durchschnitt'+(i.euMittelwert?' (ungewichtet)':'')+' seit Amtsantritt: '+sgn(ss.euVeraenderung)+' '+DIFF+'</span></div>';
     }
-    h += '<div class="card"><h2>Seit Amtsantritt'+infoIcon('Verglichen wird der Wert bei Amtsantritt ('+periode(ss.t)+': '+f(ss.schnitt)+SUF+(i.takt==="jahr"?', letztes volles Jahr davor':'')+') mit dem aktuellen Wert ('+periode(i.periode)+': '+f(a.schnitt)+SUF+').'+(ss.euUrteil?' „Besser als der EU-Schnitt“ heißt: Österreich hat sich seit dem Amtsantritt günstiger entwickelt als die EU insgesamt. „Schlechter als der EU-Schnitt“ heißt: ungünstiger. „Wie der EU-Schnitt“ heißt: ähnlich. Österreich kann sich verschlechtert haben und trotzdem besser als der EU-Schnitt abschneiden, wenn sich der EU-Schnitt noch stärker verschlechtert hat.':'')+' Die Zahlen zeigen, was sich seit dem Amtsantritt verändert hat. Sie sagen nichts darüber, wie viel davon auf politische Entscheidungen zurückgeht.')+'</h2>'
+    h += '<div class="card"><h2>Seit Amtsantritt'+infoIcon('Verglichen wird der Wert bei Amtsantritt ('+periode(ss.t)+': '+f(ss.schnitt)+SUF+(i.takt==="jahr"?', letztes volles Jahr davor':'')+') mit dem aktuellen Wert ('+periode(i.periode)+': '+f(a.schnitt)+SUF+').'+(ss.euUrteil?' „Besser als der EU-Schnitt“ heißt: Österreich hat sich seit dem Amtsantritt günstiger entwickelt als die EU insgesamt. „Schlechter als der EU-Schnitt“ heißt: ungünstiger. „Wie der EU-Schnitt“ heißt: ähnlich. Österreich kann sich verschlechtert haben und trotzdem besser als der EU-Schnitt abschneiden, wenn sich der EU-Schnitt noch stärker verschlechtert hat.':'')+' Die Zahlen zeigen, was sich seit dem Amtsantritt verändert hat. Sie sagen nichts darüber, wie viel davon auf politische Entscheidungen zurückgeht.'+davorInfo(i, ss))+'</h2>'
        + '<div class="v '+urteilCls(ss.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,ss.urteil,ss.richtung)+'</span> '+trendWort(ss.urteil,i)+' <span class="k">('+sgn(ss.veraenderung)+' '+DIFF+', '+ss.richtung+')</span></div>'
        + euZeile + davorZeile(i, ss)
        + '<p class="note">Amtsantritt: '+datum(D.regierung.start)+' ('+D.regierung.parteien+').</p></div>';
