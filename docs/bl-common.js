@@ -159,8 +159,10 @@ window.blGesamtNeu = function(B, erg){
   try{ var A = window.blGesamtNeu(B, B.indikatoren), L = window.blGesamtNeu(B, B.indikatoren.filter(function(i){ return i.zustaendig!=="kaum"; }));
     B.bilanz = A.bilanz; B.seitAntritt = A.seitAntritt; B.seitBund = A.seitBund; B.bilanzLand = L.bilanz; B.seitAntrittLand = L.seitAntritt; B.seitBundLand = L.seitBund; }catch(err){ if(window.console) console.error("Meine Sicht (Bundesländer):", err); }
   var band = function(){ if(document.getElementById("sichtband")) return; var b = document.createElement("div"); b.id = "sichtband"; b.setAttribute("role","status");
-    b.innerHTML = '<span><b>Meine Sicht ist aktiv</b> für '+window.SICHT_BL_N+' Kennzahl'+(window.SICHT_BL_N===1?'':'en')+' (Städte-Tabelle bleibt Standard)</span> <button type="button" id="sichtbandaus">Ausschalten</button>';
+    b.innerHTML = '<span class="bk"><b>Meine Sicht ist aktiv</b> für '+window.SICHT_BL_N+' Kennzahl'+(window.SICHT_BL_N===1?'':'en')+'<span class="bl">: Plätze, Gesamtbild und Entwicklung seit Antritt enthalten deine eigene Wertung und weichen von der Standardwertung ab. Die Städte-Tabelle bleibt Standard.</span></span><span class="bb"><button type="button" id="sichtbandaus">Ausschalten</button> <button type="button" id="sichtbandzu" aria-expanded="true">Einklappen ▴</button></span>';
     document.body.insertBefore(b, document.body.firstChild);
+    var zu = function(z){ b.classList.toggle("zu", z); var q = document.getElementById("sichtbandzu"); if(q){ q.textContent = z ? "Mehr anzeigen ▾" : "Einklappen ▴"; q.setAttribute("aria-expanded", String(!z)); } try{ sessionStorage.setItem("sichtbandZu", z ? "1" : ""); }catch(e){} };
+    var zq = document.getElementById("sichtbandzu"); zq.onclick = function(){ zu(!b.classList.contains("zu")); }; try{ if(sessionStorage.getItem("sichtbandZu")==="1") zu(true); }catch(e){}
     document.getElementById("sichtbandaus").onclick = function(){ try{ localStorage.removeItem("sichtGlobalBL"); }catch(e){} location.reload(); }; };
   if(document.body) band(); else document.addEventListener("DOMContentLoaded", band);
 })();

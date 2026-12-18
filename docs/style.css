@@ -994,8 +994,8 @@ details.sust[open]>summary .vorsch{display:none}
 .sichteu[open]>summary::after{content:"▲"}
 .sichteu[open]>summary{margin-bottom:8px}
 .sichtgrk{padding:4px 0}.sichtgrk>summary{cursor:pointer;padding:4px 0}.sichtgrk .sgt small{opacity:.8}
-#sichtband{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:8px;padding:5px 12px;line-height:1.35;background:#1d2d57;color:#e8eeff;border-bottom:2px solid var(--eu,#93acff);font-size:.78rem}
-#sichtband button{font:inherit;font-weight:700;color:#fff;background:transparent;border:1.2px solid #93acff;border-radius:999px;padding:1px 9px;margin-left:0;flex:none;cursor:pointer;white-space:nowrap}#sichtband>span{flex:1 1 auto}
+#sichtband{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 14px;line-height:1.4;background:#1d2d57;color:#e8eeff;border-bottom:2px solid var(--eu,#93acff);font-size:.85rem}
+#sichtband button{font:inherit;font-weight:700;color:#fff;background:transparent;border:1.2px solid #93acff;border-radius:999px;padding:3px 11px;cursor:pointer;white-space:nowrap}#sichtband>.bk{flex:1 1 260px}#sichtband>.bb{display:flex;gap:6px;flex-wrap:wrap}#sichtband.zu{padding:3px 12px;font-size:.78rem}#sichtband.zu .bl,#sichtband.zu #sichtbandaus{display:none}#sichtband.zu button{padding:1px 9px}
 .sichtglob{margin:10px 0;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px}.sichtglob label{display:flex;gap:8px;align-items:center;cursor:pointer}.sichtglob input{width:18px;height:18px}.sichtglob .note{display:block;margin-top:4px}
 .sichtstand{margin:10px 0;padding:10px 12px;border-radius:10px;background:rgba(147,172,255,.08);border:1px solid var(--line)}.sichtstand .csvb{display:block;margin-top:8px}
 .sichtnur .sichtz[data-gew]{display:none}.sichtnur .sichtgr:not(:has(.sichtz:not([data-gew]))){display:none}.sichtnur details.sichtg:not(.sichteu):not(.sichtgrk):not(:has(.sichtz:not([data-gew]))){display:none}
