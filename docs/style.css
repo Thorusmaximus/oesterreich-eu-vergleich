@@ -1006,3 +1006,4 @@ details.sust[open]>summary .vorsch{display:none}
 @media(min-width:601px) and (max-width:899px){.hero>.heroart.blart.bls{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%);mask-image:linear-gradient(90deg,transparent,#000 8%)}}
 @media(min-width:601px){.hero>.heroart.blart.bls{top:auto;bottom:8px;height:150px}.blhero .sichtteaser{max-width:calc(100% - 520px)}}
 .sichtdirty{position:sticky;bottom:8px;z-index:5;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border:1.5px solid #93acff;border-radius:12px;background:#1d2d57;box-shadow:0 4px 14px rgba(0,0,0,.4);font-size:.88rem}.sichtdirty .csvb{border-color:#93acff;font-weight:700}
+.sichtzuoben{text-align:right;margin:0 0 4px}
