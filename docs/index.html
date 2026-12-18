@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=47def119">
+<link rel="stylesheet" href="style.css?v=ed7fbaa9">
 </head>
 <body>
 <main>
@@ -211,7 +211,7 @@ else {
     var nk = document.createElement("section"); nk.className = "az"; nk.id = "nk"; nk.style.display = "none";
     nk.innerHTML = '<p class="note ndn">Kennzahlen, die in den letzten '+window.NEU_TAGE+' Tagen neu hinzugekommen sind, die neuesten zuerst.</p>';
     var t3 = document.createElement("div"); t3.className = "tiles"; nkL.forEach(function(x){ t3.appendChild(x.k.cloneNode(true)); }); nk.appendChild(t3); nd.parentNode.insertBefore(nk, nd.nextSibling);
-    var fk = document.getElementById("fank"); if(fk) fk.innerHTML = 'Neue Kennzahlen <span class="note">('+nkL.length+')</span>';
+    var fk = document.getElementById("fank"); if(fk) fk.innerHTML = 'Neue Kennzahlen <span class="note">('+((window.ZST_N&&window.ZST_N.neu!=null)?window.ZST_N.neu:nkL.length)+')</span>';
     // Ansichten „Beste Plätze“ / „Schlechteste Plätze“: alle Kacheln nach Platz im EU-Vergleich (Platz im Verhältnis zur Zahl der verglichenen Länder, Kacheln ohne Platz am Ende)
     var platzW=function(k){ var a=k.querySelector('a[href*="id="]'), m=a && /[?&]id=([^&"]+)/.exec(a.getAttribute("href")), i=m && byId[decodeURIComponent(m[1])]; return (i && i.oesterreich && i.oesterreich.rang!=null && i.anzahlLaender) ? i.oesterreich.rang/i.anzahlLaender : null; };
     var platzSec=function(id,txt,auf){ var q=document.createElement("section"); q.className="az"; q.id=id; q.style.display="none";
