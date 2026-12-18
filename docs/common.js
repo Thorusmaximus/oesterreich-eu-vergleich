@@ -376,7 +376,7 @@ window.sichtUmrechnen = function(i, d){
     if(i.typ==="neutral" && (d==="h"||d==="n") && !i.ausgeblendet && !i.zaehltNicht && i.oesterreich && i.oesterreich.rang && i.anzahlLaender && i.beste && i.schlechteste && !i.ohneTrend){ window.sichtUmrechnen(i, d); window.SICHT_N++; } });
   if(!window.SICHT_N) return;
   var band = function(){ if(document.getElementById("sichtband")) return; var b = document.createElement("div"); b.id = "sichtband"; b.setAttribute("role","status");
-    b.innerHTML = '<span><b>Meine Sicht ist aktiv</b> für '+window.SICHT_N+' Kennzahl'+(window.SICHT_N===1?'':'en')+': Plätze, Stärken, Durchschnittsranking und Zähler enthalten deine eigene Wertung und weichen von der Standardwertung ab.</span> <button type="button" id="sichtbandaus">Ausschalten</button>';
+    b.innerHTML = '<span><b>Meine Sicht ist aktiv</b> für '+window.SICHT_N+' Kennzahl'+(window.SICHT_N===1?'':'en')+' (gilt für Plätze, Ranking und Zähler)</span> <button type="button" id="sichtbandaus">Ausschalten</button>';
     document.body.insertBefore(b, document.body.firstChild);
     document.getElementById("sichtbandaus").onclick = function(){ try{ localStorage.removeItem("sichtGlobal"); }catch(e){} location.reload(); }; };
   if(document.body) band(); else document.addEventListener("DOMContentLoaded", band);
