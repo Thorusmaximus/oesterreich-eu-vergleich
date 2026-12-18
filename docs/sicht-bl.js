@@ -55,7 +55,7 @@ window.sichtBLInit = function(){
   var norm = function(i){ var d = S[i.id]||""; return (d && INVERS[i.id]) ? (d==="h"?"n":"h") : d; };
   var hinweis = function(i){ var g = gid(i.id); if(!g || !gruppeHatGew[g]) return ""; var G = ZS.filter(function(x){ return x.name===g; })[0], L = [];
     G.ids.forEach(function(id){ var m = IND.filter(function(x){ return x.id===id; })[0]; if(m && istGew(m)) L.push(esc(m.name)+" ("+(m.typ==="hoch"?"höherer":"niedrigerer")+" Wert besser)"); });
-    return L.length ? '<span class="note sichthinw"><b>So zählt das:</b> Diese Kennzahl gehört zur Gruppe „'+esc(g)+'“. Die Seite wertet dort schon: '+L.join(", ")+'. Die Gruppe zählt weiter nur als <b>eine</b> Kennzahl. Deine Wahl wird in ihr Mittel der Plätze eingerechnet und zählt nicht zusätzlich. Wählst du die entgegengesetzte Richtung, widerspricht deine Wertung der der Seite.</span>' : ""; };
+    return L.length ? '<span class="note sichthinw"><b>So zählt das:</b> Diese Kennzahl gehört zur Gruppe „'+esc(g)+'“. Die Seite wertet dort schon: '+L.join(", ")+'.</span>' : ""; };
   var NUR = false;
   var DIRTY = false;
   function dirtyBar(){ DIRTY = true; if(document.getElementById("sichtdirty")) return; var d = document.createElement("div"); d.id = "sichtdirty"; d.className = "sichtdirty"; d.innerHTML = '<span><b>Änderungen gespeichert.</b> Die Seite rechnet erst nach dem Übernehmen damit neu.</span><button type="button" class="csvb" id="sichtapply">Übernehmen (Seite lädt neu)</button>'; box.appendChild(d); }

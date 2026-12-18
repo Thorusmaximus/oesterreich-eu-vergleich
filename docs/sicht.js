@@ -105,7 +105,7 @@ window.sichtInit = function(){
     h += '<p class="note">„Höherer Wert besser“ heißt: Ein höherer Wert der Kennzahl (siehe Zahl und Einheit darunter) ist für dich besser, der höchste Wert bekommt Platz 1. Bei „niedrigerer Wert besser“ ist es umgekehrt.</p>';
     var hinweis = function(i){ var g = gid(i.id); if(!g || !gruppeHatGew[g]) return ""; var G = GRP.filter(function(x){ return x.id===g; })[0], L = [];
       G.ids.forEach(function(id){ var m = D.indikatoren.filter(function(x){ return x.id===id; })[0]; if(m && istGew(m) && !m.ausgeblendet) L.push(esc(m.name)+" ("+(m.typ==="hoch"?"höherer":"niedrigerer")+" Wert besser)"); });
-      return L.length ? '<span class="note sichthinw"><b>So zählt das:</b> Diese Kennzahl gehört zur Gruppe „'+esc(G.name)+'“. Die Seite wertet dort schon: '+L.join(", ")+'. Die Gruppe zählt weiter nur als <b>eine</b> Kennzahl. Deine Wahl wird in ihr Mittel der Plätze eingerechnet und zählt nicht zusätzlich. Wählst du die entgegengesetzte Richtung, widerspricht deine Wertung der der Seite.</span>' : ""; };
+      return L.length ? '<span class="note sichthinw"><b>So zählt das:</b> Diese Kennzahl gehört zur Gruppe „'+esc(G.name)+'“. Die Seite wertet dort schon: '+L.join(", ")+'.</span>' : ""; };
     var zeile = function(i){ var d = S[i.id]||"", r = R.res.filter(function(x){ return x.i===i; })[0];
         var pd = r && r.vor!=null ? r.vor - r.jetzt : null, pdt = pd==null ? "" : pd===0 ? "Platz unverändert" : (pd>0 ? "Platz "+pd+" besser" : "Platz "+(-pd)+" schlechter");
         var wt = r && r.tr ? (r.tr==="gleich" ? "Wert nahezu unverändert" : "Wert "+(r.tr==="besser" ? '<b class="good">zu deinen Gunsten verändert</b>' : '<b class="bad">zu deinen Ungunsten verändert</b>')) : "";
