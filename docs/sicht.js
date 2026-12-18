@@ -10,8 +10,8 @@ window.sichtInit = function(){
   var zst = document.getElementById("zst");
   var mk = function(cls){ var b = document.createElement("button"); b.type = "button"; b.className = cls; b.setAttribute("aria-expanded","false"); b.textContent = "Meine Sicht"; return b; };
   var btn = mk("csvb"); btn.id = "sichtbtn"; fb.appendChild(document.createTextNode(" ")); fb.appendChild(btn);
-  var btn2 = null; if(zst){ btn2 = mk("sichtnav"); btn2.id = "sichtbtn2"; var ic = zst.querySelector(".info"); if(ic) zst.insertBefore(btn2, ic); else zst.appendChild(btn2); }
-  var box = document.createElement("div"); box.id = "sichtbox"; box.className = "card sichtbox"; box.hidden = true; var anker = zst || leiste; anker.parentNode.insertBefore(box, anker.nextSibling);
+  var btn2 = null; if(false && zst){ btn2 = mk("sichtnav"); btn2.id = "sichtbtn2"; var ic = zst.querySelector(".info"); if(ic) zst.insertBefore(btn2, ic); else zst.appendChild(btn2); }
+  var box = document.createElement("div"); box.id = "sichtbox"; box.className = "card sichtbox"; box.hidden = true; var anker = document.getElementById("zahlen") || zst || leiste; anker.parentNode.insertBefore(box, anker.nextSibling);
   // Platz aus Sicht der Wahl: Platz 1 = bester Wert nach eigener Richtung
   var meinPlatz = function(i, r, d){ var niedrigEins = i.beste.value < i.schlechteste.value; var wantLow = d==="n"; return (niedrigEins===wantLow) ? r : i.anzahlLaender + 1 - r; };
   var normMean = function(a){ return a.length ? a.reduce(function(s,x){ return s+x; },0)/a.length*27 : null; };
@@ -151,9 +151,9 @@ window.sichtInit = function(){
   var teaser = document.createElement("div"); teaser.className = "sichtteaser"; box.parentNode.insertBefore(teaser, box);
   function teaserRender(){
     var ge = cand.filter(function(i){ return S[i.id]==="h"||S[i.id]==="n"; }).length, res = "";
-    if(ge){ try{ var E = rangEU(), at = E && E.mit.filter(function(x){ return x.code==="AT"; })[0], at0 = E && E.std.filter(function(x){ return x.code==="AT"; })[0]; if(at && at0) res = ' <b>Mit deiner Sicht liegt Österreich im Durchschnittsranking auf Platz '+at.pl+' von '+E.mit.length+'</b> (Standard: Platz '+at0.pl+'). Du hast '+ge+' von '+cand.length+' gewählt.'; }catch(e){} }
+    if(ge){ try{ var E = rangEU(), at = E && E.mit.filter(function(x){ return x.code==="AT"; })[0], at0 = E && E.std.filter(function(x){ return x.code==="AT"; })[0]; if(at && at0) res = ' <b>Mit deiner Sicht liegt Österreich im Durchschnittsranking auf Platz '+at.pl+' von '+E.mit.length+'</b> (Standard: Platz '+at0.pl+'). Du hast '+ge+' Kennzahl'+(ge===1?'':'en')+' gewählt.'; }catch(e){} }
     teaser.hidden = !box.hidden;
-    teaser.innerHTML = '<div class="stx"><b>Siehst du das anders?</b> Die Seite wertet nur dort, wo die Richtung unstrittig ist. Bei '+cand.length+' Kennzahlen entscheidest du selbst, was besser ist.'+res+'</div><button type="button" class="csvb" id="sichtteaserbtn">'+(ge?'Meine Sicht ansehen und ändern':'Meine Sicht festlegen')+'</button>';
+    teaser.innerHTML = '<div class="stx"><b>Siehst du das anders?</b> Die Seite wertet nur dort, wo die Richtung unstrittig ist. Bei den Kennzahlen ohne Wertung entscheidest du selbst, was besser ist.'+res+'</div><button type="button" class="csvb" id="sichtteaserbtn">'+(ge?'Meine Sicht ansehen und ändern':'Meine Sicht festlegen')+'</button>';
   }
   teaser.addEventListener("click", function(e){ if(e.target.closest("#sichtteaserbtn")) toggle(); });
   btn.addEventListener("click", toggle); if(btn2) btn2.addEventListener("click", toggle);

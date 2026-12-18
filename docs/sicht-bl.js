@@ -116,9 +116,9 @@ window.sichtBLInit = function(){
   var teaser = document.createElement("div"); teaser.className = "sichtteaser"; box.parentNode.insertBefore(teaser, box);
   function teaserRender(){
     var ge = cand.filter(function(i){ return S[i.id]==="h"||S[i.id]==="n"; }).length, res = "";
-    if(ge) res = ' Du hast '+ge+' von '+cand.length+' gewählt.';
+    if(ge) res = ' Du hast '+ge+' Kennzahl'+(ge===1?'':'en')+' gewählt.';
     teaser.hidden = !box.hidden;
-    teaser.innerHTML = '<div class="stx"><b>Siehst du das anders?</b> Die Seite wertet nur dort, wo die Richtung unstrittig ist. Bei '+cand.length+' Kennzahlen entscheidest du selbst, was besser ist.'+res+'</div><button type="button" class="csvb" id="sichtteaserbtn">'+(ge?'Meine Sicht ansehen und ändern':'Meine Sicht festlegen')+'</button>';
+    teaser.innerHTML = '<div class="stx"><b>Siehst du das anders?</b> Die Seite wertet nur dort, wo die Richtung unstrittig ist. Bei den Kennzahlen ohne Wertung entscheidest du selbst, was besser ist.'+res+'</div><button type="button" class="csvb" id="sichtteaserbtn">'+(ge?'Meine Sicht ansehen und ändern':'Meine Sicht festlegen')+'</button>';
   }
   teaser.addEventListener("click", function(e){ if(e.target.closest("#sichtteaserbtn")) toggle(); });
   b1.addEventListener("click", function(){ toggle(); }); b2.addEventListener("click", function(){ toggle(); });
