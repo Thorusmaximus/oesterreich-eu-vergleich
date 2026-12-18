@@ -63,15 +63,19 @@
       var seit = kids.filter(function(c){ return /^Seit Amtsantritt/.test(titel(c)); })[0];
       var kc2 = app.querySelector(".ekarte");
       var extra = kids.filter(function(c){ return /^(Nur Österreich|So setzt sich|Österreich \d{4} \(nationale)/.test(titel(c)); });
-      var keep = [main, seit, verlauf, kc2].concat(extra).filter(Boolean);
+      var hcn = app.querySelector(".profihinw"); var keep = [main, seit, verlauf, kc2, hcn].concat(extra).filter(Boolean);
       var box = app.querySelector(".profi");
       if(!box){ box = document.createElement("section"); box.className = "profi"; box.id = "profi"; box.innerHTML = '<h2 class="profih">Für Profis <small>Daten, Methodik und Quellen im Detail</small></h2>'; app.appendChild(box);
       }
       // Hinweise aus der Hauptkarte in den Profi-Bereich
-      if(!box.querySelector(".profihinw")){
+      if(!app.querySelector(".profihinw")){
         var ps = Array.prototype.slice.call(main.querySelectorAll(":scope > p.note, :scope > p.altdaten, :scope > p.umfr, :scope > .umfr"));
         ps = ps.filter(function(p){ return !/^Stand:/.test(p.textContent.trim()) && !/Zuständigkeit/.test(p.textContent); });
-        if(ps.length){ var hc = document.createElement("div"); hc.className = "card profihinw"; hc.innerHTML = '<h2>Zu dieser Kennzahl</h2>'; ps.forEach(function(p){ hc.appendChild(p); }); box.appendChild(hc); }
+        if(ps.length){ var hc = document.createElement("div"); hc.className = "card profihinw"; hc.innerHTML = '<h2>Zu dieser Kennzahl</h2>';
+          // Kurz und für alle oben: die ersten Hinweise bis ca. 300 Zeichen; längere technische Hinweise bleiben im Profi-Bereich
+          var len = 0, rest = []; ps.forEach(function(p, k){ var l = p.textContent.trim().length; if(k===0 || len + l <= 300){ hc.appendChild(p); len += l; } else rest.push(p); });
+          app.insertBefore(hc, box);
+          if(rest.length){ var hr = document.createElement("div"); hr.className = "card profihinw2"; hr.innerHTML = '<h2>Weitere Hinweise zur Kennzahl</h2>'; rest.forEach(function(p){ hr.appendChild(p); }); box.appendChild(hr); } }
       }
       var idx = kids.indexOf(main);
       kids.forEach(function(c, k){
@@ -80,7 +84,7 @@
       });
       // Reihenfolge oben: Hauptkarte, Seit Amtsantritt, Verlauf, Karte
       var cur = box;
-      [seit, verlauf, kc2].filter(Boolean).reverse().forEach(function(c){ if(cur.previousElementSibling!==c) app.insertBefore(c, cur); cur = c; });
+      [app.querySelector(".profihinw"), seit, verlauf, kc2].filter(Boolean).reverse().forEach(function(c){ if(cur.previousElementSibling!==c) app.insertBefore(c, cur); cur = c; });
     } finally { busy = false; obs.takeRecords(); obs.observe(app,{childList:true}); }
   }
   lauf();
