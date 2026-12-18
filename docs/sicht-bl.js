@@ -57,6 +57,10 @@ window.sichtBLInit = function(){
     G.ids.forEach(function(id){ var m = IND.filter(function(x){ return x.id===id; })[0]; if(m && istGew(m)) L.push(esc(m.name)+" ("+(m.typ==="hoch"?"höherer":"niedrigerer")+" Wert besser)"); });
     return L.length ? '<span class="note sichthinw"><b>So zählt das:</b> Diese Kennzahl gehört zur Gruppe „'+esc(g)+'“. Die Seite wertet dort schon: '+L.join(", ")+'. Die Gruppe zählt weiter nur als <b>eine</b> Kennzahl. Deine Wahl wird in ihr Mittel der Plätze eingerechnet und zählt nicht zusätzlich. Wählst du die entgegengesetzte Richtung, widerspricht deine Wertung der der Seite.</span>' : ""; };
   var NUR = false;
+  var DIRTY = false;
+  function dirtyBar(){ DIRTY = true; if(document.getElementById("sichtdirty")) return; var d = document.createElement("div"); d.id = "sichtdirty"; d.className = "sichtdirty"; d.innerHTML = '<span><b>Änderungen gespeichert.</b> Die Seite rechnet erst nach dem Übernehmen damit neu.</span><button type="button" class="csvb" id="sichtapply">Übernehmen (Seite lädt neu)</button>'; box.appendChild(d); }
+  function setzeKnoepfe(w, v){ w.querySelectorAll("button").forEach(function(b){ var bv = b.dataset.d!=null ? b.dataset.d : b.dataset.gd; var an = bv===v; b.classList.toggle("on", an); b.setAttribute("aria-pressed", String(an)); }); }
+
   function render(){
     var R = rechne(), gr = {}; cand.forEach(function(i){ (gr[i.gruppe||"Weitere"] = gr[i.gruppe||"Weitere"] || []).push(i); });
     var h = '<h2>Meine Sicht'+(window.infoIcon?infoIcon("Die Seite wertet manche Kennzahlen bewusst nicht, weil die gewünschte Richtung Ansichtssache ist oder der Wert stark von der Struktur des Landes abhängt. Hier legst du selbst fest, ob ein höherer oder niedrigerer Wert für dich besser ist. Die Auswahl gilt nur für diese Ansicht, bleibt in deinem Browser gespeichert und verändert das Gesamtbild der Standardansicht nicht."):"")+'</h2>'
@@ -94,6 +98,7 @@ window.sichtBLInit = function(){
     h += '<p id="sichtresetp"><button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button></p>';
     box.innerHTML = h;
     if(typeof teaserRender==="function") teaserRender();
+    if(DIRTY) dirtyBar();
     box.classList.toggle("sichtnur", NUR); if(NUR) box.querySelectorAll("details.sichtg:not(.sichteu):not(.sichtgrk), details.sichtein").forEach(function(d){ d.open = true; });
   }
   var toggle = function(still){ box.hidden = !box.hidden; window.__sichtBLOffen = !box.hidden; [b1,b2].forEach(function(x){ x.setAttribute("aria-expanded", String(!box.hidden)); x.classList.toggle("on", !box.hidden); }); if(!box.hidden){ render(); if(still!==true) box.scrollIntoView({behavior:"smooth",block:"nearest"}); }  if(typeof teaserRender==="function" && typeof teaser!=="undefined" && teaser) teaserRender(); };
@@ -104,12 +109,13 @@ window.sichtBLInit = function(){
     if(t.id==="sichtnur"){ NUR = !NUR; render(); var q = document.getElementById("sichtnur"); if(q) q.scrollIntoView({block:"nearest"}); return; }
     if(t.id==="sichtreset"){ var rp=document.getElementById("sichtresetp"); if(rp) rp.innerHTML='Wirklich die ganze Auswahl zurücksetzen? <button type="button" class="csvb" id="sichtresetja">Ja, zurücksetzen</button> <button type="button" class="csvb" id="sichtresetnein">Abbrechen</button>'; return; }
     if(t.id==="sichtresetnein"){ var rq=document.getElementById("sichtresetp"); if(rq) rq.innerHTML='<button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button>'; return; }
-    if(t.id==="sichtresetja"){ S = {}; save(); if(window.sichtGlobalBLAn&&window.sichtGlobalBLAn()){ stashPos(); location.reload(); return; } render(); return; }
+    if(t.id==="sichtapply"){ stashPos(); location.reload(); return; }
+    if(t.id==="sichtresetja"){ S = {}; save(); if(window.sichtGlobalBLAn&&window.sichtGlobalBLAn()){ box.querySelectorAll(".sichtw").forEach(function(w){ setzeKnoepfe(w,"x"); }); var rr = document.getElementById("sichtresetp"); if(rr) rr.innerHTML = '<button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button>'; dirtyBar(); return; } render(); return; }
     var z = t.closest(".sichtz"); if(!z) return;
     if(t.dataset.gd!=null){ var v = t.dataset.gd; cand.forEach(function(c){ if(gid(c.id)===z.dataset.gruppe){ if(v==="x") delete S[c.id]; else S[c.id] = INVERS[c.id] ? (v==="h"?"n":"h") : v; } }); }
     else if(t.dataset.d!=null){ if(t.dataset.d==="x") delete S[z.dataset.id]; else S[z.dataset.id] = t.dataset.d; }
     else return;
-    save(); if(window.sichtGlobalBLAn&&window.sichtGlobalBLAn()){ stashPos(); location.reload(); return; }
+    save(); if(window.sichtGlobalBLAn&&window.sichtGlobalBLAn()){ var wv = t.dataset.d!=null ? t.dataset.d : t.dataset.gd; var ww = t.closest(".sichtw"); if(ww) setzeKnoepfe(ww, wv); dirtyBar(); return; }
     var key = function(d){ var m = d.querySelector("summary"); return m ? m.textContent.slice(0,50) : ""; }, open = {}; box.querySelectorAll("details").forEach(function(d){ open[key(d)] = d.open; }); render(); box.querySelectorAll("details").forEach(function(d){ var k = key(d); if(k in open) d.open = open[k]; });
   });
 
