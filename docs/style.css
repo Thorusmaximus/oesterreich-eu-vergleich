@@ -986,3 +986,10 @@ details.sust[open]>summary .vorsch{display:none}
 .vhint{margin:2px 0 6px}
 
 .sichterkl{margin:8px 0;padding:8px 12px;border-left:3px solid var(--line);font-size:.9rem}.sichterkl ol{margin:4px 0 0;padding-left:20px}.sichterkl li{margin:3px 0}
+
+.sichtg.sichteu{border-top:0;padding:4px 0}
+.sichteu>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 16px;border:1.5px solid var(--eu,#93acff);border-radius:12px;background:rgba(147,172,255,.12);color:var(--eu,#93acff);font-weight:800;cursor:pointer}
+.sichteu>summary::-webkit-details-marker{display:none}
+.sichteu>summary::after{content:"▼";font-size:.8em}
+.sichteu[open]>summary::after{content:"▲"}
+.sichteu[open]>summary{margin-bottom:8px}
