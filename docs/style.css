@@ -993,5 +993,4 @@ details.sust[open]>summary .vorsch{display:none}
 .sichteu>summary::after{content:"▼";font-size:.8em}
 .sichteu[open]>summary::after{content:"▲"}
 .sichteu[open]>summary{margin-bottom:8px}
-.sichtgrk.sichteu{margin:6px 0}
-.sichtgrk.sichteu .sgt{min-width:0;font-weight:600}.sichtgrk.sichteu .sgt b{font-weight:800}.sichtgrk.sichteu .sgt small{font-weight:600;opacity:.85}
+.sichtgrk{padding:4px 0}.sichtgrk>summary{cursor:pointer;padding:4px 0}.sichtgrk .sgt small{opacity:.8}
