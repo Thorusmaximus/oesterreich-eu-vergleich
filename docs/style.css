@@ -1001,3 +1001,7 @@ details.sust[open]>summary .vorsch{display:none}
 .sichtnur .sichtz[data-gew]{display:none}.sichtnur .sichtgr:not(:has(.sichtz:not([data-gew]))){display:none}.sichtnur details.sichtg:not(.sichteu):not(.sichtgrk):not(:has(.sichtz:not([data-gew]))){display:none}
 .sichtteaser{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0;padding:12px 14px;border:1.5px solid #93acff;border-radius:12px;background:rgba(147,172,255,.12)}.sichtteaser[hidden]{display:none}.sichtteaser .stx{flex:1 1 260px;font-size:.95em;line-height:1.45}.sichtteaser .csvb{border-color:#93acff;font-weight:700}
 @media(min-width:601px){.blhero .sichtteaser{max-width:calc(100% - 500px);min-width:380px}}
+/* Bundesländer-Hero Desktop: Verlauf nur im leeren Bereich links der Landschaft, damit alle Wappen gleich deutlich sind */
+@media(min-width:900px){.hero>.heroart.blart.bls{width:min(75%,640px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}}
+@media(min-width:601px) and (max-width:899px){.hero>.heroart.blart.bls{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%);mask-image:linear-gradient(90deg,transparent,#000 8%)}}
+@media(min-width:601px){.hero>.heroart.blart.bls{top:auto;bottom:8px;height:150px}.blhero .sichtteaser{max-width:calc(100% - 520px)}}
