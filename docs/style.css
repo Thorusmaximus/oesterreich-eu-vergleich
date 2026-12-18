@@ -994,3 +994,6 @@ details.sust[open]>summary .vorsch{display:none}
 .sichteu[open]>summary::after{content:"▲"}
 .sichteu[open]>summary{margin-bottom:8px}
 .sichtgrk{padding:4px 0}.sichtgrk>summary{cursor:pointer;padding:4px 0}.sichtgrk .sgt small{opacity:.8}
+#sichtband{position:sticky;top:0;z-index:60;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 14px;background:#1d2d57;color:#e8eeff;border-bottom:2px solid var(--eu,#93acff);font-size:.85rem}
+#sichtband button{font:inherit;font-weight:700;color:#fff;background:transparent;border:1.5px solid #93acff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.sichtglob{margin:10px 0;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px}.sichtglob label{display:flex;gap:8px;align-items:center;cursor:pointer}.sichtglob input{width:18px;height:18px}.sichtglob .note{display:block;margin-top:4px}

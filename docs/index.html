@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=67f6759b">
+<link rel="stylesheet" href="style.css?v=610fbf21">
 </head>
 <body>
 <main>
@@ -45,7 +45,7 @@
 <script src="daten.js"></script>
 <script src="deko.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=1ce55ab4"></script>
+<script src="common.js?v=d8443e2f"></script>
 <script src="sicht.js"></script>
 <script>
 var app = document.getElementById("app");
@@ -351,6 +351,18 @@ else {
       var L=Object.keys(S).map(function(k){ var s=S[k], q=P[k]; return {code:k,name:s.name,avg:s.sum/s.n*27,n:s.n,dl:(q && q.n>=10) ? (q.a-q.b)/q.n : null}; }).filter(function(x){ return x.n>=Math.max(10,N*0.6); }).sort(function(a,b){ return a.avg-b.avg; });
       if(L.length<10) return;
       window.AVGBASIS={S:S,N:N,L:L,GM:GM};
+      if(window.SICHT_N){ // „Meine Sicht“ ist auf die ganze Seite angewendet: Die Auswahl-Box braucht weiter das Standard-Ranking ohne die eigene Wertung
+        var S0={}, N0=0, GM0={}, mean0=function(v){ return v.reduce(function(x,y){return x+y;},0)/v.length; };
+        gruppiere(D.indikatoren.concat(versteckt).filter(neuGenug)).forEach(function(i){ if(!i.typ || (i.typ==="neutral"||i.zaehltNicht) || i.trendNeutral || !i.anzahlLaender || !(i.laender||[]).length) return;
+          var ms=(i.mem||[i]).filter(function(x){ return !x.sichtOrig; }); if(!ms.length) return; N0++; var per={};
+          ms.forEach(function(x){ if(!x.anzahlLaender) return; (x.laender||[]).forEach(function(c){ if(c.rank==null) return; var r=(c.rankMid!=null?c.rankMid:c.rank)/x.anzahlLaender; (per[c.code]=per[c.code]||{name:c.name,v:[]}).v.push(r);
+            if(i.grp){ var g=GM0[i.grp]||(GM0[i.grp]={}), q=g[c.code]||(g[c.code]={sum:0,n:0}); q.sum+=r; q.n++; } }); });
+          Object.keys(per).forEach(function(code){ var s0=S0[code]||(S0[code]={name:per[code].name,sum:0,n:0}); s0.sum+=mean0(per[code].v); s0.n++; }); });
+        var r10=function(v){ return Math.round(v*10)/10; };
+        var L0=Object.keys(S0).map(function(k){ var q=S0[k]; return {code:k,name:q.name,avg:q.sum/q.n*27,n:q.n}; }).filter(function(x){ return x.n>=Math.max(10,N0*0.6); }).sort(function(a,b){ return a.avg-b.avg; });
+        L0.forEach(function(x){ x.pl=L0.filter(function(y){ return r10(y.avg)<r10(x.avg); }).length+1; });
+        window.AVGBASIS={S:S0,N:N0,L:L0,GM:GM0};
+      }
       var r1=function(v){ return Math.round(v*10)/10; };
       L.forEach(function(x){ x.pl=L.filter(function(y){ return r1(y.avg)<r1(x.avg); }).length+1; }); // gleicher angezeigter Ø = gleicher (besserer) Platz
       var atPl=L.filter(function(x){return x.code==="AT";})[0].pl;

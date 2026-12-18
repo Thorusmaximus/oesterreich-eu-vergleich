@@ -7,8 +7,8 @@ window.sichtBLInit = function(){
   var save = function(){ try{ localStorage.setItem("sichtBL", JSON.stringify(S)); }catch(e){} };
   var IND = B.indikatoren.filter(function(i){ return !i.ausgeblendet; });
   var mitRang = function(i){ return (i.laender||[]).filter(function(z){ return z.rang!=null; }); };
-  var istGew = function(i){ return i.typ && i.typ!=="neutral"; };
-  var cand = IND.filter(function(i){ return i.typ==="neutral" && mitRang(i).length>=8 && i.anzahl; });
+  var istGew = function(i){ return i.typ && i.typ!=="neutral" && !i.sichtOrig; };
+  var cand = IND.filter(function(i){ return (i.typ==="neutral"||i.sichtOrig) && mitRang(i).length>=8 && i.anzahl; });
   if(!cand.length) return;
   var ZS = B.zusammen || [], gid = function(id){ for(var k=0;k<ZS.length;k++) if(ZS[k].ids.indexOf(id)>=0) return ZS[k].name; return null; };
   // Kennzahlen, deren höherer Wert das Gegenteil der anderen Mitglieder ihrer Gruppe bedeutet (Rückgang statt Ausstoß, Wegzug statt Zuzug, Preis statt Anteil)
@@ -60,6 +60,7 @@ window.sichtBLInit = function(){
     var R = rechne(), gr = {}; cand.forEach(function(i){ (gr[i.gruppe||"Weitere"] = gr[i.gruppe||"Weitere"] || []).push(i); });
     var h = '<h2>Meine Sicht'+(window.infoIcon?infoIcon("Die Seite wertet manche Kennzahlen bewusst nicht, weil die gewünschte Richtung Ansichtssache ist oder der Wert stark von der Struktur des Landes abhängt. Hier legst du selbst fest, ob ein höherer oder niedrigerer Wert für dich besser ist. Die Auswahl gilt nur für diese Ansicht, bleibt in deinem Browser gespeichert und verändert das Gesamtbild der Standardansicht nicht."):"")+'</h2>'
       + '<p>Bei den Kennzahlen unten wertet die Seite nicht. <b>Sag, was für dich besser ist</b>: Die Seite rechnet dann das Gesamtbild der Bundesländer mit deiner Wertung neu. Die Auswahl hier gilt für die Bundesländer, nicht für die Startseite.</p>'
+      + '<div class="sichtglob"><label><input type="checkbox" id="sichtglob"'+(window.sichtGlobalBLAn&&window.sichtGlobalBLAn()?' checked':'')+'> <b>Meine Sicht auf die ganzen Bundesländer-Seiten anwenden</b></label><span class="note">Dann gelten deine Auswahlen auch in den Kacheln, im Gesamtbild und in der Entwicklung seit Antritt (Landesregierung und Bundesregierung), auch auf den Seiten der einzelnen Länder und kennzahlen. Nur die Städte-Tabelle bleibt Standard. Ein Hinweisband oben zeigt, dass es aktiv ist. Die Seite lädt dabei neu.</span></div>'
       + '<div class="sichterkl"><b>So rechnet die Seite</b><ol><li>Jede Kennzahl bekommt einen Platz unter den Bundesländern (Platz 1 = bester Wert). Das Gesamtbild ist der Durchschnitt dieser Plätze, jede Kennzahl zählt gleich viel.</li><li>Zusammengehörige Kennzahlen zählen <b>zusammen nur als eine</b>, mit dem Mittel ihrer Plätze, damit ein Thema nicht mehrfach zählt.</li><li>Deine Auswahl kommt zu den Kennzahlen mit Wertung dazu, aber <b>Gruppen bleiben Gruppen</b>: Gehört eine gewählte Kennzahl zu einer Gruppe, wird sie in deren Mittel der Plätze eingerechnet, die Gruppe zählt weiter nur einmal. Nur Kennzahlen ohne Gruppe zählen zusätzlich einzeln.</li><li>Die Standardansicht bleibt unverändert, deine Auswahl gilt nur für dich in diesem Browser.</li></ol></div>';
     if(R.nk){
       var rows = B.laender.filter(function(l){ return R.a[l.code]!=null; }).sort(function(x,y){ return R.a[x.code]-R.a[y.code]; });
@@ -96,13 +97,29 @@ window.sichtBLInit = function(){
     var t = e.target.closest("button"); if(!t) return;
     if(t.id==="sichtzu"){ toggle(); b2.scrollIntoView({behavior:"smooth",block:"center"}); return; }
     if(t.id==="sichtgrzu"){ box.querySelectorAll("details").forEach(function(d){ d.open = false; }); return; }
-    if(t.id==="sichtreset"){ S = {}; save(); render(); return; }
+    if(t.id==="sichtreset"){ S = {}; save(); if(window.sichtGlobalBLAn&&window.sichtGlobalBLAn()){ stashPos(); location.reload(); return; } render(); return; }
     var z = t.closest(".sichtz"); if(!z) return;
     if(t.dataset.gd!=null){ var v = t.dataset.gd; cand.forEach(function(c){ if(gid(c.id)===z.dataset.gruppe){ if(v==="x") delete S[c.id]; else S[c.id] = INVERS[c.id] ? (v==="h"?"n":"h") : v; } }); }
     else if(t.dataset.d!=null){ if(t.dataset.d==="x") delete S[z.dataset.id]; else S[z.dataset.id] = t.dataset.d; }
     else return;
-    save(); var key = function(d){ var m = d.querySelector("summary"); return m ? m.textContent.slice(0,50) : ""; }, open = {}; box.querySelectorAll("details").forEach(function(d){ open[key(d)] = d.open; }); render(); box.querySelectorAll("details").forEach(function(d){ var k = key(d); if(k in open) d.open = open[k]; });
+    save(); if(window.sichtGlobalBLAn&&window.sichtGlobalBLAn()){ stashPos(); location.reload(); return; }
+    var key = function(d){ var m = d.querySelector("summary"); return m ? m.textContent.slice(0,50) : ""; }, open = {}; box.querySelectorAll("details").forEach(function(d){ open[key(d)] = d.open; }); render(); box.querySelectorAll("details").forEach(function(d){ var k = key(d); if(k in open) d.open = open[k]; });
   });
   b1.addEventListener("click", function(){ toggle(); }); b2.addEventListener("click", function(){ toggle(); });
   if(window.__sichtBLOffen){ box.hidden = true; toggle(true); }
+  // Neu laden (Schalter, Auswahl bei aktiver Übernahme): Ansicht an derselben Stelle wieder öffnen
+  var PK = "sichtPosBL", dkey = function(d){ var m = d.querySelector("summary"); return m ? m.textContent.slice(0,50) : ""; };
+  function stashPos(){ try{ var o = []; box.querySelectorAll("details").forEach(function(d){ if(d.open) o.push(dkey(d)); }); sessionStorage.setItem(PK, JSON.stringify({y:window.scrollY, o:o, t:Date.now()})); }catch(err){} }
+  box.addEventListener("click", function(e){ if(e.target.closest("a[href]")) stashPos(); });
+  box.addEventListener("change", function(e){ if(!e.target || e.target.id!=="sichtglob") return;
+    try{ if(e.target.checked) localStorage.setItem("sichtGlobalBL","1"); else localStorage.removeItem("sichtGlobalBL"); }catch(err){}
+    stashPos(); location.reload(); });
+  try{ var sp = JSON.parse(sessionStorage.getItem(PK)||"null"), nv = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    sessionStorage.removeItem(PK);
+    if(sp && nv && (nv.type==="back_forward"||nv.type==="reload") && Date.now()-sp.t < 6*36e5){
+      if(box.hidden) toggle(true);
+      box.querySelectorAll("details").forEach(function(d){ d.open = sp.o.indexOf(dkey(d))>=0; });
+      if("scrollRestoration" in history) history.scrollRestoration = "manual";
+      [0,150,400,900,1600].forEach(function(ms){ setTimeout(function(){ window.scrollTo(0, sp.y); }, ms); }); }
+  }catch(err){}
 };

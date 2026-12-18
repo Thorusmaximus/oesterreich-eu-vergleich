@@ -331,7 +331,7 @@ window.csvAlleAT = function(){
   var D=window.DATEN, base=location.href.replace(/[^\/]*([?#].*)?$/,""), W={hoch:"höher ist besser",niedrig:"niedriger ist besser",neutral:"ohne Wertung"};
   var rows=[["Gruppe","Kennzahl","ID","Einheit","Datenstand","Wert Österreich","EU-Durchschnitt","Platz","Länder verglichen","Wertung","Trend (Urteil)","Platz bei Amtsantritt","Quelle","Quellenqualität","Link"]];
   D.indikatoren.forEach(function(i){ var o=i.oesterreich||{}, ss=i.seitStart||{};
-    var wt=(i.typ==="neutral"||i.trendNeutral)?"ohne Wertung":(W[i.typ]||"ohne Wertung");
+    var wt=(i.typ==="neutral"||i.trendNeutral)?"ohne Wertung":((i.sichtOrig?"Meine Sicht: ":"")+(W[i.typ]||"ohne Wertung"));
     var qu=i.quelleName||(i.datensatz?"Eurostat, Datensatz "+i.datensatz:(i.quelle||D.quelle));
     rows.push([i.gruppe||"",i.name,i.id,i.einheit||i.suffix||"",i.periode||"",csvZahl(o.wert),csvZahl(i.eu),o.rang==null?"":o.rang,i.anzahlLaender||"",wt,o.urteil||"",ss.rang==null?"":ss.rang,qu,window.qualitaet(i)[0],base+"indikator.html?id="+encodeURIComponent(i.id)]); });
   csvDownload(rows,"oesterreich-eu-vergleich-"+D.aktualisiert+".csv");
@@ -343,3 +343,41 @@ window.csvAlleBL = function(){
     (i.laender||[]).forEach(function(l){ rows.push([l.name,l.code,i.gruppe||"",i.name,i.id,i.einheit||i.suffix||"",i.periode||"",csvZahl(l.wert),l.rang==null?"":l.rang,i.vorPeriode||"",csvZahl(l.wertVor),l.rangVor==null?"":l.rangVor,wt,ZL[i.zustaendig]||"",qu,window.qualitaet(i,true)[0]]); }); });
   csvDownload(rows,"bundeslaender-"+B.aktualisiert+".csv");
 };
+
+/* „Meine Sicht“ für die ganze Seite (Österreich): Kennzahlen ohne Wertung, bei denen man eine Richtung gewählt hat, werden beim Laden der Seite wie Kennzahlen mit Wertung behandelt.
+   Nur wenn der Schalter an ist (localStorage "sichtGlobal"). Die Rohdaten bleiben unverändert, es wird nur die Wertung (Richtung, Platz, Urteil) im Browser umgerechnet. */
+window.sichtGlobalAn = function(){ try{ return localStorage.getItem("sichtGlobal")==="1"; }catch(e){ return false; } };
+window.sichtUmrechnen = function(i, d){
+  var n = i.anzahlLaender, hoch = d==="h", lowFirst = i.beste.value < i.schlechteste.value, flip = lowFirst !== (d==="n");
+  var U = function(u){ return u==="höher" ? (hoch?"besser":"schlechter") : u==="niedriger" ? (hoch?"schlechter":"besser") : u; };
+  var fl = function(o, kr, km, nn){ if(!o) return; if(o[kr]!=null) o[kr] = nn+1-o[kr]; if(o[km]!=null) o[km] = nn+1-o[km]; };
+  i.sichtOrig = d; i.typ = hoch ? "hoch" : "niedrig"; i.trendNeutral = false;
+  i.rangText = "Platz 1 = "+(hoch?"höchster":"niedrigster")+" Wert (nach deiner Sicht)";
+  var o = i.oesterreich, s = i.seitStart;
+  if(o) o.urteil = U(o.urteil);
+  if(s){ s.urteilRoh = s.urteil; s.urteil = U(s.urteil); if(s.euVeraenderung!=null && s.veraenderung!=null){ var rel = (hoch?1:-1)*(s.veraenderung - s.euVeraenderung), sw = i.schwelle||0; s.euUrteil = rel > sw ? "besser" : rel < -sw ? "schlechter" : "unverändert"; } }
+  [i.beste, i.schlechteste].concat(i.laender||[]).forEach(function(c){ if(c && c.urteil) c.urteil = U(c.urteil); });
+  if(!flip) return;
+  fl(o, "rang", "rangMid", n); if(o && o.rangVorher!=null) o.rangVorher = n+1-o.rangVorher;
+  if(s) fl(s, "rang", "rangMid", s.n||n);
+  var ns = (s && s.n) || n;
+  [i.beste, i.schlechteste].concat(i.laender||[]).forEach(function(c){ if(!c) return; fl(c, "rank", "rankMid", n); fl(c, "rankStart", "rankStartMid", ns); });
+  (i.rangVerlauf||[]).forEach(function(p){ if(p && p.rang!=null) p.rang = (p.n||n)+1-p.rang; });
+  (i.rangVergleich||[]).forEach(function(p){ if(p){ var q = p.n||n; fl(p, "rang", "rangMid", q); } });
+  var b = i.beste; i.beste = i.schlechteste; i.schlechteste = b;
+  (i.laender||[]).sort(function(a,c){ return (a.rank==null?999:a.rank)-(c.rank==null?999:c.rank) || String(a.name).localeCompare(c.name,"de"); });
+};
+(function(){
+  var D = window.DATEN; if(!D || !Array.isArray(D.indikatoren) || !D.indikatoren.length || !D.indikatoren[0].oesterreich) return;
+  var S = {}; try{ S = JSON.parse(localStorage.getItem("sicht")||"{}")||{}; }catch(e){}
+  window.SICHT_N = 0;
+  if(!window.sichtGlobalAn()) return;
+  D.indikatoren.forEach(function(i){ var d = S[i.id];
+    if(i.typ==="neutral" && (d==="h"||d==="n") && !i.ausgeblendet && !i.zaehltNicht && i.oesterreich && i.oesterreich.rang && i.anzahlLaender && i.beste && i.schlechteste && !i.ohneTrend){ window.sichtUmrechnen(i, d); window.SICHT_N++; } });
+  if(!window.SICHT_N) return;
+  var band = function(){ if(document.getElementById("sichtband")) return; var b = document.createElement("div"); b.id = "sichtband"; b.setAttribute("role","status");
+    b.innerHTML = '<span><b>Meine Sicht ist aktiv</b> für '+window.SICHT_N+' Kennzahl'+(window.SICHT_N===1?'':'en')+': Plätze, Stärken, Durchschnittsranking und Zähler enthalten deine eigene Wertung und weichen von der Standardwertung ab.</span> <button type="button" id="sichtbandaus">Ausschalten</button>';
+    document.body.insertBefore(b, document.body.firstChild);
+    document.getElementById("sichtbandaus").onclick = function(){ try{ localStorage.removeItem("sichtGlobal"); }catch(e){} location.reload(); }; };
+  if(document.body) band(); else document.addEventListener("DOMContentLoaded", band);
+})();
