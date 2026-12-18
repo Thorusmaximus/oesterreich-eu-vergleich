@@ -56,10 +56,12 @@ window.sichtBLInit = function(){
   var hinweis = function(i){ var g = gid(i.id); if(!g || !gruppeHatGew[g]) return ""; var G = ZS.filter(function(x){ return x.name===g; })[0], L = [];
     G.ids.forEach(function(id){ var m = IND.filter(function(x){ return x.id===id; })[0]; if(m && istGew(m)) L.push(esc(m.name)+" ("+(m.typ==="hoch"?"höherer":"niedrigerer")+" Wert besser)"); });
     return L.length ? '<span class="note sichthinw"><b>So zählt das:</b> Diese Kennzahl gehört zur Gruppe „'+esc(g)+'“. Die Seite wertet dort schon: '+L.join(", ")+'. Die Gruppe zählt weiter nur als <b>eine</b> Kennzahl. Deine Wahl wird in ihr Mittel der Plätze eingerechnet und zählt nicht zusätzlich. Wählst du die entgegengesetzte Richtung, widerspricht deine Wertung der der Seite.</span>' : ""; };
+  var NUR = false;
   function render(){
     var R = rechne(), gr = {}; cand.forEach(function(i){ (gr[i.gruppe||"Weitere"] = gr[i.gruppe||"Weitere"] || []).push(i); });
     var h = '<h2>Meine Sicht'+(window.infoIcon?infoIcon("Die Seite wertet manche Kennzahlen bewusst nicht, weil die gewünschte Richtung Ansichtssache ist oder der Wert stark von der Struktur des Landes abhängt. Hier legst du selbst fest, ob ein höherer oder niedrigerer Wert für dich besser ist. Die Auswahl gilt nur für diese Ansicht, bleibt in deinem Browser gespeichert und verändert das Gesamtbild der Standardansicht nicht."):"")+'</h2>'
       + '<p>Bei den Kennzahlen unten wertet die Seite nicht. <b>Sag, was für dich besser ist</b>: Die Seite rechnet dann das Gesamtbild der Bundesländer mit deiner Wertung neu. Die Auswahl hier gilt für die Bundesländer, nicht für die Startseite.</p>'
+      + (function(){ var tot = cand.length, ge = cand.filter(function(i){ return S[i.id]==="h"||S[i.id]==="n"; }).length, rest = tot-ge; return '<p class="sichtstand"><b>Du hast '+ge+' von '+tot+' Kennzahlen ohne Wertung gewählt.</b> Die übrigen '+rest+' sind für dich „egal“: Sie bleiben ohne Wertung und fließen nicht in die Berechnung ein, solange du sie nicht anklickst.'+(rest?' <button type="button" class="csvb" id="sichtnur" aria-pressed="'+NUR+'">'+(NUR?"Alle Kennzahlen wieder anzeigen":"Noch nicht gewählte öffnen und nur diese zeigen ("+rest+")")+'</button>':'')+'</p>'; })()
       + '<div class="sichtglob"><label><input type="checkbox" id="sichtglob"'+(window.sichtGlobalBLAn&&window.sichtGlobalBLAn()?' checked':'')+'> <b>Meine Sicht auf die ganzen Bundesländer-Seiten anwenden</b></label><span class="note">Dann gelten deine Auswahlen auch in den Kacheln, im Gesamtbild und in der Entwicklung seit Antritt (Landesregierung und Bundesregierung), auch auf den Seiten der einzelnen Länder und kennzahlen. Nur die Städte-Tabelle bleibt Standard. Ein Hinweisband oben zeigt, dass es aktiv ist. Die Seite lädt dabei neu.</span></div>'
       + '<div class="sichterkl"><b>So rechnet die Seite</b><ol><li>Jede Kennzahl bekommt einen Platz unter den Bundesländern (Platz 1 = bester Wert). Das Gesamtbild ist der Durchschnitt dieser Plätze, jede Kennzahl zählt gleich viel.</li><li>Zusammengehörige Kennzahlen zählen <b>zusammen nur als eine</b>, mit dem Mittel ihrer Plätze, damit ein Thema nicht mehrfach zählt.</li><li>Deine Auswahl kommt zu den Kennzahlen mit Wertung dazu, aber <b>Gruppen bleiben Gruppen</b>: Gehört eine gewählte Kennzahl zu einer Gruppe, wird sie in deren Mittel der Plätze eingerechnet, die Gruppe zählt weiter nur einmal. Nur Kennzahlen ohne Gruppe zählen zusätzlich einzeln.</li><li>Die Standardansicht bleibt unverändert, deine Auswahl gilt nur für dich in diesem Browser.</li></ol></div>';
     if(R.nk){
@@ -74,7 +76,7 @@ window.sichtBLInit = function(){
       if(d){ var rk = L.map(function(z){ return {z:z, r:meinR(i,z.rang,d)}; }).sort(function(a,b){ return a.r-b.r; }); var best = rk[0], last = rk[rk.length-1], me = window.hl ? rk.filter(function(a){ return a.z.code===window.hl; })[0] : null;
         info = '<span class="note sichtinfo">Nach deiner Wertung: <b>Platz 1 '+esc(best.z.name)+'</b> ('+fz(i,best.z.wert)+'), letzter '+esc(last.z.name)+' ('+fz(i,last.z.wert)+')'+(me?'; <b>'+esc(me.z.name)+' Platz '+me.r+' von '+i.anzahl+'</b>':'')+'.</span>'; }
       var hi = L.slice().sort(function(a,b){ return a.rang-b.rang; });
-      return '<div class="sichtz" data-id="'+esc(i.id)+'"><a href="bundesland.html?id='+encodeURIComponent(i.id)+'">'+esc(i.name)+'</a><span class="note sichtmass">'+masz(i)+'</span>'+knoepfe(d,"data-d")+hinweis(i)+info+'</div>'; };
+      return '<div class="sichtz" data-id="'+esc(i.id)+'"'+(d?' data-gew="1"':'')+'><a href="bundesland.html?id='+encodeURIComponent(i.id)+'">'+esc(i.name)+'</a><span class="note sichtmass">'+masz(i)+'</span>'+knoepfe(d,"data-d")+hinweis(i)+info+'</div>'; };
     var gesehen = {};
     (B.gruppen||Object.keys(gr)).forEach(function(g){ if(!gr[g]) return;
       var teile = "", cnt = 0, offen = gr[g].some(function(i){ return S[i.id]; });
@@ -82,7 +84,7 @@ window.sichtBLInit = function(){
         if(w.charAt(0)==="g"){ if(gesehen[gi]) return; var mem = cand.filter(function(c){ return gid(c.id)===gi; });
           if(mem.length>1){ gesehen[gi] = 1; cnt++; var ds = mem.map(norm), gd = ds.every(function(x){ return x===ds[0]; }) ? ds[0] : null, misch = ds.indexOf("h")>=0 && ds.indexOf("n")>=0, einz = ds.some(function(x){ return x; });
             if(einz) offen = true;
-            teile += '<div class="sichtgr"><div class="sichtz sichtall" data-gruppe="'+esc(gi)+'"><span class="sichtgn"><b>'+esc(gi)+'</b> <span class="note">(ganze Gruppe wählen: '+mem.length+' zusammengehörige Kennzahlen, zählen im Gesamtbild als eine)</span></span>'+knoepfe(gd==null?"?":gd,"data-gd")
+            teile += '<div class="sichtgr"><div class="sichtz sichtall" data-gruppe="'+esc(gi)+'"'+(ds.every(function(x){ return x; })?' data-gew="1"':'')+'><span class="sichtgn"><b>'+esc(gi)+'</b> <span class="note">(ganze Gruppe wählen: '+mem.length+' zusammengehörige Kennzahlen, zählen im Gesamtbild als eine)</span></span>'+knoepfe(gd==null?"?":gd,"data-gd")
               + (mem.some(function(m){ return INVERS[m.id]; })?'<span class="note">Gegenläufige Kennzahlen (zum Beispiel Wegzug gegenüber Zuzug, Preis gegenüber Anteil) berücksichtigt die Gruppenwahl automatisch.</span>':'')
               + (misch?'<span class="note sichtwarn">Achtung: In dieser Gruppe ist „höherer Wert besser“ und „niedrigerer Wert besser“ gemischt gewählt. Die Gruppe zählt als eine und wird im Mittel verrechnet, das kann sich widersprechen.</span>':'')+'</div>'
               + '<details class="sichtein"'+(misch?' open':'')+'><summary>Einzelne Kennzahlen anzeigen und ändern: '+mem.map(function(m){ return esc(m.name); }).join(", ")+'</summary>'+mem.map(zeile).join("")+'</details></div>'; return; } }
@@ -91,12 +93,14 @@ window.sichtBLInit = function(){
     h += '<div class="sichtbar"><button type="button" class="csvb" id="sichtzu">▲ Meine Sicht zuklappen</button><button type="button" class="csvb" id="sichtgrzu">Alle Gruppen einklappen</button></div>';
     h += '<p id="sichtresetp"><button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button></p>';
     box.innerHTML = h;
+    box.classList.toggle("sichtnur", NUR); if(NUR) box.querySelectorAll("details.sichtg:not(.sichteu):not(.sichtgrk), details.sichtein").forEach(function(d){ d.open = true; });
   }
   var toggle = function(still){ box.hidden = !box.hidden; window.__sichtBLOffen = !box.hidden; [b1,b2].forEach(function(x){ x.setAttribute("aria-expanded", String(!box.hidden)); x.classList.toggle("on", !box.hidden); }); if(!box.hidden){ render(); if(still!==true) box.scrollIntoView({behavior:"smooth",block:"nearest"}); } };
   box.addEventListener("click", function(e){
     var t = e.target.closest("button"); if(!t) return;
     if(t.id==="sichtzu"){ toggle(); b2.scrollIntoView({behavior:"smooth",block:"center"}); return; }
     if(t.id==="sichtgrzu"){ box.querySelectorAll("details").forEach(function(d){ d.open = false; }); return; }
+    if(t.id==="sichtnur"){ NUR = !NUR; render(); var q = document.getElementById("sichtnur"); if(q) q.scrollIntoView({block:"nearest"}); return; }
     if(t.id==="sichtreset"){ var rp=document.getElementById("sichtresetp"); if(rp) rp.innerHTML='Wirklich die ganze Auswahl zurücksetzen? <button type="button" class="csvb" id="sichtresetja">Ja, zurücksetzen</button> <button type="button" class="csvb" id="sichtresetnein">Abbrechen</button>'; return; }
     if(t.id==="sichtresetnein"){ var rq=document.getElementById("sichtresetp"); if(rq) rq.innerHTML='<button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button>'; return; }
     if(t.id==="sichtresetja"){ S = {}; save(); if(window.sichtGlobalBLAn&&window.sichtGlobalBLAn()){ stashPos(); location.reload(); return; } render(); return; }
