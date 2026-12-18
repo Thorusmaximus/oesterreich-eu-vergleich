@@ -89,7 +89,7 @@ window.sichtBLInit = function(){
         cnt++; teile += zeile(i); });
       h += '<details class="sichtg"'+(offen?' open':'')+'><summary><b>'+esc(g)+'</b> <span class="note">('+cnt+')</span></summary>'+teile+'</details>'; });
     h += '<div class="sichtbar"><button type="button" class="csvb" id="sichtzu">▲ Meine Sicht zuklappen</button><button type="button" class="csvb" id="sichtgrzu">Alle Gruppen einklappen</button></div>';
-    h += '<p><button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button></p>';
+    h += '<p id="sichtresetp"><button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button></p>';
     box.innerHTML = h;
   }
   var toggle = function(still){ box.hidden = !box.hidden; window.__sichtBLOffen = !box.hidden; [b1,b2].forEach(function(x){ x.setAttribute("aria-expanded", String(!box.hidden)); x.classList.toggle("on", !box.hidden); }); if(!box.hidden){ render(); if(still!==true) box.scrollIntoView({behavior:"smooth",block:"nearest"}); } };
@@ -97,7 +97,9 @@ window.sichtBLInit = function(){
     var t = e.target.closest("button"); if(!t) return;
     if(t.id==="sichtzu"){ toggle(); b2.scrollIntoView({behavior:"smooth",block:"center"}); return; }
     if(t.id==="sichtgrzu"){ box.querySelectorAll("details").forEach(function(d){ d.open = false; }); return; }
-    if(t.id==="sichtreset"){ S = {}; save(); if(window.sichtGlobalBLAn&&window.sichtGlobalBLAn()){ stashPos(); location.reload(); return; } render(); return; }
+    if(t.id==="sichtreset"){ var rp=document.getElementById("sichtresetp"); if(rp) rp.innerHTML='Wirklich die ganze Auswahl zurücksetzen? <button type="button" class="csvb" id="sichtresetja">Ja, zurücksetzen</button> <button type="button" class="csvb" id="sichtresetnein">Abbrechen</button>'; return; }
+    if(t.id==="sichtresetnein"){ var rq=document.getElementById("sichtresetp"); if(rq) rq.innerHTML='<button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button>'; return; }
+    if(t.id==="sichtresetja"){ S = {}; save(); if(window.sichtGlobalBLAn&&window.sichtGlobalBLAn()){ stashPos(); location.reload(); return; } render(); return; }
     var z = t.closest(".sichtz"); if(!z) return;
     if(t.dataset.gd!=null){ var v = t.dataset.gd; cand.forEach(function(c){ if(gid(c.id)===z.dataset.gruppe){ if(v==="x") delete S[c.id]; else S[c.id] = INVERS[c.id] ? (v==="h"?"n":"h") : v; } }); }
     else if(t.dataset.d!=null){ if(t.dataset.d==="x") delete S[z.dataset.id]; else S[z.dataset.id] = t.dataset.d; }
