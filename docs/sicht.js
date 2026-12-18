@@ -126,6 +126,7 @@ window.sichtInit = function(){
     h += '<div class="sichtbar"><button type="button" class="csvb" id="sichtzu">▲ Meine Sicht zuklappen</button><button type="button" class="csvb" id="sichtgrzu">Alle Gruppen einklappen</button></div>';
     h += '<p id="sichtresetp"><button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button></p>';
     box.innerHTML = h;
+    if(typeof teaserRender==="function") teaserRender();
     box.classList.toggle("sichtnur", NUR); if(NUR) box.querySelectorAll("details.sichtg:not(.sichteu):not(.sichtgrk), details.sichtein").forEach(function(d){ d.open = true; });
   }
   box.addEventListener("click", function(e){
@@ -144,9 +145,19 @@ window.sichtInit = function(){
     var key = function(d){ var m = d.querySelector("summary"); return m ? m.textContent.slice(0,50) : ""; }, open = {}; box.querySelectorAll("details").forEach(function(d){ open[key(d)] = d.open; }); render(); box.querySelectorAll("details").forEach(function(d){ var k = key(d); if(k in open) d.open = open[k]; });
   });
   function stashPos(){ try{ var o = []; box.querySelectorAll("details").forEach(function(d){ if(d.open) o.push(dkey(d)); }); sessionStorage.setItem(PK, JSON.stringify({y:window.scrollY, o:o, t:Date.now()})); }catch(err){} }
-  var toggle = function(){ box.hidden = !box.hidden; [btn,btn2].forEach(function(x){ if(x){ x.setAttribute("aria-expanded", String(!box.hidden)); x.classList.toggle("on", !box.hidden); } }); if(!box.hidden){ render(); box.scrollIntoView({behavior:"smooth",block:"nearest"}); } };
+  var toggle = function(){ box.hidden = !box.hidden; [btn,btn2].forEach(function(x){ if(x){ x.setAttribute("aria-expanded", String(!box.hidden)); x.classList.toggle("on", !box.hidden); } }); if(!box.hidden){ render(); box.scrollIntoView({behavior:"smooth",block:"nearest"}); } if(typeof teaserRender==="function") teaserRender(); };
   window.sichtOeffnen = function(){ if(box.hidden) toggle(); else box.scrollIntoView({behavior:"smooth",block:"nearest"}); };
+
+  var teaser = document.createElement("div"); teaser.className = "sichtteaser"; box.parentNode.insertBefore(teaser, box);
+  function teaserRender(){
+    var ge = cand.filter(function(i){ return S[i.id]==="h"||S[i.id]==="n"; }).length, res = "";
+    if(ge){ try{ var E = rangEU(), at = E && E.mit.filter(function(x){ return x.code==="AT"; })[0], at0 = E && E.std.filter(function(x){ return x.code==="AT"; })[0]; if(at && at0) res = ' <b>Mit deiner Sicht liegt Österreich im Durchschnittsranking auf Platz '+at.pl+' von '+E.mit.length+'</b> (Standard: Platz '+at0.pl+'). Du hast '+ge+' von '+cand.length+' gewählt.'; }catch(e){} }
+    teaser.hidden = !box.hidden;
+    teaser.innerHTML = '<div class="stx"><b>Siehst du das anders?</b> Die Seite wertet nur dort, wo die Richtung unstrittig ist. Bei '+cand.length+' Kennzahlen entscheidest du selbst, was besser ist.'+res+'</div><button type="button" class="csvb" id="sichtteaserbtn">'+(ge?'Meine Sicht ansehen und ändern':'Meine Sicht festlegen')+'</button>';
+  }
+  teaser.addEventListener("click", function(e){ if(e.target.closest("#sichtteaserbtn")) toggle(); });
   btn.addEventListener("click", toggle); if(btn2) btn2.addEventListener("click", toggle);
+  teaserRender();
   if(Object.keys(S).length){ render(); }
   // Klickt man in „Meine Sicht“ auf eine Kennzahl und kommt zurück, öffnet sich die Ansicht wieder an genau derselben Stelle (Scrollposition, offene Gruppen)
   var PK = "sichtPos", dkey = function(d){ var m = d.querySelector("summary"); return m ? m.textContent.slice(0,50) : ""; };

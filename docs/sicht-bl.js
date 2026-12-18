@@ -93,9 +93,10 @@ window.sichtBLInit = function(){
     h += '<div class="sichtbar"><button type="button" class="csvb" id="sichtzu">▲ Meine Sicht zuklappen</button><button type="button" class="csvb" id="sichtgrzu">Alle Gruppen einklappen</button></div>';
     h += '<p id="sichtresetp"><button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button></p>';
     box.innerHTML = h;
+    if(typeof teaserRender==="function") teaserRender();
     box.classList.toggle("sichtnur", NUR); if(NUR) box.querySelectorAll("details.sichtg:not(.sichteu):not(.sichtgrk), details.sichtein").forEach(function(d){ d.open = true; });
   }
-  var toggle = function(still){ box.hidden = !box.hidden; window.__sichtBLOffen = !box.hidden; [b1,b2].forEach(function(x){ x.setAttribute("aria-expanded", String(!box.hidden)); x.classList.toggle("on", !box.hidden); }); if(!box.hidden){ render(); if(still!==true) box.scrollIntoView({behavior:"smooth",block:"nearest"}); } };
+  var toggle = function(still){ box.hidden = !box.hidden; window.__sichtBLOffen = !box.hidden; [b1,b2].forEach(function(x){ x.setAttribute("aria-expanded", String(!box.hidden)); x.classList.toggle("on", !box.hidden); }); if(!box.hidden){ render(); if(still!==true) box.scrollIntoView({behavior:"smooth",block:"nearest"}); }  if(typeof teaserRender==="function" && typeof teaser!=="undefined" && teaser) teaserRender(); };
   box.addEventListener("click", function(e){
     var t = e.target.closest("button"); if(!t) return;
     if(t.id==="sichtzu"){ toggle(); b2.scrollIntoView({behavior:"smooth",block:"center"}); return; }
@@ -111,7 +112,17 @@ window.sichtBLInit = function(){
     save(); if(window.sichtGlobalBLAn&&window.sichtGlobalBLAn()){ stashPos(); location.reload(); return; }
     var key = function(d){ var m = d.querySelector("summary"); return m ? m.textContent.slice(0,50) : ""; }, open = {}; box.querySelectorAll("details").forEach(function(d){ open[key(d)] = d.open; }); render(); box.querySelectorAll("details").forEach(function(d){ var k = key(d); if(k in open) d.open = open[k]; });
   });
+
+  var teaser = document.createElement("div"); teaser.className = "sichtteaser"; box.parentNode.insertBefore(teaser, box);
+  function teaserRender(){
+    var ge = cand.filter(function(i){ return S[i.id]==="h"||S[i.id]==="n"; }).length, res = "";
+    if(ge) res = ' Du hast '+ge+' von '+cand.length+' gewählt.';
+    teaser.hidden = !box.hidden;
+    teaser.innerHTML = '<div class="stx"><b>Siehst du das anders?</b> Die Seite wertet nur dort, wo die Richtung unstrittig ist. Bei '+cand.length+' Kennzahlen entscheidest du selbst, was besser ist.'+res+'</div><button type="button" class="csvb" id="sichtteaserbtn">'+(ge?'Meine Sicht ansehen und ändern':'Meine Sicht festlegen')+'</button>';
+  }
+  teaser.addEventListener("click", function(e){ if(e.target.closest("#sichtteaserbtn")) toggle(); });
   b1.addEventListener("click", function(){ toggle(); }); b2.addEventListener("click", function(){ toggle(); });
+  teaserRender();
   if(window.__sichtBLOffen){ box.hidden = true; toggle(true); }
   // Neu laden (Schalter, Auswahl bei aktiver Übernahme): Ansicht an derselben Stelle wieder öffnen
   var PK = "sichtPosBL", dkey = function(d){ var m = d.querySelector("summary"); return m ? m.textContent.slice(0,50) : ""; };
