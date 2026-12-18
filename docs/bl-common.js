@@ -151,15 +151,17 @@ window.blGesamtNeu = function(B, erg){
 };
 (function(){
   var B = window.BL; if(!B || !Array.isArray(B.indikatoren)) return;
-  window.SICHT_BL_N = 0; if(!window.sichtGlobalBLAn()) return;
+  window.SICHT_BL_N = 0; window.SICHT_BL_X = 0; if(!window.sichtGlobalBLAn()) return;
   var S = {}; try{ S = JSON.parse(localStorage.getItem("sichtBL")||"{}")||{}; }catch(e){}
   var mitRang = function(i){ return (i.laender||[]).filter(function(z){ return z.rang!=null; }); };
   B.indikatoren.forEach(function(i){ var d = S[i.id]; if(i.typ==="neutral" && (d==="h"||d==="n") && !i.ausgeblendet && mitRang(i).length>=8 && i.anzahl){ window.blSichtUmrechnen(i,d); window.SICHT_BL_N++; } });
-  if(!window.SICHT_BL_N) return;
-  try{ var A = window.blGesamtNeu(B, B.indikatoren), L = window.blGesamtNeu(B, B.indikatoren.filter(function(i){ return i.zustaendig!=="kaum"; }));
+  B.indikatoren.forEach(function(i){ if(S[i.id]==="x" && i.typ && i.typ!=="neutral" && !i.sichtOrig && !i.ausgeblendet && mitRang(i).length>=8 && i.anzahl){ i.sichtAus = true; window.SICHT_BL_X++; } });
+  if(!window.SICHT_BL_N && !window.SICHT_BL_X) return;
+  try{ var EG = B.indikatoren.filter(function(i){ return !i.sichtAus; }), A = window.blGesamtNeu(B, EG), L = window.blGesamtNeu(B, EG.filter(function(i){ return i.zustaendig!=="kaum"; }));
     B.bilanz = A.bilanz; B.seitAntritt = A.seitAntritt; B.seitBund = A.seitBund; B.bilanzLand = L.bilanz; B.seitAntrittLand = L.seitAntritt; B.seitBundLand = L.seitBund; }catch(err){ if(window.console) console.error("Meine Sicht (Bundesländer):", err); }
   var band = function(){ if(document.getElementById("sichtband")) return; var b = document.createElement("div"); b.id = "sichtband"; b.setAttribute("role","status");
-    b.innerHTML = '<span class="bk"><b>Meine Sicht ist aktiv</b> für '+window.SICHT_BL_N+' Kennzahl'+(window.SICHT_BL_N===1?'':'en')+'<span class="bl">: Plätze, Gesamtbild und Entwicklung seit Antritt enthalten deine eigene Wertung und weichen von der Standardwertung ab. Die Städte-Tabelle bleibt Standard.</span></span><span class="bb"><button type="button" id="sichtbandaus">Ausschalten</button> <button type="button" id="sichtbandzu" aria-expanded="true">Einklappen ▴</button></span>';
+    var tn = []; if(window.SICHT_BL_N) tn.push(window.SICHT_BL_N+' Kennzahl'+(window.SICHT_BL_N===1?'':'en')+' gewertet'); if(window.SICHT_BL_X) tn.push(window.SICHT_BL_X+' ausgeschlossen');
+    b.innerHTML = '<span class="bk"><b>Meine Sicht ist aktiv</b> ('+tn.join(', ')+')<span class="bl">: Plätze, Gesamtbild und Entwicklung seit Antritt enthalten deine eigene Wertung und weichen von der Standardwertung ab. Die Städte-Tabelle bleibt Standard.</span></span><span class="bb"><button type="button" id="sichtbandaus">Ausschalten</button> <button type="button" id="sichtbandzu" aria-expanded="true">Einklappen ▴</button></span>';
     document.body.insertBefore(b, document.body.firstChild);
     var zu = function(z){ b.classList.toggle("zu", z); var q = document.getElementById("sichtbandzu"); if(q){ q.textContent = z ? "Mehr anzeigen ▾" : "Einklappen ▴"; q.setAttribute("aria-expanded", String(!z)); } try{ sessionStorage.setItem("sichtbandZu", z ? "1" : ""); }catch(e){} };
     var zq = document.getElementById("sichtbandzu"); zq.onclick = function(){ zu(!b.classList.contains("zu")); }; try{ if(sessionStorage.getItem("sichtbandZu")==="1") zu(true); }catch(e){}

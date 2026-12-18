@@ -16,7 +16,7 @@
 <meta property="og:description" content="Die neun Bundesländer im Vergleich.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=ea011296">
+<link rel="stylesheet" href="style.css?v=95e99a9c">
 </head>
 <body>
 <main>
@@ -27,8 +27,8 @@
 <script src="bl-karte.js"></script>
 <script>window.DATEN = { beispiel: !!(window.BL && window.BL.beispiel), quelle: "Eurostat", quellen: "Eurostat (Regionaldaten), Statistik Austria, AMS, Bundeskriminalamt, KSV1870, Sozialministerium und weitere", aktualisiert: (window.BL && window.BL.aktualisiert) || new Date().toISOString().slice(0,10) };</script>
 <script src="i18n.js"></script>
-<script src="common.js?v=e7ff00ab"></script>
-<script src="bl-common.js?v=7fad1b24"></script>
+<script src="common.js?v=86cdd213"></script>
+<script src="bl-common.js?v=22847eba"></script>
 <script src="bl-karte-mini.js"></script>
 <script src="land-info.js"></script>
 <script>
@@ -47,7 +47,7 @@ function seite(){
   // Stärken und Schwächen: oberste bzw. unterste 3 Plätze unter den Ländern, nur Kennzahlen mit Wertung
   var st=[], sw=[], n=B.laender.length, k=3;
   B.indikatoren.forEach(function(i){
-    if(i.ausgeblendet || i.typ==="neutral") return;
+    if(i.ausgeblendet || i.typ==="neutral" || i.sichtAus) return;
     var x=i.laender.filter(function(z){ return z.code===code; })[0]; if(!x || x.rang==null) return;
     var e={i:i,x:x}; if(x.rang<=k) st.push(e); else if(x.rang>=n-k+1) sw.push(e);
   });

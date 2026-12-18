@@ -10,6 +10,8 @@ window.sichtBLInit = function(){
   var istGew = function(i){ return i.typ && i.typ!=="neutral" && !i.sichtOrig; };
   var cand = IND.filter(function(i){ return (i.typ==="neutral"||i.sichtOrig) && mitRang(i).length>=8 && i.anzahl; });
   if(!cand.length) return;
+  var candG = IND.filter(function(i){ return istGew(i) && mitRang(i).length>=8 && i.anzahl; });
+  var AUS = function(){ var o = {}; candG.forEach(function(i){ if(S[i.id]==="x") o[i.id] = true; }); return o; };
   var ZS = B.zusammen || [], gid = function(id){ for(var k=0;k<ZS.length;k++) if(ZS[k].ids.indexOf(id)>=0) return ZS[k].name; return null; };
   // Kennzahlen, deren höherer Wert das Gegenteil der anderen Mitglieder ihrer Gruppe bedeutet (Rückgang statt Ausstoß, Wegzug statt Zuzug, Preis statt Anteil)
   var INVERS = {treibhausgaseRueckgang:1, wegzug:1, oeffiJahreskarte:1};
@@ -23,8 +25,8 @@ window.sichtBLInit = function(){
     if(a && b && a.wert!==b.wert) return a.wert<b.wert; return /niedrig|wenig|klein|gering|günstig/.test(i.rangText||""); };
   var meinR = function(i, r, d){ return (niedrigEins(i)===(d==="n")) ? r : i.anzahl+1-r; };
   var masz = function(i){ var e = String(i.einheit||""), k = e.search(/[.!?](\s|$)/); if(k>0 && k<260) e = e.slice(0,k); else if(e.length>200) e = e.slice(0,e.lastIndexOf(" ",197))+" …"; return esc(e); };
-  var zst0 = function(vor, ex){ // Standard: Einheiten je Land (zusammengehörige Kennzahlen mit Wertung zählen als eine)
-    var out = {}; B.laender.forEach(function(l){ var roh = IND.filter(istGew).map(function(i){ var z = (i.laender||[]).filter(function(x){ return x.code===l.code; })[0], r = z && (vor ? z.rangVor : z.rang); return {i:i,r:r}; }).filter(function(a){ return a.r!=null && (!vor || (i2(a.i) >= 8)); }), u = {};
+  var zst0 = function(vor, ex, aus){ // Standard: Einheiten je Land (zusammengehörige Kennzahlen mit Wertung zählen als eine)
+    var out = {}; B.laender.forEach(function(l){ var roh = IND.filter(istGew).filter(function(i){ return !(aus && aus[i.id]); }).map(function(i){ var z = (i.laender||[]).filter(function(x){ return x.code===l.code; })[0], r = z && (vor ? z.rangVor : z.rang); return {i:i,r:r}; }).filter(function(a){ return a.r!=null && (!vor || (i2(a.i) >= 8)); }), u = {};
       roh.forEach(function(a){ var k = gid(a.i.id) || a.i.id; (u[k] = u[k] || []).push(a.r); });
       if(ex && ex[l.code]) Object.keys(ex[l.code]).forEach(function(k){ (u[k] = u[k] || []); ex[l.code][k].forEach(function(r){ u[k].push(r); }); });
       out[l.code] = Object.keys(u).map(function(k){ return mean(u[k]); }); });
@@ -33,7 +35,7 @@ window.sichtBLInit = function(){
   var platz = function(av){ var o = {}; Object.keys(av).forEach(function(c){ o[c] = 1 + Object.keys(av).filter(function(d){ return av[d]!=null && r1(av[d]) < r1(av[c]); }).length; }); return o; };
   var avg = function(a){ return a.length ? mean(a) : null; };
   function rechne(){
-    var std = zst0(false), stdV = zst0(true), mine = {}, mineV = {}, k = 0, keys = {}, nu = {besser:0,schlechter:0,gleich:0}, gew = [], exA = {}, exB = {};
+    var std = zst0(false), stdV = zst0(true), mine = {}, mineV = {}, k = 0, keys = {}, nu = {besser:0,schlechter:0,gleich:0}, gew = [], exA = {}, exB = {}, aus = AUS();
     // Gehört eine gewählte Kennzahl zu einer Gruppe, die die Seite schon wertet, wird sie in deren Mittel eingerechnet (die Gruppe zählt weiter als eine)
     var mg = function(i){ var g = gid(i.id); return (g && gruppeHatGew[g]) ? g : null; };
     cand.forEach(function(i){ var d = S[i.id]; if(d!=="h" && d!=="n") return; gew.push(i); k++; var g0 = mg(i); if(!g0) keys[wahlKey(i)] = 1;
@@ -41,11 +43,11 @@ window.sichtBLInit = function(){
         if(g0){ ((exA[l.code] = exA[l.code] || {})[g0] = (exA[l.code][g0] || [])).push(meinR(i,z.rang,d)); if(z.rangVor!=null) ((exB[l.code] = exB[l.code] || {})[g0] = (exB[l.code][g0] || [])).push(meinR(i,z.rangVor,d)); return; }
         ((mine[l.code] = mine[l.code] || {})[w] = (mine[l.code][w] || [])).push(meinR(i,z.rang,d));
         if(z.rangVor!=null) ((mineV[l.code] = mineV[l.code] || {})[w] = (mineV[l.code][w] || [])).push(meinR(i,z.rangVor,d)); }); });
-    var out = {}, outV = {}, outS = {}, outSV = {}, stdC = zst0(false, exA), stdVC = zst0(true, exB);
+    var out = {}, outV = {}, outS = {}, outSV = {}, stdC = zst0(false, exA, aus), stdVC = zst0(true, exB, aus);
     B.laender.forEach(function(l){ var a = stdC[l.code].slice(), b = stdVC[l.code].slice(); outS[l.code] = avg(std[l.code]); outSV[l.code] = avg(stdV[l.code]);
       Object.keys(mine[l.code]||{}).forEach(function(w){ a.push(mean(mine[l.code][w])); }); Object.keys(mineV[l.code]||{}).forEach(function(w){ b.push(mean(mineV[l.code][w])); });
       out[l.code] = avg(a); outV[l.code] = avg(b); });
-    return {k:Object.keys(keys).length, nk:k, gew:gew, a:out, b:outV, pa:platz(out), pb:platz(outV), sa:outS, pS:platz(outS), nStd:Math.max.apply(null,B.laender.map(function(l){ return std[l.code].length; }))};
+    return {ex:Object.keys(aus).length, k:Object.keys(keys).length, nk:k, gew:gew, a:out, b:outV, pa:platz(out), pb:platz(outV), sa:outS, pS:platz(outS), nStd:Math.max.apply(null,B.laender.map(function(l){ return std[l.code].length; }))};
   }
   var btn = function(cls){ var b = document.createElement("button"); b.type = "button"; b.className = cls; b.setAttribute("aria-expanded","false"); b.textContent = "Meine Sicht"; return b; };
   var b1 = btn("csvb"); b1.id = "sichtbtn";
@@ -59,18 +61,18 @@ window.sichtBLInit = function(){
   var NUR = false;
   var DIRTY = false;
   function dirtyBar(){ DIRTY = true; if(document.getElementById("sichtdirty")) return; var d = document.createElement("div"); d.id = "sichtdirty"; d.className = "sichtdirty"; d.innerHTML = '<span><b>Änderungen gespeichert.</b> Die Seite rechnet erst nach dem Übernehmen damit neu.</span><button type="button" class="csvb" id="sichtapply">Übernehmen (Seite lädt neu)</button>'; box.appendChild(d); }
-  function setzeKnoepfe(w, v){ w.querySelectorAll("button").forEach(function(b){ var bv = b.dataset.d!=null ? b.dataset.d : b.dataset.gd; var an = bv===v; b.classList.toggle("on", an); b.setAttribute("aria-pressed", String(an)); }); }
+  function setzeKnoepfe(w, v){ w.querySelectorAll("button").forEach(function(b){ var bv = b.dataset.d!=null ? b.dataset.d : b.dataset.gd!=null ? b.dataset.gd : b.dataset.ex!=null ? b.dataset.ex : b.dataset.gex; var an = bv===v; b.classList.toggle("on", an); b.setAttribute("aria-pressed", String(an)); }); }
 
   function render(){
     var R = rechne(), gr = {}; cand.forEach(function(i){ (gr[i.gruppe||"Weitere"] = gr[i.gruppe||"Weitere"] || []).push(i); });
     var h = '<div class="sichtzuoben"><button type="button" class="csvb" id="sichtzu2">✕ Schließen</button></div><h2>Meine Sicht'+(window.infoIcon?infoIcon("Die Seite wertet manche Kennzahlen bewusst nicht, weil die gewünschte Richtung Ansichtssache ist oder der Wert stark von der Struktur des Landes abhängt. Hier legst du selbst fest, ob ein höherer oder niedrigerer Wert für dich besser ist. Die Auswahl gilt nur für diese Ansicht, bleibt in deinem Browser gespeichert und verändert das Gesamtbild der Standardansicht nicht."):"")+'</h2>'
       + '<p>Bei den Kennzahlen unten wertet die Seite nicht. <b>Sag, was für dich besser ist</b>: Die Seite rechnet dann das Gesamtbild der Bundesländer mit deiner Wertung neu. Die Auswahl hier gilt für die Bundesländer, nicht für die Startseite.</p>'
-      + (function(){ var tot = cand.length, ge = cand.filter(function(i){ return S[i.id]==="h"||S[i.id]==="n"; }).length, rest = tot-ge; return '<p class="sichtstand"><b>Du hast '+ge+' von '+tot+' Kennzahlen ohne Wertung gewählt.</b> Die übrigen '+rest+' sind für dich „egal“: Sie bleiben ohne Wertung und fließen nicht in die Berechnung ein, solange du sie nicht anklickst.'+(rest?' <button type="button" class="csvb" id="sichtnur" aria-pressed="'+NUR+'">'+(NUR?"Alle Kennzahlen wieder anzeigen":"Noch nicht gewählte öffnen und nur diese zeigen ("+rest+")")+'</button>':'')+'</p>'; })()
+      + (function(){ var tot = cand.length, ge = cand.filter(function(i){ return S[i.id]==="h"||S[i.id]==="n"; }).length, rest = tot-ge; return '<p class="sichtstand"><b>Du hast '+ge+' von '+tot+' Kennzahlen ohne Wertung gewählt.</b> Die übrigen '+rest+' sind für dich „egal“: Sie bleiben ohne Wertung und fließen nicht in die Berechnung ein, solange du sie nicht anklickst.'+(R.ex?' <b>Ausgeschlossen hast du '+R.ex+' bereits gewertete Kennzahl'+(R.ex===1?'':'en')+'.</b>':'')+(rest?' <button type="button" class="csvb" id="sichtnur" aria-pressed="'+NUR+'">'+(NUR?"Alle Kennzahlen wieder anzeigen":"Noch nicht gewählte öffnen und nur diese zeigen ("+rest+")")+'</button>':'')+'</p>'; })()
       + '<div class="sichtglob"><label><input type="checkbox" id="sichtglob"'+(window.sichtGlobalBLAn&&window.sichtGlobalBLAn()?' checked':'')+'> <b>Meine Sicht auf die ganzen Bundesländer-Seiten anwenden</b></label></div>'
       + '<div class="sichterkl"><b>So rechnet die Seite</b><ol><li>Jede Kennzahl bekommt einen Platz unter den Bundesländern (Platz 1 = bester Wert). Das Gesamtbild ist der Durchschnitt dieser Plätze, jede Kennzahl zählt gleich viel.</li><li>Zusammengehörige Kennzahlen zählen <b>zusammen nur als eine</b>, mit dem Mittel ihrer Plätze, damit ein Thema nicht mehrfach zählt.</li><li>Deine Auswahl kommt zu den Kennzahlen mit Wertung dazu, aber <b>Gruppen bleiben Gruppen</b>: Gehört eine gewählte Kennzahl zu einer Gruppe, wird sie in deren Mittel der Plätze eingerechnet, die Gruppe zählt weiter nur einmal. Nur Kennzahlen ohne Gruppe zählen zusätzlich einzeln.</li><li>Die Standardansicht bleibt unverändert, deine Auswahl gilt nur für dich in diesem Browser.</li></ol></div>';
-    if(R.nk){
+    if(R.nk || R.ex){
       var rows = B.laender.filter(function(l){ return R.a[l.code]!=null; }).sort(function(x,y){ return R.a[x.code]-R.a[y.code]; });
-      h += '<div class="sichtres"><p><b>Gesamtbild mit deiner Sicht</b> ('+R.nk+' Kennzahl'+(R.nk===1?'':'en')+' gewählt'+(R.k<R.nk?', zusammengehörige zählen als eine':'')+'): Es zählen die '+R.nStd+' Kennzahlen mit Wertung plus deine Auswahl. Der Platz vor fünf Jahren nutzt nur Kennzahlen, für die es Zahlen von damals gibt.</p>'
+      h += '<div class="sichtres"><p><b>Gesamtbild mit deiner Sicht</b> ('+(R.nk ? R.nk+' Kennzahl'+(R.nk===1?'':'en')+' gewählt'+(R.k<R.nk?', zusammengehörige zählen als eine':'')+(R.ex?', ':'') : '')+(R.ex ? R.ex+' ausgeschlossen' : '')+'): Es zählen die '+R.nStd+' Kennzahlen mit Wertung'+(R.ex?' (ohne deine '+R.ex+' ausgeschlossenen)':'')+(R.nk?' plus deine Auswahl':'')+'. Der Platz vor fünf Jahren nutzt nur Kennzahlen, für die es Zahlen von damals gibt.</p>'
         + '<table class="sichttab"><caption class="note">Durchschnittsplatz der Bundesländer (niedriger ist besser)</caption><thead><tr><th>Land</th><th>Ø</th><th>Platz mit deiner Sicht</th><th>Standard</th><th>Seit 5 Jahren</th></tr></thead><tbody>'
         + rows.map(function(l){ var p = R.pa[l.code], pv = R.pb[l.code], s = R.pS[l.code], d = (R.b[l.code]!=null) ? pv-p : null; return '<tr'+(window.hl===l.code?' class="at"':'')+'><td>'+esc(l.name)+'</td><td>'+f1(R.a[l.code])+'</td><td><b>'+p+'</b></td><td>'+s+'</td><td>'+(d==null?'–':d===0?'±0':(d>0?'▲ ':'▼ ')+Math.abs(d))+'</td></tr>'; }).join("")
         + '</tbody></table><p class="note">Seit 5 Jahren: ▲/▼ = so viele Plätze besser/schlechter als vor fünf Jahren, bei gleicher Wertung.</p></div>';
@@ -94,6 +96,18 @@ window.sichtBLInit = function(){
               + '<details class="sichtein"'+(misch?' open':'')+'><summary>Einzelne Kennzahlen anzeigen und ändern: '+mem.map(function(m){ return esc(m.name); }).join(", ")+'</summary>'+mem.map(zeile).join("")+'</details></div>'; return; } }
         cnt++; teile += zeile(i); });
       h += '<details class="sichtg"'+(offen?' open':'')+'><summary><b>'+esc(g)+'</b> <span class="note">('+cnt+')</span></summary>'+teile+'</details>'; });
+    (function(){ var exN = R.ex, gw = {}; candG.forEach(function(i){ (gw[i.gruppe||"Weitere"] = gw[i.gruppe||"Weitere"] || []).push(i); });
+      var exK = function(x, attr){ return '<span class="sichtw" role="group" aria-label="Soll die Kennzahl zählen?"><button type="button" '+attr+'="s" class="'+(x===false?"on":"")+'" aria-pressed="'+(x===false)+'">wie die Seite</button><button type="button" '+attr+'="x" class="'+(x===true?"on":"")+'" aria-pressed="'+(x===true)+'">zählt nicht</button></span>'; };
+      var zG = function(i){ return '<div class="sichtz sichtzg" data-id="'+esc(i.id)+'"><a href="bundesland.html?id='+encodeURIComponent(i.id)+'">'+esc(i.name)+'</a><span class="note sichtmass">'+masz(i)+' · die Seite wertet: '+(i.typ==="hoch"?"höher":"niedriger")+' ist besser</span>'+exK(S[i.id]==="x","data-ex")+'</div>'; };
+      var gesG = {}, order = (B.gruppen||Object.keys(gw)).filter(function(g){ return gw[g]; });
+      var inner = order.map(function(g){ var teile = "", cnt = 0, offenG = gw[g].some(function(i){ return S[i.id]==="x"; });
+        gw[g].forEach(function(i){ var gi = gid(i.id);
+          if(gi){ if(gesG[gi]) return; var mem = candG.filter(function(c){ return gid(c.id)===gi; });
+            if(mem.length>1){ gesG[gi] = 1; cnt++; var ds = mem.map(function(m){ return S[m.id]==="x"; }), gd = ds.every(function(x){ return x; }) ? true : (ds.some(function(x){ return x; }) ? null : false);
+              teile += '<div class="sichtgr"><div class="sichtz sichtall" data-gruppeex="'+esc(gi)+'"><span class="sichtgn"><b>'+esc(gi)+'</b> <span class="note">(ganze Gruppe: '+mem.length+' zusammengehörige Kennzahlen, zählen im Gesamtbild als eine)</span></span>'+exK(gd,"data-gex")+'</div><details class="sichtein"'+(gd===null?' open':'')+'><summary>Einzelne Kennzahlen anzeigen und ändern: '+mem.map(function(m){ return esc(m.name); }).join(", ")+'</summary>'+mem.map(zG).join("")+'</details></div>'; return; } }
+          cnt++; teile += zG(i); });
+        return '<details class="sichtein"'+(offenG?' open':'')+'><summary><b>'+esc(g)+'</b> <span class="note">('+cnt+')</span></summary>'+teile+'</details>'; }).join("");
+      h += '<details class="sichtg sichtgewbox"'+(exN?' open':'')+'><summary><b>Von der Seite bereits gewertete Kennzahlen</b> <span class="note">('+candG.length+(exN?', davon '+exN+' ausgeschlossen':'')+') – einzelne ausschließen</span></summary><p class="note">Hier stehen die Kennzahlen, die die Seite schon wertet. Mit „zählt nicht“ nimmst du eine Kennzahl aus deinem Gesamtbild und aus der Entwicklung seit Antritt heraus. Sie bleibt bewertet und sichtbar, nur dein Ergebnis rechnet ohne sie. Bei zusammengehörigen Kennzahlen ändert sich das Mittel der Gruppe, und schließt du alle einer Gruppe aus, entfällt die Gruppe.</p>'+inner+'</details>'; })();
     h += '<div class="sichtbar"><button type="button" class="csvb" id="sichtzu">▲ Meine Sicht zuklappen</button><button type="button" class="csvb" id="sichtgrzu">Alle Gruppen einklappen</button></div>';
     h += '<p id="sichtresetp"><button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button></p>';
     box.innerHTML = h;
@@ -110,21 +124,23 @@ window.sichtBLInit = function(){
     if(t.id==="sichtreset"){ var rp=document.getElementById("sichtresetp"); if(rp) rp.innerHTML='Wirklich die ganze Auswahl zurücksetzen? <button type="button" class="csvb" id="sichtresetja">Ja, zurücksetzen</button> <button type="button" class="csvb" id="sichtresetnein">Abbrechen</button>'; return; }
     if(t.id==="sichtresetnein"){ var rq=document.getElementById("sichtresetp"); if(rq) rq.innerHTML='<button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button>'; return; }
     if(t.id==="sichtapply"){ stashPos(); location.reload(); return; }
-    if(t.id==="sichtresetja"){ S = {}; save(); if(window.sichtGlobalBLAn&&window.sichtGlobalBLAn()){ box.querySelectorAll(".sichtw").forEach(function(w){ setzeKnoepfe(w,"x"); }); var rr = document.getElementById("sichtresetp"); if(rr) rr.innerHTML = '<button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button>'; dirtyBar(); return; } render(); return; }
+    if(t.id==="sichtresetja"){ S = {}; save(); if(window.sichtGlobalBLAn&&window.sichtGlobalBLAn()){ box.querySelectorAll(".sichtw").forEach(function(w){ setzeKnoepfe(w, w.querySelector("[data-ex],[data-gex]") ? "s" : "x"); }); var rr = document.getElementById("sichtresetp"); if(rr) rr.innerHTML = '<button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button>'; dirtyBar(); return; } render(); return; }
     var z = t.closest(".sichtz"); if(!z) return;
-    if(t.dataset.gd!=null){ var v = t.dataset.gd; cand.forEach(function(c){ if(gid(c.id)===z.dataset.gruppe){ if(v==="x") delete S[c.id]; else S[c.id] = INVERS[c.id] ? (v==="h"?"n":"h") : v; } }); }
+    if(t.dataset.gex!=null){ var vx = t.dataset.gex; candG.forEach(function(c){ if(gid(c.id)===z.dataset.gruppeex){ if(vx==="x") S[c.id] = "x"; else delete S[c.id]; } }); }
+    else if(t.dataset.ex!=null){ if(t.dataset.ex==="x") S[z.dataset.id] = "x"; else delete S[z.dataset.id]; }
+    else if(t.dataset.gd!=null){ var v = t.dataset.gd; cand.forEach(function(c){ if(gid(c.id)===z.dataset.gruppe){ if(v==="x") delete S[c.id]; else S[c.id] = INVERS[c.id] ? (v==="h"?"n":"h") : v; } }); }
     else if(t.dataset.d!=null){ if(t.dataset.d==="x") delete S[z.dataset.id]; else S[z.dataset.id] = t.dataset.d; }
     else return;
-    save(); if(window.sichtGlobalBLAn&&window.sichtGlobalBLAn()){ var wv = t.dataset.d!=null ? t.dataset.d : t.dataset.gd; var ww = t.closest(".sichtw"); if(ww) setzeKnoepfe(ww, wv); dirtyBar(); return; }
+    save(); if(window.sichtGlobalBLAn&&window.sichtGlobalBLAn()){ var wv = t.dataset.d!=null ? t.dataset.d : t.dataset.gd!=null ? t.dataset.gd : t.dataset.ex!=null ? t.dataset.ex : t.dataset.gex; var ww = t.closest(".sichtw"); if(ww) setzeKnoepfe(ww, wv); dirtyBar(); return; }
     var key = function(d){ var m = d.querySelector("summary"); return m ? m.textContent.slice(0,50) : ""; }, open = {}; box.querySelectorAll("details").forEach(function(d){ open[key(d)] = d.open; }); render(); box.querySelectorAll("details").forEach(function(d){ var k = key(d); if(k in open) d.open = open[k]; });
   });
 
   var teaser = document.createElement("div"); teaser.className = "sichtteaser"; box.parentNode.insertBefore(teaser, box);
   function teaserRender(){
-    var ge = cand.filter(function(i){ return S[i.id]==="h"||S[i.id]==="n"; }).length, res = "";
-    if(ge) res = ' Du hast '+ge+' Kennzahl'+(ge===1?'':'en')+' gewählt.';
+    var ge = cand.filter(function(i){ return S[i.id]==="h"||S[i.id]==="n"; }).length, xn = Object.keys(AUS()).length, res = "";
+    if(ge||xn) res = ' '+(ge?'Du hast '+ge+' Kennzahl'+(ge===1?'':'en')+' gewählt':'')+(ge&&xn?' und ':'')+(xn?(ge?'':'Du hast ')+xn+' ausgeschlossen':'')+'.';
     teaser.hidden = !box.hidden;
-    teaser.innerHTML = '<div class="stx"><b>Siehst du das anders?</b> Die Seite wertet nur dort, wo die Richtung unstrittig ist. Bei den Kennzahlen ohne Wertung entscheidest du selbst, was besser ist.'+res+'</div><button type="button" class="csvb" id="sichtteaserbtn">'+(ge?'Meine Sicht ansehen und ändern':'Meine Sicht festlegen')+'</button>';
+    teaser.innerHTML = '<div class="stx"><b>Siehst du das anders?</b> Die Seite wertet nur dort, wo die Richtung unstrittig ist. Bei den Kennzahlen ohne Wertung entscheidest du selbst, was besser ist.'+res+'</div><button type="button" class="csvb" id="sichtteaserbtn">'+((ge||xn)?'Meine Sicht ansehen und ändern':'Meine Sicht festlegen')+'</button>';
   }
   teaser.addEventListener("click", function(e){ if(e.target.closest("#sichtteaserbtn")) toggle(); });
   b1.addEventListener("click", function(){ toggle(); }); b2.addEventListener("click", function(){ toggle(); });
