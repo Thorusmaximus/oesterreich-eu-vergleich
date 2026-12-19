@@ -1010,17 +1010,6 @@ details.sust[open]>summary .vorsch{display:none}
 .card .v>.k:only-child,.v>.k:only-child{display:block;line-height:1.45}.sust .vorsch{line-height:1.45}
 .v>.k:only-child{font-weight:400}.v:has(>.k:only-child){margin-top:6px}
 .sichtnur .sichtgewbox{display:none}.sichtzg .sichtw{margin-top:4px}
-/* „Von der Seite bereits gewertete Kennzahlen“: auffälliger Kasten */
-details.sichtg.sichtgewbox{margin:14px 0 10px;padding:0;border:1.5px solid #93acff;border-radius:12px;background:rgba(147,172,255,.12)}
-details.sichtg.sichtgewbox>summary{display:block;position:relative;padding:12px 60px 12px 14px;line-height:1.4;font-size:1.02rem;cursor:pointer;list-style:none}
-details.sichtg.sichtgewbox>summary::-webkit-details-marker{display:none}
-details.sichtg.sichtgewbox>summary::before{content:"▸";display:inline-block;margin-right:8px;font-size:1.1em;color:#93acff;transition:transform .15s}
-details.sichtg.sichtgewbox[open]>summary::before{transform:rotate(90deg)}
-details.sichtg.sichtgewbox>summary .note{font-weight:600}
-details.sichtg.sichtgewbox>summary::after{content:"Neu";position:absolute;top:12px;right:12px;font-size:.72rem;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:999px;background:#93acff;color:#10183a}
-details.sichtg.sichtgewbox[open]>summary{border-bottom:1px solid rgba(147,172,255,.4)}
-details.sichtg.sichtgewbox>*:not(summary){margin-left:14px;margin-right:14px}
-details.sichtg.sichtgewbox>details:last-child{margin-bottom:10px}
 /* Hero schneidet nur noch ab (clip), damit die klebende Leiste der Box „Meine Sicht“ funktioniert */
 .hero{overflow:clip}
 
@@ -1036,3 +1025,10 @@ details.sichterw[open]>summary::before{content:"▾"}
 details.sichterw[open]>summary{border-bottom:1px solid var(--line,#8884);margin-bottom:10px}
 details.sichterw>details.sichtg.sichtgewbox{margin-left:0;margin-right:0}
 .sichtnur .sichterw{display:none}
+
+/* Erweiterte Einstellungen hervorgehoben, darin die gewerteten Kennzahlen normal */
+details.sichterw{border:1.5px solid #93acff;background:rgba(147,172,255,.12);padding:0 14px;position:relative}
+details.sichterw>summary{padding:12px 58px 12px 0;font-size:1.02rem;line-height:1.4}
+details.sichterw>summary .note{font-weight:600}
+details.sichterw>summary::after{content:"Neu";position:absolute;top:12px;right:12px;font-size:.72rem;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:999px;background:#93acff;color:#10183a}
+details.sichterw[open]>summary{border-bottom-color:rgba(147,172,255,.4)}
