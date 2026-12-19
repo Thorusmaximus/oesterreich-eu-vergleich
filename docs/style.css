@@ -1009,7 +1009,7 @@ details.sust[open]>summary .vorsch{display:none}
 .sichtzuoben{text-align:right;margin:0 0 4px}
 .card .v>.k:only-child,.v>.k:only-child{display:block;line-height:1.45}.sust .vorsch{line-height:1.45}
 .v>.k:only-child{font-weight:400}.v:has(>.k:only-child){margin-top:6px}
-.sichtnur .sichtgewbox{display:none}.sichtzg .sichtw{margin-top:4px}
+.sichtzg .sichtw{margin-top:4px}
 /* Hero schneidet nur noch ab (clip), damit die klebende Leiste der Box „Meine Sicht“ funktioniert */
 .hero{overflow:clip}
 
@@ -1024,7 +1024,7 @@ details.sichterw>summary::before{content:"▸";display:inline-block;margin-right
 details.sichterw[open]>summary::before{content:"▾"}
 details.sichterw[open]>summary{border-bottom:1px solid var(--line,#8884);margin-bottom:10px}
 details.sichterw>details.sichtg.sichtgewbox{margin-left:0;margin-right:0}
-.sichtnur .sichterw{display:none}
+
 
 /* Erweiterte Einstellungen hervorgehoben, darin die gewerteten Kennzahlen normal */
 details.sichterw{border:1.5px solid #93acff;background:rgba(147,172,255,.12);padding:0 14px;position:relative}
