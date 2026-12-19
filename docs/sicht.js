@@ -104,6 +104,7 @@ window.sichtInit = function(){
         + '<tr><td><b>Mit deiner Sicht</b></td><td>'+f1(R.jb)+'</td><td>'+f1(R.ja)+'</td><td>'+dif(R.ja,R.jb)+'</td></tr></tbody></table>'
         + '<p class="note">Plus bedeutet: im Durchschnitt ein schlechterer Platz als beim Amtsantritt.</p>'+(eu ? eu+gruppenBlock()+'</details>' : gruppenBlock())+'</div>';
     }
+    var gi0 = h.length;
     h += '<p class="note">„Höherer Wert besser“ heißt: Ein höherer Wert der Kennzahl (siehe Zahl und Einheit darunter) ist für dich besser, der höchste Wert bekommt Platz 1. Bei „niedrigerer Wert besser“ ist es umgekehrt.</p>';
     var hinweis = function(i){ var g = gid(i.id); if(!g || !gruppeHatGew[g]) return ""; var G = GRP.filter(function(x){ return x.id===g; })[0], L = [];
       G.ids.forEach(function(id){ var m = D.indikatoren.filter(function(x){ return x.id===id; })[0]; if(m && istGew(m) && !m.ausgeblendet) L.push(esc(m.name)+" ("+(m.typ==="hoch"?"höherer":"niedrigerer")+" Wert besser)"); });
@@ -129,6 +130,7 @@ window.sichtInit = function(){
               + '<details class="sichtein"'+(misch?' open':'')+'><summary>Einzelne Kennzahlen anzeigen und ändern: '+mem.map(function(m){ return esc(m.name); }).join(", ")+'</summary>'+mem.map(zeile).join("")+'</details></div>'; return; } }
         cnt++; teile += zeile(i); });
       h += '<details class="sichtg">'+'<summary><b>'+esc(g)+'</b> <span class="note">('+cnt+')</span></summary>'+teile+'</details>'; });
+    h = h.slice(0,gi0) + '<details class="sichtg sichtgrk sichtauswahl" open><summary><b>Kennzahlen ohne Wertung: selbst werten</b> <span class="note">('+cand.length+')</span></summary>' + h.slice(gi0) + '</details>';
     var GLOB = '<div class="sichtglob"><label><input type="checkbox" id="sichtglob"'+(window.sichtGlobalAn&&window.sichtGlobalAn()?' checked':'')+'> <b>Meine Sicht auf die ganze Seite anwenden</b></label></div>', ERKL = '<details class="sichterkl"><summary><b>So rechnet die Seite</b></summary><ol><li>Jede Kennzahl bekommt einen Platz im EU-Vergleich (Platz 1 = bester Wert). Das Durchschnittsranking ist der Durchschnitt dieser Plätze, jede Kennzahl zählt gleich viel.</li><li>Zusammengehörige Kennzahlen (etwa mehrere Zahlen zur Abgabenquote) zählen <b>zusammen nur als eine</b>, mit dem Mittel ihrer Plätze, damit ein Thema nicht mehrfach zählt. Das gilt auch für deine Auswahl: Eine gewählte Kennzahl, die zu so einer Gruppe gehört, geht in deren Mittel ein und zählt nicht extra. Nur Kennzahlen ohne Gruppe kommen einzeln dazu.</li></ol></details>';
     var hMain = h; h = "";
     (function(){ var exN = R.ex, gw = {}; candG.forEach(function(i){ (gw[i.gruppe||"Weitere"] = gw[i.gruppe||"Weitere"] || []).push(i); });
@@ -160,7 +162,7 @@ window.sichtInit = function(){
   box.addEventListener("click", function(e){
     var t = e.target.closest("button"); if(!t) return;
     if(t.id==="sichtzu" || t.id==="sichtzu2"){ toggle(); teaser.scrollIntoView({behavior:"smooth",block:"center"}); return; }
-    if(t.id==="sichtgrzu"){ box.querySelectorAll("details").forEach(function(d){ d.open = false; }); return; }
+    if(t.id==="sichtgrzu"){ box.querySelectorAll("details").forEach(function(d){ if(!d.classList.contains("sichtauswahl")) d.open = false; }); return; }
     if(t.id==="sichtnur"){ NUR = !NUR; render(); var q = document.getElementById("sichtnur"); if(q) q.scrollIntoView({block:"nearest"}); return; }
     if(t.id==="sichtreset"){ var rp=document.getElementById("sichtresetp"); if(rp) rp.innerHTML='Wirklich die ganze Auswahl zurücksetzen? <button type="button" class="csvb" id="sichtresetja">Ja, zurücksetzen</button> <button type="button" class="csvb" id="sichtresetnein">Abbrechen</button>'; return; }
     if(t.id==="sichtresetnein"){ var rq=document.getElementById("sichtresetp"); if(rq) rq.innerHTML='<button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button>'; return; }

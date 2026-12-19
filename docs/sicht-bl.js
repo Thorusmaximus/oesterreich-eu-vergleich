@@ -75,6 +75,7 @@ window.sichtBLInit = function(){
         + rows.map(function(l){ var p = R.pa[l.code], pv = R.pb[l.code], s = R.pS[l.code], d = (R.b[l.code]!=null) ? pv-p : null; return '<tr'+(window.hl===l.code?' class="at"':'')+'><td>'+esc(l.name)+'</td><td>'+f1(R.a[l.code])+'</td><td><b>'+p+'</b></td><td>'+s+'</td><td>'+(d==null?'–':d===0?'±0':(d>0?'▲ ':'▼ ')+Math.abs(d))+'</td></tr>'; }).join("")
         + '</tbody></table><p class="note">Seit 5 Jahren: ▲/▼ = so viele Plätze besser/schlechter als vor fünf Jahren, bei gleicher Wertung.</p></div>';
     }
+    var gi0 = h.length;
     h += '<p class="note">„Höherer Wert besser“ heißt: Ein höherer Wert der Kennzahl (siehe Einheit darunter) ist für dich besser, das Land mit dem höchsten Wert bekommt Platz 1. Bei „niedrigerer Wert besser“ ist es umgekehrt.</p>';
     var zeile = function(i){ var d = S[i.id]||"", L = mitRang(i).slice(), info = "";
       if(d){ var rk = L.map(function(z){ return {z:z, r:meinR(i,z.rang,d)}; }).sort(function(a,b){ return a.r-b.r; }); var best = rk[0], last = rk[rk.length-1], me = window.hl ? rk.filter(function(a){ return a.z.code===window.hl; })[0] : null;
@@ -94,6 +95,7 @@ window.sichtBLInit = function(){
               + '<details class="sichtein"'+(misch?' open':'')+'><summary>Einzelne Kennzahlen anzeigen und ändern: '+mem.map(function(m){ return esc(m.name); }).join(", ")+'</summary>'+mem.map(zeile).join("")+'</details></div>'; return; } }
         cnt++; teile += zeile(i); });
       h += '<details class="sichtg">'+'<summary><b>'+esc(g)+'</b> <span class="note">('+cnt+')</span></summary>'+teile+'</details>'; });
+    h = h.slice(0,gi0) + '<details class="sichtg sichtgrk sichtauswahl" open><summary><b>Kennzahlen ohne Wertung: selbst werten</b> <span class="note">('+cand.length+')</span></summary>' + h.slice(gi0) + '</details>';
     var GLOB = '<div class="sichtglob"><label><input type="checkbox" id="sichtglob"'+(window.sichtGlobalBLAn&&window.sichtGlobalBLAn()?' checked':'')+'> <b>Meine Sicht auf die ganzen Bundesländer-Seiten anwenden</b></label></div>', ERKL = '<details class="sichterkl"><summary><b>So rechnet die Seite</b></summary><ol><li>Jede Kennzahl bekommt einen Platz unter den Bundesländern (Platz 1 = bester Wert). Das Gesamtbild ist der Durchschnitt dieser Plätze, jede Kennzahl zählt gleich viel.</li><li>Zusammengehörige Kennzahlen zählen <b>zusammen nur als eine</b>, mit dem Mittel ihrer Plätze, damit ein Thema nicht mehrfach zählt. Das gilt auch für deine Auswahl: Eine gewählte Kennzahl, die zu so einer Gruppe gehört, geht in deren Mittel ein und zählt nicht extra. Nur Kennzahlen ohne Gruppe kommen einzeln dazu.</li></ol></details>';
     var hMain = h; h = "";
     (function(){ var exN = R.ex, gw = {}; candG.forEach(function(i){ (gw[i.gruppe||"Weitere"] = gw[i.gruppe||"Weitere"] || []).push(i); });
@@ -121,7 +123,7 @@ window.sichtBLInit = function(){
   box.addEventListener("click", function(e){
     var t = e.target.closest("button"); if(!t) return;
     if(t.id==="sichtzu" || t.id==="sichtzu2"){ toggle(); teaser.scrollIntoView({behavior:"smooth",block:"center"}); return; }
-    if(t.id==="sichtgrzu"){ box.querySelectorAll("details").forEach(function(d){ d.open = false; }); return; }
+    if(t.id==="sichtgrzu"){ box.querySelectorAll("details").forEach(function(d){ if(!d.classList.contains("sichtauswahl")) d.open = false; }); return; }
     if(t.id==="sichtnur"){ NUR = !NUR; render(); var q = document.getElementById("sichtnur"); if(q) q.scrollIntoView({block:"nearest"}); return; }
     if(t.id==="sichtreset"){ var rp=document.getElementById("sichtresetp"); if(rp) rp.innerHTML='Wirklich die ganze Auswahl zurücksetzen? <button type="button" class="csvb" id="sichtresetja">Ja, zurücksetzen</button> <button type="button" class="csvb" id="sichtresetnein">Abbrechen</button>'; return; }
     if(t.id==="sichtresetnein"){ var rq=document.getElementById("sichtresetp"); if(rq) rq.innerHTML='<button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button>'; return; }
