@@ -1129,3 +1129,14 @@ details.sichtauswahl[open]>summary,details.sichterw[open]>summary{margin-bottom:
 .avgl li.bgk>.n::after{content:" \25BE";color:var(--mut);font-size:.8em}
 .avgl li.bgk[aria-expanded="true"]>.n::after{content:" \25B4"}
 .avgl li.bgk .bgd{grid-column:1/4;margin:6px 0 2px;cursor:default;font-weight:400}.avgl li.bgk .bgd[hidden]{display:none}
+
+/* Kurzfassung oben auf der Startseite */
+.hkurz{margin:12px 0 14px;font-size:.98rem;line-height:1.5}.hkurz .avglink{font-size:inherit!important;text-decoration:underline;color:inherit}.hkurz b.good{color:var(--good)}.hkurz b.bad{color:var(--bad)}
+/* Größere Tippflächen am Handy: Aussehen bleibt gleich, nur der antippbare Bereich wächst (Info-Symbole, Kachel-Marken, Stern) */
+@media (pointer:coarse){
+  .info:not(.pille),.gh .bil .gb,.sichtstern{position:relative}
+  .info:not(.pille)::after{content:"";position:absolute;inset:-12px}
+  .gh .bil .gb::after{content:"";position:absolute;inset:-7px -3px}
+  .sichtstern::after{content:"";position:absolute;inset:-9px}
+  .pgbox>summary,.sust>summary{min-height:44px}
+}
