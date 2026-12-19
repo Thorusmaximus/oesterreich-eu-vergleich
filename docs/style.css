@@ -1046,3 +1046,6 @@ details.sichterw[open]>summary{padding-right:0}
 .sichterkl>summary{cursor:pointer;padding:4px 0}
 details.sichtrk{margin:10px 0;border:1px solid var(--line,#8884);border-radius:12px;padding:8px 14px}details.sichtrk>summary{line-height:1.5;cursor:pointer}details.sichtrk[open]>summary{margin-bottom:8px}
 details.sichtauswahl{margin:12px 0;border:1px solid var(--line,#8884);border-radius:12px;padding:8px 14px}details.sichtauswahl>summary{cursor:pointer;padding:4px 0}details.sichtauswahl[open]>summary{margin-bottom:8px}details.sichtauswahl>details.sichtg:first-of-type{border-top:0}
+/* Ergebnis-Fenster: normales Fenster statt Streifen links */
+.sichtres{border:1px solid var(--line,#8884);border-left-width:1px;border-radius:12px;background:none;padding:10px 14px;margin:12px 0}
+@media(max-width:560px){.sichtres{margin-left:0;margin-right:0;padding:10px 12px;border-radius:12px}}
