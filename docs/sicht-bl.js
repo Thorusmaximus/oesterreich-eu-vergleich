@@ -148,7 +148,7 @@ window.sichtBLInit = function(){
   }
   var TOPEN = false;
   function teaserTog(h){ TOPEN = h.getAttribute("aria-expanded")!=="true"; h.setAttribute("aria-expanded", String(TOPEN)); var t = teaser.querySelector(".stt2"); if(t) t.hidden = !TOPEN; }
-  teaser.addEventListener("click", function(e){ if(e.target.closest("#sichtteaserbtn")){ toggle(); return; } var h = e.target.closest(".sth"); if(h) teaserTog(h); });
+  teaser.addEventListener("click", function(e){ if(e.target.closest("#sichtteaserbtn")){ toggle(); return; } var h = teaser.querySelector(".sth"); if(h && !e.target.closest("button, a, .info")) teaserTog(h); });
   teaser.addEventListener("keydown", function(e){ var h = e.target.closest && e.target.closest(".sth"); if(h && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); teaserTog(h); } });
   b1.addEventListener("click", function(){ toggle(); }); b2.addEventListener("click", function(){ toggle(); });
   teaserRender();
