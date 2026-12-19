@@ -1063,3 +1063,7 @@ details.sichterw,details.sichterw[open]{margin-left:-4px;margin-right:-4px}
 ul.sichtkl{margin:6px 0 10px;padding-left:18px;font-size:.88rem}ul.sichtkl li{margin:3px 0}
 ul.sichtkl a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .avgd details.avgb{margin:6px 0;border:1px solid var(--line,#8884);border-radius:10px;padding:4px 10px}.avgd details.avgb>summary{cursor:pointer;padding:4px 0}.avgd details.avgb[open]>summary{margin-bottom:4px}.avgd details.avgb>ul{margin:0;padding-left:0}
+/* Bundesländer-Kopfbild: weich auslaufend wie das Bild der Startseite (Verlauf statt Linien) */
+.blart.bls svg>path:nth-of-type(1){fill:url(#blg)}
+.blart.bls svg>path:nth-of-type(2){stroke:none}
+.blart.bls svg>path[style*="rgba(147,172,255,.26)"]{fill:url(#blg2)!important}
