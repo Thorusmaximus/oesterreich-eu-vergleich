@@ -1037,3 +1037,7 @@ details.sichterw[open]>summary{border-bottom-color:rgba(147,172,255,.4)}
 @media (max-width:560px){.hero .h6{grid-template-columns:repeat(2,1fr)}.hero .h5 .zb:last-child,.hero .h6 .zb:last-child{grid-column:auto}.hero .h5 .zb:last-child{grid-column:1/-1}}
 /* Hinweisband „Meine Sicht ist aktiv“: am Desktop nicht einklappbar */
 @media(min-width:701px){#sichtbandzu{display:none}#sichtband.zu{padding:8px 14px;font-size:.85rem}#sichtband.zu .bl,#sichtband.zu #sichtbandaus,#sichtband.zu #sichtbandpause{display:inline}#sichtband.zu button{padding:3px 11px}}
+/* Erweiterte Einstellungen: nur zugeklappt hervorgehoben, aufgeklappt normal */
+details.sichterw[open]{border:1px solid var(--line,#8884);background:none}
+details.sichterw[open]>summary::after{display:none}
+details.sichterw[open]>summary{padding-right:0}
