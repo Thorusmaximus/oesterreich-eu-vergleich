@@ -398,26 +398,28 @@ window.sichtUmrechnen = function(i, d){
 
 /* „Meine Sicht“ per Link sichern und wiederherstellen: Die Auswahl steckt im Teil nach # des Links (wird nie an einen Server gesendet).
    Beim Öffnen eines Links mit #sicht=… erscheint ein Hinweis, die Auswahl wird erst nach Bestätigung übernommen. */
-window.sichtLink = function(){ try{
-  var S = JSON.parse(localStorage.getItem("sicht")||"{}")||{}, g = window.sichtGlobalAn() ? 1 : 0;
+window.sichtLink = function(bl){ try{
+  var key = bl ? "sichtBL" : "sicht", gk = bl ? "sichtGlobalBL" : "sichtGlobal";
+  var S = JSON.parse(localStorage.getItem(key)||"{}")||{}, g = localStorage.getItem(gk)==="1" ? 1 : 0;
   if(!Object.keys(S).length) return "";
   var b = btoa(JSON.stringify({s:S,g:g})).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-  return location.href.split("#")[0].replace(/[^\/]*$/,"index.html")+"#sicht="+b; }catch(e){ return ""; } };
+  return location.href.split("#")[0].replace(/[^\/]*$/, bl ? "bundeslaender.html" : "index.html")+"#"+(bl?"sichtbl":"sicht")+"="+b; }catch(e){ return ""; } };
 (function(){
-  var m = /^#sicht=([A-Za-z0-9_-]+)$/.exec(location.hash); if(!m) return;
-  var o; try{ var b = m[1].replace(/-/g,"+").replace(/_/g,"/"); while(b.length%4) b += "="; o = JSON.parse(atob(b)); }catch(e){ return; }
+  var m = /^#(sicht|sichtbl)=([A-Za-z0-9_-]+)$/.exec(location.hash); if(!m) return;
+  var BL = m[1]==="sichtbl", KEY = BL ? "sichtBL" : "sicht", GKEY = BL ? "sichtGlobalBL" : "sichtGlobal";
+  var o; try{ var b = m[2].replace(/-/g,"+").replace(/_/g,"/"); while(b.length%4) b += "="; o = JSON.parse(atob(b)); }catch(e){ return; }
   if(!o || typeof o.s!=="object" || !o.s) return;
   var S = {}, n = 0; Object.keys(o.s).forEach(function(k){ var v = o.s[k]; if(/^[\w.\-]{1,80}$/.test(k) && (v==="x"||v==="h"||v==="n"||v==="s")){ S[k] = v; n++; } });
   if(!n) return;
   var en = false; try{ en = localStorage.getItem("lang")==="en"; }catch(e){}
   var start = function(){
     var d = document.createElement("div"); d.className = "sichtimport"; d.setAttribute("role","dialog");
-    d.innerHTML = '<b>'+(en?'Restore “My view”?':'„Meine Sicht“ wiederherstellen?')+'</b> '+(en?'This link contains a saved selection with '+n+' entries. It replaces your current selection in this browser.':'Dieser Link enthält eine gesicherte Auswahl mit '+n+' Einträgen. Sie ersetzt deine aktuelle Auswahl in diesem Browser.')
+    d.innerHTML = '<b>'+(en?'Restore “My view”'+(BL?' (federal states)':'')+'?':'„Meine Sicht“'+(BL?' (Bundesländer)':'')+' wiederherstellen?')+'</b> '+(en?'This link contains a saved selection with '+n+' entries. It replaces your current selection in this browser.':'Dieser Link enthält eine gesicherte Auswahl mit '+n+' Einträgen. Sie ersetzt deine aktuelle Auswahl in diesem Browser.')
       +' <button type="button" class="csvb" id="sichtimja">'+(en?'Restore':'Übernehmen')+'</button> <button type="button" class="csvb" id="sichtimnein">'+(en?'Discard':'Verwerfen')+'</button>';
     document.body.appendChild(d);
     var weg = function(){ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} };
     document.getElementById("sichtimnein").onclick = function(){ weg(); d.remove(); };
-    document.getElementById("sichtimja").onclick = function(){ try{ localStorage.setItem("sicht", JSON.stringify(S)); if(o.g) localStorage.setItem("sichtGlobal","1"); else localStorage.removeItem("sichtGlobal"); }catch(e){} weg(); location.reload(); };
+    document.getElementById("sichtimja").onclick = function(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); if(o.g) localStorage.setItem(GKEY,"1"); else localStorage.removeItem(GKEY); }catch(e){} weg(); location.reload(); };
   };
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
