@@ -122,7 +122,7 @@ window.sichtInit = function(){
           + knoepfe(d,"data-d")+hinweis(i)+info+'</div>'; };
     var knoepfe = function(d, attr){ return '<span class="sichtw" role="group" aria-label="Was ist besser?"><button type="button" '+attr+'="h" class="'+(d==="h"?"on":"")+'" aria-pressed="'+(d==="h")+'">höherer Wert besser</button><button type="button" '+attr+'="n" class="'+(d==="n"?"on":"")+'" aria-pressed="'+(d==="n")+'">niedrigerer Wert besser</button><button type="button" '+attr+'="x" class="'+(d===""?"on":"")+'" aria-pressed="'+(d==="")+'">egal</button></span>'; };
     var gesehen = {};
-    Object.keys(gr).forEach(function(g){
+    Object.keys(gr).sort(function(x,y){ return x.localeCompare(y,"de"); }).forEach(function(g){
       var teile = "", cnt = 0, offen = gr[g].some(function(i){ return S[i.id]; });
       gr[g].forEach(function(i){ var w = wahlKey(i), gi = gid(i.id);
         if(w.charAt(0)==="g"){ if(gesehen[gi]) return; var mem = cand.filter(function(c){ return gid(c.id)===gi; });
@@ -140,7 +140,7 @@ window.sichtInit = function(){
     (function(){ var exN = R.ex, gw = {}; candG.forEach(function(i){ (gw[i.gruppe||"Weitere"] = gw[i.gruppe||"Weitere"] || []).push(i); });
       var exK = function(x, attr){ return '<span class="sichtw" role="group" aria-label="Soll die Kennzahl zählen?"><button type="button" '+attr+'="s" class="'+(x===false?"on":"")+'" aria-pressed="'+(x===false)+'">wie die Seite</button><button type="button" '+attr+'="x" class="'+(x===true?"on":"")+'" aria-pressed="'+(x===true)+'">zählt nicht</button></span>'; };
       var zG = function(i){ return '<div class="sichtz sichtzg" data-id="'+esc(i.id)+'"><a href="indikator.html?id='+encodeURIComponent(i.id)+'">'+esc(i.name)+'</a><span class="note sichtmass">'+masz(i)+' · die Seite wertet: '+(i.typ==="hoch"?"höher":"niedriger")+' ist besser</span>'+exK(S[i.id]==="x","data-ex")+'</div>'; };
-      var gesG = {}, inner = Object.keys(gw).map(function(g){ var teile = "", cnt = 0, offenG = gw[g].some(function(i){ return S[i.id]==="x"; });
+      var gesG = {}, inner = Object.keys(gw).sort(function(x,y){ return x.localeCompare(y,"de"); }).map(function(g){ var teile = "", cnt = 0, offenG = gw[g].some(function(i){ return S[i.id]==="x"; });
         gw[g].forEach(function(i){ var gi = gid(i.id);
           if(gi){ if(gesG[gi]) return; var mem = candG.filter(function(c){ return gid(c.id)===gi; });
             if(mem.length>1){ gesG[gi] = 1; cnt++; var G = GRP.filter(function(x){ return x.id===gi; })[0], ds = mem.map(function(m){ return S[m.id]==="x"; }), gd = ds.every(function(x){ return x; }) ? true : (ds.some(function(x){ return x; }) ? null : false);

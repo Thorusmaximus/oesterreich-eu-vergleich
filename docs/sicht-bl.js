@@ -83,7 +83,7 @@ window.sichtBLInit = function(){
       var hi = L.slice().sort(function(a,b){ return a.rang-b.rang; });
       return '<div class="sichtz" data-id="'+esc(i.id)+'"'+(d?' data-gew="1"':'')+'><a href="bundesland.html?id='+encodeURIComponent(i.id)+'">'+esc(i.name)+'</a><span class="note sichtmass">'+masz(i)+'</span>'+knoepfe(d,"data-d")+hinweis(i)+info+'</div>'; };
     var gesehen = {};
-    (B.gruppen||Object.keys(gr)).forEach(function(g){ if(!gr[g]) return;
+    (B.gruppen||Object.keys(gr)).slice().sort(function(x,y){ return x.localeCompare(y,"de"); }).forEach(function(g){ if(!gr[g]) return;
       var teile = "", cnt = 0, offen = gr[g].some(function(i){ return S[i.id]; });
       gr[g].forEach(function(i){ var w = wahlKey(i), gi = gid(i.id);
         if(w.charAt(0)==="g"){ if(gesehen[gi]) return; var mem = cand.filter(function(c){ return gid(c.id)===gi; });
@@ -101,7 +101,7 @@ window.sichtBLInit = function(){
     (function(){ var exN = R.ex, gw = {}; candG.forEach(function(i){ (gw[i.gruppe||"Weitere"] = gw[i.gruppe||"Weitere"] || []).push(i); });
       var exK = function(x, attr){ return '<span class="sichtw" role="group" aria-label="Soll die Kennzahl zählen?"><button type="button" '+attr+'="s" class="'+(x===false?"on":"")+'" aria-pressed="'+(x===false)+'">wie die Seite</button><button type="button" '+attr+'="x" class="'+(x===true?"on":"")+'" aria-pressed="'+(x===true)+'">zählt nicht</button></span>'; };
       var zG = function(i){ return '<div class="sichtz sichtzg" data-id="'+esc(i.id)+'"><a href="bundesland.html?id='+encodeURIComponent(i.id)+'">'+esc(i.name)+'</a><span class="note sichtmass">'+masz(i)+' · die Seite wertet: '+(i.typ==="hoch"?"höher":"niedriger")+' ist besser</span>'+exK(S[i.id]==="x","data-ex")+'</div>'; };
-      var gesG = {}, order = (B.gruppen||Object.keys(gw)).filter(function(g){ return gw[g]; });
+      var gesG = {}, order = (B.gruppen||Object.keys(gw)).filter(function(g){ return gw[g]; }).sort(function(x,y){ return x.localeCompare(y,"de"); });
       var inner = order.map(function(g){ var teile = "", cnt = 0, offenG = gw[g].some(function(i){ return S[i.id]==="x"; });
         gw[g].forEach(function(i){ var gi = gid(i.id);
           if(gi){ if(gesG[gi]) return; var mem = candG.filter(function(c){ return gid(c.id)===gi; });
