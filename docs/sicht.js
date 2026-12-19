@@ -148,8 +148,8 @@ window.sichtInit = function(){
       h += '<details class="sichtg sichtnw"><summary><b>Nicht wählbar</b> <span class="note">('+nw.length+') – warum hier keine Auswahl möglich ist</span></summary><p class="note">Diese Kennzahlen stehen ohne Wertung auf der Seite und lassen sich in „Meine Sicht“ nicht werten, weil dafür die Grundlage fehlt.</p><ul class="sichtnwl">'
         + nw.map(function(i){ var g = (!i.oesterreich || !i.oesterreich.rang || !i.anzahlLaender || !i.beste) ? "Es gibt nur Zahlen für Österreich, keinen Vergleich mit anderen EU-Ländern, also keinen Platz." : "Es gibt keine vergleichbare Zeitreihe, daher lässt sich die Entwicklung seit Amtsantritt nicht bewerten.";
           return '<li><b>'+esc(i.name)+'</b>: '+g+'</li>'; }).join("") + '</ul></details>'; })();
-    var ei = hMain.indexOf('<div class="sichtres">'); if(ei<0) ei = hMain.indexOf('<p class="note">„Höherer Wert besser“'); if(ei<0) ei = hMain.length; hMain = hMain.slice(0,ei) + ERKL + hMain.slice(ei);
-    h = hMain + '<details class="sichterw"'+((window.sichtGlobalAn&&window.sichtGlobalAn())||R.ex?' open':'')+'><summary><b>Erweiterte Einstellungen</b> <span class="note">– Auswahl auf die ganze Seite anwenden und bereits gewertete Kennzahlen ausschließen</span></summary>'+GLOB+h+'</details>';
+    var ei = hMain.indexOf('<div class="sichtres">'); if(ei<0) ei = hMain.indexOf('<p class="note">„Höherer Wert besser“'); if(ei<0) ei = hMain.length; hMain = hMain.slice(0,ei) + GLOB + ERKL + hMain.slice(ei);
+    h = hMain + '<details class="sichterw"'+(R.ex?' open':'')+'><summary><b>Erweiterte Einstellungen</b> <span class="note">– bereits gewertete Kennzahlen ausschließen</span></summary>'+h+'</details>';
     h += '<div class="sichtbar"><button type="button" class="csvb" id="sichtzu">▲ Meine Sicht zuklappen</button><button type="button" class="csvb" id="sichtgrzu">Alle Gruppen einklappen</button></div>';
     h += '<p id="sichtresetp"><button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button></p>';
     box.innerHTML = h;
