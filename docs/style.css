@@ -1042,3 +1042,4 @@ details.sichterw[open]{border:1px solid var(--line,#8884);background:none}
 details.sichterw[open]>summary::after{display:none}
 details.sichterw[open]>summary{padding-right:0}
 .sichteu>summary{color:var(--ink,inherit)}
+.sichtglob{border:1.5px solid var(--eu,#93acff);border-radius:12px;background:rgba(147,172,255,.12);padding:11px 16px}
