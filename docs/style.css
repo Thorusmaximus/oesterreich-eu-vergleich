@@ -1098,3 +1098,9 @@ details.avgch[open]>summary::after{content:"\25B4"}
 #sichtbox details>summary::-webkit-details-marker{display:none}
 #sichtbox details>summary::before{content:"▸";display:inline-block;width:1em;margin-right:6px;color:inherit;font-size:15px;font-weight:400;text-align:center}
 #sichtbox details[open]>summary::before{content:"▾"}
+
+/* Hinweis „Siehst du das anders?“: zugeklappt nur Titel + Knopf, Tippen auf den Titel zeigt den Text */
+.sichtteaser .sth{cursor:pointer;display:inline-block}
+.sichtteaser .sth::before{content:"▸";display:inline-block;width:1em;margin-right:6px;font-size:15px;font-weight:400;text-align:center}
+.sichtteaser .sth[aria-expanded="true"]::before{content:"▾"}
+.sichtteaser .stt2{display:block;margin-top:6px}.sichtteaser .stt2[hidden]{display:none}
