@@ -7087,7 +7087,8 @@
     "quelle": "Statistik Austria, Demographische Indikatoren 2025",
     "url": "https://www.statistik.at/fileadmin/announcement/2026/08/20260629Demographie.pdf",
     "stand": "2026-11-24",
-    "gesamtAufklaerung": null
+    "gesamtAufklaerung": null,
+    "abweichung": "Gleiche Definition wie die Hauptzahl, nur ein neueres Jahr."
    },
    "zustaendig": "kaum",
    "seit": null,
@@ -27637,7 +27638,8 @@
     "quelle": "Statistik Austria, EU-SILC 2025 Tabellenband (Tabelle 3.2a)",
     "url": "https://www.statistik.at/fileadmin/pages/338/Tabellenband_EUSILC_2025.pdf",
     "stand": "2026-11-24",
-    "gesamtAufklaerung": null
+    "gesamtAufklaerung": null,
+    "abweichung": "Gleiche Definition wie die Hauptzahl (Befragung EU-SILC), nur ein neueres Jahr."
    },
    "zustaendig": "kaum",
    "seit": null,
@@ -32729,7 +32731,8 @@
     "quelle": "Statistik Austria, Demographische Indikatoren 2025",
     "url": "https://www.statistik.at/fileadmin/announcement/2026/08/20260629Demographie.pdf",
     "stand": "2026-11-24",
-    "gesamtAufklaerung": null
+    "gesamtAufklaerung": null,
+    "abweichung": "Nur Männer, die Hauptzahl gilt für Frauen und Männer zusammen. Der Wert liegt deshalb niedriger. Für Frauen nennt die Quelle 84,6 Jahre."
    },
    "zustaendig": "kaum",
    "seit": null,
@@ -34267,7 +34270,8 @@
      "wert": 53.6,
      "vorjahr": 52.9,
      "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025"
-    }
+    },
+    "abweichung": "Zahl der Opfer vollendeter Morde nach nationaler Zählweise, nicht pro 100.000 Einwohner. Kann von der Hauptzahl (vorsätzliche Tötung nach Eurostat-Definition) abweichen."
    },
    "zustaendig": "teils",
    "seit": null,
@@ -34758,7 +34762,8 @@
      "wert": 53.6,
      "vorjahr": 52.9,
      "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025"
-    }
+    },
+    "abweichung": "Absolute Zahl der Anzeigen nach nationaler Zählweise der Polizei, nicht pro 100.000 Einwohner. Weicht von der Hauptzahl (Eurostat-Definition) ab und ist nicht direkt mit ihr vergleichbar."
    },
    "zustaendig": "teils",
    "seit": null,
@@ -35214,7 +35219,8 @@
      "wert": 53.6,
      "vorjahr": 52.9,
      "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025"
-    }
+    },
+    "abweichung": "Absolute Zahl der Anzeigen nach nationaler Zählweise der Polizei, nicht pro 100.000 Einwohner. Weicht von der Hauptzahl (Eurostat-Definition) ab und ist nicht direkt mit ihr vergleichbar."
    },
    "zustaendig": "teils",
    "seit": null,
@@ -78666,7 +78672,8 @@
     "quelle": "Bundesministerium für Justiz, Stichtag 1. Februar 2026 (laut trend.at)",
     "url": "https://www.trend.at/news/haftzahlen-gestiegen-auslastung-bei-10834-prozent",
     "stand": "2026-11-24",
-    "gesamtAufklaerung": null
+    "gesamtAufklaerung": null,
+    "abweichung": "Anderer Stichtag (1. Februar 2026) und nationale Zählung der Haftplätze. Der Wert kann deshalb von der Hauptzahl abweichen und ist nicht direkt mit ihr vergleichbar."
    },
    "zustaendig": "direkt",
    "seit": null,
@@ -79152,7 +79159,8 @@
     "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025",
     "url": "https://www.bundeskriminalamt.at/501/files/kriminalpolizeiliche_anzeigenstatistik_2025_bf.pdf",
     "stand": "2026-11-24",
-    "gesamtAufklaerung": null
+    "gesamtAufklaerung": null,
+    "abweichung": "Weiter gefasst als die Hauptzahl: Gezählt werden alle angezeigten Gewaltdelikte, nicht nur schwere Körperverletzung, und die absolute Zahl der Anzeigen statt Fälle pro 100.000 Einwohner. Deshalb viel höher und nicht mit der Hauptzahl vergleichbar."
    },
    "zustaendig": "teils",
    "seit": null,
@@ -79654,7 +79662,8 @@
      "wert": 53.6,
      "vorjahr": 52.9,
      "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025"
-    }
+    },
+    "abweichung": "Enger gefasst als die Hauptzahl: Gezählt werden nur Vergewaltigungen, nicht alle Sexualdelikte, und die absolute Zahl der Anzeigen statt Fälle pro 100.000 Einwohner. Deshalb viel niedriger und nicht mit der Hauptzahl vergleichbar."
    },
    "zustaendig": "teils",
    "seit": null,

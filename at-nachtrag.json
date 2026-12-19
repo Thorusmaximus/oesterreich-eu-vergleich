@@ -10,6 +10,7 @@
    "einheit": "Opfer",
    "aufklaerung": 77.3,
    "aufklaerungVorjahr": 74.3,
+   "abweichung": "Zahl der Opfer vollendeter Morde nach nationaler Zählweise, nicht pro 100.000 Einwohner. Kann von der Hauptzahl (vorsätzliche Tötung nach Eurostat-Definition) abweichen.",
    "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025",
    "url": "https://www.bundeskriminalamt.at/501/files/kriminalpolizeiliche_anzeigenstatistik_2025_bf.pdf"
   },
@@ -21,6 +22,7 @@
    "einheit": "Anzeigen",
    "aufklaerung": 50.9,
    "aufklaerungVorjahr": 50.9,
+   "abweichung": "Absolute Zahl der Anzeigen nach nationaler Zählweise der Polizei, nicht pro 100.000 Einwohner. Weicht von der Hauptzahl (Eurostat-Definition) ab und ist nicht direkt mit ihr vergleichbar.",
    "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025",
    "url": "https://www.bundeskriminalamt.at/501/files/kriminalpolizeiliche_anzeigenstatistik_2025_bf.pdf"
   },
@@ -30,6 +32,7 @@
    "wert": 6828,
    "vorjahr": 6930,
    "einheit": "Anzeigen",
+   "abweichung": "Absolute Zahl der Anzeigen nach nationaler Zählweise der Polizei, nicht pro 100.000 Einwohner. Weicht von der Hauptzahl (Eurostat-Definition) ab und ist nicht direkt mit ihr vergleichbar.",
    "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025",
    "url": "https://www.bundeskriminalamt.at/501/files/kriminalpolizeiliche_anzeigenstatistik_2025_bf.pdf"
   },
@@ -41,6 +44,7 @@
    "einheit": "Anzeigen",
    "aufklaerung": 83.2,
    "aufklaerungVorjahr": 82.5,
+   "abweichung": "Enger gefasst als die Hauptzahl: Gezählt werden nur Vergewaltigungen, nicht alle Sexualdelikte, und die absolute Zahl der Anzeigen statt Fälle pro 100.000 Einwohner. Deshalb viel niedriger und nicht mit der Hauptzahl vergleichbar.",
    "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025",
    "url": "https://www.bundeskriminalamt.at/501/files/kriminalpolizeiliche_anzeigenstatistik_2025_bf.pdf"
   },
@@ -50,6 +54,7 @@
    "wert": 1.3,
    "vorjahr": 1.31,
    "einheit": "Kinder pro Frau",
+   "abweichung": "Gleiche Definition wie die Hauptzahl, nur ein neueres Jahr.",
    "quelle": "Statistik Austria, Demographische Indikatoren 2025",
    "url": "https://www.statistik.at/fileadmin/announcement/2026/08/20260629Demographie.pdf"
   },
@@ -61,6 +66,7 @@
    "einheit": "Anzeigen",
    "aufklaerung": 85.7,
    "aufklaerungVorjahr": 84.6,
+   "abweichung": "Weiter gefasst als die Hauptzahl: Gezählt werden alle angezeigten Gewaltdelikte, nicht nur schwere Körperverletzung, und die absolute Zahl der Anzeigen statt Fälle pro 100.000 Einwohner. Deshalb viel höher und nicht mit der Hauptzahl vergleichbar.",
    "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025",
    "url": "https://www.bundeskriminalamt.at/501/files/kriminalpolizeiliche_anzeigenstatistik_2025_bf.pdf"
   },
@@ -70,6 +76,7 @@
    "wert": 7,
    "vorjahr": null,
    "einheit": "%",
+   "abweichung": "Gleiche Definition wie die Hauptzahl (Befragung EU-SILC), nur ein neueres Jahr.",
    "quelle": "Statistik Austria, EU-SILC 2025 Tabellenband (Tabelle 3.2a)",
    "url": "https://www.statistik.at/fileadmin/pages/338/Tabellenband_EUSILC_2025.pdf"
   },
@@ -89,6 +96,7 @@
    "wert": 108.15,
    "vorjahr": null,
    "einheit": "% der Haftplätze",
+   "abweichung": "Anderer Stichtag (1. Februar 2026) und nationale Zählung der Haftplätze. Der Wert kann deshalb von der Hauptzahl abweichen und ist nicht direkt mit ihr vergleichbar.",
    "quelle": "Bundesministerium für Justiz, Stichtag 1. Februar 2026 (laut trend.at)",
    "url": "https://www.trend.at/news/haftzahlen-gestiegen-auslastung-bei-10834-prozent"
   },
@@ -98,6 +106,7 @@
    "wert": 80.14,
    "vorjahr": null,
    "einheit": "Jahre",
+   "abweichung": "Nur Männer, die Hauptzahl gilt für Frauen und Männer zusammen. Der Wert liegt deshalb niedriger. Für Frauen nennt die Quelle 84,6 Jahre.",
    "quelle": "Statistik Austria, Demographische Indikatoren 2025",
    "url": "https://www.statistik.at/fileadmin/announcement/2026/08/20260629Demographie.pdf"
   }
