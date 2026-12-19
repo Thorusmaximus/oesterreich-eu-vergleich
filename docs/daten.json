@@ -1,6 +1,6 @@
 {
  "beispiel": false,
- "aktualisiert": "2026-12-18",
+ "aktualisiert": "2026-12-19",
  "quelle": "Eurostat",
  "regierung": {
   "name": "Regierung Stocker",
@@ -852,16 +852,16 @@
     {
      "code": "IE",
      "name": "Irland",
-     "value": 4.8,
+     "value": 4.7,
      "rank": 10,
      "rankMid": 10,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 4.733,
+     "wertJetzt": 4.7,
      "wertVorher": 4.833,
      "rankStart": 9,
      "rankStartMid": 9,
-     "zus": "144 Tsd. Personen"
+     "zus": "143 Tsd. Personen"
     },
     {
      "code": "PT",
@@ -7084,11 +7084,11 @@
     "wert": 1.3,
     "vorjahr": 1.31,
     "einheit": "Kinder pro Frau",
+    "abweichung": "Gleiche Definition wie die Hauptzahl, nur ein neueres Jahr.",
     "quelle": "Statistik Austria, Demographische Indikatoren 2025",
     "url": "https://www.statistik.at/fileadmin/announcement/2026/08/20260629Demographie.pdf",
     "stand": "2026-11-24",
-    "gesamtAufklaerung": null,
-    "abweichung": "Gleiche Definition wie die Hauptzahl, nur ein neueres Jahr."
+    "gesamtAufklaerung": null
    },
    "zustaendig": "kaum",
    "seit": null,
@@ -8485,7 +8485,7 @@
      "eu": 40.6324
     }
    ],
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "zustaendig": "direkt",
    "seit": null,
    "erklaerung": "Wie viel von der Wirtschaftsleistung als Steuern und Sozialversicherungsbeiträge beim Staat landet. 43 % heißt: Von je 100 Euro, die im Land erwirtschaftet werden, gehen 43 Euro als Abgaben an Staat und Sozialversicherung. Gebühren für bestimmte Leistungen zählen nicht dazu.",
@@ -9959,7 +9959,7 @@
     }
    ],
    "bestandEU": 451.99,
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "zustaendig": "kaum",
    "seit": null,
    "erklaerung": "Um wie viel Prozent die Einwohnerzahl im Vergleich zum Vorjahr (jeweils zum 1. Jänner) gewachsen oder geschrumpft ist. Das Wachstum entsteht aus Geburten, Sterbefällen und der Zuwanderung abzüglich der Abwanderung. Die Einwohnerzahl selbst steht darunter.",
@@ -18416,7 +18416,7 @@
      "eu": 6.3806
     }
    ],
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "zustaendig": "teils",
    "seit": null,
    "erklaerung": "Wie stark sich die Preise für gekaufte Wohnungen und Häuser (neu und gebraucht) seit dem Amtsantritt der Regierung verändert haben. Gezeigt wird die Veränderung, nicht der Preis pro Quadratmeter. 10 % heißt: Eine Immobilie kostet im Schnitt 10 % mehr als zu Beginn. Die Preise sind nicht um die Inflation bereinigt.",
@@ -21502,7 +21502,7 @@
     "privat": 0,
     "anteil": 22
    },
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "zustaendig": "kaum",
    "seit": null,
    "erklaerung": "Wie stark die Wirtschaft ohne den Beitrag des Staates gewachsen wäre. Vom Wirtschaftswachstum wird abgezogen, was der Staat selbst durch seine Ausgaben für Verwaltung, Gesundheit und Bildung dazu beigetragen hat. Spart der Staat, steigt der Wert. Das ist eine eigene Berechnung auf Basis von Eurostat-Daten und keine amtliche Kennzahl.",
@@ -27635,11 +27635,11 @@
     "wert": 7,
     "vorjahr": null,
     "einheit": "%",
+    "abweichung": "Gleiche Definition wie die Hauptzahl (Befragung EU-SILC), nur ein neueres Jahr.",
     "quelle": "Statistik Austria, EU-SILC 2025 Tabellenband (Tabelle 3.2a)",
     "url": "https://www.statistik.at/fileadmin/pages/338/Tabellenband_EUSILC_2025.pdf",
     "stand": "2026-11-24",
-    "gesamtAufklaerung": null,
-    "abweichung": "Gleiche Definition wie die Hauptzahl (Befragung EU-SILC), nur ein neueres Jahr."
+    "gesamtAufklaerung": null
    },
    "zustaendig": "kaum",
    "seit": null,
@@ -30007,7 +30007,7 @@
      "eu": 60
     }
    ],
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "zustaendig": "direkt",
    "seit": null,
    "erklaerung": "Wie hoch die Pensionen der 65- bis 74-Jährigen im Vergleich zu den Einkommen der 50- bis 59-Jährigen sind (Ersatzquote). 60 % heißt: Die Pension beträgt im Schnitt 60 % des Einkommens, das man vor der Pension hatte, vor Steuern.",
@@ -32728,11 +32728,11 @@
     "wert": 80.14,
     "vorjahr": null,
     "einheit": "Jahre",
+    "abweichung": "Nur Männer, die Hauptzahl gilt für Frauen und Männer zusammen. Der Wert liegt deshalb niedriger. Für Frauen nennt die Quelle 84,6 Jahre.",
     "quelle": "Statistik Austria, Demographische Indikatoren 2025",
     "url": "https://www.statistik.at/fileadmin/announcement/2026/08/20260629Demographie.pdf",
     "stand": "2026-11-24",
-    "gesamtAufklaerung": null,
-    "abweichung": "Nur Männer, die Hauptzahl gilt für Frauen und Männer zusammen. Der Wert liegt deshalb niedriger. Für Frauen nennt die Quelle 84,6 Jahre."
+    "gesamtAufklaerung": null
    },
    "zustaendig": "kaum",
    "seit": null,
@@ -34262,6 +34262,7 @@
     "einheit": "Opfer",
     "aufklaerung": 77.3,
     "aufklaerungVorjahr": 74.3,
+    "abweichung": "Zahl der Opfer vollendeter Morde nach nationaler Zählweise, nicht pro 100.000 Einwohner. Kann von der Hauptzahl (vorsätzliche Tötung nach Eurostat-Definition) abweichen.",
     "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025",
     "url": "https://www.bundeskriminalamt.at/501/files/kriminalpolizeiliche_anzeigenstatistik_2025_bf.pdf",
     "stand": "2026-11-24",
@@ -34270,8 +34271,7 @@
      "wert": 53.6,
      "vorjahr": 52.9,
      "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025"
-    },
-    "abweichung": "Zahl der Opfer vollendeter Morde nach nationaler Zählweise, nicht pro 100.000 Einwohner. Kann von der Hauptzahl (vorsätzliche Tötung nach Eurostat-Definition) abweichen."
+    }
    },
    "zustaendig": "teils",
    "seit": null,
@@ -34754,6 +34754,7 @@
     "einheit": "Anzeigen",
     "aufklaerung": 50.9,
     "aufklaerungVorjahr": 50.9,
+    "abweichung": "Absolute Zahl der Anzeigen nach nationaler Zählweise der Polizei, nicht pro 100.000 Einwohner. Weicht von der Hauptzahl (Eurostat-Definition) ab und ist nicht direkt mit ihr vergleichbar.",
     "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025",
     "url": "https://www.bundeskriminalamt.at/501/files/kriminalpolizeiliche_anzeigenstatistik_2025_bf.pdf",
     "stand": "2026-11-24",
@@ -34762,8 +34763,7 @@
      "wert": 53.6,
      "vorjahr": 52.9,
      "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025"
-    },
-    "abweichung": "Absolute Zahl der Anzeigen nach nationaler Zählweise der Polizei, nicht pro 100.000 Einwohner. Weicht von der Hauptzahl (Eurostat-Definition) ab und ist nicht direkt mit ihr vergleichbar."
+    }
    },
    "zustaendig": "teils",
    "seit": null,
@@ -35211,6 +35211,7 @@
     "wert": 6828,
     "vorjahr": 6930,
     "einheit": "Anzeigen",
+    "abweichung": "Absolute Zahl der Anzeigen nach nationaler Zählweise der Polizei, nicht pro 100.000 Einwohner. Weicht von der Hauptzahl (Eurostat-Definition) ab und ist nicht direkt mit ihr vergleichbar.",
     "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025",
     "url": "https://www.bundeskriminalamt.at/501/files/kriminalpolizeiliche_anzeigenstatistik_2025_bf.pdf",
     "stand": "2026-11-24",
@@ -35219,8 +35220,7 @@
      "wert": 53.6,
      "vorjahr": 52.9,
      "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025"
-    },
-    "abweichung": "Absolute Zahl der Anzeigen nach nationaler Zählweise der Polizei, nicht pro 100.000 Einwohner. Weicht von der Hauptzahl (Eurostat-Definition) ab und ist nicht direkt mit ihr vergleichbar."
+    }
    },
    "zustaendig": "teils",
    "seit": null,
@@ -35643,7 +35643,7 @@
      "eu": 75.8617
     }
    ],
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "zustaendig": "teils",
    "seit": null,
@@ -39800,7 +39800,7 @@
      "eu": 786.97
     }
    ],
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "zustaendig": "teils",
    "seit": null,
    "erklaerung": "Wie viele Kilometer jeder Einwohner im Schnitt pro Jahr mit der Bahn fährt (alle Fahrgäste im Land, geteilt durch die Einwohnerzahl). Ein Fahrgast, der 100 km fährt, zählt 100 Kilometer.",
@@ -40750,7 +40750,7 @@
      "eu": 17.44
     }
    ],
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "zustaendig": "teils",
    "seit": null,
@@ -41303,7 +41303,7 @@
      "eu": 29565.4358
     }
    ],
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "zustaendig": "kaum",
    "seit": null,
    "erklaerung": "Wie viel die börsennotierten Unternehmen eines Landes an der Börse zusammen wert sind (Börsenwert aller ihrer Aktien), geteilt durch die Zahl der Einwohner. Gezählt werden Unternehmen mit Sitz im Land, einschließlich Banken und Versicherungen. Die Zahl sagt nicht, wie viel davon den Einwohnern gehört, denn viele Aktien halten Anleger aus dem Ausland.",
@@ -41855,7 +41855,7 @@
      "eu": 74733.7659
     }
    ],
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "zustaendig": "kaum",
    "seit": null,
    "erklaerung": "Wie viel Unternehmen wert sind, die nicht an der Börse gehandelt werden (zum Beispiel Familienunternehmen, GmbHs und Firmen im Staatsbesitz), geteilt durch die Zahl der Einwohner. Weil diese Firmen keinen Börsenkurs haben, schätzen die Statistikämter den Wert nach eigenen Verfahren. Der Vergleich zwischen den Ländern ist deshalb weniger genau als beim Börsenwert.",
@@ -42407,7 +42407,7 @@
      "eu": 104299.2016
     }
    ],
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "zustaendig": "kaum",
    "seit": null,
    "erklaerung": "Der Wert aller Kapitalgesellschaften eines Landes, börsennotiert und nicht börsennotiert zusammen, geteilt durch die Zahl der Einwohner. Der nicht börsennotierte Teil beruht auf Schätzungen der Statistikämter und ist weniger genau als der Börsenwert.",
@@ -47666,12 +47666,12 @@
     {
      "code": "IE",
      "name": "Irland",
-     "value": 11.5,
+     "value": 11.6,
      "rank": 4,
      "rankMid": 4,
      "richtung": "stabil",
      "urteil": "unverändert",
-     "wertJetzt": 11.367,
+     "wertJetzt": 11.433,
      "wertVorher": 11.367,
      "rankStart": 6,
      "rankStartMid": 6
@@ -58196,7 +58196,7 @@
      "eu": 377.958
     }
    ],
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "zustaendig": "teils",
    "seit": "2026-12-10",
    "erklaerung": "Wie viel Wohnfläche in neuen Wohngebäuden im Jahr je 1.000 Einwohner genehmigt wurde. Genehmigt ist nicht gebaut. Ohne Wertung, weil der Bedarf von Land zu Land verschieden ist.",
@@ -74316,7 +74316,7 @@
      "eu": 177.7776
     }
    ],
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "zustaendig": "teils",
    "seit": null,
    "erklaerung": "Wie viele Menschen pro 100.000 Einwohner in einem Jahr erstmals oder wiederholt einen Antrag auf Asyl stellen. Das zählt Anträge, nicht Entscheidungen und nicht, wie viele Menschen tatsächlich bleiben.",
@@ -75986,7 +75986,7 @@
      "eu": 270.33
     }
    ],
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "zustaendig": "teils",
    "seit": null,
    "erklaerung": "Wie viele Menschen pro 100.000 Einwohner am Monatsende auf eine Entscheidung über ihren Asylantrag im Land warten. Gezählt wird, wo der Antrag gestellt wurde. Wer schon Schutz erhalten hat oder abgelehnt wurde, zählt nicht mehr dazu.",
@@ -77636,7 +77636,7 @@
      "eu": 23.64
     }
    ],
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "zustaendig": "direkt",
    "seit": "2026-12-10",
    "erklaerung": "Wie viele Monate es dauern würde, alle laufenden Asylverfahren zu entscheiden, wenn pro Monat so viele neue Anträge eingehen wie im aktuellen Monat. Das zeigt, wie schnell die Behörden Anträge abarbeiten, unabhängig davon, wie viele Menschen Anträge stellen. Nach einem plötzlichen Anstieg der Anträge steigt der Wert vorübergehend.",
@@ -78661,7 +78661,7 @@
      "eu": 101.53
     }
    ],
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "nachtrag": {
     "jahr": 2026,
@@ -78669,11 +78669,11 @@
     "wert": 108.15,
     "vorjahr": null,
     "einheit": "% der Haftplätze",
+    "abweichung": "Anderer Stichtag (1. Februar 2026) und nationale Zählung der Haftplätze. Der Wert kann deshalb von der Hauptzahl abweichen und ist nicht direkt mit ihr vergleichbar.",
     "quelle": "Bundesministerium für Justiz, Stichtag 1. Februar 2026 (laut trend.at)",
     "url": "https://www.trend.at/news/haftzahlen-gestiegen-auslastung-bei-10834-prozent",
     "stand": "2026-11-24",
-    "gesamtAufklaerung": null,
-    "abweichung": "Anderer Stichtag (1. Februar 2026) und nationale Zählung der Haftplätze. Der Wert kann deshalb von der Hauptzahl abweichen und ist nicht direkt mit ihr vergleichbar."
+    "gesamtAufklaerung": null
    },
    "zustaendig": "direkt",
    "seit": null,
@@ -79156,11 +79156,11 @@
     "einheit": "Anzeigen",
     "aufklaerung": 85.7,
     "aufklaerungVorjahr": 84.6,
+    "abweichung": "Weiter gefasst als die Hauptzahl: Gezählt werden alle angezeigten Gewaltdelikte, nicht nur schwere Körperverletzung, und die absolute Zahl der Anzeigen statt Fälle pro 100.000 Einwohner. Deshalb viel höher und nicht mit der Hauptzahl vergleichbar.",
     "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025",
     "url": "https://www.bundeskriminalamt.at/501/files/kriminalpolizeiliche_anzeigenstatistik_2025_bf.pdf",
     "stand": "2026-11-24",
-    "gesamtAufklaerung": null,
-    "abweichung": "Weiter gefasst als die Hauptzahl: Gezählt werden alle angezeigten Gewaltdelikte, nicht nur schwere Körperverletzung, und die absolute Zahl der Anzeigen statt Fälle pro 100.000 Einwohner. Deshalb viel höher und nicht mit der Hauptzahl vergleichbar."
+    "gesamtAufklaerung": null
    },
    "zustaendig": "teils",
    "seit": null,
@@ -79654,6 +79654,7 @@
     "einheit": "Anzeigen",
     "aufklaerung": 83.2,
     "aufklaerungVorjahr": 82.5,
+    "abweichung": "Enger gefasst als die Hauptzahl: Gezählt werden nur Vergewaltigungen, nicht alle Sexualdelikte, und die absolute Zahl der Anzeigen statt Fälle pro 100.000 Einwohner. Deshalb viel niedriger und nicht mit der Hauptzahl vergleichbar.",
     "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025",
     "url": "https://www.bundeskriminalamt.at/501/files/kriminalpolizeiliche_anzeigenstatistik_2025_bf.pdf",
     "stand": "2026-11-24",
@@ -79662,8 +79663,7 @@
      "wert": 53.6,
      "vorjahr": 52.9,
      "quelle": "Bundeskriminalamt, Kriminalpolizeiliche Anzeigenstatistik 2025"
-    },
-    "abweichung": "Enger gefasst als die Hauptzahl: Gezählt werden nur Vergewaltigungen, nicht alle Sexualdelikte, und die absolute Zahl der Anzeigen statt Fälle pro 100.000 Einwohner. Deshalb viel niedriger und nicht mit der Hauptzahl vergleichbar."
+    }
    },
    "zustaendig": "teils",
    "seit": null,
@@ -83734,7 +83734,7 @@
      "eu": 15.59
     }
    ],
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "zustaendig": "teils",
    "seit": null,
    "erklaerung": "Was ein mittelgroßer Industriebetrieb (2 bis 20 Millionen kWh pro Jahr) ohne Mehrwertsteuer für eine Kilowattstunde Strom bezahlt, in Cent. Die Werte kommen halbjährlich. Verglichen wird mit dem gleichen Halbjahr des Vorjahres. Der Preis ist ein Kostenfaktor für die Unternehmen im Land.",
@@ -85255,11 +85255,11 @@
     "wert": 31,
     "vorjahr": 30,
     "einheit": "%",
+    "abweichung": "Weitere Definition als die Hauptzahl: Gezählt werden Personen statt Haushalte, und auch Fonds und Anleihen zählen mit, nicht nur börsennotierte Aktien. Der Wert liegt deshalb weit über der Hauptzahl und ist nicht mit anderen Ländern vergleichbar.",
     "quelle": "Aktienbarometer 2026 (Industriellenvereinigung, Aktienforum, Wiener Börse)",
     "url": "https://www.wienerborse.at/en/listing/shares/investors/aktienbarometer/",
     "stand": "2026-11-24",
-    "gesamtAufklaerung": null,
-    "abweichung": "Weitere Definition als die Hauptzahl: Gezählt werden Personen statt Haushalte, und auch Fonds und Anleihen zählen mit, nicht nur börsennotierte Aktien. Der Wert liegt deshalb weit über der Hauptzahl und ist nicht mit anderen Ländern vergleichbar."
+    "gesamtAufklaerung": null
    },
    "zustaendig": "kaum",
    "seit": null,
@@ -87462,7 +87462,7 @@
      "eu": 21.6
     }
    ],
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "zustaendig": "direkt",
    "seit": "2026-12-12",
    "erklaerung": "Wie stark Arbeit mit Abgaben belastet wird: Einkommensteuer, Sozialversicherungsbeiträge (Arbeitnehmer und Arbeitgeber) und Lohnsummenabgaben zusammen, im Verhältnis zur gesamten Wirtschaftsleistung. 28 % heißt: Von je 100 Euro Wirtschaftsleistung gehen 28 Euro als Abgaben auf Arbeit an Staat und Sozialversicherung. Das ist nicht der Steuersatz, den ein einzelner Beschäftigter zahlt.",
@@ -88019,7 +88019,7 @@
      "eu": 1.05
     }
    ],
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "zustaendig": "kaum",
    "seit": "2026-12-09",
    "erklaerung": "Wie stark Menschen und Fachleute Regeln, Verträgen, Polizei und Gerichten eines Landes vertrauen (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung aus vielen Umfragen.",
@@ -88576,7 +88576,7 @@
      "eu": 1.14
     }
    ],
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "zustaendig": "kaum",
    "seit": "2026-12-09",
    "erklaerung": "Wie gut Verwaltung, öffentliche Dienste und die Umsetzung von Politik laut Umfragen und Expertenbewertungen funktionieren (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung.",
@@ -89133,7 +89133,7 @@
      "eu": 1.14
     }
    ],
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "zustaendig": "kaum",
    "seit": "2026-12-09",
    "erklaerung": "Wie stark Menschen laut Umfragen und Expertenbewertungen bei Wahlen mitbestimmen können und Meinungs-, Vereinigungs- und Medienfreiheit genießen (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung.",
@@ -89636,7 +89636,7 @@
    "quelle": "Europol, EU Terrorism Situation and Trend Report (TE-SAT) 2025 und 2026",
    "hinweisDaten": "Anzahl der von den Mitgliedstaaten an Europol gemeldeten Anschläge (vollendet, gescheitert und vereitelt) pro Jahr. Länder, die nicht aufgeführt sind, haben keine Anschläge gemeldet (Wert 0).",
    "euGesamt": 45,
-   "geaendert": "2026-12-18",
+   "geaendert": "2026-12-19",
    "zustaendig": "kaum",
    "seit": null,
    "erklaerung": "Wie viele Terroranschläge (vollendete, gescheiterte und von den Behörden vereitelte) ein Land pro Jahr an Europol gemeldet hat, umgerechnet auf 10 Millionen Einwohner. Die Zahlen stammen aus dem jährlichen EU-Lagebericht zum Terrorismus (TE-SAT) und werden von Hand eingetragen. Die Zahlen sind klein, einzelne Anschläge verändern den Platz stark.",
@@ -89662,6 +89662,15 @@
     "2009": "Finanzkrise",
     "2020": "Corona-Jahr",
     "2021": "Corona-Jahr"
+   },
+   "seitStart": {
+    "t": "2024",
+    "wert": 6587,
+    "wertJetzt": 7007,
+    "veraenderungProzent": 6.4,
+    "richtung": "steigend",
+    "urteil": "schlechter",
+    "hochrechnung": true
    },
    "warnung": null,
    "oesterreich": {
@@ -89857,16 +89866,7 @@
    "zustaendig": "kaum",
    "seit": null,
    "erklaerung": "Wie viele Unternehmen in Österreich pro Jahr insolvent werden, laut KSV1870. Ein Vergleich mit anderen Ländern ist hier nicht möglich.",
-   "gruppe": "Wirtschaft",
-   "seitStart": {
-    "t": "2024",
-    "wert": 6587,
-    "wertJetzt": 7007,
-    "veraenderungProzent": 6.4,
-    "richtung": "steigend",
-    "urteil": "schlechter",
-    "hochrechnung": true
-   }
+   "gruppe": "Wirtschaft"
   },
   {
    "id": "warenkorb",
@@ -89875,7 +89875,28 @@
    "takt": "monat",
    "typ": "neutral",
    "pfeilModus": "wert",
-   "stand": "2026-12-18",
+   "seitStart": {
+    "t": "2025-03",
+    "mikro": {
+     "wert": 4.6,
+     "wertJetzt": -0.5,
+     "diff": -5.1
+    },
+    "mini": {
+     "wert": 2.2,
+     "wertJetzt": 3.3,
+     "diff": 1.1
+    },
+    "vpi": {
+     "wert": 3,
+     "wertJetzt": 3.1,
+     "diff": 0.1
+    },
+    "veraenderung": -5.1,
+    "richtung": "sinkend",
+    "urteil": null
+   },
+   "stand": "2026-12-19",
    "quelle": "Statistik Austria, Verbraucherpreisindex (Mikro- und Miniwarenkorb), laut Wirtschaftskammer Österreich",
    "quelleUrl": "https://www.wko.at/statistik/indizes/PreiKoOester.pdf",
    "hinweis": "Der Mikrowarenkorb bildet den täglichen Einkauf ab (etwa 20 Waren und Dienstleistungen wie Brot, Milch, Kaffee, Kraftstoff), der Miniwarenkorb den wöchentlichen Einkauf (etwa 60 Positionen inklusive Haushaltsenergie). Gezeigt wird die Veränderung zum Vorjahresmonat in Prozent. Die Werte werden monatlich aus dem Bericht der Wirtschaftskammer Österreich übernommen, die Statistik Austria als Quelle nennt. Seit 1. Juli 2026 gilt für Grundnahrungsmittel ein Mehrwertsteuersatz von 4,9 statt 10 Prozent, das drückt vor allem den Mikrowarenkorb.",
@@ -89920,28 +89941,7 @@
    "zustaendig": "teils",
    "seit": "2026-12-16",
    "erklaerung": "Wie sich die Preise des täglichen Einkaufs (Mikrowarenkorb, etwa 20 Waren und Dienstleistungen) und des wöchentlichen Einkaufs (Miniwarenkorb) gegenüber dem Vorjahresmonat verändert haben. Das ist näher an dem, was man im Alltag spürt, als die Gesamtinflation. Nur Österreich, ohne Wertung und ohne EU-Vergleich.",
-   "gruppe": "Preise und Kosten",
-   "seitStart": {
-    "t": "2025-03",
-    "mikro": {
-     "wert": 4.6,
-     "wertJetzt": -0.5,
-     "diff": -5.1
-    },
-    "mini": {
-     "wert": 2.2,
-     "wertJetzt": 3.3,
-     "diff": 1.1
-    },
-    "vpi": {
-     "wert": 3,
-     "wertJetzt": 3.1,
-     "diff": 0.1
-    },
-    "veraenderung": -5.1,
-    "richtung": "sinkend",
-    "urteil": null
-   }
+   "gruppe": "Preise und Kosten"
   },
   {
    "id": "parteifoerderung",
@@ -89950,6 +89950,17 @@
    "takt": "jahr",
    "typ": "neutral",
    "pfeilModus": "wert",
+   "seitStart": {
+    "t": "2024",
+    "wert": 273,
+    "sonder": 14.7,
+    "wertVergleich": 258.3,
+    "wertJetzt": 266,
+    "veraenderungProzent": 3,
+    "veraenderungMitSonderProzent": -2.6,
+    "richtung": "stabil",
+    "urteil": null
+   },
    "stand": "2026-12-14",
    "quelle": "APA-Anfrageserie bei Bund und Ländern, veröffentlicht auf news.ORF.at (Jahre 2021 bis 2025; 2021 ergibt sich aus der APA-Meldung für 2022: 224 Mio. Euro, um 4,3 Mio. mehr als im Vorjahr)",
    "quelleUrl": "https://orf.at/stories/3415351/",
@@ -89998,18 +90009,7 @@
    "zustaendig": "teils",
    "seit": "2026-12-14",
    "erklaerung": "Wie viel Geld Bund und Länder in einem Jahr an Parteien, ihre Parlaments- und Landtagsklubs und politische Akademien zahlen, in Millionen Euro. Die Höhe steigt meist mit der Inflation und den Beamtengehältern, nach Wahlen verschieben sich die Beträge zwischen den Parteien.",
-   "gruppe": "Staatsfinanzen",
-   "seitStart": {
-    "t": "2024",
-    "wert": 273,
-    "sonder": 14.7,
-    "wertVergleich": 258.3,
-    "wertJetzt": 266,
-    "veraenderungProzent": 3,
-    "veraenderungMitSonderProzent": -2.6,
-    "richtung": "stabil",
-    "urteil": null
-   }
+   "gruppe": "Staatsfinanzen"
   },
   {
    "id": "verurteilungen",
@@ -90018,6 +90018,14 @@
    "takt": "jahr",
    "typ": "neutral",
    "pfeilModus": "wert",
+   "seitStart": {
+    "t": "2024",
+    "wert": 25445,
+    "wertJetzt": 25195,
+    "veraenderungProzent": -1,
+    "richtung": "stabil",
+    "urteil": null
+   },
    "stand": "2026-11-25",
    "quelle": "Statistik Austria, Gerichtliche Kriminalstatistik 2025 (veröffentlicht am 2.6.2026)",
    "quelleUrl": "https://www.statistik.at/fileadmin/announcement/2026/06/20260602Kriminalitaet2025.pdf",
@@ -90080,15 +90088,7 @@
    "zustaendig": "teils",
    "seit": null,
    "erklaerung": "Wie viele Delikte in Österreich pro Jahr zu einer rechtskräftigen Verurteilung geführt haben, getrennt nach Mord, Körperverletzung, Sexualdelikten und Raub. Weniger Verurteilungen gelten hier als besser, in der Gesamtbilanz auf der Startseite zählt die Kennzahl aber nicht mit.",
-   "gruppe": "Sicherheit und Recht",
-   "seitStart": {
-    "t": "2024",
-    "wert": 25445,
-    "wertJetzt": 25195,
-    "veraenderungProzent": -1,
-    "richtung": "stabil",
-    "urteil": null
-   }
+   "gruppe": "Sicherheit und Recht"
   }
  ]
 }
