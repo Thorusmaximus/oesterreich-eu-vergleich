@@ -129,7 +129,7 @@
     box.innerHTML='<summary><span class="gi">'+svg("saeulen")+'</span><span class="pg-t">Platzveränderung je Kennzahl</span><span class="auf" aria-hidden="true"></span></summary>'
       +'<div class="pg-k"><span>\u2190 schlechter</span><span>besser \u2192</span></div>'
       +ver.map(zeile).join('')
-      +(nrows.length?'<h3 class="pg-h">Ohne Wertung'+(window.infoIcon?infoIcon("Bei diesen Kennzahlen wird nicht gewertet, ob ein höherer oder niedrigerer Platz besser ist. Die Balken zeigen nur, ob Österreich im Ranking weiter vorn (rechts, kleinere Platznummer) oder weiter hinten (links) steht als beim Amtsantritt. Das ist keine Wertung. Gezeigt werden Kennzahlen, für die ein Platz bei Amtsantritt vorliegt."):'')+'</h3><div class="pg-k"><span>\u2190 weiter hinten</span><span>weiter vorn \u2192</span></div>'+nver.map(zeile).join(''):'')
+      +(nrows.length?'<h3 class="pg-h">Ohne Wertung'+(window.infoIcon?infoIcon("Bei diesen Kennzahlen wird nicht gewertet, ob ein höherer oder niedrigerer Platz besser ist. Die Balken zeigen nur, ob Österreich im Ranking weiter vorn (rechts, kleinere Platznummer) oder weiter hinten (links) steht als beim Amtsantritt."):'')+'</h3><div class="pg-k"><span>\u2190 weiter hinten</span><span>weiter vorn \u2192</span></div>'+nver.map(zeile).join(''):'')
       +(alle.length?'<p class="note pg-g">Unverändert ('+alle.length+'): '+lnk(alle)+'</p>':'')
       +'<p class="note">Veränderung des Platzes im EU-Vergleich von Amtsantritt bis heute.</p>';
     return box;
