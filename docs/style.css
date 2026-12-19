@@ -1140,3 +1140,5 @@ details.sichtauswahl[open]>summary,details.sichterw[open]>summary{margin-bottom:
   .sichtstern::after{content:"";position:absolute;inset:-9px}
   .pgbox>summary,.sust>summary{min-height:44px}
 }
+.sichtimport{position:fixed;left:12px;right:12px;bottom:12px;z-index:200;max-width:560px;margin:0 auto;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.45);font-size:.9rem;line-height:1.45}.sichtimport .csvb{margin:6px 6px 0 0}
+.sichtsicher input{width:100%;margin-top:6px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.78rem}
