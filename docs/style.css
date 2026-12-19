@@ -1087,3 +1087,4 @@ details.zuk[open]>.zukb{display:flex}
 /* Durchschnittsranking: standardmäßig nur Spitze (5) und Umgebung von Österreich (±2) */
 .avgl.gek li.avgz{display:none}
 .avgalle{margin:10px 0 0;text-align:center}
+/* Durchschnittsranking gekürzt: obere 3, untere 3 und Umgebung von Österreich */
