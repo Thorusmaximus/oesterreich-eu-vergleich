@@ -1041,3 +1041,4 @@ details.sichterw[open]>summary{border-bottom-color:rgba(147,172,255,.4)}
 details.sichterw[open]{border:1px solid var(--line,#8884);background:none}
 details.sichterw[open]>summary::after{display:none}
 details.sichterw[open]>summary{padding-right:0}
+.sichteu>summary{color:var(--ink,inherit)}
