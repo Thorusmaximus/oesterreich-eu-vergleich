@@ -1109,3 +1109,12 @@ details.avgch[open]>summary::after{content:"\25B4"}
 details.zuk>.zukb{flex-direction:column;align-items:flex-start;gap:6px}
 .zukb .zukk{display:none;text-align:left}details.alle .zukb .zukk{display:inline-block}
 .zukb .zukk{max-width:calc(100% - 64px)}
+
+/* „Österreich nach Bereichen“ und Schweiz-Vergleich: deutlich sichtbarer als normales Fenster */
+details.avgch{margin:12px 12px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card,transparent)}
+details.avgch>summary{padding:12px 0}
+details.avgch>summary h4{font-size:.98rem;font-weight:700;color:inherit;margin:0}
+details.avgch>summary::after{color:inherit;font-size:.95rem}
+details.avgch[open]>summary{border-bottom:1px solid var(--line);margin-bottom:6px}
+details.avgch>p.note{margin:4px 0 0}
+details.avgch>ul.avgl{margin-bottom:8px}

@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=77e32f96">
+<link rel="stylesheet" href="style.css?v=8e6ba3e2">
 </head>
 <body>
 <main>
@@ -388,7 +388,7 @@ else {
         if(ch.length<10) return;
         var cA=mean(ch)*27, aA=mean(at)*27, p=L.filter(function(x){ return r1(x.avg)<r1(cA); }).length+1, pa=L.filter(function(x){ return r1(x.avg)<r1(aA); }).length+1;
         var inf=infoIcon("Die Schweiz ist kein EU-Mitglied, steht nicht im Ranking und wird nicht mitgezählt. Gezeigt wird sie nur zum Vergleich. Gerechnet wird über die "+ch.length+" Kennzahlen mit Wertung, für die es einen Schweizer Wert ab 2024 gibt. Zusammengehörige Kennzahlen zählen wie oben als eine. Das sind weniger Kennzahlen als im Ranking oben, deshalb sind die Durchschnitte nicht direkt mit der Liste oben vergleichbar. Österreich ist darunter auf genau denselben Kennzahlen gerechnet. Der Platz (≈) zeigt, wo der Wert unter den 27 EU-Ländern läge, wenn er mit deren Werten bei denselben Kennzahlen verglichen wird. Das ist eine Näherung: Der Schweizer Wert wird in die Reihe der EU-Werte eingeordnet, die EU-Plätze ändern sich dadurch nicht. Die Schweiz hat ein sehr anderes Preis- und Einkommensniveau und teils andere Erhebungen, deshalb ist das nur eine grobe Orientierung.");
-        chHtml='<details class="avgch"><summary><h4>Zum Vergleich, andere Auswahl: nur '+ch.length+' Kennzahlen mit Schweizer Werten</h4></summary><ul class="avgl">'
+        chHtml='<details class="avgch"><summary><h4>Vergleich mit der Schweiz</h4></summary><p class="note">Zum Vergleich, andere Auswahl: nur '+ch.length+' Kennzahlen mit Schweizer Werten</p><ul class="avgl">'
           +'<li><span class="p">≈'+p+'</span><span class="n">Schweiz '+inf+'</span><b>Ø '+f(cA)+'</b><small>nicht im Ranking, kein EU-Mitglied</small></li>'
           +'<li class="at"><span class="p">≈'+pa+'</span><span class="n">Österreich <small class="inl">auf denselben '+ch.length+' Kennzahlen</small></span><b>Ø '+f(aA)+'</b><small>zum Vergleich mit der Schweiz, nicht mit der Liste oben</small></li></ul></details>'; })();
       var bhHtml=""; (function(){ // Bereichs-Score: derselbe Durchschnittsplatz wie oben, aber getrennt nach Bereich
