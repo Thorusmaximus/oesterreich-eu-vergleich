@@ -1021,3 +1021,5 @@ details.sichtg.sichtgewbox>summary::after{content:"Neu";position:absolute;top:12
 details.sichtg.sichtgewbox[open]>summary{border-bottom:1px solid rgba(147,172,255,.4)}
 details.sichtg.sichtgewbox>*:not(summary){margin-left:14px;margin-right:14px}
 details.sichtg.sichtgewbox>details:last-child{margin-bottom:10px}
+/* Hero schneidet nur noch ab (clip), damit die klebende Leiste der Box „Meine Sicht“ funktioniert */
+.hero{overflow:clip}
