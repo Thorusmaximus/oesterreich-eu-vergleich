@@ -1071,3 +1071,5 @@ ul.sichtkl a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .blart.bls svg{overflow:visible}
 @media(min-width:601px) and (max-width:899px){.hero>.heroart.blart.bls{box-sizing:border-box;width:min(100%,440px);padding-left:25%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 36%);mask-image:linear-gradient(90deg,transparent,#000 36%)}}
 @media(min-width:900px){.hero>.heroart.blart.bls{-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}}
+/* Hervorgehobene Zeile (Österreich) in Ranglisten: Blau wie „Meine Sicht“ statt Grau */
+.avgl li.at{background:rgba(147,172,255,.14)}
