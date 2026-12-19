@@ -1104,3 +1104,8 @@ details.avgch[open]>summary::after{content:"\25B4"}
 .sichtteaser .sth::before{content:"▸";display:inline-block;width:1em;margin-right:6px;font-size:15px;font-weight:400;text-align:center}
 .sichtteaser .sth[aria-expanded="true"]::before{content:"▾"}
 .sichtteaser .stt2{display:block;margin-top:6px}.sichtteaser .stt2[hidden]{display:none}
+
+/* Durchschnittsranking: bei allen 27 Ländern zusätzlich immer sichtbarer Knopf zum Kürzen */
+details.zuk>.zukb{flex-direction:column;align-items:flex-start;gap:6px}
+.zukb .zukk{display:none;text-align:left}details.alle .zukb .zukk{display:inline-block}
+.zukb .zukk{max-width:calc(100% - 64px)}
