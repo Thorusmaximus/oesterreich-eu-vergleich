@@ -1060,3 +1060,4 @@ details.sichterw>summary::after,details.sichterw[open]>summary::after{display:no
 details.sichterw>summary{padding-right:0}
 .sichtstand{background:none;border-radius:12px;padding:10px 14px}
 details.sichterw,details.sichterw[open]{margin-left:-4px;margin-right:-4px}
+ul.sichtkl{margin:6px 0 10px;padding-left:18px;font-size:.88rem}ul.sichtkl li{margin:3px 0}

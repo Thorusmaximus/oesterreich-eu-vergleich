@@ -64,19 +64,20 @@ window.sichtInit = function(){
   }
   // Rankings der Themenbereiche (Wirtschaft, Arbeitsmarkt …): Länder nach dem Mittel der Plätze der Kennzahlen des Bereichs (Kennzahlen mit Wertung plus deine Wahl; zusammengehörige zählen als eine)
   function bereichRang(bg, mitWahl){
-    var per = {}, n = 0, k = 0, ex = 0, r1 = function(v){ return Math.round(v*10)/10; }, E = {};
+    var per = {}, n = 0, k = 0, ex = 0, U = {}, r1 = function(v){ return Math.round(v*10)/10; }, E = {};
     D.indikatoren.forEach(function(m){ if(m.gruppe!==bg || m.ausgeblendet || !(m.laender||[]).length || !m.anzahlLaender || !m.beste || !m.schlechteste) return;
       var flip = null;
       if(istGew(m)){ if(mitWahl && S[m.id]==="x"){ ex++; return; } flip = false; }
       else if(mitWahl && (S[m.id]==="h"||S[m.id]==="n") && cand.indexOf(m)>=0){ flip = (m.beste.value < m.schlechteste.value) !== (S[m.id]==="n"); k++; }
       else return;
-      var key = gid(m.id) || m.id, e = E[key] || (E[key] = {});
+      var key = gid(m.id) || m.id, e = E[key] || (E[key] = {}), gG = gid(m.id) ? GRP.filter(function(x){ return x.id===key; })[0] : null, u = U[key] || (U[key] = {name:gG?gG.name:m.name, grp:!!gG, mem:[]});
+      u.mem.push({name:m.name, wahl:flip!==null && !istGew(m) ? (S[m.id]==="h"?"höher":"niedriger") : null});
       m.laender.forEach(function(c){ if(c.rank==null) return; var r = (c.rankMid!=null?c.rankMid:c.rank); if(flip) r = m.anzahlLaender + 1 - r; ((e[c.code] = e[c.code] || {name:c.name, v:[]}).v).push(r/m.anzahlLaender); }); });
     var keys = Object.keys(E); n = keys.length; if(!n) return null;
     keys.forEach(function(key){ Object.keys(E[key]).forEach(function(code){ var x = E[key][code]; (per[code] = per[code] || {name:x.name, v:[]}).v.push(mean(x.v)); }); });
     var L = Object.keys(per).filter(function(c){ return per[c].v.length >= Math.ceil(n*0.6); }).map(function(c){ return {code:c, name:per[c].name, avg:mean(per[c].v)*27}; }).sort(function(a,b){ return a.avg-b.avg; });
     L.forEach(function(x){ x.pl = L.filter(function(y){ return r1(y.avg) < r1(x.avg); }).length + 1; });
-    return {name:bg, L:L, n:n, k:k, ex:ex};
+    return {name:bg, L:L, n:n, k:k, ex:ex, U:Object.keys(U).map(function(x){ return U[x]; }).sort(function(a,b){ return a.name.localeCompare(b.name,"de"); })};
   }
   function gruppenBlock(){
     var gs = {}; cand.forEach(function(i){ var d = S[i.id]; if((d==="h"||d==="n") && i.gruppe) gs[i.gruppe] = 1; }); candG.forEach(function(i){ if(S[i.id]==="x" && i.gruppe) gs[i.gruppe] = 1; });
@@ -84,7 +85,7 @@ window.sichtInit = function(){
     var f1 = function(v){ return v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1}); }, out = [];
     ks.forEach(function(g){ var a = bereichRang(g,true), b = bereichRang(g,false); if(!a || a.L.length<10) return;
       var at = a.L.filter(function(x){ return x.code==="AT"; })[0]; if(!at) return; var at0 = b ? b.L.filter(function(x){ return x.code==="AT"; })[0] : null;
-      out.push('<details class="sichtg sichtgrk"><summary><span class="sgt"><b>'+esc(a.name)+'</b><br>Österreich Platz '+at.pl+' von '+a.L.length+(at0?' <small>(Standard: Platz '+at0.pl+')</small>':'')+'</span></summary><p class="note">Mittel der Plätze von '+a.n+' Kennzahl'+(a.n===1?'':'en')+(a.k?', davon '+a.k+' von dir gewählt':'')+(a.ex?', ohne deine '+a.ex+' ausgeschlossenen':'')+'. Zusammengehörige Kennzahlen zählen als eine.</p><ol class="sichtrang">'+a.L.map(function(x){ var s0 = b ? b.L.filter(function(y){ return y.code===x.code; })[0] : null; return '<li'+(x.code==="AT"?' class="at"':'')+'><span class="p">'+x.pl+'</span> <span class="n">'+esc(x.name)+'</span> <b>Ø '+f1(x.avg)+'</b>'+(s0?'<small class="note"> Standard: Platz '+s0.pl+'</small>':'')+'</li>'; }).join("")+'</ol></details>'); });
+      out.push('<details class="sichtg sichtgrk"><summary><span class="sgt"><b>'+esc(a.name)+'</b><br>Österreich Platz '+at.pl+' von '+a.L.length+(at0?' <small>(Standard: Platz '+at0.pl+')</small>':'')+'</span></summary><p class="note">Mittel der Plätze von '+a.n+' Kennzahl'+(a.n===1?'':'en')+(a.k?', davon '+a.k+' von dir gewählt':'')+(a.ex?', ohne deine '+a.ex+' ausgeschlossenen':'')+'. Zusammengehörige Kennzahlen zählen als eine.</p><ul class="sichtkl">'+a.U.map(function(u){ var w = function(m){ return esc(m.name)+(m.wahl?' <small class="note">(von dir gewählt, '+m.wahl+'er Wert besser)</small>':''); }; return '<li>'+(u.grp && u.mem.length>1 ? '<b>'+esc(u.name)+'</b> <small class="note">(zählt als eine)</small>: '+u.mem.map(w).join(", ") : w(u.mem[0]))+'</li>'; }).join("")+'</ul><ol class="sichtrang">'+a.L.map(function(x){ var s0 = b ? b.L.filter(function(y){ return y.code===x.code; })[0] : null; return '<li'+(x.code==="AT"?' class="at"':'')+'><span class="p">'+x.pl+'</span> <span class="n">'+esc(x.name)+'</span> <b>Ø '+f1(x.avg)+'</b>'+(s0?'<small class="note"> Standard: Platz '+s0.pl+'</small>':'')+'</li>'; }).join("")+'</ol></details>'); });
     return out.length ? '<details class="sichtg sichteu"><summary>Rankings der Themenbereiche mit deiner Sicht anzeigen ('+out.length+')</summary><p class="note">Länder nach dem Mittel der Plätze im jeweiligen Themenbereich. Gezeigt werden Bereiche, in denen du etwas gewählt oder ausgeschlossen hast.</p>'+out.join("")+'</details>' : "";
   }
   var NUR = false;
