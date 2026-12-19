@@ -823,7 +823,7 @@ const INDICATORS = [
     rangText: "Platz 1 = geringste Sterberate", ausblenden2025: false, typ: "niedrig", schwelle: 5, schwelleFix: true, mock: { base: 150, step: 6 } }
   ,{ id: "digitalkompetenz", name: "Digitale Grundkompetenz", takt: "jahr", dataset: "isoc_sk_dskl_i21",
     filter: "ind_type=IND_TOTAL&indic_is=I_DSK2_BAB&unit=PC_IND", // mindestens grundlegende digitale Fähigkeiten (Erhebung alle 2 Jahre)
-    maxAlter: 36, rueckblick: 2, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    maxAlter: 36, rueckblick: 2, vorherAuto: true, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
     einheit: "Anteil der 16- bis 74-Jährigen mit mindestens grundlegenden digitalen Fähigkeiten (Erhebung alle zwei Jahre)",
     rangText: "Platz 1 = höchster Anteil", ausblenden2025: false, typ: "hoch", schwelle: 2, schwelleFix: true, mock: { base: 60, step: 3 } }
   ,{ id: "einkommensverhaeltnis", name: "Einkommensverteilung", takt: "jahr", dataset: "ilc_di11",
@@ -1182,7 +1182,12 @@ function berechne(ind0, js) {
   }
   const spaeter = periods.filter(t => toIdx(t, takt) > toIdx(latest, takt));
   if (spaeter.length) console.log(`   (${ind.name}: neuere Perioden ohne genug Länder: ${spaeter.map(t => t + "=" + count(t)).join(", ")})`);
-  const vorher = shift(latest, -(ind.rueckblick || cfg.rueckblick), takt), ranks = rankAt(data, latest, sc), ranksV = rankAt(data, vorher, sc);
+  let vorher = shift(latest, -(ind.rueckblick || cfg.rueckblick), takt);
+  if (ind.vorherAuto) { // unregelmäßige Erhebung (z. B. 2021, 2023, 2025, 2026): Vergleich mit der letzten früheren Periode, für die Österreich und genug Länder Werte haben
+    const frueher = periods.filter(t => toIdx(t, takt) < toIdx(latest, takt) && data.AT?.[t] !== undefined && count(t) >= MIN_LAENDER);
+    if (frueher.length) vorher = frueher[frueher.length - 1];
+  }
+  const ranks = rankAt(data, latest, sc), ranksV = rankAt(data, vorher, sc);
   const me = ranks.find(x => x.code === "AT"), meV = ranksV.find(x => x.code === "AT");
   if (!me) throw new Error("Österreich fehlt in der Berichtsperiode");
   const avgNow = avg(data, "AT", latest, cfg.glaettung, takt), avgPrev = avg(data, "AT", vorher, cfg.glaettung, takt);
