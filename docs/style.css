@@ -1027,3 +1027,12 @@ details.sichtg.sichtgewbox>details:last-child{margin-bottom:10px}
 .hero .h5{grid-template-columns:repeat(5,1fr)}
 @media (max-width:560px){.hero .h5{grid-template-columns:repeat(2,1fr)}.hero .h5 .zb:last-child{grid-column:1/-1}}
 details.sichtnw .sichtnwl{margin:6px 0 8px 18px;padding:0}.sichtnw .sichtnwl li{margin:4px 0}.sichtnw p.note{margin:6px 0}.sichtnur .sichtnw{display:none}
+/* Erweiterte Einstellungen in „Meine Sicht“ */
+details.sichterw{margin:14px 0 10px;border:1px solid var(--line,#8884);border-radius:12px;padding:0 12px}
+details.sichterw>summary{cursor:pointer;padding:12px 0;list-style:none}
+details.sichterw>summary::-webkit-details-marker{display:none}
+details.sichterw>summary::before{content:"▸";display:inline-block;margin-right:8px;color:#93acff}
+details.sichterw[open]>summary::before{content:"▾"}
+details.sichterw[open]>summary{border-bottom:1px solid var(--line,#8884);margin-bottom:10px}
+details.sichterw>details.sichtg.sichtgewbox{margin-left:0;margin-right:0}
+.sichtnur .sichterw{display:none}
