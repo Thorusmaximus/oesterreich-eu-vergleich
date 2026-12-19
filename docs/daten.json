@@ -85249,7 +85249,8 @@
     "quelle": "Aktienbarometer 2026 (Industriellenvereinigung, Aktienforum, Wiener Börse)",
     "url": "https://www.wienerborse.at/en/listing/shares/investors/aktienbarometer/",
     "stand": "2026-11-24",
-    "gesamtAufklaerung": null
+    "gesamtAufklaerung": null,
+    "abweichung": "Weitere Definition als die Hauptzahl: Gezählt werden Personen statt Haushalte, und auch Fonds und Anleihen zählen mit, nicht nur börsennotierte Aktien. Der Wert liegt deshalb weit über der Hauptzahl und ist nicht mit anderen Ländern vergleichbar."
    },
    "zustaendig": "kaum",
    "seit": null,

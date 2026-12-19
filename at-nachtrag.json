@@ -79,6 +79,7 @@
    "wert": 31,
    "vorjahr": 30,
    "einheit": "%",
+   "abweichung": "Weitere Definition als die Hauptzahl: Gezählt werden Personen statt Haushalte, und auch Fonds und Anleihen zählen mit, nicht nur börsennotierte Aktien. Der Wert liegt deshalb weit über der Hauptzahl und ist nicht mit anderen Ländern vergleichbar.",
    "quelle": "Aktienbarometer 2026 (Industriellenvereinigung, Aktienforum, Wiener Börse)",
    "url": "https://www.wienerborse.at/en/listing/shares/investors/aktienbarometer/"
   },
