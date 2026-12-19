@@ -1088,3 +1088,8 @@ details.zuk[open]>.zukb{display:flex}
 .avgl.gek li.avgz{display:none}
 .avgalle{margin:10px 0 0;text-align:center}
 /* Durchschnittsranking gekürzt: obere 3, untere 3 und Umgebung von Österreich */
+/* Österreich nach Bereichen / Schweiz-Vergleich: standardmäßig zugeklappt */
+details.avgch>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}details.avgch>summary::-webkit-details-marker{display:none}
+details.avgch>summary h4{flex:1;margin:4px 0}
+details.avgch>summary::after{content:"\25BE";color:var(--mut);font-size:.8rem}
+details.avgch[open]>summary::after{content:"\25B4"}
