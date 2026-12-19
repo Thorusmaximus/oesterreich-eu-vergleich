@@ -295,6 +295,9 @@
   sd({"Die Seite zeigt,":"The site shows,"});
   EINH.unshift([/\bFälle\b/g,"cases"],[/pro 100\.000 Einwohner/g,"per 100,000 inhabitants"],[/\bdes BIP\b/g,"of GDP"],[/je 100\.000 Einwohner/g,"per 100,000 inhabitants"]);
   SP.unshift([/^(\d+) Kennzahlen · antippen für alle Plätze$/, function(m){ return m[1] + " indicators · tap for all ranks"; }]);
+  SP.unshift([/^(\d+) Kennzahlen$/, function(m){ return m[1] + " indicators"; }]);
+  SP.unshift([/^Alle (\d+) Länder anzeigen$/, function(m){ return "Show all " + m[1] + " countries"; }]);
+  SP.unshift([/^Nur Spitze und Umgebung von Österreich zeigen$/, function(){ return "Show only the top and the neighbours of Austria"; }]);
   SP.unshift([/^Der Gesamtwert für (\d{4}) beträgt laut Statistik Austria ([\d,]+)\. Es zählt die Staatsangehörigkeit, nicht die Herkunft: Eingebürgerte Frauen zählen zu den österreichischen Staatsangehörigen$/, function(m){ return "According to Statistics Austria the overall value for " + m[1] + " is " + m[2] + ". What counts is nationality, not origin: naturalised women count as Austrian nationals"; }]);
   sd({"Kennzahlen dieses Bereichs anzeigen":"Show the indicators of this area"});
   var SENT = function(s){
@@ -317,7 +320,8 @@
     "oberes Drittel":"top third", "unteres Drittel":"bottom third", "Mittelfeld":"middle third",
     "Trend: niedriger":"Trend: lower", "Trend: teurer":"Trend: more expensive", "niedriger":"lower",
     "Zählt nicht mit, weil aktuellere Kennzahlen derselben Gruppe vorhanden sind:":"Not counted because more recent indicators of the same group exist:",
-    "seit Österreichs Amtsantritt:":"since Austria’s government took office:"
+    "seit Österreichs Amtsantritt:":"since Austria’s government took office:",
+    "seit Amtsantritt:":"since taking office:"
   });
   sd({
     "Wie viele Menschen je 100.000 Einwohner im Jahr bei Unfällen im Straßenverkehr ums Leben kommen (Tod innerhalb von 30 Tagen)":"How many people per 100,000 inhabitants die in road accidents in a year (death within 30 days)",
