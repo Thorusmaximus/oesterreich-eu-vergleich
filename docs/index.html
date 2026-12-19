@@ -16,7 +16,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=10932640">
+<link rel="stylesheet" href="style.css?v=316d58e2">
 </head>
 <body>
 <main>
@@ -401,13 +401,13 @@ else {
         if(rows.length<3) return;
         var inf=infoIcon("Wie das Gesamtranking, aber nur über die Kennzahlen mit Wertung des jeweiligen Bereichs. Gezeigt werden Länder mit Werten für mindestens 60 % davon.");
         bhHtml='<details class="avgch"><summary><h4>Österreich nach Bereichen'+inf+'</h4></summary><ul class="avgl">'+rows.map(function(r){ var c=r.p<=Math.ceil(r.n/3)?"good":(r.p>r.n-Math.ceil(r.n/3)?"bad":"");
-          return '<li class="bgk" data-bg="'+r.gn+'" role="button" tabindex="0" title="Kennzahlen dieses Bereichs anzeigen"><span class="p '+c+'">'+r.p+'</span><span class="n">'+r.gn+'</span><b>Ø '+f(r.avg)+'</b><small>Platz '+r.p+' von '+r.n+' Ländern · '+cnt(r.gn)+'<br><span class="gs">🏆 Gruppensieger: '+r.best+' (Ø '+f(r.bavg)+')</span></small></li>'; }).join("")+'</ul></details>'; })();
+          return '<li class="bgk" data-bg="'+r.gn+'" role="button" tabindex="0" aria-expanded="false" title="Kennzahlen dieses Bereichs auf- und zuklappen"><span class="p '+c+'">'+r.p+'</span><span class="n">'+r.gn+'</span><b>Ø '+f(r.avg)+'</b><small>Platz '+r.p+' von '+r.n+' Ländern · '+cnt(r.gn)+'<br><span class="gs">🏆 Gruppensieger: '+r.best+' (Ø '+f(r.bavg)+')</span></small></li>'; }).join("")+'</ul></details>'; })();
       var dk=document.createElement("details"); dk.className="sust avgr zuk"; dk.id="durchschnittsranking"; window.AVGPLATZ={platz:atPl, n:L.length, k:N}; (function(){ var q=Object.keys(P).filter(function(k){ return P[k].n>=10; }).map(function(k){ return {code:k,a:P[k].a/P[k].n,b:P[k].b/P[k].n}; }), at=q.filter(function(x){ return x.code==="AT"; })[0]; if(at&&q.length>=20){ window.AVGPLATZ.vgl={n:q.length, k:P.AT.n, heute:q.filter(function(x){ return r1(x.a)<r1(at.a); }).length+1, start:q.filter(function(x){ return r1(x.b)<r1(at.b); }).length+1}; } })();
       var avgShow=(function(){ var ai=L.map(function(y){return y.code;}).indexOf("AT"), pls={}, r={}; L.forEach(function(y,yi){ if(yi<3||yi>=L.length-3||Math.abs(yi-ai)<=1) pls[y.pl]=1; }); L.forEach(function(y){ if(pls[y.pl]) r[y.code]=1; }); return r; })();
       dk.innerHTML='<summary><div class="stt"><h2 class="gh">Durchschnittsranking der EU-Länder'+infoIcon("Durchschnittlicher Platz über "+N+" Kennzahlen mit Wertung. Österreich liegt auf Platz "+atPl+" von "+L.length+" (Durchschnitt "+f(L.filter(function(x){return x.code==="AT";})[0].avg)+"). Für jedes Land wird der Mittelwert seiner Plätze bei allen Kennzahlen mit Wertung berechnet (aktuellster verfügbarer Stand; bei Daten bis 2024 oder früher steht der Datenstand in der Liste, solche Werte stammen aus der Zeit vor dem Amtsantritt). Jede Kennzahl zählt gleich viel. Länder mit gleichem Durchschnitt (auf eine Dezimalstelle gerundet, wie angezeigt) teilen sich den besseren Platz. Ähnliche Kennzahlen (zum Beispiel Benzin- und Dieselpreise) zählen zusammen als eine, mit dem Mittel ihrer Plätze. Plätze bei Kennzahlen mit weniger als 27 Ländern sind auf 27 Länder umgerechnet. Kennzahlen ohne Wertung und nur für Österreich vorhandene Kennzahlen zählen nicht mit. Bewusst ohne Wertung stehen Bereiche, bei denen die gewünschte Richtung Ansichtssache ist (zum Beispiel Staatsausgaben für Bildung und Gesundheit oder Migration). Diese Bereiche kommen im Durchschnittsranking daher nicht vor, auch wenn sie politisch wichtig sind. Hat ein Land bei einer Kennzahl keinen Wert, zählt diese Kennzahl für das Land nicht mit. Die Veränderung vergleicht Österreichs Durchschnittsplatz heute mit dem beim Amtsantritt der Regierung (3.3.2025), nur über Kennzahlen, für die es beides gibt. Der Durchschnitt sagt nichts über die Wichtigkeit einzelner Kennzahlen und ist kein offizieller Index. Jede Kennzahl zählt gleich viel, egal wie wichtig sie ist. Mit einer anderen Gewichtung sähe die Reihenfolge anders aus, der Durchschnitt ist daher wenig aussagekräftig.")+'</h2><p class="avgs"><b>Österreich: Platz '+(L.map(function(x){return x.code;}).indexOf("AT")+1)+' von '+L.length+'</b><br><small class="avgtl">Durchschnittlicher Platz über '+N+' Kennzahlen mit Wertung.<br><span class="avgtr"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg><b>'+L[0].name+'</b> Ø '+f(L[0].avg)+'</span> · Letzter: <b>'+L[L.length-1].name+'</b> Ø '+f(L[L.length-1].avg)+'</small>'+(function(){ var ix=L.map(function(x){return x.code;}).indexOf("AT"), v=L[ix-1], n=L[ix+1]; return (v||n) ? '<small class="vorsch">'+(v?'Davor: <b>'+v.name+'</b> Ø '+f(v.avg)+' · ':'')+'Österreich Ø '+f(L[ix].avg)+(n?' · danach: <b>'+n.name+'</b> Ø '+f(n.avg):'')+'</small>' : ''; })()+'</p></div><span class="auf" aria-hidden="true"></span></summary>'
         +'<ol class="avgl gek">'+L.map(function(x,xi){ var ai=L.map(function(y){return y.code;}).indexOf("AT"); return '<li class="klick'+(x.code==="AT"?' at':'')+(avgShow[x.code]?'':' avgz')+'" data-code="'+x.code+'" role="button" tabindex="0" aria-expanded="false"><span class="p">'+x.pl+'</span><span class="n">'+x.name+'</span><b>Ø '+f(x.avg)+'</b><small><span>'+x.n+' Kennzahlen</span>'+(x.dl!=null ? ' · <span>seit Amtsantritt:</span> <span class="'+(x.dl<=-0.05?'good':x.dl>=0.05?'bad':'')+'">'+(Math.abs(x.dl)<0.05 ? 'unverändert' : f(Math.abs(x.dl))+(x.dl<0?' besser':' schlechter'))+'</span>' : '')+'</small></li>'; }).join('')+'</ol>'+(L.length>12?'<p class="avgalle"><button type="button" class="csvb">Alle '+L.length+' Länder anzeigen</button></p>':'')+bhHtml+chHtml;
       dk.addEventListener("click",function(e){ var t=e.target.closest(".avgalle button"), k=e.target.closest(".zukk"); if(!t && !k) return; var ol=dk.querySelector("ol.avgl"), bt=dk.querySelector(".avgalle button"), g=k ? (ol.classList.add("gek"), true) : ol.classList.toggle("gek"); bt.textContent=g?"Alle "+L.length+" Länder anzeigen":"Nur obere 3, untere 3 und Umgebung von Österreich zeigen"; dk.classList.toggle("alle",!g); if(k) ol.scrollIntoView({block:"start"}); });
-      var oeffne=function(li){
+      var oeffne=function(li,still){
         var d=li.querySelector(".avgd"), auf=li.getAttribute("aria-expanded")!=="true";
         if(auf && !d){ var code=li.getAttribute("data-code"), rows=[];
           D.indikatoren.concat(versteckt).forEach(function(i){ if(!i.anzahlLaender || !(i.laender||[]).length) return; var c=i.laender.filter(function(q){ return q.code===code && q.rank!=null; })[0]; if(!c) return; setzeEinheit(i); var alt=!neuGenug(i), vdr=window.verdraengt(i.id), gew=!alt && !vdr && i.typ && i.typ!=="neutral" && !i.trendNeutral && !i.zaehltNicht;
@@ -429,9 +429,11 @@ else {
           var em=gruppen(mit), eo=gruppen(ohne), ea=gruppen(alte), ev=gruppen(vdl), uh=function(en){ var bm={}; en.forEach(function(x){ (bm[x.b||"Weitere"]=bm[x.b||"Weitere"]||[]).push(x); }); /* nach Themenbereich gegliedert (alphabetisch), darin nach Platz */
             return Object.keys(bm).sort(function(p,q){ return p.localeCompare(q,"de"); }).map(function(b){ var a=bm[b]; return '<details class="avgb"><summary><b>'+b+'</b> <small>'+a.length+' Kennzahl'+(a.length===1?'':'en')+', Ø Platz '+Math.max(1,Math.round(mean(a.map(function(x){return x.rel;}))*27))+'</small></summary><ul>'+a.map(function(x){ return a.length===1 ? x.html.replace('<li class="gd"><details>','<li class="gd"><details open>') : x.html; }).join('')+'</ul></details>'; }).join(''); }; // einzige Gruppe im Bereich: gleich aufgeklappt
           d.innerHTML='<h4>Zählen im Durchschnitt ('+em.length+')</h4>'+uh(em)+(eo.length?'<h4>Zum Vergleich, ohne Wertung ('+eo.length+')</h4>'+uh(eo):'')+(ev.length?'<h4>Bewertet, zählt aber nicht mit: ältere Daten, aktuellere Kennzahl derselben Gruppe vorhanden ('+ev.length+')</h4>'+uh(ev):'')+(ea.length?'<h4>Daten vor 2024, zählen nicht im Durchschnitt ('+ea.length+')</h4>'+uh(ea):'');
-          li.appendChild(d); }
+          li.appendChild(d); if(still) d.hidden=true; }
+        if(still) return;
         if(d) d.hidden=!auf; li.setAttribute("aria-expanded",auf);
       };
+      window.avgBau=function(){ var at=dk.querySelector("li.klick.at"); if(!at) return null; oeffne(at,true); return at.querySelector(".avgd"); };
       dk.addEventListener("click",function(e){ if(e.target.closest("a")) return; var li=e.target.closest("li.klick"); if(li && !e.target.closest(".avgd")) oeffne(li); });
       dk.addEventListener("keydown",function(e){ if(e.key!=="Enter" && e.key!==" ") return; var li=e.target.closest && e.target.closest("li.klick"); if(li && e.target===li){ e.preventDefault(); oeffne(li); } });
       box.parentNode.insertBefore(dk, box.nextSibling);
@@ -562,8 +564,20 @@ else {
     var b0=document.querySelector('.fans button[data-fa=""]'); if(b0) b0.click(); fWe=""; var fwS=document.getElementById("fw"); if(fwS) fwS.value=""; sg.value=gn; fGrp=gn; zOff(); fAnw(); filtere();
     setTimeout(function(){ var sec=document.querySelector('section.gruppe[data-g="'+gn.replace(/"/g,'\\"')+'"]'); if(sec) sec.scrollIntoView({behavior:"smooth",block:"start"}); },80);
   };
-  document.addEventListener("click",function(e){ var li=e.target.closest&&e.target.closest("li.bgk"); if(li && !e.target.closest(".info,.ii,[data-info]")) bgOeffnen(li); });
-  document.addEventListener("keydown",function(e){ if((e.key==="Enter"||e.key===" ") && e.target.classList && e.target.classList.contains("bgk")){ e.preventDefault(); bgOeffnen(e.target); } });
+  // Bereich in „Österreich nach Bereichen“: Tippen klappt direkt darunter die Kennzahlen dieses Bereichs auf (aus der Detailansicht von Österreich im Durchschnittsranking)
+  var bgToggle=function(li){
+    var d=li.querySelector(".bgd"), auf=li.getAttribute("aria-expanded")!=="true";
+    if(auf && !d){ var A=window.avgBau && window.avgBau(), gn=li.getAttribute("data-bg"); if(!A){ bgOeffnen(li); return; }
+      var h="", kopf="";
+      Array.prototype.forEach.call(A.children,function(n){ if(n.tagName==="H4"){ kopf=n.textContent; return; }
+        if(n.tagName!=="DETAILS" || !/^(Zählen im Durchschnitt|Zum Vergleich, ohne Wertung)/.test(kopf)) return;
+        var b=n.querySelector("summary b"); if(!b || b.textContent!==gn) return;
+        var ul=n.querySelector("ul"); h+='<h4>'+kopf.replace(/\s*\(\d+\)$/,"")+' ('+ul.children.length+')</h4><ul>'+ul.innerHTML+'</ul>'; });
+      d=document.createElement("div"); d.className="avgd bgd"; d.innerHTML=(h||'<p class="note">Keine Kennzahlen.</p>')+'<p><button type="button" class="csvb bgkach">Kacheln dieses Bereichs anzeigen</button></p>'; li.appendChild(d); }
+    if(d) d.hidden=!auf; li.setAttribute("aria-expanded",auf);
+  };
+  document.addEventListener("click",function(e){ var li=e.target.closest&&e.target.closest("li.bgk"); if(!li || e.target.closest(".info,.ii,[data-info],a")) return; if(e.target.closest(".bgkach")){ bgOeffnen(li); return; } if(e.target.closest(".bgd")) return; bgToggle(li); });
+  document.addEventListener("keydown",function(e){ if((e.key==="Enter"||e.key===" ") && e.target.classList && e.target.classList.contains("bgk")){ e.preventDefault(); bgToggle(e.target); } });
   var sInp=document.getElementById("suche");
   sInp.addEventListener("input", function(){ zOff(); filtere(); try{ sessionStorage.setItem("suche", sInp.value); }catch(e){} });
   // Rückkehr von einer Detailseite (Zurück-Button oder "Überblick"): letzte Suche wiederherstellen

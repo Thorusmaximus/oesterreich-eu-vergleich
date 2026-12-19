@@ -1124,3 +1124,8 @@ details.avgch>ul.avgl{margin-bottom:8px}
 details.avgch>summary{margin:0 -14px;padding:12px 14px}
 details.sichtauswahl>summary,details.sichterw>summary,details.sichtatbox>summary{margin-left:-14px;margin-right:-14px;margin-top:-8px;padding:12px 14px}
 details.sichtauswahl[open]>summary,details.sichterw[open]>summary{margin-bottom:0}
+
+/* Österreich nach Bereichen: Bereich klappt direkt darunter seine Kennzahlen auf */
+.avgl li.bgk>.n::after{content:" \25BE";color:var(--mut);font-size:.8em}
+.avgl li.bgk[aria-expanded="true"]>.n::after{content:" \25B4"}
+.avgl li.bgk .bgd{grid-column:1/4;margin:6px 0 2px;cursor:default;font-weight:400}.avgl li.bgk .bgd[hidden]{display:none}

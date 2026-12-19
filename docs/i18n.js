@@ -296,6 +296,7 @@
   EINH.unshift([/\bFälle\b/g,"cases"],[/pro 100\.000 Einwohner/g,"per 100,000 inhabitants"],[/\bdes BIP\b/g,"of GDP"],[/je 100\.000 Einwohner/g,"per 100,000 inhabitants"]);
   SP.unshift([/^(\d+) Kennzahlen · antippen für alle Plätze$/, function(m){ return m[1] + " indicators · tap for all ranks"; }]);
   SP.unshift([/^(\d+) Kennzahlen$/, function(m){ return m[1] + " indicators"; }]);
+  SP.unshift([/^Kacheln dieses Bereichs anzeigen$/, function(){ return "Show the tiles of this area"; }]);
   SP.unshift([/^Alle (\d+) Länder anzeigen$/, function(m){ return "Show all " + m[1] + " countries"; }]);
   SP.unshift([/^Nur obere 3, untere 3 und Umgebung von Österreich zeigen$/, function(){ return "Show only the top 3, bottom 3 and the neighbours of Austria"; }]);
   SP.unshift([/^Der Gesamtwert für (\d{4}) beträgt laut Statistik Austria ([\d,]+)\. Es zählt die Staatsangehörigkeit, nicht die Herkunft: Eingebürgerte Frauen zählen zu den österreichischen Staatsangehörigen$/, function(m){ return "According to Statistics Austria the overall value for " + m[1] + " is " + m[2] + ". What counts is nationality, not origin: naturalised women count as Austrian nationals"; }]);
