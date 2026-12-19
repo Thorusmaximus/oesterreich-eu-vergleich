@@ -1093,3 +1093,8 @@ details.avgch>summary{cursor:pointer;list-style:none;display:flex;align-items:ce
 details.avgch>summary h4{flex:1;margin:4px 0}
 details.avgch>summary::after{content:"\25BE";color:var(--mut);font-size:.8rem}
 details.avgch[open]>summary::after{content:"\25B4"}
+/* Meine Sicht: alle Aufklapp-Symbole einheitlich (▸ zu, ▾ offen, gleiche Größe und Farbe) */
+#sichtbox details>summary{list-style:none}
+#sichtbox details>summary::-webkit-details-marker{display:none}
+#sichtbox details>summary::before{content:"▸";display:inline-block;width:1em;margin-right:6px;color:inherit;font-size:15px;font-weight:400;text-align:center}
+#sichtbox details[open]>summary::before{content:"▾"}
