@@ -143,6 +143,11 @@ window.sichtInit = function(){
         return '<details class="sichtein"'+(offenG?' open':'')+'><summary><b>'+esc(g)+'</b> <span class="note">('+cnt+')</span></summary>'+teile+'</details>'; }).join("");
       if(!candG.length) return;
       h += '<details class="sichtg sichtgewbox"'+(exN?' open':'')+'><summary><b>Von der Seite bereits gewertete Kennzahlen</b> <span class="note">('+candG.length+(exN?', davon '+exN+' ausgeschlossen':'')+') – einzelne ausschließen</span></summary><p class="note">Hier stehen die Kennzahlen, die die Seite schon wertet. Mit „zählt nicht“ nimmst du eine Kennzahl aus deinem Durchschnittsranking, den Stärken und Schwächen und den Zählern heraus. Sie bleibt bewertet und sichtbar, nur dein Ergebnis rechnet ohne sie. Bei zusammengehörigen Kennzahlen ändert sich das Mittel der Gruppe, und schließt du alle einer Gruppe aus, entfällt die Gruppe.</p>'+inner+'</details>'; })();
+    (function(){ var nw = D.indikatoren.filter(function(i){ return i.typ==="neutral" && !i.ausgeblendet && !i.zaehltNicht && cand.indexOf(i)<0 && !i.sichtOrig; });
+      if(!nw.length) return;
+      h += '<details class="sichtg sichtnw"><summary><b>Nicht wählbar</b> <span class="note">('+nw.length+') – warum hier keine Auswahl möglich ist</span></summary><p class="note">Diese Kennzahlen stehen ohne Wertung auf der Seite und lassen sich in „Meine Sicht“ nicht werten, weil dafür die Grundlage fehlt.</p><ul class="sichtnwl">'
+        + nw.map(function(i){ var g = (!i.oesterreich || !i.oesterreich.rang || !i.anzahlLaender || !i.beste) ? "Es gibt nur Zahlen für Österreich, keinen Vergleich mit anderen EU-Ländern, also keinen Platz." : "Es gibt keine vergleichbare Zeitreihe, daher lässt sich die Entwicklung seit Amtsantritt nicht bewerten.";
+          return '<li><b>'+esc(i.name)+'</b>: '+g+'</li>'; }).join("") + '</ul></details>'; })();
     h += '<div class="sichtbar"><button type="button" class="csvb" id="sichtzu">▲ Meine Sicht zuklappen</button><button type="button" class="csvb" id="sichtgrzu">Alle Gruppen einklappen</button></div>';
     h += '<p id="sichtresetp"><button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button></p>';
     box.innerHTML = h;

@@ -1023,3 +1023,7 @@ details.sichtg.sichtgewbox>*:not(summary){margin-left:14px;margin-right:14px}
 details.sichtg.sichtgewbox>details:last-child{margin-bottom:10px}
 /* Hero schneidet nur noch ab (clip), damit die klebende Leiste der Box „Meine Sicht“ funktioniert */
 .hero{overflow:clip}
+
+.hero .h5{grid-template-columns:repeat(5,1fr)}
+@media (max-width:560px){.hero .h5{grid-template-columns:repeat(2,1fr)}.hero .h5 .zb:last-child{grid-column:1/-1}}
+details.sichtnw .sichtnwl{margin:6px 0 8px 18px;padding:0}.sichtnw .sichtnwl li{margin:4px 0}.sichtnw p.note{margin:6px 0}.sichtnur .sichtnw{display:none}
