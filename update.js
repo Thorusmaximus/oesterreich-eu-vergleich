@@ -1716,10 +1716,12 @@ function berechneInsolvenzen() {
   const hj = raw.halbjahr, hy = Object.keys(hj || {}).sort().filter(y => y < last), hNow = hy[hy.length - 1], hPrev = hy[hy.length - 2];
   const hp = hj && hPrev ? proz(hj[hNow].gesamt, hj[hPrev].gesamt) : null;
   const tage = Math.round((Date.now() - new Date(raw.stand + "T12:00:00Z").getTime()) / 86400000);
+  const startY = String(+REGIERUNG.start.slice(0, 4) - 1), pS = raw.jahre[startY] ? proz(g(last), g(startY)) : null; // Startwert: letztes volles Jahr vor dem Amtsantritt
+  const seitStart = pS == null ? null : { t: startY, wert: g(startY), wertJetzt: g(last), veraenderungProzent: pS, richtung: ric(pS), urteil: urt(pS), hochrechnung: !!raw.jahre[last].hochrechnung };
   return {
     id: "insolvenzen", name: "Insolvenzen", art: "nurAT", hochrechnung: !!raw.jahre[last].hochrechnung, takt: "jahr", pfeilModus: "wert", stand: raw.stand, quelle: raw.quelle, quelleUrl: raw.url, hinweis: raw.hinweis,
     einheit: "Unternehmensinsolvenzen pro Jahr in Österreich (eröffnete und mangels Vermögen nicht eröffnete Verfahren)",
-    periode: last, vorherPeriode: prevY, anzahlJahre: ys.length, ersteJahr: ys[0], krisen: raw.krisen || {},
+    periode: last, vorherPeriode: prevY, anzahlJahre: ys.length, ersteJahr: ys[0], krisen: raw.krisen || {}, seitStart,
     warnung: tage > 200 ? `Die Insolvenzzahlen wurden zuletzt vor ${tage} Tagen eingetragen. Bitte insolvenzen.json aktualisieren.` : null,
     oesterreich: { wert: g(last), wertVorher: g(prevY), veraenderungProzent: pj, richtung: ric(pj), urteil: urt(pj), platzHoechste: platz, schnitt,
       hoechstes: { jahr: sortiert[0], wert: g(sortiert[0]) }, niedrigstes: { jahr: sortiert[ys.length - 1], wert: g(sortiert[ys.length - 1]) } },
@@ -1735,7 +1737,9 @@ function berechneVerurteilungen() {
   const jahre = Object.keys(raw.delikte[0].werte).sort(), last = jahre[jahre.length - 1], prevY = jahre[jahre.length - 2];
   const delikte = raw.delikte.map(d => { const p = Math.round((d.werte[last] - d.werte[prevY]) / d.werte[prevY] * 1000) / 10;
     return { id: d.id, name: d.name, wert: d.werte[last], wertVorher: d.werte[prevY], veraenderungProzent: p, richtung: p > SCHW ? "steigend" : p < -SCHW ? "sinkend" : "stabil", urteil: p > SCHW ? "schlechter" : p < -SCHW ? "besser" : "unverändert" }; });
-  return { id: "verurteilungen", name: "Verurteilungen", art: "verurteilungen", takt: "jahr", typ: "neutral", pfeilModus: "wert", stand: raw.stand, quelle: raw.quelle, quelleUrl: raw.url, hinweis: raw.hinweis,
+  const startY = String(+REGIERUNG.start.slice(0, 4) - 1), gp = raw.gesamtPersonen, pS = gp[startY] != null ? Math.round((gp[last] - gp[startY]) / gp[startY] * 1000) / 10 : null; // Startwert: letztes volles Jahr vor dem Amtsantritt
+  const seitStart = pS == null ? null : { t: startY, wert: gp[startY], wertJetzt: gp[last], veraenderungProzent: pS, richtung: pS > SCHW ? "steigend" : pS < -SCHW ? "sinkend" : "stabil", urteil: null };
+  return { id: "verurteilungen", name: "Verurteilungen", art: "verurteilungen", takt: "jahr", typ: "neutral", pfeilModus: "wert", seitStart, stand: raw.stand, quelle: raw.quelle, quelleUrl: raw.url, hinweis: raw.hinweis,
     einheit: "Verurteilte Delikte pro Jahr in Österreich", periode: last, vorherPeriode: prevY, schwelleProzent: SCHW, delikte,
     gesamtPersonen: raw.gesamtPersonen, oesterreich: { wert: raw.gesamtPersonen[last], wertVorher: raw.gesamtPersonen[prevY], rang: null, urteil: null, richtung: null } };
 }
@@ -1761,7 +1765,10 @@ async function berechneWarenkorb() {
   const keys = Object.keys(raw.monate).sort(), last = keys[keys.length - 1], pk = keys[keys.length - 2];
   const L = raw.monate[last], P = raw.monate[pk], r1 = x => Math.round(x * 10) / 10;
   const mk = (a, b) => { const d = r1(a - b); return { wert: a, wertVorher: b, veraenderung: d, richtung: d > 0.2 ? "steigend" : d < -0.2 ? "sinkend" : "stabil" }; };
-  return { id: "warenkorb", name: "Warenkorb Einkauf", art: "warenkorb", takt: "monat", typ: "neutral", pfeilModus: "wert", stand: raw.stand, quelle: raw.quelle, quelleUrl: raw.url, hinweis: raw.hinweis,
+  const st = raw.start, SCHW = 0.5; // Startwert: Monat des Amtsantritts (Veränderung zum Vorjahresmonat); Unterschied in Prozentpunkten
+  const seitStart = st ? { t: st.monat, mikro: { wert: st.mikro, wertJetzt: L.mikro, diff: r1(L.mikro - st.mikro) }, mini: { wert: st.mini, wertJetzt: L.mini, diff: r1(L.mini - st.mini) }, vpi: { wert: st.vpi, wertJetzt: L.vpi, diff: r1(L.vpi - st.vpi) },
+    veraenderung: r1(L.mikro - st.mikro), richtung: L.mikro - st.mikro > SCHW ? "steigend" : L.mikro - st.mikro < -SCHW ? "sinkend" : "stabil", urteil: null } : null;
+  return { id: "warenkorb", name: "Warenkorb Einkauf", art: "warenkorb", takt: "monat", typ: "neutral", pfeilModus: "wert", seitStart, stand: raw.stand, quelle: raw.quelle, quelleUrl: raw.url, hinweis: raw.hinweis,
     einheit: "Preisveränderung des täglichen (Mikro) und wöchentlichen (Mini) Einkaufs zum Vorjahresmonat in %", periode: last, vorherPeriode: pk,
     mikro: mk(L.mikro, P.mikro), mini: mk(L.mini, P.mini), vpi: L.vpi, verlauf: keys.map(k => ({ monat: k, ...raw.monate[k] })),
     oesterreich: { wert: L.mikro, wertVorher: P.mikro, rang: null, urteil: null, richtung: null } };
@@ -1771,7 +1778,10 @@ async function berechneWarenkorb() {
 function berechneParteifoerderung() {
   const raw = JSON.parse(fs.readFileSync("parteifoerderung.json", "utf8")), ys = Object.keys(raw.jahre).sort(), last = ys[ys.length - 1], prevY = ys[ys.length - 2], g = y => raw.jahre[y].gesamt;
   const p = Math.round((g(last) - g(prevY)) / g(prevY) * 1000) / 10;
-  return { id: "parteifoerderung", name: "Parteienförderung", art: "verlauf", takt: "jahr", typ: "neutral", pfeilModus: "wert", stand: raw.stand, quelle: raw.quelle, quelleUrl: raw.url, hinweis: raw.hinweis,
+  const startY = String(+REGIERUNG.start.slice(0, 4) - 1), SCHW = 3; // Startwert: letztes volles Jahr vor dem Amtsantritt; einmalige Sonderförderung (EU-Wahl) wird für den Vergleich herausgerechnet
+  let seitStart = null; if (raw.jahre[startY] && startY !== last) { const w0 = g(startY), son = raw.jahre[startY].sonder || 0, v0 = Math.round((w0 - son) * 10) / 10, pv = Math.round((g(last) - v0) / v0 * 1000) / 10;
+    seitStart = { t: startY, wert: w0, sonder: son, wertVergleich: v0, wertJetzt: g(last), veraenderungProzent: pv, veraenderungMitSonderProzent: Math.round((g(last) - w0) / w0 * 1000) / 10, richtung: pv > SCHW ? "steigend" : pv < -SCHW ? "sinkend" : "stabil", urteil: null }; }
+  return { id: "parteifoerderung", name: "Parteienförderung", art: "verlauf", takt: "jahr", typ: "neutral", pfeilModus: "wert", seitStart, stand: raw.stand, quelle: raw.quelle, quelleUrl: raw.url, hinweis: raw.hinweis,
     einheit: "Millionen Euro pro Jahr: Förderung von Parteien, Klubs und politischen Akademien durch Bund und Länder", periode: last, vorherPeriode: prevY,
     jahre: ys.map(y => ({ jahr: y, ...raw.jahre[y] })),
     oesterreich: { wert: g(last), wertVorher: g(prevY), veraenderungProzent: p, rang: null, urteil: null, richtung: p > 1 ? "steigend" : p < -1 ? "sinkend" : "stabil" } };

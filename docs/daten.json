@@ -89847,7 +89847,16 @@
    "zustaendig": "kaum",
    "seit": null,
    "erklaerung": "Wie viele Unternehmen in Österreich pro Jahr insolvent werden, laut KSV1870. Ein Vergleich mit anderen Ländern ist hier nicht möglich.",
-   "gruppe": "Wirtschaft"
+   "gruppe": "Wirtschaft",
+   "seitStart": {
+    "t": "2024",
+    "wert": 6587,
+    "wertJetzt": 7007,
+    "veraenderungProzent": 6.4,
+    "richtung": "steigend",
+    "urteil": "schlechter",
+    "hochrechnung": true
+   }
   },
   {
    "id": "warenkorb",
@@ -89901,7 +89910,28 @@
    "zustaendig": "teils",
    "seit": "2026-12-16",
    "erklaerung": "Wie sich die Preise des täglichen Einkaufs (Mikrowarenkorb, etwa 20 Waren und Dienstleistungen) und des wöchentlichen Einkaufs (Miniwarenkorb) gegenüber dem Vorjahresmonat verändert haben. Das ist näher an dem, was man im Alltag spürt, als die Gesamtinflation. Nur Österreich, ohne Wertung und ohne EU-Vergleich.",
-   "gruppe": "Preise und Kosten"
+   "gruppe": "Preise und Kosten",
+   "seitStart": {
+    "t": "2025-03",
+    "mikro": {
+     "wert": 4.6,
+     "wertJetzt": -0.5,
+     "diff": -5.1
+    },
+    "mini": {
+     "wert": 2.2,
+     "wertJetzt": 3.3,
+     "diff": 1.1
+    },
+    "vpi": {
+     "wert": 3,
+     "wertJetzt": 3.1,
+     "diff": 0.1
+    },
+    "veraenderung": -5.1,
+    "richtung": "sinkend",
+    "urteil": null
+   }
   },
   {
    "id": "parteifoerderung",
@@ -89958,7 +89988,18 @@
    "zustaendig": "teils",
    "seit": "2026-12-14",
    "erklaerung": "Wie viel Geld Bund und Länder in einem Jahr an Parteien, ihre Parlaments- und Landtagsklubs und politische Akademien zahlen, in Millionen Euro. Die Höhe steigt meist mit der Inflation und den Beamtengehältern, nach Wahlen verschieben sich die Beträge zwischen den Parteien.",
-   "gruppe": "Staatsfinanzen"
+   "gruppe": "Staatsfinanzen",
+   "seitStart": {
+    "t": "2024",
+    "wert": 273,
+    "sonder": 14.7,
+    "wertVergleich": 258.3,
+    "wertJetzt": 266,
+    "veraenderungProzent": 3,
+    "veraenderungMitSonderProzent": -2.6,
+    "richtung": "stabil",
+    "urteil": null
+   }
   },
   {
    "id": "verurteilungen",
@@ -90029,7 +90070,15 @@
    "zustaendig": "teils",
    "seit": null,
    "erklaerung": "Wie viele Delikte in Österreich pro Jahr zu einer rechtskräftigen Verurteilung geführt haben, getrennt nach Mord, Körperverletzung, Sexualdelikten und Raub. Weniger Verurteilungen gelten hier als besser, in der Gesamtbilanz auf der Startseite zählt die Kennzahl aber nicht mit.",
-   "gruppe": "Sicherheit und Recht"
+   "gruppe": "Sicherheit und Recht",
+   "seitStart": {
+    "t": "2024",
+    "wert": 25445,
+    "wertJetzt": 25195,
+    "veraenderungProzent": -1,
+    "richtung": "stabil",
+    "urteil": null
+   }
   }
  ]
 }

@@ -205,6 +205,34 @@ function detailProfil(i){
   h += '<div class="card"><p class="note">'+i.hinweisDaten+'</p></div><p class="note">Stand der Eingabe: '+datum(i.stand)+'. Kein EU-Vergleich.</p>';
   app.innerHTML = h;
 }
+// Karte „Seit Amtsantritt“ für Kennzahlen nur für Österreich (Insolvenzen, Warenkorb, Parteienförderung, Verurteilungen). Wertung: Seite (nur Insolvenzen) oder die eigene aus „Meine Sicht“.
+function seitAmtKarte(i){
+  var s = i.seitStart; if(!s || !D.regierung) return '';
+  var S = {}; try{ S = JSON.parse(localStorage.getItem("sicht")||"{}")||{}; }catch(e){}
+  var d = S[i.id], eigen = (d==="h"||d==="n") && s.richtung, u = eigen ? (s.richtung==="stabil" ? "unverändert" : ((s.richtung==="steigend") === (d==="h") ? "besser" : "schlechter")) : (s.urteil||null);
+  var p1 = function(v){ return v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1}); }, pp = function(v){ return (v>0?"+":v<0?"−":"±")+Math.abs(v).toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1})+" Prozentpunkte"; };
+  var z, kopf, note = '';
+  if(i.id==="warenkorb"){
+    var f = function(v){ return (v>0?"+":"")+v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1})+" %"; };
+    kopf = f(s.mikro.wert)+' → '+f(s.mikro.wertJetzt)+' <span class="k">('+pp(s.mikro.diff)+', Mikrowarenkorb)</span>';
+    z = '<div class="v"><span class="k">Miniwarenkorb: '+f(s.mini.wert)+' → '+f(s.mini.wertJetzt)+' ('+pp(s.mini.diff)+'). Gesamte Inflation: '+f(s.vpi.wert)+' → '+f(s.vpi.wertJetzt)+' ('+pp(s.vpi.diff)+').</span></div>';
+    note = 'Verglichen wird die Teuerung zum Vorjahresmonat im März 2025 (Monat des Amtsantritts) mit der aktuellen ('+periode(i.periode)+'). Ein Unterschied unter 0,5 Prozentpunkten gilt als unverändert.';
+  } else if(i.id==="parteifoerderung"){
+    var m = function(v){ return v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1}); };
+    kopf = m(s.sonder ? s.wertVergleich : s.wert)+' → '+m(s.wertJetzt)+' Mio. € <span class="k">('+prozent(s.veraenderungProzent)+')</span>';
+    z = s.sonder ? '<div class="v"><span class="k">'+s.t+' waren es '+m(s.wert)+' Mio. €, darin '+m(s.sonder)+' Mio. € einmalige Sonderförderung für die EU-Wahl. Mit der Sonderförderung gerechnet: '+prozent(s.veraenderungMitSonderProzent)+'.</span></div>' : '';
+    note = 'Verglichen wird '+s.t+' (letztes volles Jahr vor dem Amtsantritt, ohne Sonderförderung) mit '+i.periode+'. Ein Unterschied unter 3 % gilt als unverändert.';
+  } else {
+    kopf = zahl(s.wert)+' → '+zahl(s.wertJetzt)+(i.id==="verurteilungen"?' Personen':' Firmen')+' <span class="k">('+prozent(s.veraenderungProzent)+')</span>';
+    z = '';
+    note = 'Verglichen wird '+s.t+' (letztes volles Jahr vor dem Amtsantritt) mit '+i.periode+(s.hochrechnung?' (Hochrechnung, das Jahr ist noch nicht vorbei)':'')+'. Ein Unterschied unter '+(i.id==="verurteilungen"?'5':'3')+' % gilt als unverändert.';
+  }
+  var wert = u ? (eigen ? 'Nach deiner Wertung: <b class="'+urteilCls(u)+'">'+trendWort(u,i)+'</b>.' : 'Weniger Insolvenzen gelten als besser: <b class="'+urteilCls(u)+'">'+trendWort(u,i)+'</b>.')
+    : 'Ohne Wertung der Seite. In „Meine Sicht“ unter „Erweiterte Einstellungen“ kannst du festlegen, was für dich besser ist.';
+  return '<div class="card"><h2>Seit Amtsantritt'+infoIcon(note+' Amtsantritt: '+datum(D.regierung.start)+' ('+D.regierung.parteien+').')+'</h2>'
+    + '<div class="v '+urteilCls(u)+'"><span class="ar" aria-hidden="true">'+pfeil(s.richtung)+'</span> '+kopf+'</div>'+z
+    + '<p class="note">'+wert+'</p></div>';
+}
 function detailInsolvenz(i){
   var a = i.oesterreich, hj = i.halbjahr, h = banner() + einkommenTabs(i);
   h += '<div class="card"><h2>'+i.name+'</h2>'+'<div class="rank">'+zahl(a.wert)+' <small>Firmen '+i.periode+(i.hochrechnung?' (Hochrechnung)':'')+'</small></div>'
@@ -221,6 +249,7 @@ function detailInsolvenz(i){
   h += '<div class="card"><h2>Trend gegenüber dem Vorjahr'+infoIcon('Weniger Insolvenzen gelten als besser. Eine Veränderung unter 3 % wird als unverändert gewertet. Grün = besser, rot = schlechter.')+'</h2><div class="v '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(a.richtung)+'</span> '+trendWort(a.urteil,i)+' <span class="k">('+prozent(a.veraenderungProzent)+', '+zahl(a.wertVorher)+' auf '+zahl(a.wert)+')</span></div>'
      + (hj ? '<div class="v '+urteilCls(hj.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(hj.richtung)+'</span> 1. Halbjahr '+hj.jahr+': '+trendWort(hj.urteil)+' <span class="k">('+prozent(hj.veraenderungProzent)+', '+zahl(hj.wertVorher)+' auf '+zahl(hj.wert)+' im Vergleich zum 1. Halbjahr '+hj.vorjahr+')</span></div>' : '')
      + '</div>';
+  h += seitAmtKarte(i);
   h += '<div class="card"><h2>Insolvenzen der letzten '+i.anzahlJahre+' Jahre'+infoIcon('Eröffnet: Das Gericht eröffnet ein Insolvenzverfahren, weil das Vermögen des Unternehmens mindestens die Verfahrenskosten deckt. Es wird dann saniert oder verwertet. Nicht eröffnet (mangels Vermögen): Der Antrag wird abgewiesen, weil nicht einmal die Verfahrenskosten gedeckt wären. Solche Unternehmen werden meist aufgelöst und gelten ebenfalls als insolvent.'+' '+'Die Krisen sind markiert. In den Corona-Jahren 2020 und 2021 lagen die Zahlen wegen staatlicher Hilfen und ausgesetzter Antragspflichten deutlich niedriger. Dass sie danach wieder stiegen, ist teilweise ein Aufholeffekt. Die hohen Verbindlichkeiten 2023 und 2024 gehen vor allem auf einzelne Großinsolvenzen zurück.')+'</h2><div class="chartwrap" id="iwrap">'+insolvenzChart(i)+'<div class="tip r" id="itip" style="display:none"></div></div>'
      + '<p class="note"><span style="color:var(--at)">■</span> eröffnete Verfahren &nbsp; <span style="color:var(--bar)">■</span> nicht eröffnet (mangels Vermögen). Mit der Maus oder dem Finger über einen Balken fahren zeigt die Werte.</p>'
      + '</div>';
@@ -240,6 +269,7 @@ function detailVerurteilungen(i){
      + i.delikte.map(function(d){ return '<tr><td>'+d.name+'</td><td>'+zahl(d.wertVorher)+'</td><td><b>'+zahl(d.wert)+'</b></td><td class="'+urteilCls(d.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(d.richtung)+'</span> '+prozent(d.veraenderungProzent)+' <span class="note">('+trendWort(d.urteil)+')</span></td></tr>'; }).join('')
      + '</tbody></table>'
      + '</div>';
+  h += seitAmtKarte(i);
   h += '<div class="card"><h2>Verurteilte Personen insgesamt'+infoIcon('Alle Delikte zusammen. Eine Person kann wegen mehrerer Delikte verurteilt werden, deshalb ist die Zahl der Delikte höher.')+'</h2><table class="rt"><thead><tr><th>Jahr</th><th>Personen</th></tr></thead><tbody>'
      + Object.keys(i.gesamtPersonen).sort().reverse().map(function(y){ return '<tr><td>'+y+'</td><td>'+zahl(i.gesamtPersonen[y])+'</td></tr>'; }).join('')+'</tbody></table></div>';
   h += '<div class="card"><p class="note">'+i.hinweis+' Quelle: <a href="'+i.quelleUrl+'" target="_blank" rel="noopener">'+i.quelle+'</a>.</p></div>';
@@ -255,6 +285,7 @@ function detailWarenkorb(i){
      + '<div><div class="k">Wöchentlicher Einkauf (Miniwarenkorb)</div><div class="v">'+f(i.mini.wert)+'</div></div>'
      + '<div><div class="k">Gesamte Inflation (VPI)</div><div class="v">'+f(i.vpi)+'</div></div></div>'
      + '<p class="note">Ohne Wertung: Die Kennzahl gibt es nur für Österreich und zählt in der Gesamtbilanz nicht mit.</p></div>';
+  h += seitAmtKarte(i);
   h += '<div class="card"><details open><summary><strong>Verlauf der Monate</strong></summary><table class="rt"><thead><tr><th>Monat</th><th>Mikrowarenkorb</th><th>Miniwarenkorb</th><th>VPI gesamt</th></tr></thead><tbody>'
      + J.slice().reverse().map(function(y){ return '<tr><td>'+lab(y.monat)+'</td><td>'+f(y.mikro)+'</td><td>'+f(y.mini)+'</td><td>'+f(y.vpi)+'</td></tr>'; }).join('')
      + '</tbody></table><p class="note">Veränderung zum Vorjahresmonat. Der Verlauf wächst mit jeder Aktualisierung, der Wert des letzten Monats ist vorläufig.</p></details></div>';
@@ -270,6 +301,7 @@ function detailVerlauf(i){
      + '<div class="grid"><div><div class="k">Vorjahr ('+i.vorherPeriode+')</div><div class="v">'+f(a.wertVorher)+'</div></div>'
      + '<div><div class="k">Veränderung zum Vorjahr</div><div class="v"><span class="ar" aria-hidden="true">'+pfeil(a.richtung)+'</span> '+prozent(a.veraenderungProzent)+'</div></div></div>'
      + '<p class="note">Ohne Wertung: Ob mehr oder weniger Förderung besser ist, ist Ansichtssache. Die Kennzahl zählt in der Gesamtbilanz nicht mit.</p></div>';
+  h += seitAmtKarte(i);
   var W=640, H=200, pl=44, pr=10, pt=14, pb=24, mx=Math.max.apply(null,J.map(function(y){return y.gesamt;})), top=Math.ceil(mx/50)*50, bw=(W-pl-pr)/J.length, Y=function(v){return pt+(H-pt-pb)*(1-v/top);};
   var o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Parteienförderung pro Jahr in Millionen Euro" style="width:100%;height:auto">';
   for(var v=0; v<=top; v+=50){ o+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="var(--line)"/><text x="'+(pl-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+v+'</text>'; }

@@ -134,7 +134,7 @@ else {
         + '<div class="note">Höchster Wert seit '+i.ersteJahr+': Platz '+a.platzHoechste+' von '+i.anzahlJahre+' Jahren</div>'
         + '<div class="note">Stand: '+periode(i.periode)+' '+amtsPille(i)+'</div>'
         + '<div class="trend '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(a.richtung)+'</span> Wert: '+trendWort(a.urteil,i)+' <span class="note">(zum Vorjahr, '+prozent(a.veraenderungProzent)+')</span></div>'
-        + ''
+        + (i.seitStart && i.seitStart.urteil ? '<div class="rtrend '+urteilCls(i.seitStart.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(i.seitStart.richtung)+'</span> Seit Amtsantritt ('+i.seitStart.t+'): '+trendWort(i.seitStart.urteil,i)+' <span class="note">('+prozent(i.seitStart.veraenderungProzent)+')</span></div>' : '')
         + (hj ? '<div class="rtrend '+urteilCls(hj.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(hj.richtung)+'</span> 1. Halbjahr '+hj.jahr+': '+trendWort(hj.urteil)+' <span class="note">('+prozent(hj.veraenderungProzent)+')</span></div>' : '')
         + (i.warnung ? '<p class="warn">'+i.warnung+'</p>' : '')
       + (i.nachtrag ? '<p class="altdaten"><span class="flagge" role="img" aria-label="Österreich"></span> '+i.nachtrag.jahr+': '+i.nachtrag.wert.toLocaleString("de-DE")+' '+i.nachtrag.einheit+(i.nachtrag.vorjahr!=null?' (Vorjahr '+i.nachtrag.vorjahr.toLocaleString("de-DE")+')':'')+'</p>' : '')
@@ -166,7 +166,7 @@ else {
   var trendBil = function(i){ var u=i.oesterreich && i.oesterreich.urteil; if(u==null && i.oesterreich && i.typ && i.typ!=="neutral") return "gleich"; return u==="besser"?"besser":u==="schlechter"?"schlechter":u==="unverändert"?"gleich":"neutral"; };
   // Bilanz "seit Amtsantritt": Vergleich des Werts beim Amtsantritt mit dem aktuellen Wert (seitStart). Ohne Startwert: "kein" (zählt bei "ohne Wertung").
   // Beim Rating ist der Trend bereits der Vergleich seit Amtsantritt.
-  var bilanz = function(i){ var t=trendBil(i); if(!i.oesterreich || !i.typ || i.typ==="neutral" || i.trendNeutral || t==="neutral" || i.art==="rating") return t; var s=i.seitStart && i.seitStart.urteil; if(s==null) return "kein"; return s==="besser"?"besser":s==="schlechter"?"schlechter":"gleich"; };
+  var bilanz = function(i){ if(i.art==="nurAT" && i.seitStart && i.seitStart.urteil){ var su=i.seitStart.urteil; return su==="besser"?"besser":su==="schlechter"?"schlechter":"gleich"; } /* nur Österreich mit Startwert: Vergleich seit Amtsantritt */ var t=trendBil(i); if(!i.oesterreich || !i.typ || i.typ==="neutral" || i.trendNeutral || t==="neutral" || i.art==="rating") return t; var s=i.seitStart && i.seitStart.urteil; if(s==null) return "kein"; return s==="besser"?"besser":s==="schlechter"?"schlechter":"gleich"; };
   // Mit Wertung (Platz), aber neutralem Trend: zählt nur bei "ohne Wertung"
   // Veränderung des EU-Platzes seit Amtsantritt (nur Kennzahlen mit Wertung)
   var rangStatus = function(i){ var e = (i.rangVergleich||[]).filter(function(v){ return v && v.regierung; })[0]; if(!e || !i.oesterreich) return null; var t = rangTrend(i.oesterreich.rang, e.rang); return t ? ({besser:"rbesser", schlechter:"rschlechter"}[t.u] || "rgleich") : null; };

@@ -3,6 +3,13 @@
  "quelle": "Statistik Austria, Verbraucherpreisindex (Mikro- und Miniwarenkorb), laut Wirtschaftskammer Österreich",
  "url": "https://www.wko.at/statistik/indizes/PreiKoOester.pdf",
  "hinweis": "Der Mikrowarenkorb bildet den täglichen Einkauf ab (etwa 20 Waren und Dienstleistungen wie Brot, Milch, Kaffee, Kraftstoff), der Miniwarenkorb den wöchentlichen Einkauf (etwa 60 Positionen inklusive Haushaltsenergie). Gezeigt wird die Veränderung zum Vorjahresmonat in Prozent. Die Werte werden monatlich aus dem Bericht der Wirtschaftskammer Österreich übernommen, die Statistik Austria als Quelle nennt. Seit 1. Juli 2026 gilt für Grundnahrungsmittel ein Mehrwertsteuersatz von 4,9 statt 10 Prozent, das drückt vor allem den Mikrowarenkorb.",
+ "start": {
+  "monat": "2025-03",
+  "mikro": 4.6,
+  "mini": 2.2,
+  "vpi": 3.0,
+  "quelle": "Statistik Austria, Verbraucherpreisindex April 2025 (Aussendung vom 19.5.2025, März 2025 revidiert)"
+ },
  "monate": {
   "2025-12": {
    "mikro": 1.1,
