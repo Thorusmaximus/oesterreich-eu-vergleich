@@ -179,6 +179,7 @@ window.sichtInit = function(){
     if(typeof teaserRender==="function") teaserRender();
     if(DIRTY) dirtyBar();
     box.classList.toggle("sichtnur", NUR); if(NUR) box.querySelectorAll("details.sichtg:not(.sichteu):not(.sichtgrk), details.sichtein").forEach(function(d){ d.open = true; });
+    if(NUR){ var op = function(el){ for(var p = el.parentElement; p && p!==box; p = p.parentElement) if(p.tagName==="DETAILS") p.open = true; }; box.querySelectorAll(".sichtz:not([data-gew])").forEach(function(z){ if(!z.closest(".sichterw, .sichtnw")) op(z); }); box.querySelectorAll("details.sichtauswahl").forEach(function(d){ d.open = true; }); }
   }
   box.addEventListener("click", function(e){
     var t = e.target.closest("button"); if(!t) return;
