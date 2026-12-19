@@ -1049,3 +1049,14 @@ details.sichtauswahl{margin:12px 0;border:1px solid var(--line,#8884);border-rad
 /* Ergebnis-Fenster: normales Fenster statt Streifen links */
 .sichtres{border:1px solid var(--line,#8884);border-left-width:1px;border-radius:12px;background:none;padding:10px 14px;margin:12px 0}
 @media(max-width:560px){.sichtres{margin-left:0;margin-right:0;padding:10px 12px;border-radius:12px}}
+/* Meine Sicht: keine Hervorhebungen mehr, alle Fenster einheitlich */
+.sichteu>summary{border:1px solid var(--line,#8884);background:none;font-weight:700;padding:10px 14px}
+.sichtglob{border:1px solid var(--line,#8884);background:none;padding:10px 14px}
+details.sichterw,details.sichterw[open]{border:1px solid var(--line,#8884);background:none;padding:8px 14px}
+details.sichterw>summary,details.sichterw[open]>summary{padding:4px 58px 4px 0;font-size:inherit;border-bottom:0}
+details.sichterw[open]>summary{margin-bottom:8px;padding-right:0}
+details.sichterw>summary::before{color:inherit}
+details.sichterw>summary::after,details.sichterw[open]>summary::after{display:none}
+details.sichterw>summary{padding-right:0}
+.sichtstand{background:none;border-radius:12px;padding:10px 14px}
+details.sichterw,details.sichterw[open]{margin-left:-4px;margin-right:-4px}
