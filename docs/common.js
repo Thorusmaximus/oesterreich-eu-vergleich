@@ -346,6 +346,7 @@ window.csvAlleBL = function(){
 
 /* „Meine Sicht“ für die ganze Seite (Österreich): Kennzahlen ohne Wertung, bei denen man eine Richtung gewählt hat, werden beim Laden der Seite wie Kennzahlen mit Wertung behandelt.
    Nur wenn der Schalter an ist (localStorage "sichtGlobal"). Die Rohdaten bleiben unverändert, es wird nur die Wertung (Richtung, Platz, Urteil) im Browser umgerechnet. */
+window.sichtPausiert = function(){ try{ return sessionStorage.getItem("sichtPause")==="1"; }catch(e){ return false; } };
 window.sichtGlobalAn = function(){ try{ return localStorage.getItem("sichtGlobal")==="1"; }catch(e){ return false; } };
 window.sichtUmrechnen = function(i, d){
   var n = i.anzahlLaender, hoch = d==="h", lowFirst = i.beste.value < i.schlechteste.value, flip = lowFirst !== (d==="n");
@@ -373,17 +374,24 @@ window.sichtUmrechnen = function(i, d){
   window.SICHT_N = 0; window.SICHT_X = 0;
   // Kennzahlen, die die Seite wertet und die man in „Meine Sicht“ ausschließen kann („zählt nicht“)
   window.sichtGewOK = function(i){ return (i.typ==="hoch"||i.typ==="niedrig") && !i.trendNeutral && !i.zaehltNicht && !i.sichtOrig && !i.ausgeblendet && i.oesterreich && i.oesterreich.rang && i.anzahlLaender; };
+  var pauseBand = function(){ var mk = function(){ if(document.getElementById("sichtband")) return; var b = document.createElement("div"); b.id = "sichtband"; b.className = "pause"; b.setAttribute("role","status");
+    b.innerHTML = '<span class="bk"><b>Standardansicht</b><span class="bl">: Du siehst gerade die Standardwertung. Deine „Meine Sicht“ ist gespeichert und nur für diesen Besuch ausgeblendet.</span></span><span class="bb"><button type="button" id="sichtbandan">Meine Sicht wieder anzeigen</button></span>';
+    document.body.insertBefore(b, document.body.firstChild);
+    document.getElementById("sichtbandan").onclick = function(){ try{ sessionStorage.removeItem("sichtPause"); }catch(e){} location.reload(); }; };
+    if(document.body) mk(); else document.addEventListener("DOMContentLoaded", mk); };
   if(!window.sichtGlobalAn()) return;
+  if(window.sichtPausiert()){ pauseBand(); window.SICHT_PAUSE = 1; return; }
   D.indikatoren.forEach(function(i){ var d = S[i.id];
     if(i.typ==="neutral" && (d==="h"||d==="n") && !i.ausgeblendet && !i.zaehltNicht && i.oesterreich && i.oesterreich.rang && i.anzahlLaender && i.beste && i.schlechteste && !i.ohneTrend){ window.sichtUmrechnen(i, d); window.SICHT_N++; } });
   D.indikatoren.forEach(function(i){ if(S[i.id]==="x" && window.sichtGewOK(i)){ i.zaehltNicht = true; i.sichtAus = true; window.SICHT_X++; } });
   if(!window.SICHT_N && !window.SICHT_X) return;
   var band = function(){ if(document.getElementById("sichtband")) return; var b = document.createElement("div"); b.id = "sichtband"; b.setAttribute("role","status");
     var tn = []; if(window.SICHT_N) tn.push(window.SICHT_N+' Kennzahl'+(window.SICHT_N===1?'':'en')+' gewertet'); if(window.SICHT_X) tn.push(window.SICHT_X+' ausgeschlossen');
-    b.innerHTML = '<span class="bk"><b>Meine Sicht ist aktiv</b> ('+tn.join(', ')+')<span class="bl">: Plätze, Stärken, Durchschnittsranking und Zähler enthalten deine eigene Wertung und weichen von der Standardwertung ab.</span></span><span class="bb"><button type="button" id="sichtbandaus">Ausschalten</button> <button type="button" id="sichtbandzu" aria-expanded="true">Einklappen ▴</button></span>';
+    b.innerHTML = '<span class="bk"><b>Meine Sicht ist aktiv</b> ('+tn.join(', ')+')<span class="bl">: Plätze, Stärken, Durchschnittsranking und Zähler enthalten deine eigene Wertung und weichen von der Standardwertung ab.</span></span><span class="bb"><button type="button" id="sichtbandpause">Standardansicht zeigen</button> <button type="button" id="sichtbandaus">Ausschalten</button> <button type="button" id="sichtbandzu" aria-expanded="true">Einklappen ▴</button></span>';
     document.body.insertBefore(b, document.body.firstChild);
     var zu = function(z){ b.classList.toggle("zu", z); var q = document.getElementById("sichtbandzu"); if(q){ q.textContent = z ? "Mehr anzeigen ▾" : "Einklappen ▴"; q.setAttribute("aria-expanded", String(!z)); } try{ sessionStorage.setItem("sichtbandZu", z ? "1" : ""); }catch(e){} };
     var zq = document.getElementById("sichtbandzu"); zq.onclick = function(){ zu(!b.classList.contains("zu")); }; try{ if(sessionStorage.getItem("sichtbandZu")==="1") zu(true); }catch(e){}
+    document.getElementById("sichtbandpause").onclick = function(){ try{ sessionStorage.setItem("sichtPause","1"); }catch(e){} location.reload(); };
     document.getElementById("sichtbandaus").onclick = function(){ try{ localStorage.removeItem("sichtGlobal"); }catch(e){} location.reload(); }; };
   if(document.body) band(); else document.addEventListener("DOMContentLoaded", band);
 })();
