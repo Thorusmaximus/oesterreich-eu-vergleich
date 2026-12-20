@@ -34,7 +34,7 @@
     "Daten als CSV":"Data as CSV","Quellenqualität":"Source quality","Quellenqualität und Daten herunterladen":"Source quality and data download","Österreich im EU-Vergleich (CSV)":"Austria in the EU comparison (CSV)","Bundesländer (CSV)":"Federal states (CSV)","Regierungstracker Österreich":"Austria Government Tracker","Österreich im EU-Vergleich: Platz unter 27 Ländern und Entwicklung seit dem Amtsantritt.":"Austria in the EU comparison: rank among 27 countries and development since the government took office.",
     "Österreich":"Austria","Bundesländer":"Federal states","Beschlüsse":"Decisions","Impressum":"Imprint","Methodik":"Methodology",
     "Wie steht Österreich seit dem Regierungswechsel (3.3.2025) da?":"How is Austria doing since the change of government (3 Mar 2025)?",
-    "verbessert":"improved","ohne neuere Daten":"no newer data","von dir gewählt":"chosen by you","verschlechtert":"worsened","unverändert":"unchanged","ohne Wertung":"not rated","Ohne Wertung":"Not rated","Unverändert":"Unchanged",
+    "verbessert":"improved","ohne Vergleich":"no comparison","von dir gewählt":"chosen by you","verschlechtert":"worsened","unverändert":"unchanged","ohne Wertung":"not rated","Ohne Wertung":"Not rated","Unverändert":"Unchanged",
     "Platz im EU-Ranking":"Rank in the EU ranking","Durchschnittlicher Platz":"Average rank","Ø Platz":"Ø rank","bei Amtsantritt,":"when taking office,","heute":"today",
     "Österreichs Platz im Durchschnittsranking:":"Austria's rank in the average ranking:","Platzveränderung je Kennzahl":"Rank change per indicator","← schlechter":"← worse","besser →":"better →","← weiter hinten":"← further back","weiter vorn →":"further ahead →",
     "Österreichs Stärken und Schwächen in der EU":"Austria's strengths and weaknesses in the EU","Stärken":"Strengths","Schwächen":"Weaknesses","⇄ Mit einem EU-Land vergleichen":"⇄ Compare with an EU country","Land:":"Country:","vergleichen mit:":"compare with:","Kein Vergleich":"No comparison",
@@ -292,7 +292,7 @@
   SP.unshift([/^\((\d+)\) – einzelne ausschließen$/, function(m){ return "("+m[1]+") – exclude individual ones"; }]);
   SP.unshift([/^\(ganze Gruppe wählen: (\d+) zusammengehörige Kennzahlen, die zusammen als eine Kennzahl zählen, mit dem Mittel ihrer Plätze\)$/, function(m){ return "(choose the whole group: "+m[1]+" related indicators that together count as one indicator, using the mean of their ranks)"; }]);
   SP.unshift([/^\(ganze Gruppe: (\d+) zusammengehörige Kennzahlen, die zusammen als eine zählen\)$/, function(m){ return "(whole group: "+m[1]+" related indicators that together count as one)"; }]);
-  SP.unshift([/^(\d+) ohne neuere Daten$/, function(m){ return m[1]+" without newer data"; }]);
+  SP.unshift([/^(\d+) ohne Vergleich$/, function(m){ return m[1]+" without comparison"; }]);
   SP.unshift([/^Zählen im Durchschnitt \((\d+)\)$/, function(m){ return "Counted in the average ("+m[1]+")"; }]);
   SP.unshift([/^Ø aus (\d+) Kennzahlen, antippen für Einzelwerte$/, function(m){ return "Ø of "+m[1]+" indicators, tap for individual values"; }]);
   SP.unshift([/^Ø aus (\d+) Kennzahlen$/, function(m){ return "Ø of "+m[1]+" indicators"; }]);
