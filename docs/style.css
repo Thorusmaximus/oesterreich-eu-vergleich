@@ -1142,3 +1142,7 @@ details.sichtauswahl[open]>summary,details.sichterw[open]>summary{margin-bottom:
 }
 .sichtimport{position:fixed;left:12px;right:12px;bottom:12px;z-index:200;max-width:560px;margin:0 auto;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.45);font-size:.9rem;line-height:1.45}.sichtimport .csvb{margin:6px 6px 0 0}
 .sichtsicher input{width:100%;margin-top:6px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.78rem}
+
+#erklaervideo{margin:10px 0}#erklaervideo .erklbody{padding:8px 4px 4px}
+#erklaervideo video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;border:1px solid var(--line)}
+#erklaervideo .erklkap{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}#erklaervideo .erklkap .csvb{margin:0}
