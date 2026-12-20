@@ -698,7 +698,7 @@ else {
       return (auf.length?'<span class="vorsch"><b class="good">↑ Größte Aufsteiger:</b> '+k(auf)+'</span>':'')+(ab.length?'<span class="vorsch"><b class="bad">↓ Größte Absteiger:</b> '+k(ab)+'</span>':''); })() : '')
     +'</div><span class="auf" aria-hidden="true"></span></summary><div class="bwb card">'+html+'</div>';
   sec.querySelector("summary").addEventListener("click",function(e){ if(e.target.closest(".info")) e.preventDefault(); });
-  var ziel=document.querySelector("details.sust")||document.getElementById("app"); ziel.parentNode.insertBefore(sec,ziel);
+  var ziel=document.querySelector("details.sust:not(.erkl)")||document.getElementById("app"); ziel.parentNode.insertBefore(sec,ziel);
   if(window.__pgbox){ var wr=document.createElement("div"); wr.className="bewrap"; sec.parentNode.insertBefore(wr,sec); wr.appendChild(sec); wr.appendChild(window.__pgbox); }
   // Schätzspiel: 5 Kennzahlen, eine Frage nach der anderen, bis zu 5 Punkte je Frage. Reines Spiel, ohne Wertung.
   (function(){
