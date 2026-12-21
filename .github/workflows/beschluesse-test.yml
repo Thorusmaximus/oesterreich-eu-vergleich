@@ -1,0 +1,22 @@
+name: Beschlüsse-Status prüfen
+# Manuell startbar: liest Verfahrensstand (RIS, Parlament) und zeigt im Protokoll, was gefunden wurde. Schreibt nichts ins Repository.
+on:
+  workflow_dispatch:
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node beschluesse-status.js
+      - name: Stichproben
+        run: |
+          node -e "
+          global.window={};eval(require('fs').readFileSync('docs/beschluesse.js','utf8'));
+          const L=window.BESCHLUESSE.liste;
+          console.log(JSON.stringify(L.filter(b=>b.km).slice(0,3),null,1));
+          console.log(JSON.stringify(L.filter(b=>!b.km).slice(0,3).map(b=>({d:b.d,t:b.t.slice(0,70),id:b.id,art:b.art})),null,1));
+          const au={};L.forEach(b=>{if(b.au)au[b.au]=(au[b.au]||0)+1});console.log(au);
+          const r={};L.forEach(b=>{if(b.r)r[b.r.split(' ')[0]]=(r[b.r.split(' ')[0]]||0)+1});console.log(r);"
