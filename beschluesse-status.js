@@ -35,7 +35,7 @@ function parlSeite(t) {
   const out = {};
   const m = t.match(/(\d\d\.\d\d\.\d{4})\s*\|?\s*(?:\d+\. Sitzung des Nationalrates:\s*)?(Einbringung im Nationalrat|Einlangen im Nationalrat|Einbringung NR|Einlangen NR)/);
   if (m) out.e = dat(m[1]);
-  const au = t.match(/(?:Vorgesehen für|Zuweisung an|zugewiesen an|Zugewiesen an|Verhandlung im|Ausschussberatung im)\s+(?:den |die |das )?((?:[A-ZÄÖÜ][\wäöüß\-]*ausschuss|Ausschuss für [A-ZÄÖÜ][^\n|.,;]{2,70}?))(?=\s*(?:\||\n|\.|,|;|$))/) || t.match(/\b((?:[A-ZÄÖÜ][a-zäöüß\-]+ausschuss)|(?:Ausschuss für [A-ZÄÖÜ][^\n|.,;]{2,70}))/);
+  const au = t.match(/(?:Vorgesehen für|Zuweisung an|zugewiesen an|Zugewiesen an|Verhandlung im|Ausschussberatung im)\s+(?:den |die |das )?((?:[A-ZÄÖÜ][\wäöüß\-]*ausschuss|Ausschuss für [A-ZÄÖÜ][^\n|.;:]{2,90}?))(?=\s*(?:\||\n|\.|;|$))/) || t.match(/\b((?:[A-ZÄÖÜ][a-zäöüß\-]+ausschuss)|(?:Ausschuss für [A-ZÄÖÜ][^\n|.;:]{2,90}))/);
   if (au) out.au = au[1].replace(/\s+/g, " ").trim();
   const ps = {}; (t.match(/\(\s*(ÖVP|SPÖ|FPÖ|NEOS|GRÜNE|Grüne|Die Grünen)\s*\)/g) || []).forEach(x => { ps[PARTEIEN[x.replace(/[()\s]/g, "").replace("DieGrünen", "Die Grünen")] || x.replace(/[()]/g, "").trim()] = 1; });
   const antr = t.search(/Antragsteller|Eingebracht von|eingebracht von/);

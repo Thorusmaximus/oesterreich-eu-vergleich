@@ -17,7 +17,7 @@
 <meta property="og:description" content="Beschlüsse und Vorhaben der Bundesregierung im Überblick.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=b64c0a42">
+<link rel="stylesheet" href="style.css?v=c96c1077">
 </head>
 <body>
 <main class="breit">
@@ -41,7 +41,7 @@ var app=document.getElementById("app");
 var B=window.BESCHLUESSE, AMT="2025-03-03", SEITE=40;
 var ALLE=B?B.liste.filter(function(b){ return b.d>=AMT; }):[];
 ALLE.forEach(function(b){ b.g=b.p.length<5&&!b.ein&&!b.n; });
-var fT="alle", fK="alle", fS="neu", fQ="", fM=SEITE;
+var fT="alle", fK="alle", fS="neu", fQ="", fM=SEITE, fA="";
 var KZ=(new URLSearchParams(location.search).get("k")||""), KZN={}; (window.DATEN?DATEN.indikatoren:[]).forEach(function(i){ KZN[i.id]=i.name; }); if(!KZN[KZ]) KZ="";
 function chips(b){ var v=window.verknuepft(b).filter(function(id){ return KZN[id]; }); return v.length?'<p class="note vk">Berührt die Kennzahl: '+v.map(function(id){ return '<a href="indikator.html?id='+encodeURIComponent(id)+'">'+KZN[id]+'</a>'; }).join(" · ")+(window.verknuepftStichwort?' <span class="stw">(Stichwort im Titel: „'+window.verknuepftStichwort(b).join("“, „").replace(/&/g,"&amp;").replace(/</g,"&lt;")+'“)</span>':"")+'</p>':""; }
 var HAT_SN=ALLE.some(function(b){ return b.sn!=null; });
@@ -54,6 +54,22 @@ var KF=[["alle","Alle Abstimmungen",function(b){ return true; }],
  ["nam","Namentlich",function(b){ return !!b.nam; }]];
 function kfun(k){ return KF.filter(function(x){ return x[0]===k; })[0][2]; }
 function stand(){ return B&&B.stand?datum(B.stand.split(".").reverse().join("-")):"unbekannt"; }
+var HAT_ST=ALLE.some(function(b){ return b.e||b.km||b.au; });
+var AUS={}; ALLE.forEach(function(b){ if(b.au) AUS[b.au]=(AUS[b.au]||0)+1; });
+function esc(x){ return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+// Statusband: nur Tatsachen aus RIS und parlament.gv.at; fehlende Angabe heißt „keine Angabe“, nicht „nicht geschehen“
+function statusband(b){
+  if(!(b.e||b.km||b.br)) return "";
+  var sch=[["Eingebracht",b.e,null],["Beschlossen im Nationalrat",b.d,null],["Im Bundesrat",b.br,null],["Kundgemacht",b.km,b.bg?{t:b.bg,u:b.bu}:null]];
+  return '<ol class="stb" aria-label="Verfahrensstand">'+sch.map(function(x){ return '<li class="'+(x[1]?'ok':'offen')+'"><span class="sn">'+x[0]+'</span><span class="sd">'+(x[1]?datum(x[1]):'keine Angabe')+'</span>'+(x[1]&&x[2]?'<a href="'+x[2].u+'" rel="noopener">'+esc(x[2].t)+'</a>':'')+'</li>'; }).join("")+'</ol>';
+}
+function herkunft(b){
+  var z=[];
+  if(b.art==="A"||b.r==="Parlament") z.push('Eingebracht von: Abgeordneten des Nationalrats (Initiativantrag)');
+  else if(b.r) z.push('Eingebracht von: Bundesregierung, Ressort '+esc(b.r));
+  if(b.au) z.push('Politikbereich (nach dem zuständigen Ausschuss des Parlaments): '+esc(b.au));
+  return z.length?'<p class="note hk">'+z.join('<br>')+'</p>':"";
+}
 function klubs(b){
   if(b.ein) return '<span class="mv ja">Dafür</span> alle Klubs <span class="note">(einstimmig)</span>';
   if(b.n) return '<span class="note">Die Liste des Parlaments nennt kein Abstimmungsergebnis für diesen Eintrag.</span>';
@@ -68,7 +84,8 @@ function seite(){
    +'<div class="leiste"><button type="button" class="fbtn" id="fb" aria-expanded="false" aria-controls="fc" aria-label="Beschlüsse filtern"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 6h5M14 6h7M3 12h9M18 12h3M3 18h3M12 18h9"/><circle cx="11" cy="6" r="2.2"/><circle cx="15" cy="12" r="2.2"/><circle cx="9" cy="18" r="2.2"/></svg> <span id="fbt">Filter</span></button><div class="fpanel" id="fc" hidden>'
    +'<div class="filter" id="tt" style="align-items:center" role="tablist" aria-label="Ansicht"><button data-t="alle" class="on">Alle ('+ALLE.length+')</button><button data-t="geg">Nicht einstimmig ('+ALLE.filter(function(b){ return !b.ein&&!b.n; }).length+')</button><button data-t="ein">Einstimmig ('+ALLE.filter(function(b){ return b.ein; }).length+')</button>'+infoIcon("Filter nach dem Abstimmungsverhalten laut Liste des Parlaments. „Nicht einstimmig“ heißt: Mindestens ein Klub hat nicht zugestimmt (Gegenstimme oder Abwesenheit). „Nur Regierungsparteien dafür“: ÖVP, SPÖ und NEOS haben zugestimmt, FPÖ und Grüne nicht (Gegenstimme oder Abwesenheit, die Liste unterscheidet das nicht). „Mit Stimmen der FPÖ“ und „… der Grünen“: Die Partei gehört zur Zustimmungskombination. „Namentliche Abstimmung“: Das Parlament hat die Stimmen einzeln erfasst.").replace('class="info"','class="info" style="margin-left:-3px"')+'</div>'
    +'<div class="filter" id="kk" role="group" aria-label="Abstimmungsverhalten">'+KF.filter(function(x){ return x[0]!=="alle"; }).map(function(x){ return '<button data-k="'+x[0]+'"'+(x[0]===fK?' class="on"':'')+'>'+x[1]+(x[0]==="alle"?'':' ('+ALLE.filter(x[2]).length+')')+'</button>'; }).join("")+'</div>'
-   +(HAT_SN?'<p class="note"><label>Sortieren nach:'+infoIcon("Zahl der Stellungnahmen, die das Parlament zu diesem Gesetzesvorhaben veröffentlicht hat (Begutachtungsverfahren und Ausschussbegutachtung, Abfrage der offenen Daten des Parlaments). Sie zeigt, wie viele Personen und Stellen sich geäußert haben, nicht, wie wichtig oder wie gut ein Gesetz ist.").replace('class="info"','class="info" style="margin-left:.35em"')+' <select id="so" style="font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"><option value="neu">Datum, neueste zuerst</option><option value="sn">Zahl der Stellungnahmen, meiste zuerst</option></select></label></p>':'')+'</div>'
+   +(HAT_SN?'<p class="note"><label>Sortieren nach:'+infoIcon("Zahl der Stellungnahmen, die das Parlament zu diesem Gesetzesvorhaben veröffentlicht hat (Begutachtungsverfahren und Ausschussbegutachtung, Abfrage der offenen Daten des Parlaments). Sie zeigt, wie viele Personen und Stellen sich geäußert haben, nicht, wie wichtig oder wie gut ein Gesetz ist.").replace('class="info"','class="info" style="margin-left:.35em"')+' <select id="so" style="font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"><option value="neu">Datum, neueste zuerst</option><option value="sn">Zahl der Stellungnahmen, meiste zuerst</option></select></label></p>':'')
+   +(HAT_ST&&Object.keys(AUS).length?'<p class="note"><label>Politikbereich (Ausschuss):'+infoIcon("Der Politikbereich ist hier der Ausschuss des Nationalrats, dem das Parlament das Vorhaben zugewiesen hat. Das ist eine Ordnung nach Zuständigkeit im Parlament, keine inhaltliche Bewertung. Ein Gesetz kann mehrere Bereiche berühren.").replace('class="info"','class="info" style="margin-left:.35em"')+' <select id="fa" style="font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%"><option value="">alle</option>'+Object.keys(AUS).sort(function(a,b){ return a.localeCompare(b,"de"); }).map(function(k){ return '<option value="'+esc(k).replace(/"/g,"&quot;")+'">'+esc(k)+' ('+AUS[k]+')</option>'; }).join("")+'</select></label></p>':'')+'</div>'
    +'<div class="suche"><input id="sq" type="search" placeholder="Titel suchen" aria-label="Titel durchsuchen" autocomplete="off"></div></div>'
    +'<p class="note" id="tx"></p><div id="ml"></div><p><button id="mehr" class="mehr" style="font:inherit;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;display:none">Mehr anzeigen</button></p>';
   app.innerHTML=h+fussnote();
@@ -77,19 +94,20 @@ function seite(){
   document.getElementById("tt").onclick=function(e){ var b=e.target.closest("button"); if(!b) return; fT=b.getAttribute("data-t"); fM=SEITE; this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on",x===b); }); liste(); };
   document.getElementById("kk").onclick=function(e){ var b=e.target.closest("button"); if(!b) return; var k=b.getAttribute("data-k"); fK=(fK===k?"alle":k); fM=SEITE; this.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on",x.getAttribute("data-k")===fK); }); liste(); };
   if(HAT_SN) document.getElementById("so").onchange=function(){ fS=this.value; fM=SEITE; liste(); };
+  if(document.getElementById("fa")) document.getElementById("fa").onchange=function(){ fA=this.value; fM=SEITE; liste(); };
   document.getElementById("sq").oninput=function(){ fQ=this.value.trim().toLowerCase(); fM=SEITE; liste(); };
   document.getElementById("mehr").onclick=function(){ fM+=SEITE; liste(); };
   liste();
 }
-function fbText(){ var fc=document.getElementById("fc"), n=(fT!=="alle"?1:0)+(fK!=="alle"?1:0)+(fS!=="neu"?1:0); document.getElementById("fbt").textContent="Filter"+(n?" ("+n+" aktiv)":""); }
+function fbText(){ var fc=document.getElementById("fc"), n=(fT!=="alle"?1:0)+(fK!=="alle"?1:0)+(fS!=="neu"?1:0)+(fA?1:0); document.getElementById("fbt").textContent="Filter"+(n?" ("+n+" aktiv)":""); }
 function liste(){
   fbText();
-  var L=ALLE.filter(function(b){ return (fT==="alle"||(fT==="ein"?b.ein:(!b.ein&&!b.n)))&&kfun(fK)(b)&&(!KZ||window.verknuepft(b).indexOf(KZ)>=0)&&(!fQ||b.t.toLowerCase().indexOf(fQ)>=0); });
+  var L=ALLE.filter(function(b){ return (fT==="alle"||(fT==="ein"?b.ein:(!b.ein&&!b.n)))&&kfun(fK)(b)&&(!KZ||window.verknuepft(b).indexOf(KZ)>=0)&&(!fQ||b.t.toLowerCase().indexOf(fQ)>=0)&&(!fA||b.au===fA); });
   L.sort(function(a,b){ if(fS==="sn"){ var x=(b.sn==null?-1:b.sn)-(a.sn==null?-1:a.sn); if(x) return x; } return a.d<b.d?1:a.d>b.d?-1:0; });
   document.getElementById("tx").textContent=L.length+(L.length===1?" Beschluss":" Beschlüsse")+(fQ?' mit „'+fQ+'“ im Titel':'')+(KZ?' zur Kennzahl „'+KZN[KZ]+'“ (Zuordnung nach Stichwörtern im Titel)':'')+(fS==="sn"?", nach Zahl der Stellungnahmen, meiste zuerst.":", neueste zuerst.");
   document.getElementById("ml").innerHTML=L.length?L.slice(0,fM).map(function(b){
     var art=b.art==="A"?"Initiativantrag":b.art==="RV"?"Regierungsvorlage":"Ausschussbericht";
-    return '<div class="card mn"><div class="md">'+datum(b.d)+' <span class="mg">'+art+'</span></div><h3>'+b.t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</h3><p class="mst">'+klubs(b)+'</p>'+chips(b)+'<p class="note">'+(b.u?'<a href="'+b.u+'" rel="noopener">Zum Beschluss auf parlament.gv.at</a>':'<a href="https://www.parlament.gv.at/recherchieren/gegenstaende/gesetzesinitiativen" target="_blank" rel="noopener">Im Verzeichnis der Gesetzesinitiativen des Parlaments suchen</a>'+(/^\d+$/.test(String(b.id))?' (Nr. '+b.id+')':' (Titel dort suchen)'))+(b.nam?' · namentliche Abstimmung':'')+(b.sn!=null?' · Stellungnahmen: '+(b.sn?b.sn.toLocaleString("de-DE"):'keine'):'')+'</p></div>';
+    return '<div class="card mn"><div class="md">'+datum(b.d)+' <span class="mg">'+art+'</span></div><h3>'+b.t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</h3><p class="mst">'+klubs(b)+'</p>'+statusband(b)+herkunft(b)+chips(b)+'<p class="note">'+(b.u?'<a href="'+b.u+'" rel="noopener">Zum Beschluss auf parlament.gv.at</a>':'<a href="https://www.parlament.gv.at/recherchieren/gegenstaende/gesetzesinitiativen" target="_blank" rel="noopener">Im Verzeichnis der Gesetzesinitiativen des Parlaments suchen</a>'+(/^\d+$/.test(String(b.id))?' (Nr. '+b.id+')':' (Titel dort suchen)'))+(b.nam?' · namentliche Abstimmung':'')+(b.sn!=null?' · Stellungnahmen: '+(b.sn?b.sn.toLocaleString("de-DE"):'keine'):'')+'</p></div>';
   }).join(""):'<p class="note">Keine Einträge.</p>';
   document.getElementById("mehr").style.display=L.length>fM?"inline-block":"none";
 }
