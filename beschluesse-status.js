@@ -68,13 +68,17 @@ async function haupt() {
     const perNr = gesetze.filter(x => zahl && x.nr === b.d && (b.art === "RV" ? x.rv === zahl : b.art === "A" ? x.ia === zahl : false));
     let g = perNr.length === 1 ? perNr[0] : c.length === 1 ? c[0] : c.find(x => (x.rv && b.id && String(b.id).replace(/\D/g, "") === x.rv) || (x.ia && String(b.id).indexOf(x.ia) === 0)) || null;
     if (!g) { const nb = norm(b.t); const k = nb.length > 12 ? gesetze.filter(x => x.nr === b.d && x.titel && (norm(x.titel).includes(nb) || nb.includes(norm(x.titel)))) : []; if (k.length === 1) g = k[0]; }
-    if (!g) continue;
-    zugeordnet++;
-    const num = (b.id || "").match(/^(\d+)/); if (g.rv && num && b.art === "RV" && num[1] !== g.rv) uneins++;
-    b.km = g.km; b.bg = g.bgbl; b.bu = `https://ris.bka.gv.at/eli/bgbl/I/${g.jahr}/${g.nr_}`; if (g.br) b.br = g.br; if (g.stelle) b.r = g.stelle;
-    const url = g.rv ? `https://www.parlament.gv.at/gegenstand/XXVIII/I/${g.rv}` : g.ia ? `https://www.parlament.gv.at/gegenstand/XXVIII/A/${g.ia}` : null;
-    if (url) { b.pn = (g.rv ? "RV " + g.rv : g.ia + "/A"); if (!b.u) b.u = url;
-      try { const h = await hole(url); if (h) { const p = parlSeite(text(h)); parl++; if (p.e) b.e = p.e; if (p.au) b.au = p.au; if (p.ab) b.ab = p.ab; if (!b.r && p.ressort) b.r = p.ressort; if (proben.length < 3) proben.push([url, p]); } else parlFehl++; } catch (e) { parlFehl++; }
+    let url = null;
+    if (g) {
+      zugeordnet++;
+      const num = (b.id || "").match(/^(\d+)/); if (g.rv && num && b.art === "RV" && num[1] !== g.rv) uneins++;
+      b.km = g.km; b.bg = g.bgbl; b.bu = `https://ris.bka.gv.at/eli/bgbl/I/${g.jahr}/${g.nr_}`; if (g.br) b.br = g.br; if (g.stelle) b.r = g.stelle;
+      url = g.rv ? `https://www.parlament.gv.at/gegenstand/XXVIII/I/${g.rv}` : g.ia ? `https://www.parlament.gv.at/gegenstand/XXVIII/A/${g.ia}` : null;
+      if (url) b.pn = g.rv ? "RV " + g.rv : g.ia + "/A";
+    } else if (b.art === "A" && zahl) url = `https://www.parlament.gv.at/gegenstand/XXVIII/A/${zahl}`;
+    else if (b.art === "RV" && /^\d+ d\.B\./.test(b.id || "")) url = `https://www.parlament.gv.at/gegenstand/XXVIII/I/${zahl}`;
+    if (url) { if (!b.u) b.u = url;
+      try { const h = await hole(url); if (h) { const p = parlSeite(text(h)); parl++; if (p.e) b.e = p.e; if (p.au) b.au = p.au; if (proben.length < 3) proben.push([url, p]); } else parlFehl++; } catch (e) { parlFehl++; }
       await warte(120); }
   }
   console.log(`Zugeordnet: ${zugeordnet} von ${B.liste.length}; Nummer weicht ab: ${uneins}; Parlamentsseiten gelesen: ${parl}, Fehler: ${parlFehl}`);
