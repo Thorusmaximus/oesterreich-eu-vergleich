@@ -18,7 +18,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=df585723">
+<link rel="stylesheet" href="style.css?v=0c98ee84">
 </head>
 <body>
 <main>
@@ -718,7 +718,7 @@ else {
   var wende=function(i){ var v=(i.verlauf||[]).filter(function(x){ return x.at!=null; }), ss=i.seitStart; if(v.length<3||!ss||!ss.t||ss.urteil!=="besser"&&ss.urteil!=="schlechter") return null;
     var s=-1; v.forEach(function(x,k){ if(x.t===ss.t) s=k; }); var k=v.length-1-s; if(s>=0&&i.takt==="jahr") k=Math.max(k,3); if(s<0||k<1||s-k<0) return null;
     var d=v[s].at-v[s-k].at, jetzt=v[v.length-1].at-v[s].at; if(!d||!jetzt||(d>0)===(jetzt>0)) return null;
-    var gut=function(x){ return i.typ==="niedrig" ? x<0 : x>0; }; return {i:i,davorGut:gut(d),jetztGut:gut(jetzt)}; };
+    var gut=function(x){ return i.typ==="niedrig" ? x<0 : x>0; }; return {i:i,davorGut:gut(d),jetztGut:gut(jetzt),v:v,s:s,k:k,dUp:d>0,jUp:jetzt>0}; };
   var W=L.map(wende).filter(Boolean).filter(function(w){ return eins(w.i); }); seen={};
   var zumB=W.filter(function(w){ return !w.davorGut&&w.jetztGut; }), zumS=W.filter(function(w){ return w.davorGut&&!w.jetztGut; });
   var zo={direkt:0,teils:1,kaum:2}, zsort=function(x,y){ return (zo[x.i.zustaendig]||0)-(zo[y.i.zustaendig]||0); }; zumB.sort(zsort); zumS.sort(zsort); // Trendwenden: zuerst Kennzahlen, bei denen der Bund mehr Spielraum hat
@@ -729,6 +729,11 @@ else {
     return {i:i,d:mit?mw(e.m.map(dR)):dR(i),mit:mit,name:mit?e.g.name:i.name,von:mit?mw(e.m.map(function(x){ return x.seitStart.rang/x.seitStart.n*27; })):null,jetzt:mit?mw(e.m.map(function(x){ return x.oesterreich.rang/x.anzahlLaender*27; })):null}; }); seen={};
   A.sort(function(a,b){ return b.d-a.d; });
   var auf=A.filter(function(x){ return x.d>=3; }).slice(0,6), ab=A.slice().reverse().filter(function(x){ return x.d<=-3; }).slice(0,6);
+  // Mini-Verlauf: gleich langer Zeitraum vor und nach dem Amtsantritt, senkrechte Linie beim Amtsantritt (grau = davor, farbig = seitdem)
+  var spark=function(w,ton){ var v=w.v.slice(w.s-w.k,w.s+w.k+1<=w.v.length?w.s+w.k+1:undefined), a=v.length; if(a<5) return ""; var m=w.k, vals=v.map(function(x){ return x.at; }), mn=Math.min.apply(null,vals), mx=Math.max.apply(null,vals), sp=(mx-mn)||1, W=110, H=30, px=function(n){ return (2+n/(a-1)*(W-4)).toFixed(1); }, py=function(x){ return (H-3-(x-mn)/sp*(H-6)).toFixed(1); };
+    var pts=function(from,to){ var r=[]; for(var n=from;n<=to;n++) r.push(px(n)+","+py(vals[n])); return r.join(" "); };
+    var al="Verlauf vor und nach dem Amtsantritt: davor "+(w.dUp?"gestiegen":"gesunken")+", seitdem "+(w.jUp?"gestiegen":"gesunken");
+    return '<svg class="spk" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="'+al+'"><line x1="'+px(m)+'" x2="'+px(m)+'" y1="1" y2="'+(H-1)+'" class="spka"/><polyline points="'+pts(0,m)+'" class="spkb"/><polyline points="'+pts(m,a-1)+'" class="spkc '+ton+'"/></svg><small class="spkt">'+'Wert: '+(w.dUp?"↑ davor":"↓ davor")+' · '+(w.jUp?"↑ seitdem":"↓ seitdem")+'</small>'; };
   var li=function(i,extra,nm){ return '<li><a href="indikator.html?id='+encodeURIComponent(i.id)+'">'+(nm||i.name)+'</a>'+window.zstBadge(i)+(extra?' <small>'+extra+'</small>':'')+'</li>'; };
   var pl=function(x){ var d=Math.round(Math.abs(x.d)); return x.mit ? 'Ø Platz '+(Math.round(x.von*10)/10).toLocaleString("de-DE")+' → '+(Math.round(x.jetzt*10)/10).toLocaleString("de-DE")+' ('+d+(d===1?' Platz':' Plätze')+')' : 'Platz '+x.i.seitStart.rang+' → '+x.i.oesterreich.rang+' ('+d+(d===1?' Platz':' Plätze')+')'; };
   var html='';
@@ -740,8 +745,8 @@ else {
   var bwd=bwDonut();
   if(zumB.length||zumS.length||auf.length||ab.length){
     html+=bwd+'<div class="bwg">';
-    if(zumB.length) html+='<div><h3 class="good">Trendwende zum Besseren</h3><p class="note">Davor schlechter geworden, seit dem Amtsantritt besser.</p><ul>'+zumB.slice(0,6).map(function(w){ return li(w.i); }).join('')+'</ul></div>';
-    if(zumS.length) html+='<div><h3 class="bad">Trendwende zum Schlechteren</h3><p class="note">Davor besser geworden, seit dem Amtsantritt schlechter.</p><ul>'+zumS.slice(0,6).map(function(w){ return li(w.i); }).join('')+'</ul></div>';
+    if(zumB.length) html+='<div><h3 class="good">Trendwende zum Besseren</h3><p class="note">Davor schlechter geworden, seit dem Amtsantritt besser.</p><ul>'+zumB.slice(0,6).map(function(w){ return li(w.i).replace(/<\/li>$/,'<span class="spkw">'+spark(w,'good')+'</span></li>'); }).join('')+'</ul></div>';
+    if(zumS.length) html+='<div><h3 class="bad">Trendwende zum Schlechteren</h3><p class="note">Davor besser geworden, seit dem Amtsantritt schlechter.</p><ul>'+zumS.slice(0,6).map(function(w){ return li(w.i).replace(/<\/li>$/,'<span class="spkw">'+spark(w,'bad')+'</span></li>'); }).join('')+'</ul></div>';
     if(auf.length) html+='<div><h3 class="good">🏆 Größte Aufsteiger im EU-Ranking</h3><ul>'+auf.map(function(x){ return li(x.i,pl(x),x.name); }).join('')+'</ul></div>';
     if(ab.length) html+='<div><h3 class="bad">Größte Absteiger im EU-Ranking</h3><ul>'+ab.map(function(x){ return li(x.i,pl(x),x.name); }).join('')+'</ul></div>';
     html+='</div>'; }
