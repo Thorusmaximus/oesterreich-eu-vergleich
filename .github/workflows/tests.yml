@@ -1,0 +1,27 @@
+name: Tests
+# Läuft bei jeder Änderung an Seite, Daten oder Tests. Zeigt einen roten Haken im Commit, wenn eine Zählung oder Grundregel nicht mehr stimmt.
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", "tests/**", "update.js", ".github/workflows/tests.yml"]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Grundregeln der Daten
+        run: node tests/daten.test.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Playwright installieren
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Zählungen der Startseite
+        run: python3 tests/seite.test.py

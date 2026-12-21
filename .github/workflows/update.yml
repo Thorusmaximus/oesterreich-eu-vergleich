@@ -16,6 +16,8 @@ jobs:
       - run: sudo apt-get install -y poppler-utils >/dev/null 2>&1 || true
       - run: node beschluesse.js
       - run: node update.js
+      - name: Grundregeln der Daten (bricht ab, bevor fehlerhafte Daten veröffentlicht werden)
+        run: node tests/daten.test.js
       - name: Plausibilitätsprüfung
         run: node pruefung.js
         continue-on-error: true
