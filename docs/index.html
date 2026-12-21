@@ -18,7 +18,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=c96c1077">
+<link rel="stylesheet" href="style.css?v=df585723">
 </head>
 <body>
 <main>
@@ -316,20 +316,30 @@ else {
     var rk=function(i,code){ if(code==="AT"){ var o=i.oesterreich; return o && o.rang!=null ? o.rang : null; } var x=(i.laender||[]).filter(function(z){ return z.code===code; })[0]; return x && x.rank!=null ? x.rank : null; };
     var sortier=function(l,auf){ return l.sort(function(p,q){ var d=(p.r/p.n)-(q.r/q.n); return (auf?d:-d) || p.i.name.localeCompare(q.i.name,"de"); }); };
     var listen=function(code){
-      var a=[], b2=[], na=[], nb=[];
+      var a=[], b2=[], na=[], nb=[], mitte=0;
       gruppiere(D.indikatoren.concat(versteckt).filter(neuGenug)).forEach(function(i){
         if(!i.typ) return;
         var n=i.anzahlLaender, r=rk(i,code); if(!n || r==null) return;
         var ohne = i.grp ? (i.typ==="neutral"||i.zaehltNicht) : (i.typ==="neutral"||i.zaehltNicht) || i.trendNeutral || (!i.ausgeblendet && trendBilanzen(i).indexOf("neutral")>=0);
         var k = n>20 ? 5 : n>15 ? 4 : 3, e={i:i,r:r,n:n};
-        if(r<=k) (ohne?na:a).push(e); else if(r>=n-k+1) (ohne?nb:b2).push(e);
+        if(r<=k) (ohne?na:a).push(e); else if(r>=n-k+1) (ohne?nb:b2).push(e); else if(!ohne) mitte++;
       });
-      return {a:sortier(a,true), b:sortier(b2,false), na:sortier(na,true), nb:sortier(nb,false)};
+      return {a:sortier(a,true), b:sortier(b2,false), na:sortier(na,true), nb:sortier(nb,false), m:mitte};
     };
     // Anzahl Stärken/Schwächen je Land direkt in der Auswahl
     codes.forEach(function(c){ var L0=listen(c), sd=L0.a.length-L0.b.length, t=ländern[c]+" (+"+L0.a.length+" / −"+L0.b.length+" = "+(sd>0?"+":sd<0?"−":"±")+Math.abs(sd)+")";
       [sel0, sel].forEach(function(sl){ var o=sl && sl.querySelector('option[value="'+c+'"]'); if(o) o.textContent=t; }); });
+    // Balken „Stärken – Mittelfeld – Schwächen“ je Land (nur Kennzahlen mit Wertung und Platz), reine Zählung
+    var balkenBox=document.createElement("div"); balkenBox.className="svbars"; box.insertBefore(balkenBox, box.querySelector(".sustg"));
+    var balken=function(c){
+      var bar=function(code){ var Lx=listen(code), a=Lx.a.length, b=Lx.b.length, m=Lx.m, t=a+b+m; if(!t) return "";
+        var pr=function(x){ return Math.round(x/t*100)+" %"; };
+        return '<div class="svbar"><div class="svbn"><b>'+ländern[code]+'</b> <small>'+t+' Kennzahlen mit Wertung</small></div><div class="svbb" role="img" aria-label="'+ländern[code]+': '+a+' Stärken ('+pr(a)+'), '+m+' im Mittelfeld ('+pr(m)+'), '+b+' Schwächen ('+pr(b)+') von '+t+' Kennzahlen mit Wertung">'
+          +(a?'<span class="sg s" style="flex:'+a+'">'+a+'</span>':'')+(m?'<span class="sg m" style="flex:'+m+'">'+m+'</span>':'')+(b?'<span class="sg w" style="flex:'+b+'">'+b+'</span>':'')+'</div></div>'; };
+      balkenBox.innerHTML=bar(basis)+(c?bar(c):'')+'<p class="note svbl"><span class="sw s"></span>Stärken (oberste fünf Plätze) <span class="sw m"></span>Dazwischen (Mittelfeld) <span class="sw w"></span>Schwächen (unterste fünf). Bei Kennzahlen mit weniger Ländern gelten die Grenzen aus dem Info-Symbol. Reine Zählung, jede Kennzahl zählt gleich viel.</p>';
+    };
     var render=function(c){
+      balken(c);
       if(!c && basis==="AT"){ svx.innerHTML=""; return; }
       if(c) fokus="B";
       var fc = fokus==="AT" || fokus==="B" || !c ? basis : c, oc = !c ? null : (fokus==="AT" || fokus==="B") ? c : basis, on = oc ? ländern[oc] : "";
@@ -355,6 +365,7 @@ else {
       }
       svx.innerHTML = tog+saldo+'<div class="svdesk"><div class="sustg"><div><h3 class="good">Stärken ('+L.a.length+')</h3>'+lst(L.a,"good")+'</div><div><h3 class="bad">Schwächen ('+L.b.length+')</h3>'+lst(L.b,"bad")+'</div>'+(on2?'<div class="sdrit"><h3 class="svh">Ohne Wertung ('+on2+')'+'<button type="button" class="sichtstern" aria-label="Meine Sicht: selbst entscheiden, was davon gewertet wird" title="Ohne Wertung: Du kannst selbst entscheiden, was davon gewertet werden soll. Tippen für „Meine Sicht“.">✦</button>'+infoIcon("Kennzahlen ohne Wertung: Ob ein hoher oder niedriger Platz gut ist, wird nicht bewertet. Platz 1 steht je nach Kennzahl für den höchsten oder den niedrigsten Wert.")+'</h3><div class="ow"><h3>Ganz vorne ('+L.na.length+')</h3>'+lst(L.na,"")+'<h3>Ganz hinten ('+L.nb.length+')</h3>'+lst(L.nb,"")+'</div></div>':'')+'</div></div><p class="note">Hat ein Land bei einer Kennzahl keinen Platz, steht dort ein Strich.</p>';
     };
+    balken("");
     svx.addEventListener("click", function(e){ var gt=e.target.closest(".gtog"); if(gt){ var auf=gt.getAttribute("aria-expanded")!=="true"; gt.setAttribute("aria-expanded",auf); gt.textContent=auf?"Einzelwerte ▾":"Einzelwerte ▸"; svx.querySelectorAll("tr.svsub").forEach(function(r){ if(r.getAttribute("data-g")===gt.getAttribute("data-g")) r.hidden=!auf; }); return; } var b=e.target.closest(".svtog button"); if(!b) return; fokus = b.getAttribute("data-f")==="AT" ? "AT" : b.getAttribute("data-f")==="B" ? "B" : "X"; render(sel.value===basis ? "" : sel.value); });
     box.querySelector("summary").addEventListener("click", function(e){ if(e.target.closest(".info")) e.preventDefault(); });
     var ap=document.getElementById("app"); ap.parentNode.insertBefore(box,ap);
@@ -445,6 +456,9 @@ else {
         +'<ol class="avgl gek avga">'+L.map(function(x,xi){ var ai=L.map(function(y){return y.code;}).indexOf("AT"); return '<li class="klick'+(x.code==="AT"?' at':'')+(avgShow[x.code]?'':' avgz')+'" data-code="'+x.code+'" role="button" tabindex="0" aria-expanded="false"><span class="p">'+x.pl+'</span><span class="n">'+x.name+'</span><b>Ø '+f(x.avg)+'</b><small><span>'+x.n+' von '+N+' Kennzahlen</span>'+seitTxt(x)+'</small></li>'; }).join('')+'</ol>'+(L2.length>=10 ? '<div class="avgv" data-m="v" hidden><p class="note">Gerechnet nur über die '+N2+' Kennzahlen mit Wertung, zu denen alle 27 Länder einen Platz haben. Jedes Land wird so an denselben Kennzahlen gemessen, die Plätze sind direkt vergleichbar. Dafür bleiben '+(N-N2)+' Kennzahlen mit Lücken unberücksichtigt.</p><ol class="avgl gek avgvl">'+L2.map(function(x){ return '<li'+(x.code==="AT"?' class="at'+(avgShow2[x.code]?'':' avgz')+'"':(avgShow2[x.code]?'':' class="avgz"'))+'><span class="p">'+x.pl+'</span><span class="n">'+x.name+'</span><b>Ø '+f(x.avg)+'</b><small><span>alle '+N2+' Kennzahlen</span>'+seitTxt(x)+'</small></li>'; }).join('')+'</ol></div>' : '')+(L3.length>=10 && L3.some(function(x){ return x.code==="AT"; }) ? '<div class="avgv" data-m="g" hidden><p class="note">Hier zählt jeder der '+NG.length+' Bereiche gleich viel, egal wie viele Kennzahlen er hat. Gerechnet wird der Mittelwert der Bereichs-Durchschnitte. Im Ranking oben haben Bereiche mit vielen Kennzahlen mehr Gewicht (Anteile unter „Österreich nach Bereichen“).</p><ol class="avgl gek avgvl">'+L3.map(function(x){ return '<li'+(avgShow3[x.code]?(x.code==="AT"?' class="at"':''):' class="'+(x.code==="AT"?'at ':'')+'avgz"')+'><span class="p">'+x.pl+'</span><span class="n">'+x.name+'</span><b>Ø '+f(x.avg)+'</b><small><span>'+x.n+' von '+NG.length+' Bereichen</span>'+seitTxt(x)+'</small></li>'; }).join('')+'</ol></div>' : '')+(L.length>12?'<p class="avgalle"><button type="button" class="csvb">Alle '+L.length+' Länder anzeigen</button></p>':'')+bhHtml+chHtml;
       dk.addEventListener("click",function(e){ var t=e.target.closest(".avgalle button"), k=e.target.closest(".zukk"); if(!t && !k) return; var vz=dk.querySelector(".avgv:not([hidden]) ol.avgl"), ol=vz||dk.querySelector("ol.avga"), bt=dk.querySelector(".avgalle button"), g=k ? (ol.classList.add("gek"), true) : ol.classList.toggle("gek"); bt.textContent=g?"Alle "+ol.children.length+" Länder anzeigen":"Nur obere 3, untere 3 und Umgebung von Österreich zeigen"; dk.classList.toggle("alle",!g); if(k) ol.scrollIntoView({block:"start"}); });
       dk.addEventListener("click",function(e){ var b=e.target.closest(".avgbasis button"); if(!b) return; dk.querySelectorAll(".avgbasis button").forEach(function(x){ var on=x===b; x.classList.toggle("on",on); x.setAttribute("aria-pressed",on); }); var m=b.getAttribute("data-ab"), a1=dk.querySelector("ol.avga"); a1.hidden=m!=="a"; dk.querySelectorAll(".avgv").forEach(function(c){ c.hidden=c.getAttribute("data-m")!==m; }); var ol=m==="a" ? a1 : dk.querySelector(".avgv[data-m=\""+m+"\"] ol"); ol.classList.add("gek"); dk.classList.remove("alle"); var bt=dk.querySelector(".avgalle button"); if(bt) bt.textContent="Alle "+ol.children.length+" Länder anzeigen"; });
+      var donut=function(teile,mitte,name){ var t=teile.reduce(function(a,x){ return a+x.n; },0); if(!t) return ""; var off=0, kr="", lg="", al=name+": "+teile.map(function(x){ return x.n+" Kennzahlen "+x.t; }).join(", ");
+        teile.forEach(function(x){ var len=x.n/t*100; if(x.n) kr+='<circle cx="60" cy="60" r="44" fill="none" stroke="var(--eu)" stroke-opacity="'+x.o+'" stroke-width="20" pathLength="100" stroke-dasharray="'+Math.max(0,len-(teile.filter(function(y){return y.n;}).length>1?.8:0)).toFixed(2)+' '+(100-len+(teile.filter(function(y){return y.n;}).length>1?.8:0)).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 60 60)"/>'; off+=len; lg+='<li><i class="dsw" style="opacity:'+x.o+'"></i><span>'+x.t+' <small>'+x.r+'</small></span><b>'+x.n+'</b> <small>('+Math.round(x.n/t*100)+' %)</small></li>'; });
+        return '<div class="avgdn"><svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="'+al+'">'+kr+'<text x="60" y="58" text-anchor="middle" class="dn">'+t+'</text><text x="60" y="73" text-anchor="middle" class="dk">'+mitte+'</text></svg><ul class="dlg">'+lg+'</ul></div>'; };
       var oeffne=function(li,still){
         var d=li.querySelector(".avgd"), auf=li.getAttribute("aria-expanded")!=="true";
         if(auf && !d){ var code=li.getAttribute("data-code"), rows=[];
@@ -466,7 +480,8 @@ else {
             ent.sort(function(p,q){ return p.rel-q.rel; }); return ent; };
           var em=gruppen(mit), eo=gruppen(ohne), ea=gruppen(alte), ev=gruppen(vdl), uh=function(en){ var bm={}; en.forEach(function(x){ (bm[x.b||"Weitere"]=bm[x.b||"Weitere"]||[]).push(x); }); /* nach Themenbereich gegliedert (alphabetisch), darin nach Platz */
             return Object.keys(bm).sort(function(p,q){ return p.localeCompare(q,"de"); }).map(function(b){ var a=bm[b]; return '<details class="avgb"><summary><b>'+b+'</b> <small>'+a.length+' Kennzahl'+(a.length===1?'':'en')+', Ø Platz '+Math.max(1,Math.round(mean(a.map(function(x){return x.rel;}))*27))+'</small></summary><ul>'+a.map(function(x){ return a.length===1 ? x.html.replace('<li class="gd"><details>','<li class="gd"><details open>') : x.html; }).join('')+'</ul></details>'; }).join(''); }; // einzige Gruppe im Bereich: gleich aufgeklappt
-          d.innerHTML='<h4>Zählen im Durchschnitt ('+em.length+')</h4>'+uh(em)+(eo.length?'<h4>Zum Vergleich, ohne Wertung ('+eo.length+')</h4>'+uh(eo):'')+(ev.length?'<h4>Bewertet, zählt aber nicht mit: ältere Daten, aktuellere Kennzahl derselben Gruppe vorhanden ('+ev.length+')</h4>'+uh(ev):'')+(ea.length?'<h4>Daten vor 2024, zählen nicht im Durchschnitt ('+ea.length+')</h4>'+uh(ea):'');
+          var drittel=[0,0,0]; em.forEach(function(x){ var r=Math.max(1,Math.round(x.rel*27)); drittel[r<=9?0:r<=18?1:2]++; });
+          d.innerHTML='<h4>Zählen im Durchschnitt ('+em.length+')</h4>'+donut([{n:drittel[0],t:"Oberes Drittel",r:"Platz 1–9",o:1},{n:drittel[1],t:"Mittleres Drittel",r:"Platz 10–18",o:.55},{n:drittel[2],t:"Unteres Drittel",r:"Platz 19–27",o:.22}],"Kennzahlen",li.querySelector(".n").textContent)+'<p class="note">Verteilung der Plätze von '+li.querySelector(".n").textContent+' bei den Kennzahlen, die im Durchschnitt zählen (Plätze auf 27 Länder umgerechnet, ähnliche Kennzahlen zählen als eine). Das ist eine Zählung, keine Bewertung.</p>'+uh(em)+(eo.length?'<h4>Zum Vergleich, ohne Wertung ('+eo.length+')</h4>'+uh(eo):'')+(ev.length?'<h4>Bewertet, zählt aber nicht mit: ältere Daten, aktuellere Kennzahl derselben Gruppe vorhanden ('+ev.length+')</h4>'+uh(ev):'')+(ea.length?'<h4>Daten vor 2024, zählen nicht im Durchschnitt ('+ea.length+')</h4>'+uh(ea):'');
           li.appendChild(d); if(still) d.hidden=true; }
         if(still) return;
         if(d) d.hidden=!auf; li.setAttribute("aria-expanded",auf);

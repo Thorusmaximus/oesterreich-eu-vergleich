@@ -1157,3 +1157,19 @@ details.sichtauswahl[open]>summary,details.sichterw[open]>summary{margin-bottom:
 .stb .sd{display:block}
 .stb a{display:block;font-size:.76rem}
 .mn .hk{line-height:1.5}
+
+/* Diagramme: Drittel-Donut im Durchschnittsranking, Balken Stärken/Mittelfeld/Schwächen */
+.avgdn{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 8px}
+.avgdn svg{flex:none}.avgdn .dn{font-size:22px;font-weight:700;fill:var(--ink)}.avgdn .dk{font-size:10px;fill:var(--mut)}
+.dlg{list-style:none;margin:0;padding:0;font-size:.88rem;line-height:1.7;flex:1 1 160px}
+.dlg li{display:flex;align-items:baseline;gap:8px}.dlg li span{flex:1}.dlg small{color:var(--mut)}
+.dsw{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--eu);flex:none;align-self:center}
+.svbars{margin:4px 0 12px;font-size:.88rem}
+.svbar{margin:0 0 8px}.svbn small{color:var(--mut)}
+.svbb{display:flex;height:26px;border-radius:7px;overflow:hidden;gap:2px;margin-top:3px}
+.sg{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:.82rem;min-width:1.6em}
+.sg.s,.sw.s{background:var(--good)}.sg.m,.sw.m{background:var(--bar)}.sg.w,.sw.w{background:var(--bad)}
+.sg.m{color:var(--ink)}
+@media (prefers-color-scheme:dark){.sg.s,.sg.w{color:#0d1426}}
+.svbl{line-height:1.8}.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px 0 8px;vertical-align:-1px}.svbl .sw:first-child{margin-left:0}
+.avgdn svg{width:120px;height:120px;max-width:120px}
