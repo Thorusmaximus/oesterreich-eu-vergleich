@@ -1,1 +1,848 @@
-{"abgerufen":null,"aktualisiert":null,"anzahlTabellen":0,"tabellen":[],"fehler":[]}
+{
+ "abgerufen": "2026-12-21T09:22:54.905Z",
+ "aktualisiert": "2026-12-21",
+ "anzahlTabellen": 117,
+ "tabellen": [
+  {
+   "code": "bd_9bd_sz_cl_r2",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2024-01-10T23:00:00+0100"
+  },
+  {
+   "code": "bd_size",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-10-23T23:00:00+0200"
+  },
+  {
+   "code": "crim_off_cat",
+   "quelle": "Eurostat",
+   "anfragen": 14,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-11-25T23:00:00+0100"
+  },
+  {
+   "code": "crim_pris_cap",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-04-29T11:00:00+0200"
+  },
+  {
+   "code": "demo_find",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "demo_gind",
+   "quelle": "Eurostat",
+   "anfragen": 11,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-11-26T11:00:00+0100"
+  },
+  {
+   "code": "demo_mlexpec",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "demo_pjanind",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "demo_r_d2jan",
+   "quelle": "Eurostat",
+   "anfragen": 4,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "demo_r_d3dens",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-02-25T23:00:00+0100"
+  },
+  {
+   "code": "demo_r_find2",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "demo_r_gind3",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-07-21T23:00:00+0200"
+  },
+  {
+   "code": "demo_r_minfind",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-11-13T23:00:00+0100"
+  },
+  {
+   "code": "demo_r_mlifexp",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "demo_r_pjanaggr3",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "demo_r_pjanind3",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "earn_gr_gpgr2",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-11-27T23:00:00+0100"
+  },
+  {
+   "code": "edat_lfs_9918",
+   "quelle": "Eurostat",
+   "anfragen": 6,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "edat_lfse_03",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "edat_lfse_04",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "edat_lfse_14",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "edat_lfse_16",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "edat_lfse_20",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "edat_lfse_22",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "educ_outc_pisa",
+   "quelle": "Eurostat",
+   "anfragen": 3,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-11-06T23:00:00+0100"
+  },
+  {
+   "code": "env_air_gge",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-06-02T23:00:00+0200"
+  },
+  {
+   "code": "gov_10a_exp",
+   "quelle": "Eurostat",
+   "anfragen": 8,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-10-21T23:00:00+0200"
+  },
+  {
+   "code": "gov_10a_main",
+   "quelle": "Eurostat",
+   "anfragen": 3,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-10-21T11:00:00+0200"
+  },
+  {
+   "code": "gov_10a_taxag",
+   "quelle": "Eurostat",
+   "anfragen": 4,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-11-05T23:00:00+0100"
+  },
+  {
+   "code": "gov_10dd_edpt1",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-10-21T11:00:00+0200"
+  },
+  {
+   "code": "gov_10q_ggdebt",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-11-12T23:00:00+0100"
+  },
+  {
+   "code": "gov_10q_ggnfa",
+   "quelle": "Eurostat",
+   "anfragen": 4,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-10-21T11:00:00+0200"
+  },
+  {
+   "code": "hlth_cd_apr",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-03-17T23:00:00+0100"
+  },
+  {
+   "code": "hlth_hlye",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-07-17T23:00:00+0200"
+  },
+  {
+   "code": "hlth_rs_bds1",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-07-13T11:00:00+0200"
+  },
+  {
+   "code": "hlth_rs_bdsrg2",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-07-13T11:00:00+0200"
+  },
+  {
+   "code": "hlth_rs_prs2",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-07-13T11:00:00+0200"
+  },
+  {
+   "code": "hlth_sha11_hf",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-11-04T23:00:00+0100"
+  },
+  {
+   "code": "hlth_silc_08",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-16T23:00:00+0100"
+  },
+  {
+   "code": "ilc_caindform25",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-16T23:00:00+0100"
+  },
+  {
+   "code": "ilc_di03",
+   "quelle": "Eurostat",
+   "anfragen": 3,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-08T23:00:00+0100"
+  },
+  {
+   "code": "ilc_di11",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-08T23:00:00+0100"
+  },
+  {
+   "code": "ilc_li02",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-08T23:00:00+0100"
+  },
+  {
+   "code": "ilc_lvho02",
+   "quelle": "Eurostat",
+   "anfragen": 4,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-16T23:00:00+0100"
+  },
+  {
+   "code": "ilc_lvho05a",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-08T23:00:00+0100"
+  },
+  {
+   "code": "ilc_lvho07a",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-08T23:00:00+0100"
+  },
+  {
+   "code": "ilc_peps01n",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-08T23:00:00+0100"
+  },
+  {
+   "code": "ilc_peps11n",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-10-20T23:00:00+0200"
+  },
+  {
+   "code": "ilc_pnp3",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-08T23:00:00+0100"
+  },
+  {
+   "code": "ilc_pw01",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-16T23:00:00+0100"
+  },
+  {
+   "code": "irt_lt_mcby_m",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-11T11:00:00+0100"
+  },
+  {
+   "code": "isoc_ci_it_en2",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "isoc_ciegi_ac",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-17T11:00:00+0100"
+  },
+  {
+   "code": "isoc_sk_dskl_i21",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-17T11:00:00+0100"
+  },
+  {
+   "code": "lc_lci_r2_a",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-17T11:00:00+0100"
+  },
+  {
+   "code": "lfsa_eppgan",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "lfsa_urgan",
+   "quelle": "Eurostat",
+   "anfragen": 3,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "lfsi_dwl_a",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-04-17T23:00:00+0200"
+  },
+  {
+   "code": "lfsi_emp_a",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "lfsi_emp_q",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "lfsi_exi_a",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 1,
+   "eurostatAktualisiert": null
+  },
+  {
+   "code": "lfst_r_lfe2eftpt",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "lfst_r_lfe2emprt",
+   "quelle": "Eurostat",
+   "anfragen": 5,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "lfst_r_lfu2ltu",
+   "quelle": "Eurostat",
+   "anfragen": 3,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "lfst_r_lfu3rt",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "migr_asyappctza",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-09-03T11:00:00+0200"
+  },
+  {
+   "code": "migr_asyappctzm",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-17T11:00:00+0100"
+  },
+  {
+   "code": "migr_asypenctzm",
+   "quelle": "Eurostat",
+   "anfragen": 3,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-17T11:00:00+0100"
+  },
+  {
+   "code": "migr_pop1ctz",
+   "quelle": "Eurostat",
+   "anfragen": 9,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "nama_10_an6",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-18T11:00:00+0100"
+  },
+  {
+   "code": "nama_10_gdp",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-18T11:00:00+0100"
+  },
+  {
+   "code": "nama_10_pc",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-18T11:00:00+0100"
+  },
+  {
+   "code": "nama_10r_2gdp",
+   "quelle": "Eurostat",
+   "anfragen": 3,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-02-10T11:00:00+0100"
+  },
+  {
+   "code": "nama_10r_2gfcf",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-03-26T23:00:00+0100"
+  },
+  {
+   "code": "nama_10r_2hhinc",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-05-20T23:00:00+0200"
+  },
+  {
+   "code": "nama_10r_3empers",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-07-31T23:00:00+0200"
+  },
+  {
+   "code": "nama_10r_3gdp",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-02-10T11:00:00+0100"
+  },
+  {
+   "code": "namq_10_a10",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-18T11:00:00+0100"
+  },
+  {
+   "code": "namq_10_gdp",
+   "quelle": "Eurostat",
+   "anfragen": 6,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-18T11:00:00+0100"
+  },
+  {
+   "code": "nasa_10_f_bs",
+   "quelle": "Eurostat",
+   "anfragen": 8,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-11-27T11:00:00+0100"
+  },
+  {
+   "code": "nrg_bal_c",
+   "quelle": "Eurostat",
+   "anfragen": 4,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-17T23:00:00+0100"
+  },
+  {
+   "code": "nrg_ind_ei",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-11T23:00:00+0100"
+  },
+  {
+   "code": "nrg_ind_id",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-11T23:00:00+0100"
+  },
+  {
+   "code": "nrg_ind_ren",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-18T11:00:00+0100"
+  },
+  {
+   "code": "nrg_pc_202",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-10-19T11:00:00+0200"
+  },
+  {
+   "code": "nrg_pc_204",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-10-19T23:00:00+0200"
+  },
+  {
+   "code": "nrg_pc_205",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-10-19T11:00:00+0200"
+  },
+  {
+   "code": "prc_hicp_aind",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-02-06T23:00:00+0100"
+  },
+  {
+   "code": "prc_hicp_minr",
+   "quelle": "Eurostat",
+   "anfragen": 5,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-17T11:00:00+0100"
+  },
+  {
+   "code": "prc_hpi_q",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-10-01T11:00:00+0200"
+  },
+  {
+   "code": "prc_ppp_ind",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2025-07-10T11:00:00+0200"
+  },
+  {
+   "code": "prc_ppp_ind_1",
+   "quelle": "Eurostat",
+   "anfragen": 4,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-17T11:00:00+0100"
+  },
+  {
+   "code": "rail_pa_total",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-14T23:00:00+0100"
+  },
+  {
+   "code": "rd_e_gerdreg",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-07T23:00:00+0100"
+  },
+  {
+   "code": "rd_e_gerdtot",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-07T23:00:00+0100"
+  },
+  {
+   "code": "road_eqs_carpda",
+   "quelle": "Eurostat",
+   "anfragen": 4,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-13T23:00:00+0100"
+  },
+  {
+   "code": "road_if_motorwa",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-13T23:00:00+0100"
+  },
+  {
+   "code": "sdg_11_40",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-11-26T11:00:00+0100"
+  },
+  {
+   "code": "sdg_11_52",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2025-12-09T11:00:00+0100"
+  },
+  {
+   "code": "sdg_11_60",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-10-15T11:00:00+0200"
+  },
+  {
+   "code": "sdg_13_10",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-09T23:00:00+0100"
+  },
+  {
+   "code": "sdg_16_20",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-16T23:00:00+0100"
+  },
+  {
+   "code": "sdg_16_50",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-16T11:00:00+0100"
+  },
+  {
+   "code": "spr_exp_pens",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-15T11:00:00+0100"
+  },
+  {
+   "code": "sts_cobp_a",
+   "quelle": "Eurostat",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-18T11:00:00+0100"
+  },
+  {
+   "code": "sts_rb_q",
+   "quelle": "Eurostat",
+   "anfragen": 5,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-11T11:00:00+0100"
+  },
+  {
+   "code": "tec00132",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-11-16T23:00:00+0100"
+  },
+  {
+   "code": "tesem060",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "tesem160",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-18T11:00:00+0100"
+  },
+  {
+   "code": "tipsbp20",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-10-28T23:00:00+0100"
+  },
+  {
+   "code": "tour_occ_nin2",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-10-20T23:00:00+0200"
+  },
+  {
+   "code": "tran_hv_psmod",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-08-26T23:00:00+0200"
+  },
+  {
+   "code": "tran_r_acci",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-11-24T23:00:00+0100"
+  },
+  {
+   "code": "trng_lfse_01",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "trng_lfse_04",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "une_ltu_a",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
+  },
+  {
+   "code": "une_rt_m",
+   "quelle": "Eurostat",
+   "anfragen": 3,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-18T23:00:00+0100"
+  },
+  {
+   "code": "api.worldbank.org",
+   "quelle": "sonstige",
+   "anfragen": 3,
+   "fehler": 0,
+   "eurostatAktualisiert": null
+  },
+  {
+   "code": "energy.ec.europa.eu",
+   "quelle": "sonstige",
+   "anfragen": 2,
+   "fehler": 0,
+   "eurostatAktualisiert": null
+  },
+  {
+   "code": "www.wko.at",
+   "quelle": "sonstige",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": null
+  }
+ ],
+ "fehler": []
+}
