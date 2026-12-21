@@ -64,7 +64,9 @@ async function haupt() {
   let zugeordnet = 0, uneins = 0, parl = 0, parlFehl = 0; const proben = [];
   for (const b of B.liste) {
     const c = nachTitel[norm(b.t) + "|" + b.d] || [];
-    let g = c.length === 1 ? c[0] : c.find(x => (x.rv && b.id && String(b.id).replace(/\D/g, "") === x.rv) || (x.ia && String(b.id).indexOf(x.ia) === 0)) || null;
+    const zahl = (String(b.id || "").match(/^(\d+)/) || [])[1];
+    const perNr = gesetze.filter(x => zahl && x.nr === b.d && (b.art === "RV" ? x.rv === zahl : b.art === "A" ? x.ia === zahl : false));
+    let g = perNr.length === 1 ? perNr[0] : c.length === 1 ? c[0] : c.find(x => (x.rv && b.id && String(b.id).replace(/\D/g, "") === x.rv) || (x.ia && String(b.id).indexOf(x.ia) === 0)) || null;
     if (!g) continue;
     zugeordnet++;
     const num = (b.id || "").match(/^(\d+)/); if (g.rv && num && b.art === "RV" && num[1] !== g.rv) uneins++;
@@ -77,6 +79,10 @@ async function haupt() {
   console.log(`Zugeordnet: ${zugeordnet} von ${B.liste.length}; Nummer weicht ab: ${uneins}; Parlamentsseiten gelesen: ${parl}, Fehler: ${parlFehl}`);
   const z = f => B.liste.filter(b => b[f]).length; console.log("Felder: km", z("km"), "e", z("e"), "au", z("au"), "ab", z("ab"), "r", z("r"), "br", z("br"));
   console.log("Proben:", JSON.stringify(proben));
+  const offen = B.liste.filter(b => !b.km); const art = {}; offen.forEach(b => art[b.art] = (art[b.art] || 0) + 1); console.log("Nicht zugeordnet nach Art:", JSON.stringify(art));
+  console.log("Nicht zugeordnet (RV/A):", JSON.stringify(offen.filter(b => b.art === "RV" || b.art === "A").slice(0, 8).map(b => [b.d, b.id, b.t.slice(0, 80)])));
+  const nutz = new Set(B.liste.map(b => b.bg)); console.log("RIS-Gesetze ohne Beschluss (Beispiele):", JSON.stringify(gesetze.filter(g => !nutz.has(g.bgbl)).slice(0, 8).map(g => [g.nr, g.rv || g.ia, g.titel && g.titel.slice(0, 70)])));
+  try { const h = await hole("https://www.parlament.gv.at/gegenstand/XXVIII/A/322"); const t = text(h); const i = t.search(/ntragsteller|Einbringer|Antrag/); console.log("A/322 Ausschnitt:", JSON.stringify(t.slice(Math.max(0, i - 200), i + 900))); } catch (e) { console.log("A/322", e.message); }
   if (zugeordnet < B.liste.length * 0.3) { console.log("Zu wenige Zuordnungen, Datei bleibt unverändert."); return; }
   fs.writeFileSync(DATEI, "window.BESCHLUESSE=" + JSON.stringify(B) + ";\n");
 }
