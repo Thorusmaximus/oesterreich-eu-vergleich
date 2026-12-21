@@ -1146,3 +1146,4 @@ details.sichtauswahl[open]>summary,details.sichterw[open]>summary{margin-bottom:
 #erklaervideo{margin:10px 0}#erklaervideo .erklbody{padding:8px 4px 4px}
 #erklaervideo video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;border:1px solid var(--line)}
 #erklaervideo .erklkap{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}#erklaervideo .erklkap .csvb{margin:0}
+.avgr .avgbasis{margin:8px 12px 0}.avgr .avgbasis button{font:inherit;font-size:.82rem;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}.avgr .avgbasis button.on{border-color:var(--eu);color:var(--eu);font-weight:700}.avgv>.note{margin:8px 12px 0}.avgv[hidden],.avga[hidden]{display:none}
