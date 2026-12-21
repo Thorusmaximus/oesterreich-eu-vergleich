@@ -720,6 +720,7 @@
     "euVeraenderung": 0.2,
     "euUrteil": "schlechter"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -2395,6 +2396,7 @@
     "euVeraenderung": 1.2,
     "euUrteil": "besser"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -3657,6 +3659,7 @@
     "euVeraenderung": -0.2,
     "euUrteil": "besser"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -4519,6 +4522,7 @@
     "euVeraenderung": -1.2,
     "euUrteil": "besser"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -5383,6 +5387,7 @@
     "euVeraenderung": 1.9,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -6121,6 +6126,7 @@
     "euVeraenderung": 0,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -6719,6 +6725,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -7231,6 +7238,7 @@
     "euVeraenderung": 0.5,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -7929,6 +7937,7 @@
     "euVeraenderung": 0.4,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": 4,
    "zaehltNicht": false,
    "laender": [
@@ -8786,6 +8795,7 @@
     "euVeraenderung": 0.4,
     "euUrteil": "schlechter"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -9493,6 +9503,7 @@
     "euVeraenderung": -0.24,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -10110,6 +10121,7 @@
     "euVeraenderung": 0.1,
     "euUrteil": "besser"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -10647,6 +10659,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -11118,6 +11131,7 @@
     "euVeraenderung": 0,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -11611,6 +11625,7 @@
     "euVeraenderung": 0,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -12104,6 +12119,7 @@
     "euVeraenderung": 0,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -12597,6 +12613,7 @@
     "euVeraenderung": 0,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -13679,6 +13696,7 @@
     "euVeraenderung": -2,
     "euUrteil": "besser"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": true,
    "laender": [
@@ -15341,6 +15359,7 @@
     "euVeraenderung": 3,
     "euUrteil": "besser"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": true,
    "laender": [
@@ -17003,6 +17022,7 @@
     "euVeraenderung": 7.6,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": true,
    "laender": [
@@ -18569,6 +18589,7 @@
     "euVeraenderung": 3.6,
     "euUrteil": "besser"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -19132,6 +19153,7 @@
     "euVeraenderung": 3.4,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -19686,6 +19708,7 @@
     "euVeraenderung": -0.9,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -20232,6 +20255,7 @@
     "euVeraenderung": 3.9,
     "euUrteil": "besser"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -20936,6 +20960,7 @@
     "euVeraenderung": -0.2,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -22204,6 +22229,7 @@
     "euVeraenderung": 17.2,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -23889,6 +23915,7 @@
     "euVeraenderung": 42.9,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -25574,6 +25601,7 @@
     "euVeraenderung": 52.4,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -26718,6 +26746,7 @@
     "euVeraenderung": -0.4,
     "euUrteil": "schlechter"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -27274,6 +27303,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": 3,
    "zaehltNicht": false,
    "laender": [
@@ -27888,6 +27918,7 @@
     "euVeraenderung": -18,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -28530,6 +28561,7 @@
     "euVeraenderung": 0.3,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -29069,6 +29101,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -29597,6 +29630,7 @@
     "euVeraenderung": 0,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -30159,6 +30193,7 @@
     "euVeraenderung": -0.3,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -30712,6 +30747,7 @@
     "euVeraenderung": -0.1,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -31274,6 +31310,7 @@
     "euVeraenderung": 1.2,
     "euUrteil": "besser"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -31827,6 +31864,7 @@
     "euVeraenderung": 0.2,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -32364,6 +32402,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -32860,6 +32899,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -33359,6 +33399,7 @@
     "euVeraenderung": 0.5,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -33896,6 +33937,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -34399,6 +34441,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -34891,6 +34934,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -35320,6 +35364,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -35771,6 +35816,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -36298,6 +36344,7 @@
     "euVeraenderung": 0,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": true,
    "laender": [
@@ -37100,6 +37147,7 @@
     "euVeraenderung": -0.1,
     "euUrteil": "schlechter"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": true,
    "laender": [
@@ -37638,6 +37686,7 @@
     "euVeraenderung": -0.1,
     "euUrteil": "schlechter"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": true,
    "laender": [
@@ -38305,6 +38354,7 @@
     "euVeraenderung": 0.2,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -38874,6 +38924,7 @@
     "euVeraenderung": 2,
     "euUrteil": "schlechter"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -39408,6 +39459,7 @@
     "euVeraenderung": 21,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -39927,6 +39979,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -40415,6 +40468,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -40896,6 +40950,7 @@
     "euVeraenderung": 3526,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -41448,6 +41503,7 @@
     "euVeraenderung": 3167,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -42000,6 +42056,7 @@
     "euVeraenderung": 6693,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -42559,6 +42616,7 @@
     "euVeraenderung": 0.1,
     "euUrteil": "schlechter"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -43123,6 +43181,7 @@
     "euVeraenderung": -0.1,
     "euUrteil": "schlechter"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -43712,6 +43771,7 @@
     "euVeraenderung": -0.6,
     "euUrteil": "schlechter"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -44265,6 +44325,7 @@
     "euVeraenderung": 0.1,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -44818,6 +44879,7 @@
     "euVeraenderung": 0,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -45932,6 +45994,7 @@
     "euVeraenderung": -0.3,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -47622,6 +47685,7 @@
     "euVeraenderung": 0.7,
     "euUrteil": "schlechter"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -48656,6 +48720,7 @@
     "euVeraenderung": -0.5,
     "euUrteil": "schlechter"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -49218,6 +49283,7 @@
     "euVeraenderung": 0.8,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -49771,6 +49837,7 @@
     "euVeraenderung": 0.9,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -50333,6 +50400,7 @@
     "euVeraenderung": -0.1,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -50895,6 +50963,7 @@
     "euVeraenderung": -0.2,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -51457,6 +51526,7 @@
     "euVeraenderung": 0,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -51994,6 +52064,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -52467,6 +52538,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -52918,6 +52990,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -53418,6 +53491,7 @@
     "euVeraenderung": -0.6,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -53977,6 +54051,7 @@
     "euVeraenderung": 0,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -54501,6 +54576,7 @@
     "euVeraenderung": 1,
     "euUrteil": "schlechter"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -55010,6 +55086,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -55519,6 +55596,7 @@
     "euVeraenderung": 5.1,
     "euUrteil": "besser"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -56081,6 +56159,7 @@
     "euVeraenderung": 4.4,
     "euUrteil": "besser"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -56643,6 +56722,7 @@
     "euVeraenderung": 1.7,
     "euUrteil": "besser"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -57205,6 +57285,7 @@
     "euVeraenderung": 0,
     "euUrteil": "besser"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -57762,6 +57843,7 @@
     "euVeraenderung": 16,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -58339,6 +58421,7 @@
     "euVeraenderung": 0,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -58876,6 +58959,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -59385,6 +59469,7 @@
     "euVeraenderung": -0.1,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -59947,6 +60032,7 @@
     "euVeraenderung": 0.2,
     "euUrteil": "schlechter"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -61059,6 +61145,7 @@
     "euVeraenderung": 0.81,
     "euUrteil": "besser"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -62159,6 +62246,7 @@
     "euVeraenderung": -0.3,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -62721,6 +62809,7 @@
     "euVeraenderung": -3,
     "euUrteil": "schlechter"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -63280,6 +63369,7 @@
     "euVeraenderung": 1.2,
     "euUrteil": "besser"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -63833,6 +63923,7 @@
     "euVeraenderung": 0.2,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -64370,6 +64461,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -64787,7 +64879,9 @@
     "richtung": "steigend",
     "urteil": "besser",
     "wertJetzt": 85.5,
-    "wertVorher": 81.45
+    "wertVorher": 81.45,
+    "rankStart": 4,
+    "rankStartMid": 4
    },
    "schlechteste": {
     "code": "RO",
@@ -64798,7 +64892,9 @@
     "richtung": "stabil",
     "urteil": "unverändert",
     "wertJetzt": 33.36,
-    "wertVorher": 31.84
+    "wertVorher": 31.84,
+    "rankStart": 27,
+    "rankStartMid": 27
    },
    "rangVerlauf": [
     {
@@ -64832,8 +64928,30 @@
      "n": 27
     }
    ],
-   "rangVergleich": [],
-   "seitStart": null,
+   "rangVergleich": [
+    {
+     "label": "bei Amtsantritt",
+     "t": "2023",
+     "rang": 8,
+     "rangMid": 8,
+     "n": 27,
+     "regierung": true
+    }
+   ],
+   "seitStart": {
+    "t": "2023",
+    "wert": 64.68,
+    "rang": 8,
+    "rangMid": 8,
+    "n": 27,
+    "schnitt": 64.7,
+    "veraenderung": 8.1,
+    "richtung": "steigend",
+    "urteil": "besser",
+    "euVeraenderung": 6.7,
+    "euUrteil": "unverändert"
+   },
+   "seitRegierung": false,
    "rueckblick": 2,
    "zaehltNicht": false,
    "laender": [
@@ -64846,7 +64964,9 @@
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 85.5,
-     "wertVorher": 81.45
+     "wertVorher": 81.45,
+     "rankStart": 4,
+     "rankStartMid": 4
     },
     {
      "code": "NL",
@@ -64857,7 +64977,9 @@
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 85.38,
-     "wertVorher": 83.61
+     "wertVorher": 83.61,
+     "rankStart": 1,
+     "rankStartMid": 1
     },
     {
      "code": "FI",
@@ -64868,7 +64990,9 @@
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 83.02,
-     "wertVorher": 80.98
+     "wertVorher": 80.98,
+     "rankStart": 2,
+     "rankStartMid": 2
     },
     {
      "code": "IE",
@@ -64879,7 +65003,9 @@
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 81.4,
-     "wertVorher": 82.82
+     "wertVorher": 82.82,
+     "rankStart": 3,
+     "rankStartMid": 3
     },
     {
      "code": "CZ",
@@ -64890,7 +65016,9 @@
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 73.75,
-     "wertVorher": 70.45
+     "wertVorher": 70.45,
+     "rankStart": 5,
+     "rankStartMid": 5
     },
     {
      "code": "AT",
@@ -64901,7 +65029,9 @@
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 72.76,
-     "wertVorher": 69.77
+     "wertVorher": 69.77,
+     "rankStart": 8,
+     "rankStartMid": 8
     },
     {
      "code": "HR",
@@ -64912,7 +65042,9 @@
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 71.04,
-     "wertVorher": 63.38
+     "wertVorher": 63.38,
+     "rankStart": 14,
+     "rankStartMid": 14.5
     },
     {
      "code": "ES",
@@ -64923,7 +65055,9 @@
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 70.99,
-     "wertVorher": 66.5
+     "wertVorher": 66.5,
+     "rankStart": 7,
+     "rankStartMid": 7
     },
     {
      "code": "MT",
@@ -64934,7 +65068,9 @@
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 69.26,
-     "wertVorher": 66.8
+     "wertVorher": 66.8,
+     "rankStart": 9,
+     "rankStartMid": 9
     },
     {
      "code": "FR",
@@ -64945,7 +65081,9 @@
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 68.5,
-     "wertVorher": 65.74
+     "wertVorher": 65.74,
+     "rankStart": 12,
+     "rankStartMid": 12
     },
     {
      "code": "SE",
@@ -64956,7 +65094,9 @@
      "richtung": "sinkend",
      "urteil": "schlechter",
      "wertJetzt": 65.64,
-     "wertVorher": 69.99
+     "wertVorher": 69.99,
+     "rankStart": 6,
+     "rankStartMid": 6
     },
     {
      "code": "LU",
@@ -64967,7 +65107,9 @@
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 65.31,
-     "wertVorher": 62.4
+     "wertVorher": 62.4,
+     "rankStart": 11,
+     "rankStartMid": 11
     },
     {
      "code": "EE",
@@ -64978,7 +65120,9 @@
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 63.67,
-     "wertVorher": 62.52
+     "wertVorher": 62.52,
+     "rankStart": 10,
+     "rankStartMid": 10
     },
     {
      "code": "PT",
@@ -64989,7 +65133,9 @@
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 62.31,
-     "wertVorher": 59.15
+     "wertVorher": 59.15,
+     "rankStart": 16,
+     "rankStartMid": 16
     },
     {
      "code": "PL",
@@ -65000,7 +65146,9 @@
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 61.58,
-     "wertVorher": 50.42
+     "wertVorher": 50.42,
+     "rankStart": 25,
+     "rankStartMid": 25
     },
     {
      "code": "HU",
@@ -65011,7 +65159,9 @@
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 61.47,
-     "wertVorher": 57.32
+     "wertVorher": 57.32,
+     "rankStart": 14,
+     "rankStartMid": 14.5
     },
     {
      "code": "BE",
@@ -65022,7 +65172,9 @@
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 61.09,
-     "wertVorher": 61.22
+     "wertVorher": 61.22,
+     "rankStart": 13,
+     "rankStartMid": 13
     },
     {
      "code": "SK",
@@ -65033,7 +65185,9 @@
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 60.31,
-     "wertVorher": 53.56
+     "wertVorher": 53.56,
+     "rankStart": 20,
+     "rankStartMid": 20
     },
     {
      "code": "SI",
@@ -65044,7 +65198,9 @@
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 59.9,
-     "wertVorher": 46.5
+     "wertVorher": 46.5,
+     "rankStart": 22,
+     "rankStartMid": 22
     },
     {
      "code": "LV",
@@ -65055,7 +65211,9 @@
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 58.12,
-     "wertVorher": 48.43
+     "wertVorher": 48.43,
+     "rankStart": 24,
+     "rankStartMid": 24
     },
     {
      "code": "DE",
@@ -65066,7 +65224,9 @@
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 57.8,
-     "wertVorher": 59.55
+     "wertVorher": 59.55,
+     "rankStart": 19,
+     "rankStartMid": 19
     },
     {
      "code": "LT",
@@ -65077,7 +65237,9 @@
      "richtung": "steigend",
      "urteil": "besser",
      "wertJetzt": 57.84,
-     "wertVorher": 53.8
+     "wertVorher": 53.8,
+     "rankStart": 17,
+     "rankStartMid": 17
     },
     {
      "code": "CY",
@@ -65088,7 +65250,9 @@
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 56.06,
-     "wertVorher": 55.75
+     "wertVorher": 55.75,
+     "rankStart": 21,
+     "rankStartMid": 21
     },
     {
      "code": "EL",
@@ -65099,7 +65263,9 @@
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 52.5,
-     "wertVorher": 50.96
+     "wertVorher": 50.96,
+     "rankStart": 18,
+     "rankStartMid": 18
     },
     {
      "code": "IT",
@@ -65110,7 +65276,9 @@
      "richtung": "sinkend",
      "urteil": "schlechter",
      "wertJetzt": 51.12,
-     "wertVorher": 54.27
+     "wertVorher": 54.27,
+     "rankStart": 23,
+     "rankStartMid": 23
     },
     {
      "code": "BG",
@@ -65121,7 +65289,9 @@
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 38.36,
-     "wertVorher": 38.26
+     "wertVorher": 38.26,
+     "rankStart": 26,
+     "rankStartMid": 26
     },
     {
      "code": "RO",
@@ -65132,7 +65302,9 @@
      "richtung": "stabil",
      "urteil": "unverändert",
      "wertJetzt": 33.36,
-     "wertVorher": 31.84
+     "wertVorher": 31.84,
+     "rankStart": 27,
+     "rankStartMid": 27
     }
    ],
    "schweiz": {
@@ -65313,6 +65485,7 @@
     "euVeraenderung": 0,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -65850,6 +66023,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -66323,6 +66497,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -66832,6 +67007,7 @@
     "euVeraenderung": 0,
     "euUrteil": "schlechter"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -67382,6 +67558,7 @@
     "euVeraenderung": -0.8,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -67944,6 +68121,7 @@
     "euVeraenderung": -0.2,
     "euUrteil": "schlechter"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -68508,6 +68686,7 @@
     "euVeraenderung": -0.02,
     "euUrteil": "besser"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -69074,6 +69253,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -69588,6 +69768,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -70102,6 +70283,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -70616,6 +70798,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -71128,6 +71311,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -71629,6 +71813,7 @@
     "euVeraenderung": 1.4,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -72191,6 +72376,7 @@
     "euVeraenderung": -0.2,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -72780,6 +72966,7 @@
     "euVeraenderung": -0.1,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -73330,6 +73517,7 @@
     "euVeraenderung": -0.9,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -73887,6 +74075,7 @@
     "euVeraenderung": -44,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -75021,6 +75210,7 @@
     "euVeraenderung": -10,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -76697,6 +76887,7 @@
     "euVeraenderung": 7,
     "euUrteil": "besser"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -77786,6 +77977,7 @@
     "euVeraenderung": 0,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -78313,6 +78505,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -78809,6 +79002,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -79296,6 +79490,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -79794,6 +79989,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -80255,6 +80451,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -80730,6 +80927,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -81183,6 +81381,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -81638,6 +81837,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -82118,6 +82318,7 @@
    ],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -82626,6 +82827,7 @@
     "euVeraenderung": -0.5,
     "euUrteil": "schlechter"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -83285,6 +83487,7 @@
     "euVeraenderung": -0.8,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -84626,6 +84829,7 @@
    "rangVerlauf": [],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -85004,6 +85208,7 @@
    "rangVerlauf": [],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -85342,6 +85547,7 @@
    "rangVerlauf": [],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -85669,6 +85875,7 @@
    "rangVerlauf": [],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -85996,6 +86203,7 @@
    "rangVerlauf": [],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -86347,6 +86555,7 @@
    "rangVerlauf": [],
    "rangVergleich": [],
    "seitStart": null,
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -86666,6 +86875,7 @@
     "euVeraenderung": 0,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -87184,6 +87394,7 @@
     "euVeraenderung": 0.4,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -87620,6 +87831,7 @@
     "euVeraenderung": 0.01,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -88177,6 +88389,7 @@
     "euVeraenderung": 0.04,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -88734,6 +88947,7 @@
     "euVeraenderung": -0.01,
     "euUrteil": "unverändert"
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
@@ -89246,6 +89460,7 @@
     "euVeraenderung": -0.4,
     "euUrteil": null
    },
+   "seitRegierung": false,
    "rueckblick": null,
    "zaehltNicht": false,
    "laender": [
