@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow"><!-- Testphase: zum Start diese Zeile löschen. -->
+<title>Daten und Download | Regierungstracker Österreich</title>
+<meta name="description" content="Alle Daten des Regierungstrackers zum Herunterladen: JSON und CSV mit Feldbeschreibung, Zitierhinweis, Quellenprotokoll und Liste rückwirkend geänderter Werte.">
+<link rel="canonical" href="https://thorusmaximus.github.io/oesterreich-eu-vergleich/daten.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Daten und Download | Regierungstracker Österreich">
+<meta property="og:description" content="Alle Daten zum Herunterladen, mit Feldbeschreibung, Zitierhinweis, Quellenprotokoll und Datenrevisionen.">
+<meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css?v=b64c0a42">
+<script src="i18n.js"></script>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← Überblick</a>
+<h1>Daten und Download</h1>
+<div class="card">
+<h2>Dateien</h2>
+<p class="note">Alle Daten der Seite sind offen abrufbar. Es gibt keine Anmeldung und keine Begrenzung. Stand der Daten: <b id="stand">…</b>.</p>
+<ul class="note">
+<li><a href="daten.json" download>daten.json</a>: alle Kennzahlen im EU-Vergleich (Österreich und 26 weitere Länder, Plätze, Verlauf, Vergleich seit Amtsantritt).</li>
+<li><a href="bl-daten.json" download>bl-daten.json</a>: die Bundesländer-Kennzahlen.</li>
+<li><a href="quellen-protokoll.json" download>quellen-protokoll.json</a>: welche Tabellen beim letzten Lauf abgerufen wurden (siehe unten).</li>
+<li><a href="revisionen.json" download>revisionen.json</a>: rückwirkend geänderte Werte (siehe unten).</li>
+<li><b>CSV:</b> auf der <a href="index.html">Startseite</a> über „Daten als CSV“ (alle Kennzahlen), bei jeder Kennzahl über „Daten als CSV herunterladen“ (alle Länder) und bei den <a href="bundeslaender.html">Bundesländern</a> (alle Kennzahlen). Jede Zeile nennt Quelle, Tabellencode und Datenstand.</li>
+</ul>
+</div>
+<div class="card">
+<h2>Zitieren</h2>
+<p class="note">Die Rohdaten stammen überwiegend von Eurostat und anderen amtlichen Stellen (Quelle je Kennzahl). Plätze, Durchschnitte, Wertungen und der Vergleich seit Amtsantritt sind Berechnungen dieser Seite. Bitte nenne beides. Ein Vorschlag:</p>
+<p class="note"><span id="zitat">…</span></p>
+<p><button type="button" class="csvb" id="zk">Zitat kopieren</button></p>
+<p class="note">Eine förmliche Lizenz für die Aufbereitung ist noch nicht festgelegt. Für die Rohdaten gelten die Nutzungsbedingungen der jeweiligen Quelle (bei Eurostat: Weiterverwendung mit Quellenangabe).</p>
+</div>
+<div class="card">
+<h2>Felder in <code>daten.json</code></h2>
+<table class="svt"><thead><tr><th>Feld</th><th>Bedeutung</th></tr></thead><tbody>
+<tr><td><code>aktualisiert</code></td><td>Tag des letzten Datenabrufs.</td></tr>
+<tr><td><code>indikatoren[]</code></td><td>Eine Kennzahl. <code>id</code> und <code>name</code> kennzeichnen sie, <code>gruppe</code> ist der Themenbereich.</td></tr>
+<tr><td><code>typ</code></td><td><code>hoch</code> (höher ist besser), <code>niedrig</code> (niedriger ist besser) oder <code>neutral</code> (ohne Wertung).</td></tr>
+<tr><td><code>periode</code>, <code>vorherPeriode</code></td><td>Neueste Periode mit genug Ländern und die Periode davor (Jahr <code>2025</code>, Quartal <code>2026-Q2</code>, Monat <code>2026-10</code>).</td></tr>
+<tr><td><code>oesterreich.wert</code>, <code>.rang</code></td><td>Wert und Platz Österreichs in der neuesten Periode. <code>wertVorher</code> und <code>rangVorher</code> gelten für die Periode davor. <code>urteil</code> ist die Richtung (höher, niedriger, besser, schlechter, unverändert).</td></tr>
+<tr><td><code>laender[]</code></td><td>Alle Länder mit <code>code</code>, <code>name</code>, <code>value</code>, <code>rank</code> (Platz 1 steht je nach Kennzahl für den höchsten oder niedrigsten Wert, siehe <code>rangText</code>).</td></tr>
+<tr><td><code>verlauf[]</code></td><td>Zeitreihe mit <code>t</code> (Periode), <code>at</code> (Österreich) und <code>eu</code> (EU).</td></tr>
+<tr><td><code>seitStart</code></td><td>Vergleich zwischen dem Wert beim Amtsantritt (3.3.2025) und heute: <code>t</code> (Ausgangsperiode), <code>wert</code>, <code>rang</code>, <code>veraenderung</code>, <code>richtung</code>, <code>urteil</code>. Fehlt er, gibt es keinen Vergleich.</td></tr>
+<tr><td><code>datensatz</code>, <code>quelleName</code>, <code>quelleUrl</code></td><td>Eurostat-Tabellencode bzw. andere Quelle mit Link.</td></tr>
+<tr><td><code>zaehltNicht</code>, <code>ausgeblendet</code>, <code>trendNeutral</code></td><td>Ob die Kennzahl im Ranking mitzählt, auf der Startseite ausgeblendet ist oder ihren Trend nicht wertet.</td></tr>
+</tbody></table>
+<p class="note">Die genauen Regeln stehen in der <a href="methodik.html">Methodik</a>.</p>
+</div>
+<div class="card">
+<h2>Quellenprotokoll</h2>
+<p class="note" id="qp-kopf">Lade …</p>
+<details id="qp-d" hidden><summary><b>Abgerufene Tabellen</b> <small id="qp-n"></small></summary><table class="svt"><thead><tr><th>Tabelle</th><th>Quelle</th><th>Abrufe</th><th>Stand laut Eurostat</th></tr></thead><tbody id="qp"></tbody></table></details>
+<p class="note" id="qp-f"></p>
+</div>
+<div class="card">
+<h2>Datenrevisionen</h2>
+<p class="note">Eurostat und andere Stellen korrigieren gelegentlich Werte für zurückliegende Perioden. Bei jedem wöchentlichen Abruf werden alle schon vorhandenen Werte mit dem Stand der Vorwoche verglichen. Abweichungen (mehr als 0,01 %) stehen hier. Neue Perioden zählen nicht als Revision.</p>
+<p class="note" id="rv-kopf">Lade …</p>
+<div id="rv"></div>
+</div>
+</main>
+<script>
+(function(){
+  var datum = function(s){ if(!s) return "–"; var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s); return m ? (+m[3])+"."+(+m[2])+"."+m[1] : s; };
+  var esc = function(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); };
+  var zahl = function(v){ return v==null ? "–" : String(Math.round(v*100)/100).replace(".",","); };
+  var url = "https://thorusmaximus.github.io/oesterreich-eu-vergleich/";
+  var heute = new Date(), hd = heute.getDate()+"."+(heute.getMonth()+1)+"."+heute.getFullYear();
+  var laden = function(f){ return fetch(f, {cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); };
+  laden("daten.json").then(function(d){
+    document.getElementById("stand").textContent = datum(d.aktualisiert);
+    var z = "Regierungstracker Österreich (Datenstand "+datum(d.aktualisiert)+"): Österreich im EU-Vergleich. Rohdaten: Eurostat u. a., Berechnung: Regierungstracker Österreich. "+url+", abgerufen am "+hd+".";
+    document.getElementById("zitat").textContent = z;
+    document.getElementById("zk").onclick = function(){ var b = this; (navigator.clipboard ? navigator.clipboard.writeText(z) : Promise.reject()).then(function(){ b.textContent = "Zitat kopiert ✓"; }, function(){ b.textContent = "Bitte von Hand kopieren"; }); };
+  }).catch(function(){});
+  laden("quellen-protokoll.json").then(function(p){
+    if(!p.abgerufen){ document.getElementById("qp-kopf").textContent = "Das erste Protokoll entsteht beim nächsten wöchentlichen Abruf (montags früh)."; return; }
+    document.getElementById("qp-kopf").innerHTML = "Letzter Abruf: <b>"+esc(datum(p.abgerufen))+"</b> · "+p.anzahlTabellen+" Eurostat-Tabellen. Die Spalte „Stand laut Eurostat“ nennt den Zeitpunkt, zu dem Eurostat die Tabelle zuletzt aktualisiert hat.";
+    document.getElementById("qp").innerHTML = (p.tabellen||[]).map(function(t){ return "<tr><td><code>"+esc(t.code)+"</code></td><td>"+esc(t.quelle)+"</td><td>"+t.anfragen+(t.fehler?" ("+t.fehler+" Fehler)":"")+"</td><td>"+esc(t.eurostatAktualisiert ? datum(t.eurostatAktualisiert) : "–")+"</td></tr>"; }).join("");
+    document.getElementById("qp-n").textContent = "("+(p.tabellen||[]).length+")"; document.getElementById("qp-d").hidden = false;
+    var f = p.fehler||[]; document.getElementById("qp-f").innerHTML = f.length ? "<b>Nicht aktualisiert beim letzten Lauf ("+f.length+"):</b> "+f.map(function(x){ return esc(x.name||x.id); }).join(", ")+". Hier bleibt der vorherige Stand stehen." : "Alle Kennzahlen wurden beim letzten Lauf erfolgreich abgerufen.";
+  }).catch(function(){ document.getElementById("qp-kopf").textContent = "Das Protokoll ist gerade nicht verfügbar."; });
+  laden("revisionen.json").then(function(r){
+    var e = r.eintraege||[];
+    document.getElementById("rv-kopf").textContent = e.length ? e.length+" rückwirkende Änderungen erfasst (Stand "+datum(r.stand)+")." : "Bisher wurden keine rückwirkenden Änderungen festgestellt (Stand "+datum(r.stand)+").";
+    if(e.length) document.getElementById("rv").innerHTML = '<table class="svt"><thead><tr><th>Erfasst am</th><th>Kennzahl</th><th>Periode</th><th>Vorher</th><th>Jetzt</th></tr></thead><tbody>'+e.slice(0,200).map(function(x){ return "<tr><td>"+esc(datum(x.datum))+'</td><td><a href="indikator.html?id='+encodeURIComponent(x.id)+'">'+esc(x.name)+"</a></td><td>"+esc(x.t)+"</td><td>"+zahl(x.alt)+esc(x.suffix)+"</td><td>"+zahl(x.neu)+esc(x.suffix)+"</td></tr>"; }).join("")+"</tbody></table>"+(e.length>200?'<p class="note">Gezeigt werden die neuesten 200. Alle Einträge stehen in <a href="revisionen.json">revisionen.json</a>.</p>':"");
+  }).catch(function(){ document.getElementById("rv-kopf").textContent = "Die Liste ist gerade nicht verfügbar."; });
+})();
+</script>
+</body>
+</html>

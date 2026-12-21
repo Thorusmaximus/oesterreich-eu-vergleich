@@ -8,6 +8,16 @@ const BASE = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/dat
 
 // Eurostat liefert gelegentlich kurzzeitig eine HTML-Fehlerseite statt JSON: bis zu 4 Versuche mit Wartezeit
 const _fetch = globalThis.fetch;
+// Quellenprotokoll: pro Eurostat-Tabelle (und pro sonstiger Quelle) Zahl der Abrufe und der von Eurostat gemeldete Aktualisierungsstand
+const PROTOKOLL = {};
+async function notiere(url, res) {
+  try {
+    const u = String(url), m = u.match(/\/data\/([A-Za-z0-9_]+)\?/), eu = !!m, key = eu ? m[1] : new URL(u).host;
+    const e = PROTOKOLL[key] || (PROTOKOLL[key] = { code: key, quelle: eu ? "Eurostat" : "sonstige", anfragen: 0, fehler: 0, eurostatAktualisiert: null });
+    e.anfragen++; if (!res.ok) { e.fehler++; return; }
+    if (eu) { const j = await res.clone().json(); if (j && j.updated && (!e.eurostatAktualisiert || j.updated > e.eurostatAktualisiert)) e.eurostatAktualisiert = j.updated; }
+  } catch (e) { /* Protokoll ist nur Beiwerk, ein Fehler darf den Lauf nicht stören */ }
+}
 globalThis.fetch = async (url, opt) => {
   const eurostat = String(url).includes("ec.europa.eu/eurostat");
   for (let n = 1; ; n++) {
@@ -15,7 +25,7 @@ globalThis.fetch = async (url, opt) => {
       if (eurostat) await new Promise(r => setTimeout(r, 350)); // Eurostat nicht mit Anfragen überfluten
       const res = await _fetch(url, opt);
       const ct = res.headers.get("content-type") || "";
-      if (!eurostat || n >= 4 || (res.status < 500 && !/text\/html/i.test(ct))) return res;
+      if (!eurostat || n >= 4 || (res.status < 500 && !/text\/html/i.test(ct))) { if (!TEST) await notiere(url, res); return res; }
       console.error(`   (Eurostat antwortet mit ${res.status} ${ct.split(";")[0]}, Versuch ${n}/4, warte ...)`);
     } catch (e) { if (!eurostat || n >= 4) throw e; console.error(`   (Netzwerkfehler: ${e.message}, Versuch ${n}/4, warte ...)`); }
     await new Promise(r => setTimeout(r, 4000 * n));
@@ -2085,5 +2095,10 @@ async function summeJs(dataset, filter, items, seit) {
     if (bl.indikatoren.length) { fs.writeFileSync("docs/bl-daten.json", JSON.stringify(bl, null, 1)); fs.writeFileSync("docs/bl-daten.js", "window.BL = " + JSON.stringify(bl) + ";\n"); }
     else console.error("FEHLER Bundesländer: keine Kennzahl konnte berechnet werden, bestehende Daten bleiben.");
   } catch (e) { console.error("FEHLER Bundesländer: " + e.message); }
+  if (!TEST) try { // Quellenprotokoll des Laufs: welche Tabellen wann abgerufen wurden (docs/quellen-protokoll.json)
+    const liste = Object.values(PROTOKOLL).sort((x, y) => x.quelle.localeCompare(y.quelle) || x.code.localeCompare(y.code));
+    fs.writeFileSync("docs/quellen-protokoll.json", JSON.stringify({ abgerufen: new Date().toISOString(), aktualisiert: out.aktualisiert, anzahlTabellen: liste.filter(x => x.quelle === "Eurostat").length,
+      tabellen: liste, fehler: result.filter(r => r.fehler).map(r => ({ id: r.id, name: r.name, fehler: r.fehler, veraltet: !!r.veraltet })) }, null, 1));
+  } catch (e) { console.error("Hinweis: Quellenprotokoll nicht geschrieben: " + e.message); }
   if (fehler === INDICATORS.length + 7) process.exit(1);
 })();

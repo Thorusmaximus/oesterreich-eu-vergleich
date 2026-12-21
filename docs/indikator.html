@@ -28,7 +28,7 @@
 <script src="deko.js"></script>
 <script src="eu-karte.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=2a266f3c"></script>
+<script src="common.js?v=8211cbac"></script>
 <script>
 var app = document.getElementById("app");
 var id = new URLSearchParams(location.search).get("id");
@@ -37,7 +37,14 @@ var CS = null;
 if(!D){ app.innerHTML = '<p class="bad">Keine Daten gefunden. Bitte zuerst „node update.js" ausführen.</p>'; }
 else if(!ind){ app.innerHTML = '<p>Diese Kennzahl gibt es nicht. Zurück zum <a href="index.html">Überblick</a>.</p>'; }
 else if(!ind.oesterreich){ app.innerHTML = '<h1>'+ind.name+'</h1><p class="warn">Keine Daten verfügbar: '+(ind.fehler||"")+'</p>'; }
-else { document.title = ind.name + " | Regierungstracker Österreich"; if(ind.art==="rating") detailRating(ind); else if(ind.art==="nurAT") detailInsolvenz(ind); else if(ind.art==="verurteilungen") detailVerurteilungen(ind); else if(ind.art==="verlauf") detailVerlauf(ind); else if(ind.art==="warenkorb") detailWarenkorb(ind); else if(ind.art==="anteile") detailAnteile(ind); else if(ind.art==="profil") detailProfil(ind); else detail(ind); }
+else { document.title = ind.name + " | Regierungstracker Österreich"; (function(){ var o = ind.oesterreich || {}, w = o.wert!=null ? String(o.wert).replace(".",",") + (ind.suffix||"") : "", ds = ind.datensatz || (ind.datensaetze||[])[0];
+  var kurz = String(ind.erklaerung||ind.hinweis||"").replace(/\s+/g," ").trim(); if(kurz.length>110) kurz = kurz.slice(0,107).replace(/\s+\S*$/,"")+"...";
+  var beschr = ind.name + ": " + (w ? "Österreich " + w + (o.rang && ind.anzahlLaender ? ", Platz " + o.rang + " von " + ind.anzahlLaender + " im EU-Vergleich" : "") + (ind.periode ? " (" + ind.periode + ")" : "") + ". " : "") + kurz;
+  window.seoSetzen && seoSetzen({ pfad: "indikator.html?id="+encodeURIComponent(ind.id), titel: ind.name + " | Regierungstracker Österreich", beschreibung: beschr.slice(0,300),
+    daten: { "@context":"https://schema.org", "@type":"Dataset", name: ind.name + " – Österreich im EU-Vergleich", description: beschr, url: window.SEITE_URL+"indikator.html?id="+encodeURIComponent(ind.id), inLanguage: "de",
+      isBasedOn: ind.quelleUrl || (ds ? "https://ec.europa.eu/eurostat/databrowser/view/"+ds : undefined), creator: { "@type":"Organization", name:"Regierungstracker Österreich", url: window.SEITE_URL },
+      dateModified: (window.DATEN && DATEN.aktualisiert) || undefined, temporalCoverage: ind.periode || undefined, spatialCoverage: "Europäische Union",
+      variableMeasured: { "@type":"PropertyValue", name: ind.name, unitText: ind.einheit || (ind.suffix||"").trim() || undefined } } }); })(); if(ind.art==="rating") detailRating(ind); else if(ind.art==="nurAT") detailInsolvenz(ind); else if(ind.art==="verurteilungen") detailVerurteilungen(ind); else if(ind.art==="verlauf") detailVerlauf(ind); else if(ind.art==="warenkorb") detailWarenkorb(ind); else if(ind.art==="anteile") detailAnteile(ind); else if(ind.art==="profil") detailProfil(ind); else detail(ind); }
 
 // Zum Einordnen: Wie hat sich die Kennzahl im gleich langen Zeitraum VOR dem Amtsantritt verändert? (Rohwerte des Verlaufs)
 function davorDaten(i, ss){
@@ -158,8 +165,8 @@ function stichprobeHinweis(i){
 function csvLaden(){
   var i = window.__ind; if(!i) return;
   var q = function(v){ v = v==null ? "" : String(v); return /[;"\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; };
-  var rows = [["Land","Code","Platz","Wert","Einheit","Periode","Kennzahl","Quelle","Stand der Daten"]];
-  i.laender.forEach(function(x){ rows.push([x.name,x.code,x.rank,x.value==null?"":String(x.value).replace(".",","),(i.suffix||"").trim(),i.periode||"",i.name,i.quelleName||"Eurostat",(window.DATEN&&window.DATEN.aktualisiert ? "Stand "+window.DATEN.aktualisiert : "")]); });
+  var rows = [["Land","Code","Platz","Wert","Einheit","Periode","Kennzahl","Quelle","Tabellencode","Stand der Daten"]];
+  i.laender.forEach(function(x){ rows.push([x.name,x.code,x.rank,x.value==null?"":String(x.value).replace(".",","),(i.suffix||"").trim(),i.periode||"",i.name,i.quelleName||"Eurostat",(i.datensatz||""),(window.DATEN&&window.DATEN.aktualisiert ? "Stand "+window.DATEN.aktualisiert : "")]); });
   var csv = "\ufeff"+rows.map(function(r){ return r.map(q).join(";"); }).join("\r\n");
   var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download = i.id+".csv"; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500);
 }

@@ -27,7 +27,7 @@
 <script src="bl-karte.js"></script>
 <script>window.DATEN = { beispiel: !!(window.BL && window.BL.beispiel), quelle: "Eurostat", quellen: "Eurostat (Regionaldaten), Statistik Austria, AMS, Bundeskriminalamt, KSV1870, Sozialministerium und weitere", aktualisiert: (window.BL && window.BL.aktualisiert) || new Date().toISOString().slice(0,10) };</script>
 <script src="i18n.js"></script>
-<script src="common.js?v=2a266f3c"></script>
+<script src="common.js?v=8211cbac"></script>
 <script src="bl-common.js?v=e973ec11"></script>
 <script src="bl-karte-mini.js"></script>
 <script>
@@ -38,6 +38,7 @@ function seite(){
   document.getElementById("zurueck").href = "bundeslaender.html" + (hl ? "?hl="+hl : "");
   if(!i){ app.innerHTML = '<p>Diese Kennzahl gibt es nicht. Zurück zu den <a href="bundeslaender.html">Bundesländern</a>.</p>'; return; }
   document.title = i.name + " | Bundesländer | Regierungstracker Österreich";
+  window.seoSetzen && seoSetzen({ pfad: "bundesland.html?id="+encodeURIComponent(i.id), titel: i.name+" | Bundesländer | Regierungstracker Österreich", beschreibung: i.name+": Die neun Bundesländer im Vergleich"+(i.periode ? " ("+i.periode+")" : "")+". "+String(i.erklaerung||i.hinweis||"").replace(/\s+/g," ").trim().slice(0,150) });
   var L = i.laender, x = hl ? L.filter(function(z){ return z.code===hl; })[0] : null, a = L[0], z = L[L.length-1], wertet = i.typ!=="neutral";
   var h = B.beispiel ? banner() : "";
   var p = paarBL(i.id), v = p ? p.ids.filter(function(k){ return B.indikatoren.some(function(q){ return q.id===k && !q.ausgeblendet; }); }) : [];

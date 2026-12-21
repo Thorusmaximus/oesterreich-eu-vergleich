@@ -27,7 +27,7 @@
 <script src="bl-karte.js"></script>
 <script>window.DATEN = { beispiel: !!(window.BL && window.BL.beispiel), quelle: "Eurostat", quellen: "Eurostat (Regionaldaten), Statistik Austria, AMS, Bundeskriminalamt, KSV1870, Sozialministerium und weitere", aktualisiert: (window.BL && window.BL.aktualisiert) || new Date().toISOString().slice(0,10) };</script>
 <script src="i18n.js"></script>
-<script src="common.js?v=2a266f3c"></script>
+<script src="common.js?v=8211cbac"></script>
 <script src="bl-common.js?v=e973ec11"></script>
 <script src="bl-karte-mini.js"></script>
 <script src="land-info.js"></script>
@@ -38,6 +38,7 @@ function seite(){
   if(!L){ app.innerHTML = '<p>Dieses Bundesland gibt es nicht. Zurück zu den <a href="bundeslaender.html">Bundesländern</a>.</p>'; return; }
   var r = L.regierung, info = (window.LANDINFO||{})[code], h = B.beispiel ? banner() : "";
   document.title = L.name+" | Landesregierung | Regierungstracker Österreich";
+  window.seoSetzen && seoSetzen({ pfad: "land.html?code="+encodeURIComponent(L.code), titel: L.name+" | Landesregierung | Regierungstracker Österreich", beschreibung: "Landesregierung "+L.name+": Zusammensetzung, Parteien und Kennzahlen im Bundesländer-Vergleich." });
   h += '<h1 class="lh">'+L.name+'</h1>';
   var gb = B.bilanz.filter(function(b){ return b.code===code; })[0];
   h += '<div class="card"><h2>Landesregierung</h2><p class="regl"><b>'+r.chef+'</b> ('+r.partei+')</p><div class="regk">'+r.koalition.map(pille).join(" ")+'</div>'

@@ -18,12 +18,18 @@ jobs:
       - run: node update.js
       - name: Grundregeln der Daten (bricht ab, bevor fehlerhafte Daten veröffentlicht werden)
         run: node tests/daten.test.js
+      - name: Datenrevisionen erfassen (Vergleich mit dem letzten Stand)
+        run: node revisionen.js
+        continue-on-error: true
+      - name: Sitemap erzeugen
+        run: node sitemap.js
+        continue-on-error: true
       - name: Plausibilitätsprüfung
         run: node pruefung.js
         continue-on-error: true
       - run: |
           git config user.name "daten-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add docs/erstmals.json docs/beschluesse.js docs/daten.js docs/daten.json docs/bl-daten.js docs/bl-daten.json
+          git add docs/quellen-protokoll.json docs/revisionen.json docs/sitemap.xml docs/erstmals.json docs/beschluesse.js docs/daten.js docs/daten.json docs/bl-daten.js docs/bl-daten.json
           git diff --cached --quiet || git commit -m "Daten aktualisiert"
           git push

@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex, nofollow"><!-- Testphase: zum Start diese Zeile löschen. -->
 <title>Methodik | Regierungstracker Österreich</title>
+<link rel="canonical" href="https://thorusmaximus.github.io/oesterreich-eu-vergleich/methodik.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
@@ -26,7 +27,7 @@
 <script src="bl-daten.js"></script>
 <script src="aenderungen.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=2a266f3c"></script>
+<script src="common.js?v=8211cbac"></script>
 <script>
 var app = document.getElementById("app");
 if(!D){ app.innerHTML = '<p class="warn">Keine Daten gefunden.</p>'; }
@@ -78,6 +79,7 @@ else {
 
   h += '<div class="card"><h2>Datenstand und Amtsantritt</h2>'
     + '<p>Statistiken erscheinen mit Verzögerung. Bei manchen Kennzahlen liegt der jüngste Wert deshalb noch vor dem Amtsantritt. Diese tragen den Vermerk <span class="lage vor">vor Amtsantritt</span> und zeigen die Lage davor, nicht die Entwicklung seither. Liegt der Datenstand im Jahr des Amtsantritts (etwa das Gesamtjahr 2025), gibt es keinen Vermerk. Der Wert enthält dann aber auch Monate vor dem 3.3.2025.</p>'
+    + '<p><b>Nachvollziehbarkeit.</b> Die Daten werden jeden Montag automatisch abgerufen. Bei jedem Lauf wird festgehalten, welche Tabellen abgerufen wurden und welchen Stand Eurostat dafür meldet (Quellenprotokoll). Außerdem werden alle schon vorhandenen Werte mit dem Stand der Vorwoche verglichen, damit rückwirkende Korrekturen der Quellen sichtbar bleiben (Datenrevisionen). Beides, die Rohdateien (JSON, CSV) und ein Zitiervorschlag stehen auf der Seite <a href="daten.html">Daten und Download</a>.</p>'
     + '<p>Gibt es von Eurostat noch keine Daten ab 2025, wird die Kennzahl ausgeblendet. Über den Filter „ausgeblendet“ und den Hinweis bei der jeweiligen Gruppe lässt es sich auf der Startseite trotzdem anzeigen. Wo Statistik Austria oder eine andere österreichische Quelle neuere Zahlen hat, steht sie mit österreichischer Flagge zusätzlich bei der Kennzahl. Sie fließt nicht ins Ranking ein, weil es für die anderen Länder kein Gegenstück gibt.</p></div>';
 
   (function(){ var n={}, nb={}; D.indikatoren.forEach(function(i){ var k=qualitaetKey(i); n[k]=(n[k]||0)+1; }); (window.BL?BL.indikatoren:[]).forEach(function(i){ var k=qualitaetKey(i,true); nb[k]=(nb[k]||0)+1; });

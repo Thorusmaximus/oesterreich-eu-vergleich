@@ -57,9 +57,9 @@ function banner(){
   return D.beispiel ? '<div class="banner">Beispieldaten. Das sind keine echten Zahlen. Mit „node update.js" lädst du die aktuellen Eurostat-Daten.</div>' : "";
 }
 function fussnote(kurz){
-  if(kurz) return '<p class="note"><span id="qz"></span>Daten zuletzt abgerufen am '+datum(D.aktualisiert)+' · <a href="methodik.html">Methodik</a> · <a href="impressum.html">Impressum</a></p>';
+  if(kurz) return '<p class="note"><span id="qz"></span>Daten zuletzt abgerufen am '+datum(D.aktualisiert)+' · <a href="methodik.html">Methodik</a> · <a href="daten.html">Daten und Download</a> · <a href="impressum.html">Impressum</a></p>';
   var q = D.quellen || "Eurostat, Europäische Kommission, Statistik Austria, Bundeskriminalamt, KSV1870, Europol und weitere";
-  return '<p class="note">Quellen: '+q+' (je Kennzahl in der <a href="methodik.html">Methodik</a>). Daten zuletzt abgerufen am '+datum(D.aktualisiert)+' · <a href="methodik.html">Methodik</a>'+' · <a href="impressum.html">Impressum</a></p>';
+  return '<p class="note">Quellen: '+q+' (je Kennzahl in der <a href="methodik.html">Methodik</a>). Daten zuletzt abgerufen am '+datum(D.aktualisiert)+' · <a href="methodik.html">Methodik</a>'+' · <a href="daten.html">Daten und Download</a> · <a href="impressum.html">Impressum</a></p>';
 }
 
 // Rangvergleich: kleinerer Platz = besser (Pfeil nach oben)
@@ -329,18 +329,18 @@ window.csvDownload = function(rows, name){
 window.csvZahl = function(v){ return v==null||v==="" ? "" : String(v).replace(".",","); };
 window.csvAlleAT = function(){
   var D=window.DATEN, base=location.href.replace(/[^\/]*([?#].*)?$/,""), W={hoch:"höher ist besser",niedrig:"niedriger ist besser",neutral:"ohne Wertung"};
-  var rows=[["Gruppe","Kennzahl","ID","Einheit","Datenstand","Wert Österreich","EU-Durchschnitt","Platz","Länder verglichen","Wertung","Trend (Urteil)","Platz bei Amtsantritt","Quelle","Quellenqualität","Link"]];
+  var rows=[["Gruppe","Kennzahl","ID","Einheit","Datenstand","Wert Österreich","EU-Durchschnitt","Platz","Länder verglichen","Wertung","Trend (Urteil)","Platz bei Amtsantritt","Quelle","Tabellencode","Abrufdatum","Quellenqualität","Link"]];
   D.indikatoren.forEach(function(i){ var o=i.oesterreich||{}, ss=i.seitStart||{};
     var wt=(i.typ==="neutral"||i.trendNeutral)?"ohne Wertung":((i.sichtOrig?"Meine Sicht: ":"")+(W[i.typ]||"ohne Wertung"));
     var qu=i.quelleName||(i.datensatz?"Eurostat, Datensatz "+i.datensatz:(i.quelle||D.quelle));
-    rows.push([i.gruppe||"",i.name,i.id,i.einheit||i.suffix||"",i.periode||"",csvZahl(o.wert),csvZahl(i.eu),o.rang==null?"":o.rang,i.anzahlLaender||"",wt,o.urteil||"",ss.rang==null?"":ss.rang,qu,window.qualitaet(i)[0],base+"indikator.html?id="+encodeURIComponent(i.id)]); });
+    rows.push([i.gruppe||"",i.name,i.id,i.einheit||i.suffix||"",i.periode||"",csvZahl(o.wert),csvZahl(i.eu),o.rang==null?"":o.rang,i.anzahlLaender||"",wt,o.urteil||"",ss.rang==null?"":ss.rang,qu,(i.datensatz||""),D.aktualisiert,window.qualitaet(i)[0],base+"indikator.html?id="+encodeURIComponent(i.id)]); });
   csvDownload(rows,"oesterreich-eu-vergleich-"+D.aktualisiert+".csv");
 };
 window.csvAlleBL = function(){
   var B=window.BL, W={hoch:"höher ist besser",niedrig:"niedriger ist besser",neutral:"ohne Wertung"}, ZL={direkt:"direkt",teils:"teils",kaum:"kaum"};
-  var rows=[["Bundesland","Code","Gruppe","Kennzahl","ID","Einheit","Datenstand","Wert","Platz","Vergleichsstand","Wert damals","Platz damals","Wertung","Einfluss des Landes","Quelle","Quellenqualität"]];
+  var rows=[["Bundesland","Code","Gruppe","Kennzahl","ID","Einheit","Datenstand","Wert","Platz","Vergleichsstand","Wert damals","Platz damals","Wertung","Einfluss des Landes","Quelle","Abrufdatum","Quellenqualität"]];
   B.indikatoren.forEach(function(i){ var wt=W[i.typ]||"ohne Wertung", qu=i.quelle||B.quelle;
-    (i.laender||[]).forEach(function(l){ rows.push([l.name,l.code,i.gruppe||"",i.name,i.id,i.einheit||i.suffix||"",i.periode||"",csvZahl(l.wert),l.rang==null?"":l.rang,i.vorPeriode||"",csvZahl(l.wertVor),l.rangVor==null?"":l.rangVor,wt,ZL[i.zustaendig]||"",qu,window.qualitaet(i,true)[0]]); }); });
+    (i.laender||[]).forEach(function(l){ rows.push([l.name,l.code,i.gruppe||"",i.name,i.id,i.einheit||i.suffix||"",i.periode||"",csvZahl(l.wert),l.rang==null?"":l.rang,i.vorPeriode||"",csvZahl(l.wertVor),l.rangVor==null?"":l.rangVor,wt,ZL[i.zustaendig]||"",qu,B.aktualisiert||"",window.qualitaet(i,true)[0]]); }); });
   csvDownload(rows,"bundeslaender-"+B.aktualisiert+".csv");
 };
 
@@ -431,4 +431,19 @@ window.startRichtung = function(i){
   if(u!=="höher" && u!=="niedriger" && u!=="unverändert") u = r==="steigend" ? "höher" : r==="sinkend" ? "niedriger" : r==="stabil" ? "unverändert" : null;
   if(!u && !s && i.seitRegierung && i.oesterreich && i.oesterreich.wert!=null){ var w = i.oesterreich.wert, sw = i.schwelle||0; u = w > sw ? "höher" : w < -sw ? "niedriger" : "unverändert"; }
   return u;
+};
+
+/* Suchmaschinen- und Teilen-Angaben für Seiten, deren Inhalt erst im Browser entsteht (Kennzahl-, Bundesland- und Landesseiten).
+   Setzt Canonical-Link, Beschreibung, Open-Graph-Angaben und optional strukturierte Daten (Dataset). Die Seite bleibt bis zum Start auf „noindex“. */
+window.SEITE_URL = "https://thorusmaximus.github.io/oesterreich-eu-vergleich/";
+window.seoSetzen = function(o){
+  try{
+    var kopf = document.head, url = window.SEITE_URL + o.pfad;
+    var meta = function(attr, name, wert){ var e = kopf.querySelector("meta["+attr+"=\""+name+"\"]"); if(!e){ e = document.createElement("meta"); e.setAttribute(attr, name); kopf.appendChild(e); } e.setAttribute("content", wert); };
+    var cl = kopf.querySelector("link[rel=canonical]"); if(!cl){ cl = document.createElement("link"); cl.rel = "canonical"; kopf.appendChild(cl); } cl.href = url;
+    if(o.beschreibung){ meta("name","description",o.beschreibung); meta("property","og:description",o.beschreibung); }
+    if(o.titel){ meta("property","og:title",o.titel); }
+    meta("property","og:url",url);
+    if(o.daten){ var s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(o.daten); kopf.appendChild(s); }
+  }catch(e){}
 };
