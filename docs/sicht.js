@@ -37,7 +37,7 @@ window.sichtInit = function(){
     var res = [], nu = {besser:0,schlechter:0,gleich:0}, std = {}, stdAll = {}, mine = {}, ext = {}, aus = AUS();
     D.indikatoren.forEach(function(i){ if(istGew(i) && !i.ausgeblendet && i.oesterreich && i.oesterreich.rang && i.anzahlLaender){ var k = gid(i.id) || i.id, ea = stdAll[k] || (stdAll[k] = {a:[],b:[]}); ea.a.push(i.oesterreich.rang/i.anzahlLaender); if(i.seitStart && i.seitStart.rang) ea.b.push(i.seitStart.rang/i.anzahlLaender); if(aus[i.id]) return; var e = std[k] || (std[k] = {a:[],b:[]}); e.a.push(i.oesterreich.rang/i.anzahlLaender); if(i.seitStart && i.seitStart.rang) e.b.push(i.seitStart.rang/i.anzahlLaender); } });
     cand.forEach(function(i){ var d = S[i.id]; if(d!=="h" && d!=="n") return; var o = i.oesterreich, s = i.seitStart;
-      var jetzt = meinPlatz(i,o.rang,d), vor = s && s.rang ? meinPlatz(i,s.rang,d) : null, u = s && (s.urteilRoh || s.urteil);
+      var jetzt = meinPlatz(i,o.rang,d), vor = s && s.rang ? meinPlatz(i,s.rang,d) : null, u = (s && (s.urteilRoh || s.urteil)) || (!s && window.startRichtung ? window.startRichtung(i) : null);
       var tr = (u==="höher") ? (d==="h"?"besser":"schlechter") : (u==="niedriger") ? (d==="h"?"schlechter":"besser") : (u==="unverändert" ? "gleich" : null);
       if(tr) nu[tr]++;
       var mg = mergeG(i), tgt = mg ? ext : mine, k = mg || wahlKey(i), e = tgt[k] || (tgt[k] = {a:[],b:[]}); e.a.push(jetzt/i.anzahlLaender); if(vor!=null) e.b.push(vor/i.anzahlLaender);

@@ -1006,14 +1006,14 @@ const INDICATORS = [
     filter: "iccs=ICCS0703&unit=P_HTHAB", // Korruption (Polizeistatistik), pro 100.000 Einwohner
     maxAlter: 26, dez: 0, suffix: "", diffEinheit: "Fälle pro 100.000 Einwohner", minLaender: 12,
     einheit: "Von der Polizei erfasste Fälle (Korruption) pro 100.000 Einwohner", rangText: "Platz 1 = niedrigste Quote", rangNiedrigZuerst: true,
-    hinweis: "Die Länder fassen Korruption unterschiedlich weit, und Taten werden oft erst durch Ermittlungen sichtbar. Ein höherer Wert kann auch heißen, dass intensiver ermittelt wird.",
+    hinweis: "Die Länder fassen Korruption unterschiedlich weit, und Taten werden oft erst durch Ermittlungen sichtbar. Ein höherer Wert kann auch heißen, dass intensiver ermittelt wird. Für Österreich steigt der Wert 2023 und 2024 stark, 2023 vor allem durch einen Ausreißer bei „Bestechung“, vermutlich wegen einer geänderten Erfassung. Der Anstieg sollte deshalb nicht als echte Entwicklung gelesen werden.",
     ausblenden2025: true,
     typ: "neutral", schwelle: 5, mock: { base: 30, step: 10 } }
   ,{ id: "bestechung", name: "Bestechung", takt: "jahr", dataset: "crim_off_cat",
     filter: "iccs=ICCS07031&unit=P_HTHAB", // Bestechung (Polizeistatistik), pro 100.000 Einwohner
     maxAlter: 26, dez: 0, suffix: "", diffEinheit: "Fälle pro 100.000 Einwohner", minLaender: 12,
     einheit: "Von der Polizei erfasste Fälle (Bestechung) pro 100.000 Einwohner", rangText: "Platz 1 = niedrigste Quote", rangNiedrigZuerst: true,
-    hinweis: "Die Zahlen sind klein und schwanken von Jahr zu Jahr stark. Ein höherer Wert kann auch heißen, dass intensiver ermittelt wird.",
+    hinweis: "Die Zahlen sind klein und schwanken von Jahr zu Jahr stark. Ein höherer Wert kann auch heißen, dass intensiver ermittelt wird. Für Österreich ist 2023 auffällig hoch (rund 1.200 statt 50 bis 150 Fälle in den Jahren davor und danach), vermutlich wegen einer geänderten Erfassung. Dieser Ausreißer sollte nicht als echte Entwicklung gelesen werden.",
     ausblenden2025: true,
     typ: "neutral", schwelle: 1, mock: { base: 8, step: 3 } }
   ,{ id: "geldwaesche", name: "Geldwäsche", takt: "jahr", dataset: "crim_off_cat",
@@ -1222,8 +1222,11 @@ function berechne(ind0, js) {
   });
   // Seit Amtsantritt der Regierung: Periode des Amtsantritts (bei Jahresdaten das letzte volle Jahr davor)
   const sy = +REGIERUNG.start.slice(0, 4), sm = +REGIERUNG.start.slice(5, 7);
-  const startP = { monat: REGIERUNG.start.slice(0, 7), quartal: `${sy}-Q${Math.ceil(sm / 3)}`, halbjahr: `${sy}-S${sm <= 6 ? 1 : 2}`, jahr: String(sy - 1) }[takt];
+  let startP = { monat: REGIERUNG.start.slice(0, 7), quartal: `${sy}-Q${Math.ceil(sm / 3)}`, halbjahr: `${sy}-S${sm <= 6 ? 1 : 2}`, jahr: String(sy - 1) }[takt];
   let seitStart = null;
+  // Jahreswerte, die nur alle zwei Jahre erhoben werden (z. B. Digitale Grundkompetenz): Fehlt das Startjahr, gilt der letzte gemessene Wert davor (höchstens ein Jahr zurück).
+  // Reihen mit größeren Lücken (z. B. PISA, alle drei Jahre) bleiben ohne Vergleich, weil dort der Ausgangswert nicht gemessen wurde.
+  if (takt === "jahr" && rankAt(data, startP, sc).length < MIN_LAENDER && rankAt(data, shift(startP, -1, takt), sc).length >= MIN_LAENDER) startP = shift(startP, -1, takt);
   const rkS = rankAt(data, startP, sc), meS = rkS.length >= MIN_LAENDER ? rkS.find(x => x.code === "AT") : null;
   const a0 = avg(data, "AT", startP, cfg.glaettung, takt);
   if (!ind.keinStart && meS && a0 != null && toIdx(startP, takt) < toIdx(latest, takt)) {
@@ -1256,7 +1259,7 @@ function berechne(ind0, js) {
       richtung: delta > ind.schwelle ? "steigend" : delta < -ind.schwelle ? "sinkend" : "stabil",
       urteil: urt(dScore, delta) },
     eu: data.EU27_2020?.[latest] ?? euMittel(latest), euMittelwert: data.EU27_2020?.[latest] == null, beste: ranks[0], schlechteste: ranks[ranks.length - 1],
-    rangVerlauf, rangVergleich, seitStart, rueckblick: ind.rueckblick || null, zaehltNicht: !!ind.zaehltNicht,
+    rangVerlauf, rangVergleich, seitStart, seitRegierung: !!ind.seitRegierung, rueckblick: ind.rueckblick || null, zaehltNicht: !!ind.zaehltNicht,
     laender: ranks, schweiz, verlauf
   };
 }

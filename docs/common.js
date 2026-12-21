@@ -423,3 +423,12 @@ window.sichtLink = function(bl){ try{
   };
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
+
+/* Richtung seit Amtsantritt für Kennzahlen, deren Wert selbst schon die Veränderung seit dem Amtsantritt ist (z. B. Immobilienpreise: Preisänderung seit dem Quartal des Amtsantritts, Basis 0 %).
+   Sie haben keinen eigenen Startwert (seitStart), aber sehr wohl einen Vergleich. Ergebnis: "höher", "niedriger", "unverändert" oder null. */
+window.startRichtung = function(i){
+  var s = i.seitStart, u = s && (s.urteilRoh || s.urteil), r = s && s.richtung;
+  if(u!=="höher" && u!=="niedriger" && u!=="unverändert") u = r==="steigend" ? "höher" : r==="sinkend" ? "niedriger" : r==="stabil" ? "unverändert" : null;
+  if(!u && !s && i.seitRegierung && i.oesterreich && i.oesterreich.wert!=null){ var w = i.oesterreich.wert, sw = i.schwelle||0; u = w > sw ? "höher" : w < -sw ? "niedriger" : "unverändert"; }
+  return u;
+};

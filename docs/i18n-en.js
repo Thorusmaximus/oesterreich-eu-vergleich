@@ -481,6 +481,8 @@
   var ALLE = {}; Object.keys(NAMEN).forEach(function(k){ ALLE[k] = NAMEN[k]; }); Object.keys(UI).forEach(function(k){ ALLE[k] = UI[k]; }); Object.keys(ERKL).forEach(function(k){ ALLE[k] = ERKL[k]; });
   /* Ergänzte Übersetzungen (Daten-Texte und Oberfläche) */
   var EXTRA = {
+"Für Österreich ist 2023 auffällig hoch (rund 1.200 statt 50 bis 150 Fälle in den Jahren davor und danach), vermutlich wegen einer geänderten Erfassung. Dieser Ausreißer sollte nicht als echte Entwicklung gelesen werden.": "For Austria, 2023 is conspicuously high (around 1,200 cases instead of 50 to 150 in the years before and after), probably because of a change in recording. This outlier should not be read as a real trend.",
+"Für Österreich steigt der Wert 2023 und 2024 stark, 2023 vor allem durch einen Ausreißer bei „Bestechung“, vermutlich wegen einer geänderten Erfassung. Der Anstieg sollte deshalb nicht als echte Entwicklung gelesen werden.": "For Austria the value rises sharply in 2023 and 2024, in 2023 mainly because of an outlier in “Bribery”, probably because of a change in recording. The increase should therefore not be read as a real trend.",
 "Asylverfahren: Rückstau": "Asylum procedures: backlog",
 "Inflation": "Inflation",
 "Inflation Lebensmittel": "Inflation: food",

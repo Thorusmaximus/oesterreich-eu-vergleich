@@ -47,7 +47,7 @@
 <script src="daten.js"></script>
 <script src="deko.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=726d706c"></script>
+<script src="common.js?v=2a266f3c"></script>
 <script src="sicht.js"></script>
 <script>
 var app = document.getElementById("app");
@@ -175,9 +175,8 @@ else {
   var SELB = (function(){ try{ return JSON.parse(localStorage.getItem("sicht")||"{}")||{}; }catch(e){ return {}; } })();
   var bilanzen = function(i){ var b = bilanz(i), d = SELB[i.id];
     if(b==="neutral" && i.typ==="neutral" && (d==="h"||d==="n")){ /* in „Meine Sicht“ gewählt, nicht auf die ganze Seite angewendet: zählt nach eigener Wertung bei besser, schlechter oder unverändert */
-      var s = i.seitStart, u = s && (s.urteilRoh || s.urteil), r = s && s.richtung;
-      if(u!=="höher" && u!=="niedriger" && u!=="unverändert") u = r==="steigend" ? "höher" : r==="sinkend" ? "niedriger" : r==="stabil" ? "unverändert" : null;
-      b = !s || !u ? "kein" : u==="unverändert" ? "gleich" : ((u==="höher")===(d==="h") ? "besser" : "schlechter"); }
+      var u = window.startRichtung(i);
+      b = !u ? "kein" : u==="unverändert" ? "gleich" : ((u==="höher")===(d==="h") ? "besser" : "schlechter"); }
     return [b]; }; // "kein" = gewertet, aber ohne Startwert zum Amtsantritt (kein Vergleich möglich)
   var trendBilanzen = function(i){ var b = trendBil(i); return [b]; };
   var gruppenHtml = GRUPPEN.concat(["Weitere"]).map(function(g){
