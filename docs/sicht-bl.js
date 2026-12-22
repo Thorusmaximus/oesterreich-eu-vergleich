@@ -120,7 +120,10 @@ window.sichtBLInit = function(){
     box.innerHTML = h;
     if(typeof teaserRender==="function") teaserRender();
     if(DIRTY) dirtyBar();
-    box.classList.toggle("sichtnur", NUR); if(NUR) box.querySelectorAll("details.sichtg:not(.sichteu):not(.sichtgrk), details.sichtein").forEach(function(d){ d.open = true; });
+    box.classList.toggle("sichtnur", NUR);
+    // „Nur noch nicht gewählte“: Themen mit offenen Kennzahlen aufklappen. Ganz offene Gruppen bleiben als Gruppe stehen, Einzelwerte öffnen sich nur, wenn in der Gruppe schon ein Teil gewählt ist
+    if(NUR){ box.querySelectorAll("details.sichtauswahl").forEach(function(d){ d.open = true; d.querySelectorAll("details.sichtg").forEach(function(t){ t.open = !!t.querySelector(".sichtz:not([data-gew])"); }); });
+      box.querySelectorAll(".sichtgr").forEach(function(g){ var e = g.querySelector("details.sichtein"); if(e) e.open = !!e.querySelector(".sichtz[data-gew]") && !!e.querySelector(".sichtz:not([data-gew])"); }); }
   }
   var toggle = function(still){ box.hidden = !box.hidden; window.__sichtBLOffen = !box.hidden; [b1,b2].forEach(function(x){ x.setAttribute("aria-expanded", String(!box.hidden)); x.classList.toggle("on", !box.hidden); }); if(!box.hidden){ render(); if(still!==true) box.scrollIntoView({behavior:"smooth",block:"nearest"}); }  if(typeof teaserRender==="function" && typeof teaser!=="undefined" && teaser) teaserRender(); };
   box.addEventListener("click", function(e){
