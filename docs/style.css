@@ -1167,17 +1167,19 @@ details.sichtauswahl[open]>summary,details.sichterw[open]>summary{margin-bottom:
 .svbars{margin:4px 0 12px;font-size:.88rem}
 .svbar{margin:0 0 8px}.svbn small{color:var(--mut)}
 .svbb{display:flex;height:26px;border-radius:7px;overflow:hidden;gap:2px;margin-top:3px}
-.sg{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:.82rem;min-width:1.6em}
-.sg.s,.sw.s{background:var(--good)}.sg.m,.sw.m{background:var(--bar)}.sg.w,.sw.w{background:var(--bad)}
-.sg.m{color:var(--ink)}
-@media (prefers-color-scheme:dark){.sg.s,.sg.w{color:#0d1426}}
-.svbl{line-height:1.8}.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px 0 8px;vertical-align:-1px}.svbl .sw:first-child{margin-left:0}
+.svbb .sg{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:.82rem;min-width:1.6em}
+.svbb .sg.s,.svbl .sw.s{background:var(--good)}.svbb .sg.m,.svbl .sw.m{background:var(--bar)}.svbb .sg.w,.svbl .sw.w{background:var(--bad)}
+.svbb .sg.m{color:var(--ink)}
+@media (prefers-color-scheme:dark){.svbb .sg.s,.svbb .sg.w{color:#0d1426}}
+.svbl{line-height:1.8}.svbl .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px 0 8px;vertical-align:-1px}.svbl .sw:first-child{margin-left:0}
 .avgdn svg{width:120px;height:120px;max-width:120px}
 
 /* Mini-Verlauf bei Trendwenden */
 .spkw{display:flex;align-items:center;gap:8px;margin-top:3px;flex-wrap:wrap}
-.spk{flex:none;overflow:visible}.spk polyline{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.spk .spkb{stroke:var(--mut)}.spk .spkc.good{stroke:var(--good)}.spk .spkc.bad{stroke:var(--bad)}
-.spk .spka{stroke:var(--mut);stroke-width:1;stroke-dasharray:2 2;opacity:.8}
+svg.spk{flex:none;overflow:visible}svg.spk polyline{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg.spk .spkb{stroke:var(--mut)}svg.spk .spkc.good{stroke:var(--good)}svg.spk .spkc.bad{stroke:var(--bad)}
+svg.spk .spka{stroke:var(--mut);stroke-width:1;stroke-dasharray:2 2;opacity:.8}
 .spkt{color:var(--mut);font-size:.76rem}
-.spk{width:110px;height:30px;max-width:110px}
+svg.spk{width:110px;height:30px;max-width:110px}
+/* Geteilter Platz bei Gleichstand: „=10“ */
+.tie{font-style:normal;font-weight:700;color:var(--eu);margin-right:.08em}

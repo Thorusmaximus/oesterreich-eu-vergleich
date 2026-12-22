@@ -15,7 +15,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=0c98ee84">
+<link rel="stylesheet" href="style.css?v=f18f2277">
 </head>
 <body>
 <main>
@@ -28,7 +28,7 @@
 <script src="deko.js"></script>
 <script src="eu-karte.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=8211cbac"></script>
+<script src="common.js?v=d8be4b29"></script>
 <script>
 var app = document.getElementById("app");
 var id = new URLSearchParams(location.search).get("id");
@@ -397,7 +397,7 @@ function detailRating(i){
 }
 function ratingTabelle(i){
   var zeilen = function(x, extra){
-    return '<tr class="'+(extra||(x.code==="AT"?"at":""))+'"><td>'+(x.rank!=null ? x.rank+'.' : '*')+'</td><td>'+x.name+'</td>'
+    return '<tr class="'+(extra||(x.code==="AT"?"at":""))+'"><td>'+(x.rank!=null ? gleichZeichen(i.laender,'rank',x.rank)+x.rank+'.' : '*')+'</td><td>'+x.name+'</td>'
       + '<td>'+(x.sp||"–")+mark(x,"sp")+'</td><td>'+(x.moodys||"–")+mark(x,"moodys")+'</td><td>'+(x.fitch||"–")+mark(x,"fitch")+'</td>'
       + '<td><strong>'+x.schnittText+'</strong></td><td>'+pfeilSpan(x.urteil)+'</td></tr>';
   };
@@ -433,7 +433,7 @@ function ranking(i){
   var bz = bezug(i), s = bz ? '<p class="note spk">'+bz.charAt(0).toUpperCase()+bz.slice(1)+'</p>' : '';
   var zusAny = i.laender.some(function(x){ return !!x.zus; });
   s += i.laender.map(function(x){
-    return '<div class="row'+(x.code==="AT"?" at":"")+(x.bestand!=null||x.zus||zusAny?" mitb":"")+(zusAny?" mz":"")+'"'+st+'><span>'+x.rank+'. '+(x.kontext?'<span title="'+x.kontext.replace(/"/g,'&quot;')+'">'+x.name+'</span>':x.name)+(x.zus?' <small class="note">'+x.zus+'</small>':'')+(x.bestand!=null?' <small class="note">'+mioText(x.bestand)+' Mio.</small>':'')+'</span>'+bar(x.value)+(function(){ var t = x.urteil && x.wertJetzt!=null && !i.ohneTrend ? vt(x) : (x.kontext||''); return '<span class="n'+(t?' vgl':'')+'"'+(t?' tabindex="0" role="button" data-info="'+t.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")+'"':'')+'>'+fv(x.value)+'</span>'; })()+(i.ohneTrend ? '<span class="ta"></span>' : pfeilSpan(x.urteil, i.pfeilModus==='wert'?pfeil(x.richtung):null, x.wertJetzt!=null ? vt(x) : ''))+'</div>';
+    return '<div class="row'+(x.code==="AT"?" at":"")+(x.bestand!=null||x.zus||zusAny?" mitb":"")+(zusAny?" mz":"")+'"'+st+'><span>'+gleichZeichen(i.laender,'rank',x.rank)+x.rank+'. '+(x.kontext?'<span title="'+x.kontext.replace(/"/g,'&quot;')+'">'+x.name+'</span>':x.name)+(x.zus?' <small class="note">'+x.zus+'</small>':'')+(x.bestand!=null?' <small class="note">'+mioText(x.bestand)+' Mio.</small>':'')+'</span>'+bar(x.value)+(function(){ var t = x.urteil && x.wertJetzt!=null && !i.ohneTrend ? vt(x) : (x.kontext||''); return '<span class="n'+(t?' vgl':'')+'"'+(t?' tabindex="0" role="button" data-info="'+t.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")+'"':'')+'>'+fv(x.value)+'</span>'; })()+(i.ohneTrend ? '<span class="ta"></span>' : pfeilSpan(x.urteil, i.pfeilModus==='wert'?pfeil(x.richtung):null, x.wertJetzt!=null ? vt(x) : ''))+'</div>';
   }).join("");
   if(i.eu!=null){
     var mitbE = i.laender.some(function(x){ return x.bestand!=null||x.zus; }), ssE = i.seitStart, euU = ssE && ssE.euUrteil && !i.ohneTrend ? ssE.euUrteil : null;

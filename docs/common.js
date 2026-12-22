@@ -138,6 +138,8 @@ function infoIcon(text){
   if(!text) return "";
   return '<span class="info" role="button" tabindex="0" aria-label="Erklärung anzeigen" data-info="'+String(text).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")+'">i</span>';
 }
+// Zeichen „=“ vor dem Platz, wenn ihn mehrere Länder teilen (liste: alle Länder, feld: Name des Platz-Feldes)
+window.gleichZeichen=function(liste,feld,platz){ return platz!=null && liste.filter(function(x){ return x[feld]===platz; }).length>1 ? '<i class="tie" role="img" title="Geteilter Platz (Gleichstand)" aria-label="Geteilter Platz (Gleichstand)">=</i>' : ''; };
 function rangInfo(i){ var t=i.rangText||""; return /\(|Gleichstand/.test(t) ? infoIcon(t) : ""; }
 function teilPille(i){
   var EU27=["Belgien","Bulgarien","Dänemark","Deutschland","Estland","Finnland","Frankreich","Griechenland","Irland","Italien","Kroatien","Lettland","Litauen","Luxemburg","Malta","Niederlande","Österreich","Polen","Portugal","Rumänien","Schweden","Slowakei","Slowenien","Spanien","Tschechien","Ungarn","Zypern"];
