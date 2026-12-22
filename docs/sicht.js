@@ -58,18 +58,18 @@ window.sichtInit = function(){
   // Durchschnittsranking aller EU-Länder mit den gewählten Kennzahlen (Grundlage: dasselbe Ranking wie oben, ergänzt um die eigene Wahl)
   function rangEU(){
     var A = window.avgBauen ? avgBauenC(AUS(), true) : window.AVGBASIS; if(!A) return null; var A0 = window.avgBauen ? avgBauenC({}) : A; var T = {}, N = A.N, r1 = function(v){ return Math.round(v*10)/10; };
-    Object.keys(A.S).forEach(function(k){ T[k] = {name:A.S[k].name, sum:A.S[k].sum, n:A.S[k].n, w:A.S[k].w}; }); var NB = {}; Object.keys(A.NB||{}).forEach(function(b){ NB[b] = A.NB[b]; });
+    Object.keys(A.S).forEach(function(k){ T[k] = {name:A.S[k].name, sum:A.S[k].sum, n:A.S[k].n, w:A.S[k].w}; }); var NB = {}; Object.keys(A.NB||{}).forEach(function(b){ NB[b] = A.NB[b]; }); var KB = {}; Object.keys(A.KB||{}).forEach(function(b){ KB[b] = A.KB[b]; });
     var k = 0, G = {}, GC = {};
     cand.forEach(function(i){ var d = S[i.id]; if(d!=="h"&&d!=="n") return; if(!(i.laender||[]).length) return; k++; var mg = mergeG(i); if(mg && A.GM && A.GM[mg]) (GC[mg] = GC[mg] || []).push({i:i,d:d}); else { var gk = mg ? "g"+mg : wahlKey(i); (G[gk] = G[gk] || []).push({i:i,d:d}); } });
-    Object.keys(GC).forEach(function(g){ var per = {};
+    Object.keys(GC).forEach(function(g){ var per = {}; var b0 = berVon(D.indikatoren.filter(function(x){ return gid(x.id)===g && !x.ausgeblendet; })); KB[b0] = (KB[b0]||0) + GC[g].length;
       GC[g].forEach(function(m){ var i = m.i; i.laender.forEach(function(c){ if(c.rank==null) return; var r = (c.rankMid!=null?c.rankMid:c.rank), niedrigEins = i.beste.value < i.schlechteste.value; if(niedrigEins !== (m.d==="n")) r = i.anzahlLaender + 1 - r; (per[c.code] = per[c.code] || {name:c.name, v:[]}).v.push(r/i.anzahlLaender); }); });
       Object.keys(per).forEach(function(code){ var old = A.GM[g][code]; var v = per[code].v; if(!old){ var t0 = T[code] || (T[code] = {name:per[code].name,sum:0,n:0,w:0}); t0.sum += A.GW[g]*mean(v); t0.n++; t0.w += A.GW[g]; return; } if(!T[code]) return; T[code].sum += A.GW[g]*((old.sum + v.reduce(function(a,b){ return a+b; },0))/(old.n + v.length) - old.sum/old.n); }); });
-    Object.keys(G).forEach(function(key){ var bg = berVon(G[key].map(function(m){ return m.i; })), w = gewB(bg); NB[bg] = (NB[bg]||0) + 1; if(!w) return; N++; var per = {};
+    Object.keys(G).forEach(function(key){ var bg = berVon(G[key].map(function(m){ return m.i; })), w = gewB(bg); NB[bg] = (NB[bg]||0) + 1; KB[bg] = (KB[bg]||0) + G[key].length; if(!w) return; N++; var per = {};
       G[key].forEach(function(m){ var i = m.i; i.laender.forEach(function(c){ if(c.rank==null) return; var r = (c.rankMid!=null?c.rankMid:c.rank), niedrigEins = i.beste.value < i.schlechteste.value; if(niedrigEins !== (m.d==="n")) r = i.anzahlLaender + 1 - r; (per[c.code] = per[c.code] || {name:c.name, v:[]}).v.push(r/i.anzahlLaender); }); });
       Object.keys(per).forEach(function(code){ var s = T[code] || (T[code] = {name:per[code].name,sum:0,n:0,w:0}); s.sum += w*mean(per[code].v); s.n++; s.w += w; }); });
     var mk = function(St, NN){ var L = Object.keys(St).map(function(c){ return {code:c,name:St[c].name,avg:St[c].sum/St[c].w*27,n:St[c].n}; }).filter(function(x){ return x.n >= Math.min(NN, Math.max(10, NN*0.6)); }).sort(function(a,b){ return a.avg-b.avg; });
       L.forEach(function(x){ x.pl = L.filter(function(y){ return r1(y.avg) < r1(x.avg); }).length + 1; }); return L; };
-    return {mit: mk(T,N), std: A0.L, k:k, N:N, baseN:A.N, ex:Object.keys(AUS()).length, NB:NB};
+    return {mit: mk(T,N), std: A0.L, k:k, N:N, baseN:A.N, ex:Object.keys(AUS()).length, NB:NB, KB:KB};
   }
   // Rankings der Themenbereiche (Wirtschaft, Arbeitsmarkt …): Länder nach dem Mittel der Plätze der Kennzahlen des Bereichs (Kennzahlen mit Wertung plus deine Wahl; zusammengehörige zählen als eine)
   function bereichRang(bg, mitWahl){
@@ -98,8 +98,8 @@ window.sichtInit = function(){
     return out.length ? '<details class="sichtg sichteu"><summary>Rankings der Themenbereiche mit deiner Sicht anzeigen ('+out.length+')</summary><p class="note">Länder nach dem Mittel der Plätze im jeweiligen Themenbereich. Alle Themenbereiche, mit deiner Auswahl gerechnet.</p>'+out.join("")+'</details>' : "";
   }
   // Anteil jedes Bereichs am eigenen Ranking (Zahl der zählenden Kennzahlen mal Gewicht)
-  function anteile(){ var E = rangEU(), NB = (E && E.NB) || {}, s = 0, o = {}; BER.forEach(function(g){ s += (NB[g]||0)*gewB(g); }); BER.forEach(function(g){ o[g] = {n:NB[g]||0, p:s ? Math.round((NB[g]||0)*gewB(g)/s*100) : 0}; }); o._s = s; return o; }
-  var antTxt = function(a){ return a.n+' Kennzahl'+(a.n===1?'':'en')+' im Ranking · Anteil '+a.p+' %'; };
+  function anteile(){ var E = rangEU(), NB = (E && E.NB) || {}, KB = (E && E.KB) || {}, s = 0, o = {}; BER.forEach(function(g){ s += (NB[g]||0)*gewB(g); }); BER.forEach(function(g){ o[g] = {n:NB[g]||0, k:KB[g]||0, p:s ? Math.round((NB[g]||0)*gewB(g)/s*100) : 0}; }); o._s = s; return o; }
+  var antTxt = function(a){ return a.n+(a.n===1?' Gruppe':' Gruppen')+' im Ranking'+(a.k>a.n?' (aus '+a.k+' Kennzahlen)':'')+' · Anteil '+a.p+' %'; };
   function antZeigen(){ var A = anteile(); box.querySelectorAll(".sichtz[data-bg]").forEach(function(z){ var m = z.querySelector(".sichtmass"); if(m) m.textContent = antTxt(A[z.dataset.bg]); }); var q = box.querySelector("details.sichtgwb > summary .note"); if(q) q.textContent = gwbTxt(); }
   var gwbTxt = function(){ var n = gewN(); return n ? '('+n+' von '+BER.length+' geändert)' : '(alle normal)'; };
   var bw = function(b){ var d = b.dataset; return d.d!=null ? d.d : d.gd!=null ? d.gd : d.w!=null ? d.w : d.ex!=null ? d.ex : d.gex; };
@@ -159,7 +159,7 @@ window.sichtInit = function(){
     var GLOB = '<div class="sichtglob"><label><input type="checkbox" id="sichtglob"'+(window.sichtGlobalAn&&window.sichtGlobalAn()?' checked':'')+'> <b>Meine Sicht auf die ganze Seite anwenden</b></label></div>', ERKL = '<details class="sichterkl"><summary><b>So rechnet die Seite</b></summary><ol><li>Jede Kennzahl bekommt einen Platz im EU-Vergleich (Platz 1 = bester Wert). Das Durchschnittsranking ist der Durchschnitt dieser Plätze, jede Kennzahl zählt gleich viel, außer du gewichtest Bereiche unter „Erweiterte Einstellungen“ anders.</li><li>Zusammengehörige Kennzahlen (etwa mehrere Zahlen zur Abgabenquote) zählen <b>zusammen nur als eine</b>, mit dem Mittel ihrer Plätze, damit ein Thema nicht mehrfach zählt. Das gilt auch für deine Auswahl: Eine gewählte Kennzahl, die zu so einer Gruppe gehört, geht in deren Mittel ein und zählt nicht extra. Nur Kennzahlen ohne Gruppe kommen einzeln dazu.</li></ol></details>';
     var hMain = h; h = "";
     (function(){ var A; try{ A = anteile(); }catch(err){ return; } var ST = [["0","zählt nicht"],["0.5","halb"],["1","normal"],["2","doppelt"]];
-      h += '<details class="sichtg sichtgwb"><summary><b>Themenbereiche gewichten</b> <span class="note">'+gwbTxt()+'</span></summary><p class="note">„Doppelt“ heißt: Jede Kennzahl des Bereichs zählt in deinem Durchschnittsranking doppelt. Zähler, Stärken und Schwächen ändern sich dadurch nicht.</p>'
+      h += '<details class="sichtg sichtgwb"><summary><b>Themenbereiche gewichten</b> <span class="note">'+gwbTxt()+'</span></summary><p class="note">Ähnliche Kennzahlen bilden eine Gruppe und zählen als eine. „Doppelt“ heißt: Jede Gruppe des Bereichs zählt in deinem Durchschnittsranking doppelt. Zähler, Stärken und Schwächen ändern sich dadurch nicht.</p>'
         + BER.map(function(g){ var w = String(gewB(g)); return '<div class="sichtz" data-bg="'+esc(g)+'" data-gew="1"><b>'+esc(g)+'</b><span class="note sichtmass">'+antTxt(A[g])+'</span><span class="sichtw" role="group" aria-label="Gewicht">'+ST.map(function(s){ return '<button type="button" data-w="'+s[0]+'" class="'+(s[0]===w?'on':'')+'" aria-pressed="'+(s[0]===w)+'">'+s[1]+'</button>'; }).join('')+'</span></div>'; }).join('')+'</details>'; })();
     (function(){ var exN = R.ex, gw = {}; candG.forEach(function(i){ (gw[i.gruppe||"Weitere"] = gw[i.gruppe||"Weitere"] || []).push(i); });
       var exK = function(x, attr){ return '<span class="sichtw" role="group" aria-label="Soll die Kennzahl zählen?"><button type="button" '+attr+'="s" class="'+(x===false?"on":"")+'" aria-pressed="'+(x===false)+'">wie die Seite</button><button type="button" '+attr+'="x" class="'+(x===true?"on":"")+'" aria-pressed="'+(x===true)+'">zählt nicht</button></span>'; };

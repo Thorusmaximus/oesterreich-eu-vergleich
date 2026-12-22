@@ -377,16 +377,16 @@ else {
         aus=aus||{}; var all=D.indikatoren.concat(versteckt), sv=all.map(function(x){ return x.zaehltNicht; });
         all.forEach(function(x){ if(x.sichtAus) x.zaehltNicht=false; if(aus[x.id]) x.zaehltNicht=true; });
         try{
-          var S0={}, N0=0, GM0={}, GW0={}, NB0={}, mean0=function(v){ return v.reduce(function(x,y){return x+y;},0)/v.length; };
+          var S0={}, N0=0, GM0={}, GW0={}, NB0={}, KB0={}, mean0=function(v){ return v.reduce(function(x,y){return x+y;},0)/v.length; };
           gruppiere(all.filter(neuGenug)).forEach(function(i){ if(!i.typ || (i.typ==="neutral"||i.zaehltNicht) || i.trendNeutral || !i.anzahlLaender || !(i.laender||[]).length) return;
-            var ms=(i.mem||[i]).filter(function(x){ return !(ohneOrig && x.sichtOrig); }); if(!ms.length) return; var bg=i.gruppe||"Weitere", w=gew ? gew(bg) : 1; NB0[bg]=(NB0[bg]||0)+1; if(!w) return; if(i.grp) GW0[i.grp]=w; N0++; var per={};
+            var ms=(i.mem||[i]).filter(function(x){ return !(ohneOrig && x.sichtOrig); }); if(!ms.length) return; var bg=i.gruppe||"Weitere", w=gew ? gew(bg) : 1; NB0[bg]=(NB0[bg]||0)+1; KB0[bg]=(KB0[bg]||0)+ms.length; if(!w) return; if(i.grp) GW0[i.grp]=w; N0++; var per={};
             ms.forEach(function(x){ if(!x.anzahlLaender) return; (x.laender||[]).forEach(function(c){ if(c.rank==null) return; var r=(c.rankMid!=null?c.rankMid:c.rank)/x.anzahlLaender; (per[c.code]=per[c.code]||{name:c.name,v:[]}).v.push(r);
               if(i.grp){ var g=GM0[i.grp]||(GM0[i.grp]={}), q=g[c.code]||(g[c.code]={sum:0,n:0}); q.sum+=r; q.n++; } }); });
             Object.keys(per).forEach(function(code){ var s0=S0[code]||(S0[code]={name:per[code].name,sum:0,n:0,w:0}); s0.sum+=w*mean0(per[code].v); s0.n++; s0.w+=w; }); });
           var r10=function(v){ return Math.round(v*10)/10; };
           var L0=Object.keys(S0).map(function(k){ var q=S0[k]; return {code:k,name:q.name,avg:q.sum/q.w*27,n:q.n}; }).filter(function(x){ return x.n>=Math.min(N0,Math.max(10,N0*0.6)); }).sort(function(a,b){ return a.avg-b.avg; });
           L0.forEach(function(x){ x.pl=L0.filter(function(y){ return r10(y.avg)<r10(x.avg); }).length+1; });
-          return {S:S0,N:N0,L:L0,GM:GM0,GW:GW0,NB:NB0};
+          return {S:S0,N:N0,L:L0,GM:GM0,GW:GW0,NB:NB0,KB:KB0};
         } finally { all.forEach(function(x,k){ if(sv[k]===undefined) delete x.zaehltNicht; else x.zaehltNicht=sv[k]; }); }
       };
       var S={}, N=0, SG={}, GM={};
