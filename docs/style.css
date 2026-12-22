@@ -637,7 +637,12 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .zst button.on{border-color:var(--eu);font-weight:700}
 
 .bew{margin:0 0 14px}
-.bew .bwg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 18px}
+/* Fenster „Was sich bewegt hat“: Handy untereinander; mittel: Kreis oben, darunter je zwei Spalten; ab 720px Kreis | Aufsteiger | Absteiger, darunter die zwei Trendwenden; sehr breit: Kreis oben, vier Spalten */
+.bew .bwb{container-type:inline-size}
+.bew .bwg{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 22px}
+@container (min-width:500px){.bew .bwg{grid-template-columns:repeat(6,minmax(0,1fr))}.bew .bwk{grid-column:1/-1}.bew .bwr,.bew .bwt{grid-column:span 3}}
+@container (min-width:720px){.bew .bwk,.bew .bwr{grid-column:span 2}.bew .bwk+.bwr:nth-last-child(1 of .bwr){grid-column:span 4}.bew .bwk+.bwt,.bew .bwr+.bwt{grid-column:1/span 3}.bew .bwt{border-top:1px solid var(--line);padding-top:12px}.bew .bwk .avgdn{justify-content:center}.bew .bwk .dlg{flex-basis:100%}}
+@container (min-width:1240px){.bew .bwg{grid-template-columns:repeat(4,minmax(0,1fr))}.bew .bwk{grid-column:1/-1}.bew .bwg>.bwr.bwr,.bew .bwg>.bwt.bwt{grid-column:auto}.bew .bwk+.bwr:nth-last-child(1 of .bwr){grid-column:auto}.bew .bwt{border-top:0;padding-top:0}.bew .bwk .avgdn{justify-content:flex-start}.bew .bwk .dlg{flex-basis:160px;max-width:420px}}
 .bew h3{font-size:.95rem;margin:6px 0 2px}
 .bew ul{margin:4px 0 0;padding-left:1.1em}
 .bew li{margin:2px 0;font-size:.88rem}
@@ -1193,3 +1198,4 @@ body.hatdirty details.zuk>.zukb{bottom:calc(var(--dh,90px) + 18px)}
 body.hatdirty .sichtbar{bottom:calc(var(--dh,90px) + 14px)}
 .sichtdirty{flex-wrap:nowrap}.sichtdirty .csvb{flex:none}
 @media (max-width:700px){.sichtdirty{font-size:.8rem;line-height:1.35;padding:8px 10px}.sichtbar{padding-right:46px}}
+@container (min-width:720px) and (max-width:1239px){.bew .bwk .dlg small{white-space:nowrap}.bew .bwk .dlg li>span>small{display:block}.bew .bwk .dlg{line-height:1.35}.bew .bwk .dlg li{padding:3px 0}}
