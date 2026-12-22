@@ -1222,3 +1222,5 @@ body.hatdirty .sichtbar{bottom:calc(var(--dh,90px) + 14px)}
 .tile .r .info.pille{opacity:1}
 @media(max-width:600px){#erklaervideo>summary{padding:10px 12px;row-gap:2px;flex-wrap:wrap!important}#erklaervideo>summary b,#erklaervideo>summary .sz{flex:1 1 100%}}
 .regv{list-style:none;padding:0;margin:10px 0}.regv li{padding:9px 0;border-top:1px solid var(--line);line-height:1.45}
+.sichtz .gwl{flex:1 1 100%}.gwl>summary{cursor:pointer;list-style:none;position:relative;padding-left:18px}.gwl>summary::-webkit-details-marker{display:none}.gwl>summary::before{content:"▸";position:absolute;left:0;color:var(--eu)}.gwl[open]>summary::before{content:"▾"}.gwl .sichtmass{display:block}
+.gwu,.gwu ul{margin:4px 0 6px;padding-left:18px}.gwl>.gwu{padding-left:36px}.gwu li{margin:3px 0;font-size:.9rem}
