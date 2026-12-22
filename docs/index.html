@@ -18,7 +18,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=610d941a">
+<link rel="stylesheet" href="style.css?v=58d2fde8">
 </head>
 <body>
 <main>
@@ -44,6 +44,7 @@
 <div class="zst" id="zst" role="group" aria-label="Ansicht"></div>
 <div class="zahlen" id="zahlen" hidden></div>
 </section>
+<script>(function(){ /* Erklärvideo: am Handy ganz oben, am PC unter dem großen Fenster */ var v=document.getElementById("erklaervideo"), h=document.querySelector("section.hero"), q=window.matchMedia("(min-width:701px)"); if(!v||!h) return; var f=function(){ if(v.open) return; h.parentNode.insertBefore(v, q.matches ? h.nextSibling : h); }; f(); if(q.addEventListener) q.addEventListener("change",f); })();</script>
 <div id="app"><p>Lade Daten …</p></div>
 </main>
 <script src="daten.js"></script>
@@ -816,7 +817,7 @@ else {
     qb.onclick=function(){ neu(); draw(); qb.hidden=true; card.hidden=false; card.open=true; try{ sessionStorage.setItem(KEY+"o","1"); }catch(e){} };
     card.addEventListener("toggle",function(){ if(!card.open){ card.hidden=true; qb.hidden=false; try{ sessionStorage.setItem(KEY+"o","0"); }catch(e){} } });
     try{ if(sessionStorage.getItem(KEY+"o")==="1"){ qb.hidden=true; card.hidden=false; card.open=true; } }catch(e){}
-    var hero=document.querySelector("section.hero"); if(hero&&hero.parentNode){ hero.parentNode.insertBefore(card,hero.nextSibling); hero.parentNode.insertBefore(qb,card); } else { bz.parentNode.insertBefore(qb,bz); bz.parentNode.insertBefore(card,bz); }
+    var hero=document.querySelector("section.hero"), ev=document.getElementById("erklaervideo"); if(hero&&ev&&ev.previousElementSibling===hero) hero=ev; if(hero&&hero.parentNode){ hero.parentNode.insertBefore(card,hero.nextSibling); hero.parentNode.insertBefore(qb,card); } else { bz.parentNode.insertBefore(qb,bz); bz.parentNode.insertBefore(card,bz); }
   })();
 })();
 </script>

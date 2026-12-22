@@ -1221,3 +1221,4 @@ body.hatdirty .sichtbar{bottom:calc(var(--dh,90px) + 14px)}
 .mn .amt{margin:-2px 0 8px;font-size:.84rem;color:var(--mut)}.mn .amt>summary{cursor:pointer;font-weight:600;color:var(--eu);width:fit-content}.mn .amt p{margin:4px 0 0;line-height:1.4}
 .tile .r .info.pille{opacity:1}
 @media(max-width:600px){#erklaervideo>summary{padding:10px 12px;row-gap:2px;flex-wrap:wrap!important}#erklaervideo>summary b,#erklaervideo>summary .sz{flex:1 1 100%}}
+.regv{list-style:none;padding:0;margin:10px 0}.regv li{padding:9px 0;border-top:1px solid var(--line);line-height:1.45}
