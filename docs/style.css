@@ -1005,7 +1005,7 @@ details.sust[open]>summary .vorsch{display:none}
 @media(min-width:900px){.hero>.heroart.blart.bls{width:min(75%,640px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}}
 @media(min-width:601px) and (max-width:899px){.hero>.heroart.blart.bls{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%);mask-image:linear-gradient(90deg,transparent,#000 8%)}}
 @media(min-width:601px){.hero>.heroart.blart.bls{top:auto;bottom:8px;height:150px}.blhero .sichtteaser{max-width:calc(100% - 520px)}}
-.sichtdirty{position:sticky;bottom:8px;z-index:5;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border:1.5px solid #93acff;border-radius:12px;background:#1d2d57;box-shadow:0 4px 14px rgba(0,0,0,.4);font-size:.88rem}.sichtdirty .csvb{border-color:#93acff;font-weight:700}
+.sichtdirty{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:120;max-width:640px;margin:0 auto;color:#e8eeff;display:flex;gap:8px 10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 12px;border:1.5px solid #93acff;border-radius:12px;background:#1d2d57;box-shadow:0 4px 14px rgba(0,0,0,.4);font-size:.88rem}.sichtdirty .csvb{border-color:#93acff;font-weight:700}
 .sichtzuoben{text-align:right;margin:0 0 4px}
 .card .v>.k:only-child,.v>.k:only-child{display:block;line-height:1.45}.sust .vorsch{line-height:1.45}
 .v>.k:only-child{font-weight:400}.v:has(>.k:only-child){margin-top:6px}
@@ -1185,3 +1185,11 @@ svg.spk{width:110px;height:30px;max-width:110px}
 .tie{font-style:normal;font-weight:700;color:var(--eu);margin-right:.08em}
 /* Fünf Reiter in einer Kachel: der letzte bekommt die ganze Zeile */
 .umsch.umsch.umsch.zwei.mz>:nth-child(5):last-child{grid-column:1/-1}
+/* Solange die Leiste „Änderungen gespeichert“ sichtbar ist: Platz darunter, Pfeil und Zuklappen-Knopf darüber */
+body.hatdirty{padding-bottom:calc(var(--dh,90px) + 24px)}
+body.hatdirty #nachoben{bottom:calc(var(--dh,90px) + 22px)}
+body.hatdirty details.zuk>.zukb{bottom:calc(var(--dh,90px) + 18px)}
+.sichtdirty .csvb{color:#fff;background:#2f4a94}
+body.hatdirty .sichtbar{bottom:calc(var(--dh,90px) + 14px)}
+.sichtdirty{flex-wrap:nowrap}.sichtdirty .csvb{flex:none}
+@media (max-width:700px){.sichtdirty{font-size:.8rem;line-height:1.35;padding:8px 10px}.sichtbar{padding-right:46px}}

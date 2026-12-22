@@ -60,7 +60,9 @@ window.sichtBLInit = function(){
     return L.length ? '<span class="note sichthinw"><b>So zählt das:</b> Diese Kennzahl gehört zur Gruppe „'+esc(g)+'“. Die Seite wertet dort schon: '+L.join(", ")+'.</span>' : ""; };
   var NUR = false;
   var DIRTY = false;
-  function dirtyBar(){ DIRTY = true; if(document.getElementById("sichtdirty")) return; var d = document.createElement("div"); d.id = "sichtdirty"; d.className = "sichtdirty"; d.innerHTML = '<span><b>Änderungen gespeichert.</b> Die Seite rechnet erst nach dem Übernehmen damit neu.</span><button type="button" class="csvb" id="sichtapply">Übernehmen (Seite lädt neu)</button>'; box.appendChild(d); }
+  function dirtyBar(){ DIRTY = true; if(document.getElementById("sichtdirty")) return; var d = document.createElement("div"); d.id = "sichtdirty"; d.className = "sichtdirty"; d.innerHTML = '<span><b>Änderungen gespeichert.</b> Die Seite rechnet erst nach dem Übernehmen damit neu.</span><button type="button" class="csvb" id="sichtapply" title="Übernehmen (Seite lädt neu)">Übernehmen</button>'; d.setAttribute("role","status"); document.body.appendChild(d); document.body.classList.add("hatdirty"); document.body.style.setProperty("--dh", d.offsetHeight + "px"); /* fest am unteren Bildschirmrand, solange nicht übernommen */ document.getElementById("sichtapply").onclick = uebernehmen; }
+  // Übernehmen: neu laden, „Meine Sicht“ oben zeigen, alle Gruppen im Grundzustand (geschlossen)
+  function uebernehmen(){ try{ sessionStorage.removeItem("sichtPause"); sessionStorage.setItem(PK, JSON.stringify({y:window.scrollY, o:[], t:Date.now(), neu:1, zu:box.hidden})); }catch(err){} location.reload(); }
   function setzeKnoepfe(w, v){ w.querySelectorAll("button").forEach(function(b){ var bv = b.dataset.d!=null ? b.dataset.d : b.dataset.gd!=null ? b.dataset.gd : b.dataset.ex!=null ? b.dataset.ex : b.dataset.gex; var an = bv===v; b.classList.toggle("on", an); b.setAttribute("aria-pressed", String(an)); }); }
 
   function render(){
@@ -132,7 +134,6 @@ window.sichtBLInit = function(){
       if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(lk).then(function(){ t.textContent = "Link kopiert ✓"; setTimeout(function(){ t.textContent = "Meine Sicht als Link sichern"; },2500); }, zeige); } else zeige(); return; }
     if(t.id==="sichtreset"){ var rp=document.getElementById("sichtresetp"); if(rp) rp.innerHTML='Wirklich die ganze Auswahl zurücksetzen? <button type="button" class="csvb" id="sichtresetja">Ja, zurücksetzen</button> <button type="button" class="csvb" id="sichtresetnein">Abbrechen</button>'; return; }
     if(t.id==="sichtresetnein"){ var rq=document.getElementById("sichtresetp"); if(rq) rq.innerHTML='<button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button>'; return; }
-    if(t.id==="sichtapply"){ try{ sessionStorage.removeItem("sichtPause"); }catch(err){} stashPos(); location.reload(); return; }
     if(t.id==="sichtresetja"){ S = {}; save(); DIRTY = true; if(window.sichtGlobalBLAn&&window.sichtGlobalBLAn()){ box.querySelectorAll(".sichtw").forEach(function(w){ setzeKnoepfe(w, w.querySelector("[data-ex],[data-gex]") ? "s" : "x"); }); var rr = document.getElementById("sichtresetp"); if(rr) rr.innerHTML = '<button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button>'; dirtyBar(); return; } render(); return; }
     var z = t.closest(".sichtz"); if(!z) return;
     if(t.dataset.gex!=null){ var vx = t.dataset.gex; candG.forEach(function(c){ if(gid(c.id)===z.dataset.gruppeex){ if(vx==="x") S[c.id] = "x"; else delete S[c.id]; } }); }
@@ -169,9 +170,10 @@ window.sichtBLInit = function(){
   try{ var sp = JSON.parse(sessionStorage.getItem(PK)||"null"), nv = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
     sessionStorage.removeItem(PK);
     if(sp && nv && (nv.type==="back_forward"||nv.type==="reload") && Date.now()-sp.t < 6*36e5){
+      if(!sp.zu){
       if(box.hidden) toggle(true);
-      box.querySelectorAll("details").forEach(function(d){ d.open = sp.o.indexOf(dkey(d))>=0; });
+      if(!sp.neu) box.querySelectorAll("details").forEach(function(d){ d.open = sp.o.indexOf(dkey(d))>=0; }); }
       if("scrollRestoration" in history) history.scrollRestoration = "manual";
-      [0,150,400,900,1600].forEach(function(ms){ setTimeout(function(){ window.scrollTo(0, sp.y); }, ms); }); }
+      [0,150,400,900,1600].forEach(function(ms){ setTimeout(function(){ if(sp.neu && !sp.zu){ var bd = document.getElementById("sichtband"); window.scrollTo(0, Math.max(0, box.getBoundingClientRect().top + window.scrollY - (bd ? bd.offsetHeight : 0) - 8)); } else window.scrollTo(0, sp.y); }, ms); }); }
   }catch(err){}
 };
