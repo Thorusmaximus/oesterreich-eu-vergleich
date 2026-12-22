@@ -29,7 +29,7 @@ window.sichtInit = function(){
   var AUS = function(){ var o = {}; candG.forEach(function(i){ if(S[i.id]==="x") o[i.id] = true; }); return o; };
   // Eigene Gewichtung der Themenbereiche
   var BER = (function(){ var o = {}; D.indikatoren.forEach(function(i){ if(i.gruppe && !i.ausgeblendet) o[i.gruppe] = 1; }); return Object.keys(o).sort(function(a,b){ return a.localeCompare(b,"de"); }); })();
-  var gewB = function(g){ return window.sichtGewAus(S, g); }, gewN = function(){ return BER.filter(function(g){ return gewB(g)!==1; }).length; };
+  var gewB = function(g){ return window.sichtGewAus(S, g); }, gleich = function(){ return S["gew.gleich"]==="1"; }, gewN = function(){ return BER.filter(function(g){ return gewB(g)!==1; }).length; };
   var berVon = function(l){ var g = gid(l[0].id), G = g && GRP.filter(function(x){ return x.id===g; })[0]; return G ? window.gruppenBereich(G, l) : l[0].gruppe; };
   var gruppeHatGew = {}; D.indikatoren.forEach(function(i){ var g = gid(i.id); if(g && istGew(i) && !i.ausgeblendet) gruppeHatGew[g] = 1; });
   // Gewählte Kennzahlen einer rein ungewerteten Gruppe werden zusammengefasst; liegt die Gruppe schon mit gewerteten Mitgliedern im Standard-Ranking, zählt jede gewählte einzeln.
@@ -51,20 +51,25 @@ window.sichtInit = function(){
     var a0 = agg(stdAll,"a"), b0 = agg(stdAll,"b"), std2 = {};
     Object.keys(std).forEach(function(k){ std2[k] = {a:std[k].a.concat(ext[k]?ext[k].a:[]), b:std[k].b.concat(ext[k]?ext[k].b:[])}; });
     Object.keys(ext).forEach(function(k){ if(!std2[k]) std2[k] = {a:ext[k].a.slice(), b:ext[k].b.slice()}; });
-    var wm = function(f){ var s = 0, g = 0; [std2, mine].forEach(function(o){ Object.keys(o).forEach(function(k){ if(!o[k][f].length) return; var w = gewB(berVon(M[k])); s += w*mean(o[k][f]); g += w; }); }); return g ? s/g*27 : null; };
-    return {res:res, at:at, ex:Object.keys(aus).length, gw:gewN(), nu:nu, ja:wm("a"), jb:wm("b"), a0:normMean(a0), b0:normMean(b0)};
+    var NR = {}; [std2, mine].forEach(function(o){ Object.keys(o).forEach(function(k){ if(o[k].a.length){ var b = berVon(M[k]); NR[b] = (NR[b]||0) + 1; } }); });
+    var wm = function(f){ var s = 0, g = 0; [std2, mine].forEach(function(o){ Object.keys(o).forEach(function(k){ if(!o[k][f].length) return; var b = berVon(M[k]), w = gewB(b)/(gleich() ? NR[b]||1 : 1); s += w*mean(o[k][f]); g += w; }); }); return g ? s/g*27 : null; };
+    return {res:res, at:at, ex:Object.keys(aus).length, gw:gewN()||gleich(), nu:nu, ja:wm("a"), jb:wm("b"), a0:normMean(a0), b0:normMean(b0)};
   }
-  var avgCache = {}; function avgBauenC(aus, gew){ var key = Object.keys(aus).sort().join(",")+"|"+(gew ? BER.map(gewB).join(",") : ""); return avgCache[key] || (avgCache[key] = window.avgBauen(aus, !!(window.SICHT_N||window.SICHT_X), gew ? gewB : null)); }
+  var avgCache = {}; function avgBauenC(aus, gew){ var key = Object.keys(aus).sort().join(",")+"|"+(gew ? BER.map(gew).join(",") : ""); return avgCache[key] || (avgCache[key] = window.avgBauen(aus, !!(window.SICHT_N||window.SICHT_X), gew || null)); }
   // Durchschnittsranking aller EU-Länder mit den gewählten Kennzahlen (Grundlage: dasselbe Ranking wie oben, ergänzt um die eigene Wahl)
   function rangEU(){
-    var A = window.avgBauen ? avgBauenC(AUS(), true) : window.AVGBASIS; if(!A) return null; var A0 = window.avgBauen ? avgBauenC({}) : A; var T = {}, N = A.N, r1 = function(v){ return Math.round(v*10)/10; };
+    var effG = gewB;
+    if(gleich() && window.avgBauen){ var A1 = avgBauenC(AUS()), nz = {}, neuG = {}; Object.keys(A1.NB).forEach(function(b){ nz[b] = A1.NB[b]; }); // Gruppen je Bereich zählen, auch die selbst gewählten
+      cand.forEach(function(i){ var d = S[i.id]; if((d!=="h"&&d!=="n") || !(i.laender||[]).length) return; var mg = mergeG(i); if(mg && A1.GM[mg]) return; var k = mg ? "g"+mg : wahlKey(i); (neuG[k] = neuG[k] || []).push(i); });
+      Object.keys(neuG).forEach(function(k){ var b = berVon(neuG[k]); nz[b] = (nz[b]||0) + 1; }); effG = function(b){ return gewB(b)/(nz[b]||1); }; }
+    var A = window.avgBauen ? avgBauenC(AUS(), effG) : window.AVGBASIS; if(!A) return null; var A0 = window.avgBauen ? avgBauenC({}) : A; var T = {}, N = A.N, r1 = function(v){ return Math.round(v*10)/10; };
     Object.keys(A.S).forEach(function(k){ T[k] = {name:A.S[k].name, sum:A.S[k].sum, n:A.S[k].n, w:A.S[k].w}; }); var NB = {}; Object.keys(A.NB||{}).forEach(function(b){ NB[b] = A.NB[b]; }); var KB = {}; Object.keys(A.KB||{}).forEach(function(b){ KB[b] = A.KB[b]; });
     var k = 0, G = {}, GC = {};
     cand.forEach(function(i){ var d = S[i.id]; if(d!=="h"&&d!=="n") return; if(!(i.laender||[]).length) return; k++; var mg = mergeG(i); if(mg && A.GM && A.GM[mg]) (GC[mg] = GC[mg] || []).push({i:i,d:d}); else { var gk = mg ? "g"+mg : wahlKey(i); (G[gk] = G[gk] || []).push({i:i,d:d}); } });
     Object.keys(GC).forEach(function(g){ var per = {}; var b0 = berVon(D.indikatoren.filter(function(x){ return gid(x.id)===g && !x.ausgeblendet; })); KB[b0] = (KB[b0]||0) + GC[g].length;
       GC[g].forEach(function(m){ var i = m.i; i.laender.forEach(function(c){ if(c.rank==null) return; var r = (c.rankMid!=null?c.rankMid:c.rank), niedrigEins = i.beste.value < i.schlechteste.value; if(niedrigEins !== (m.d==="n")) r = i.anzahlLaender + 1 - r; (per[c.code] = per[c.code] || {name:c.name, v:[]}).v.push(r/i.anzahlLaender); }); });
       Object.keys(per).forEach(function(code){ var old = A.GM[g][code]; var v = per[code].v; if(!old){ var t0 = T[code] || (T[code] = {name:per[code].name,sum:0,n:0,w:0}); t0.sum += A.GW[g]*mean(v); t0.n++; t0.w += A.GW[g]; return; } if(!T[code]) return; T[code].sum += A.GW[g]*((old.sum + v.reduce(function(a,b){ return a+b; },0))/(old.n + v.length) - old.sum/old.n); }); });
-    Object.keys(G).forEach(function(key){ var bg = berVon(G[key].map(function(m){ return m.i; })), w = gewB(bg); NB[bg] = (NB[bg]||0) + 1; KB[bg] = (KB[bg]||0) + G[key].length; if(!w) return; N++; var per = {};
+    Object.keys(G).forEach(function(key){ var bg = berVon(G[key].map(function(m){ return m.i; })), w = effG(bg); NB[bg] = (NB[bg]||0) + 1; KB[bg] = (KB[bg]||0) + G[key].length; if(!w) return; N++; var per = {};
       G[key].forEach(function(m){ var i = m.i; i.laender.forEach(function(c){ if(c.rank==null) return; var r = (c.rankMid!=null?c.rankMid:c.rank), niedrigEins = i.beste.value < i.schlechteste.value; if(niedrigEins !== (m.d==="n")) r = i.anzahlLaender + 1 - r; (per[c.code] = per[c.code] || {name:c.name, v:[]}).v.push(r/i.anzahlLaender); }); });
       Object.keys(per).forEach(function(code){ var s = T[code] || (T[code] = {name:per[code].name,sum:0,n:0,w:0}); s.sum += w*mean(per[code].v); s.n++; s.w += w; }); });
     var mk = function(St, NN){ var L = Object.keys(St).map(function(c){ return {code:c,name:St[c].name,avg:St[c].sum/St[c].w*27,n:St[c].n}; }).filter(function(x){ return x.n >= Math.min(NN, Math.max(10, NN*0.6)); }).sort(function(a,b){ return a.avg-b.avg; });
@@ -98,7 +103,7 @@ window.sichtInit = function(){
     return out.length ? '<details class="sichtg sichteu"><summary>Rankings der Themenbereiche mit deiner Sicht anzeigen ('+out.length+')</summary><p class="note">Länder nach dem Mittel der Plätze im jeweiligen Themenbereich. Alle Themenbereiche, mit deiner Auswahl gerechnet.</p>'+out.join("")+'</details>' : "";
   }
   // Anteil jedes Bereichs am eigenen Ranking (Zahl der zählenden Kennzahlen mal Gewicht)
-  function anteile(){ var E = rangEU(), NB = (E && E.NB) || {}, KB = (E && E.KB) || {}, s = 0, o = {}; BER.forEach(function(g){ s += (NB[g]||0)*gewB(g); }); BER.forEach(function(g){ o[g] = {n:NB[g]||0, k:KB[g]||0, p:s ? Math.round((NB[g]||0)*gewB(g)/s*100) : 0}; }); o._s = s; return o; }
+  function anteile(){ var E = rangEU(), NB = (E && E.NB) || {}, KB = (E && E.KB) || {}, s = 0, o = {}, anz = function(n){ return gleich() ? (n?1:0) : (n||0); }; BER.forEach(function(g){ s += anz(NB[g])*gewB(g); }); BER.forEach(function(g){ o[g] = {n:NB[g]||0, k:KB[g]||0, p:s ? Math.round(anz(NB[g])*gewB(g)/s*100) : 0}; }); o._s = s; return o; }
   var antTxt = function(a){ return a.n+(a.n===1?' Gruppe':' Gruppen')+' im Ranking'+(a.k>a.n?' (aus '+a.k+' Kennzahlen)':'')+' · Anteil '+a.p+' %'; };
   // Welche Gruppen und Kennzahlen je Bereich im eigenen Ranking zählen (gleiche Zuordnung wie bei der Gewichtung)
   function inhalt(){ var U = {}, o = {};
@@ -111,7 +116,7 @@ window.sichtInit = function(){
   var inhHtml = function(L){ var a = function(x){ return '<a href="indikator.html?id='+encodeURIComponent(x.m.id)+'">'+esc(x.m.name)+'</a>'+(x.eig?' <small class="note">(von dir gewählt)</small>':'')+(x.alt?' <small class="note">(Daten '+x.alt+', auf der Startseite ausgeblendet)</small>':''); };
     return '<ul class="gwu">'+(L||[]).map(function(g){ return '<li>'+(g.l.length>1 ? '<b>'+esc(g.n)+'</b> <small class="note">(zählt als eine)</small><ul>'+g.l.map(function(x){ return '<li>'+a(x)+'</li>'; }).join('')+'</ul>' : a(g.l[0]))+'</li>'; }).join('')+'</ul>'; };
   function antZeigen(){ var IN = inhalt(); box.querySelectorAll(".sichtz[data-bg]").forEach(function(z){ var u = z.querySelector(".gwu"); if(u) u.outerHTML = inhHtml(IN[z.dataset.bg]); }); var A = anteile(); box.querySelectorAll(".sichtz[data-bg]").forEach(function(z){ var m = z.querySelector(".sichtmass"); if(m) m.textContent = antTxt(A[z.dataset.bg]); }); var q = box.querySelector("details.sichtgwb > summary .note"); if(q) q.textContent = gwbTxt(); }
-  var gwbTxt = function(){ var n = gewN(); return n ? '('+n+' von '+BER.length+' geändert)' : '(alle normal)'; };
+  var gwbTxt = function(){ var n = gewN(); return n ? '('+n+' von '+BER.length+' geändert)' : gleich() ? '(alle gleich)' : '(alle normal)'; };
   var bw = function(b){ var d = b.dataset; return d.d!=null ? d.d : d.gd!=null ? d.gd : d.w!=null ? d.w : d.ex!=null ? d.ex : d.gex; };
   var NUR = false;
   var DIRTY = false;
@@ -169,7 +174,7 @@ window.sichtInit = function(){
     var GLOB = '<div class="sichtglob"><label><input type="checkbox" id="sichtglob"'+(window.sichtGlobalAn&&window.sichtGlobalAn()?' checked':'')+'> <b>Meine Sicht auf die ganze Seite anwenden</b></label></div>', ERKL = '<details class="sichterkl"><summary><b>So rechnet die Seite</b></summary><ol><li>Jede Kennzahl bekommt einen Platz im EU-Vergleich (Platz 1 = bester Wert). Das Durchschnittsranking ist der Durchschnitt dieser Plätze, jede Kennzahl zählt gleich viel, außer du gewichtest Bereiche unter „Erweiterte Einstellungen“ anders.</li><li>Zusammengehörige Kennzahlen (etwa mehrere Zahlen zur Abgabenquote) zählen <b>zusammen nur als eine</b>, mit dem Mittel ihrer Plätze, damit ein Thema nicht mehrfach zählt. Das gilt auch für deine Auswahl: Eine gewählte Kennzahl, die zu so einer Gruppe gehört, geht in deren Mittel ein und zählt nicht extra. Nur Kennzahlen ohne Gruppe kommen einzeln dazu.</li></ol></details>';
     var hMain = h; h = "";
     (function(){ var A, IN; try{ A = anteile(); IN = inhalt(); }catch(err){ return; } var ST = [["0","zählt nicht"],["0.5","halb"],["1","normal"],["2","doppelt"]];
-      h += '<details class="sichtg sichtgwb"><summary><b>Themenbereiche gewichten</b> <span class="note">'+gwbTxt()+'</span></summary><p class="note">Ähnliche Kennzahlen bilden eine Gruppe und zählen als eine. „Doppelt“ heißt: Jede Gruppe des Bereichs zählt in deinem Durchschnittsranking doppelt. Zähler, Stärken und Schwächen ändern sich dadurch nicht. Tippe auf einen Bereich, um seine Gruppen und Kennzahlen zu sehen.</p>'
+      h += '<details class="sichtg sichtgwb"><summary><b>Themenbereiche gewichten</b> <span class="note">'+gwbTxt()+'</span></summary><p class="note">Ähnliche Kennzahlen bilden eine Gruppe und zählen als eine. „Doppelt“ verdoppelt das Gewicht des Bereichs in deinem Durchschnittsranking. Zähler, Stärken und Schwächen ändern sich dadurch nicht. Tippe auf einen Bereich, um seine Gruppen und Kennzahlen zu sehen.</p><div class="sichtglob"><label><input type="checkbox" id="sichtgleich"'+(gleich()?' checked':'')+'> <b>Alle Bereiche starten gleich</b></label><p class="note">Jeder Bereich zählt zuerst gleich viel, egal wie viele Gruppen er hat. Ohne Haken zählt jede Gruppe gleich viel.</p></div>'
         + BER.map(function(g){ var w = String(gewB(g)); return '<div class="sichtz" data-bg="'+esc(g)+'" data-gew="1"><details class="gwl"><summary><b>'+esc(g)+'</b><span class="note sichtmass">'+antTxt(A[g])+'</span></summary>'+inhHtml(IN[g])+'</details><span class="sichtw" role="group" aria-label="Gewicht">'+ST.map(function(s){ return '<button type="button" data-w="'+s[0]+'" class="'+(s[0]===w?'on':'')+'" aria-pressed="'+(s[0]===w)+'">'+s[1]+'</button>'; }).join('')+'</span></div>'; }).join('')+'</details>'; })();
     (function(){ var exN = R.ex, gw = {}; candG.forEach(function(i){ (gw[i.gruppe||"Weitere"] = gw[i.gruppe||"Weitere"] || []).push(i); });
       var exK = function(x, attr){ return '<span class="sichtw" role="group" aria-label="Soll die Kennzahl zählen?"><button type="button" '+attr+'="s" class="'+(x===false?"on":"")+'" aria-pressed="'+(x===false)+'">wie die Seite</button><button type="button" '+attr+'="x" class="'+(x===true?"on":"")+'" aria-pressed="'+(x===true)+'">zählt nicht</button></span>'; };
@@ -222,7 +227,7 @@ window.sichtInit = function(){
       if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(lk).then(function(){ t.textContent = "Link kopiert ✓"; setTimeout(function(){ t.textContent = "Meine Sicht als Link sichern"; },2500); }, zeige); } else zeige(); return; }
     if(t.id==="sichtreset"){ var rp=document.getElementById("sichtresetp"); if(rp) rp.innerHTML='Wirklich die ganze Auswahl zurücksetzen? <button type="button" class="csvb" id="sichtresetja">Ja, zurücksetzen</button> <button type="button" class="csvb" id="sichtresetnein">Abbrechen</button>'; return; }
     if(t.id==="sichtresetnein"){ var rq=document.getElementById("sichtresetp"); if(rq) rq.innerHTML='<button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button>'; return; }
-    if(t.id==="sichtresetja"){ S = {}; save(); DIRTY = true; if(window.sichtGlobalAn&&window.sichtGlobalAn()){ box.querySelectorAll(".sichtw").forEach(function(w){ setzeKnoepfe(w, w.querySelector("[data-w]") ? "1" : w.querySelector("[data-ex],[data-gex]") ? "s" : "x"); }); antZeigen(); var rr = document.getElementById("sichtresetp"); if(rr) rr.innerHTML = '<button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button>'; dirtyBar(); return; } render(); return; }
+    if(t.id==="sichtresetja"){ S = {}; save(); DIRTY = true; if(window.sichtGlobalAn&&window.sichtGlobalAn()){ box.querySelectorAll(".sichtw").forEach(function(w){ setzeKnoepfe(w, w.querySelector("[data-w]") ? "1" : w.querySelector("[data-ex],[data-gex]") ? "s" : "x"); }); var gl = document.getElementById("sichtgleich"); if(gl) gl.checked = false; antZeigen(); var rr = document.getElementById("sichtresetp"); if(rr) rr.innerHTML = '<button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button>'; dirtyBar(); return; } render(); return; }
     var z = t.closest(".sichtz"); if(!z) return;
     if(t.dataset.gex!=null){ var vx = t.dataset.gex; candG.forEach(function(c){ if(gid(c.id)===z.dataset.gruppeex){ if(vx==="x") S[c.id] = "x"; else delete S[c.id]; } }); }
     else if(t.dataset.ex!=null){ if(t.dataset.ex==="x") S[z.dataset.id] = "x"; else delete S[z.dataset.id]; }
@@ -240,10 +245,10 @@ window.sichtInit = function(){
 
   var teaser = document.createElement("div"); teaser.className = "sichtteaser"; box.parentNode.insertBefore(teaser, box);
   function teaserRender(){
-    var ge = cand.concat(atC).filter(function(i){ return S[i.id]==="h"||S[i.id]==="n"; }).length, xn = Object.keys(AUS()).length, gn = gewN(), res = "";
-    if(ge||xn||gn){ try{ var E = rangEU(), at = E && E.mit.filter(function(x){ return x.code==="AT"; })[0], at0 = E && E.std.filter(function(x){ return x.code==="AT"; })[0]; if(at && at0) res = ' <b>Mit deiner Sicht liegt Österreich im Durchschnittsranking auf Platz '+at.pl+' von '+E.mit.length+'</b> (Standard: Platz '+at0.pl+'). '+(ge?'Du hast '+ge+' Kennzahl'+(ge===1?'':'en')+' gewählt':'')+(ge&&xn?' und ':'')+(xn?(ge?'':'Du hast ')+xn+' ausgeschlossen':'')+(ge||xn?'.':'')+(gn?' '+gn+(gn===1?' Bereich ist':' Bereiche sind')+' anders gewichtet.':''); }catch(e){} }
+    var ge = cand.concat(atC).filter(function(i){ return S[i.id]==="h"||S[i.id]==="n"; }).length, xn = Object.keys(AUS()).length, gn = gewN(), gl = gleich(), res = "";
+    if(ge||xn||gn||gl){ try{ var E = rangEU(), at = E && E.mit.filter(function(x){ return x.code==="AT"; })[0], at0 = E && E.std.filter(function(x){ return x.code==="AT"; })[0]; if(at && at0) res = ' <b>Mit deiner Sicht liegt Österreich im Durchschnittsranking auf Platz '+at.pl+' von '+E.mit.length+'</b> (Standard: Platz '+at0.pl+'). '+(ge?'Du hast '+ge+' Kennzahl'+(ge===1?'':'en')+' gewählt':'')+(ge&&xn?' und ':'')+(xn?(ge?'':'Du hast ')+xn+' ausgeschlossen':'')+(ge||xn?'.':'')+(gn?' '+gn+(gn===1?' Bereich ist':' Bereiche sind')+' anders gewichtet.':'')+(gl?' Alle Bereiche starten gleich.':''); }catch(e){} }
     teaser.hidden = !box.hidden;
-    teaser.innerHTML = '<div class="stx"><b class="sth" role="button" tabindex="0" aria-expanded="'+(TOPEN?'true':'false')+'">Siehst du das anders?</b><span class="stt2"'+(TOPEN?'':' hidden')+'> Die Seite wertet nur dort, wo die Richtung unstrittig ist. Bei den Kennzahlen ohne Wertung entscheidest du selbst, was besser ist. Bereits gewertete Kennzahlen kannst du ausschließen.'+res+'</div><button type="button" class="csvb" id="sichtteaserbtn">'+((ge||xn||gn)?'Meine Sicht ansehen und ändern':'Meine Sicht festlegen')+'</button>';
+    teaser.innerHTML = '<div class="stx"><b class="sth" role="button" tabindex="0" aria-expanded="'+(TOPEN?'true':'false')+'">Siehst du das anders?</b><span class="stt2"'+(TOPEN?'':' hidden')+'> Die Seite wertet nur dort, wo die Richtung unstrittig ist. Bei den Kennzahlen ohne Wertung entscheidest du selbst, was besser ist. Bereits gewertete Kennzahlen kannst du ausschließen.'+res+'</div><button type="button" class="csvb" id="sichtteaserbtn">'+((ge||xn||gn||gl)?'Meine Sicht ansehen und ändern':'Meine Sicht festlegen')+'</button>';
   }
   var TOPEN = false;
   function teaserTog(h){ TOPEN = h.getAttribute("aria-expanded")!=="true"; h.setAttribute("aria-expanded", String(TOPEN)); var t = teaser.querySelector(".stt2"); if(t) t.hidden = !TOPEN; }
@@ -255,6 +260,10 @@ window.sichtInit = function(){
   // Klickt man in „Meine Sicht“ auf eine Kennzahl und kommt zurück, öffnet sich die Ansicht wieder an genau derselben Stelle (Scrollposition, offene Gruppen)
   var PK = "sichtPos", dkey = function(d){ var m = d.querySelector("summary"); return d.classList.contains("sichtgwb") ? "gwb" : d.classList.contains("gwl") ? "gwl"+d.parentNode.dataset.bg : m ? m.textContent.slice(0,50) : ""; };
   box.addEventListener("click", function(e){ var l = e.target.closest("a[href]"); if(!l) return; stashPos(); });
+  box.addEventListener("change", function(e){ if(!e.target || e.target.id!=="sichtgleich") return;
+    if(e.target.checked) S["gew.gleich"] = "1"; else delete S["gew.gleich"]; save(); DIRTY = true;
+    if(window.sichtGlobalAn&&window.sichtGlobalAn()){ antZeigen(); dirtyBar(); return; }
+    var open = {}; box.querySelectorAll("details").forEach(function(d){ open[dkey(d)] = d.open; }); render(); box.querySelectorAll("details").forEach(function(d){ var k = dkey(d); if(k in open) d.open = open[k]; }); var q = document.getElementById("sichtgleich"); if(q) q.focus({preventScroll:true}); });
   box.addEventListener("change", function(e){ if(!e.target || e.target.id!=="sichtglob") return;
     try{ if(e.target.checked) localStorage.setItem("sichtGlobal","1"); else localStorage.removeItem("sichtGlobal"); }catch(err){}
     try{ sessionStorage.removeItem("sichtPause"); }catch(err){}
