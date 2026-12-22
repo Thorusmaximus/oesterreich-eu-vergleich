@@ -273,6 +273,8 @@ window.zstBadge=function(i){ var z=i&&i.zustaendig, t=window.ZST_TEXT[z]; return
 // Zusammengelegte Kennzahlen im Ranking (zählen als eine Kennzahl, Mittel der Plätze). Einzige Definition: Startseite und Methodikseite lesen sie von hier.
 // wahl: In „Meine Sicht“ sind die ungewerteten Mitglieder zusätzlich als Ganzes wählbar (nur wenn für alle dieselbe Richtung sinnvoll ist).
 // teil: Besteht eine angezeigte Gruppe nur aus diesen Teilwerten, heißt sie wie „wahl“, damit nicht zweimal derselbe Name in einer Liste steht.
+// Themenbereich einer Gruppe: der ihrer Hauptkennzahl (erste vorhandene in ids), überall gleich verwendet
+window.gruppenBereich = function(g, mem){ for(var k=0;k<g.ids.length;k++) for(var j=0;j<mem.length;j++) if(mem[j].id===g.ids[k]) return mem[j].gruppe; return mem[0].gruppe; };
 window.gruppenName = function(g, mem){ return g.teil && mem.every(function(x){ return g.teil.indexOf(x.id)>=0; }) ? g.wahl : g.name; };
 // alle:true = auch ausgeblendete Mitglieder (Daten vor 2025) bleiben in der Gruppe.
 window.RANKGRUPPEN = [
