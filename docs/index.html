@@ -18,7 +18,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=f18f2277">
+<link rel="stylesheet" href="style.css?v=627f1d43">
 </head>
 <body>
 <main>
@@ -49,7 +49,7 @@
 <script src="daten.js"></script>
 <script src="deko.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=d8be4b29"></script>
+<script src="common.js?v=e6b09201"></script>
 <script src="sicht.js"></script>
 <script>
 var app = document.getElementById("app");
@@ -76,7 +76,7 @@ else {
   var byId = {}; versteckt.concat(D.indikatoren).forEach(function(i){ byId[i.id]=i; });
   // Kombi-Kacheln: nur Kennzahlen mit Daten; sie erscheinen als eine Kachel an der Stelle des ersten
   function kombiVon(i){ var p = paarFuer(i.id); if(!p) return null; var v = p.ids.filter(function(id){ return byId[id] && byId[id].oesterreich && !byId[id].ausgeblendet === !i.ausgeblendet; }); return v.length>1 ? { p:p, v:v } : null; }
-  function kombiKopf(i){ var k = kombiVon(i); return k.p.titel+'<div class="umsch'+(k.v.length===4?' zwei mz':'')+'" role="group" aria-label="Ansicht">'+k.v.map(function(id){ var n=k.p.ids.indexOf(id); return '<button type="button" data-v="'+id+'" class="'+(id===i.id?'on':'')+'">'+k.p.labels[n]+'</button>'; }).join('')+'</div>'; }
+  function kombiKopf(i){ var k = kombiVon(i); return k.p.titel+'<div class="umsch'+(k.v.length>=4?' zwei mz':'')+'" role="group" aria-label="Ansicht">'+k.v.map(function(id){ var n=k.p.ids.indexOf(id); return '<button type="button" data-v="'+id+'" class="'+(id===i.id?'on':'')+'">'+k.p.labels[n]+'</button>'; }).join('')+'</div>'; }
   function suchtext(i){ var p = paarFuer(i.id), t = i.name+' '+(p?p.suche+' '+p.titel+' '+p.labels.join(' ')+' '+p.ids.map(function(id){ return byId[id] ? byId[id].name : ''; }).join(' '):''); return t.toLowerCase(); }
   function anz(i){ var k = kombiVon(i); return (k ? k.p.titel : i.name).replace(/"/g,''); }
   var kachel = function(i){
@@ -745,10 +745,10 @@ else {
   var bwd=bwDonut();
   if(zumB.length||zumS.length||auf.length||ab.length){
     html+=bwd+'<div class="bwg">';
-    if(zumB.length) html+='<div><h3 class="good">Trendwende zum Besseren</h3><p class="note">Davor schlechter geworden, seit dem Amtsantritt besser.</p><ul>'+zumB.slice(0,6).map(function(w){ return li(w.i).replace(/<\/li>$/,'<span class="spkw">'+spark(w,'good')+'</span></li>'); }).join('')+'</ul></div>';
-    if(zumS.length) html+='<div><h3 class="bad">Trendwende zum Schlechteren</h3><p class="note">Davor besser geworden, seit dem Amtsantritt schlechter.</p><ul>'+zumS.slice(0,6).map(function(w){ return li(w.i).replace(/<\/li>$/,'<span class="spkw">'+spark(w,'bad')+'</span></li>'); }).join('')+'</ul></div>';
     if(auf.length) html+='<div><h3 class="good">🏆 Größte Aufsteiger im EU-Ranking</h3><ul>'+auf.map(function(x){ return li(x.i,pl(x),x.name); }).join('')+'</ul></div>';
     if(ab.length) html+='<div><h3 class="bad">Größte Absteiger im EU-Ranking</h3><ul>'+ab.map(function(x){ return li(x.i,pl(x),x.name); }).join('')+'</ul></div>';
+    if(zumB.length) html+='<div><h3 class="good">Trendwende zum Besseren</h3><p class="note">Davor schlechter geworden, seit dem Amtsantritt besser.</p><ul>'+zumB.slice(0,6).map(function(w){ return li(w.i).replace(/<\/li>$/,'<span class="spkw">'+spark(w,'good')+'</span></li>'); }).join('')+'</ul></div>';
+    if(zumS.length) html+='<div><h3 class="bad">Trendwende zum Schlechteren</h3><p class="note">Davor besser geworden, seit dem Amtsantritt schlechter.</p><ul>'+zumS.slice(0,6).map(function(w){ return li(w.i).replace(/<\/li>$/,'<span class="spkw">'+spark(w,'bad')+'</span></li>'); }).join('')+'</ul></div>';
     html+='</div>'; }
   if(!html) return;
   var sec=document.createElement("details"); sec.className="sust bew"; sec.id="bewegt";

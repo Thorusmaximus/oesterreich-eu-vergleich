@@ -1183,3 +1183,5 @@ svg.spk .spka{stroke:var(--mut);stroke-width:1;stroke-dasharray:2 2;opacity:.8}
 svg.spk{width:110px;height:30px;max-width:110px}
 /* Geteilter Platz bei Gleichstand: „=10“ */
 .tie{font-style:normal;font-weight:700;color:var(--eu);margin-right:.08em}
+/* Fünf Reiter in einer Kachel: der letzte bekommt die ganze Zeile */
+.umsch.umsch.umsch.zwei.mz>:nth-child(5):last-child{grid-column:1/-1}
