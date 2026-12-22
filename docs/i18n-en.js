@@ -371,7 +371,7 @@
 
   Object.assign(NAMEN, {
     "PISA Lesen":"PISA reading", "PISA Mathematik":"PISA maths", "PISA Naturwissenschaft":"PISA science",
-    "Korruptionswahrnehmung":"Perceived corruption", "Rechtsstaatlichkeit":"Rule of law", "Qualität der Verwaltung":"Quality of public administration", "Mitsprache und Medienfreiheit":"Voice and media freedom",
+    "Korruptionsfreiheit (Wahrnehmungsindex)":"Freedom from corruption (perception index)", "Rechtsstaatlichkeit":"Rule of law", "Qualität der Verwaltung":"Quality of public administration", "Mitsprache und Medienfreiheit":"Voice and media freedom",
     "PISA-Leistungen":"PISA performance", "Rechtsstaat und Verwaltung":"Rule of law and administration"
   });
   sd({

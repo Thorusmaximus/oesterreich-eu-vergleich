@@ -758,7 +758,7 @@ const INDICATORS = [
     einheit: "% der 15-Jährigen mit schwachen Leistungen in Naturwissenschaft (unter Kompetenzstufe 2, PISA)", rangText: "Platz 1 = geringster Anteil",
     typ: "niedrig", schwelle: 1, schwelleFix: true, ausblenden2025: false,
     hinweis: "Gezählt wird, wie viele 15-Jährige die Mindestkompetenz in Naturwissenschaft nicht erreichen. Die Daten kommen alle drei Jahre. Zwischen zwei Erhebungen bleibt der Wert der letzten Erhebung stehen, der Trend zeigt deshalb den Vergleich mit der vorigen Erhebung.", mock: { base: 20, step: 1 } }
-  ,{ id: "korruptionswahrnehmung", name: "Korruptionswahrnehmung", takt: "jahr", dataset: "sdg_16_50",
+  ,{ id: "korruptionswahrnehmung", name: "Korruptionsfreiheit (Wahrnehmungsindex)", takt: "jahr", dataset: "sdg_16_50",
     filter: "unit=SC", alternativen: [ { dataset: "sdg_16_50", filter: "unit=SC" } ], // Korruptionswahrnehmungsindex von Transparency International
     umfrage: "Der Index misst nicht Korruption selbst, sondern wie Fachleute und Führungskräfte sie einschätzen. Grundlage sind mehrere Befragungen und Expertenbewertungen.",
     maxAlter: 30, dez: 0, suffix: " Punkte", diffEinheit: "Punkte", minLaender: 22,
