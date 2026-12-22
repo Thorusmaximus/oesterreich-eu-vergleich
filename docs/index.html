@@ -18,7 +18,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=aad905e5">
+<link rel="stylesheet" href="style.css?v=e06cdbc5">
 </head>
 <body>
 <main>
@@ -846,11 +846,14 @@ else {
 })();
 </script>
 <script>
-// Erklärvideo: wird erst beim ersten Aufklappen geladen
+// Erklärvideo: wird erst beim ersten Aufklappen geladen. Es wird immer nur ein Video gezeigt: am PC das Querformat (PC-Ansicht), am Handy das Hochformat (Handy-Ansicht).
+// OFFEN: Hochformat fehlt noch. Sobald erklaervideo-mobil.mp4 und erklaervideo-mobil-poster.jpg (9:16, gleicher Ton, gleiche Untertitel und Kapitel) in docs/ liegen, VIDEO_MOBIL auf true setzen.
+var VIDEO_MOBIL=false;
 (function(){ var d=document.getElementById("erklaervideo"); if(!d) return; var v=null;
   d.addEventListener("toggle", function(){
     if(d.open && !v){ var en=false; try{ en=localStorage.getItem("lang")==="en"; }catch(e){}
-      var box=d.querySelector(".erklvid"); box.innerHTML='<video controls playsinline preload="metadata" poster="erklaervideo-poster.jpg"><source src="erklaervideo.mp4" type="video/mp4"><track kind="subtitles" srclang="de" label="Deutsch" src="untertitel-de.vtt"><track kind="subtitles" srclang="en" label="English" src="untertitel-en.vtt"></video>';
+      var handy=window.matchMedia("(max-width:700px) and (orientation:portrait)").matches, mob=handy && VIDEO_MOBIL, datei=mob?"erklaervideo-mobil":"erklaervideo";
+      var box=d.querySelector(".erklvid"); box.innerHTML='<video controls playsinline preload="metadata"'+(mob?' class="hoch"':'')+' poster="'+datei+'-poster.jpg"><source src="'+datei+'.mp4" type="video/mp4"><track kind="subtitles" srclang="de" label="Deutsch" src="untertitel-de.vtt"><track kind="subtitles" srclang="en" label="English" src="untertitel-en.vtt"></video>'+(handy&&!VIDEO_MOBIL?'<p class="note vmob">'+(en?'A version for phones (portrait) will follow. Tip: turn your phone sideways.':'Eine Version fürs Handy (Hochformat) folgt. Tipp: Handy quer halten.')+'</p>':'');
       v=box.querySelector("video");
       v.addEventListener("loadedmetadata", function(){ if(en && v.textTracks.length>1){ v.textTracks[1].mode="showing"; } });
     }

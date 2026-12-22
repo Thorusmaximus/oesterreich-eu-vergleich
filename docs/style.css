@@ -1205,3 +1205,4 @@ body.hatdirty .sichtbar{bottom:calc(var(--dh,90px) + 14px)}
 .kw .umsch.umsch.umsch.umsch.zwei.mz:has(>:nth-child(5)):not(:has(>[style*="none"])){grid-template-columns:repeat(6,minmax(0,1fr));width:calc(100% + 30px);margin-right:-30px}
 .kw .umsch.umsch.umsch.umsch.zwei.mz:has(>:nth-child(5)):not(:has(>[style*="none"]))>button{grid-column:span 2;padding-left:2px;padding-right:2px}
 .kw .umsch.umsch.umsch.umsch.zwei.mz:has(>:nth-child(5)):not(:has(>[style*="none"]))>button:nth-child(n+4){grid-column:span 3}
+#erklaervideo video.hoch{aspect-ratio:9/16;max-height:80vh;width:auto;max-width:100%;margin:0 auto}#erklaervideo .vmob{margin:8px 2px 0}
