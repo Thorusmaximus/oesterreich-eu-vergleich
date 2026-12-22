@@ -45,24 +45,25 @@
   }
   var busy = false;
   var obs = new MutationObserver(function(){ lauf(); });
-  function titel(c){ var h=c.querySelector("h2,summary"); return h ? h.textContent.trim() : ""; }
+  // Karten über data-k finden (gesetzt in indikator.html), nicht über den Titel: der ist auf Englisch schon übersetzt
+  function art(c){ return c.getAttribute ? c.getAttribute("data-k") : null; }
   function lauf(){
     if(busy) return; busy = true; obs.disconnect();
     try{
       var kids = Array.prototype.slice.call(app.children);
       var main = kids.filter(function(c){ return c.classList && c.classList.contains("card"); })[0];
       if(!main || !main.querySelector("h2")){ return; }
-      var alle = kids.filter(function(c){ return /^Alle EU-Länder/.test(titel(c)); })[0];
-      var verlauf = kids.filter(function(c){ return /^Verlauf der/.test(titel(c)); })[0];
+      var alle = kids.filter(function(c){ return art(c)==="alle"; })[0];
+      var verlauf = kids.filter(function(c){ return art(c)==="verlauf"; })[0];
       // Karte einmalig einfügen
       if(!app.querySelector(".ekarte") && alle){
         var kh = karte();
         if(kh){ var t = document.createElement("div"); t.innerHTML = kh; var kc = t.firstChild; (istProfi && verlauf ? verlauf.nextSibling : alle).parentNode.insertBefore(kc, istProfi && verlauf ? verlauf.nextSibling : alle); wire(kc); }
       }
       if(!istProfi) return;
-      var seit = kids.filter(function(c){ return /^Seit Amtsantritt/.test(titel(c)); })[0];
+      var seit = kids.filter(function(c){ return art(c)==="seit"; })[0];
       var kc2 = app.querySelector(".ekarte");
-      var extra = kids.filter(function(c){ return /^(Nur Österreich|So setzt sich|Österreich \d{4} \(nationale)/.test(titel(c)); });
+      var extra = kids.filter(function(c){ return art(c)==="extra"; });
       var hcn = app.querySelector(".profihinw"); var keep = [main, seit, verlauf, kc2, hcn].concat(extra).filter(Boolean);
       var box = app.querySelector(".profi");
       if(!box){ box = document.createElement("section"); box.className = "profi"; box.id = "profi"; box.innerHTML = '<h2 class="profih">Für Profis <small>Daten, Methodik und Quellen im Detail</small></h2>'; app.appendChild(box);
@@ -70,7 +71,7 @@
       // Hinweise aus der Hauptkarte in den Profi-Bereich
       if(!app.querySelector(".profihinw")){
         var ps = Array.prototype.slice.call(main.querySelectorAll(":scope > p.note, :scope > p.altdaten, :scope > p.umfr, :scope > .umfr"));
-        ps = ps.filter(function(p){ return !/^Stand:/.test(p.textContent.trim()) && !/Zuständigkeit/.test(p.textContent); });
+        ps = ps.filter(function(p){ return !/^(Stand|As of):/.test(p.textContent.trim()) && !/Zuständigkeit|Federal responsibility/.test(p.textContent); });
         if(ps.length){ var hc = document.createElement("div"); hc.className = "card profihinw"; hc.innerHTML = '<h2>Zu dieser Kennzahl</h2>';
           // Kurz und für alle oben: die ersten Hinweise bis ca. 300 Zeichen; längere technische Hinweise bleiben im Profi-Bereich
           var len = 0, rest = []; ps.forEach(function(p, k){ var l = p.textContent.trim().length; if(k===0 || len + l <= 300){ hc.appendChild(p); len += l; } else rest.push(p); });
