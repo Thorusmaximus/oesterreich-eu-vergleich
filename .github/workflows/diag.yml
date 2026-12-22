@@ -1,0 +1,22 @@
+name: diag
+on:
+  push:
+    branches: [diag-kern]
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          cat > a.js <<'J'
+          const b="https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?format=JSON&lang=en&unit=RCH_A&freq=M";
+          (async()=>{
+            let j=await (await fetch(b+"&geo=AT&lastTimePeriod=1")).json();
+            const c=j.dimension.coicop18.category; console.log(Object.keys(c.index).filter(k=>/X_|TOTAL|NRG|IGD|SERV/.test(k)).map(k=>k+" = "+c.label[k]).join("\n"));
+            j=await (await fetch(b+"&coicop18=TOT_X_NRG_FOOD&sinceTimePeriod=2015-01")).json();
+            if(!j.dimension){console.log(JSON.stringify(j).slice(0,500));return;}
+            const g=j.dimension.geo.category.index,t=j.dimension.time.category.index,n=Object.keys(t).length;
+            console.log("Zeit",Object.keys(t)[0],Object.keys(t)[n-1],n);
+            for(const k of Object.keys(g)){const v=p=>j.value[g[k]*n+t[p]];let c=0;for(let q=0;q<n;q++)if(j.value[g[k]*n+q]!=null)c++;console.log(k,"n="+c,"2025-03",v("2025-03"),"2026-10",v("2026-10"),"2026-11",v("2026-11"));}
+          })();
+          J
+          node a.js
