@@ -97,6 +97,8 @@ window.sichtInit = function(){
   function dirtyBar(){ DIRTY = true; if(document.getElementById("sichtdirty")) return; var d = document.createElement("div"); d.id = "sichtdirty"; d.className = "sichtdirty"; d.innerHTML = '<span><b>Änderungen gespeichert.</b> Die Seite rechnet erst nach dem Übernehmen damit neu.</span><button type="button" class="csvb" id="sichtapply" title="Übernehmen (Seite lädt neu)">Übernehmen</button>'; d.setAttribute("role","status"); document.body.appendChild(d); document.body.classList.add("hatdirty"); document.body.style.setProperty("--dh", d.offsetHeight + "px"); /* fest am unteren Bildschirmrand, solange nicht übernommen */ document.getElementById("sichtapply").onclick = uebernehmen; }
   // Übernehmen: neu laden, „Meine Sicht“ oben zeigen, alle Gruppen im Grundzustand (geschlossen)
   function uebernehmen(){ try{ sessionStorage.removeItem("sichtPause"); sessionStorage.setItem(PK, JSON.stringify({y:window.scrollY, o:[], t:Date.now(), neu:1, zu:box.hidden})); }catch(err){} location.reload(); }
+  // Knöpfe der ganzen Gruppe und ihrer einzelnen Kennzahlen zeigen immer denselben Stand
+  function gleicheAb(){ box.querySelectorAll(".sichtgr").forEach(function(gr){ var vs = [].map.call(gr.querySelectorAll(".sichtz[data-id]"), function(z){ var v = S[z.dataset.id]||"x", w = z.querySelector(".sichtw"); if(w) setzeKnoepfe(w, v); return v; }), k = gr.querySelector(".sichtall .sichtw"); if(k && vs.length) setzeKnoepfe(k, vs.every(function(v){ return v===vs[0]; }) ? vs[0] : "?"); }); }
   function setzeKnoepfe(w, v){ w.querySelectorAll("button").forEach(function(b){ var bv = b.dataset.d!=null ? b.dataset.d : b.dataset.gd!=null ? b.dataset.gd : b.dataset.ex!=null ? b.dataset.ex : b.dataset.gex; var an = bv===v; b.classList.toggle("on", an); b.setAttribute("aria-pressed", String(an)); }); }
 
   function render(){
@@ -133,11 +135,11 @@ window.sichtInit = function(){
     Object.keys(gr).sort(function(x,y){ return x.localeCompare(y,"de"); }).forEach(function(g){
       var teile = "", cnt = 0, offen = gr[g].some(function(i){ return S[i.id]; });
       gr[g].forEach(function(i){ var w = wahlKey(i), gi = gid(i.id);
-        if(w.charAt(0)==="g"){ if(gesehen[gi]) return; var mem = cand.filter(function(c){ return gid(c.id)===gi; });
+        var Gw = gi && GRP.filter(function(x){ return x.id===gi; })[0]; if(w.charAt(0)==="g" || (Gw && Gw.wahl)){ if(gesehen[gi]) return; var mem = cand.filter(function(c){ return gid(c.id)===gi; });
           if(mem.length>1){ gesehen[gi] = 1; cnt++; var G = GRP.filter(function(x){ return x.id===gi; })[0], ds = mem.map(function(m){ return S[m.id]||""; }), gd = ds.every(function(x){ return x===ds[0]; }) ? ds[0] : null,
               misch = ds.indexOf("h")>=0 && ds.indexOf("n")>=0, einz = ds.some(function(x){ return x; });
             if(einz) offen = true;
-            teile += '<div class="sichtgr"><div class="sichtz sichtall" data-gruppe="'+esc(gi)+'"'+(ds.every(function(x){ return x; })?' data-gew="1"':'')+'><span class="sichtgn"><b>'+esc(G.name)+'</b> <span class="note">(ganze Gruppe wählen: '+mem.length+' zusammengehörige Kennzahlen, die zusammen als eine Kennzahl zählen, mit dem Mittel ihrer Plätze)</span></span>'+knoepfe(gd==null?"?":gd,"data-gd")
+            teile += '<div class="sichtgr"><div class="sichtz sichtall" data-gruppe="'+esc(gi)+'"'+(ds.every(function(x){ return x; })?' data-gew="1"':'')+'><span class="sichtgn"><b>'+esc(G.wahl||G.name)+'</b> <span class="note">(ganze Gruppe wählen: '+mem.length+' zusammengehörige Kennzahlen, die '+(G.wahl?'mit „'+esc(G.name)+'“ ':'')+'zusammen als eine Kennzahl zählen, mit dem Mittel ihrer Plätze)</span></span>'+knoepfe(gd==null?"?":gd,"data-gd")
               + (misch?'<span class="note sichtwarn">Achtung: In dieser Gruppe ist „höherer Wert besser“ und „niedrigerer Wert besser“ gemischt gewählt. Die Gruppe zählt als eine und wird im Mittel verrechnet, das kann sich widersprechen.</span>':'')+'</div>'
               + '<details class="sichtein"><summary>Einzelne Kennzahlen anzeigen und ändern: '+mem.map(function(m){ return esc(m.name); }).join(", ")+'</summary>'+mem.map(zeile).join("")+'</details></div>'; return; } }
         cnt++; teile += zeile(i); });
@@ -201,7 +203,7 @@ window.sichtInit = function(){
     else if(t.dataset.gd!=null){ var v = t.dataset.gd; cand.forEach(function(c){ if(gid(c.id)===z.dataset.gruppe){ if(v==="x") delete S[c.id]; else S[c.id] = v; } }); }
     else if(t.dataset.d!=null){ if(t.dataset.d==="x") delete S[z.dataset.id]; else S[z.dataset.id] = t.dataset.d; }
     else return;
-    save(); DIRTY = true; if(!z.classList.contains("sichtat") && window.sichtGlobalAn&&window.sichtGlobalAn()){ var wv = t.dataset.d!=null ? t.dataset.d : t.dataset.gd!=null ? t.dataset.gd : t.dataset.ex!=null ? t.dataset.ex : t.dataset.gex; var ww = t.closest(".sichtw"); if(ww) setzeKnoepfe(ww, wv); dirtyBar(); return; }
+    save(); DIRTY = true; if(!z.classList.contains("sichtat") && window.sichtGlobalAn&&window.sichtGlobalAn()){ var wv = t.dataset.d!=null ? t.dataset.d : t.dataset.gd!=null ? t.dataset.gd : t.dataset.ex!=null ? t.dataset.ex : t.dataset.gex; var ww = t.closest(".sichtw"); if(ww) setzeKnoepfe(ww, wv); gleicheAb(); dirtyBar(); return; }
     var key = function(d){ var m = d.querySelector("summary"); return m ? m.textContent.slice(0,50) : ""; }, open = {}; box.querySelectorAll("details").forEach(function(d){ open[key(d)] = d.open; }); render(); box.querySelectorAll("details").forEach(function(d){ var k = key(d); if(k in open) d.open = open[k]; });
   });
   function stashPos(){ try{ var o = []; box.querySelectorAll("details").forEach(function(d){ if(d.open) o.push(dkey(d)); }); sessionStorage.setItem(PK, JSON.stringify({y:window.scrollY, o:o, t:Date.now()})); }catch(err){} }

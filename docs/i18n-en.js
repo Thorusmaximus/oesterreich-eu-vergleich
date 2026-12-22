@@ -675,6 +675,8 @@
   SP.unshift([/^Alle (\d+) Themenbereiche zählen gleich$/, function(m){ return "All " + m[1] + " topic areas count equally"; }],
     [/^Jeder der (\d+) Themenbereiche zählt gleich viel, egal wie viele Kennzahlen er hat$/, function(m){ return "Each of the " + m[1] + " topic areas counts equally, no matter how many indicators it has"; }],
     [/^Beispiel: „(.+)“ mit (\d+) Kennzahl(?:en)? zählt so viel wie „(.+)“ mit (\d+) Kennzahlen$/, function(m){ return "Example: “" + tr(m[1]) + "” with " + m[2] + (m[2] === "1" ? " indicator" : " indicators") + " counts as much as “" + tr(m[3]) + "” with " + m[4]; }]);
+  Object.assign(ALLE, {"höherer Wert besser":"higher value better","niedrigerer Wert besser":"lower value better","egal":"don’t care","Inflation: Teilwerte":"Inflation: components","Arbeitslosenquote nach Staatsbürgerschaft":"Unemployment rate by citizenship"});
+  SP.unshift([/^\(ganze Gruppe wählen: (\d+) zusammengehörige Kennzahlen, die mit „(.+)“ zusammen als eine Kennzahl zählen, mit dem Mittel ihrer Plätze\)$/, function(m){ return "(choose the whole group: " + m[1] + " related indicators that count together with “" + tr(m[2]) + "” as one indicator, using the mean of their ranks)"; }]);
   // --- Detailseiten (Dez 2026): Einheiten, Rangtexte, wiederkehrende Hinweise ---
   sd({
  "Einheit: Gemeldete Fälle (vollendete, gescheiterte und vereitelte Anschläge) pro 10 Mio. Einwohner, laut Europol": "Unit: Reported cases (completed, failed and foiled attacks) per 10 million inhabitants, according to Europol",

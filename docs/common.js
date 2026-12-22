@@ -271,6 +271,7 @@ window.ZST_TEXT={direkt:["Bund: direkt","Der Bund legt diese Größe selbst fest
 window.zstBadge=function(i){ var z=i&&i.zustaendig, t=window.ZST_TEXT[z]; return t ? '<span class="zst-b z-'+z+'" title="'+t[1]+'">'+t[0]+'</span>' : ''; };
 
 // Zusammengelegte Kennzahlen im Ranking (zählen als eine Kennzahl, Mittel der Plätze). Einzige Definition: Startseite und Methodikseite lesen sie von hier.
+// wahl: In „Meine Sicht“ sind die ungewerteten Mitglieder zusätzlich als Ganzes wählbar (nur wenn für alle dieselbe Richtung sinnvoll ist).
 // alle:true = auch ausgeblendete Mitglieder (Daten vor 2025) bleiben in der Gruppe.
 window.RANKGRUPPEN = [
       {id:"verkehr",name:"Öffentlicher Verkehr",ids:["bahn","oepnv"]},
@@ -279,11 +280,11 @@ window.RANKGRUPPEN = [
       {id:"einkommen",name:"Einkommen",ids:["einkommen","durchschnittseinkommen","kaufkraft"]},
       {id:"armut",name:"Armut",ids:["armut","ausgrenzung","altersarmut"]},
       {id:"vermoegen",name:"Nettovermögen",ids:["nettovermoegen","nettovermoegenMedian"]},
-      {id:"inflation",name:"Inflation",ids:["inflation","kerninflation","inflationLebensmittel","inflationWohnen","inflationVerkehr"]},
+      {id:"inflation",name:"Inflation",ids:["inflation","kerninflation","inflationLebensmittel","inflationWohnen","inflationVerkehr"],wahl:"Inflation: Teilwerte"},
       {id:"bip",name:"Wirtschaftswachstum (BIP)",ids:["wachstum","wachstum-pro-kopf"]},
       {id:"eigentum",name:"Eigentumsdelikte",ids:["raub","einbruch"]},
       {id:"wirtschaftskrim",name:"Wirtschaftskriminalität",ids:["korruption","bestechung","geldwaesche"]},
-      {id:"arbeitsmarkt",name:"Arbeitsmarkt",ids:["arbeitslosigkeit","alNat","alEU","alNichtEU","beschaeftigung","beschaeftigung5564","jugendarbeitslosigkeit","neet","langzeitAL"]},
+      {id:"arbeitsmarkt",name:"Arbeitsmarkt",ids:["arbeitslosigkeit","alNat","alEU","alNichtEU","beschaeftigung","beschaeftigung5564","jugendarbeitslosigkeit","neet","langzeitAL"],wahl:"Arbeitslosenquote nach Staatsbürgerschaft"},
       {id:"gesundheit",name:"Lebenserwartung und Gesundheit",ids:["lebenserwartung","gesundeJahre","vermeidbareSterblichkeit"]},
       {id:"wohnen",name:"Wohnen",ids:["mieten","wohnkosten","ueberbelegung","eigentumsquote","verguenstigtesWohnen"]},
       {id:"frauenmaenner",name:"Unterschiede Frauen und Männer",ids:["beschaeftigungsluecke","genderPayGap"],alle:true},
