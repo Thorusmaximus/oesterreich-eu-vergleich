@@ -79,16 +79,13 @@ window.sichtInit = function(){
     return {mit: mk(T,N), std: A0.L, k:k, N:N, baseN:A.N, ex:Object.keys(AUS()).length, NB:NB, KB:KB};
   }
   // Rankings der Themenbereiche (Wirtschaft, Arbeitsmarkt …): Länder nach dem Mittel der Plätze der Kennzahlen des Bereichs (Kennzahlen mit Wertung plus deine Wahl; zusammengehörige zählen als eine)
-  function bereichRang(bg, mitWahl){
+  function bereichRang(bg, mitWahl){ // gleiche Zuordnung wie Durchschnittsranking und Gewichtung (inhalt)
     var per = {}, n = 0, k = 0, ex = 0, U = {}, r1 = function(v){ return Math.round(v*10)/10; }, E = {};
-    D.indikatoren.forEach(function(m){ if(m.gruppe!==bg || m.ausgeblendet || !(m.laender||[]).length || !m.anzahlLaender || !m.beste || !m.schlechteste) return;
-      var flip = null;
-      if(istGew(m)){ if(mitWahl && S[m.id]==="x"){ ex++; return; } flip = false; }
-      else if(mitWahl && (S[m.id]==="h"||S[m.id]==="n") && cand.indexOf(m)>=0){ flip = (m.beste.value < m.schlechteste.value) !== (S[m.id]==="n"); k++; }
-      else return;
-      var key = gid(m.id) || m.id, e = E[key] || (E[key] = {}), gG = gid(m.id) ? GRP.filter(function(x){ return x.id===key; })[0] : null, u = U[key] || (U[key] = {name:gG?gG.name:m.name, grp:!!gG, mem:[]});
-      u.mem.push({id:m.id, name:m.name, wahl:flip!==null && !istGew(m) ? (S[m.id]==="h"?"höher":"niedriger") : null});
-      m.laender.forEach(function(c){ if(c.rank==null) return; var r = (c.rankMid!=null?c.rankMid:c.rank); if(flip) r = m.anzahlLaender + 1 - r; ((e[c.code] = e[c.code] || {name:c.name, v:[]}).v).push(r/m.anzahlLaender); }); });
+    if(mitWahl) D.indikatoren.forEach(function(m){ if(m.gruppe===bg && !m.ausgeblendet && istGew(m) && S[m.id]==="x") ex++; });
+    (inhalt(!mitWahl)[bg] || []).forEach(function(g, key){ var e = E[key] = {}, u = U[key] = {name:g.n, grp:g.l.length>1, mem:[]};
+      g.l.forEach(function(x){ var m = x.m, flip = x.eig ? (m.beste.value < m.schlechteste.value) !== (S[m.id]==="n") : false; if(x.eig) k++;
+        u.mem.push({id:m.id, name:m.name, alt:x.alt, wahl:x.eig ? (S[m.id]==="h"?"höher":"niedriger") : null});
+        m.laender.forEach(function(c){ if(c.rank==null) return; var r = (c.rankMid!=null?c.rankMid:c.rank); if(flip) r = m.anzahlLaender + 1 - r; ((e[c.code] = e[c.code] || {name:c.name, v:[]}).v).push(r/m.anzahlLaender); }); }); });
     var keys = Object.keys(E); n = keys.length; if(!n) return null;
     keys.forEach(function(key){ Object.keys(E[key]).forEach(function(code){ var x = E[key][code]; (per[code] = per[code] || {name:x.name, v:[]}).v.push(mean(x.v)); }); });
     var L = Object.keys(per).filter(function(c){ return per[c].v.length >= Math.ceil(n*0.6); }).map(function(c){ return {code:c, name:per[c].name, avg:mean(per[c].v)*27}; }).sort(function(a,b){ return a.avg-b.avg; });
@@ -101,15 +98,15 @@ window.sichtInit = function(){
     var f1 = function(v){ return v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1}); }, out = [];
     ks.forEach(function(g){ var a = bereichRang(g,true), b = bereichRang(g,false); if(!a || a.L.length<10) return;
       var at = a.L.filter(function(x){ return x.code==="AT"; })[0]; if(!at) return; var at0 = b ? b.L.filter(function(x){ return x.code==="AT"; })[0] : null;
-      out.push('<details class="sichtg sichtgrk"><summary><span class="sgt"><b>'+esc(a.name)+'</b><br>Österreich Platz '+at.pl+' von '+a.L.length+(at0?' <small>(Standard: Platz '+at0.pl+')</small>':'')+'</span></summary><p class="note">Mittel der Plätze von '+a.n+' Kennzahl'+(a.n===1?'':'en')+(a.ex?', ohne deine '+a.ex+' ausgeschlossenen':'')+'.</p><ul class="sichtkl">'+a.U.map(function(u){ var w = function(m){ return '<a href="indikator.html?id='+encodeURIComponent(m.id)+'">'+esc(m.name)+'</a>'+(m.wahl?' <small class="note">(von dir gewählt, '+m.wahl+'er Wert besser)</small>':''); }; return '<li>'+(u.grp && u.mem.length>1 ? '<b>'+esc(u.name)+'</b> <small class="note">(zählt als eine)</small>: '+u.mem.map(w).join(", ") : w(u.mem[0]))+'</li>'; }).join("")+'</ul><ol class="sichtrang">'+a.L.map(function(x){ var s0 = b ? b.L.filter(function(y){ return y.code===x.code; })[0] : null; return '<li'+(x.code==="AT"?' class="at"':'')+'><span class="p">'+gleichZeichen(a.L,"pl",x.pl)+x.pl+'</span> <span class="n">'+esc(x.name)+'</span> <b>Ø '+f1(x.avg)+'</b>'+(s0?'<small class="note"> Standard: Platz '+s0.pl+'</small>':'')+'</li>'; }).join("")+'</ol></details>'); });
+      out.push('<details class="sichtg sichtgrk"><summary><span class="sgt"><b>'+esc(a.name)+'</b><br>Österreich Platz '+at.pl+' von '+a.L.length+(at0?' <small>(Standard: Platz '+at0.pl+')</small>':'')+'</span></summary><p class="note">Mittel der Plätze von '+a.n+(a.n===1?' Gruppe':' Gruppen')+(a.ex?', ohne deine '+a.ex+' ausgeschlossenen':'')+'.</p><ul class="sichtkl">'+a.U.map(function(u){ var w = function(m){ return '<a href="indikator.html?id='+encodeURIComponent(m.id)+'">'+esc(m.name)+'</a>'+(m.wahl?' <small class="note">(von dir gewählt, '+m.wahl+'er Wert besser)</small>':'')+(m.alt?' <small class="note">(Daten '+m.alt+')</small>':''); }; return '<li>'+(u.grp && u.mem.length>1 ? '<b>'+esc(u.name)+'</b> <small class="note">(zählt als eine)</small>: '+u.mem.map(w).join(", ") : w(u.mem[0]))+'</li>'; }).join("")+'</ul><ol class="sichtrang">'+a.L.map(function(x){ var s0 = b ? b.L.filter(function(y){ return y.code===x.code; })[0] : null; return '<li'+(x.code==="AT"?' class="at"':'')+'><span class="p">'+gleichZeichen(a.L,"pl",x.pl)+x.pl+'</span> <span class="n">'+esc(x.name)+'</span> <b>Ø '+f1(x.avg)+'</b>'+(s0?'<small class="note"> Standard: Platz '+s0.pl+'</small>':'')+'</li>'; }).join("")+'</ol></details>'); });
     return out.length ? '<details class="sichtg sichteu"><summary>Rankings der Themenbereiche mit deiner Sicht anzeigen ('+out.length+')</summary><p class="note">Länder nach dem Mittel der Plätze im jeweiligen Themenbereich. Alle Themenbereiche, mit deiner Auswahl gerechnet.</p>'+out.join("")+'</details>' : "";
   }
   // Anteil jedes Bereichs am eigenen Ranking (Zahl der zählenden Kennzahlen mal Gewicht)
   function anteile(){ var E = rangEU(), NB = (E && E.NB) || {}, KB = (E && E.KB) || {}, s = 0, o = {}, anz = function(n){ return gleich() ? (n?1:0) : (n||0); }; BER.forEach(function(g){ s += anz(NB[g])*gewB(g); }); BER.forEach(function(g){ o[g] = {n:NB[g]||0, k:KB[g]||0, p:s ? Math.round(anz(NB[g])*gewB(g)/s*100) : 0}; }); o._s = s; return o; }
   var antTxt = function(a){ return a.n+(a.n===1?' Gruppe':' Gruppen')+' im Ranking'+(a.k>a.n?' (aus '+a.k+' Kennzahlen)':'')+' · Anteil '+a.p+' %'; };
   // Welche Gruppen und Kennzahlen je Bereich im eigenen Ranking zählen (gleiche Zuordnung wie bei der Gewichtung)
-  function inhalt(){ var U = {}, o = {};
-    D.indikatoren.forEach(function(m){ if(m.ausgeblendet || !(m.laender||[]).length || !m.anzahlLaender) return; var w = S[m.id], eig = (w==="h"||w==="n") && cand.indexOf(m)>=0;
+  function inhalt(std){ var U = {}, o = {}; // std: ohne eigene Auswahl
+    D.indikatoren.forEach(function(m){ if(m.ausgeblendet || !(m.laender||[]).length || !m.anzahlLaender) return; var w = std ? null : S[m.id], eig = (w==="h"||w==="n") && cand.indexOf(m)>=0;
       if(!eig && (!istGew(m) || w==="x" || (window.verdraengt && window.verdraengt(m.id)))) return; var k = gid(m.id)||m.id; (U[k] = U[k] || []).push({m:m, eig:eig}); });
     // Gewertete Kennzahlen mit älteren Daten sind auf der Startseite ausgeblendet, zählen im Ranking aber mit, wenn es in ihrer Gruppe nichts Neueres gibt
     var V = {}; (window.VERSTECKT||[]).forEach(function(m){ var k = gid(m.id)||m.id; if(U[k] || !istGew(m) || !(m.laender||[]).length || !m.anzahlLaender) return; (V[k] = V[k] || []).push({m:m, alt:String(m.periode||"").slice(0,4)}); }); Object.keys(V).forEach(function(k){ U[k] = V[k]; });
@@ -145,7 +142,7 @@ window.sichtInit = function(){
         + '<table class="sichttab"><caption class="note">Österreichs Durchschnittsplatz in der EU (umgerechnet auf 27 Länder, niedriger ist besser). Nur Kennzahlen, die es beim Amtsantritt schon gab.</caption><thead><tr><th></th><th>bei Amtsantritt</th><th>heute</th><th>Änderung</th></tr></thead><tbody>'
         + '<tr><td>Nur Kennzahlen mit Wertung</td><td>'+f1(R.b0)+'</td><td>'+f1(R.a0)+'</td><td>'+dif(R.a0,R.b0)+'</td></tr>'
         + '<tr><td><b>Mit deiner Sicht</b></td><td>'+f1(R.jb)+'</td><td>'+f1(R.ja)+'</td><td>'+dif(R.ja,R.jb)+'</td></tr></tbody></table>'
-        + '<p class="note">Minus heißt besser als beim Amtsantritt, Plus schlechter.</p>'+(eu.indexOf('sichtkz')>0 ? eu : eu ? eu+gruppenBlock()+'</details>' : gruppenBlock())+'</div>';
+        + '<p class="note">Minus heißt besser als beim Amtsantritt, Plus schlechter.</p>'+(eu.indexOf('sichtkz')>0 ? eu+gruppenBlock() : eu ? eu+gruppenBlock()+'</details>' : gruppenBlock())+'</div>';
     }
     var gi0 = h.length;
     h += '<p class="note">„Höherer Wert besser“ heißt: Ein höherer Wert der Kennzahl (siehe Zahl und Einheit darunter) ist für dich besser, der höchste Wert bekommt Platz 1. Bei „niedrigerer Wert besser“ ist es umgekehrt.</p>';
