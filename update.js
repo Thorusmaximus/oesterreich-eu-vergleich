@@ -68,7 +68,7 @@ const GRUPPE_VON = {
 const ERKLAERUNG = {
   warenkorb: "Wie sich die Preise des täglichen Einkaufs (Mikrowarenkorb, etwa 20 Waren und Dienstleistungen) und des wöchentlichen Einkaufs (Miniwarenkorb) gegenüber dem Vorjahresmonat verändert haben. Das ist näher an dem, was man im Alltag spürt, als die Gesamtinflation. Nur Österreich, ohne Wertung und ohne EU-Vergleich.",
   preisLebensmittel: "Wie teuer für Nahrungsmittel und alkoholfreie Getränke im Land im Vergleich zum EU-Durchschnitt sind. 100 ist der EU-Schnitt, 120 heißt: 20 % teurer als im Schnitt. Es werden die Preise desselben Warenkorbs verglichen, nicht die Teuerung. Ohne Wertung, weil hohe Preise oft mit hohen Einkommen einhergehen. Jahreswert von Eurostat.",
-  kerninflation: "Um wie viel Prozent die Preise ohne Energie, Lebensmittel, Alkohol und Tabak höher sind als vor einem Jahr (harmonisierte Inflation von Eurostat). Energie und Lebensmittel schwanken stark und hängen oft vom Weltmarkt ab. Die Kerninflation zeigt deshalb besser, wie hartnäckig die Teuerung im Rest der Wirtschaft ist, etwa bei Dienstleistungen. Weniger ist besser.",
+  kerninflation: "Um wie viel Prozent die Preise ohne Energie, Lebensmittel, Alkohol und Tabak höher sind als vor einem Jahr (harmonisierte Inflation von Eurostat). Energie und Lebensmittel schwanken stark und hängen oft vom Weltmarkt ab. Die Kerninflation zeigt deshalb besser, wie hartnäckig die Teuerung im Rest der Wirtschaft ist, etwa bei Dienstleistungen.",
   inflationLebensmittel: "Um wie viel Prozent die Preise für Nahrungsmittel und alkoholfreie Getränke höher sind als vor einem Jahr (harmonisierte Inflation von Eurostat). Weniger ist besser. Zählt nicht zusätzlich im Ranking, weil der Teilbereich schon in der Inflation insgesamt steckt.",
   preisWohnen: "Wie teuer für Wohnen (inklusive Mieten), Wasser, Strom und Gas im Land im Vergleich zum EU-Durchschnitt sind. 100 ist der EU-Schnitt, 120 heißt: 20 % teurer als im Schnitt. Es werden die Preise desselben Warenkorbs verglichen, nicht die Teuerung. Ohne Wertung, weil hohe Preise oft mit hohen Einkommen einhergehen. Jahreswert von Eurostat.",
   inflationWohnen: "Um wie viel Prozent die Preise für Wohnen (inklusive Mieten), Wasser, Strom und Gas höher sind als vor einem Jahr (harmonisierte Inflation von Eurostat). Weniger ist besser. Zählt nicht zusätzlich im Ranking, weil der Teilbereich schon in der Inflation insgesamt steckt.",
@@ -336,8 +336,8 @@ const INDICATORS = [
 ,{ id: "kerninflation", name: "Kerninflation", takt: "monat", dataset: "prc_hicp_minr",
     filter: "unit=RCH_A&coicop18=TOT_X_NRG_FOOD", // harmonisierte Inflation ohne Energie, Lebensmittel, Alkohol und Tabak
     einheit: "% Veränderung der Verbraucherpreise ohne Energie, Lebensmittel, Alkohol und Tabak zum Vorjahresmonat", rangText: "Platz 1 = niedrigste Kerninflation",
-    hinweis: "Teil der Gesamt-Inflation. Zählt nicht zusätzlich im Ranking, weil sie schon in der Inflation insgesamt steckt.",
-    typ: "niedrig", zaehltNicht: true, schwelle: 0.2, mock: { base: 0.4, step: 0.25 } }
+    hinweis: "Ohne Wertung, weil sie schon in der Inflation insgesamt steckt. Wertest du sie in „Meine Sicht“ selbst, zählt sie mit der Inflation zusammen als eine Kennzahl (Mittel der beiden Plätze).",
+    typ: "neutral", rangNiedrigZuerst: true, schwelle: 0.2, mock: { base: 0.4, step: 0.25 } }
 ,{ id: "inflationLebensmittel", name: "Inflation Lebensmittel", takt: "monat", dataset: "prc_hicp_minr",
     filter: "unit=RCH_A&coicop18=CP01", // harmonisierte Inflation, Hauptgruppe Nahrungsmittel und alkoholfreie Getränke
     einheit: "% Veränderung der Preise für Nahrungsmittel und alkoholfreie Getränke zum Vorjahresmonat", rangText: "Platz 1 = niedrigste Teuerung",
