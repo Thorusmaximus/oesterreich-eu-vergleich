@@ -1,6 +1,6 @@
 {
  "beispiel": false,
- "aktualisiert": "2026-12-21",
+ "aktualisiert": "2026-12-22",
  "quelle": "Eurostat",
  "regierung": {
   "name": "Regierung Stocker",
@@ -8494,7 +8494,7 @@
      "eu": 40.6324
     }
    ],
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "zustaendig": "direkt",
    "seit": null,
    "erklaerung": "Wie viel von der Wirtschaftsleistung als Steuern und Sozialversicherungsbeiträge beim Staat landet. 43 % heißt: Von je 100 Euro, die im Land erwirtschaftet werden, gehen 43 Euro als Abgaben an Staat und Sozialversicherung. Gebühren für bestimmte Leistungen zählen nicht dazu.",
@@ -9970,7 +9970,7 @@
     }
    ],
    "bestandEU": 451.99,
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "zustaendig": "kaum",
    "seit": null,
    "erklaerung": "Um wie viel Prozent die Einwohnerzahl im Vergleich zum Vorjahr (jeweils zum 1. Jänner) gewachsen oder geschrumpft ist. Das Wachstum entsteht aus Geburten, Sterbefällen und der Zuwanderung abzüglich der Abwanderung. Die Einwohnerzahl selbst steht darunter.",
@@ -12999,6 +12999,1669 @@
    "zustaendig": "teils",
    "seit": "2026-12-16",
    "erklaerung": "Wie teuer für Restaurants und Beherbergung im Land im Vergleich zum EU-Durchschnitt sind. 100 ist der EU-Schnitt, 120 heißt: 20 % teurer als im Schnitt. Es werden die Preise desselben Warenkorbs verglichen, nicht die Teuerung. Ohne Wertung, weil hohe Preise oft mit hohen Einkommen einhergehen. Jahreswert von Eurostat.",
+   "gruppe": "Preise und Kosten"
+  },
+  {
+   "id": "kerninflation",
+   "name": "Kerninflation",
+   "pfeilModus": "wert",
+   "typ": "niedrig",
+   "dez": 1,
+   "suffix": " %",
+   "diffEinheit": "%",
+   "hinweis": "Zählt im Durchschnittsranking zusammen mit der Inflation als eine Kennzahl (Mittel der beiden Plätze).",
+   "umfrage": null,
+   "umstritten": false,
+   "trendNeutral": false,
+   "schwelle": 0.1,
+   "schwelleArt": "relativ",
+   "datensatz": "prc_hicp_minr",
+   "datensaetze": [
+    "prc_hicp_minr"
+   ],
+   "quelleName": null,
+   "quelleUrl": null,
+   "berechnung": null,
+   "zusatz": null,
+   "takt": "monat",
+   "einheit": "% Veränderung der Verbraucherpreise ohne Energie, Lebensmittel, Alkohol und Tabak zum Vorjahresmonat",
+   "rangText": "Platz 1 = niedrigste Kerninflation",
+   "periode": "2026-11",
+   "vorherPeriode": "2026-08",
+   "anzahlLaender": 27,
+   "alter": 1,
+   "warnung": null,
+   "oesterreich": {
+    "wert": 2.9,
+    "rang": 15,
+    "rangMid": 15,
+    "wertVorher": 2.8,
+    "rangVorher": 13,
+    "schnitt": 2.9,
+    "schnittVorher": 3,
+    "veraenderung": -0.1,
+    "richtung": "stabil",
+    "urteil": "unverändert"
+   },
+   "eu": 2.6,
+   "euMittelwert": false,
+   "beste": {
+    "code": "SE",
+    "name": "Schweden",
+    "value": 0.6,
+    "rank": 1,
+    "rankMid": 1,
+    "richtung": "sinkend",
+    "urteil": "besser",
+    "wertJetzt": 0.733,
+    "wertVorher": 1.2,
+    "rankStart": 6,
+    "rankStartMid": 7.5
+   },
+   "schlechteste": {
+    "code": "RO",
+    "name": "Rumänien",
+    "value": 7.1,
+    "rank": 27,
+    "rankMid": 27,
+    "richtung": "sinkend",
+    "urteil": "besser",
+    "wertJetzt": 7.133,
+    "wertVorher": 8.567,
+    "rankStart": 25,
+    "rankStartMid": 25
+   },
+   "rangVerlauf": [
+    {
+     "t": "2016-12",
+     "rang": 26,
+     "n": 27
+    },
+    {
+     "t": "2017-01",
+     "rang": 25,
+     "n": 27
+    },
+    {
+     "t": "2017-02",
+     "rang": 25,
+     "n": 27
+    },
+    {
+     "t": "2017-03",
+     "rang": 26,
+     "n": 27
+    },
+    {
+     "t": "2017-04",
+     "rang": 23,
+     "n": 27
+    },
+    {
+     "t": "2017-05",
+     "rang": 26,
+     "n": 27
+    },
+    {
+     "t": "2017-06",
+     "rang": 26,
+     "n": 27
+    },
+    {
+     "t": "2017-07",
+     "rang": 25,
+     "n": 27
+    },
+    {
+     "t": "2017-08",
+     "rang": 25,
+     "n": 27
+    },
+    {
+     "t": "2017-09",
+     "rang": 26,
+     "n": 27
+    },
+    {
+     "t": "2017-10",
+     "rang": 26,
+     "n": 27
+    },
+    {
+     "t": "2017-11",
+     "rang": 25,
+     "n": 27
+    },
+    {
+     "t": "2017-12",
+     "rang": 26,
+     "n": 27
+    },
+    {
+     "t": "2018-01",
+     "rang": 26,
+     "n": 27
+    },
+    {
+     "t": "2018-02",
+     "rang": 25,
+     "n": 27
+    },
+    {
+     "t": "2018-03",
+     "rang": 25,
+     "n": 27
+    },
+    {
+     "t": "2018-04",
+     "rang": 25,
+     "n": 27
+    },
+    {
+     "t": "2018-05",
+     "rang": 20,
+     "n": 27
+    },
+    {
+     "t": "2018-06",
+     "rang": 22,
+     "n": 27
+    },
+    {
+     "t": "2018-07",
+     "rang": 20,
+     "n": 27
+    },
+    {
+     "t": "2018-08",
+     "rang": 21,
+     "n": 27
+    },
+    {
+     "t": "2018-09",
+     "rang": 18,
+     "n": 27
+    },
+    {
+     "t": "2018-10",
+     "rang": 20,
+     "n": 27
+    },
+    {
+     "t": "2018-11",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2018-12",
+     "rang": 18,
+     "n": 27
+    },
+    {
+     "t": "2019-01",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2019-02",
+     "rang": 14,
+     "n": 27
+    },
+    {
+     "t": "2019-03",
+     "rang": 14,
+     "n": 27
+    },
+    {
+     "t": "2019-04",
+     "rang": 14,
+     "n": 27
+    },
+    {
+     "t": "2019-05",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2019-06",
+     "rang": 15,
+     "n": 27
+    },
+    {
+     "t": "2019-07",
+     "rang": 13,
+     "n": 27
+    },
+    {
+     "t": "2019-08",
+     "rang": 14,
+     "n": 27
+    },
+    {
+     "t": "2019-09",
+     "rang": 16,
+     "n": 27
+    },
+    {
+     "t": "2019-10",
+     "rang": 16,
+     "n": 27
+    },
+    {
+     "t": "2019-11",
+     "rang": 16,
+     "n": 27
+    },
+    {
+     "t": "2019-12",
+     "rang": 20,
+     "n": 27
+    },
+    {
+     "t": "2020-01",
+     "rang": 21,
+     "n": 27
+    },
+    {
+     "t": "2020-02",
+     "rang": 20,
+     "n": 27
+    },
+    {
+     "t": "2020-03",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2020-04",
+     "rang": 20,
+     "n": 27
+    },
+    {
+     "t": "2020-05",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2020-06",
+     "rang": 20,
+     "n": 27
+    },
+    {
+     "t": "2020-07",
+     "rang": 21,
+     "n": 27
+    },
+    {
+     "t": "2020-08",
+     "rang": 21,
+     "n": 27
+    },
+    {
+     "t": "2020-09",
+     "rang": 21,
+     "n": 27
+    },
+    {
+     "t": "2020-10",
+     "rang": 20,
+     "n": 27
+    },
+    {
+     "t": "2020-11",
+     "rang": 21,
+     "n": 27
+    },
+    {
+     "t": "2020-12",
+     "rang": 21,
+     "n": 27
+    },
+    {
+     "t": "2021-01",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2021-02",
+     "rang": 18,
+     "n": 27
+    },
+    {
+     "t": "2021-03",
+     "rang": 21,
+     "n": 27
+    },
+    {
+     "t": "2021-04",
+     "rang": 20,
+     "n": 27
+    },
+    {
+     "t": "2021-05",
+     "rang": 21,
+     "n": 27
+    },
+    {
+     "t": "2021-06",
+     "rang": 20,
+     "n": 27
+    },
+    {
+     "t": "2021-07",
+     "rang": 20,
+     "n": 27
+    },
+    {
+     "t": "2021-08",
+     "rang": 20,
+     "n": 27
+    },
+    {
+     "t": "2021-09",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2021-10",
+     "rang": 18,
+     "n": 27
+    },
+    {
+     "t": "2021-11",
+     "rang": 14,
+     "n": 27
+    },
+    {
+     "t": "2021-12",
+     "rang": 11,
+     "n": 27
+    },
+    {
+     "t": "2022-01",
+     "rang": 14,
+     "n": 27
+    },
+    {
+     "t": "2022-02",
+     "rang": 14,
+     "n": 27
+    },
+    {
+     "t": "2022-03",
+     "rang": 13,
+     "n": 27
+    },
+    {
+     "t": "2022-04",
+     "rang": 9,
+     "n": 27
+    },
+    {
+     "t": "2022-05",
+     "rang": 12,
+     "n": 27
+    },
+    {
+     "t": "2022-06",
+     "rang": 10,
+     "n": 27
+    },
+    {
+     "t": "2022-07",
+     "rang": 10,
+     "n": 27
+    },
+    {
+     "t": "2022-08",
+     "rang": 10,
+     "n": 27
+    },
+    {
+     "t": "2022-09",
+     "rang": 10,
+     "n": 27
+    },
+    {
+     "t": "2022-10",
+     "rang": 16,
+     "n": 27
+    },
+    {
+     "t": "2022-11",
+     "rang": 15,
+     "n": 27
+    },
+    {
+     "t": "2022-12",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2023-01",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2023-02",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2023-03",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2023-04",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2023-05",
+     "rang": 16,
+     "n": 27
+    },
+    {
+     "t": "2023-06",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2023-07",
+     "rang": 16,
+     "n": 27
+    },
+    {
+     "t": "2023-08",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2023-09",
+     "rang": 18,
+     "n": 27
+    },
+    {
+     "t": "2023-10",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2023-11",
+     "rang": 20,
+     "n": 27
+    },
+    {
+     "t": "2023-12",
+     "rang": 22,
+     "n": 27
+    },
+    {
+     "t": "2024-01",
+     "rang": 22,
+     "n": 27
+    },
+    {
+     "t": "2024-02",
+     "rang": 23,
+     "n": 27
+    },
+    {
+     "t": "2024-03",
+     "rang": 23,
+     "n": 27
+    },
+    {
+     "t": "2024-04",
+     "rang": 22,
+     "n": 27
+    },
+    {
+     "t": "2024-05",
+     "rang": 22,
+     "n": 27
+    },
+    {
+     "t": "2024-06",
+     "rang": 22,
+     "n": 27
+    },
+    {
+     "t": "2024-07",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2024-08",
+     "rang": 18,
+     "n": 27
+    },
+    {
+     "t": "2024-09",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2024-10",
+     "rang": 16,
+     "n": 27
+    },
+    {
+     "t": "2024-11",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2024-12",
+     "rang": 16,
+     "n": 27
+    },
+    {
+     "t": "2025-01",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2025-02",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2025-03",
+     "rang": 14,
+     "n": 27
+    },
+    {
+     "t": "2025-04",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2025-05",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2025-06",
+     "rang": 15,
+     "n": 27
+    },
+    {
+     "t": "2025-07",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2025-08",
+     "rang": 20,
+     "n": 27
+    },
+    {
+     "t": "2025-09",
+     "rang": 21,
+     "n": 27
+    },
+    {
+     "t": "2025-10",
+     "rang": 21,
+     "n": 27
+    },
+    {
+     "t": "2025-11",
+     "rang": 21,
+     "n": 27
+    },
+    {
+     "t": "2025-12",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2026-01",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2026-02",
+     "rang": 18,
+     "n": 27
+    },
+    {
+     "t": "2026-03",
+     "rang": 20,
+     "n": 27
+    },
+    {
+     "t": "2026-04",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2026-05",
+     "rang": 17,
+     "n": 27
+    },
+    {
+     "t": "2026-06",
+     "rang": 19,
+     "n": 27
+    },
+    {
+     "t": "2026-07",
+     "rang": 14,
+     "n": 27
+    },
+    {
+     "t": "2026-08",
+     "rang": 13,
+     "n": 27
+    },
+    {
+     "t": "2026-09",
+     "rang": 16,
+     "n": 27
+    },
+    {
+     "t": "2026-10",
+     "rang": 13,
+     "n": 27
+    },
+    {
+     "t": "2026-11",
+     "rang": 15,
+     "n": 27
+    }
+   ],
+   "rangVergleich": [
+    {
+     "label": "bei Amtsantritt",
+     "t": "2025-03",
+     "rang": 14,
+     "rangMid": 15,
+     "n": 27,
+     "regierung": true
+    }
+   ],
+   "seitStart": {
+    "t": "2025-03",
+    "wert": 2.8,
+    "rang": 14,
+    "rangMid": 15,
+    "n": 27,
+    "schnitt": 3.2,
+    "veraenderung": -0.2,
+    "richtung": "sinkend",
+    "urteil": "besser",
+    "euVeraenderung": -0.1,
+    "euUrteil": "besser"
+   },
+   "seitRegierung": false,
+   "rueckblick": null,
+   "zaehltNicht": false,
+   "laender": [
+    {
+     "code": "SE",
+     "name": "Schweden",
+     "value": 0.6,
+     "rank": 1,
+     "rankMid": 1,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 0.733,
+     "wertVorher": 1.2,
+     "rankStart": 6,
+     "rankStartMid": 7.5
+    },
+    {
+     "code": "DK",
+     "name": "Dänemark",
+     "value": 1.6,
+     "rank": 2,
+     "rankMid": 3,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 1.967,
+     "wertVorher": 2.7,
+     "rankStart": 1,
+     "rankStartMid": 1.5
+    },
+    {
+     "code": "LU",
+     "name": "Luxemburg",
+     "value": 1.6,
+     "rank": 2,
+     "rankMid": 3,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 1.967,
+     "wertVorher": 1.867,
+     "rankStart": 1,
+     "rankStartMid": 1.5
+    },
+    {
+     "code": "CY",
+     "name": "Zypern",
+     "value": 1.6,
+     "rank": 2,
+     "rankMid": 3,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 2.933,
+     "wertVorher": 3.767,
+     "rankStart": 6,
+     "rankStartMid": 7.5
+    },
+    {
+     "code": "FR",
+     "name": "Frankreich",
+     "value": 1.7,
+     "rank": 5,
+     "rankMid": 5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 1.8,
+     "wertVorher": 1.3,
+     "rankStart": 4,
+     "rankStartMid": 4.5
+    },
+    {
+     "code": "FI",
+     "name": "Finnland",
+     "value": 1.8,
+     "rank": 6,
+     "rankMid": 6,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 1.533,
+     "wertVorher": 1.467,
+     "rankStart": 12,
+     "rankStartMid": 12.5
+    },
+    {
+     "code": "SI",
+     "name": "Slowenien",
+     "value": 1.9,
+     "rank": 7,
+     "rankMid": 7,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 2.033,
+     "wertVorher": 2.533,
+     "rankStart": 12,
+     "rankStartMid": 12.5
+    },
+    {
+     "code": "IT",
+     "name": "Italien",
+     "value": 2,
+     "rank": 8,
+     "rankMid": 8,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 2.067,
+     "wertVorher": 1.733,
+     "rankStart": 4,
+     "rankStartMid": 4.5
+    },
+    {
+     "code": "DE",
+     "name": "Deutschland",
+     "value": 2.3,
+     "rank": 9,
+     "rankMid": 9.5,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 2.367,
+     "wertVorher": 2.567,
+     "rankStart": 14,
+     "rankStartMid": 15
+    },
+    {
+     "code": "SK",
+     "name": "Slowakei",
+     "value": 2.3,
+     "rank": 9,
+     "rankMid": 9.5,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 2.833,
+     "wertVorher": 3.567,
+     "rankStart": 27,
+     "rankStartMid": 27
+    },
+    {
+     "code": "MT",
+     "name": "Malta",
+     "value": 2.5,
+     "rank": 11,
+     "rankMid": 11.5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 2.5,
+     "wertVorher": 2.233,
+     "rankStart": 6,
+     "rankStartMid": 7.5
+    },
+    {
+     "code": "PT",
+     "name": "Portugal",
+     "value": 2.5,
+     "rank": 11,
+     "rankMid": 11.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 2.833,
+     "wertVorher": 2.867,
+     "rankStart": 6,
+     "rankStartMid": 7.5
+    },
+    {
+     "code": "EE",
+     "name": "Estland",
+     "value": 2.6,
+     "rank": 13,
+     "rankMid": 13,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 1.8,
+     "wertVorher": 1.067,
+     "rankStart": 24,
+     "rankStartMid": 24
+    },
+    {
+     "code": "BE",
+     "name": "Belgien",
+     "value": 2.8,
+     "rank": 14,
+     "rankMid": 14,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 2.7,
+     "wertVorher": 3.1,
+     "rankStart": 11,
+     "rankStartMid": 11
+    },
+    {
+     "code": "AT",
+     "name": "Österreich",
+     "value": 2.9,
+     "rank": 15,
+     "rankMid": 15,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 2.933,
+     "wertVorher": 3,
+     "rankStart": 14,
+     "rankStartMid": 15
+    },
+    {
+     "code": "NL",
+     "name": "Niederlande",
+     "value": 3,
+     "rank": 16,
+     "rankMid": 16.5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 2.967,
+     "wertVorher": 2.8,
+     "rankStart": 18,
+     "rankStartMid": 18.5
+    },
+    {
+     "code": "ES",
+     "name": "Spanien",
+     "value": 3,
+     "rank": 16,
+     "rankMid": 16.5,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 3.367,
+     "wertVorher": 3.633,
+     "rankStart": 10,
+     "rankStartMid": 10
+    },
+    {
+     "code": "EL",
+     "name": "Griechenland",
+     "value": 3.1,
+     "rank": 18,
+     "rankMid": 18.5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 4.133,
+     "wertVorher": 3.067,
+     "rankStart": 22,
+     "rankStartMid": 22
+    },
+    {
+     "code": "IE",
+     "name": "Irland",
+     "value": 3.1,
+     "rank": 18,
+     "rankMid": 18.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 3.067,
+     "wertVorher": 3,
+     "rankStart": 3,
+     "rankStartMid": 3
+    },
+    {
+     "code": "HR",
+     "name": "Kroatien",
+     "value": 3.2,
+     "rank": 20,
+     "rankMid": 21.5,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 3.233,
+     "wertVorher": 3.233,
+     "rankStart": 23,
+     "rankStartMid": 23
+    },
+    {
+     "code": "LV",
+     "name": "Lettland",
+     "value": 3.2,
+     "rank": 20,
+     "rankMid": 21.5,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 3.133,
+     "wertVorher": 3.533,
+     "rankStart": 18,
+     "rankStartMid": 18.5
+    },
+    {
+     "code": "PL",
+     "name": "Polen",
+     "value": 3.2,
+     "rank": 20,
+     "rankMid": 21.5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 2.967,
+     "wertVorher": 2.767,
+     "rankStart": 20,
+     "rankStartMid": 20
+    },
+    {
+     "code": "CZ",
+     "name": "Tschechien",
+     "value": 3.2,
+     "rank": 20,
+     "rankMid": 21.5,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 3.1,
+     "wertVorher": 2.767,
+     "rankStart": 14,
+     "rankStartMid": 15
+    },
+    {
+     "code": "LT",
+     "name": "Litauen",
+     "value": 3.5,
+     "rank": 24,
+     "rankMid": 24,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 3.733,
+     "wertVorher": 4,
+     "rankStart": 17,
+     "rankStartMid": 17
+    },
+    {
+     "code": "HU",
+     "name": "Ungarn",
+     "value": 3.8,
+     "rank": 25,
+     "rankMid": 25,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "wertJetzt": 3.7,
+     "wertVorher": 3.667,
+     "rankStart": 26,
+     "rankStartMid": 26
+    },
+    {
+     "code": "BG",
+     "name": "Bulgarien",
+     "value": 4.8,
+     "rank": 26,
+     "rankMid": 26,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "wertJetzt": 4.5,
+     "wertVorher": 4.267,
+     "rankStart": 21,
+     "rankStartMid": 21
+    },
+    {
+     "code": "RO",
+     "name": "Rumänien",
+     "value": 7.1,
+     "rank": 27,
+     "rankMid": 27,
+     "richtung": "sinkend",
+     "urteil": "besser",
+     "wertJetzt": 7.133,
+     "wertVorher": 8.567,
+     "rankStart": 25,
+     "rankStartMid": 25
+    }
+   ],
+   "schweiz": {
+    "wert": 0.9,
+    "periode": "2026-11"
+   },
+   "verlauf": [
+    {
+     "t": "2016-12",
+     "at": 1.6,
+     "eu": 0.8
+    },
+    {
+     "t": "2017-01",
+     "at": 1.6,
+     "eu": 0.8
+    },
+    {
+     "t": "2017-02",
+     "at": 1.8,
+     "eu": 0.8
+    },
+    {
+     "t": "2017-03",
+     "at": 1.8,
+     "eu": 0.7
+    },
+    {
+     "t": "2017-04",
+     "at": 2.2,
+     "eu": 1.2
+    },
+    {
+     "t": "2017-05",
+     "at": 2.2,
+     "eu": 0.9
+    },
+    {
+     "t": "2017-06",
+     "at": 2.2,
+     "eu": 1.2
+    },
+    {
+     "t": "2017-07",
+     "at": 2.1,
+     "eu": 1.2
+    },
+    {
+     "t": "2017-08",
+     "at": 2.1,
+     "eu": 1.2
+    },
+    {
+     "t": "2017-09",
+     "at": 2.5,
+     "eu": 1.1
+    },
+    {
+     "t": "2017-10",
+     "at": 2.3,
+     "eu": 0.9
+    },
+    {
+     "t": "2017-11",
+     "at": 2.2,
+     "eu": 0.9
+    },
+    {
+     "t": "2017-12",
+     "at": 2.2,
+     "eu": 0.9
+    },
+    {
+     "t": "2018-01",
+     "at": 1.9,
+     "eu": 1
+    },
+    {
+     "t": "2018-02",
+     "at": 2.1,
+     "eu": 1
+    },
+    {
+     "t": "2018-03",
+     "at": 2.1,
+     "eu": 1.1
+    },
+    {
+     "t": "2018-04",
+     "at": 1.9,
+     "eu": 0.7
+    },
+    {
+     "t": "2018-05",
+     "at": 1.8,
+     "eu": 1.2
+    },
+    {
+     "t": "2018-06",
+     "at": 1.8,
+     "eu": 0.9
+    },
+    {
+     "t": "2018-07",
+     "at": 1.7,
+     "eu": 1.1
+    },
+    {
+     "t": "2018-08",
+     "at": 1.8,
+     "eu": 1
+    },
+    {
+     "t": "2018-09",
+     "at": 1.6,
+     "eu": 1
+    },
+    {
+     "t": "2018-10",
+     "at": 1.8,
+     "eu": 1.2
+    },
+    {
+     "t": "2018-11",
+     "at": 1.7,
+     "eu": 1
+    },
+    {
+     "t": "2018-12",
+     "at": 1.5,
+     "eu": 1
+    },
+    {
+     "t": "2019-01",
+     "at": 1.7,
+     "eu": 1.2
+    },
+    {
+     "t": "2019-02",
+     "at": 1.3,
+     "eu": 1.1
+    },
+    {
+     "t": "2019-03",
+     "at": 1.4,
+     "eu": 0.9
+    },
+    {
+     "t": "2019-04",
+     "at": 1.6,
+     "eu": 1.4
+    },
+    {
+     "t": "2019-05",
+     "at": 1.7,
+     "eu": 1
+    },
+    {
+     "t": "2019-06",
+     "at": 1.8,
+     "eu": 1.2
+    },
+    {
+     "t": "2019-07",
+     "at": 1.5,
+     "eu": 1
+    },
+    {
+     "t": "2019-08",
+     "at": 1.6,
+     "eu": 1.1
+    },
+    {
+     "t": "2019-09",
+     "at": 1.6,
+     "eu": 1.2
+    },
+    {
+     "t": "2019-10",
+     "at": 1.6,
+     "eu": 1.2
+    },
+    {
+     "t": "2019-11",
+     "at": 1.9,
+     "eu": 1.5
+    },
+    {
+     "t": "2019-12",
+     "at": 2.2,
+     "eu": 1.5
+    },
+    {
+     "t": "2020-01",
+     "at": 2.3,
+     "eu": 1.3
+    },
+    {
+     "t": "2020-02",
+     "at": 2.3,
+     "eu": 1.5
+    },
+    {
+     "t": "2020-03",
+     "at": 2,
+     "eu": 1.3
+    },
+    {
+     "t": "2020-04",
+     "at": 2.1,
+     "eu": 1.1
+    },
+    {
+     "t": "2020-05",
+     "at": 1.5,
+     "eu": 1.2
+    },
+    {
+     "t": "2020-06",
+     "at": 1.8,
+     "eu": 1.2
+    },
+    {
+     "t": "2020-07",
+     "at": 2.6,
+     "eu": 1.5
+    },
+    {
+     "t": "2020-08",
+     "at": 2.1,
+     "eu": 0.9
+    },
+    {
+     "t": "2020-09",
+     "at": 1.8,
+     "eu": 0.7
+    },
+    {
+     "t": "2020-10",
+     "at": 1.8,
+     "eu": 0.7
+    },
+    {
+     "t": "2020-11",
+     "at": 1.8,
+     "eu": 0.7
+    },
+    {
+     "t": "2020-12",
+     "at": 1.6,
+     "eu": 0.7
+    },
+    {
+     "t": "2021-01",
+     "at": 2,
+     "eu": 1.7
+    },
+    {
+     "t": "2021-02",
+     "at": 1.6,
+     "eu": 1.4
+    },
+    {
+     "t": "2021-03",
+     "at": 1.9,
+     "eu": 1.3
+    },
+    {
+     "t": "2021-04",
+     "at": 1.7,
+     "eu": 1.2
+    },
+    {
+     "t": "2021-05",
+     "at": 2.5,
+     "eu": 1.3
+    },
+    {
+     "t": "2021-06",
+     "at": 2.4,
+     "eu": 1.2
+    },
+    {
+     "t": "2021-07",
+     "at": 2.3,
+     "eu": 1
+    },
+    {
+     "t": "2021-08",
+     "at": 2.5,
+     "eu": 1.8
+    },
+    {
+     "t": "2021-09",
+     "at": 2.6,
+     "eu": 2.1
+    },
+    {
+     "t": "2021-10",
+     "at": 2.7,
+     "eu": 2.4
+    },
+    {
+     "t": "2021-11",
+     "at": 2.7,
+     "eu": 2.9
+    },
+    {
+     "t": "2021-12",
+     "at": 2.4,
+     "eu": 3
+    },
+    {
+     "t": "2022-01",
+     "at": 2.8,
+     "eu": 2.8
+    },
+    {
+     "t": "2022-02",
+     "at": 3.6,
+     "eu": 3.3
+    },
+    {
+     "t": "2022-03",
+     "at": 3.6,
+     "eu": 3.6
+    },
+    {
+     "t": "2022-04",
+     "at": 3.9,
+     "eu": 4.1
+    },
+    {
+     "t": "2022-05",
+     "at": 4.7,
+     "eu": 4.5
+    },
+    {
+     "t": "2022-06",
+     "at": 4.9,
+     "eu": 4.6
+    },
+    {
+     "t": "2022-07",
+     "at": 5.1,
+     "eu": 4.9
+    },
+    {
+     "t": "2022-08",
+     "at": 5.4,
+     "eu": 5.2
+    },
+    {
+     "t": "2022-09",
+     "at": 5.8,
+     "eu": 5.7
+    },
+    {
+     "t": "2022-10",
+     "at": 6.8,
+     "eu": 6
+    },
+    {
+     "t": "2022-11",
+     "at": 6.8,
+     "eu": 6
+    },
+    {
+     "t": "2022-12",
+     "at": 7.6,
+     "eu": 6.2
+    },
+    {
+     "t": "2023-01",
+     "at": 7.9,
+     "eu": 6.3
+    },
+    {
+     "t": "2023-02",
+     "at": 8.2,
+     "eu": 6.6
+    },
+    {
+     "t": "2023-03",
+     "at": 8.1,
+     "eu": 6.6
+    },
+    {
+     "t": "2023-04",
+     "at": 8.3,
+     "eu": 6.5
+    },
+    {
+     "t": "2023-05",
+     "at": 7.9,
+     "eu": 6.1
+    },
+    {
+     "t": "2023-06",
+     "at": 7.7,
+     "eu": 6.2
+    },
+    {
+     "t": "2023-07",
+     "at": 7.6,
+     "eu": 6.2
+    },
+    {
+     "t": "2023-08",
+     "at": 7.4,
+     "eu": 5.9
+    },
+    {
+     "t": "2023-09",
+     "at": 6.9,
+     "eu": 5.1
+    },
+    {
+     "t": "2023-10",
+     "at": 6.1,
+     "eu": 4.8
+    },
+    {
+     "t": "2023-11",
+     "at": 6,
+     "eu": 4.1
+    },
+    {
+     "t": "2023-12",
+     "at": 5.9,
+     "eu": 4
+    },
+    {
+     "t": "2024-01",
+     "at": 5.2,
+     "eu": 3.7
+    },
+    {
+     "t": "2024-02",
+     "at": 5,
+     "eu": 3.5
+    },
+    {
+     "t": "2024-03",
+     "at": 4.8,
+     "eu": 3.3
+    },
+    {
+     "t": "2024-04",
+     "at": 4.1,
+     "eu": 3
+    },
+    {
+     "t": "2024-05",
+     "at": 4,
+     "eu": 3.2
+    },
+    {
+     "t": "2024-06",
+     "at": 3.9,
+     "eu": 3.1
+    },
+    {
+     "t": "2024-07",
+     "at": 3.7,
+     "eu": 3.1
+    },
+    {
+     "t": "2024-08",
+     "at": 3.7,
+     "eu": 3
+    },
+    {
+     "t": "2024-09",
+     "at": 3.2,
+     "eu": 2.9
+    },
+    {
+     "t": "2024-10",
+     "at": 3.2,
+     "eu": 2.9
+    },
+    {
+     "t": "2024-11",
+     "at": 3.2,
+     "eu": 2.9
+    },
+    {
+     "t": "2024-12",
+     "at": 3.3,
+     "eu": 2.9
+    },
+    {
+     "t": "2025-01",
+     "at": 3.4,
+     "eu": 2.9
+    },
+    {
+     "t": "2025-02",
+     "at": 3.3,
+     "eu": 2.8
+    },
+    {
+     "t": "2025-03",
+     "at": 2.8,
+     "eu": 2.6
+    },
+    {
+     "t": "2025-04",
+     "at": 3.2,
+     "eu": 2.8
+    },
+    {
+     "t": "2025-05",
+     "at": 2.8,
+     "eu": 2.4
+    },
+    {
+     "t": "2025-06",
+     "at": 2.7,
+     "eu": 2.5
+    },
+    {
+     "t": "2025-07",
+     "at": 3.1,
+     "eu": 2.5
+    },
+    {
+     "t": "2025-08",
+     "at": 3.5,
+     "eu": 2.5
+    },
+    {
+     "t": "2025-09",
+     "at": 3.3,
+     "eu": 2.6
+    },
+    {
+     "t": "2025-10",
+     "at": 3.3,
+     "eu": 2.6
+    },
+    {
+     "t": "2025-11",
+     "at": 3.2,
+     "eu": 2.6
+    },
+    {
+     "t": "2025-12",
+     "at": 3.1,
+     "eu": 2.5
+    },
+    {
+     "t": "2026-01",
+     "at": 2.7,
+     "eu": 2.4
+    },
+    {
+     "t": "2026-02",
+     "at": 2.9,
+     "eu": 2.5
+    },
+    {
+     "t": "2026-03",
+     "at": 3,
+     "eu": 2.4
+    },
+    {
+     "t": "2026-04",
+     "at": 2.9,
+     "eu": 2.4
+    },
+    {
+     "t": "2026-05",
+     "at": 3.4,
+     "eu": 2.7
+    },
+    {
+     "t": "2026-06",
+     "at": 3.3,
+     "eu": 2.6
+    },
+    {
+     "t": "2026-07",
+     "at": 2.9,
+     "eu": 2.7
+    },
+    {
+     "t": "2026-08",
+     "at": 2.8,
+     "eu": 2.6
+    },
+    {
+     "t": "2026-09",
+     "at": 3,
+     "eu": 2.7
+    },
+    {
+     "t": "2026-10",
+     "at": 2.9,
+     "eu": 2.7
+    },
+    {
+     "t": "2026-11",
+     "at": 2.9,
+     "eu": 2.6
+    }
+   ],
+   "geaendert": "2026-12-22",
+   "zustaendig": "teils",
+   "seit": "2026-12-22",
+   "erklaerung": "Um wie viel Prozent die Preise ohne Energie, Lebensmittel, Alkohol und Tabak höher sind als vor einem Jahr (harmonisierte Inflation von Eurostat). Energie und Lebensmittel schwanken stark und hängen oft vom Weltmarkt ab. Die Kerninflation zeigt deshalb besser, wie hartnäckig die Teuerung im Rest der Wirtschaft ist, etwa bei Dienstleistungen. Weniger ist besser.",
    "gruppe": "Preise und Kosten"
   },
   {
@@ -18437,7 +20100,7 @@
      "eu": 6.3806
     }
    ],
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "zustaendig": "teils",
    "seit": null,
    "erklaerung": "Wie stark sich die Preise für gekaufte Wohnungen und Häuser (neu und gebraucht) seit dem Amtsantritt der Regierung verändert haben. Gezeigt wird die Veränderung, nicht der Preis pro Quadratmeter. 10 % heißt: Eine Immobilie kostet im Schnitt 10 % mehr als zu Beginn. Die Preise sind nicht um die Inflation bereinigt.",
@@ -21528,7 +23191,7 @@
     "privat": 0,
     "anteil": 22
    },
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "zustaendig": "kaum",
    "seit": null,
    "erklaerung": "Wie stark die Wirtschaft ohne den Beitrag des Staates gewachsen wäre. Vom Wirtschaftswachstum wird abgezogen, was der Staat selbst durch seine Ausgaben für Verwaltung, Gesundheit und Bildung dazu beigetragen hat. Spart der Staat, steigt der Wert. Das ist eine eigene Berechnung auf Basis von Eurostat-Daten und keine amtliche Kennzahl.",
@@ -30042,7 +31705,7 @@
      "eu": 60
     }
    ],
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "zustaendig": "direkt",
    "seit": null,
    "erklaerung": "Wie hoch die Pensionen der 65- bis 74-Jährigen im Vergleich zu den Einkommen der 50- bis 59-Jährigen sind (Ersatzquote). 60 % heißt: Die Pension beträgt im Schnitt 60 % des Einkommens, das man vor der Pension hatte, vor Steuern.",
@@ -35689,7 +37352,7 @@
      "eu": 75.8617
     }
    ],
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "zustaendig": "teils",
    "seit": null,
@@ -39853,7 +41516,7 @@
      "eu": 786.97
     }
    ],
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "zustaendig": "teils",
    "seit": null,
    "erklaerung": "Wie viele Kilometer jeder Einwohner im Schnitt pro Jahr mit der Bahn fährt (alle Fahrgäste im Land, geteilt durch die Einwohnerzahl). Ein Fahrgast, der 100 km fährt, zählt 100 Kilometer.",
@@ -40805,7 +42468,7 @@
      "eu": 17.44
     }
    ],
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "zustaendig": "teils",
    "seit": null,
@@ -41359,7 +43022,7 @@
      "eu": 29565.4358
     }
    ],
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "zustaendig": "kaum",
    "seit": null,
    "erklaerung": "Wie viel die börsennotierten Unternehmen eines Landes an der Börse zusammen wert sind (Börsenwert aller ihrer Aktien), geteilt durch die Zahl der Einwohner. Gezählt werden Unternehmen mit Sitz im Land, einschließlich Banken und Versicherungen. Die Zahl sagt nicht, wie viel davon den Einwohnern gehört, denn viele Aktien halten Anleger aus dem Ausland.",
@@ -41912,7 +43575,7 @@
      "eu": 74733.7659
     }
    ],
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "zustaendig": "kaum",
    "seit": null,
    "erklaerung": "Wie viel Unternehmen wert sind, die nicht an der Börse gehandelt werden (zum Beispiel Familienunternehmen, GmbHs und Firmen im Staatsbesitz), geteilt durch die Zahl der Einwohner. Weil diese Firmen keinen Börsenkurs haben, schätzen die Statistikämter den Wert nach eigenen Verfahren. Der Vergleich zwischen den Ländern ist deshalb weniger genau als beim Börsenwert.",
@@ -42465,7 +44128,7 @@
      "eu": 104299.2016
     }
    ],
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "zustaendig": "kaum",
    "seit": null,
    "erklaerung": "Der Wert aller Kapitalgesellschaften eines Landes, börsennotiert und nicht börsennotiert zusammen, geteilt durch die Zahl der Einwohner. Der nicht börsennotierte Teil beruht auf Schätzungen der Statistikämter und ist weniger genau als der Börsenwert.",
@@ -58279,7 +59942,7 @@
      "eu": 377.958
     }
    ],
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "zustaendig": "teils",
    "seit": "2026-12-10",
    "erklaerung": "Wie viel Wohnfläche in neuen Wohngebäuden im Jahr je 1.000 Einwohner genehmigt wurde. Genehmigt ist nicht gebaut. Ohne Wertung, weil der Bedarf von Land zu Land verschieden ist.",
@@ -74514,7 +76177,7 @@
      "eu": 177.7776
     }
    ],
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "zustaendig": "teils",
    "seit": null,
    "erklaerung": "Wie viele Menschen pro 100.000 Einwohner in einem Jahr erstmals oder wiederholt einen Antrag auf Asyl stellen. Das zählt Anträge, nicht Entscheidungen und nicht, wie viele Menschen tatsächlich bleiben.",
@@ -76185,7 +77848,7 @@
      "eu": 270.33
     }
    ],
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "zustaendig": "teils",
    "seit": null,
    "erklaerung": "Wie viele Menschen pro 100.000 Einwohner am Monatsende auf eine Entscheidung über ihren Asylantrag im Land warten. Gezählt wird, wo der Antrag gestellt wurde. Wer schon Schutz erhalten hat oder abgelehnt wurde, zählt nicht mehr dazu.",
@@ -77836,7 +79499,7 @@
      "eu": 23.64
     }
    ],
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "zustaendig": "direkt",
    "seit": "2026-12-10",
    "erklaerung": "Wie viele Monate es dauern würde, alle laufenden Asylverfahren zu entscheiden, wenn pro Monat so viele neue Anträge eingehen wie im aktuellen Monat. Das zeigt, wie schnell die Behörden Anträge abarbeiten, unabhängig davon, wie viele Menschen Anträge stellen. Nach einem plötzlichen Anstieg der Anträge steigt der Wert vorübergehend.",
@@ -78863,7 +80526,7 @@
      "eu": 101.53
     }
    ],
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "datenHinweis": "Neuere Daten hat Eurostat noch nicht veröffentlicht (jüngstes Jahr: 2024).",
    "nachtrag": {
     "jahr": 2026,
@@ -83946,7 +85609,7 @@
      "eu": 15.59
     }
    ],
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "zustaendig": "teils",
    "seit": null,
    "erklaerung": "Was ein mittelgroßer Industriebetrieb (2 bis 20 Millionen kWh pro Jahr) ohne Mehrwertsteuer für eine Kilowattstunde Strom bezahlt, in Cent. Die Werte kommen halbjährlich. Verglichen wird mit dem gleichen Halbjahr des Vorjahres. Der Preis ist ein Kostenfaktor für die Unternehmen im Land.",
@@ -87682,7 +89345,7 @@
      "eu": 21.6
     }
    ],
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "zustaendig": "direkt",
    "seit": "2026-12-12",
    "erklaerung": "Wie stark Arbeit mit Abgaben belastet wird: Einkommensteuer, Sozialversicherungsbeiträge (Arbeitnehmer und Arbeitgeber) und Lohnsummenabgaben zusammen, im Verhältnis zur gesamten Wirtschaftsleistung. 28 % heißt: Von je 100 Euro Wirtschaftsleistung gehen 28 Euro als Abgaben auf Arbeit an Staat und Sozialversicherung. Das ist nicht der Steuersatz, den ein einzelner Beschäftigter zahlt.",
@@ -88240,7 +89903,7 @@
      "eu": 1.05
     }
    ],
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "zustaendig": "kaum",
    "seit": "2026-12-09",
    "erklaerung": "Wie stark Menschen und Fachleute Regeln, Verträgen, Polizei und Gerichten eines Landes vertrauen (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung aus vielen Umfragen.",
@@ -88798,7 +90461,7 @@
      "eu": 1.14
     }
    ],
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "zustaendig": "kaum",
    "seit": "2026-12-09",
    "erklaerung": "Wie gut Verwaltung, öffentliche Dienste und die Umsetzung von Politik laut Umfragen und Expertenbewertungen funktionieren (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung.",
@@ -89356,7 +91019,7 @@
      "eu": 1.14
     }
    ],
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "zustaendig": "kaum",
    "seit": "2026-12-09",
    "erklaerung": "Wie stark Menschen laut Umfragen und Expertenbewertungen bei Wahlen mitbestimmen können und Meinungs-, Vereinigungs- und Medienfreiheit genießen (Weltbank, ca. -2,5 bis +2,5). Höher ist besser. Der Wert ist eine Schätzung.",
@@ -89860,7 +91523,7 @@
    "quelle": "Europol, EU Terrorism Situation and Trend Report (TE-SAT) 2025 und 2026",
    "hinweisDaten": "Anzahl der von den Mitgliedstaaten an Europol gemeldeten Anschläge (vollendet, gescheitert und vereitelt) pro Jahr. Länder, die nicht aufgeführt sind, haben keine Anschläge gemeldet (Wert 0).",
    "euGesamt": 45,
-   "geaendert": "2026-12-21",
+   "geaendert": "2026-12-22",
    "zustaendig": "kaum",
    "seit": null,
    "erklaerung": "Wie viele Terroranschläge (vollendete, gescheiterte und von den Behörden vereitelte) ein Land pro Jahr an Europol gemeldet hat, umgerechnet auf 10 Millionen Einwohner. Die Zahlen stammen aus dem jährlichen EU-Lagebericht zum Terrorismus (TE-SAT) und werden von Hand eingetragen. Die Zahlen sind klein, einzelne Anschläge verändern den Platz stark.",
@@ -90120,7 +91783,7 @@
     "richtung": "sinkend",
     "urteil": null
    },
-   "stand": "2026-12-21",
+   "stand": "2026-12-22",
    "quelle": "Statistik Austria, Verbraucherpreisindex (Mikro- und Miniwarenkorb), laut Wirtschaftskammer Österreich",
    "quelleUrl": "https://www.wko.at/statistik/indizes/PreiKoOester.pdf",
    "hinweis": "Der Mikrowarenkorb bildet den täglichen Einkauf ab (etwa 20 Waren und Dienstleistungen wie Brot, Milch, Kaffee, Kraftstoff), der Miniwarenkorb den wöchentlichen Einkauf (etwa 60 Positionen inklusive Haushaltsenergie). Gezeigt wird die Veränderung zum Vorjahresmonat in Prozent. Die Werte werden monatlich aus dem Bericht der Wirtschaftskammer Österreich übernommen, die Statistik Austria als Quelle nennt. Seit 1. Juli 2026 gilt für Grundnahrungsmittel ein Mehrwertsteuersatz von 4,9 statt 10 Prozent, das drückt vor allem den Mikrowarenkorb.",
