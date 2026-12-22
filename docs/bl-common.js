@@ -153,8 +153,10 @@ window.blGesamtNeu = function(B, erg){
   var B = window.BL; if(!B || !Array.isArray(B.indikatoren)) return;
   window.SICHT_BL_N = 0; window.SICHT_BL_X = 0; if(!window.sichtGlobalBLAn()) return;
   var pauseBand = function(){ var mk = function(){ if(document.getElementById("sichtband")) return; var b = document.createElement("div"); b.id = "sichtband"; b.className = "pause"; b.setAttribute("role","status");
-    b.innerHTML = '<span class="bk"><b>Standardansicht</b><span class="bl">: Du siehst gerade die Standardwertung. Deine „Meine Sicht“ ist gespeichert und nur für diesen Besuch ausgeblendet.</span></span><span class="bb"><button type="button" id="sichtbandan">Meine Sicht wieder anzeigen</button></span>';
+    b.innerHTML = '<span class="bk"><b>Standardansicht</b><span class="bl">: Du siehst gerade die Standardwertung. Deine „Meine Sicht“ ist gespeichert und nur für diesen Besuch ausgeblendet.</span></span><span class="bb"><button type="button" id="sichtbandan">Meine Sicht wieder anzeigen</button> <button type="button" id="sichtbandzu" aria-expanded="true">Einklappen ▴</button></span>';
     document.body.insertBefore(b, document.body.firstChild);
+    var zq = document.getElementById("sichtbandzu"), zu = function(z){ b.classList.toggle("zu", z); zq.textContent = z ? "Mehr anzeigen ▾" : "Einklappen ▴"; zq.setAttribute("aria-expanded", String(!z)); try{ sessionStorage.setItem("sichtbandZu", z ? "1" : ""); }catch(e){} };
+    zq.onclick = function(){ zu(!b.classList.contains("zu")); }; try{ if(sessionStorage.getItem("sichtbandZu")==="1") zu(true); }catch(e){}
     document.getElementById("sichtbandan").onclick = function(){ try{ sessionStorage.removeItem("sichtPause"); }catch(e){} location.reload(); }; };
     if(document.body) mk(); else document.addEventListener("DOMContentLoaded", mk); };
   if(window.sichtPausiert && window.sichtPausiert()){ pauseBand(); window.SICHT_PAUSE = 1; return; }

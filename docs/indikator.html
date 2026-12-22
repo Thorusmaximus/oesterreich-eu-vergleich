@@ -15,7 +15,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=ed5d537e">
+<link rel="stylesheet" href="style.css?v=a28cf97c">
 </head>
 <body>
 <main>
@@ -28,7 +28,7 @@
 <script src="deko.js"></script>
 <script src="eu-karte.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=6860c7b2"></script>
+<script src="common.js?v=b3ebf3d2"></script>
 <script>
 var app = document.getElementById("app");
 var id = new URLSearchParams(location.search).get("id");
@@ -215,7 +215,7 @@ function detailProfil(i){
 // Karte „Seit Amtsantritt“ für Kennzahlen nur für Österreich (Insolvenzen, Warenkorb, Parteienförderung, Verurteilungen). Wertung: Seite (nur Insolvenzen) oder die eigene aus „Meine Sicht“.
 function seitAmtKarte(i){
   var s = i.seitStart; if(!s || !D.regierung) return '';
-  var S = {}; try{ S = JSON.parse(localStorage.getItem("sicht")||"{}")||{}; }catch(e){}
+  var S = {}; if(!(window.sichtGlobalAn()&&window.sichtPausiert())) try{ S = JSON.parse(localStorage.getItem("sicht")||"{}")||{}; }catch(e){}
   var d = S[i.id], eigen = (d==="h"||d==="n") && s.richtung, u = eigen ? (s.richtung==="stabil" ? "unverändert" : ((s.richtung==="steigend") === (d==="h") ? "besser" : "schlechter")) : (s.urteil||null);
   var p1 = function(v){ return v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1}); }, pp = function(v){ return (v>0?"+":v<0?"−":"±")+Math.abs(v).toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1})+" Prozentpunkte"; };
   var z, kopf, note = '';

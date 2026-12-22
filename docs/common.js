@@ -272,6 +272,8 @@ window.zstBadge=function(i){ var z=i&&i.zustaendig, t=window.ZST_TEXT[z]; return
 
 // Zusammengelegte Kennzahlen im Ranking (zählen als eine Kennzahl, Mittel der Plätze). Einzige Definition: Startseite und Methodikseite lesen sie von hier.
 // wahl: In „Meine Sicht“ sind die ungewerteten Mitglieder zusätzlich als Ganzes wählbar (nur wenn für alle dieselbe Richtung sinnvoll ist).
+// teil: Besteht eine angezeigte Gruppe nur aus diesen Teilwerten, heißt sie wie „wahl“, damit nicht zweimal derselbe Name in einer Liste steht.
+window.gruppenName = function(g, mem){ return g.teil && mem.every(function(x){ return g.teil.indexOf(x.id)>=0; }) ? g.wahl : g.name; };
 // alle:true = auch ausgeblendete Mitglieder (Daten vor 2025) bleiben in der Gruppe.
 window.RANKGRUPPEN = [
       {id:"verkehr",name:"Öffentlicher Verkehr",ids:["bahn","oepnv"]},
@@ -280,11 +282,11 @@ window.RANKGRUPPEN = [
       {id:"einkommen",name:"Einkommen",ids:["einkommen","durchschnittseinkommen","kaufkraft"]},
       {id:"armut",name:"Armut",ids:["armut","ausgrenzung","altersarmut"]},
       {id:"vermoegen",name:"Nettovermögen",ids:["nettovermoegen","nettovermoegenMedian"]},
-      {id:"inflation",name:"Inflation",ids:["inflation","kerninflation","inflationLebensmittel","inflationWohnen","inflationVerkehr"],wahl:"Inflation: Teilwerte"},
+      {id:"inflation",name:"Inflation",ids:["inflation","kerninflation","inflationLebensmittel","inflationWohnen","inflationVerkehr"],wahl:"Inflation: Teilwerte",teil:["kerninflation","inflationLebensmittel","inflationWohnen","inflationVerkehr"]},
       {id:"bip",name:"Wirtschaftswachstum (BIP)",ids:["wachstum","wachstum-pro-kopf"]},
       {id:"eigentum",name:"Eigentumsdelikte",ids:["raub","einbruch"]},
       {id:"wirtschaftskrim",name:"Wirtschaftskriminalität",ids:["korruption","bestechung","geldwaesche"]},
-      {id:"arbeitsmarkt",name:"Arbeitsmarkt",ids:["arbeitslosigkeit","alNat","alEU","alNichtEU","beschaeftigung","beschaeftigung5564","jugendarbeitslosigkeit","neet","langzeitAL"],wahl:"Arbeitslosenquote nach Staatsbürgerschaft"},
+      {id:"arbeitsmarkt",name:"Arbeitsmarkt",ids:["arbeitslosigkeit","alNat","alEU","alNichtEU","beschaeftigung","beschaeftigung5564","jugendarbeitslosigkeit","neet","langzeitAL"],wahl:"Arbeitslosenquote nach Staatsbürgerschaft",teil:["alNat","alEU","alNichtEU"]},
       {id:"gesundheit",name:"Lebenserwartung und Gesundheit",ids:["lebenserwartung","gesundeJahre","vermeidbareSterblichkeit"]},
       {id:"wohnen",name:"Wohnen",ids:["mieten","wohnkosten","ueberbelegung","eigentumsquote","verguenstigtesWohnen"]},
       {id:"frauenmaenner",name:"Unterschiede Frauen und Männer",ids:["beschaeftigungsluecke","genderPayGap"],alle:true},
@@ -379,8 +381,10 @@ window.sichtUmrechnen = function(i, d){
   // Kennzahlen, die die Seite wertet und die man in „Meine Sicht“ ausschließen kann („zählt nicht“)
   window.sichtGewOK = function(i){ return (i.typ==="hoch"||i.typ==="niedrig") && !i.trendNeutral && !i.zaehltNicht && !i.sichtOrig && !i.ausgeblendet && i.oesterreich && i.oesterreich.rang && i.anzahlLaender; };
   var pauseBand = function(){ var mk = function(){ if(document.getElementById("sichtband")) return; var b = document.createElement("div"); b.id = "sichtband"; b.className = "pause"; b.setAttribute("role","status");
-    b.innerHTML = '<span class="bk"><b>Standardansicht</b><span class="bl">: Du siehst gerade die Standardwertung. Deine „Meine Sicht“ ist gespeichert und nur für diesen Besuch ausgeblendet.</span></span><span class="bb"><button type="button" id="sichtbandan">Meine Sicht wieder anzeigen</button></span>';
+    b.innerHTML = '<span class="bk"><b>Standardansicht</b><span class="bl">: Du siehst gerade die Standardwertung. Deine „Meine Sicht“ ist gespeichert und nur für diesen Besuch ausgeblendet.</span></span><span class="bb"><button type="button" id="sichtbandan">Meine Sicht wieder anzeigen</button> <button type="button" id="sichtbandzu" aria-expanded="true">Einklappen ▴</button></span>';
     document.body.insertBefore(b, document.body.firstChild);
+    var zq = document.getElementById("sichtbandzu"), zu = function(z){ b.classList.toggle("zu", z); zq.textContent = z ? "Mehr anzeigen ▾" : "Einklappen ▴"; zq.setAttribute("aria-expanded", String(!z)); try{ sessionStorage.setItem("sichtbandZu", z ? "1" : ""); }catch(e){} };
+    zq.onclick = function(){ zu(!b.classList.contains("zu")); }; try{ if(sessionStorage.getItem("sichtbandZu")==="1") zu(true); }catch(e){}
     document.getElementById("sichtbandan").onclick = function(){ try{ sessionStorage.removeItem("sichtPause"); }catch(e){} location.reload(); }; };
     if(document.body) mk(); else document.addEventListener("DOMContentLoaded", mk); };
   if(!window.sichtGlobalAn()) return;

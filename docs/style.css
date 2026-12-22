@@ -1202,3 +1202,4 @@ body.hatdirty .sichtbar{bottom:calc(var(--dh,90px) + 14px)}
 .bwdn{flex-wrap:nowrap}.bwdn svg{width:168px;height:160px;max-width:168px}.bwdn .note{margin:0}
 .bwdn .dz{font-size:15px;font-weight:700;fill:var(--mut)}.bwdn .dz.good{fill:var(--good)}.bwdn .dz.bad{fill:var(--bad)}
 .avgr .avgbasis{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.avgr .avgbasis button{margin:0}
+@media(max-width:700px){#sichtband.pause.zu #sichtbandan{display:none}#sichtband.pause.zu>.bk{flex:1 1 auto}}
