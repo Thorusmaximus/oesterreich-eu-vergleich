@@ -62,8 +62,24 @@
     return '<svg class="spark" viewBox="0 0 '+W+' '+H+'" width="100" height="24" role="img" aria-label="Verlauf der letzten Jahre"><polyline points="'+pts.map(function(q){ return q[0].toFixed(1)+','+q[1].toFixed(1); }).join(" ")+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/><circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="2.2" fill="currentColor"/></svg>';
   }
   window.symbolFuer=function(id,gr,groesse){ var h=svg(T[id]||G[gr]||'kurs','ico'); return groesse? h.replace(/width="22" height="22"/,'width="'+groesse+'" height="'+groesse+'"'):h; };
+  // Verlauf im Stil der Trendwenden: grau vor dem Amtsantritt, danach farbig (nur mit Wertung), gestrichelte Linie beim Amtsantritt.
+  // Damit kleine Schwankungen nicht groß aussehen, umfasst die Höhe mindestens das Sechsfache der Schwelle, ab der eine Änderung zählt.
+  function verlaufBild(i){
+    var R=(window.DATEN||{}).regierung, a=i.oesterreich; if(!R || !a || a.wert==null || !i.takt || !window.setzeEinheit) return "";
+    var v=(i.verlauf||[]).filter(function(p){ return p && p.at!=null && p.t; }), y=+R.start.slice(0,4), m=+R.start.slice(5,7);
+    var st=(i.seitStart&&i.seitStart.t) || {monat:R.start.slice(0,7),quartal:y+"-Q"+Math.ceil(m/3),halbjahr:y+"-S"+(m<=6?1:2),jahr:String(y-1)}[i.takt], ab=String(y-5); if(!st) return "";
+    v=v.filter(function(p){ return p.t.slice(0,4)>=ab; }); if(v.length<3) return "";
+    var s=-1; v.forEach(function(p,k){ if(p.t<=st) s=k; }); if(s<0) return "";
+    var n=v.length, w=v.map(function(p){ return p.at; }), mn=Math.min.apply(null,w), mx=Math.max.apply(null,w), sp=Math.max(mx-mn,6*(i.schwelle||0))||1, mi=(mx+mn)/2, W=150, H=34;
+    var x=function(k){ return (2+k/(n-1)*(W-4)).toFixed(1); }, yy=function(q){ return (H/2-(q-mi)/sp*(H-8)).toFixed(1); }, pts=function(p,q){ var r=[]; for(var k=p;k<=q;k++) r.push(x(k)+","+yy(w[k])); return r.join(" "); };
+    var u=i.seitStart&&i.seitStart.urteil, ton=(i.typ && i.typ!=="neutral" && !i.trendNeutral) ? (u==="besser"?"good":u==="schlechter"?"bad":"neu") : "neu";
+    setzeEinheit(i); var en=false; try{ en=localStorage.getItem("lang")==="en"; }catch(e){}
+    var svgT='<svg class="spk tv" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="'+(en?"Trend since ":"Verlauf seit ")+v[0].t.slice(0,4)+(en?", dashed line: government took office":", gestrichelte Linie: Amtsantritt")+'">'+(s<n-1?'<line x1="'+x(s)+'" x2="'+x(s)+'" y1="1" y2="'+(H-1)+'" class="spka"/>':'')+(s>0?'<polyline points="'+pts(0,s)+'" class="spkb"/>':'')+(s<n-1?'<polyline points="'+pts(s,n-1)+'" class="spkc '+ton+'"/>':'')+'</svg>';
+    return '<div class="spanne tvb">'+svgT+'<div class="spz tvz"><span>'+v[0].t.slice(0,4)+'</span><b>'+window.f(a.wert)+(window.SUF||"")+'</b></div></div>';
+  }
   // Positionsstreifen: wo Österreich zwischen dem ersten und letzten Land liegt, dazu Erster, Letzter und EU-Schnitt
   function spanne(i){
+    var vl=verlaufBild(i); if(vl) return vl;
     var L=(i.laender||[]).filter(function(c){ return c && c.rank!=null && c.value!=null && c.name; }), a=i.oesterreich;
     if(L.length<8 || !a || a.wert==null || a.rang==null || !i.anzahlLaender || !window.setzeEinheit || !window.f) return "";
     L.sort(function(x,y){ return x.rank-y.rank; });

@@ -15,7 +15,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=fde60bb5">
+<link rel="stylesheet" href="style.css?v=246eb4d4">
 </head>
 <body>
 <main>
@@ -29,7 +29,7 @@
 <script src="deko.js"></script>
 <script src="eu-karte.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=0f5c9712"></script>
+<script src="common.js?v=4fd2a9d4"></script>
 <script>
 var app = document.getElementById("app");
 var id = new URLSearchParams(location.search).get("id");
@@ -212,7 +212,7 @@ function detailProfil(i){
   h += '<div class="card"><p class="note">'+i.hinweisDaten+'</p></div><p class="note">Stand der Eingabe: '+datum(i.stand)+'. Kein EU-Vergleich.</p>';
   app.innerHTML = h;
 }
-// Karte „Seit Amtsantritt“ für Kennzahlen nur für Österreich (Insolvenzen, Warenkorb, Parteienförderung, Verurteilungen). Wertung: Seite (nur Insolvenzen) oder die eigene aus „Meine Sicht“.
+// Karte „Seit Amtsantritt“ für Kennzahlen nur für Österreich (Insolvenzen, Warenkorb, Parteienförderung, Verurteilungen). Wertung nur aus „Meine Sicht“.
 function seitAmtKarte(i){
   var s = i.seitStart; if(!s || !D.regierung) return '';
   var S = {}; if(!(window.sichtGlobalAn()&&window.sichtPausiert())) try{ S = JSON.parse(localStorage.getItem("sicht")||"{}")||{}; }catch(e){}
@@ -234,7 +234,7 @@ function seitAmtKarte(i){
     z = '';
     note = 'Verglichen wird '+s.t+' (letztes volles Jahr vor dem Amtsantritt) mit '+i.periode+(s.hochrechnung?' (Hochrechnung, das Jahr ist noch nicht vorbei)':'')+'. Ein Unterschied unter '+(i.id==="verurteilungen"?'5':'3')+' % gilt als unverändert.';
   }
-  var wert = u ? (eigen ? 'Nach deiner Wertung: <b class="'+urteilCls(u)+'">'+trendWort(u,i)+'</b>.' : 'Weniger Insolvenzen gelten als besser: <b class="'+urteilCls(u)+'">'+trendWort(u,i)+'</b>.')
+  var wert = u ? 'Nach deiner Wertung: <b class="'+urteilCls(u)+'">'+trendWort(u,i)+'</b>.'
     : 'Ohne Wertung der Seite. In „Meine Sicht“ unter „Erweiterte Einstellungen“ kannst du festlegen, was für dich besser ist.';
   return '<div class="card"><h2>Seit Amtsantritt'+infoIcon(note+' Amtsantritt: '+datum(D.regierung.start)+' ('+D.regierung.parteien+').')+'</h2>'
     + '<div class="v '+urteilCls(u)+'"><span class="ar" aria-hidden="true">'+pfeil(s.richtung)+'</span> '+kopf+'</div>'+z
@@ -250,10 +250,10 @@ function detailInsolvenz(i){
      + '<div><div class="k">Platz seit '+i.ersteJahr+'</div><div class="v">Platz '+a.platzHoechste+' von '+i.anzahlJahre+'</div><div class="k">'+infoIcon('Platz 1 = Jahr mit den meisten Insolvenzen.')+'</div></div>'
      + '<div><div class="k">Vorjahr ('+i.vorherPeriode+')</div><div class="v">'+zahl(a.wertVorher)+'</div></div>'
      + '<div><div class="k">Durchschnitt '+i.ersteJahr+' bis '+i.periode+'</div><div class="v">'+zahl(a.schnitt)+'</div></div>'
-     + '<div><div class="k">Höchster Wert</div><div class="v bad">'+zahl(a.hoechstes.wert)+'</div><div class="k">'+a.hoechstes.jahr+'</div></div>'
-     + '<div><div class="k">Niedrigster Wert</div><div class="v good">'+zahl(a.niedrigstes.wert)+'</div><div class="k">'+a.niedrigstes.jahr+'</div></div>'
+     + '<div><div class="k">Höchster Wert</div><div class="v">'+zahl(a.hoechstes.wert)+'</div><div class="k">'+a.hoechstes.jahr+'</div></div>'
+     + '<div><div class="k">Niedrigster Wert</div><div class="v">'+zahl(a.niedrigstes.wert)+'</div><div class="k">'+a.niedrigstes.jahr+'</div></div>'
      + '</div></div>';
-  h += '<div class="card"><h2>Trend gegenüber dem Vorjahr'+infoIcon('Weniger Insolvenzen gelten als besser. Eine Veränderung unter 3 % wird als unverändert gewertet. Grün = besser, rot = schlechter.')+'</h2><div class="v '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(a.richtung)+'</span> '+trendWort(a.urteil,i)+' <span class="k">('+prozent(a.veraenderungProzent)+', '+zahl(a.wertVorher)+' auf '+zahl(a.wert)+')</span></div>'
+  h += '<div class="card"><h2>Trend gegenüber dem Vorjahr'+infoIcon('Eine Veränderung unter 3 % gilt als unverändert. Ohne Wertung, wie der EU-Vergleich der Insolvenzen: Ein Anstieg kann auch ein Aufholen nach den Corona-Hilfen sein.')+'</h2><div class="v '+urteilCls(a.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(a.richtung)+'</span> '+trendWort(a.urteil,i)+' <span class="k">('+prozent(a.veraenderungProzent)+', '+zahl(a.wertVorher)+' auf '+zahl(a.wert)+')</span></div>'
      + (hj ? '<div class="v '+urteilCls(hj.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(hj.richtung)+'</span> 1. Halbjahr '+hj.jahr+': '+trendWort(hj.urteil)+' <span class="k">('+prozent(hj.veraenderungProzent)+', '+zahl(hj.wertVorher)+' auf '+zahl(hj.wert)+' im Vergleich zum 1. Halbjahr '+hj.vorjahr+')</span></div>' : '')
      + '</div>';
   h += seitAmtKarte(i);

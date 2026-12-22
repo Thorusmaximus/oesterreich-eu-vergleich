@@ -192,7 +192,7 @@ window.sichtInit = function(){
       var z1 = function(v){ return v.toLocaleString("de-DE"); }, p1 = function(v){ return (v>0?"+":"")+v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1})+" %"; };
       var beschr = function(i){ var t = i.seitStart; if(i.id==="warenkorb") return 'Mikrowarenkorb, Teuerung zum Vorjahresmonat: '+p1(t.mikro.wert)+' (März 2025) → '+p1(t.mikro.wertJetzt);
         if(i.id==="parteifoerderung") return 'Parteienförderung '+t.t+' (ohne Sonderförderung) → '+i.periode+': '+(t.sonder?t.wertVergleich:t.wert).toLocaleString("de-DE",{minimumFractionDigits:1})+' → '+t.wertJetzt.toLocaleString("de-DE",{minimumFractionDigits:1})+' Mio. € ('+p1(t.veraenderungProzent)+')';
-        return t.t+' → '+i.periode+': '+z1(t.wert)+' → '+z1(t.wertJetzt)+' ('+p1(t.veraenderungProzent)+')'+(i.id==="insolvenzen"?'. Die Seite wertet: weniger ist besser':''); };
+        return t.t+' → '+i.periode+': '+z1(t.wert)+' → '+z1(t.wertJetzt)+' ('+p1(t.veraenderungProzent)+')'; };
       var zA = function(i){ var d = S[i.id]||"", tr = (d==="h"||d==="n") ? atTr(i,d) : null;
         return '<div class="sichtz sichtat" data-id="'+esc(i.id)+'"'+(d?' data-gew="1"':'')+'><a href="indikator.html?id='+encodeURIComponent(i.id)+'">'+esc(i.name)+'</a><span class="note sichtmass">'+esc(beschr(i))+'</span>'+knoepfe(d,"data-d")
           + (tr ? '<span class="note sichtinfo">Seit Amtsantritt: '+(tr==="gleich" ? "Wert nahezu unverändert" : tr==="besser" ? '<b class="good">zu deinen Gunsten verändert</b>' : '<b class="bad">zu deinen Ungunsten verändert</b>')+'.</span>' : '')+'</div>'; };

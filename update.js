@@ -98,7 +98,7 @@ const ERKLAERUNG = {
   zinsen: "Welche Zinsen ein Staat am Markt für zehnjährige Anleihen zahlen muss. Höhere Zinsen heißen, dass Geldgeber mehr Risiko sehen, und sie verteuern neue Schulden.",
   beschaeftigungsluecke: "Um wie viel Prozent die Beschäftigungsquote der Männer (20 bis 64 Jahre) über der der Frauen liegt. Hinter der Lücke stehen viele Gründe, zum Beispiel Kinderbetreuung, Teilzeit und persönliche Entscheidungen, deshalb steht sie ohne Wertung.",
   energieintensitaet: "Wie viel Energie eine Volkswirtschaft für einen Euro Wirtschaftsleistung braucht (kaufkraftbereinigt). Weniger ist effizienter. Länder mit viel Schwerindustrie haben es dabei strukturell schwerer.",
-  kinderbetreuung: "Wie viele von 100 Kindern unter 3 Jahren mindestens 25 Stunden pro Woche in formaler Betreuung sind, etwa in Krippe, Kindergruppe oder bei Tageseltern. Ein höherer Wert ist besser, weil Eltern leichter arbeiten können und Kinder früh gefördert werden. Befragung (EU-SILC).",
+  kinderbetreuung: "Wie viele von 100 Kindern unter 3 Jahren mindestens 25 Stunden pro Woche in formaler Betreuung sind, etwa in Krippe, Kindergruppe oder bei Tageseltern. Befragung (EU-SILC).",
   wartezeitVerzicht: "Wie viele von 100 Menschen ab 16 Jahren in den letzten zwölf Monaten auf nötige ärztliche Untersuchungen verzichtet haben, weil die Wartezeit zu lang war. Ein niedriger Wert ist besser. Die Zahl ist ein Teil von „Verzicht auf Arztbesuch“, im Durchschnittsranking zählen beide zusammen als eine Kennzahl. Befragung (EU-SILC).",
   verguenstigtesWohnen: "Wie viele von 100 Menschen zur Miete wohnen, aber nur einen reduzierten Preis zahlen oder mietfrei wohnen. Dazu zählen unter anderem Gemeinde- und geförderte Wohnungen, aber auch mietfreies Wohnen bei Verwandten. Ohne Wertung, weil es nur eine Näherung für „geförderte Wohnungen“ ist.",
   verfahrensdauer: "Wie viele Tage ein Zivil- oder Handelsstreit im Schnitt in erster Instanz bis zum Urteil braucht (Daten 2023, EU Justice Scoreboard). Kürzer ist besser, weil Betroffene schneller Rechtssicherheit haben. Zypern, Irland und die Niederlande melden keine Werte.",
@@ -135,8 +135,8 @@ const ERKLAERUNG = {
   "wachstum-pro-kopf": "Wie viel die Wirtschaft pro Einwohner gewachsen ist, ohne Preissteigerungen. Das zeigt, ob jeder Einzelne im Durchschnitt mehr erwirtschaftet. Das ist ein anderes Bild als das Gesamtwachstum: Wächst die Wirtschaft um 1 %, die Bevölkerung aber um 1,5 %, ist es pro Kopf ein Rückgang.",
   lebenshaltung: "Wie teuer das Leben in einem Land im Vergleich zum EU-Durchschnitt ist. Der EU-Durchschnitt ist 100. Bei 120 sind die Preise für einen typischen Warenkorb um 20 % höher als im EU-Schnitt, bei 80 um 20 % niedriger. Der Wert zeigt das Preisniveau und nicht, wie schnell die Preise steigen. Das zeigt die Inflation.",
   strompreis: "Was ein normaler Haushalt (2.500 bis 5.000 kWh Verbrauch pro Jahr) inklusive Steuern und Abgaben für eine Kilowattstunde Strom bezahlt, in Cent. Die Werte kommen halbjährlich. Verglichen wird mit dem gleichen Halbjahr des Vorjahres, damit Jahreszeiten den Vergleich nicht verzerren.",
-  heizoel: "Was ein Liter Heizöl im Schnitt kostet, in Cent, inklusive Steuern. Die Werte kommen aus dem Weekly Oil Bulletin der EU-Kommission und sind der Monatsdurchschnitt der gemeldeten Wochenpreise. Ein niedrigerer Preis ist besser.",
-  gaspreis: "Was eine Kilowattstunde Erdgas für einen Haushalt mit durchschnittlichem Verbrauch inklusive Steuern und Abgaben kostet, in Cent (Halbjahreswerte). Fernwärme ist nicht erfasst. Ein niedrigerer Preis ist besser.",
+  heizoel: "Was ein Liter Heizöl im Schnitt kostet, in Cent, inklusive Steuern. Die Werte kommen aus dem Weekly Oil Bulletin der EU-Kommission und sind der Monatsdurchschnitt der gemeldeten Wochenpreise.",
+  gaspreis: "Was eine Kilowattstunde Erdgas für einen Haushalt mit durchschnittlichem Verbrauch inklusive Steuern und Abgaben kostet, in Cent (Halbjahreswerte). Fernwärme ist nicht erfasst.",
   "strompreis-industrie": "Was ein mittelgroßer Industriebetrieb (2 bis 20 Millionen kWh pro Jahr) ohne Mehrwertsteuer für eine Kilowattstunde Strom bezahlt, in Cent. Die Werte kommen halbjährlich. Verglichen wird mit dem gleichen Halbjahr des Vorjahres. Der Preis ist ein Kostenfaktor für die Unternehmen im Land.",
   immobilien: "Wie stark sich die Preise für gekaufte Wohnungen und Häuser (neu und gebraucht) seit dem Amtsantritt der Regierung verändert haben. Gezeigt wird die Veränderung, nicht der Preis pro Quadratmeter. 10 % heißt: Eine Immobilie kostet im Schnitt 10 % mehr als zu Beginn. Die Preise sind nicht um die Inflation bereinigt.",
   einkommen: "Das mittlere Einkommen: Die eine Hälfte der Menschen im Land hat weniger, die andere mehr als diesen Betrag. Gemeint ist das Nettoeinkommen nach Steuern und Abgaben, einschließlich Pensionen und Sozialleistungen, je Person. Haushalte werden nach ihrer Größe gewichtet. Es ist kein reiner Lohn. Die Erhebung beschreibt das Einkommen des Vorjahres. Der Trend wird um die Inflation bereinigt: Das Einkommen muss stärker steigen als die Preise, damit er als besser gilt.",
@@ -233,8 +233,8 @@ const INDICATORS = [
     alternativen: [ { dataset: "namq_10_a10", filter: "nace_r2=B-E&na_item=B1G&unit=CLV_PCH_SM&s_adj=SCA" }, { dataset: "namq_10_a10", filter: "nace_r2=B-E&na_item=B1G&unit=CLV_PCH_SM&s_adj=SA" }, { dataset: "namq_10_a10", filter: "nace_r2=B-E&na_item=B1G&unit=CLV_PCH_SM" } ],
     einheit: "% Veränderung der Wertschöpfung der Industrie zum Vorjahresquartal (preis-, saison- und kalenderbereinigt)",
     rangText: "Platz 1 = höchstes Industriewachstum", maxAlter: 8, minLaender: 20,
-    hinweis: "Gemessen wird die Wertschöpfung von Bergbau, Industrie, Energie- und Wasserversorgung (ohne Bau). In kleinen Ländern können einzelne Großbetriebe die Zahl stark bewegen.",
-    typ: "hoch", schwelle: 0.3, mock: { base: -1.2, step: 0.4 } },
+    hinweis: "Ohne Wertung, weil das Industriewachstum schon im Wirtschaftswachstum steckt. Gemessen wird die Wertschöpfung von Bergbau, Industrie, Energie- und Wasserversorgung (ohne Bau). In kleinen Ländern können einzelne Großbetriebe die Zahl stark bewegen.",
+    typ: "neutral", schwelle: 0.3, mock: { base: -1.2, step: 0.4 } },
   { id: "schulden", name: "Schuldenstand", takt: "quartal", dataset: "gov_10q_ggdebt", // Quartalsdaten sind aktueller als die Jahresdaten (gov_10dd_edpt1)
     filter: "unit=PC_GDP&sector=S13&na_item=GD", absolut: {}, // Maastricht-Schuldenstand des Staates
     einheit: "% des BIP, Staat insgesamt, Stand am Quartalsende", rangText: "Platz 1 = niedrigster Schuldenstand",
@@ -406,34 +406,34 @@ const INDICATORS = [
     oel: { produkt: "euro95" }, // Euro-super 95
     einheit: "Cent pro Liter Euro-super 95 an der Tankstelle, inklusive Steuern, Monatsdurchschnitt", suffix: " ct", diffEinheit: "Cent pro Liter", dez: 1,
     rangText: "Platz 1 = niedrigster Benzinpreis", maxAlter: 3,
-    hinweis: "Quelle ist das Weekly Oil Bulletin der EU-Kommission (Wochenpreise, hier als Monatsdurchschnitt). Ein großer Teil des Preises sind Steuern und Abgaben, die sich zwischen den Ländern stark unterscheiden. Der laufende Monat ist ein Durchschnitt der bisher gemeldeten Wochen.",
-    typ: "niedrig", schwelle: 2, mock: { base: 130, step: 4 } }
+    hinweis: "Ohne Wertung: Niedrige Preise entlasten Haushalte, hohe sollen beim Klimaschutz helfen. Quelle ist das Weekly Oil Bulletin der EU-Kommission (Wochenpreise, hier als Monatsdurchschnitt). Ein großer Teil des Preises sind Steuern und Abgaben, die sich zwischen den Ländern stark unterscheiden. Der laufende Monat ist ein Durchschnitt der bisher gemeldeten Wochen.",
+    typ: "neutral", rangNiedrigZuerst: true, umstritten: true, schwelle: 2, mock: { base: 130, step: 4 } }
   ,{ id: "diesel", name: "Dieselpreise", takt: "monat", dataset: "une_rt_m", filter: "x=y",
     oel: { produkt: "diesel" },
     einheit: "Cent pro Liter Diesel an der Tankstelle, inklusive Steuern, Monatsdurchschnitt", suffix: " ct", diffEinheit: "Cent pro Liter", dez: 1,
     rangText: "Platz 1 = niedrigster Dieselpreis", maxAlter: 3,
-    hinweis: "Quelle ist das Weekly Oil Bulletin der EU-Kommission (Wochenpreise, hier als Monatsdurchschnitt). Ein großer Teil des Preises sind Steuern und Abgaben, die sich zwischen den Ländern stark unterscheiden. Der laufende Monat ist ein Durchschnitt der bisher gemeldeten Wochen.",
-    typ: "niedrig", schwelle: 2, mock: { base: 135, step: 4 } }
+    hinweis: "Ohne Wertung: Niedrige Preise entlasten Haushalte, hohe sollen beim Klimaschutz helfen. Quelle ist das Weekly Oil Bulletin der EU-Kommission (Wochenpreise, hier als Monatsdurchschnitt). Ein großer Teil des Preises sind Steuern und Abgaben, die sich zwischen den Ländern stark unterscheiden. Der laufende Monat ist ein Durchschnitt der bisher gemeldeten Wochen.",
+    typ: "neutral", rangNiedrigZuerst: true, umstritten: true, schwelle: 2, mock: { base: 135, step: 4 } }
   ,{ id: "heizoel", name: "Heizölpreise", takt: "monat", dataset: "une_rt_m", filter: "x=y",
     oel: { produkt: "heating_oil" },
     einheit: "Cent pro Liter Heizöl (extraleicht), inklusive Steuern, Monatsdurchschnitt", suffix: " ct", diffEinheit: "Cent pro Liter", dez: 1,
     rangText: "Platz 1 = niedrigster Heizölpreis", maxAlter: 3,
-    hinweis: "Quelle ist das Weekly Oil Bulletin der EU-Kommission (Wochenpreise, hier als Monatsdurchschnitt). Steuern und Abgaben unterscheiden sich zwischen den Ländern stark. Wie wichtig Heizöl ist, ist von Land zu Land sehr verschieden: Bei den Ländern in der Tabelle zeigt ein Tipp auf den Wert, wie viel Prozent des Energieverbrauchs der Haushalte auf Erdöl und Erdölprodukte (überwiegend Heizöl) entfallen.",
-    typ: "niedrig", schwelle: 2, mock: { base: 100, step: 4 } }
+    hinweis: "Ohne Wertung: Niedrige Preise entlasten Haushalte, hohe sollen beim Klimaschutz helfen. Quelle ist das Weekly Oil Bulletin der EU-Kommission (Wochenpreise, hier als Monatsdurchschnitt). Steuern und Abgaben unterscheiden sich zwischen den Ländern stark. Wie wichtig Heizöl ist, ist von Land zu Land sehr verschieden: Bei den Ländern in der Tabelle zeigt ein Tipp auf den Wert, wie viel Prozent des Energieverbrauchs der Haushalte auf Erdöl und Erdölprodukte (überwiegend Heizöl) entfallen.",
+    typ: "neutral", rangNiedrigZuerst: true, umstritten: true, schwelle: 2, mock: { base: 100, step: 4 } }
   ,{ id: "gaspreis", name: "Gaspreise für Haushalte", takt: "halbjahr", dataset: "nrg_pc_202",
     filter: "siec=G3000&nrg_cons=GJ20-199&unit=KWH&tax=I_TAX&currency=EUR", // Haushalte mit 20 bis 200 GJ Jahresverbrauch, inklusive aller Steuern und Abgaben
     faktor: 100, dez: 1, suffix: " ct", diffEinheit: "Cent pro kWh",
     einheit: "Cent pro kWh, Haushalte mit 20 bis 200 Gigajoule Jahresverbrauch, inklusive Steuern und Abgaben (Halbjahreswerte)",
     rangText: "Platz 1 = niedrigster Gaspreis", maxAlter: 14, minLaender: 20,
-    hinweis: "Verglichen wird der Gaspreis. Fernwärme, die in Österreich viele Haushalte nutzen, ist in dieser Statistik nicht enthalten.",
-    typ: "niedrig", schwelle: 1, mock: { base: 7, step: 1 } }
+    hinweis: "Ohne Wertung: Niedrige Preise entlasten Haushalte, hohe sollen beim Klimaschutz helfen. Verglichen wird der Gaspreis. Fernwärme, die in Österreich viele Haushalte nutzen, ist in dieser Statistik nicht enthalten.",
+    typ: "neutral", rangNiedrigZuerst: true, umstritten: true, schwelle: 1, mock: { base: 7, step: 1 } }
   ,{ id: "sicherheitsgefuehl", name: "Wahrgenommene Kriminalität im Wohnumfeld", takt: "jahr", dataset: "sdg_16_20",
     umfrage: "Umfragewert: Wie viele Menschen Kriminalität in ihrer Wohngegend als Problem empfinden. Das muss nicht der tatsächlichen Kriminalität entsprechen.",
     filter: "hhcomp=TOTAL&rskpovth=TOTAL&unit=PC", alternativen: [ { dataset: "sdg_16_20", filter: "hhcomp=TOTAL&rskpovth=TOTAL&unit=PC" } ],
     maxAlter: 48, rueckblick: 3, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
     einheit: "Anteil der Bevölkerung, der Kriminalität, Gewalt oder Vandalismus in der Wohngegend meldet (Befragung EU-SILC)", rangText: "Platz 1 = geringster Anteil, der Kriminalität in der Gegend meldet",
     hinweis: "Subjektives Empfinden aus einer Haushaltsbefragung, kein Maß für tatsächliche Straftaten. Das Sicherheitsgefühl hängt auch von Medien, Stadtanteil und Erwartungen ab.",
-    typ: "neutral", rangNiedrigZuerst: true, umstritten: true, schwelle: 1, mock: { base: 12, step: 1 } }
+    typ: "niedrig", schwelle: 1, mock: { base: 12, step: 1 } }
   ,{ id: "insolvenzenEU", name: "Insolvenzen im EU-Vergleich", takt: "quartal", dataset: "sts_rb_q",
     filter: "indic_bt=BKRT&nace_r2=B-S_X_O&s_adj=NSA&unit=I15", // Insolvenzanmeldungen, Index 2015 = 100 (Rückfall auf 2021 = 100 siehe alternativen)
     alternativen: [
@@ -503,8 +503,8 @@ const INDICATORS = [
     filter: "indic_de=OLDDEP1", alternativen: [ { dataset: "demo_pjanind", filter: "indic_de=OLDDEP1" }, { dataset: "demo_pjanind", filter: "indic_de=OLDDEP" }, { dataset: "demo_pjanind", filter: "indic_de=OLDDEP2" } ],
     maxAlter: 26, dez: 1, suffix: "", diffEinheit: "Personen je 100", minLaender: 20,
     einheit: "Menschen ab 65 je 100 Menschen im Alter von 15 bis 64 Jahren", rangText: "Platz 1 = niedrigste Quote",
-    hinweis: "Zeigt die Altersstruktur. Eine höhere Quote bedeutet mehr Ältere je Erwerbsfähigem und damit mehr Druck auf das Pensionssystem. Sie hängt auch von der Zuwanderung und der Beschäftigung ab.",
-    typ: "niedrig", schwelle: 0.5, schwelleFix: true, mock: { base: 28, step: 1.5 } }
+    hinweis: "Ohne Wertung, weil sie einen Zustand beschreibt und keine Leistung. Zeigt die Altersstruktur. Eine höhere Quote bedeutet mehr Ältere je Erwerbsfähigem und damit mehr Druck auf das Pensionssystem. Sie hängt auch von der Zuwanderung und der Beschäftigung ab.",
+    typ: "neutral", rangNiedrigZuerst: true, umstritten: true, schwelle: 0.5, schwelleFix: true, mock: { base: 28, step: 1.5 } }
   ,{ id: "toetung", name: "Tötungsdelikte", takt: "jahr", dataset: "crim_off_cat",
     filter: "iccs=ICCS0101&unit=P_HTHAB", // vorsätzliche Tötung, von der Polizei erfasst, pro 100.000 Einwohner
     alternativen: [ { dataset: "crim_off_cat", filter: "iccs=ICCS0101&unit=P_HTHAB" } ],
@@ -657,8 +657,8 @@ const INDICATORS = [
     alternativen: [ { dataset: "prc_hicp_minr", filter: "unit=RCH_A&coicop18=CP0411" }, { dataset: "prc_hicp_manr", filter: "unit=RCH_A&coicop=CP041" } ],
     maxAlter: 8, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 24,
     einheit: "% Veränderung der tatsächlich gezahlten Mieten zum Vorjahresmonat", rangText: "Platz 1 = geringster Mietanstieg",
-    hinweis: "Gemessen wird die Veränderung der tatsächlich gezahlten Mieten, nicht die Höhe. Regulierte Mieten steigen langsamer, was für Mieter günstig ist, aber das Angebot an Wohnungen einschränken kann. Neuvermietungen werden nicht getrennt gezeigt.",
-    typ: "niedrig", schwelle: 0.5, mock: { base: 2, step: 0.4 } }
+    hinweis: "Ohne Wertung, weil die Mieten schon in der Inflation stecken. Gemessen wird die Veränderung der tatsächlich gezahlten Mieten, nicht die Höhe. Regulierte Mieten steigen langsamer, was für Mieter günstig ist, aber das Angebot an Wohnungen einschränken kann. Neuvermietungen werden nicht getrennt gezeigt.",
+    typ: "neutral", rangNiedrigZuerst: true, schwelle: 0.5, mock: { base: 2, step: 0.4 } }
   ,{ id: "jugendarbeitslosigkeit", name: "Jugendarbeitslosigkeit", takt: "monat", dataset: "une_rt_m",
     filter: "s_adj=SA&age=Y_LT25&unit=PC_ACT&sex=T",
     alternativen: [ { dataset: "une_rt_m", filter: "s_adj=SA&age=Y_LT25&sex=T&unit=PC_ACT" } ],
@@ -824,8 +824,8 @@ const INDICATORS = [
     filter: "unit=PC&yn_arope=TOTAL&duration=H_GE25&age=Y_LT3", // Kinder unter 3 Jahren mit mindestens 25 Stunden formaler Betreuung pro Woche
     maxAlter: 30, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
     einheit: "Anteil der Kinder unter 3 Jahren, die mindestens 25 Stunden pro Woche formal betreut werden (Krippe, Kindergruppe, Tageseltern)",
-    rangText: "Platz 1 = höchster Anteil", ausblenden2025: false, typ: "hoch", schwelle: 1, schwelleFix: true,
-    hinweis: "Grundlage ist eine Befragung (EU-SILC). Gezählt wird nur formale Betreuung ab 25 Wochenstunden, Betreuung durch Verwandte zählt nicht. Das ist ein Messwert für das Angebot und die Nutzung, nicht für die Qualität.", mock: { base: 25, step: 1 } }
+    rangText: "Platz 1 = höchster Anteil", ausblenden2025: false, typ: "neutral", umstritten: true, schwelle: 1, schwelleFix: true,
+    hinweis: "Ohne Wertung, weil politisch umstritten ist, wie viele Kleinkinder außer Haus betreut werden sollen. Grundlage ist eine Befragung (EU-SILC). Gezählt wird nur formale Betreuung ab 25 Wochenstunden, Betreuung durch Verwandte zählt nicht. Das ist ein Messwert für das Angebot und die Nutzung, nicht für die Qualität.", mock: { base: 25, step: 1 } }
   ,{ id: "verguenstigtesWohnen", name: "Mieter mit reduzierter Miete", takt: "jahr", dataset: "ilc_lvho02",
     filter: "unit=PC&tenure=RENT_FR&hhcomp=TOTAL&rskpovth=TOTAL", // Mieter zu reduziertem Preis oder mietfrei
     maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
@@ -1646,7 +1646,7 @@ async function berechneOECD(ind) {
 const OWID_IND = { zivilgesellschaft: { id: "zivilgesellschaft", name: "Zivilgesellschaft", takt: "jahr", pfeilModus: "wert", dez: 2, suffix: "", diffEinheit: "Punkte",
   einheit: "Index von 0 (Vereine und Initiativen stark eingeschränkt) bis 1 (sehr frei und unabhängig vom Staat), laut V-Dem Core Civil Society Index, Einschätzung von Fachleuten: Ein höherer Wert heißt, dass Vereine, Initiativen und Organisationen freier arbeiten können",
   rangText: "Platz 1 = höchster Index", hinweis: "Der Index beruht auf der Einschätzung von Länderexperten, nicht auf einer Zählung. Kleine Unterschiede zwischen Ländern sind kaum aussagekräftig. Die Daten kommen von V-Dem (Universität Göteborg) und werden einmal im Jahr aktualisiert, meist im März.",
-  slug: "strong-civil-society-index", typ: "neutral", trendNeutral: true, umstritten: true, schwelle: 0.02, schwelleFix: true, maxAlter: 30, minLaender: 25 } };
+  slug: "strong-civil-society-index", typ: "hoch", schwelle: 0.02, schwelleFix: true, maxAlter: 30, minLaender: 25 } };
 async function berechneOWID(ind) {
   const codes = Object.keys(NAMES), rev = Object.fromEntries(Object.entries(WGI_ISO).map(([a, b]) => [b, a]));
   const url = "https://ourworldindata.org/grapher/" + ind.slug + ".csv?v=1&csvType=full&useColumnShortNames=false";
@@ -1690,8 +1690,8 @@ const HAND_IND = {
     typ: "niedrig", trendNeutral: false, schwelle: 10, maxAlter: 60, minLaender: 20 },
   marsh: { id: "marsh", name: "Finanzierbarkeit des Pensionssystems", takt: "jahr", pfeilModus: "wert", dez: 1, suffix: " Punkte", diffEinheit: "Punkte",
     einheit: "Teilindex Nachhaltigkeit des Marsh CFA Institute Global Pension Index (0 bis 100 Punkte)", rangText: "Platz 1 = beste Nachhaltigkeitsbewertung",
-    hinweis: "Einschätzung einer privaten Studie, keine amtliche Statistik.",
-    typ: "hoch", schwelle: 1, maxAlter: 26, minLaender: 12 }
+    hinweis: "Ohne Wertung, weil es nur Werte für 14 Länder gibt. Einschätzung einer privaten Studie, keine amtliche Statistik.",
+    typ: "neutral", schwelle: 1, maxAlter: 26, minLaender: 12 }
 };
 
 function berechneVermoegenAlter() {
@@ -1732,8 +1732,8 @@ const TERROR_IND = { id: "terror", name: "Terroranschläge", takt: "jahr", pfeil
 function berechneInsolvenzen() {
   const raw = JSON.parse(fs.readFileSync("insolvenzen.json", "utf8")), ys = Object.keys(raw.jahre).sort();
   const last = ys[ys.length - 1], prevY = String(+last - 1), g = y => raw.jahre[y].gesamt;
-  const proz = (a, b) => Math.round((a - b) / b * 1000) / 10, SCHW = 3; // Veränderung in %, ab ±3 % gilt der Trend als besser/schlechter
-  const urt = p => p > SCHW ? "schlechter" : p < -SCHW ? "besser" : "unverändert", ric = p => p > SCHW ? "steigend" : p < -SCHW ? "sinkend" : "stabil";
+  const proz = (a, b) => Math.round((a - b) / b * 1000) / 10, SCHW = 3; // Veränderung in %, ab ±3 % gilt der Wert als höher/niedriger
+  const urt = p => p > SCHW ? "höher" : p < -SCHW ? "niedriger" : "unverändert", ric = p => p > SCHW ? "steigend" : p < -SCHW ? "sinkend" : "stabil"; // ohne Wertung, wie der EU-Vergleich der Insolvenzen
   const pj = proz(g(last), g(prevY));
   const sortiert = ys.slice().sort((a, b) => g(b) - g(a)), platz = sortiert.indexOf(last) + 1;
   const schnitt = Math.round(ys.reduce((n, y) => n + g(y), 0) / ys.length);
@@ -1741,9 +1741,9 @@ function berechneInsolvenzen() {
   const hp = hj && hPrev ? proz(hj[hNow].gesamt, hj[hPrev].gesamt) : null;
   const tage = Math.round((Date.now() - new Date(raw.stand + "T12:00:00Z").getTime()) / 86400000);
   const startY = String(+REGIERUNG.start.slice(0, 4) - 1), pS = raw.jahre[startY] ? proz(g(last), g(startY)) : null; // Startwert: letztes volles Jahr vor dem Amtsantritt
-  const seitStart = pS == null ? null : { t: startY, wert: g(startY), wertJetzt: g(last), veraenderungProzent: pS, richtung: ric(pS), urteil: urt(pS), hochrechnung: !!raw.jahre[last].hochrechnung };
+  const seitStart = pS == null ? null : { t: startY, wert: g(startY), wertJetzt: g(last), veraenderungProzent: pS, richtung: ric(pS), hochrechnung: !!raw.jahre[last].hochrechnung };
   return {
-    id: "insolvenzen", name: "Insolvenzen", art: "nurAT", hochrechnung: !!raw.jahre[last].hochrechnung, takt: "jahr", pfeilModus: "wert", stand: raw.stand, quelle: raw.quelle, quelleUrl: raw.url, hinweis: raw.hinweis,
+    id: "insolvenzen", name: "Insolvenzen", art: "nurAT", typ: "neutral", hochrechnung: !!raw.jahre[last].hochrechnung, takt: "jahr", pfeilModus: "wert", stand: raw.stand, quelle: raw.quelle, quelleUrl: raw.url, hinweis: raw.hinweis,
     einheit: "Unternehmensinsolvenzen pro Jahr in Österreich (eröffnete und mangels Vermögen nicht eröffnete Verfahren)",
     periode: last, vorherPeriode: prevY, anzahlJahre: ys.length, ersteJahr: ys[0], krisen: raw.krisen || {}, seitStart,
     warnung: tage > 200 ? `Die Insolvenzzahlen wurden zuletzt vor ${tage} Tagen eingetragen. Bitte insolvenzen.json aktualisieren.` : null,

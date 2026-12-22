@@ -278,6 +278,7 @@ window.gruppenBereich = function(g, mem){ for(var k=0;k<g.ids.length;k++) for(va
 window.gruppenName = function(g, mem){ return g.teil && mem.every(function(x){ return g.teil.indexOf(x.id)>=0; }) ? g.wahl : g.name; };
 // alle:true = auch ausgeblendete Mitglieder (Daten vor 2025) bleiben in der Gruppe.
 window.RANKGRUPPEN = [
+      {id:"bonitaet",name:"Kreditwürdigkeit des Staates",ids:["zinsen","rating"]},
       {id:"verkehr",name:"Öffentlicher Verkehr",ids:["bahn","oepnv"]},
       {id:"kapital",name:"Kapitalmarkt und Unternehmenswert",ids:["kapitalmarkt","kapitalNichtBoerse","kapitalGesamt"]},
       {id:"energie",name:"Energiepreise",ids:["benzin","diesel","heizoel","gaspreis","strompreis","strompreis-industrie"]},
@@ -298,7 +299,7 @@ window.RANKGRUPPEN = [
       {id:"bevoelkerung",name:"Bevölkerungsentwicklung",ids:["bevoelkerung","nettozuwanderung","geburtenrate"]},
       {id:"staatsgroesse",name:"Staatsquote und Abgaben",ids:["staatsquote","abgabenquote","abgabenArbeit","vermoegenssteuern"]},
       {id:"pisa",name:"PISA-Leistungen",ids:["pisaLesen","pisaMathe","pisaNaturwissenschaft"]},
-      {id:"regierungsfuehrung",name:"Rechtsstaat und Verwaltung",ids:["rechtsstaat","regierungswirksamkeit","mitsprache","korruptionswahrnehmung"]},
+      {id:"regierungsfuehrung",name:"Rechtsstaat und Verwaltung",ids:["rechtsstaat","regierungswirksamkeit","mitsprache","korruptionswahrnehmung","zivilgesellschaft"]},
       {id:"gewalt",name:"Gewaltdelikte",ids:["koerperverletzung","sexualdelikte","toetung"]},
       {id:"sektoren",name:"Wachstum von Industrie und Privatwirtschaft",ids:["industrie","wachstum-privat"]},
       {id:"arztverzicht",name:"Verzicht auf Arztbesuch",ids:["ungedeckterBedarf","wartezeitVerzicht"]},
