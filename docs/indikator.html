@@ -15,7 +15,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=3355f6c1">
+<link rel="stylesheet" href="style.css?v=610d941a">
 </head>
 <body>
 <main>
@@ -24,6 +24,7 @@
 </main>
 <script src="daten.js"></script>
 <script src="beschluesse.js"></script>
+<script src="kurztitel.js"></script>
 <script src="verknuepfung.js"></script>
 <script src="deko.js"></script>
 <script src="eu-karte.js"></script>
@@ -554,7 +555,7 @@ function bindChart(){
   if(!L.length) return; var esc=function(x){ return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;"); };
   var c=document.createElement("div"); c.className="card"; c.id="bk";
   c.innerHTML='<h2>Gesetzesbeschlüsse zu diesem Thema ('+L.length+')</h2><p class="note">Beschlüsse des Nationalrats seit dem Amtsantritt, in deren Titel Stichwörter zu dieser Kennzahl vorkommen. Die Zuordnung sagt nichts darüber, ob oder wie ein Gesetz auf die Zahl wirkt, und kann unvollständig sein.</p><ul>'
-    +L.slice(0,5).map(function(b){ var d=b.d.split("-"); var t=b.t.replace(/^Bundesgesetz, mit dem (das |die |der )?/,""); if(t.length>150) t=t.slice(0,147)+"…"; return '<li><span class="note">'+d[2]+'.'+d[1]+'.'+d[0]+'</span> '+'<span translate="no" lang="de">'+(b.u?'<a href="'+b.u+'" rel="noopener">'+esc(t)+'</a>':esc(t))+'</span></li>'; }).join("")+'</ul>'
+    +L.slice(0,5).map(function(b){ var d=b.d.split("-"); var t=kurzTitel(b); return '<li><span class="note">'+d[2]+'.'+d[1]+'.'+d[0]+'</span> '+'<span translate="no" lang="de">'+(b.u?'<a href="'+b.u+'" rel="noopener">'+esc(t)+'</a>':esc(t))+'</span></li>'; }).join("")+'</ul>'
     +'<p><a href="massnahmen.html?k='+encodeURIComponent(ind.id)+'">'+(L.length>5?'Alle '+L.length+' Beschlüsse anzeigen':'Auf der Beschlüsse-Seite ansehen')+'</a></p>';
   app.parentNode.appendChild(c); })();
 // Link zur Quelle am Ende jeder Detailseite

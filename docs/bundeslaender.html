@@ -17,7 +17,7 @@
 <meta property="og:description" content="Die neun Bundesländer im Vergleich.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=3355f6c1">
+<link rel="stylesheet" href="style.css?v=610d941a">
 </head>
 <body>
 <main>
@@ -235,7 +235,8 @@ function quizNeu(){
 }
 function quizSave(){ try{ sessionStorage.setItem(QZ.KEY, JSON.stringify({ q:QZ.q, a:QZ.a, o:QZ.open?1:0 })); }catch(e){} }
 function quizInit(){
-  var mount = document.getElementById("quizmount"); if(!mount) return; mount.innerHTML = "";
+  var mount = window.__qm || (window.__qm = document.getElementById("quizmount")); if(!mount) return; mount.innerHTML = "";
+  var hb = document.querySelector("section.blhero"); if(hb) hb.parentNode.insertBefore(mount, hb.nextSibling); // Ergebnis zuerst, Quiz darunter
   var T = function(d,e){ var en=false; try{ en = localStorage.getItem("lang")==="en"; }catch(x){} return en?e:d; };
   var esc = function(x){ return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;"); };
   var byId = function(id){ return B.indikatoren.filter(function(i){ return i.id===id; })[0]; };

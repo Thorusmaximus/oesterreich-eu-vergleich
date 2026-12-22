@@ -1208,3 +1208,16 @@ body.hatdirty .sichtbar{bottom:calc(var(--dh,90px) + 14px)}
 #erklaervideo video.hoch{aspect-ratio:9/16;max-height:80vh;width:auto;max-width:100%;margin:0 auto}#erklaervideo .vmob{margin:8px 2px 0}
 .blmehr{margin:6px 0 10px}.blmehr>summary{cursor:pointer;font-size:.88rem;font-weight:600;color:var(--eu)}.blmehr p{margin:6px 0 0}
 .zst button .info{margin-left:5px!important;margin-right:-3px}
+/* Lesbarkeit: ausreichende Kontraste (WCAG AA) in beiden Farbmodi */
+.vtiles{opacity:1}
+.zst-b.z-kaum{opacity:1}
+.stb li.offen{opacity:1}
+.vnote .vt{opacity:1}
+.altdaten{color:var(--mut)}
+.mv.ja{color:var(--good)}.mv.ne{color:var(--bad)}
+.hero .hkurz b.good{color:#7fe3b8}.hero .hkurz b.bad{color:#ffaab0}
+@media (prefers-color-scheme:dark){.vsw button[aria-pressed=true]{color:#0b1222}}
+/* Beschlüsse: amtlicher Titel unter dem Kurztitel */
+.mn .amt{margin:-2px 0 8px;font-size:.84rem;color:var(--mut)}.mn .amt>summary{cursor:pointer;font-weight:600;color:var(--eu);width:fit-content}.mn .amt p{margin:4px 0 0;line-height:1.4}
+.tile .r .info.pille{opacity:1}
+@media(max-width:600px){#erklaervideo>summary{padding:10px 12px;row-gap:2px;flex-wrap:wrap!important}#erklaervideo>summary b,#erklaervideo>summary .sz{flex:1 1 100%}}
