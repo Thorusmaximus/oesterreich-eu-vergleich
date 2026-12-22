@@ -13009,7 +13009,7 @@
    "dez": 1,
    "suffix": " %",
    "diffEinheit": "%",
-   "hinweis": "Zählt im Durchschnittsranking zusammen mit der Inflation als eine Kennzahl (Mittel der beiden Plätze).",
+   "hinweis": "Teil der Gesamt-Inflation. Zählt nicht zusätzlich im Ranking, weil sie schon in der Inflation insgesamt steckt.",
    "umfrage": null,
    "umstritten": false,
    "trendNeutral": false,
@@ -13698,7 +13698,7 @@
    },
    "seitRegierung": false,
    "rueckblick": null,
-   "zaehltNicht": false,
+   "zaehltNicht": true,
    "laender": [
     {
      "code": "SE",

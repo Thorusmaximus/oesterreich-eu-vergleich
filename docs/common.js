@@ -279,7 +279,6 @@ window.RANKGRUPPEN = [
       {id:"einkommen",name:"Einkommen",ids:["einkommen","durchschnittseinkommen","kaufkraft"]},
       {id:"armut",name:"Armut",ids:["armut","ausgrenzung","altersarmut"]},
       {id:"vermoegen",name:"Nettovermögen",ids:["nettovermoegen","nettovermoegenMedian"]},
-      {id:"inflation",name:"Inflation und Kerninflation",ids:["inflation","kerninflation"]},
       {id:"bip",name:"Wirtschaftswachstum (BIP)",ids:["wachstum","wachstum-pro-kopf"]},
       {id:"eigentum",name:"Eigentumsdelikte",ids:["raub","einbruch"]},
       {id:"wirtschaftskrim",name:"Wirtschaftskriminalität",ids:["korruption","bestechung","geldwaesche"]},

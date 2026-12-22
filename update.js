@@ -334,10 +334,10 @@ const INDICATORS = [
     hinweis: "Verglichen werden Preise für denselben Warenkorb in Euro, nicht die Teuerung über die Zeit (dafür siehe Inflation). Hohe Preise gehen oft mit hohen Einkommen einher, deshalb zählt die Kennzahl nicht im Ranking, außer du wertest sie unter „Meine Sicht“ selbst.",
     typ: "neutral", rangNiedrigZuerst: true, schwelle: 1, schwelleFix: true, mock: { base: 80, step: 4 } }
 ,{ id: "kerninflation", name: "Kerninflation", takt: "monat", dataset: "prc_hicp_minr",
-    filter: "unit=RCH_A&coicop18=TOT_X_NRG_FOOD", // harmonisierte Inflation ohne Energie, Lebensmittel, Alkohol und Tabak; im Ranking mit "inflation" zusammengelegt (RANKGRUPPEN)
+    filter: "unit=RCH_A&coicop18=TOT_X_NRG_FOOD", // harmonisierte Inflation ohne Energie, Lebensmittel, Alkohol und Tabak
     einheit: "% Veränderung der Verbraucherpreise ohne Energie, Lebensmittel, Alkohol und Tabak zum Vorjahresmonat", rangText: "Platz 1 = niedrigste Kerninflation",
-    hinweis: "Zählt im Durchschnittsranking zusammen mit der Inflation als eine Kennzahl (Mittel der beiden Plätze).",
-    typ: "niedrig", schwelle: 0.2, mock: { base: 0.4, step: 0.25 } }
+    hinweis: "Teil der Gesamt-Inflation. Zählt nicht zusätzlich im Ranking, weil sie schon in der Inflation insgesamt steckt.",
+    typ: "niedrig", zaehltNicht: true, schwelle: 0.2, mock: { base: 0.4, step: 0.25 } }
 ,{ id: "inflationLebensmittel", name: "Inflation Lebensmittel", takt: "monat", dataset: "prc_hicp_minr",
     filter: "unit=RCH_A&coicop18=CP01", // harmonisierte Inflation, Hauptgruppe Nahrungsmittel und alkoholfreie Getränke
     einheit: "% Veränderung der Preise für Nahrungsmittel und alkoholfreie Getränke zum Vorjahresmonat", rangText: "Platz 1 = niedrigste Teuerung",
