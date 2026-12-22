@@ -356,6 +356,10 @@ window.csvAlleBL = function(){
    Nur wenn der Schalter an ist (localStorage "sichtGlobal"). Die Rohdaten bleiben unverändert, es wird nur die Wertung (Richtung, Platz, Urteil) im Browser umgerechnet. */
 window.sichtPausiert = function(){ try{ return sessionStorage.getItem("sichtPause")==="1"; }catch(e){ return false; } };
 window.sichtGlobalAn = function(){ try{ return localStorage.getItem("sichtGlobal")==="1"; }catch(e){ return false; } };
+// Eigene Gewichtung der Themenbereiche („Meine Sicht“, Erweiterte Einstellungen): steht mit in "sicht" unter "gew.<bereich>", Werte "0", "0.5", "2" (normal = kein Eintrag). Wirkt nur auf Durchschnittsplätze.
+window.sichtGewKey = function(g){ return "gew."+String(g||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z]+/g,"-"); };
+window.sichtGewAus = function(S, g){ var v = S[window.sichtGewKey(g)]; return v==="0" ? 0 : v==="0.5" ? 0.5 : v==="2" ? 2 : 1; };
+window.sichtGew = function(){ return 1; }; // auf der Seite geltendes Gewicht, nur bei „auf die ganze Seite anwenden“ anders als 1
 window.sichtUmrechnen = function(i, d){
   var n = i.anzahlLaender, hoch = d==="h", lowFirst = i.beste.value < i.schlechteste.value, flip = lowFirst !== (d==="n");
   var U = function(u){ return u==="höher" ? (hoch?"besser":"schlechter") : u==="niedriger" ? (hoch?"schlechter":"besser") : u; };
@@ -379,7 +383,7 @@ window.sichtUmrechnen = function(i, d){
 (function(){
   var D = window.DATEN; if(!D || !Array.isArray(D.indikatoren) || !D.indikatoren.length || !D.indikatoren[0].oesterreich) return;
   var S = {}; try{ S = JSON.parse(localStorage.getItem("sicht")||"{}")||{}; }catch(e){}
-  window.SICHT_N = 0; window.SICHT_X = 0;
+  window.SICHT_N = 0; window.SICHT_X = 0; window.SICHT_G = 0;
   // Kennzahlen, die die Seite wertet und die man in „Meine Sicht“ ausschließen kann („zählt nicht“)
   window.sichtGewOK = function(i){ return (i.typ==="hoch"||i.typ==="niedrig") && !i.trendNeutral && !i.zaehltNicht && !i.sichtOrig && !i.ausgeblendet && i.oesterreich && i.oesterreich.rang && i.anzahlLaender; };
   var pauseBand = function(){ var mk = function(){ if(document.getElementById("sichtband")) return; var b = document.createElement("div"); b.id = "sichtband"; b.className = "pause"; b.setAttribute("role","status");
@@ -394,9 +398,11 @@ window.sichtUmrechnen = function(i, d){
   D.indikatoren.forEach(function(i){ var d = S[i.id];
     if(i.typ==="neutral" && (d==="h"||d==="n") && !i.ausgeblendet && !i.zaehltNicht && i.oesterreich && i.oesterreich.rang && i.anzahlLaender && i.beste && i.schlechteste && !i.ohneTrend){ window.sichtUmrechnen(i, d); window.SICHT_N++; } });
   D.indikatoren.forEach(function(i){ if(S[i.id]==="x" && window.sichtGewOK(i)){ i.zaehltNicht = true; i.sichtAus = true; window.SICHT_X++; } });
-  if(!window.SICHT_N && !window.SICHT_X) return;
+  var bs = {}; D.indikatoren.forEach(function(i){ if(i.gruppe) bs[i.gruppe] = 1; }); window.SICHT_G = Object.keys(bs).filter(function(g){ return window.sichtGewAus(S, g)!==1; }).length;
+  if(window.SICHT_G) window.sichtGew = function(g){ return window.sichtGewAus(S, g); };
+  if(!window.SICHT_N && !window.SICHT_X && !window.SICHT_G) return;
   var band = function(){ if(document.getElementById("sichtband")) return; var b = document.createElement("div"); b.id = "sichtband"; b.setAttribute("role","status");
-    var tn = []; if(window.SICHT_N) tn.push(window.SICHT_N+' Kennzahl'+(window.SICHT_N===1?'':'en')+' gewertet'); if(window.SICHT_X) tn.push(window.SICHT_X+' ausgeschlossen');
+    var tn = []; if(window.SICHT_N) tn.push(window.SICHT_N+' Kennzahl'+(window.SICHT_N===1?'':'en')+' gewertet'); if(window.SICHT_X) tn.push(window.SICHT_X+' ausgeschlossen'); if(window.SICHT_G) tn.push(window.SICHT_G+(window.SICHT_G===1?' Bereich':' Bereiche')+' anders gewichtet');
     b.innerHTML = '<span class="bk"><b>Meine Sicht ist aktiv</b> ('+tn.join(', ')+')<span class="bl">: Plätze, Stärken, Durchschnittsranking und Zähler enthalten deine eigene Wertung und weichen von der Standardwertung ab.</span></span><span class="bb"><button type="button" id="sichtbandpause">Standardansicht zeigen</button> <button type="button" id="sichtbandaus">Ausschalten</button> <button type="button" id="sichtbandzu" aria-expanded="true">Einklappen ▴</button></span>';
     document.body.insertBefore(b, document.body.firstChild);
     var zu = function(z){ b.classList.toggle("zu", z); var q = document.getElementById("sichtbandzu"); if(q){ q.textContent = z ? "Mehr anzeigen ▾" : "Einklappen ▴"; q.setAttribute("aria-expanded", String(!z)); } try{ sessionStorage.setItem("sichtbandZu", z ? "1" : ""); }catch(e){} };
@@ -419,7 +425,7 @@ window.sichtLink = function(bl){ try{
   var BL = m[1]==="sichtbl", KEY = BL ? "sichtBL" : "sicht", GKEY = BL ? "sichtGlobalBL" : "sichtGlobal";
   var o; try{ var b = m[2].replace(/-/g,"+").replace(/_/g,"/"); while(b.length%4) b += "="; o = JSON.parse(atob(b)); }catch(e){ return; }
   if(!o || typeof o.s!=="object" || !o.s) return;
-  var S = {}, n = 0; Object.keys(o.s).forEach(function(k){ var v = o.s[k]; if(/^[\w.\-]{1,80}$/.test(k) && (v==="x"||v==="h"||v==="n"||v==="s")){ S[k] = v; n++; } });
+  var S = {}, n = 0; Object.keys(o.s).forEach(function(k){ var v = o.s[k]; if(/^[\w.\-]{1,80}$/.test(k) && (/^gew\./.test(k) ? (!BL && (v==="0"||v==="0.5"||v==="2")) : (v==="x"||v==="h"||v==="n"||v==="s"))){ S[k] = v; n++; } });
   if(!n) return;
   var en = false; try{ en = localStorage.getItem("lang")==="en"; }catch(e){}
   var start = function(){
