@@ -16,7 +16,7 @@
 <meta property="og:description" content="Die neun Bundesländer im Vergleich.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=e06cdbc5">
+<link rel="stylesheet" href="style.css?v=3355f6c1">
 </head>
 <body>
 <main>
@@ -28,7 +28,7 @@
 <script>window.DATEN = { beispiel: !!(window.BL && window.BL.beispiel), quelle: "Eurostat", quellen: "Eurostat (Regionaldaten), Statistik Austria, AMS, Bundeskriminalamt, KSV1870, Sozialministerium und weitere", aktualisiert: (window.BL && window.BL.aktualisiert) || new Date().toISOString().slice(0,10) };</script>
 <script src="i18n.js"></script>
 <script src="common.js?v=9fc28e22"></script>
-<script src="bl-common.js?v=bbc595e6"></script>
+<script src="bl-common.js?v=3be6a042"></script>
 <script src="bl-karte-mini.js"></script>
 <script>
 var app = document.getElementById("app"), B = window.BL, qs = new URLSearchParams(location.search), hl = qs.get("hl") || "", id = qs.get("id");
@@ -43,12 +43,13 @@ function seite(){
   var h = B.beispiel ? banner() : "";
   var p = paarBL(i.id), v = p ? p.ids.filter(function(k){ return B.indikatoren.some(function(q){ return q.id===k && !q.ausgeblendet; }); }) : [];
   if(v.length>1) h += '<div class="tabs" role="tablist">'+v.map(function(k){ var on = k===i.id; return '<a role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" href="'+link(k)+'">'+p.labels[p.ids.indexOf(k)]+'</a>'; }).join("")+'</div>';
-  h += '<div class="card"><h2>'+i.name+infoIcon(i.erklaerung+(i.typ==="niedrig"?" Gewertet wird: ein niedrigerer Wert gilt als besser.":i.typ==="hoch"?" Gewertet wird: ein höherer Wert gilt als besser.":""))+'</h2>';
+  h += '<div class="card"><h2>'+i.name+infoIcon(blKurz(i.erklaerung)+(i.typ==="niedrig"?" Ein niedrigerer Wert gilt als besser.":i.typ==="hoch"?" Ein höherer Wert gilt als besser.":""))+'</h2>';
   if(x){ h += '<div class="rank'+(wertet&&x.rang===1?' gut':wertet&&x.rang===i.anzahl?' schlecht':'')+'">Platz '+x.rang+' <small>von '+i.anzahl+'</small></div><p class="note"><b>'+x.name+' ('+fw(i,x.wert)+')</b></p>';
     if(x.urteil) h += '<p class="trend '+urteilCls(x.urteil)+'"><b>'+pfeil(x.richtung)+' Trend: '+trendWort(x.urteil)+'</b> <span class="note">(seit '+(i.vorPeriode||'?')+', von '+fw(i,x.wertVor)+' auf '+fw(i,x.wert)+')</span></p>'; }
   else { h += '<div class="rank">Platz 1 <small>'+a.name+'</small></div><p class="note"><b>'+a.name+' ('+fw(i,a.wert)+')</b>, letzter Platz: '+z.name+' ('+fw(i,z.wert)+')</p>'; }
   h += '<p class="note">Stand: '+periode(i.periode)+(i.vorPeriode?' (Vergleich mit '+i.vorPeriode+')':'')+'. Einheit: '+i.einheit+'. '+i.rangText+'.'+(i.typ==='neutral'?' Ohne Wertung.':'')+'</p>';
   if(i.zustaendig && window.ZST_L[i.zustaendig]) h += '<p class="note"><b>Zuständigkeit der Landesregierung: '+window.ZST_L[i.zustaendig][0].replace("Land: ","")+'.</b> '+(i.zustaendigText||window.ZST_L[i.zustaendig][1])+'</p>';
+  if(i.erklaerung && blKurz(i.erklaerung).length < i.erklaerung.length-20) h += '<details class="blmehr"><summary>Mehr zu dieser Kennzahl</summary><p class="note">'+i.erklaerung+'</p></details>';
   h += '<div class="leiste"><label class="note" for="hl">Bundesland hervorheben: </label><select id="hl"><option value="">keines</option>'+B.laender.map(function(l){ return '<option value="'+l.code+'"'+(hl===l.code?" selected":"")+'>'+l.name+'</option>'; }).join("")+'</select></div></div>';
   var km = window.blKarteKennzahl ? blKarteKennzahl(i, hl) : null; if(km) h += km;
   h += karte(i).replace(/<h2>(.*?)<\/h2>/, function(m, inner){ var ic = /<span class="info".*<\/span>/.exec(inner); return '<h2>Rangliste'+(ic?ic[0]:'')+'</h2>'; }).replace(/<p class="note spk">.*?<\/p>/, '');

@@ -239,12 +239,12 @@ function auswerten(ind, daten) {
   if (infl) { // real: Veränderung abzüglich der Preissteigerung, besser/schlechter ab 3 %
     laender.forEach(x => { if (x.prozent == null) return; const real = ((1 + x.prozent / 100) / infl - 1) * 100; x.real = runden(real, 1);
       x.urteil = real > 3 ? "besser" : real < -3 ? "schlechter" : "unverändert"; x.richtung = x.urteil === "besser" ? "steigend" : x.urteil === "schlechter" ? "sinkend" : "stabil"; });
-    ind.trendInfo = "Die Werte sind nicht um die Preissteigerung bereinigt. Pfeil und Farbe zeigen deshalb die reale Veränderung: Von " + vor + " bis " + letzt + " stiegen die Verbraucherpreise in Österreich um " + runden((infl - 1) * 100, 1).toLocaleString("de-DE") + " % (Statistik Austria). Grün heißt, das Einkommen ist um mehr als 3 % stärker gestiegen, rot, um mehr als 3 % weniger stark, sonst unverändert. Regionale Preisunterschiede sind nicht berücksichtigt.";
+    ind.trendInfo = "Pfeil und Farbe zeigen die Veränderung nach Abzug der Teuerung (" + vor + " bis " + letzt + ": " + runden((infl - 1) * 100, 1).toLocaleString("de-DE") + " %, Statistik Austria). Grün: mehr als 3 % stärker gestiegen als die Preise. Rot: mehr als 3 % schwächer.";
   } else if (ind.gegenSchnitt) { // Nominale Werte steigen überall (Preissteigerung): besser/schlechter nur relativ zum Schnitt
     const prz = laender.map(x => x.prozent).filter(v => v != null);
     const schnitt = at != null && atVor ? (at - atVor) / Math.abs(atVor) * 100 : prz.reduce((a, b) => a + b, 0) / (prz.length || 1);
     laender.forEach(x => { if (x.prozent == null) return; const d = x.prozent - schnitt; x.urteil = d > 2 ? "besser" : d < -2 ? "schlechter" : "unverändert"; x.richtung = x.urteil === "besser" ? "steigend" : x.urteil === "schlechter" ? "sinkend" : "stabil"; });
-    ind.trendInfo = "Die Werte sind nicht um die Preissteigerung bereinigt und steigen deshalb überall. Pfeil und Farbe zeigen daher den Vergleich mit dem Schnitt: grün, wenn der Wert seit " + vor + " mehr als 2 Prozentpunkte stärker gewachsen ist als im Schnitt (" + runden(schnitt, 1).toLocaleString("de-DE") + " %), rot, wenn er mehr als 2 Prozentpunkte schwächer gewachsen ist, sonst unverändert.";
+    ind.trendInfo = "Die Teuerung ist nicht abgezogen, deshalb steigt der Wert überall. Pfeil und Farbe vergleichen mit dem Schnitt seit " + vor + " (" + runden(schnitt, 1).toLocaleString("de-DE") + " %). Grün: mehr als 2 Prozentpunkte stärker gewachsen. Rot: mehr als 2 schwächer.";
   }
   if (ind.wachstumProzent) { // Anzeige: Wachstum in %, darunter die Einwohnerzahl
     laender.forEach(x => { x.zus = x.wert.toLocaleString("de-DE") + " " + (ind.zusEinheit || "Einwohner"); x.wert = x.prozent; x.wertVor = null; x.diff = null; x.richtung = null; x.urteil = null; });

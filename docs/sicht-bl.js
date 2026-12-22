@@ -51,7 +51,7 @@ window.sichtBLInit = function(){
   }
   var btn = function(cls){ var b = document.createElement("button"); b.type = "button"; b.className = cls; b.setAttribute("aria-expanded","false"); b.textContent = "Meine Sicht"; return b; };
   var b1 = btn("csvb"); b1.id = "sichtbtn";
-  var b2 = btn("sichtnav"); b2.id = "sichtbtn2"; b2.style.display = "none"; var zw = document.createElement("span"); zw.className = "zwrap"; zw.appendChild(b2); if(window.infoIcon){ zw.insertAdjacentHTML("beforeend", infoIcon("Nur mit Landeseinfluss: Zeigt nur Kennzahlen, bei denen das Land direkt oder teilweise Einfluss hat (Land: direkt oder teils).")); } zst.appendChild(zw);
+  var b2 = btn("sichtnav"); b2.id = "sichtbtn2"; b2.style.display = "none"; var zw = document.createElement("span"); zw.className = "zwrap"; zw.appendChild(b2); zst.appendChild(zw);
   var box = document.createElement("div"); box.id = "sichtbox"; box.className = "card sichtbox"; box.hidden = true; zst.parentNode.insertBefore(box, zst.nextSibling);
   var knoepfe = function(d, attr){ return '<span class="sichtw" role="group" aria-label="Was ist besser?"><button type="button" '+attr+'="h" class="'+(d==="h"?"on":"")+'" aria-pressed="'+(d==="h")+'">höherer Wert besser</button><button type="button" '+attr+'="n" class="'+(d==="n"?"on":"")+'" aria-pressed="'+(d==="n")+'">niedrigerer Wert besser</button><button type="button" '+attr+'="x" class="'+(d===""?"on":"")+'" aria-pressed="'+(d==="")+'">egal</button></span>'; };
   var norm = function(i){ var d = S[i.id]||""; return (d && INVERS[i.id]) ? (d==="h"?"n":"h") : d; };
@@ -116,7 +116,7 @@ window.sichtBLInit = function(){
     h = hMain + '<details class="sichterw"><summary><b>Erweiterte Einstellungen</b> <span class="note">– bereits gewertete Kennzahlen ausschließen</span></summary>'+h+'</details>';
     h += '<div class="sichtbar"><button type="button" class="csvb" id="sichtzu">▲ Meine Sicht zuklappen</button><button type="button" class="csvb" id="sichtgrzu">Alle Gruppen einklappen</button></div>';
     h += '<p id="sichtresetp"><button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button></p>';
-    h += '<div class="sichtsicher" id="sichtsicher"><button type="button" class="csvb" id="sichtlink">Meine Sicht als Link sichern</button>'+infoIcon("Der Link enthält deine Auswahl. Wer ihn öffnet und bestätigt, bekommt sie in seinem Browser. Der Link wird nirgends gespeichert, du kannst ihn dir zum Beispiel selbst schicken. Der Browser kann gespeicherte Auswahlen jederzeit löschen, mit dem Link stellst du sie wieder her.")+'</div>';
+    h += '<div class="sichtsicher" id="sichtsicher"><button type="button" class="csvb" id="sichtlink">Meine Sicht als Link sichern</button>'+infoIcon("Der Link enthält deine Auswahl und wird nirgends gespeichert. Schick ihn dir selbst: Damit stellst du sie später oder auf einem anderen Gerät wieder her.")+'</div>';
     box.innerHTML = h;
     if(typeof teaserRender==="function") teaserRender();
     if(DIRTY) dirtyBar();

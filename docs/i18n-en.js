@@ -687,6 +687,42 @@
   SP.unshift([/^Für „Seit Amtsantritt“ wird der Jahreswert (\d+) \(vor dem Amtsantritt\) mit dem neuesten Jahreswert verglichen$/, function(m){ return "For “since taking office” the annual value for " + m[1] + " (before the government took office) is compared with the latest annual value"; }], [/^Für „Seit Amtsantritt“ wird der Wert für (.+) \(Amtsantritt im März 2025\) mit dem neuesten Wert verglichen$/, function(m){ return "For “since taking office” the value for " + per(m[1]) + " (the government took office in March 2025) is compared with the latest value"; }]);
   sd({"Ähnliche Kennzahlen (zum Beispiel Benzin und Diesel) bilden eine Gruppe und zählen als eine": "Similar indicators (for example petrol and diesel) form a group and count as one", "Je mehr Gruppen ein Bereich hat, desto mehr Gewicht hat er im Ranking": "The more groups an area has, the more weight it has in the ranking", "Sollen alle Bereiche gleich zählen, geht das oben über den Umschalter": "To make all areas count equally, use the switch above"});
   SP.unshift([/^Platz (\d+) von (\d+) Ländern · (\d+) Gruppen? gewertet(?: \(aus (\d+) Kennzahlen\))?$/, function(m){ return "Rank " + m[1] + " of " + m[2] + " countries · " + m[3] + (m[3] === "1" ? " group" : " groups") + " rated" + (m[4] ? " (from " + m[4] + " indicators)" : ""); }]);
+  Object.assign(ALLE, {"Nur Auszug anzeigen":"Show excerpt only"});
+  // Gekürzte Info-Texte (22.12.2026)
+  sd({
+ "Die Schweiz ist kein EU-Mitglied und zählt nicht im Ranking": "Switzerland is not an EU member and does not count in the ranking",
+ "Der Platz (≈) zeigt, wo sie unter den 27 EU-Ländern ungefähr läge": "The rank (≈) shows roughly where it would stand among the 27 EU countries",
+ "Preise und Einkommen sind dort sehr verschieden, deshalb ist das nur eine grobe Orientierung": "Prices and incomes there are very different, so this is only a rough guide",
+ "Verglichen wird mit dem Amtsantritt: bei Monatswerten Jänner bis März 2025 mit den letzten drei Monaten, bei Jahreswerten das letzte volle Jahr davor mit dem neuesten": "The comparison is with the date the government took office: for monthly values January to March 2025 with the last three months, for annual values the last full year before with the latest",
+ "Jede Kennzahl zählt einzeln": "Every indicator counts individually",
+ "„Ohne Wertung“: Ob ein höherer oder niedrigerer Wert besser ist, ist Ansichtssache": "“Not rated”: whether a higher or lower value is better is a matter of opinion",
+ "„Ohne Vergleich“: Ein Wert von damals oder ein neuerer fehlt": "“No comparison”: a value from then or a more recent one is missing",
+ "Die Zahlen zeigen, was sich verändert hat, nicht, warum": "The figures show what has changed, not why",
+ "Kennzahlen mit Wertung, bei denen Österreich auf den ersten oder letzten fünf Plätzen liegt (bei 16 bis 20 Ländern vier, bei höchstens 15 drei)": "Rated indicators where Austria is in the first or last five ranks (four for 16 to 20 countries, three for 15 or fewer)",
+ "„Daten bis 2024“ stammen aus der Zeit vor dem Amtsantritt": "“Data up to 2024” date from before the government took office",
+ "„Trendwende“: Vor dem Amtsantritt ging die Entwicklung in die eine Richtung, seitdem in die andere": "“Trend reversal”: before the government took office the development went one way, since then the other",
+ "Kreis, Aufsteiger und Absteiger: Veränderung des EU-Platzes": "Circle, climbers and fallers: change in the EU rank",
+ "Nur Kennzahlen mit Wertung, ähnliche zählen als eine": "Rated indicators only, similar ones count as one",
+ "Ob die Regierung der Grund ist, zeigt das nicht": "This does not show whether the government is the reason",
+ "„Bund: direkt“: Der Bund legt die Größe selbst fest, etwa Budget oder Steuern": "“Federal: direct”: the federal government sets the figure itself, such as budget or taxes",
+ "„Bund: teils“: Er setzt nur den Rahmen": "“Federal: partly”: it only sets the framework",
+ "„Bund: kaum“: Weltwirtschaft, Demografie oder Verhalten bestimmen sie": "“Federal: hardly”: the world economy, demography or behaviour determine it",
+ "„Nur mit Zuständigkeit des Bundes“ blendet „kaum“ überall aus": "“Only with federal responsibility” hides “hardly” everywhere",
+ "Alle Zuordnungen stehen in der Methodik": "All classifications are in the methodology",
+ "Ähnliche Kennzahlen zählen als eine": "Similar indicators count as one",
+ "Je niedriger die Zahl, desto weiter vorne": "The lower the number, the higher the rank",
+ "„Besser als der EU-Schnitt“ heißt: Österreich hat sich günstiger entwickelt als die EU, auch wenn sich beide verschlechtert haben": "“Better than the EU average” means: Austria developed more favourably than the EU, even if both got worse",
+ "Wie viel davon auf die Politik zurückgeht, zeigen die Zahlen nicht": "The figures do not show how much of this is due to politics",
+ "Der Link enthält deine Auswahl und wird nirgends gespeichert": "The link contains your selection and is not stored anywhere",
+ "Schick ihn dir selbst: Damit stellst du sie später oder auf einem anderen Gerät wieder her": "Send it to yourself: you can use it to restore the selection later or on another device",
+ "Eröffnet: Das Vermögen deckt mindestens die Verfahrenskosten": "Opened: the assets cover at least the costs of the proceedings",
+ "Nicht eröffnet: Es deckt nicht einmal diese": "Not opened: they do not even cover these",
+ "2020 und 2021 waren es wegen staatlicher Hilfen deutlich weniger": "In 2020 and 2021 there were far fewer because of government aid",
+ "Die hohen Verbindlichkeiten 2023 und 2024 stammen vor allem von einzelnen Großinsolvenzen": "The high liabilities in 2023 and 2024 come mainly from a few large insolvencies"
+});
+  SP.unshift([/^Verglichen werden nur die (\d+) Kennzahlen mit Wertung und Schweizer Wert ab 2024, Österreich auf denselben$/, function(m){ return "Only the " + m[1] + " rated indicators with a Swiss value from 2024 onwards are compared, Austria on the same ones"; }],
+    [/^Land mit dem besten durchschnittlichen Platz in diesem Bereich \(AT = Österreich\), aus (\d+) Kennzahl(?:en)? mit Wertung$/, function(m){ return "Country with the best average rank in this area (AT = Austria), from " + m[1] + " rated indicators"; }],
+    [/^Wert beim Amtsantritt \((.+?): (.+?)(, letztes volles Jahr davor)?\) gegen den aktuellen Wert \((.+?): (.+)\)$/, function(m){ return "Value when the government took office (" + per(m[1]) + ": " + gen(m[2]) + (m[3] ? ", last full year before" : "") + ") versus the current value (" + per(m[4]) + ": " + gen(m[5]) + ")"; }]);
   // --- Detailseiten (Dez 2026): Einheiten, Rangtexte, wiederkehrende Hinweise ---
   sd({
  "Einheit: Gemeldete Fälle (vollendete, gescheiterte und vereitelte Anschläge) pro 10 Mio. Einwohner, laut Europol": "Unit: Reported cases (completed, failed and foiled attacks) per 10 million inhabitants, according to Europol",

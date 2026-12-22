@@ -178,7 +178,7 @@ window.sichtInit = function(){
     h = hMain + '<details class="sichterw"><summary><b>Erweiterte Einstellungen</b> <span class="note">– bereits gewertete Kennzahlen ausschließen</span></summary>'+h+'</details>';
     h += '<div class="sichtbar"><button type="button" class="csvb" id="sichtzu">▲ Meine Sicht zuklappen</button><button type="button" class="csvb" id="sichtgrzu">Alle Gruppen einklappen</button></div>';
     h += '<p id="sichtresetp"><button type="button" class="csvb" id="sichtreset">Auswahl zurücksetzen</button></p>';
-    h += '<div class="sichtsicher" id="sichtsicher"><button type="button" class="csvb" id="sichtlink">Meine Sicht als Link sichern</button>'+infoIcon("Der Link enthält deine Auswahl. Wer ihn öffnet und bestätigt, bekommt sie in seinem Browser. Der Link wird nirgends gespeichert, du kannst ihn dir zum Beispiel selbst schicken. Der Browser kann gespeicherte Auswahlen jederzeit löschen, mit dem Link stellst du sie wieder her.")+'</div>';
+    h += '<div class="sichtsicher" id="sichtsicher"><button type="button" class="csvb" id="sichtlink">Meine Sicht als Link sichern</button>'+infoIcon("Der Link enthält deine Auswahl und wird nirgends gespeichert. Schick ihn dir selbst: Damit stellst du sie später oder auf einem anderen Gerät wieder her.")+'</div>';
     box.innerHTML = h;
     if(typeof teaserRender==="function") teaserRender();
     if(DIRTY) dirtyBar();

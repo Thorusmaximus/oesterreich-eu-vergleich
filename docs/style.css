@@ -1091,7 +1091,7 @@ details.zuk[open]>.zukb{display:flex}
 
 /* Durchschnittsranking: standardmäßig nur Spitze (5) und Umgebung von Österreich (±2) */
 .avgl.gek li.avgz{display:none}
-.avgalle{margin:10px 0 0;text-align:center}
+.avgalle{margin:9px 12px 0}.avgalle .csvb{margin:0;border:0;background:none;color:var(--eu);font-weight:700;padding:2px 0;font-size:.86rem}.avgalle .csvb::after{content:" ▾"}.avgr.alle .avgalle .csvb::after{content:" ▴"}
 /* Durchschnittsranking gekürzt: obere 3, untere 3 und Umgebung von Österreich */
 /* Österreich nach Bereichen / Schweiz-Vergleich: standardmäßig zugeklappt */
 details.avgch>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}details.avgch>summary::-webkit-details-marker{display:none}
@@ -1206,3 +1206,5 @@ body.hatdirty .sichtbar{bottom:calc(var(--dh,90px) + 14px)}
 .kw .umsch.umsch.umsch.umsch.zwei.mz:has(>:nth-child(5)):not(:has(>[style*="none"]))>button{grid-column:span 2;padding-left:2px;padding-right:2px}
 .kw .umsch.umsch.umsch.umsch.zwei.mz:has(>:nth-child(5)):not(:has(>[style*="none"]))>button:nth-child(n+4){grid-column:span 3}
 #erklaervideo video.hoch{aspect-ratio:9/16;max-height:80vh;width:auto;max-width:100%;margin:0 auto}#erklaervideo .vmob{margin:8px 2px 0}
+.blmehr{margin:6px 0 10px}.blmehr>summary{cursor:pointer;font-size:.88rem;font-weight:600;color:var(--eu)}.blmehr p{margin:6px 0 0}
+.zst button .info{margin-left:5px!important;margin-right:-3px}

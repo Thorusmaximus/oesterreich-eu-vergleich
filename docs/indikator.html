@@ -15,7 +15,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=e06cdbc5">
+<link rel="stylesheet" href="style.css?v=3355f6c1">
 </head>
 <body>
 <main>
@@ -60,7 +60,6 @@ function davorDaten(i, ss){
   return {text:text, info:info};
 }
 function davorZeile(i, ss){ var r = davorDaten(i, ss); return r ? r.text : ""; }
-function davorInfo(i, ss){ var r = davorDaten(i, ss); return r ? ' '+r.info : ""; }
 function erkl(i){ return i.erklaerung ? '<p class="erkl">'+i.erklaerung+'</p>' : ''; }
 function einkommenTabs(i){
   var p = paarFuer(i.id); if(!p) return '';
@@ -127,7 +126,7 @@ function detail(i){ window.__ind = i;
       var eu = ss.euUrteil, euPf = eu==="besser" ? "↑" : eu==="schlechter" ? "↓" : "→";
       euZeile = '<div class="v '+urteilCls(eu)+'"><span class="ar" aria-hidden="true">'+euPf+'</span> '+(eu==="besser"?(PREIS_IDS[i.id]?"günstiger":"besser")+" als der EU-Schnitt":eu==="schlechter"?(PREIS_IDS[i.id]?"teurer":"schlechter")+" als der EU-Schnitt":"wie der EU-Schnitt")+'</div><div class="v"><span class="k">EU-Durchschnitt'+(i.euMittelwert?' (ungewichtet)':'')+' seit Amtsantritt: '+sgn(ss.euVeraenderung)+' '+DIFF+'</span></div>';
     }
-    h += '<div class="card" data-k="seit"><h2>Seit Amtsantritt'+infoIcon('Verglichen wird der Wert bei Amtsantritt ('+periode(ss.t)+': '+f(ss.schnitt)+SUF+(i.takt==="jahr"?', letztes volles Jahr davor':'')+') mit dem aktuellen Wert ('+periode(i.periode)+': '+f(a.schnitt)+SUF+').'+(ss.euUrteil?' „Besser als der EU-Schnitt“ heißt: Österreich hat sich seit dem Amtsantritt günstiger entwickelt als die EU insgesamt. „Schlechter als der EU-Schnitt“ heißt: ungünstiger. „Wie der EU-Schnitt“ heißt: ähnlich. Österreich kann sich verschlechtert haben und trotzdem besser als der EU-Schnitt abschneiden, wenn sich der EU-Schnitt noch stärker verschlechtert hat.':'')+' Die Zahlen zeigen, was sich seit dem Amtsantritt verändert hat. Sie sagen nichts darüber, wie viel davon auf politische Entscheidungen zurückgeht.'+davorInfo(i, ss))+'</h2>'
+    h += '<div class="card" data-k="seit"><h2>Seit Amtsantritt'+infoIcon('Wert beim Amtsantritt ('+periode(ss.t)+': '+f(ss.schnitt)+SUF+(i.takt==="jahr"?', letztes volles Jahr davor':'')+') gegen den aktuellen Wert ('+periode(i.periode)+': '+f(a.schnitt)+SUF+').'+(ss.euUrteil?' „Besser als der EU-Schnitt“ heißt: Österreich hat sich günstiger entwickelt als die EU, auch wenn sich beide verschlechtert haben.':'')+' Wie viel davon auf die Politik zurückgeht, zeigen die Zahlen nicht.')+'</h2>'
        + '<div class="v '+urteilCls(ss.urteil)+'"><span class="ar" aria-hidden="true">'+pfeilFuer(i,ss.urteil,ss.richtung)+'</span> '+trendWort(ss.urteil,i)+' <span class="k">('+sgn(ss.veraenderung)+' '+DIFF+', '+ss.richtung+')</span></div>'
        + euZeile + davorZeile(i, ss)
        + '<p class="note">Amtsantritt: '+datum(D.regierung.start)+' ('+D.regierung.parteien+').</p></div>';
@@ -257,7 +256,7 @@ function detailInsolvenz(i){
      + (hj ? '<div class="v '+urteilCls(hj.urteil)+'"><span class="ar" aria-hidden="true">'+pfeil(hj.richtung)+'</span> 1. Halbjahr '+hj.jahr+': '+trendWort(hj.urteil)+' <span class="k">('+prozent(hj.veraenderungProzent)+', '+zahl(hj.wertVorher)+' auf '+zahl(hj.wert)+' im Vergleich zum 1. Halbjahr '+hj.vorjahr+')</span></div>' : '')
      + '</div>';
   h += seitAmtKarte(i);
-  h += '<div class="card"><h2>Insolvenzen der letzten '+i.anzahlJahre+' Jahre'+infoIcon('Eröffnet: Das Gericht eröffnet ein Insolvenzverfahren, weil das Vermögen des Unternehmens mindestens die Verfahrenskosten deckt. Nicht eröffnet (mangels Vermögen): Der Antrag wird abgewiesen, weil nicht einmal die Verfahrenskosten gedeckt wären.'+' '+'Die Krisen sind markiert. In den Corona-Jahren 2020 und 2021 lagen die Zahlen wegen staatlicher Hilfen und ausgesetzter Antragspflichten deutlich niedriger. Die hohen Verbindlichkeiten 2023 und 2024 gehen vor allem auf einzelne Großinsolvenzen zurück.')+'</h2><div class="chartwrap" id="iwrap">'+insolvenzChart(i)+'<div class="tip r" id="itip" style="display:none"></div></div>'
+  h += '<div class="card"><h2>Insolvenzen der letzten '+i.anzahlJahre+' Jahre'+infoIcon('Eröffnet: Das Vermögen deckt mindestens die Verfahrenskosten. Nicht eröffnet: Es deckt nicht einmal diese. 2020 und 2021 waren es wegen staatlicher Hilfen deutlich weniger. Die hohen Verbindlichkeiten 2023 und 2024 stammen vor allem von einzelnen Großinsolvenzen.')+'</h2><div class="chartwrap" id="iwrap">'+insolvenzChart(i)+'<div class="tip r" id="itip" style="display:none"></div></div>'
      + '<p class="note"><span style="color:var(--at)">■</span> eröffnete Verfahren &nbsp; <span style="color:var(--bar)">■</span> nicht eröffnet (mangels Vermögen). Mit der Maus oder dem Finger über einen Balken fahren zeigt die Werte.</p>'
      + '</div>';
   h += '<div class="card"><h2>Passiva der insolventen Unternehmen'+infoIcon('Passiva sind die Schulden, die insolvente Unternehmen zum Zeitpunkt der Insolvenz hatten, also offene Rechnungen, Kredite und andere Verbindlichkeiten. Einzelne Großinsolvenzen können den Wert stark nach oben treiben, auch wenn es insgesamt nicht mehr Fälle gibt.')+'</h2>'+passivaChart(i)+'<p class="note">Milliarden Euro pro Jahr. Mit dem Finger oder der Maus über einen Balken fahren zeigt den Wert.</p></div>';
