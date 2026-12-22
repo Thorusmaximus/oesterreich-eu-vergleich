@@ -18,7 +18,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=a28cf97c">
+<link rel="stylesheet" href="style.css?v=aad905e5">
 </head>
 <body>
 <main>
@@ -434,8 +434,8 @@ else {
         if(ch.length<10) return;
         var cA=mean(ch)*27, aA=mean(at)*27, p=L.filter(function(x){ return r1(x.avg)<r1(cA); }).length+1, pa=L.filter(function(x){ return r1(x.avg)<r1(aA); }).length+1;
         var inf=infoIcon("Die Schweiz ist kein EU-Mitglied, steht nicht im Ranking und wird nicht mitgezählt. Gezeigt wird sie nur zum Vergleich. Gerechnet wird über die "+ch.length+" Kennzahlen mit Wertung, für die es einen Schweizer Wert ab 2024 gibt. Zusammengehörige Kennzahlen zählen wie oben als eine. Das sind weniger Kennzahlen als im Ranking oben, deshalb sind die Durchschnitte nicht direkt mit der Liste oben vergleichbar. Österreich ist darunter auf genau denselben Kennzahlen gerechnet. Der Platz (≈) zeigt, wo der Wert unter den 27 EU-Ländern läge, wenn er mit deren Werten bei denselben Kennzahlen verglichen wird. Das ist eine Näherung: Der Schweizer Wert wird in die Reihe der EU-Werte eingeordnet, die EU-Plätze ändern sich dadurch nicht. Die Schweiz hat ein sehr anderes Preis- und Einkommensniveau und teils andere Erhebungen, deshalb ist das nur eine grobe Orientierung.");
-        chHtml='<details class="avgch"><summary><h4>Vergleich mit der Schweiz</h4></summary><p class="note">Zum Vergleich, andere Auswahl: nur '+ch.length+' Kennzahlen mit Schweizer Werten</p><ul class="avgl">'
-          +'<li><span class="p">≈'+p+'</span><span class="n">Schweiz '+inf+'</span><b>Ø '+f(cA)+'</b><small>nicht im Ranking, kein EU-Mitglied</small></li>'
+        chHtml='<details class="avgch"><summary><h4>Vergleich mit der Schweiz'+inf+'</h4></summary><p class="note">Zum Vergleich, andere Auswahl: nur '+ch.length+' Kennzahlen mit Schweizer Werten</p><ul class="avgl">'
+          +'<li><span class="p">≈'+p+'</span><span class="n">Schweiz</span><b>Ø '+f(cA)+'</b><small>nicht im Ranking, kein EU-Mitglied</small></li>'
           +'<li class="at"><span class="p">≈'+pa+'</span><span class="n">Österreich <small class="inl">auf denselben '+ch.length+' Kennzahlen</small></span><b>Ø '+f(aA)+'</b><small>zum Vergleich mit der Schweiz, nicht mit der Liste oben</small></li></ul>'
           +'<details class="avgb chk"><summary><b>'+(window.LANG==='en'?'The '+ch.length+' indicators compared':'Die '+ch.length+' Kennzahlen im Vergleich')+'</b> <small>'+(window.LANG==='en'?'≈Rank of Switzerland and rank of Austria':'≈Platz Schweiz und Platz Österreich')+'</small></summary><div class="avgd"><ul>'+zl.map(function(e){ return '<li><a href="indikator.html?id='+encodeURIComponent(e.id)+'"><span>'+e.n+' '+e.w+'</span><b>'+(window.LANG==='en'?'Switzerland ':'Schweiz ')+'≈'+e.c+' <small>'+(window.LANG==='en'?'Austria ':'Österreich ')+e.a+'</small></b></a></li>'; }).join('')+'</ul></div></details></details>'; })();
       var bhHtml=""; (function(){ // Bereichs-Score: derselbe Durchschnittsplatz wie oben, aber getrennt nach Bereich
@@ -654,7 +654,7 @@ else {
     b.blur(); filtere();
   });
   document.addEventListener("click", function(e){
-    var b = e.target.closest(".umsch button"); if(!b) return;
+    var b = e.target.closest(".umsch button"); if(!b) return; setTimeout(function(){ if(window.neuPlatz) window.neuPlatz(); },0);
     e.preventDefault(); e.stopPropagation();
     var w = b.closest(".kw,.kwv"), v = b.getAttribute("data-v");
     w.querySelectorAll(".var").forEach(function(d){ d.style.display = d.getAttribute("data-v")===v ? "" : "none"; });
@@ -703,7 +703,7 @@ else {
   // „Neu“-Etikett: freie Stelle am rechten Kachelrand suchen (Start unter dem Symbol, sonst weiter nach unten), damit es keinen Text verdeckt
   window.neuPlatz=function(){ [].slice.call(document.querySelectorAll(".tile .z-neu.eck")).forEach(function(e){ var t=e.parentNode; if(!t.offsetParent) return; var tr=t.getBoundingClientRect(), h=e.offsetHeight, max=t.offsetHeight-h-46;
       var texte=[]; (function walk(n){ for(var c=n.firstChild;c;c=c.nextSibling){ if(c===e) continue; if(c.nodeType===3){ if(c.textContent.trim()){ var r=document.createRange(); r.selectNodeContents(c); [].slice.call(r.getClientRects()).forEach(function(q){ texte.push(q); }); } } else if(c.nodeType===1 && !/svg/i.test(c.nodeName) && !(c.classList&&c.classList.contains("ti"))){ if(c.classList&&(c.classList.contains("umr")||c.tagName==="BUTTON"||/pille|umfr|lage|zst-b/.test(c.className||""))){ texte.push(c.getBoundingClientRect()); } else walk(c); } } })(t);
-      var top=40; e.style.top=top+"px"; for(;top<=max;top+=4){ e.style.top=top+"px"; var b=e.getBoundingClientRect(), hit=texte.some(function(q){ return q.width>0 && b.left<q.right+3 && b.right>q.left-3 && b.top<q.bottom+2 && b.bottom>q.top-2; }); if(!hit) return; } e.style.top="40px"; }); };
+      var um=t.querySelector(".umsch"), breit=um && um.children.length>4, top=breit?11:40; /* breite Reiter (5) reichen bis zum Rand: Schild neben das Symbol */ e.style.right=breit?"40px":""; e.style.top=top+"px"; for(;top<=max;top+=4){ e.style.top=top+"px"; var b=e.getBoundingClientRect(), hit=texte.some(function(q){ return q.width>0 && b.left<q.right+3 && b.right>q.left-3 && b.top<q.bottom+2 && b.bottom>q.top-2; }); if(!hit) return; } e.style.top="40px"; }); };
   document.addEventListener("click",function(){ setTimeout(window.neuPlatz,80); });
   var _nt; window.addEventListener("resize",function(){ clearTimeout(_nt); _nt=setTimeout(window.neuPlatz,150); }); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ window.neuPlatz(); });
   var badges=function(){ [].slice.call(document.querySelectorAll("a.tile")).forEach(function(a){ var mo=a.querySelector(".more"); if(!mo||mo.querySelector(".zst-b")) return; var m=(a.getAttribute("href")||"").match(/id=([^&]+)/); var i=m&&M[decodeURIComponent(m[1])]; if(i&&i.zustaendig){ mo.classList.add("zrow"); var dt=mo.textContent; mo.innerHTML='<span class="zbg">'+window.zstBadge(i)+'</span><span class="dl">'+dt+'</span>'; if(window.istNeu(i)){ if(!a.querySelector(".z-neu")){ var sp=document.createElement("span"); sp.className="zst-b z-neu eck"; sp.textContent="Neu"; a.appendChild(sp); } } ausricht(a); } }); window.neuPlatz(); };

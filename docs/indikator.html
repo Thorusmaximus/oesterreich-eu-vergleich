@@ -15,7 +15,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=a28cf97c">
+<link rel="stylesheet" href="style.css?v=aad905e5">
 </head>
 <body>
 <main>
@@ -533,7 +533,7 @@ function bindChart(){
   var z=[], pp=function(t){ return /^\d{4}/.test(String(t)) ? periode(t) : String(t); }; if(takt && (ds.length||ind.quelleName)) z.push("Die Daten werden "+takt+" veröffentlicht.");
   if(ind.periode) z.push("Aktueller Stand: "+pp(ind.periode)+(ind.vorherPeriode&&ind.oesterreich?", Vergleichsstand davor: "+pp(ind.vorherPeriode):"")+".");
   if(ind.stand) z.push("Von Hand erfasst, Stand der Eingabe: "+datum(ind.stand)+".");
-  if(ind.oesterreich&&ind.seitStart) z.push("Für „Seit Amtsantritt“ wird der Wert beim Amtsantritt (März 2025) mit dem aktuellen Wert verglichen"+(ind.takt==="monat"?", jeweils als Durchschnitt der letzten drei Monate":ind.takt==="jahr"?", jeweils der Jahreswert":"")+".");
+  if(ind.oesterreich&&ind.seitStart) z.push("Für „Seit Amtsantritt“ wird "+(ind.takt==="monat"?"der Durchschnitt der drei Monate Jänner bis März 2025 mit dem Durchschnitt der letzten drei Monate verglichen. Der Platz vergleicht dagegen einzelne Monate (März 2025 und den neuesten Monat)":ind.takt==="jahr"?"der Jahreswert "+ind.seitStart.t+" (vor dem Amtsantritt) mit dem neuesten Jahreswert verglichen":"der Wert für "+periode(ind.seitStart.t)+" (Amtsantritt im März 2025) mit dem neuesten Wert verglichen")+".");
   if(z.length) rows.push(["Erhebungszeitraum", z.join(" ")]);
   var b=[]; if(ind.einheit&&!ind.erklaerung) b.push("Gemessen wird: "+esc(ind.einheit)+".");
   if(ind.berechnung) b.push(esc(ind.berechnung));

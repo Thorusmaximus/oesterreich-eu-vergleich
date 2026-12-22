@@ -1188,8 +1188,6 @@ svg.spk .spka{stroke:var(--mut);stroke-width:1;stroke-dasharray:2 2;opacity:.8}
 svg.spk{width:110px;height:30px;max-width:110px}
 /* Geteilter Platz bei Gleichstand: „=10“ */
 .tie{font-style:normal;font-weight:700;color:var(--eu);margin-right:.08em}
-/* Fünf Reiter in einer Kachel: der letzte bekommt die ganze Zeile */
-.umsch.umsch.umsch.zwei.mz>:nth-child(5):last-child{grid-column:1/-1}
 /* Solange die Leiste „Änderungen gespeichert“ sichtbar ist: Platz darunter, Pfeil und Zuklappen-Knopf darüber */
 body.hatdirty{padding-bottom:calc(var(--dh,90px) + 24px)}
 body.hatdirty #nachoben{bottom:calc(var(--dh,90px) + 22px)}
@@ -1203,3 +1201,7 @@ body.hatdirty .sichtbar{bottom:calc(var(--dh,90px) + 14px)}
 .bwdn .dz{font-size:15px;font-weight:700;fill:var(--mut)}.bwdn .dz.good{fill:var(--good)}.bwdn .dz.bad{fill:var(--bad)}
 .avgr .avgbasis{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.avgr .avgbasis button{margin:0}
 @media(max-width:700px){#sichtband.pause.zu #sichtbandan{display:none}#sichtband.pause.zu>.bk{flex:1 1 auto}}
+/* Fünf Reiter in einer Kachel: zwei Zeilen (3 + 2) über die ganze Kachelbreite; blendet ein Filter einen aus, 2 + 2 */
+.kw .umsch.umsch.umsch.umsch.zwei.mz:has(>:nth-child(5)):not(:has(>[style*="none"])){grid-template-columns:repeat(6,minmax(0,1fr));width:calc(100% + 30px);margin-right:-30px}
+.kw .umsch.umsch.umsch.umsch.zwei.mz:has(>:nth-child(5)):not(:has(>[style*="none"]))>button{grid-column:span 2;padding-left:2px;padding-right:2px}
+.kw .umsch.umsch.umsch.umsch.zwei.mz:has(>:nth-child(5)):not(:has(>[style*="none"]))>button:nth-child(n+4){grid-column:span 3}
