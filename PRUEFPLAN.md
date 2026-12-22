@@ -38,10 +38,11 @@ Je Datei: Gibt es eine neuere Ausgabe der Quelle? Wenn ja, melden (nicht automat
 - Fragen an Thor sammeln, die eine zweite Person gegenlesen sollte (die Zuständigkeitseinordnung ist eine Setzung der Seite).
 
 ## F. Änderungsprotokoll (docs/aenderungen.js)
+- **Gilt erst ab dem öffentlichen Start der Seite (Thor, 22.12.2026).** Bis dahin bleibt das Protokoll leer, es wird nichts eingetragen und nichts nachgetragen. Start = die noindex-Zeile ist entfernt.
 - Jede Änderung an einer Wertung, Gruppe (GR in docs/index.html), Schwelle, Quelle oder neue/entfernte Kennzahl bekommt im selben Commit einen Eintrag (eine Zeile, Datum, neueste zuerst). Kein Layout, keine Textkorrektur, keine laufende Datenaktualisierung.
 - **Regel (Thor, 16.12.2026): Die Methodik (docs/methodik.html) wird bei jeder Änderung, die dort beschrieben ist, im selben Commit aktualisiert.** Gruppen (window.RANKGRUPPEN in docs/common.js) und die Listen der Wertungen kommen automatisch aus den Daten. Von Hand geschriebene Absätze (Rang, Trend, Schwelle, Bundesländer, Gesamtbild, Zuständigkeit) bei Änderungen an Regeln selbst anpassen.
 - **Impressum (docs/impressum.html):** Quellenliste und Datenschutzhinweis bei jeder neuen Quelle, jedem externen Dienst, Cookie oder Tracking sofort mitändern (Thor, 16.12.2026). Aktuell: keine Cookies, keine Drittanbieter-Anfragen, nur lokale Speicherung (Sprache, Suche, Quiz), Hosting GitHub Pages.
-- Beim Monatslauf prüfen: Gibt es Wertungs- oder Gruppenänderungen im Git-Verlauf seit dem letzten Lauf ohne Eintrag? Nachtragen.
+- Beim Monatslauf prüfen: Gibt es Wertungs- oder Gruppenänderungen im Git-Verlauf seit dem letzten Lauf ohne Eintrag? Nachtragen (nur Änderungen nach dem Start).
 
 ## Ergebnis
 Kurzbericht auf Deutsch: Was ist aktuell, was ist veraltet, was wurde geändert (nur klare Fakten mit zwei Quellen), was braucht eine Entscheidung. Eindeutige Korrekturen direkt auf main, wenn kein Datenlauf läuft. Alles andere nur melden.
