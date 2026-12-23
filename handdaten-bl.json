@@ -1820,7 +1820,7 @@
   }
  },
  "budgetsaldo": {
-  "quelle": "Fiskalrat, Jahresbericht Dezember 2026, Tabelle 18 (Daten: Statistik Austria, ESVG 2010)",
+  "quelle": "Statistik Austria (ESVG 2010), aus dem Jahresbericht des Fiskalrats, Dezember 2026, Tabelle 18",
   "url": "https://www.fiskalrat.at/dam/jcr:d0c7ec0f-02d5-4513-80ef-8903b97229e4/Jahresbericht-Dezember%202026.pdf",
   "jahr": "2025",
   "vorjahr": "2024",
@@ -1903,6 +1903,88 @@
    ],
    "AT13": [
     53.0,
+    null
+   ]
+  }
+ },
+ "schulden": {
+  "quelle": "Statistik Austria (ESVG 2010), aus dem Jahresbericht des Fiskalrats, Dezember 2026, Tabelle 21",
+  "url": "https://www.fiskalrat.at/dam/jcr:d0c7ec0f-02d5-4513-80ef-8903b97229e4/Jahresbericht-Dezember%202026.pdf",
+  "jahr": "2025",
+  "vorjahr": "2024",
+  "landUndGemeinden": {
+   "AT11": [
+    2475,
+    1995
+   ],
+   "AT21": [
+    4690,
+    4368
+   ],
+   "AT12": [
+    13039,
+    12490
+   ],
+   "AT31": [
+    5107,
+    4778
+   ],
+   "AT32": [
+    2460,
+    2087
+   ],
+   "AT22": [
+    10844,
+    9609
+   ],
+   "AT33": [
+    2581,
+    2321
+   ],
+   "AT34": [
+    2103,
+    1765
+   ],
+   "AT13": [
+    15007,
+    12674
+   ]
+  },
+  "land": {
+   "AT11": [
+    2049,
+    null
+   ],
+   "AT21": [
+    4305,
+    null
+   ],
+   "AT12": [
+    10205,
+    null
+   ],
+   "AT31": [
+    2651,
+    null
+   ],
+   "AT32": [
+    2060,
+    null
+   ],
+   "AT22": [
+    7426,
+    null
+   ],
+   "AT33": [
+    1482,
+    null
+   ],
+   "AT34": [
+    938,
+    null
+   ],
+   "AT13": [
+    15007,
     null
    ]
   }

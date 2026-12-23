@@ -170,9 +170,9 @@ const IND = [
     alternativen: [{ dataset: "edat_lfse_04", filter: "sex=T&age=Y25-64&isced11=ED5-8" }, { dataset: "edat_lfse_04", filter: "sex=T&age=Y25-64&isced11=ED58&unit=PC" }], dez: 1, suffix: " %", typ: "neutral", diffEinheit: "Prozentpunkte",
     einheit: "Anteil der 25- bis 64-Jährigen mit Hochschul- oder höherem Abschluss (inklusive Kollegs und Meisterprüfungen laut Eurostat-Einstufung)", rangText: "Platz 1 = höchster Anteil",
     erklaerung: "Wie viele Erwachsene einen Abschluss auf Hochschulniveau haben. In Städten ist der Anteil höher, weil Studierte dorthin ziehen. Ob ein hoher Anteil besser ist, ist Ansichtssache, etwa weil Lehre und Meisterprüfungen nicht mitzählen. Deshalb ohne Wertung.", mock: { base: 30, step: 2 } },
-  { id: "schulabbruch", name: "Frühe Schulabgänger", gruppe: 3, dataset: "edat_lfse_16", filter: "sex=T&unit=PC", alternativen: [{ dataset: "edat_lfse_16", filter: "sex=T" }], dez: 1, suffix: " %", typ: "niedrig", diffEinheit: "Prozentpunkte", minLaender: 6,
+  { id: "schulabbruch", name: "Frühe Schulabgänger", gruppe: 3, dataset: "edat_lfse_16", filter: "sex=T&unit=PC", alternativen: [{ dataset: "edat_lfse_16", filter: "sex=T" }], dez: 1, suffix: " %", typ: "neutral", rangAufsteigend: true, diffEinheit: "Prozentpunkte", minLaender: 6,
     einheit: "Anteil der 18- bis 24-Jährigen ohne weiterführende Ausbildung, die nicht in Bildung oder Weiterbildung sind", rangText: "Platz 1 = geringster Anteil",
-    erklaerung: "Wie viele junge Menschen nach der Pflichtschule keine Ausbildung mehr machen. Die Stichprobe ist klein, die Werte schwanken deshalb von Jahr zu Jahr.", mock: { base: 7, step: 0.6 } },
+    erklaerung: "Wie viele junge Menschen nach der Pflichtschule keine Ausbildung mehr machen. Die Stichprobe ist klein, die Werte schwanken deshalb von Jahr zu Jahr. Ohne Wertung, weil nicht für alle neun Länder Werte vorliegen.", mock: { base: 7, step: 0.6 } },
   { id: "forschung", name: "Forschungsausgaben", gruppe: 3, dataset: "rd_e_gerdreg", filter: "sectperf=TOTAL&unit=PC_GDP", alternativen: [{ dataset: "rd_e_gerdreg", filter: "sectperf=TOTAL&unit=PC_GDP&unit=PC_GDP" }], dez: 2, suffix: " %", typ: "hoch", diffEinheit: "Prozentpunkte", takt: "zwei",
     einheit: "Ausgaben für Forschung und Entwicklung in % der Wirtschaftsleistung des Bundeslandes", rangText: "Platz 1 = höchste Forschungsausgaben",
     erklaerung: "Wie viel öffentliche Stellen und Unternehmen im Land für Forschung ausgeben, gemessen an seiner Wirtschaftsleistung. Die Erhebung findet nur alle zwei Jahre statt.", mock: { base: 2.5, step: 0.3 } },
@@ -266,33 +266,6 @@ function auswerten(ind, daten) {
 }
 
 
-// Schulden pro Einwohner: von Hand gepflegt (schulden-laender.json); nur ein Jahr, ohne Trend.
-// "gemeinden": Land und Gemeinden 2025 (Statistik Austria, je Einwohner, mit Wien), gewertet. "land": nur Land 2024, ohne Wertung.
-async function schuldenProKopf({ TEST, BASE, parse }, variante) {
-  const fs = require("fs"), datei = JSON.parse(fs.readFileSync(__dirname + "/schulden-laender.json", "utf8"));
-  const gem = variante === "gemeinden", raw = gem ? datei.gemeinden : datei;
-  let wertLand;
-  if (gem) wertLand = raw.proKopf;
-  else {
-    let pop;
-    if (TEST) pop = Object.fromEntries(LAENDER.map((l, i) => [l.code, 300000 + i * 150000]));
-    else {
-      const res = await fetch(`${BASE}demo_r_d2jan?format=JSON&lang=EN&sex=T&age=TOTAL&time=${raw.jahr}&${LAENDER.map(l => "geo=" + l.code).join("&")}`);
-      if (!res.ok) throw new Error("Einwohner: HTTP " + res.status);
-      const d = parse(await res.json()); pop = Object.fromEntries(LAENDER.map(l => [l.code, d[l.code]?.[raw.jahr]]));
-    }
-    wertLand = Object.fromEntries(LAENDER.filter(l => raw.mio[l.code] != null && pop[l.code]).map(l => [l.code, Math.round(raw.mio[l.code] * 1e6 / pop[l.code])]));
-  }
-  let laender = LAENDER.filter(l => wertLand[l.code] != null).map(l => ({ code: l.code, name: l.name, kurz: l.kurz, wert: wertLand[l.code], wertVor: null, diff: null, richtung: null, urteil: null, prozent: null }));
-  if (laender.length < 8) throw new Error("Zu wenige Länder");
-  laender.sort((a, b) => a.wert - b.wert); laender.forEach(x => { x.rang = 1 + laender.filter(z => z.wert < x.wert).length; x.rangVor = null; });
-  return { id: gem ? "schulden" : "schuldenLand", name: gem ? "Schulden pro Einwohner (Land und Gemeinden)" : "Schulden pro Einwohner (nur Land)", gruppe: GRUPPEN[1], typ: gem ? "niedrig" : "neutral", dez: 0, suffix: " €", diffEinheit: "Euro",
-    einheit: gem ? "Schulden von Land und Gemeinden in Euro pro Einwohner (ESVG, mit ausgelagerten Einheiten)" : "Schulden des Landes in Euro pro Einwohner (ohne Gemeinden, mit ausgelagerten Einheiten)",
-    rangText: "Platz 1 = niedrigste Schulden pro Einwohner",
-    erklaerung: raw.hinweis + (gem ? " Gewertet wird: niedriger ist besser, aber nur im Platz, es gibt keinen Trend. Diese Variante wird gewertet, weil sie die aktuellste ist (2025), für alle Länder dieselbe Methode nutzt und Wien enthält." : " Ohne Wertung: Sie zeigt nur die Landesebene und ist älter (2024). Gewertet wird die Variante mit Land und Gemeinden.") + " Quelle: " + raw.quelle + ".",
-    relativ: false, periode: raw.jahr, vorPeriode: null, schwelle: 0, schwelleArt: "absolut", dataset: "Statistik Austria",
-    oesterreich: gem ? { wert: raw.oesterreich } : null, anzahl: laender.length, laender, ohneTrend: true, quelleUrl: raw.url };
-}
 
 // Von Hand gepflegte Landesdaten (handdaten-bl.json): Kaufpreise, Insolvenzen, Kriminalität. Eine Jahresveränderung, Einwohner von Eurostat.
 async function einwohner({ TEST, BASE, parse }, jahre) {
@@ -321,10 +294,10 @@ async function handIndikatoren(ctx) {
     erklaerung: "Der mittlere Kaufpreis pro Quadratmeter bei Wohnhäusern, ohne Grundstücksfläche. Ohne Wertung, weil niedrige Preise für Kaufinteressierte gut und für Eigentümer schlecht sind. Pfeil = Veränderung zum Vorjahr." }, k.haeuser, k, id));
   const un = raw.unternehmen, mitJ = (code, y) => un.werte[code][y === un.jahr ? 0 : 1];
   const insZus = (code, y) => num(ins.werte[code][y === ins.jahr ? 0 : 1]) + " Insolvenzen";
-  out.push(mk({ id: "insolvenzen", name: "Insolvenzen je 1.000 Unternehmen", gruppe: 0, dez: 1, suffix: "", typ: "niedrig", diffEinheit: "pro 1.000 Unternehmen", einheit: "Unternehmensinsolvenzen pro 1.000 Kammermitgliedschaften (Unternehmen) und Jahr, darunter die Gesamtzahl", rangText: "Platz 1 = wenigste Insolvenzen je 1.000 Unternehmen",
-    erklaerung: "Wie viele Unternehmen pro 1.000 Unternehmen insolvent wurden (eröffnete Verfahren und mangels Vermögen nicht eröffnete). Als Zahl der Unternehmen dienen die Kammermitgliedschaften der Wirtschaftskammern, das ist eine Näherung: Freie Berufe und Landwirtschaft fehlen, und manche Unternehmen haben mehrere Mitgliedschaften. Darunter steht die Gesamtzahl. Gewertet wird: weniger ist besser. Pfeil = Veränderung zum Vorjahr. Die Zahl pro Einwohner siehst du über die Auswahl oben." }, ins.werte, ins, (code, y, n) => n / mitJ(code, y) * 1e3, insZus));
+  out.push(mk({ id: "insolvenzen", rangAufsteigend: true, name: "Insolvenzen je 1.000 Unternehmen", gruppe: 0, dez: 1, suffix: "", typ: "neutral", diffEinheit: "pro 1.000 Unternehmen", einheit: "Unternehmensinsolvenzen pro 1.000 Kammermitgliedschaften (Unternehmen) und Jahr, darunter die Gesamtzahl", rangText: "Platz 1 = wenigste Insolvenzen je 1.000 Unternehmen",
+    erklaerung: "Wie viele Unternehmen pro 1.000 Unternehmen insolvent wurden (eröffnete Verfahren und mangels Vermögen nicht eröffnete). Als Zahl der Unternehmen dienen die Kammermitgliedschaften der Wirtschaftskammern, das ist eine Näherung: Freie Berufe und Landwirtschaft fehlen, und manche Unternehmen haben mehrere Mitgliedschaften. Darunter steht die Gesamtzahl. Ohne Wertung, wie im EU-Vergleich: Insolvenzen hängen stark von Konjunktur und Branchen ab, und manche holen nur Pleiten aus früheren Jahren nach. Pfeil = Veränderung zum Vorjahr. Die Zahl pro Einwohner siehst du über die Auswahl oben." }, ins.werte, ins, (code, y, n) => n / mitJ(code, y) * 1e3, insZus));
   out.push(mk({ id: "insolvenzenEinwohner", rangAufsteigend: true, name: "Insolvenzen je 100.000 Einwohner", gruppe: 0, dez: 0, suffix: "", typ: "neutral", diffEinheit: "pro 100.000 Einwohner", einheit: "Unternehmensinsolvenzen pro 100.000 Einwohner und Jahr, darunter die Gesamtzahl", rangText: "Platz 1 = wenigste Insolvenzen je 100.000 Einwohner",
-    erklaerung: "Wie viele Unternehmen pro 100.000 Einwohner insolvent wurden. Ohne Wertung, damit Insolvenzen im Gesamtbild nicht doppelt zählen: Gewertet wird die Zahl pro Unternehmen, weil sie besser vergleichbar ist (Länder mit vielen Unternehmen haben auch mehr Insolvenzen). Pfeil = Veränderung zum Vorjahr." }, ins.werte, ins, pro100k, insZus));
+    erklaerung: "Wie viele Unternehmen pro 100.000 Einwohner insolvent wurden. Ohne Wertung. Länder mit vielen Unternehmen haben auch mehr Insolvenzen, besser vergleichbar ist deshalb die Zahl pro Unternehmen. Pfeil = Veränderung zum Vorjahr." }, ins.werte, ins, pro100k, insZus));
   out.push(mk({ id: "unternehmensdichte", name: "Unternehmensdichte", gruppe: 0, dez: 0, suffix: "", typ: "neutral", diffEinheit: "pro 1.000 Einwohner", einheit: "Kammermitgliedschaften (Unternehmen) pro 1.000 Einwohner, darunter die Gesamtzahl", rangText: "Platz 1 = meiste Unternehmen pro Einwohner",
     erklaerung: "Wie viele Unternehmen es pro 1.000 Einwohner gibt, gemessen an den Mitgliedschaften in der Wirtschaftskammer (aktiv und ruhend). Das ist eine Näherung: Freie Berufe und Landwirtschaft fehlen, und manche Unternehmen haben mehrere Mitgliedschaften. Ohne Wertung: Die Höhe hängt von der Wirtschaftsstruktur ab (viele Ein-Personen-Unternehmen oder wenige große), gewertet wird deshalb das Wachstum der Unternehmenszahl, siehe Unternehmenswachstum. Pfeil = Veränderung zum Vorjahr." }, un.werte, un, (code, y, n) => n / pop[y][code] * 1e3,
     (code, y) => num(mitJ(code, y)) + " Mitgliedschaften"));
@@ -405,8 +378,8 @@ async function handIndikatoren(ctx) {
     } catch (e) { console.error("   (BIP je Erwerbstätigem: " + e.message + ")"); }
   }
   const kb = raw.kinderbetreuung;
-  if (kb) out.push(mk({ id: "kinderbetreuung", name: "Kinderbetreuung unter 3 Jahren", gruppe: 2, dez: 1, suffix: " %", typ: "hoch", diffEinheit: "Prozentpunkte", einheit: "Anteil der 0- bis 2-Jährigen in Kindertagesheimen (Krippen, Kindergärten, Kleinkindgruppen), Schuljahr 2025/26", rangText: "Platz 1 = höchste Betreuungsquote",
-    erklaerung: "Wie viele Kinder unter 3 Jahren in einem Kindertagesheim betreut werden (ohne Tageseltern). Gewertet wird: höher ist besser, weil dadurch mehr Eltern arbeiten können. Es sagt aber nichts darüber, ob alle Eltern einen Platz wollen. Pfeil = Veränderung zum Vorjahr (Schuljahr 2024/25)." }, kb.werte, kb, id));
+  if (kb) out.push(mk({ id: "kinderbetreuung", name: "Kinderbetreuung unter 3 Jahren", gruppe: 2, dez: 1, suffix: " %", typ: "neutral", diffEinheit: "Prozentpunkte", einheit: "Anteil der 0- bis 2-Jährigen in Kindertagesheimen (Krippen, Kindergärten, Kleinkindgruppen), Schuljahr 2025/26", rangText: "Platz 1 = höchste Betreuungsquote",
+    erklaerung: "Wie viele Kinder unter 3 Jahren in einem Kindertagesheim betreut werden (ohne Tageseltern). Ohne Wertung: Mehr Betreuung erleichtert Eltern die Arbeit, aber wie viele Kinder unter 3 außer Haus betreut werden sollen, wird unterschiedlich gesehen. Pfeil = Veränderung zum Vorjahr (Schuljahr 2024/25)." }, kb.werte, kb, id));
   const komma = x => x.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const vf = raw.vif;
   if (vf) out.push(mk({ id: "vif", name: "Kindergarten mit Vollzeitjob vereinbar", gruppe: 2, dez: 1, suffix: " %", typ: "neutral", diffEinheit: "Prozentpunkte", einheit: "Anteil der betreuten 3- bis 5-Jährigen in Einrichtungen, die mit einem Vollzeitjob der Eltern vereinbar sind (VIF), Schuljahr 2025/26, darunter der Wert für unter 3-Jährige", rangText: "Platz 1 = höchster Anteil",
@@ -415,14 +388,22 @@ async function handIndikatoren(ctx) {
   if (bv) out.push(mk({ id: "bodenverbrauch", rangAufsteigend: true, name: "Verbauter Boden", gruppe: 1, dez: 0, suffix: " m²", typ: "neutral", diffEinheit: "m² je Einwohner", einheit: "Für Siedlung, Verkehr, Betriebe, Freizeit und Energie genutzte Fläche in m² je Einwohner (Flächeninanspruchnahme), darunter der Zuwachs seit 2022", rangText: "Platz 1 = wenigste Fläche je Einwohner",
     erklaerung: "Wie viel Boden je Einwohner für Gebäude, Straßen, Betriebe, Freizeit und Energie genutzt wird und damit der Landwirtschaft und Natur fehlt. Nur ein Teil davon ist wirklich versiegelt, Gärten zählen zum Beispiel mit. Darunter steht, wie stark die gesamte Fläche von 2022 bis 2025 gewachsen ist. Ohne Wertung: Der Wert hängt vor allem davon ab, wie dicht ein Land besiedelt ist. Es gibt keinen Pfeil, weil die neue Messmethode erst zwei Erhebungen kennt und ein Teil der Änderungen technisch bedingt ist." }, bv.werte, bv, id, (code) => "+" + komma(bv.zuwachs2022[code]) + " % seit 2022"));
   const bs = raw.budgetsaldo;
-  if (bs) out.push(mk({ id: "budgetsaldo", name: "Budgetsaldo pro Einwohner", gruppe: 1, dez: 0, suffix: " €", typ: "neutral", diffEinheit: "Euro", einheit: "Einnahmen minus Ausgaben von Land und Gemeinden in Euro pro Einwohner und Jahr (ESVG 2010), darunter der gesamte Saldo", rangText: "Platz 1 = geringstes Defizit",
-    erklaerung: "Um wie viel die Einnahmen von Land und Gemeinden zusammen über oder unter ihren Ausgaben liegen, je Einwohner. Minus heißt Defizit. Land und Gemeinden sind zusammengezählt, damit Wien vergleichbar ist, das beides zugleich ist. Darunter steht der gesamte Betrag. Pfeil = Veränderung zum Vorjahr. Die Werte für 2025 können noch leicht geändert werden." }, bs.werte, bs, (c, y, n) => n * 1e6 / pop[y][c], (code, y) => num(bs.werte[code][y === bs.jahr ? 0 : 1]) + " Mio. €"));
+  if (bs) out.push(mk({ id: "budgetsaldo", name: "Budgetsaldo pro Einwohner", gruppe: 1, dez: 0, suffix: " €", typ: "hoch", diffEinheit: "Euro", einheit: "Einnahmen minus Ausgaben von Land und Gemeinden in Euro pro Einwohner und Jahr (ESVG 2010), darunter der gesamte Saldo", rangText: "Platz 1 = geringstes Defizit",
+    erklaerung: "Um wie viel die Einnahmen von Land und Gemeinden zusammen über oder unter ihren Ausgaben liegen, je Einwohner. Minus heißt Defizit. Land und Gemeinden sind zusammengezählt, damit Wien vergleichbar ist, das beides zugleich ist. Darunter steht der gesamte Betrag. Gewertet wird wie beim Defizit im EU-Vergleich: ein geringeres Defizit ist besser. In Krisen kann ein Defizit aber sinnvoll sein. Pfeil = Veränderung zum Vorjahr. Die Werte für 2025 können noch leicht geändert werden." }, bs.werte, bs, (c, y, n) => n * 1e6 / pop[y][c], (code, y) => num(bs.werte[code][y === bs.jahr ? 0 : 1]) + " Mio. €"));
+  const sd = raw.schulden;
+  if (sd) {
+    const jeEw = (c, y, n) => n * 1e6 / pop[y][c], gesamt = w => (code, y) => num(w[code][y === sd.jahr ? 0 : 1]) + " Mio. €";
+    out.push(mk({ id: "schulden", name: "Schulden pro Einwohner (Land und Gemeinden)", gruppe: 1, dez: 0, suffix: " €", typ: "niedrig", diffEinheit: "Euro", einheit: "Schulden von Land und Gemeinden zu Jahresende in Euro pro Einwohner (ESVG 2010, mit ausgelagerten Einheiten), darunter die Gesamtsumme", rangText: "Platz 1 = niedrigste Schulden pro Einwohner",
+      erklaerung: "Wie viel Schulden Land und Gemeinden zusammen haben, je Einwohner und nach einer einheitlichen europäischen Methode. Ausgelagerte Gesellschaften, die zum Staat zählen, sind enthalten. Für Wien ist beides eins. Darunter steht der gesamte Betrag. Gewertet wird: niedriger ist besser. Pfeil = Veränderung zum Vorjahr." }, sd.landUndGemeinden, sd, jeEw, gesamt(sd.landUndGemeinden)));
+    out.push(mk({ id: "schuldenLand", rangAufsteigend: true, name: "Schulden pro Einwohner (nur Land)", gruppe: 1, dez: 0, suffix: " €", typ: "neutral", diffEinheit: "Euro", einheit: "Schulden des Landes ohne Gemeinden zu Jahresende in Euro pro Einwohner (ESVG 2010, mit ausgelagerten Einheiten), darunter die Gesamtsumme", rangText: "Platz 1 = niedrigste Schulden pro Einwohner",
+      erklaerung: "Wie viel Schulden das Land allein hat, je Einwohner, ohne Gemeinden. Ohne Wertung: Aufgaben sind je nach Land anders zwischen Land und Gemeinden verteilt, und in Wien ist beides eins. Gewertet wird deshalb die Variante mit Land und Gemeinden. Es gibt keinen Pfeil, weil hier nur der Wert für 2025 erfasst ist." }, sd.land, { ...sd, vorjahr: null }, jeEw, (code) => num(sd.land[code][0]) + " Mio. €"));
+  }
   const pf = raw.parteienfoerderung;
   if (pf) out.push(mk({ id: "parteienfoerderung", rangAufsteigend: true, name: "Parteienförderung pro Einwohner", gruppe: 1, dez: 1, suffix: " €", typ: "neutral", diffEinheit: "Euro", einheit: "Förderung des Landes für Parteien und Landtagsklubs in Euro pro Einwohner und Jahr, darunter die Gesamtsumme", rangText: "Platz 1 = niedrigste Förderung je Einwohner",
     erklaerung: "Wie viel Geld das Land je Einwohner an Parteien und Landtagsklubs zahlt, laut Anfragen der Nachrichtenagentur APA. Ohne Wertung: Die Förderung soll Parteien von Spenden unabhängiger machen, kostet aber Steuergeld. Die Länder grenzen sie unterschiedlich ab, Oberösterreich zählt zum Beispiel Zahlungen auf Gemeindeebene mit, Tirol nicht. Der Vergleich ist daher nur grob. Es gibt keinen Pfeil, weil das Vorjahr nicht für alle Länder vorliegt." }, pf.werte, pf, (c, y, n) => n * 1e6 / pop[y][c], (code) => komma(pf.werte[code][0]) + " Mio. €"));
   const sh = raw.sozialhilfe;
-  if (sh) out.push(mk({ id: "sozialhilfe", name: "Mindestsicherung und Sozialhilfe", gruppe: 2, dez: 1, suffix: " %", typ: "niedrig", diffEinheit: "Prozentpunkte", einheit: "Personen, die im Jahr Mindestsicherung oder Sozialhilfe bezogen haben, in % der Einwohner, darunter die Personenzahl", rangText: "Platz 1 = niedrigster Anteil",
-    erklaerung: "Wie viele Einwohner im Jahr Mindestsicherung oder Sozialhilfe bezogen haben (Personen laut Statistik Austria, über die Wirtschaftskammer). Darunter steht die Personenzahl. Gewertet wird: ein niedrigerer Anteil gilt als besser. Begründung: Wer weniger Menschen auf die letzte Auffangleistung angewiesen sieht, hat meist weniger Armut und mehr Erwerbseinkommen im Land. Die Wertung ist aber nur eine Annäherung: Ein niedriger Wert kann auch an strengeren Regeln oder höheren Hürden liegen, ein hoher an großzügigeren, und Zuwanderung und Städte treiben den Anteil unabhängig von der Landespolitik. Die Länder regeln die Leistung selbst, im Rahmen des Sozialhilfe-Grundsatzgesetzes des Bundes. In Wien bekommen zudem viele Personen ergänzende Leistungen, die anderswo anders organisiert sind, und seit März 2024 wurden Personen mit reiner Wohnbeihilfe herausgenommen. Der Vergleich ist daher nur grob. Pfeil = Veränderung zum Vorjahr." }, sh.werte, sh, (c, y, n) => n / pop[y][c] * 100, (code, y) => num(sh.werte[code][y === sh.jahr ? 0 : 1]) + " Personen"));
+  if (sh) out.push(mk({ id: "sozialhilfe", rangAufsteigend: true, name: "Mindestsicherung und Sozialhilfe", gruppe: 2, dez: 1, suffix: " %", typ: "neutral", diffEinheit: "Prozentpunkte", einheit: "Personen, die im Jahr Mindestsicherung oder Sozialhilfe bezogen haben, in % der Einwohner, darunter die Personenzahl", rangText: "Platz 1 = niedrigster Anteil",
+    erklaerung: "Wie viele Einwohner im Jahr Mindestsicherung oder Sozialhilfe bezogen haben (Personen laut Statistik Austria, über die Wirtschaftskammer). Darunter steht die Personenzahl. Ohne Wertung: Ein niedriger Anteil kann für weniger Armut stehen, aber auch für strengere Regeln oder höhere Hürden. Zuwanderung und Städte treiben den Anteil unabhängig von der Landespolitik. Die Länder regeln die Leistung selbst, im Rahmen des Sozialhilfe-Grundsatzgesetzes des Bundes. In Wien bekommen zudem viele Personen ergänzende Leistungen, die anderswo anders organisiert sind, und seit März 2024 wurden Personen mit reiner Wohnbeihilfe herausgenommen. Der Vergleich ist daher nur grob. Pfeil = Veränderung zum Vorjahr." }, sh.werte, sh, (c, y, n) => n / pop[y][c] * 100, (code, y) => num(sh.werte[code][y === sh.jahr ? 0 : 1]) + " Personen"));
   const rb = raw.raub;
   if (rb) out.push(mk({ id: "raub", name: "Raub", gruppe: 5, dez: 1, suffix: "", typ: "niedrig", diffEinheit: "Anzeigen je 100.000 Einwohner", einheit: "Angezeigte Raubdelikte (§§ 142 und 143 StGB) je 100.000 Einwohner und Jahr, darunter die Zahl der Anzeigen", rangText: "Platz 1 = wenigste Raubdelikte je Einwohner",
     erklaerung: "Wie viele Raubdelikte (Raub und schwerer Raub) je 100.000 Einwohner angezeigt wurden, laut Kriminalstatistik des Bundeskriminalamts. Darunter steht die Zahl der Anzeigen. Gewertet wird: weniger gilt als besser. Es zählen nur angezeigte Taten, und in Großstädten fällt die Zahl höher aus. Bei kleinen Zahlen schwankt der Wert von Jahr zu Jahr stark. Pfeil = Veränderung zum Vorjahr." }, rb.werte, rb, (c, y, n) => n / pop[y][c] * 100000, (code, y) => num(rb.werte[code][y === rb.jahr ? 0 : 1]) + " Anzeigen"));
@@ -553,16 +534,14 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
   }
   try { for (const r of await handIndikatoren({ TEST, BASE, parse })) { ergebnis.push(r); console.log(`OK  Bundesland ${r.name}: ${r.periode}, ${r.anzahl} Länder, Platz 1 ${r.laender[0].name}`); } }
   catch (e) { console.error("FEHLER Bundesland Handdaten: " + e.message); }
-  for (const v of ["gemeinden", "land"]) try { const r = await schuldenProKopf({ TEST, BASE, parse }, v); ergebnis.push(r); console.log(`OK  Bundesland ${r.name}: ${r.periode}, ${r.anzahl} Länder, Platz 1 ${r.laender[0].name}`); }
-  catch (e) { console.error("FEHLER Bundesland Schulden " + v + ": " + e.message); }
   ergebnis.forEach(i => { const z = ZUST_LAND[i.id]; i.zustaendig = z ? z[0] : "teils"; i.zustaendigText = z ? z[1] : ""; if (!z) console.log(`   KEINE Zuständigkeit gesetzt (teils): ${i.id}`); });
   ergebnis.forEach(i => { i.ausgeblendet = +String(i.periode).slice(0, 4) < MIN_JAHR; if (i.ausgeblendet) console.log(`   AUSGEBLENDET Bundesland: ${i.name} (jüngste Daten: ${i.periode})`); });
   // Gesamtbild: durchschnittlicher Platz über alle gewerteten Kennzahlen, und wie viele Kennzahlen sich verbessert/verschlechtert haben
   // Ähnliche Kennzahlen zählen in der Wertung zusammen als eine (Mittel der Plätze), wie auf der Startseite
   const ZUSAMMEN = [
     { name: "Kriminalität", ids: ["straftaten", "raub"] },
-    { name: "Lebenserwartung", ids: ["lebenserwartung", "lebenserwartung65"] },
-    { name: "Beschäftigungsquote", ids: ["beschaeftigung", "beschaeftigung5564", "frauenbeschaeftigung"] },
+    { name: "Lebenserwartung und Gesundheit", ids: ["lebenserwartung", "lebenserwartung65", "sterblichkeitBehandelbar", "sterblichkeitPraeventabel"] },
+    { name: "Arbeitsmarkt", ids: ["arbeitslosigkeitAms", "arbeitslosigkeit", "beschaeftigung", "beschaeftigung5564", "frauenbeschaeftigung", "neet"] },
     { name: "Einkommen und Produktivität", ids: ["einkommen", "bipErwerbstaetige"] },
     { name: "Schulden", ids: ["schulden", "schuldenLand"] },
     { name: "Kinderbetreuung", ids: ["kinderbetreuung", "vif"] },
@@ -570,7 +549,6 @@ async function berechneBundeslaender({ TEST, BASE, parse }) {
     { name: "Schulleistung", ids: ["schulMathe", "schulLesen"] },
     { name: "Treibhausgase", ids: ["treibhausgase", "treibhausgaseRueckgang"] },
     { name: "Bevölkerungswachstum", ids: ["bevoelkerung", "bevoelkerung1"] },
-    { name: "Vermeidbare Sterblichkeit", ids: ["sterblichkeitBehandelbar", "sterblichkeitPraeventabel"] },
     { name: "Kaufpreise Wohnimmobilien", ids: ["kaufpreise", "kaufpreisWohnungen", "kaufpreisHaeuser"] },
     { name: "Baubewilligungen", ids: ["baubewilligungen", "baubewilligungenNeubau"] },
     { name: "Alter der Bevölkerung", ids: ["medianAlter", "altersabhaengigkeit"] },
