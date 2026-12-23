@@ -56,7 +56,7 @@ const GRUPPEN = ["Preise und Kosten", "Wirtschaft", "Staatsfinanzen", "Sicherhei
 // Anzeigereihenfolge auf der Seite (die Zahlen in GRUPPE_VON beziehen sich auf die Reihenfolge oben): Wohnen steht direkt nach Preise und Kosten, danach die Wirtschaftsbereiche
 const GRUPPEN_ANZEIGE = ["Preise und Kosten", "Wohnen", "Wirtschaft", "Arbeitsmarkt", "Einkommen und Vermögen"].concat(GRUPPEN.filter(g => !["Preise und Kosten", "Wohnen", "Wirtschaft", "Arbeitsmarkt", "Einkommen und Vermögen"].includes(g)));
 const GRUPPE_VON = {
-  langzeitAL: 10, pisaLesen: 8, pisaMathe: 8, pisaNaturwissenschaft: 8, korruptionswahrnehmung: 3, rechtsstaat: 3, regierungswirksamkeit: 3, mitsprache: 3, neubau: 9, wohnbauinvestitionen: 9, verkehrstote: 7, leistungsbilanz: 1, unternehmensinvestitionen: 1, egovernment: 7, gesundheitsausgaben: 8, aerzte: 8, pflegekraefte: 8, krankenhausbetten: 8, ueberbelegung: 9, weiterbildung: 8, zinsen: 2, beschaeftigungsluecke: 4, energieintensitaet: 6,
+  heizen: 4, armutTrotzArbeit: 4, offeneStellen: 10, langzeitAL: 10, pisaLesen: 8, pisaMathe: 8, pisaNaturwissenschaft: 8, korruptionswahrnehmung: 3, rechtsstaat: 3, regierungswirksamkeit: 3, mitsprache: 3, neubau: 9, wohnbauinvestitionen: 9, verkehrstote: 7, leistungsbilanz: 1, unternehmensinvestitionen: 1, egovernment: 7, gesundheitsausgaben: 8, aerzte: 8, pflegekraefte: 8, krankenhausbetten: 8, ueberbelegung: 9, weiterbildung: 8, zinsen: 2, beschaeftigungsluecke: 4, energieintensitaet: 6,
   schulabbrecher: 8, sekundarabschluss: 8, hochschulabschluss: 8, ungedeckterBedarf: 8, vermeidbareSterblichkeit: 8, digitalkompetenz: 8, einkommensverhaeltnis: 4, recycling: 6, feinstaubTode: 6, produktivitaet: 1, exporte: 1, verfahrensdauer: 3, kinderbetreuung: 4, wartezeitVerzicht: 8, verguenstigtesWohnen: 9,
   wachstum: 1, "wachstum-pro-kopf": 1, "wachstum-privat": 1, arbeitslosigkeit: 10, beschaeftigung: 10, insolvenzen: 1, insolvenzenEU: 1, einkommen: 11, durchschnittseinkommen: 11, lohnanpassungen: 11, zivilgesellschaft: 3, parteifoerderung: 2, kaufkraft: 11,
   teilzeit: 10, industrie: 1, unternehmen: 1, gruendungen: 1,
@@ -93,6 +93,9 @@ const ERKLAERUNG = {
   aerzte: "Wie viele praktizierende Ärztinnen und Ärzte es je 100.000 Einwohner gibt. Die Zahl sagt etwas über das Angebot, nicht über die Qualität der Versorgung oder die Wartezeiten.",
   pflegekraefte: "Wie viele praktizierende Pflegefachkräfte es je 100.000 Einwohner gibt. Die Länder zählen unterschiedlich, zum Beispiel nur Spitalspersonal oder auch Pflege außerhalb des Spitals, deshalb ist der Vergleich nur grob.",
   krankenhausbetten: "Wie viele Betten die Krankenhäuser je 100.000 Einwohner haben. Viele Betten können gute Versorgung heißen, aber auch hohe Kosten und viele Spitalsaufenthalte, deshalb steht die Kennzahl ohne Wertung.",
+  heizen: "Wie viele von 100 Menschen in einem Haushalt leben, der es sich nach eigener Angabe nicht leisten kann, die Wohnung ausreichend warm zu halten. Befragung (EU-SILC). Dahinter stehen Einkommen, Energiepreise und der Zustand der Gebäude. In warmen Ländern ist der Anteil oft hoch, weil viele Wohnungen schlecht gedämmt sind und keine Heizung haben.",
+  armutTrotzArbeit: "Wie viele von 100 Erwerbstätigen zwischen 18 und 64 Jahren weniger als 60 % des mittleren Einkommens im eigenen Land zur Verfügung haben (nach Sozialleistungen). Entscheidend ist das Einkommen des ganzen Haushalts, nicht nur der eigene Lohn. Gründe sind zum Beispiel niedrige Löhne, Teilzeit oder nur ein Einkommen für mehrere Personen.",
+  offeneStellen: "Wie viele von 100 Arbeitsplätzen unbesetzt sind und besetzt werden sollen (ohne Landwirtschaft). Ohne Wertung: Viele offene Stellen heißen gute Chancen für Arbeitsuchende, aber auch, dass Betrieben Personal fehlt. Die Werte sind nicht saisonbereinigt, weil bereinigte Zahlen für mehrere Länder fehlen.",
   ueberbelegung: "Wie viele von 100 Menschen in einer überbelegten Wohnung leben, also in einer Wohnung mit zu wenigen Räumen für die Haushaltsmitglieder. Die Zahl zeigt, wie knapp Wohnraum für den Einzelnen ist.",
   weiterbildung: "Wie viele von 100 Menschen zwischen 25 und 64 Jahren in den letzten vier Wochen an einer Aus- oder Weiterbildung teilgenommen haben. Dazu zählen auch kurze Kurse und Weiterbildung im Betrieb.",
   zinsen: "Welche Zinsen ein Staat am Markt für zehnjährige Anleihen zahlen muss. Höhere Zinsen heißen, dass Geldgeber mehr Risiko sehen, und sie verteuern neue Schulden.",
@@ -624,6 +627,24 @@ const INDICATORS = [
     hinweis: "Die Armutsgefährdungsschwelle liegt bei 60 % des mittleren Einkommens im jeweiligen Land. Das misst die Ungleichheit im Land, nicht den absoluten Lebensstandard.",
     ausblenden2025: true,
     typ: "niedrig", schwelle: 0.3, mock: { base: 10, step: 1 } }
+  ,{ id: "armutTrotzArbeit", name: "Armutsgefährdung trotz Arbeit", takt: "jahr", dataset: "ilc_iw01",
+    filter: "wstatus=EMP&sex=T&age=Y18-64&unit=PC", alternativen: [ { dataset: "ilc_iw01", filter: "wstatus=EMP&sex=T&age=Y_GE18&unit=PC" } ],
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    einheit: "Anteil der Erwerbstätigen von 18 bis 64 Jahren mit weniger als 60 % des mittleren Einkommens (nach Sozialleistungen)", rangText: "Platz 1 = geringster Anteil",
+    hinweis: "Die Schwelle liegt bei 60 % des mittleren Einkommens im jeweiligen Land. Als erwerbstätig gilt, wer im Einkommensjahr überwiegend gearbeitet hat. Die Stichprobe ist klein, einzelne Jahre schwanken.",
+    ausblenden2025: true,
+    typ: "niedrig", schwelle: 0.5, mock: { base: 8, step: 1 } }
+  ,{ id: "heizen", name: "Heizen nicht leistbar", takt: "jahr", dataset: "ilc_mdes01",
+    filter: "hhcomp=TOTAL&rskpovth=TOTAL&unit=PC", alternativen: [ { dataset: "sdg_07_60", filter: "hhcomp=TOTAL&rskpovth=TOTAL&unit=PC" } ],
+    maxAlter: 26, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    einheit: "Anteil der Menschen, die ihre Wohnung aus Geldgründen nicht ausreichend warm halten können (Befragung EU-SILC)", rangText: "Platz 1 = geringster Anteil",
+    ausblenden2025: true,
+    typ: "niedrig", schwelle: 0.3, mock: { base: 5, step: 1 } }
+  ,{ id: "offeneStellen", name: "Offene Stellen", takt: "quartal", dataset: "jvs_q_r21",
+    filter: "nace_r2_1=B-T&sizeclas=TOTAL&s_adj=NSA&indic_em=JVR",
+    maxAlter: 8, dez: 1, suffix: " %", diffEinheit: "%", minLaender: 20,
+    einheit: "Offene Stellen in % aller Stellen (besetzt und offen), ohne Landwirtschaft, nicht saisonbereinigt", rangText: "Platz 1 = höchster Anteil",
+    typ: "neutral", umstritten: true, schwelle: 0.2, mock: { base: 2, step: 0.3 } }
   ,{ id: "ausgrenzung", name: "Armut oder soziale Ausgrenzung", takt: "jahr", dataset: "ilc_peps01n",
     filter: "age=TOTAL&sex=T&unit=PC", absolut: { art: "personen" },
     alternativen: [ { dataset: "ilc_peps01n", filter: "age=TOTAL&sex=T" }, { dataset: "ilc_peps01", filter: "age=TOTAL&sex=T&unit=PC" } ],
