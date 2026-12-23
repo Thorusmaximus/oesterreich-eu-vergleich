@@ -456,17 +456,41 @@ window.sichtUmrechnen = function(i, d){
 })();
 
 /* „Meine Sicht“ per Link sichern und wiederherstellen: Die Auswahl steckt im Teil nach # des Links (wird nie an einen Server gesendet).
-   Beim Öffnen eines Links mit #sicht=… erscheint ein Hinweis, die Auswahl wird erst nach Bestätigung übernommen. */
+   Beim Öffnen eines Links mit #s=… (Bundesländer #sb=…) erscheint ein Hinweis, die Auswahl wird erst nach Bestätigung übernommen. */
+// Kurzer Link: Jede Kennzahl hat einen festen Platz in SICHT_NR und braucht nur 2 Bit (0 = nichts, 1 = h, 2 = n, 3 = x).
+// WICHTIG: Reihenfolge nie ändern und nichts löschen, neue ids nur hinten anhängen, sonst zeigen alte Links Falsches. Fehlende ids funktionieren trotzdem, der Link wird nur länger.
+window.SICHT_NR = {
+  at: "arbeitslosigkeit inflation wachstum industrie schulden defizit geburtenrate staatsquote abgabenquote beschaeftigung bevoelkerung wachstum-pro-kopf lebenshaltung preisLebensmittel preisWohnen preisVerkehr preisRestaurants kerninflation inflationLebensmittel inflationWohnen inflationVerkehr immobilien einkommen durchschnittseinkommen lohnanpassungen kaufkraft wachstum-privat benzin diesel heizoel gaspreis sicherheitsgefuehl insolvenzenEU erwerbsdauer pensionsausgaben ersatzquote altersarmut teilzeit beschaeftigung5564 durchschnittsalter lebenserwartung gesundeJahre abhaengigkeit toetung raub einbruch unternehmen gruendungen alNat alEU alNichtEU investitionen breitband bahn oepnv autobahn kapitalmarkt kapitalNichtBoerse kapitalGesamt armut armutTrotzArbeit heizen offeneStellen ausgrenzung wohnkosten eigentumsquote vermoegenssteuern mieten jugendarbeitslosigkeit schulabbrecher sekundarabschluss hochschulabschluss ungedeckterBedarf wartezeitVerzicht langzeitAL aerzte pflegekraefte verkehrstote leistungsbilanz unternehmensinvestitionen egovernment gesundheitsausgaben pisaLesen pisaMathe pisaNaturwissenschaft korruptionswahrnehmung neubau wohnbauinvestitionen krankenhausbetten ueberbelegung weiterbildung zinsen beschaeftigungsluecke energieintensitaet kinderbetreuung verguenstigtesWohnen vermeidbareSterblichkeit digitalkompetenz einkommensverhaeltnis recycling feinstaubTode produktivitaet exporte neet forschung ausgabenBildung ausgabenGesundheit ausgabenVerteidigung ausgabenSoziales genderPayGap erneuerbare treibhausgase energieabhaengigkeit nettozuwanderung asyl asylOffen asylRueckstau lebenszufriedenheit gefaengnis koerperverletzung sexualdelikte betrug korruption bestechung geldwaesche diebstahl computerdelikte strompreis strompreis-industrie rating religion vermoegenAlter pensionsantrittsalter aktionaersquote nettovermoegen nettovermoegenMedian verfahrensdauer marsh zivilgesellschaft abgabenArbeit rechtsstaat regierungswirksamkeit mitsprache terror insolvenzen warenkorb parteifoerderung verurteilungen".split(" "),
+  bl: "bip arbeitslosigkeit beschaeftigung frauenbeschaeftigung lebenslangesLernen beschaeftigung5564 einkommen armut lebenserwartung lebenserwartung65 bevoelkerung bevoelkerung1 medianAlter altersabhaengigkeit neet bevoelkerungsdichte geburtenrate tertiaer schulabbruch forschung verkehrstote nettozuwanderung saeuglingssterblichkeit krankenhausbetten kaufpreise kaufpreisWohnungen kaufpreisHaeuser insolvenzen insolvenzenEinwohner unternehmensdichte straftaten aufklaerung arbeitslosigkeitAms zuzug wegzug unternehmenswachstum spitalsaufenthalte naechtigungen teilzeit beschaeftigungsluecke investitionsquote bipErwerbstaetige kinderbetreuung vif bodenverbrauch budgetsaldo schulden schuldenLand parteienfoerderung sozialhilfe raub stromnetz strompreis baubewilligungen baubewilligungenNeubau gemeindewohnungen genossenschaftswohnungen oeffiJahreskarte oeffiHaushalte sterblichkeitBehandelbar sterblichkeitPraeventabel treibhausgase treibhausgaseRueckgang erneuerbare schulMathe schulLesen".split(" "),
+  ber: "preise-und-kosten wohnen wirtschaft arbeitsmarkt einkommen-und-vermoegen staatsfinanzen sicherheit-und-recht gesellschaft pensionen-und-alter energie-und-klima infrastruktur bildung-und-gesundheit".split(" ")
+};
+window.sichtKurz = function(S, g, bl){
+  var Z = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_", N = window.SICHT_NR, L = bl ? N.bl : N.at, f = [g?1:0, S["gew.gleich"]==="1"?1:0, 0], rest = "";
+  N.ber.forEach(function(b){ f.push(Math.max(0, ["","0","0.5","2"].indexOf(S["gew."+b]||""))); });
+  L.forEach(function(id){ f.push(Math.max(0, ["","h","n","x"].indexOf(S[id]||""))); });
+  Object.keys(S).forEach(function(k){ if(!/^gew\./.test(k) && (L.indexOf(k)<0 || S[k]==="s")) rest += "."+S[k]+k; });
+  while(f.length%3) f.push(0);
+  var o = ""; for(var i=0;i<f.length;i+=3) o += Z.charAt(f[i]*16+f[i+1]*4+f[i+2]);
+  return o.replace(/A+$/, "")+rest;
+};
+window.sichtLang = function(t, bl){
+  var Z = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_", N = window.SICHT_NR, L = bl ? N.bl : N.at, T = t.split("."), f = [], S = {};
+  T[0].split("").forEach(function(c){ var v = Z.indexOf(c); f.push(v>>4, (v>>2)&3, v&3); });
+  if(f[1]===1) S["gew.gleich"] = "1";
+  N.ber.forEach(function(b, i){ var v = f[3+i]; if(v) S["gew."+b] = ["","0","0.5","2"][v]; });
+  L.forEach(function(id, i){ var v = f[3+N.ber.length+i]; if(v) S[id] = ["","h","n","x"][v]; });
+  T.slice(1).forEach(function(r){ if(r.length>1) S[r.slice(1)] = r.charAt(0); });
+  return {s:S, g:f[0]===1 ? 1 : 0};
+};
 window.sichtLink = function(bl){ try{
   var key = bl ? "sichtBL" : "sicht", gk = bl ? "sichtGlobalBL" : "sichtGlobal";
   var S = JSON.parse(localStorage.getItem(key)||"{}")||{}, g = localStorage.getItem(gk)==="1" ? 1 : 0;
   if(!Object.keys(S).length) return "";
-  var b = btoa(JSON.stringify({s:S,g:g})).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-  return location.href.split("#")[0].replace(/[^\/]*$/, bl ? "bundeslaender.html" : "index.html")+"#"+(bl?"sichtbl":"sicht")+"="+b; }catch(e){ return ""; } };
+  return location.href.split(/[?#]/)[0].replace(/[^\/]*$/, bl ? "bundeslaender.html" : "")+"#"+(bl?"sb":"s")+"="+window.sichtKurz(S, g, bl); }catch(e){ return ""; } };
 (function(){
-  var m = /^#(sicht|sichtbl)=([A-Za-z0-9_-]+)$/.exec(location.hash); if(!m) return;
-  var BL = m[1]==="sichtbl", KEY = BL ? "sichtBL" : "sicht", GKEY = BL ? "sichtGlobalBL" : "sichtGlobal";
-  var o; try{ var b = m[2].replace(/-/g,"+").replace(/_/g,"/"); while(b.length%4) b += "="; o = JSON.parse(atob(b)); }catch(e){ return; }
+  var m = /^#(sicht|sichtbl|s|sb)=([A-Za-z0-9_.-]+)$/.exec(location.hash); if(!m) return; // „sicht“ und „sichtbl“: frühere, lange Form
+  var kurz = m[1].length<3, BL = m[1]==="sichtbl" || m[1]==="sb", KEY = BL ? "sichtBL" : "sicht", GKEY = BL ? "sichtGlobalBL" : "sichtGlobal";
+  var o; try{ if(kurz) o = window.sichtLang(m[2], BL); else { var b = m[2].replace(/-/g,"+").replace(/_/g,"/"); while(b.length%4) b += "="; o = JSON.parse(atob(b)); } }catch(e){ return; }
   if(!o || typeof o.s!=="object" || !o.s) return;
   var S = {}, n = 0; Object.keys(o.s).forEach(function(k){ var v = o.s[k]; if(/^[\w.\-]{1,80}$/.test(k) && (/^gew\./.test(k) ? (!BL && (k==="gew.gleich" ? v==="1" : (v==="0"||v==="0.5"||v==="2"))) : (v==="x"||v==="h"||v==="n"||v==="s"))){ S[k] = v; n++; } });
   if(!n) return;

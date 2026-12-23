@@ -21,10 +21,11 @@
     var paths = "", rest = K.rest.map(function(d){ return '<path d="'+d+'"/>'; }).join("");
     Object.keys(K.eu).forEach(function(c){
       var x = by[c], col = x ? farbe(n>1 ? (x.rank-1)/(n-1) : 0, neutral) : "var(--line)";
-      var st = KLEIN[c] && x ? ' stroke="'+col+'" stroke-width="3"' : '';
-      paths += '<path class="ek'+(c==="AT"?" at":"")+'" data-c="'+c+'" d="'+K.eu[c]+'" fill="'+col+'"'+st+(x?' tabindex="0" role="button" aria-label="'+esc(x.name+": Platz "+x.rank+", "+fw(x.value))+'"':'')+'/>';
+      var st = KLEIN[c] && c!=="MT" && x ? ' stroke="'+col+'" stroke-width="3"' : '';
+      var d0 = c==="MT" ? "M226.2,366a4,4 0 1,0 8,0a4,4 0 1,0 -8,0Z" : K.eu[c]; // Malta wäre im Maßstab der Karte unsichtbar, deshalb ein Punkt
+      paths += '<path class="ek" data-c="'+c+'" d="'+d0+'" fill="'+col+'"'+st+(x?' tabindex="0" role="button" aria-label="'+esc(x.name+": Platz "+x.rank+", "+fw(x.value))+'"':'')+'/>';
     });
-    var h = '<div class="card ekarte"><h2>Europakarte'+(typeof infoIcon==="function"?infoIcon('Jedes EU-Land ist nach seinem Platz bei dieser Kennzahl eingefärbt'+(neutral?' (ohne Wertung: dunkler = höherer Platz in der Reihenfolge, nicht „besser“)':' (grün = vorne, rot = hinten)')+'. Ein Tipp auf ein Land zeigt Platz und Wert. Österreich ist umrandet. Länder außerhalb der EU sind grau.'):'')+'</h2>'
+    var h = '<div class="card ekarte"><h2>Europakarte'+(typeof infoIcon==="function"?infoIcon('Jedes EU-Land ist nach seinem Platz bei dieser Kennzahl eingefärbt'+(neutral?' (ohne Wertung: dunkler = höherer Platz in der Reihenfolge, nicht „besser“)':' (grün = vorne, rot = hinten)')+'. Ein Tipp auf ein Land zeigt Platz und Wert. Länder außerhalb der EU sind grau.'):'')+'</h2>'
       + '<svg viewBox="0 0 '+K.W+' '+K.H+'" role="group" aria-label="Europakarte mit den EU-Ländern nach Platz" class="eusvg"><g class="ekr">'+rest+'</g><g>'+paths+'</g></svg>'
       + '<div class="ekl"><span>Platz 1</span><i style="background:linear-gradient(90deg,'+farbe(0,neutral)+','+(neutral?'':farbe(.5,neutral)+',')+farbe(1,neutral)+')"></i><span>Platz '+n+'</span></div>'
       + (function(){ var a=L.slice().sort(function(x,y){ return x.rank-y.rank; }), f=a[0], l=a[a.length-1];
@@ -35,13 +36,12 @@
   }
   function wire(card){
     var info = card.querySelector(".ekinfo"), by = {}; i.laender.forEach(function(x){ by[x.code]=x; });
-    function zeige(c){ var x = by[c]; card.querySelectorAll(".ek.sel").forEach(function(e){ e.classList.remove("sel"); }); var el = card.querySelector('.ek[data-c="'+c+'"]'); if(el) el.classList.add("sel"); info.innerHTML = x ? '<b>'+esc(x.name)+'</b>: Platz '+x.rank+' von '+i.laender.length+', Wert '+fw(x.value) : ''; }
+    function zeige(c, start){ var x = by[c]; card.querySelectorAll(".ek.sel").forEach(function(e){ e.classList.remove("sel"); }); var el = card.querySelector('.ek[data-c="'+c+'"]'); if(el && !start) el.classList.add("sel"); info.innerHTML = x ? '<b>'+esc(x.name)+'</b>: Platz '+x.rank+' von '+i.laender.length+', Wert '+fw(x.value) : ''; }
     card.querySelectorAll(".ek").forEach(function(e){ var c=e.getAttribute("data-c"); e.addEventListener("click",function(){ zeige(c); }); e.addEventListener("keydown",function(ev){ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); zeige(c); } }); });
-    zeige("AT");
-    // Erster und letzter Platz: dezent umrandet wie Österreich
+    zeige("AT", true); // Text zu Österreich, ohne Umrandung
+    // Erster und letzter Platz: dezent umrandet
     var srt = i.laender.slice().sort(function(x,y){ return x.rank-y.rank; });
     [srt[0], srt[srt.length-1]].forEach(function(m){ var el = card.querySelector('.ek[data-c="'+m.code+'"]'); if(el){ el.classList.add("ekr1"); el.parentNode.appendChild(el); } });
-    var at = card.querySelector('.ek.at'); if(at) at.parentNode.appendChild(at);
   }
   var busy = false;
   var obs = new MutationObserver(function(){ lauf(); });

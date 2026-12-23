@@ -863,7 +863,6 @@ html[lang=en] .sust>summary .auf::before{content:"Expand"}html[lang=en] .sust[op
 .ekarte .eusvg{width:100%;height:auto;display:block;margin:6px 0 4px}
 .ekarte .ekr path{fill:var(--line);opacity:.55;stroke:var(--card);stroke-width:.5}
 .ekarte .ek{stroke:var(--card);stroke-width:.7;cursor:pointer;outline:none;transition:opacity .15s}
-.ekarte .ek.at{stroke:var(--ink);stroke-width:1.8}
 .ekarte .ek.sel{stroke:var(--ink);stroke-width:2.2}
 .ekarte .ek:focus-visible{stroke:var(--ink);stroke-width:2.2}
 @media(hover:hover){.ekarte .ek:hover{opacity:.82}}
