@@ -386,7 +386,7 @@ window.wertPille = function(i, bl){ var w = window.wertStand(i, bl), r = i.art==
     : w.art==="aus" ? '<span class="wp eig">✦ Von dir ausgeschlossen</span>'
     : '<span class="wp">Ohne Wertung</span>')
     + (w.art==="gewaehlt" ? '<span class="wp eig">✦ Von dir gewählt: '+r+'</span>' : w.art==="ausgewaehlt" ? '<span class="wp eig">✦ Von dir ausgeschlossen</span>' : '')
-    + (kann ? '<button type="button" class="wpa" data-wa aria-expanded="false">Selbst entscheiden</button><div class="wps sichtw" role="group" aria-label="Eigene Wertung" hidden>'
+    + (kann ? '<button type="button" class="wpa" data-wa aria-expanded="false">✦ Selbst entscheiden</button><div class="wps sichtw" role="group" aria-label="Eigene Wertung" hidden><b class="wpf">Wie soll diese Kennzahl für dich zählen?</b>'
       + (kann==="wert" ? kn("","nicht werten")+kn("h","höher besser")+kn("n","niedriger besser") : kn("","werten")+kn("x","nicht werten"))+'</div>'
       + (w.art==="gewaehlt" || w.art==="ausgewaehlt" ? '<p class="note wpn">Gespeichert in „Meine Sicht“, wirkt aber noch nicht auf die Seite. <button type="button" class="wpa" data-wg>Jetzt anwenden</button></p>' : '') : '')+'</div>'; };
 document.addEventListener("click", function(e){ var t = e.target && e.target.closest ? e.target.closest("[data-wa],[data-ws],[data-wg]") : null, z = t && t.closest(".wpz"); if(!z) return;
