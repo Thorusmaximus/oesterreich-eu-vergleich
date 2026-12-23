@@ -1,5 +1,5 @@
 {
- "aktualisiert": "2026-12-22",
+ "aktualisiert": "2026-12-23",
  "beispiel": false,
  "quelle": "Eurostat (Regionaldaten, NUTS 2)",
  "jahreTrend": 5,
@@ -10193,15 +10193,15 @@
    "dez": 1,
    "suffix": " %",
    "diffEinheit": "Prozentpunkte",
-   "einheit": "Anteil der 0- bis 2-Jährigen in Kindertagesheimen (Krippen, Kindergärten, Kleinkindgruppen), Schuljahr 2024/25",
+   "einheit": "Anteil der 0- bis 2-Jährigen in Kindertagesheimen (Krippen, Kindergärten, Kleinkindgruppen), Schuljahr 2025/26",
    "rangText": "Platz 1 = höchste Betreuungsquote",
-   "erklaerung": "Wie viele Kinder unter 3 Jahren in einem Kindertagesheim betreut werden (ohne Tageseltern). Gewertet wird: höher ist besser, weil dadurch mehr Eltern arbeiten können. Es sagt aber nichts darüber, ob alle Eltern einen Platz wollen. Pfeil = Veränderung zum Vorjahr (Schuljahr 2023/24).",
+   "erklaerung": "Wie viele Kinder unter 3 Jahren in einem Kindertagesheim betreut werden (ohne Tageseltern). Gewertet wird: höher ist besser, weil dadurch mehr Eltern arbeiten können. Es sagt aber nichts darüber, ob alle Eltern einen Platz wollen. Pfeil = Veränderung zum Vorjahr (Schuljahr 2024/25).",
    "relativ": false,
    "ohneTrend": false,
    "trendInfo": null,
-   "periode": "2025",
-   "vorPeriode": "2024",
-   "schwelle": 1,
+   "periode": "2026",
+   "vorPeriode": "2025",
+   "schwelle": 1.1,
    "schwelleArt": "relativ",
    "dataset": "Handdaten",
    "oesterreich": null,
@@ -10211,128 +10211,760 @@
      "code": "AT13",
      "name": "Wien",
      "kurz": "Wien",
-     "wert": 46.4,
+     "wert": 46.1,
+     "wertVor": 46.4,
+     "diff": -0.3,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "rang": 1,
+     "rangVor": 1,
+     "prozent": -0.6
+    },
+    {
+     "code": "AT11",
+     "name": "Burgenland",
+     "kurz": "Bgld.",
+     "wert": 42.7,
+     "wertVor": 44.1,
+     "diff": -1.4,
+     "richtung": "sinkend",
+     "urteil": "schlechter",
+     "rang": 2,
+     "rangVor": 2,
+     "prozent": -3.2
+    },
+    {
+     "code": "AT12",
+     "name": "Niederösterreich",
+     "kurz": "NÖ",
+     "wert": 41.5,
+     "wertVor": 38.6,
+     "diff": 2.9,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "rang": 3,
+     "rangVor": 3,
+     "prozent": 7.5
+    },
+    {
+     "code": "AT34",
+     "name": "Vorarlberg",
+     "kurz": "Vbg.",
+     "wert": 37.4,
+     "wertVor": 37.1,
+     "diff": 0.3,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "rang": 4,
+     "rangVor": 4,
+     "prozent": 0.8
+    },
+    {
+     "code": "AT21",
+     "name": "Kärnten",
+     "kurz": "Ktn.",
+     "wert": 36.9,
+     "wertVor": 35.3,
+     "diff": 1.6,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "rang": 5,
+     "rangVor": 5,
+     "prozent": 4.5
+    },
+    {
+     "code": "AT33",
+     "name": "Tirol",
+     "kurz": "Tirol",
+     "wert": 33.2,
+     "wertVor": 32.8,
+     "diff": 0.4,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "rang": 6,
+     "rangVor": 6,
+     "prozent": 1.2
+    },
+    {
+     "code": "AT32",
+     "name": "Salzburg",
+     "kurz": "Sbg.",
+     "wert": 31.2,
+     "wertVor": 30.6,
+     "diff": 0.6,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "rang": 7,
+     "rangVor": 7,
+     "prozent": 2
+    },
+    {
+     "code": "AT31",
+     "name": "Oberösterreich",
+     "kurz": "OÖ",
+     "wert": 26.3,
+     "wertVor": 24.9,
+     "diff": 1.4,
+     "richtung": "steigend",
+     "urteil": "besser",
+     "rang": 8,
+     "rangVor": 8,
+     "prozent": 5.6
+    },
+    {
+     "code": "AT22",
+     "name": "Steiermark",
+     "kurz": "Stmk.",
+     "wert": 24,
+     "wertVor": 22.9,
+     "diff": 1.1,
+     "richtung": "stabil",
+     "urteil": "unverändert",
+     "rang": 9,
+     "rangVor": 9,
+     "prozent": 4.8
+    }
+   ],
+   "reihe": null,
+   "quelle": "Statistik Austria, Kindertagesheimstatistik, Monitoring-Bericht 2025/26 (Besuchsquote der 0- bis 2-Jährigen)",
+   "quelleUrl": "https://www.statistik.at/fileadmin/announcement/2026/10/20261008KTHMonitoringbericht2025_26.pdf",
+   "zustaendig": "direkt",
+   "zustaendigText": "Kindergärten und Kinderbetreuung sind Landessache, die Länder bauen Plätze aus und legen Gebühren und Öffnungszeiten fest. Der Bund fördert den Ausbau mit.",
+   "ausgeblendet": false,
+   "geaendert": "2026-12-23",
+   "seit": null
+  },
+  {
+   "id": "vif",
+   "name": "Kindergarten mit Vollzeitjob vereinbar",
+   "gruppe": "Bevölkerung und Gesellschaft",
+   "typ": "neutral",
+   "dez": 1,
+   "suffix": " %",
+   "diffEinheit": "Prozentpunkte",
+   "einheit": "Anteil der betreuten 3- bis 5-Jährigen in Einrichtungen, die mit einem Vollzeitjob der Eltern vereinbar sind (VIF), Schuljahr 2025/26, darunter der Wert für unter 3-Jährige",
+   "rangText": "Platz 1 = höchster Anteil",
+   "erklaerung": "Wie viele der betreuten Kinder von 3 bis 5 Jahren einen Platz haben, dessen Öffnungszeiten zu einem Vollzeitjob der Eltern passen. Das heißt: mindestens 47 Wochen im Jahr und 45 Stunden pro Woche offen, an vier Tagen mindestens 9,5 Stunden, mit Mittagessen (Vereinbarkeitsindikator für Familie und Beruf, VIF). Ohne Wertung: Wie viel ganztägige Betreuung es geben soll, wird politisch unterschiedlich gesehen. Pfeil = Veränderung zum Schuljahr 2024/25.",
+   "relativ": false,
+   "ohneTrend": false,
+   "trendInfo": null,
+   "periode": "2026",
+   "vorPeriode": "2025",
+   "schwelle": 1.7,
+   "schwelleArt": "relativ",
+   "dataset": "Handdaten",
+   "oesterreich": null,
+   "anzahl": 9,
+   "laender": [
+    {
+     "code": "AT13",
+     "name": "Wien",
+     "kurz": "Wien",
+     "wert": 88.9,
+     "wertVor": 89.2,
+     "diff": -0.3,
+     "richtung": "stabil",
+     "urteil": null,
+     "rang": 1,
+     "rangVor": 1,
+     "prozent": -0.3,
+     "zus": "unter 3 Jahren: 88,5 %"
+    },
+    {
+     "code": "AT11",
+     "name": "Burgenland",
+     "kurz": "Bgld.",
+     "wert": 74.2,
+     "wertVor": 74.3,
+     "diff": -0.1,
+     "richtung": "stabil",
+     "urteil": null,
+     "rang": 2,
+     "rangVor": 2,
+     "prozent": -0.1,
+     "zus": "unter 3 Jahren: 47,6 %"
+    },
+    {
+     "code": "AT34",
+     "name": "Vorarlberg",
+     "kurz": "Vbg.",
+     "wert": 67.6,
+     "wertVor": 65.2,
+     "diff": 2.4,
+     "richtung": "steigend",
+     "urteil": null,
+     "rang": 3,
+     "rangVor": 3,
+     "prozent": 3.7,
+     "zus": "unter 3 Jahren: 71,6 %"
+    },
+    {
+     "code": "AT32",
+     "name": "Salzburg",
+     "kurz": "Sbg.",
+     "wert": 56.8,
+     "wertVor": 47.8,
+     "diff": 9,
+     "richtung": "steigend",
+     "urteil": null,
+     "rang": 4,
+     "rangVor": 6,
+     "prozent": 18.8,
+     "zus": "unter 3 Jahren: 41,1 %"
+    },
+    {
+     "code": "AT33",
+     "name": "Tirol",
+     "kurz": "Tirol",
+     "wert": 55.6,
+     "wertVor": 52.7,
+     "diff": 2.9,
+     "richtung": "steigend",
+     "urteil": null,
+     "rang": 5,
+     "rangVor": 5,
+     "prozent": 5.5,
+     "zus": "unter 3 Jahren: 51,8 %"
+    },
+    {
+     "code": "AT12",
+     "name": "Niederösterreich",
+     "kurz": "NÖ",
+     "wert": 55.4,
+     "wertVor": 56.5,
+     "diff": -1.1,
+     "richtung": "stabil",
+     "urteil": null,
+     "rang": 6,
+     "rangVor": 4,
+     "prozent": -1.9,
+     "zus": "unter 3 Jahren: 62,6 %"
+    },
+    {
+     "code": "AT22",
+     "name": "Steiermark",
+     "kurz": "Stmk.",
+     "wert": 42.8,
+     "wertVor": 46.1,
+     "diff": -3.3,
+     "richtung": "sinkend",
+     "urteil": null,
+     "rang": 7,
+     "rangVor": 7,
+     "prozent": -7.2,
+     "zus": "unter 3 Jahren: 32,5 %"
+    },
+    {
+     "code": "AT31",
+     "name": "Oberösterreich",
+     "kurz": "OÖ",
+     "wert": 40,
+     "wertVor": 41.3,
+     "diff": -1.3,
+     "richtung": "stabil",
+     "urteil": null,
+     "rang": 8,
+     "rangVor": 8,
+     "prozent": -3.1,
+     "zus": "unter 3 Jahren: 27,0 %"
+    },
+    {
+     "code": "AT21",
+     "name": "Kärnten",
+     "kurz": "Ktn.",
+     "wert": 39,
+     "wertVor": 38.6,
+     "diff": 0.4,
+     "richtung": "stabil",
+     "urteil": null,
+     "rang": 9,
+     "rangVor": 9,
+     "prozent": 1,
+     "zus": "unter 3 Jahren: 70,8 %"
+    }
+   ],
+   "reihe": null,
+   "quelle": "Statistik Austria, Kindertagesheimstatistik, Monitoring-Berichte 2025/26 und 2024/25 (VIF-konforme Betreuung)",
+   "quelleUrl": "https://www.statistik.at/fileadmin/announcement/2026/10/20261008KTHMonitoringbericht2025_26.pdf",
+   "zustaendig": "direkt",
+   "zustaendigText": "Kindergärten sind Landessache, die Länder regeln Öffnungszeiten, Gebühren und Förderung. Betrieben werden sie meist von den Gemeinden, der Bund zahlt beim Ausbau mit.",
+   "ausgeblendet": false,
+   "geaendert": "2026-12-23",
+   "seit": "2026-12-23"
+  },
+  {
+   "id": "bodenverbrauch",
+   "name": "Verbauter Boden",
+   "gruppe": "Wohnen und Kosten",
+   "typ": "neutral",
+   "dez": 0,
+   "suffix": " m²",
+   "diffEinheit": "m² je Einwohner",
+   "einheit": "Für Siedlung, Verkehr, Betriebe, Freizeit und Energie genutzte Fläche in m² je Einwohner (Flächeninanspruchnahme), darunter der Zuwachs seit 2022",
+   "rangText": "Platz 1 = wenigste Fläche je Einwohner",
+   "erklaerung": "Wie viel Boden je Einwohner für Gebäude, Straßen, Betriebe, Freizeit und Energie genutzt wird und damit der Landwirtschaft und Natur fehlt. Nur ein Teil davon ist wirklich versiegelt, Gärten zählen zum Beispiel mit. Darunter steht, wie stark die gesamte Fläche von 2022 bis 2025 gewachsen ist. Ohne Wertung: Der Wert hängt vor allem davon ab, wie dicht ein Land besiedelt ist. Es gibt keinen Pfeil, weil die neue Messmethode erst zwei Erhebungen kennt und ein Teil der Änderungen technisch bedingt ist.",
+   "relativ": false,
+   "ohneTrend": true,
+   "trendInfo": null,
+   "periode": "2025",
+   "vorPeriode": null,
+   "schwelle": 20,
+   "schwelleArt": "relativ",
+   "dataset": "Handdaten",
+   "oesterreich": null,
+   "anzahl": 9,
+   "laender": [
+    {
+     "code": "AT13",
+     "name": "Wien",
+     "kurz": "Wien",
+     "wert": 121.6,
      "wertVor": null,
      "diff": null,
      "richtung": null,
      "urteil": null,
      "rang": 1,
      "rangVor": null,
-     "prozent": null
+     "prozent": null,
+     "zus": "+0,3 % seit 2022"
     },
     {
-     "code": "AT11",
-     "name": "Burgenland",
-     "kurz": "Bgld.",
-     "wert": 44.1,
+     "code": "AT34",
+     "name": "Vorarlberg",
+     "kurz": "Vbg.",
+     "wert": 406.7,
      "wertVor": null,
      "diff": null,
      "richtung": null,
      "urteil": null,
      "rang": 2,
      "rangVor": null,
-     "prozent": null
+     "prozent": null,
+     "zus": "+1,3 % seit 2022"
     },
     {
-     "code": "AT12",
-     "name": "Niederösterreich",
-     "kurz": "NÖ",
-     "wert": 38.6,
+     "code": "AT33",
+     "name": "Tirol",
+     "kurz": "Tirol",
+     "wert": 472.1,
      "wertVor": null,
      "diff": null,
      "richtung": null,
      "urteil": null,
      "rang": 3,
      "rangVor": null,
-     "prozent": null
+     "prozent": null,
+     "zus": "+1,4 % seit 2022"
     },
     {
-     "code": "AT34",
-     "name": "Vorarlberg",
-     "kurz": "Vbg.",
-     "wert": 37.1,
+     "code": "AT32",
+     "name": "Salzburg",
+     "kurz": "Sbg.",
+     "wert": 515.1,
      "wertVor": null,
      "diff": null,
      "richtung": null,
      "urteil": null,
      "rang": 4,
      "rangVor": null,
-     "prozent": null
+     "prozent": null,
+     "zus": "+1,0 % seit 2022"
     },
     {
-     "code": "AT21",
-     "name": "Kärnten",
-     "kurz": "Ktn.",
-     "wert": 35.3,
+     "code": "AT31",
+     "name": "Oberösterreich",
+     "kurz": "OÖ",
+     "wert": 700.2,
      "wertVor": null,
      "diff": null,
      "richtung": null,
      "urteil": null,
      "rang": 5,
      "rangVor": null,
-     "prozent": null
+     "prozent": null,
+     "zus": "+1,3 % seit 2022"
     },
     {
-     "code": "AT33",
-     "name": "Tirol",
-     "kurz": "Tirol",
-     "wert": 32.8,
+     "code": "AT22",
+     "name": "Steiermark",
+     "kurz": "Stmk.",
+     "wert": 787.8,
      "wertVor": null,
      "diff": null,
      "richtung": null,
      "urteil": null,
      "rang": 6,
      "rangVor": null,
-     "prozent": null
+     "prozent": null,
+     "zus": "+1,3 % seit 2022"
     },
     {
-     "code": "AT32",
-     "name": "Salzburg",
-     "kurz": "Sbg.",
-     "wert": 30.6,
+     "code": "AT21",
+     "name": "Kärnten",
+     "kurz": "Ktn.",
+     "wert": 886.9,
      "wertVor": null,
      "diff": null,
      "richtung": null,
      "urteil": null,
      "rang": 7,
      "rangVor": null,
-     "prozent": null
+     "prozent": null,
+     "zus": "+1,1 % seit 2022"
     },
     {
-     "code": "AT31",
-     "name": "Oberösterreich",
-     "kurz": "OÖ",
-     "wert": 24.9,
+     "code": "AT12",
+     "name": "Niederösterreich",
+     "kurz": "NÖ",
+     "wert": 952.4,
      "wertVor": null,
      "diff": null,
      "richtung": null,
      "urteil": null,
      "rang": 8,
      "rangVor": null,
-     "prozent": null
+     "prozent": null,
+     "zus": "+1,3 % seit 2022"
     },
     {
-     "code": "AT22",
-     "name": "Steiermark",
-     "kurz": "Stmk.",
-     "wert": 22.9,
+     "code": "AT11",
+     "name": "Burgenland",
+     "kurz": "Bgld.",
+     "wert": 1249.5,
      "wertVor": null,
      "diff": null,
      "richtung": null,
      "urteil": null,
      "rang": 9,
      "rangVor": null,
-     "prozent": null
+     "prozent": null,
+     "zus": "+1,8 % seit 2022"
     }
    ],
    "reihe": null,
-   "quelle": "Statistik Austria, Kindertagesheimstatistik, Monitoring-Bericht 2024/25 (Besuchsquote der 0- bis 2-Jährigen; Steiermark Vorjahr laut Landesstatistik Steiermark)",
-   "quelleUrl": "https://www.statistik.at/fileadmin/pages/318/KTH-Monitoring_2024-25_Web-barrierefrei.pdf",
+   "quelle": "ÖROK, Monitoring von Flächeninanspruchnahme und Versiegelung, Bericht 2025 (Daten: Umweltbundesamt)",
+   "quelleUrl": "https://www.oerok.gv.at/fileadmin/user_upload/publikationen/Schriftenreihe/220/OEROK-Monitoring_Bericht_Download.pdf",
    "zustaendig": "direkt",
-   "zustaendigText": "Kindergärten und Kinderbetreuung sind Landessache, die Länder bauen Plätze aus und legen Gebühren und Öffnungszeiten fest. Der Bund fördert den Ausbau mit.",
+   "zustaendigText": "Raumordnung ist Landessache. Die Widmung machen die Gemeinden unter Aufsicht des Landes.",
    "ausgeblendet": false,
-   "geaendert": "2026-12-14",
-   "seit": null
+   "geaendert": "2026-12-23",
+   "seit": "2026-12-23"
+  },
+  {
+   "id": "budgetsaldo",
+   "name": "Budgetsaldo pro Einwohner",
+   "gruppe": "Wohnen und Kosten",
+   "typ": "neutral",
+   "dez": 0,
+   "suffix": " €",
+   "diffEinheit": "Euro",
+   "einheit": "Einnahmen minus Ausgaben von Land und Gemeinden in Euro pro Einwohner und Jahr (ESVG 2010), darunter der gesamte Saldo",
+   "rangText": "Platz 1 = geringstes Defizit",
+   "erklaerung": "Um wie viel die Einnahmen von Land und Gemeinden zusammen über oder unter ihren Ausgaben liegen, je Einwohner. Minus heißt Defizit. Land und Gemeinden sind zusammengezählt, damit Wien vergleichbar ist, das beides zugleich ist. Darunter steht der gesamte Betrag. Pfeil = Veränderung zum Vorjahr. Die Werte für 2025 können noch leicht geändert werden.",
+   "relativ": false,
+   "ohneTrend": false,
+   "trendInfo": null,
+   "periode": "2025",
+   "vorPeriode": "2024",
+   "schwelle": 18,
+   "schwelleArt": "relativ",
+   "dataset": "Handdaten",
+   "oesterreich": null,
+   "anzahl": 9,
+   "laender": [
+    {
+     "code": "AT31",
+     "name": "Oberösterreich",
+     "kurz": "OÖ",
+     "wert": -44.28470113362322,
+     "wertVor": -71.22558318396653,
+     "diff": 26.94,
+     "richtung": "steigend",
+     "urteil": null,
+     "rang": 1,
+     "rangVor": 1,
+     "prozent": 37.8,
+     "zus": "-68 Mio. €"
+    },
+    {
+     "code": "AT21",
+     "name": "Kärnten",
+     "kurz": "Ktn.",
+     "wert": -315.73685087573125,
+     "wertVor": -463.3660029767755,
+     "diff": 147.63,
+     "richtung": "steigend",
+     "urteil": null,
+     "rang": 2,
+     "rangVor": 3,
+     "prozent": 31.9,
+     "zus": "-180 Mio. €"
+    },
+    {
+     "code": "AT33",
+     "name": "Tirol",
+     "kurz": "Tirol",
+     "wert": -352.3390684875138,
+     "wertVor": -530.9483614057244,
+     "diff": 178.61,
+     "richtung": "steigend",
+     "urteil": null,
+     "rang": 3,
+     "rangVor": 4,
+     "prozent": 33.6,
+     "zus": "-274 Mio. €"
+    },
+    {
+     "code": "AT12",
+     "name": "Niederösterreich",
+     "kurz": "NÖ",
+     "wert": -389.5771611691714,
+     "wertVor": -454.2493196412649,
+     "diff": 64.67,
+     "richtung": "steigend",
+     "urteil": null,
+     "rang": 4,
+     "rangVor": 2,
+     "prozent": 14.2,
+     "zus": "-673 Mio. €"
+    },
+    {
+     "code": "AT34",
+     "name": "Vorarlberg",
+     "kurz": "Vbg.",
+     "wert": -514.8330192528122,
+     "wertVor": -680.5326204408583,
+     "diff": 165.7,
+     "richtung": "steigend",
+     "urteil": null,
+     "rang": 5,
+     "rangVor": 6,
+     "prozent": 24.3,
+     "zus": "-212 Mio. €"
+    },
+    {
+     "code": "AT32",
+     "name": "Salzburg",
+     "kurz": "Sbg.",
+     "wert": -574.3253858803239,
+     "wertVor": -561.7004299370581,
+     "diff": -12.62,
+     "richtung": "stabil",
+     "urteil": null,
+     "rang": 6,
+     "rangVor": 5,
+     "prozent": -2.2,
+     "zus": "-329 Mio. €"
+    },
+    {
+     "code": "AT22",
+     "name": "Steiermark",
+     "kurz": "Stmk.",
+     "wert": -777.6893583158504,
+     "wertVor": -874.1527215681828,
+     "diff": 96.46,
+     "richtung": "steigend",
+     "urteil": null,
+     "rang": 7,
+     "rangVor": 7,
+     "prozent": 11,
+     "zus": "-989 Mio. €"
+    },
+    {
+     "code": "AT13",
+     "name": "Wien",
+     "kurz": "Wien",
+     "wert": -1216.7891262044018,
+     "wertVor": -898.9111359285258,
+     "diff": -317.88,
+     "richtung": "sinkend",
+     "urteil": null,
+     "rang": 8,
+     "rangVor": 8,
+     "prozent": -35.4,
+     "zus": "-2.468 Mio. €"
+    },
+    {
+     "code": "AT11",
+     "name": "Burgenland",
+     "kurz": "Bgld.",
+     "wert": -1308.857152324464,
+     "wertVor": -1026.6566429652494,
+     "diff": -282.2,
+     "richtung": "sinkend",
+     "urteil": null,
+     "rang": 9,
+     "rangVor": 9,
+     "prozent": -27.5,
+     "zus": "-395 Mio. €"
+    }
+   ],
+   "reihe": null,
+   "quelle": "Fiskalrat, Jahresbericht Dezember 2026, Tabelle 18 (Daten: Statistik Austria, ESVG 2010)",
+   "quelleUrl": "https://www.fiskalrat.at/dam/jcr:d0c7ec0f-02d5-4513-80ef-8903b97229e4/Jahresbericht-Dezember%202026.pdf",
+   "zustaendig": "teils",
+   "zustaendigText": "Das Land beschließt sein eigenes Budget. Die Einnahmen kommen großteils aus dem Finanzausgleich mit dem Bund, und die Gemeinden entscheiden selbst.",
+   "ausgeblendet": false,
+   "geaendert": "2026-12-23",
+   "seit": "2026-12-23"
+  },
+  {
+   "id": "parteienfoerderung",
+   "name": "Parteienförderung pro Einwohner",
+   "gruppe": "Wohnen und Kosten",
+   "typ": "neutral",
+   "dez": 1,
+   "suffix": " €",
+   "diffEinheit": "Euro",
+   "einheit": "Förderung des Landes für Parteien und Landtagsklubs in Euro pro Einwohner und Jahr, darunter die Gesamtsumme",
+   "rangText": "Platz 1 = niedrigste Förderung je Einwohner",
+   "erklaerung": "Wie viel Geld das Land je Einwohner an Parteien und Landtagsklubs zahlt, laut Anfragen der Nachrichtenagentur APA. Ohne Wertung: Die Förderung soll Parteien von Spenden unabhängiger machen, kostet aber Steuergeld. Die Länder grenzen sie unterschiedlich ab, Oberösterreich zählt zum Beispiel Zahlungen auf Gemeindeebene mit, Tirol nicht. Der Vergleich ist daher nur grob. Es gibt keinen Pfeil, weil das Vorjahr nicht für alle Länder vorliegt.",
+   "relativ": false,
+   "ohneTrend": true,
+   "trendInfo": null,
+   "periode": "2025",
+   "vorPeriode": null,
+   "schwelle": 0.56,
+   "schwelleArt": "relativ",
+   "dataset": "Handdaten",
+   "oesterreich": null,
+   "anzahl": 9,
+   "laender": [
+    {
+     "code": "AT34",
+     "name": "Vorarlberg",
+     "kurz": "Vbg.",
+     "wert": 12.385133953723312,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 1,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "5,1 Mio. €"
+    },
+    {
+     "code": "AT33",
+     "name": "Tirol",
+     "kurz": "Tirol",
+     "wert": 15.43090810894221,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 2,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "12,0 Mio. €"
+    },
+    {
+     "code": "AT32",
+     "name": "Salzburg",
+     "kurz": "Sbg.",
+     "wert": 15.885595779668533,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 3,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "9,1 Mio. €"
+    },
+    {
+     "code": "AT11",
+     "name": "Burgenland",
+     "kurz": "Bgld.",
+     "wert": 15.90509957255045,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 4,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "4,8 Mio. €"
+    },
+    {
+     "code": "AT12",
+     "name": "Niederösterreich",
+     "kurz": "NÖ",
+     "wert": 16.266148928460204,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 5,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "28,1 Mio. €"
+    },
+    {
+     "code": "AT21",
+     "name": "Kärnten",
+     "kurz": "Ktn.",
+     "wert": 19.645848498934388,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 6,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "11,2 Mio. €"
+    },
+    {
+     "code": "AT31",
+     "name": "Oberösterreich",
+     "kurz": "OÖ",
+     "wert": 21.230606719942898,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 7,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "32,6 Mio. €"
+    },
+    {
+     "code": "AT22",
+     "name": "Steiermark",
+     "kurz": "Stmk.",
+     "wert": 23.747440466267626,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 8,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "30,2 Mio. €"
+    },
+    {
+     "code": "AT13",
+     "name": "Wien",
+     "kurz": "Wien",
+     "wert": 26.130398577323053,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 9,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "53,0 Mio. €"
+    }
+   ],
+   "reihe": null,
+   "quelle": "APA-Anfrageserie bei Bund und Ländern für 2025",
+   "quelleUrl": "https://www.oe24.at/oesterreich/politik/parteien-kassieren-266-millionen-euro-foerderung/662639328",
+   "zustaendig": "direkt",
+   "zustaendigText": "Die Höhe der Landesparteienförderung beschließt der Landtag.",
+   "ausgeblendet": false,
+   "geaendert": "2026-12-23",
+   "seit": "2026-12-23"
   },
   {
    "id": "sozialhilfe",
@@ -13276,6 +13908,13 @@
    ]
   },
   {
+   "name": "Kinderbetreuung",
+   "ids": [
+    "kinderbetreuung",
+    "vif"
+   ]
+  },
+  {
    "name": "Insolvenzen",
    "ids": [
     "insolvenzen",
@@ -13364,7 +14003,7 @@
    "durchschnittsrang": 3.03,
    "besser": 8,
    "schlechter": 2,
-   "unveraendert": 7,
+   "unveraendert": 8,
    "erste": 6,
    "letzte": 0,
    "besserListe": [
@@ -13411,7 +14050,7 @@
      "name": "Kriminalität"
     }
    ],
-   "durchschnittsrangVor": 3.61,
+   "durchschnittsrangVor": 3.77,
    "platzVor": 1,
    "platz": 1
   },
@@ -13423,7 +14062,7 @@
    "durchschnittsrang": 4.18,
    "besser": 7,
    "schlechter": 3,
-   "unveraendert": 6,
+   "unveraendert": 7,
    "erste": 2,
    "letzte": 0,
    "besserListe": [
@@ -13470,8 +14109,8 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 3.82,
-   "platzVor": 3,
+   "durchschnittsrangVor": 4.03,
+   "platzVor": 4,
    "platz": 2
   },
   {
@@ -13482,7 +14121,7 @@
    "durchschnittsrang": 4.33,
    "besser": 5,
    "schlechter": 4,
-   "unveraendert": 7,
+   "unveraendert": 8,
    "erste": 2,
    "letzte": 0,
    "besserListe": [
@@ -13525,8 +14164,8 @@
      "name": "Vermeidbare Sterblichkeit"
     }
    ],
-   "durchschnittsrangVor": 3.79,
-   "platzVor": 3,
+   "durchschnittsrangVor": 3.8,
+   "platzVor": 1,
    "platz": 3
   },
   {
@@ -13535,7 +14174,7 @@
    "kurz": "OÖ",
    "n": 20,
    "durchschnittsrang": 4.55,
-   "besser": 4,
+   "besser": 5,
    "schlechter": 6,
    "unveraendert": 7,
    "erste": 1,
@@ -13552,6 +14191,10 @@
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
+    },
+    {
+     "id": "kinderbetreuung",
+     "name": "Kinderbetreuung"
     },
     {
      "id": "sterblichkeitBehandelbar",
@@ -13584,8 +14227,8 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 3.61,
-   "platzVor": 1,
+   "durchschnittsrangVor": 3.9,
+   "platzVor": 3,
    "platz": 4
   },
   {
@@ -13594,7 +14237,7 @@
    "kurz": "Ktn.",
    "n": 19,
    "durchschnittsrang": 4.89,
-   "besser": 7,
+   "besser": 8,
    "schlechter": 1,
    "unveraendert": 8,
    "erste": 1,
@@ -13621,6 +14264,10 @@
      "name": "Insolvenzen"
     },
     {
+     "id": "kinderbetreuung",
+     "name": "Kinderbetreuung"
+    },
+    {
      "id": "raub",
      "name": "Kriminalität"
     },
@@ -13635,8 +14282,8 @@
      "name": "Armut oder soziale Ausgrenzung"
     }
    ],
-   "durchschnittsrangVor": 5.25,
-   "platzVor": 6,
+   "durchschnittsrangVor": 5.23,
+   "platzVor": 5,
    "platz": 5
   },
   {
@@ -13645,7 +14292,7 @@
    "kurz": "NÖ",
    "n": 20,
    "durchschnittsrang": 4.93,
-   "besser": 6,
+   "besser": 7,
    "schlechter": 3,
    "unveraendert": 8,
    "erste": 0,
@@ -13666,6 +14313,10 @@
     {
      "id": "saeuglingssterblichkeit",
      "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "kinderbetreuung",
+     "name": "Kinderbetreuung"
     },
     {
      "id": "raub",
@@ -13690,7 +14341,7 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 5.96,
+   "durchschnittsrangVor": 5.77,
    "platzVor": 8,
    "platz": 5
   },
@@ -13702,7 +14353,7 @@
    "durchschnittsrang": 5.43,
    "besser": 7,
    "schlechter": 4,
-   "unveraendert": 6,
+   "unveraendert": 7,
    "erste": 1,
    "letzte": 2,
    "besserListe": [
@@ -13753,8 +14404,8 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 5.07,
-   "platzVor": 5,
+   "durchschnittsrangVor": 5.33,
+   "platzVor": 6,
    "platz": 7
   },
   {
@@ -13764,7 +14415,7 @@
    "n": 19,
    "durchschnittsrang": 5.68,
    "besser": 5,
-   "schlechter": 3,
+   "schlechter": 4,
    "unveraendert": 7,
    "erste": 3,
    "letzte": 2,
@@ -13796,6 +14447,10 @@
      "name": "Säuglingssterblichkeit"
     },
     {
+     "id": "kinderbetreuung",
+     "name": "Kinderbetreuung"
+    },
+    {
      "id": "raub",
      "name": "Kriminalität"
     },
@@ -13804,7 +14459,7 @@
      "name": "Vermeidbare Sterblichkeit"
     }
    ],
-   "durchschnittsrangVor": 5.77,
+   "durchschnittsrangVor": 5.5,
    "platzVor": 7,
    "platz": 8
   },
@@ -13816,7 +14471,7 @@
    "durchschnittsrang": 6.9,
    "besser": 5,
    "schlechter": 6,
-   "unveraendert": 6,
+   "unveraendert": 7,
    "erste": 3,
    "letzte": 11,
    "besserListe": [
@@ -13867,7 +14522,7 @@
      "name": "Mindestsicherung und Sozialhilfe"
     }
    ],
-   "durchschnittsrangVor": 7.46,
+   "durchschnittsrangVor": 7.03,
    "platzVor": 9,
    "platz": 9
   }
@@ -14470,7 +15125,7 @@
    "durchschnittsrang": 2.75,
    "besser": 7,
    "schlechter": 0,
-   "unveraendert": 4,
+   "unveraendert": 5,
    "erste": 5,
    "letzte": 0,
    "besserListe": [
@@ -14504,7 +15159,7 @@
     }
    ],
    "schlechterListe": [],
-   "durchschnittsrangVor": 3.44,
+   "durchschnittsrangVor": 3.72,
    "platzVor": 2,
    "platz": 1
   },
@@ -14516,7 +15171,7 @@
    "durchschnittsrang": 4.04,
    "besser": 4,
    "schlechter": 2,
-   "unveraendert": 4,
+   "unveraendert": 5,
    "erste": 2,
    "letzte": 0,
    "besserListe": [
@@ -14547,8 +15202,8 @@
      "name": "Vermeidbare Sterblichkeit"
     }
    ],
-   "durchschnittsrangVor": 3.44,
-   "platzVor": 2,
+   "durchschnittsrangVor": 3.83,
+   "platzVor": 3,
    "platz": 2
   },
   {
@@ -14557,7 +15212,7 @@
    "kurz": "OÖ",
    "n": 14,
    "durchschnittsrang": 4.29,
-   "besser": 4,
+   "besser": 5,
    "schlechter": 4,
    "unveraendert": 3,
    "erste": 1,
@@ -14576,6 +15231,10 @@
      "name": "Verkehrstote"
     },
     {
+     "id": "kinderbetreuung",
+     "name": "Kinderbetreuung"
+    },
+    {
      "id": "sterblichkeitBehandelbar",
      "name": "Vermeidbare Sterblichkeit"
     }
@@ -14598,7 +15257,7 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 2.94,
+   "durchschnittsrangVor": 3.5,
    "platzVor": 1,
    "platz": 3
   },
@@ -14608,7 +15267,7 @@
    "kurz": "NÖ",
    "n": 14,
    "durchschnittsrang": 4.79,
-   "besser": 4,
+   "besser": 5,
    "schlechter": 3,
    "unveraendert": 4,
    "erste": 0,
@@ -14627,6 +15286,10 @@
      "name": "Verkehrstote"
     },
     {
+     "id": "kinderbetreuung",
+     "name": "Kinderbetreuung"
+    },
+    {
      "id": "sterblichkeitBehandelbar",
      "name": "Vermeidbare Sterblichkeit"
     }
@@ -14645,8 +15308,8 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 5.75,
-   "platzVor": 6,
+   "durchschnittsrangVor": 5.44,
+   "platzVor": 5,
    "platz": 4
   },
   {
@@ -14657,7 +15320,7 @@
    "durchschnittsrang": 4.79,
    "besser": 3,
    "schlechter": 4,
-   "unveraendert": 3,
+   "unveraendert": 4,
    "erste": 1,
    "letzte": 0,
    "besserListe": [
@@ -14692,7 +15355,7 @@
      "name": "Vermeidbare Sterblichkeit"
     }
    ],
-   "durchschnittsrangVor": 4.44,
+   "durchschnittsrangVor": 4.39,
    "platzVor": 4,
    "platz": 4
   },
@@ -14702,7 +15365,7 @@
    "kurz": "Ktn.",
    "n": 13,
    "durchschnittsrang": 5.42,
-   "besser": 4,
+   "besser": 5,
    "schlechter": 1,
    "unveraendert": 5,
    "erste": 0,
@@ -14721,6 +15384,10 @@
      "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
+     "id": "kinderbetreuung",
+     "name": "Kinderbetreuung"
+    },
+    {
      "id": "sterblichkeitBehandelbar",
      "name": "Vermeidbare Sterblichkeit"
     }
@@ -14731,7 +15398,7 @@
      "name": "Armut oder soziale Ausgrenzung"
     }
    ],
-   "durchschnittsrangVor": 6.19,
+   "durchschnittsrangVor": 6.06,
    "platzVor": 8,
    "platz": 6
   },
@@ -14743,7 +15410,7 @@
    "durchschnittsrang": 5.64,
    "besser": 4,
    "schlechter": 3,
-   "unveraendert": 4,
+   "unveraendert": 5,
    "erste": 1,
    "letzte": 2,
    "besserListe": [
@@ -14778,8 +15445,8 @@
      "name": "Arbeitslosenquote (AMS)"
     }
    ],
-   "durchschnittsrangVor": 5.13,
-   "platzVor": 5,
+   "durchschnittsrangVor": 5.56,
+   "platzVor": 7,
    "platz": 7
   },
   {
@@ -14789,7 +15456,7 @@
    "n": 13,
    "durchschnittsrang": 5.77,
    "besser": 3,
-   "schlechter": 1,
+   "schlechter": 2,
    "unveraendert": 5,
    "erste": 2,
    "letzte": 2,
@@ -14809,12 +15476,16 @@
    ],
    "schlechterListe": [
     {
+     "id": "kinderbetreuung",
+     "name": "Kinderbetreuung"
+    },
+    {
      "id": "sterblichkeitBehandelbar",
      "name": "Vermeidbare Sterblichkeit"
     }
    ],
-   "durchschnittsrangVor": 5.86,
-   "platzVor": 7,
+   "durchschnittsrangVor": 5.38,
+   "platzVor": 5,
    "platz": 8
   },
   {
@@ -14825,7 +15496,7 @@
    "durchschnittsrang": 6.29,
    "besser": 4,
    "schlechter": 4,
-   "unveraendert": 3,
+   "unveraendert": 4,
    "erste": 3,
    "letzte": 7,
    "besserListe": [
@@ -14864,7 +15535,7 @@
      "name": "Mindestsicherung und Sozialhilfe"
     }
    ],
-   "durchschnittsrangVor": 6.81,
+   "durchschnittsrangVor": 6.17,
    "platzVor": 9,
    "platz": 9
   }

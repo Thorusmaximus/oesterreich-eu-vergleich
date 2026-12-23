@@ -1,7 +1,7 @@
 {
- "abgerufen": "2026-12-22T12:49:03.734Z",
- "aktualisiert": "2026-12-22",
- "anzahlTabellen": 117,
+ "abgerufen": "2026-12-23T13:00:46.929Z",
+ "aktualisiert": "2026-12-23",
+ "anzahlTabellen": 120,
  "tabellen": [
   {
    "code": "bd_9bd_sz_cl_r2",
@@ -298,6 +298,13 @@
    "eurostatAktualisiert": "2026-12-08T23:00:00+0100"
   },
   {
+   "code": "ilc_iw01",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-08T23:00:00+0100"
+  },
+  {
    "code": "ilc_li02",
    "quelle": "Eurostat",
    "anfragen": 2,
@@ -324,6 +331,13 @@
    "anfragen": 1,
    "fehler": 0,
    "eurostatAktualisiert": "2026-12-08T23:00:00+0100"
+  },
+  {
+   "code": "ilc_mdes01",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-16T23:00:00+0100"
   },
   {
    "code": "ilc_peps01n",
@@ -380,6 +394,13 @@
    "anfragen": 1,
    "fehler": 0,
    "eurostatAktualisiert": "2026-12-17T11:00:00+0100"
+  },
+  {
+   "code": "jvs_q_r21",
+   "quelle": "Eurostat",
+   "anfragen": 1,
+   "fehler": 0,
+   "eurostatAktualisiert": "2026-12-16T11:00:00+0100"
   },
   {
    "code": "lc_lci_r2_a",
@@ -470,14 +491,14 @@
    "quelle": "Eurostat",
    "anfragen": 1,
    "fehler": 0,
-   "eurostatAktualisiert": "2026-12-17T11:00:00+0100"
+   "eurostatAktualisiert": "2026-12-22T23:00:00+0100"
   },
   {
    "code": "migr_asypenctzm",
    "quelle": "Eurostat",
    "anfragen": 3,
    "fehler": 0,
-   "eurostatAktualisiert": "2026-12-17T11:00:00+0100"
+   "eurostatAktualisiert": "2026-12-22T23:00:00+0100"
   },
   {
    "code": "migr_pop1ctz",
@@ -498,14 +519,14 @@
    "quelle": "Eurostat",
    "anfragen": 1,
    "fehler": 0,
-   "eurostatAktualisiert": "2026-12-22T11:00:00+0100"
+   "eurostatAktualisiert": "2026-12-23T11:00:00+0100"
   },
   {
    "code": "nama_10_pc",
    "quelle": "Eurostat",
    "anfragen": 1,
    "fehler": 0,
-   "eurostatAktualisiert": "2026-12-18T11:00:00+0100"
+   "eurostatAktualisiert": "2026-12-23T11:00:00+0100"
   },
   {
    "code": "nama_10r_2gdp",
@@ -547,14 +568,14 @@
    "quelle": "Eurostat",
    "anfragen": 1,
    "fehler": 0,
-   "eurostatAktualisiert": "2026-12-18T11:00:00+0100"
+   "eurostatAktualisiert": "2026-12-23T11:00:00+0100"
   },
   {
    "code": "namq_10_gdp",
    "quelle": "Eurostat",
    "anfragen": 6,
    "fehler": 0,
-   "eurostatAktualisiert": "2026-12-18T11:00:00+0100"
+   "eurostatAktualisiert": "2026-12-23T11:00:00+0100"
   },
   {
    "code": "nasa_10_f_bs",
@@ -764,7 +785,7 @@
    "quelle": "Eurostat",
    "anfragen": 1,
    "fehler": 0,
-   "eurostatAktualisiert": "2026-12-18T11:00:00+0100"
+   "eurostatAktualisiert": "2026-12-23T11:00:00+0100"
   },
   {
    "code": "tipsbp20",
