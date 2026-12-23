@@ -1,0 +1,31 @@
+name: Eurostat-Abfrage testen
+# Manuell startbar: prüft Eurostat-Abfragen vor dem Einbau und zeigt Ausprägungen, Länderzahl und Werte im Protokoll. Schreibt nichts ins Repository.
+on:
+  workflow_dispatch:
+    inputs:
+      abfragen:
+        description: "Abfragen, mit Leerzeichen getrennt: datensatz?filter"
+        required: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Abfragen
+        env:
+          ABFRAGEN: ${{ inputs.abfragen }}
+        run: |
+          cat > /tmp/t.js <<'JS'
+          (async () => { for (const a of process.env.ABFRAGEN.split(/\s+/).filter(Boolean)) { try {
+            const u = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/" + a + (a.includes("?") ? "&" : "?") + "format=JSON&lang=EN";
+            const r = await fetch(u), t = await r.text(); if (!r.ok) { console.log("##", a, "HTTP", r.status, t.slice(0, 300)); continue; }
+            const d = JSON.parse(t); console.log("##", a, "|", d.label, "|", d.updated);
+            d.id.forEach(k => { const c = d.dimension[k].category, x = Object.entries(c.label || c.index); console.log("  ", k, x.length, x.slice(0, k === "geo" ? 3 : 14).map(e => e[0] + "=" + String(e[1]).slice(0, 45)).join("; "), k === "time" ? "... " + x.slice(-1)[0][0] : ""); });
+            if (d.id.every((k, i) => k === "geo" || k === "time" || d.size[i] === 1)) { const g = d.dimension.geo.category.index, z = d.dimension.time.category.index, gi = d.id.indexOf("geo"), nt = d.size[d.id.indexOf("time")]; if (gi < d.id.indexOf("time"))
+              Object.keys(z).slice(-3).forEach(y => { const w = Object.keys(g).filter(c => c.length === 2 || c === "EU27_2020").map(c => [c, d.value[g[c] * nt + z[y]]]).filter(e => e[1] != null); console.log("   ", y, w.length, w.map(e => e.join(" ")).join(", ")); }); }
+          } catch (e) { console.log("##", a, "Fehler", e.message); } } })();
+          JS
+          node /tmp/t.js
