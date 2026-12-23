@@ -360,21 +360,46 @@ window.sichtGlobalAn = function(){ try{ return localStorage.getItem("sichtGlobal
 // Eigene Gewichtung der Themenbereiche („Meine Sicht“, Erweiterte Einstellungen): steht mit in "sicht" unter "gew.<bereich>", Werte "0", "0.5", "2" (normal = kein Eintrag). Wirkt nur auf Durchschnittsplätze.
 window.sichtGewKey = function(g){ return "gew."+String(g||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z]+/g,"-"); };
 window.sichtGewAus = function(S, g){ var v = S[window.sichtGewKey(g)]; return v==="0" ? 0 : v==="0.5" ? 0.5 : v==="2" ? 2 : 1; };
-// Wer wertet diese Kennzahl? "seite", "eigen" (gilt gerade), "gewaehlt" (gewählt, wirkt hier aber nicht), "aus" (selbst ausgeschlossen) oder "ohne"
-window.wertStand = function(i){
-  var S = {}; try{ S = JSON.parse(localStorage.getItem("sicht")||"{}") || {}; }catch(e){}
-  var d = i.sichtOrig || S[i.id], an = !!(window.sichtGlobalAn && window.sichtGlobalAn() && !(window.sichtPausiert && window.sichtPausiert()));
+// Wer wertet diese Kennzahl? "seite", "eigen" (gilt gerade), "gewaehlt" (gewählt, wirkt hier aber nicht), "aus" (selbst ausgeschlossen), "ausgewaehlt" (Ausschluss gewählt, wirkt hier aber nicht) oder "ohne". bl = Bundesländer (eigene Auswahl)
+window.sichtLesen = function(bl){ try{ return JSON.parse(localStorage.getItem(bl ? "sichtBL" : "sicht")||"{}") || {}; }catch(e){ return {}; } };
+window.wertAn = function(bl){ return !!(bl ? window.sichtGlobalBLAn && window.sichtGlobalBLAn() : window.sichtGlobalAn()); };
+window.wertStand = function(i, bl){
+  var c = window.sichtLesen(bl)[i.id], d = i.sichtOrig || c, an = window.wertAn(bl) && !window.sichtPausiert();
   if(i.sichtAus) return {art:"aus", d:i.typ==="hoch"?"h":"n"};
   if((i.typ==="neutral" || i.sichtOrig) && (d==="h" || d==="n")) return {art:an ? "eigen" : "gewaehlt", d:d};
-  if((i.typ==="hoch" || i.typ==="niedrig") && !i.trendNeutral && !i.zaehltNicht) return {art:"seite", d:i.typ==="hoch"?"h":"n"};
+  if((i.typ==="hoch" || i.typ==="niedrig") && !i.trendNeutral && !i.zaehltNicht) return {art:c==="x" ? "ausgewaehlt" : "seite", d:i.typ==="hoch"?"h":"n"};
   return {art:"ohne"};
 };
-window.wertPille = function(i){ var w = window.wertStand(i), r = i.art==="rating" ? "höhere Bonität ist besser" : w.d==="h" ? "höher ist besser" : "niedriger ist besser";
-  return '<p class="wpz">'+(w.art==="seite" ? '<span class="wp">Von der Seite gewertet: '+r+'</span>'
+// Kann man diese Kennzahl in „Meine Sicht“ selbst werten ("wert"), ausschließen ("aus") oder keins von beidem ("")? Gleiche Regeln wie in sicht.js und sicht-bl.js
+window.wertKann = function(i, bl){
+  if(i.ausgeblendet) return ""; var neutral = i.typ==="neutral" || i.sichtOrig;
+  if(bl) return (i.laender||[]).filter(function(z){ return z.rang!=null; }).length>=8 && i.anzahl ? (neutral ? "wert" : "aus") : "";
+  if(!i.oesterreich) return "";
+  if(neutral && i.seitStart && i.seitStart.richtung && !(i.laender && i.laender.length)) return "wert";
+  if(!i.oesterreich.rang || !i.anzahlLaender || (i.zaehltNicht && !i.sichtAus)) return "";
+  return neutral ? (i.beste && i.schlechteste && !i.ohneTrend ? "wert" : "") : (!i.trendNeutral && (i.laender||[]).length ? "aus" : "");
+};
+window.wertPille = function(i, bl){ var w = window.wertStand(i, bl), r = i.art==="rating" ? "höhere Bonität ist besser" : w.d==="h" ? "höher ist besser" : "niedriger ist besser", kann = window.wertKann(i, bl);
+  var c = window.sichtLesen(bl)[i.id] || "", kn = function(v, t){ var on = (v==="" ? c!=="h" && c!=="n" && c!=="x" : c===v); return '<button type="button" data-ws="'+v+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+t+'</button>'; };
+  return '<div class="wpz" data-id="'+i.id+'"'+(bl?' data-bl="1"':'')+'>'+(w.art==="seite" || w.art==="ausgewaehlt" ? '<span class="wp">Von der Seite gewertet: '+r+'</span>'
     : w.art==="eigen" ? '<span class="wp eig">✦ Von dir gewertet: '+r+'</span>'
     : w.art==="aus" ? '<span class="wp eig">✦ Von dir ausgeschlossen</span>'
-    : '<span class="wp">Ohne Wertung</span>'+(w.art==="gewaehlt" ? ' <span class="wp eig">✦ Von dir gewählt: '+r+'</span>' : ''))+'</p>'; };
-window.wertStern = function(i){ var w = window.wertStand(i); return w.art==="eigen" ? '<span class="wp eig">✦ von dir gewertet</span>' : w.art==="aus" ? '<span class="wp eig">✦ ausgeschlossen</span>' : ""; };
+    : '<span class="wp">Ohne Wertung</span>')
+    + (w.art==="gewaehlt" ? '<span class="wp eig">✦ Von dir gewählt: '+r+'</span>' : w.art==="ausgewaehlt" ? '<span class="wp eig">✦ Von dir ausgeschlossen</span>' : '')
+    + (kann ? '<button type="button" class="wpa" data-wa aria-expanded="false">Selbst entscheiden</button><div class="wps sichtw" role="group" aria-label="Eigene Wertung" hidden>'
+      + (kann==="wert" ? kn("","nicht werten")+kn("h","höher besser")+kn("n","niedriger besser") : kn("","werten")+kn("x","nicht werten"))+'</div>'
+      + (w.art==="gewaehlt" || w.art==="ausgewaehlt" ? '<p class="note wpn">Gespeichert in „Meine Sicht“, wirkt aber noch nicht auf die Seite. <button type="button" class="wpa" data-wg>Jetzt anwenden</button></p>' : '') : '')+'</div>'; };
+document.addEventListener("click", function(e){ var t = e.target && e.target.closest ? e.target.closest("[data-wa],[data-ws],[data-wg]") : null, z = t && t.closest(".wpz"); if(!z) return;
+  var bl = !!z.dataset.bl, id = z.dataset.id, q = window.DATEN && !bl ? window.DATEN : window.BL, i = (q && q.indikatoren || []).filter(function(x){ return x.id===id; })[0]; if(!i) return;
+  if(t.hasAttribute("data-wa")){ var g = z.querySelector(".wps"); g.hidden = !g.hidden; t.setAttribute("aria-expanded", String(!g.hidden)); return; }
+  var neu = function(){ try{ sessionStorage.setItem("wpScroll", id+"|"+window.scrollY); }catch(err){} location.reload(); };
+  if(t.hasAttribute("data-wg")){ try{ localStorage.setItem(bl ? "sichtGlobalBL" : "sichtGlobal", "1"); sessionStorage.removeItem("sichtPause"); }catch(err){} neu(); return; }
+  var S = window.sichtLesen(bl), v = t.dataset.ws; if((S[id]||"")===v) return; if(v==="") delete S[id]; else S[id] = v;
+  try{ localStorage.setItem(bl ? "sichtBL" : "sicht", JSON.stringify(S)); }catch(err){ return; }
+  if(window.wertAn(bl) && !window.sichtPausiert()){ neu(); return; } // Werte und Plätze werden beim Laden umgerechnet
+  z.outerHTML = window.wertPille(i, bl); var n = document.querySelector('.wpz[data-id="'+id+'"]'), b = n && n.querySelector("[data-wa]"); if(b){ b.setAttribute("aria-expanded","true"); n.querySelector(".wps").hidden = false; var f = n.querySelector('[data-ws="'+v+'"]'); if(f) f.focus({preventScroll:true}); } });
+window.addEventListener("load", function(){ var r = null; try{ r = sessionStorage.getItem("wpScroll"); sessionStorage.removeItem("wpScroll"); }catch(e){} if(!r) return; r = r.split("|"); var z = document.querySelector('.wpz[data-id="'+r[0]+'"]'); if(!z) return; window.scrollTo(0, +r[1]||0); var b = z.querySelector("[data-wa]"), g = z.querySelector(".wps"); if(b && g){ g.hidden = false; b.setAttribute("aria-expanded","true"); } });
+window.wertStern = function(i, bl){ var w = window.wertStand(i, bl); return w.art==="eigen" ? '<span class="wp eig">✦ von dir gewertet</span>' : w.art==="aus" ? '<span class="wp eig">✦ ausgeschlossen</span>' : ""; };
 window.sichtStufe = function(){ return 1; }; // gewählte Stufe (0, 0.5, 1, 2)
 window.sichtGew = function(){ return 1; }; // auf der Seite geltendes Gewicht, nur bei „auf die ganze Seite anwenden“ anders als 1
 window.sichtUmrechnen = function(i, d){
