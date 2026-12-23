@@ -1238,3 +1238,6 @@ svg.spk.tv{display:block;width:100%;max-width:220px;height:34px}svg.spk.tv polyl
 .wpz .wps button{padding:8px 12px;font-size:.86rem;min-height:36px}.wpz .wps button.on{background:var(--eu);color:#fff}.wpz .wpn .wpa{margin-left:4px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wpz .wpa,:root:not([data-theme="light"]) .wpz .wps button.on{color:#0b1222}}
 :root[data-theme="dark"] .wpz .wpa,:root[data-theme="dark"] .wpz .wps button.on{color:#0b1222}
+/* Handy: „Meine Sicht“ so breit wie das blaue Fenster, mehr Platz für Text */
+@media(max-width:700px){.hero{--hp:18px}.hero .sichtbox{margin-left:calc(-1*var(--hp));margin-right:calc(-1*var(--hp));border-left:0;border-right:0;border-radius:0}}
+@media(max-width:380px){.hero{--hp:12px}}
