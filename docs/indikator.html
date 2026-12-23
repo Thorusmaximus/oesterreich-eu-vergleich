@@ -15,7 +15,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=246eb4d4">
+<link rel="stylesheet" href="style.css?v=5efbc089">
 </head>
 <body>
 <main>
@@ -29,7 +29,7 @@
 <script src="deko.js"></script>
 <script src="eu-karte.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=5b52cb2a"></script>
+<script src="common.js?v=b6596558"></script>
 <script>
 var app = document.getElementById("app");
 var id = new URLSearchParams(location.search).get("id");
@@ -45,7 +45,9 @@ else { document.title = ind.name + " | Regierungstracker Österreich"; (function
     daten: { "@context":"https://schema.org", "@type":"Dataset", name: ind.name + " – Österreich im EU-Vergleich", description: beschr, url: window.SEITE_URL+"indikator.html?id="+encodeURIComponent(ind.id), inLanguage: "de",
       isBasedOn: ind.quelleUrl || (ds ? "https://ec.europa.eu/eurostat/databrowser/view/"+ds : undefined), creator: { "@type":"Organization", name:"Regierungstracker Österreich", url: window.SEITE_URL },
       dateModified: (window.DATEN && DATEN.aktualisiert) || undefined, temporalCoverage: ind.periode || undefined, spatialCoverage: "Europäische Union",
-      variableMeasured: { "@type":"PropertyValue", name: ind.name, unitText: ind.einheit || (ind.suffix||"").trim() || undefined } } }); })(); if(ind.art==="rating") detailRating(ind); else if(ind.art==="nurAT") detailInsolvenz(ind); else if(ind.art==="verurteilungen") detailVerurteilungen(ind); else if(ind.art==="verlauf") detailVerlauf(ind); else if(ind.art==="warenkorb") detailWarenkorb(ind); else if(ind.art==="anteile") detailAnteile(ind); else if(ind.art==="profil") detailProfil(ind); else detail(ind); }
+      variableMeasured: { "@type":"PropertyValue", name: ind.name, unitText: ind.einheit || (ind.suffix||"").trim() || undefined } } }); })(); if(ind.art==="rating") detailRating(ind); else if(ind.art==="nurAT") detailInsolvenz(ind); else if(ind.art==="verurteilungen") detailVerurteilungen(ind); else if(ind.art==="verlauf") detailVerlauf(ind); else if(ind.art==="warenkorb") detailWarenkorb(ind); else if(ind.art==="anteile") detailAnteile(ind); else if(ind.art==="profil") detailProfil(ind); else detail(ind);
+  (function(){ var t = app.querySelector(".card h2"); if(t) t.insertAdjacentHTML("afterend", window.wertPille(ind)); })(); // wer wertet: Seite, du selbst oder niemand
+}
 
 // Zum Einordnen: Wie hat sich die Kennzahl im gleich langen Zeitraum VOR dem Amtsantritt verändert? (Rohwerte des Verlaufs)
 function davorDaten(i, ss){

@@ -360,6 +360,21 @@ window.sichtGlobalAn = function(){ try{ return localStorage.getItem("sichtGlobal
 // Eigene Gewichtung der Themenbereiche („Meine Sicht“, Erweiterte Einstellungen): steht mit in "sicht" unter "gew.<bereich>", Werte "0", "0.5", "2" (normal = kein Eintrag). Wirkt nur auf Durchschnittsplätze.
 window.sichtGewKey = function(g){ return "gew."+String(g||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z]+/g,"-"); };
 window.sichtGewAus = function(S, g){ var v = S[window.sichtGewKey(g)]; return v==="0" ? 0 : v==="0.5" ? 0.5 : v==="2" ? 2 : 1; };
+// Wer wertet diese Kennzahl? "seite", "eigen" (gilt gerade), "gewaehlt" (gewählt, wirkt hier aber nicht), "aus" (selbst ausgeschlossen) oder "ohne"
+window.wertStand = function(i){
+  var S = {}; try{ S = JSON.parse(localStorage.getItem("sicht")||"{}") || {}; }catch(e){}
+  var d = i.sichtOrig || S[i.id], an = !!(window.sichtGlobalAn && window.sichtGlobalAn() && !(window.sichtPausiert && window.sichtPausiert()));
+  if(i.sichtAus) return {art:"aus", d:i.typ==="hoch"?"h":"n"};
+  if((i.typ==="neutral" || i.sichtOrig) && (d==="h" || d==="n")) return {art:an ? "eigen" : "gewaehlt", d:d};
+  if((i.typ==="hoch" || i.typ==="niedrig") && !i.trendNeutral && !i.zaehltNicht) return {art:"seite", d:i.typ==="hoch"?"h":"n"};
+  return {art:"ohne"};
+};
+window.wertPille = function(i){ var w = window.wertStand(i), r = i.art==="rating" ? "höhere Bonität ist besser" : w.d==="h" ? "höher ist besser" : "niedriger ist besser";
+  return '<p class="wpz">'+(w.art==="seite" ? '<span class="wp">Von der Seite gewertet: '+r+'</span>'
+    : w.art==="eigen" ? '<span class="wp eig">✦ Von dir gewertet: '+r+'</span>'
+    : w.art==="aus" ? '<span class="wp eig">✦ Von dir ausgeschlossen</span>'
+    : '<span class="wp">Ohne Wertung</span>'+(w.art==="gewaehlt" ? ' <span class="wp eig">✦ Von dir gewählt: '+r+'</span>' : ''))+'</p>'; };
+window.wertStern = function(i){ var w = window.wertStand(i); return w.art==="eigen" ? '<span class="wp eig">✦ von dir gewertet</span>' : w.art==="aus" ? '<span class="wp eig">✦ ausgeschlossen</span>' : ""; };
 window.sichtStufe = function(){ return 1; }; // gewählte Stufe (0, 0.5, 1, 2)
 window.sichtGew = function(){ return 1; }; // auf der Seite geltendes Gewicht, nur bei „auf die ganze Seite anwenden“ anders als 1
 window.sichtUmrechnen = function(i, d){

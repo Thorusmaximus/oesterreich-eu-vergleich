@@ -1227,3 +1227,6 @@ body.hatdirty .sichtbar{bottom:calc(var(--dh,90px) + 14px)}
 /* Kacheln: Verlauf vor und nach dem Amtsantritt */
 svg.spk.tv{display:block;width:100%;max-width:220px;height:34px}svg.spk.tv polyline,svg.spk.tv line{vector-effect:non-scaling-stroke}svg.spk .spkc.neu{stroke:var(--ink)}
 .tvz{display:flex;justify-content:space-between;max-width:220px;margin-top:2px}
+/* Wer wertet: Marke unter dem Titel der Detailseite, auf Kacheln nur bei eigener Wertung */
+.wpz{margin:6px 0 10px;display:flex;flex-wrap:wrap;gap:6px}.wp{display:inline-block;font-size:.8rem;font-weight:600;line-height:1.35;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.wp.eig{border-color:var(--eu);color:var(--eu)}.tile>.wp{font-size:.7rem;padding:1px 8px;margin:2px 0 4px;width:fit-content}

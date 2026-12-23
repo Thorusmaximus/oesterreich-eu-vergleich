@@ -18,7 +18,7 @@
 <meta property="og:description" content="Österreich im EU-Vergleich: Platz unter 27 EU-Ländern und Entwicklung seit dem Amtsantritt.">
 <meta property="og:image" content="https://thorusmaximus.github.io/oesterreich-eu-vergleich/vorschau.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=246eb4d4">
+<link rel="stylesheet" href="style.css?v=5efbc089">
 </head>
 <body>
 <main>
@@ -50,7 +50,7 @@
 <script src="daten.js"></script>
 <script src="deko.js"></script>
 <script src="i18n.js"></script>
-<script src="common.js?v=5b52cb2a"></script>
+<script src="common.js?v=b6596558"></script>
 <script src="sicht.js"></script>
 <script>
 var app = document.getElementById("app");
@@ -80,7 +80,7 @@ else {
   function kombiKopf(i){ var k = kombiVon(i); return k.p.titel+'<div class="umsch'+(k.v.length>=4?' zwei mz':'')+'" role="group" aria-label="Ansicht">'+k.v.map(function(id){ var n=k.p.ids.indexOf(id); return '<button type="button" data-v="'+id+'" class="'+(id===i.id?'on':'')+'">'+k.p.labels[n]+'</button>'; }).join('')+'</div>'; }
   function suchtext(i){ var p = paarFuer(i.id), t = i.name+' '+(p?p.suche+' '+p.titel+' '+p.labels.join(' ')+' '+p.ids.map(function(id){ return byId[id] ? byId[id].name : ''; }).join(' '):''); return t.toLowerCase(); }
   function anz(i){ var k = kombiVon(i); return (k ? k.p.titel : i.name).replace(/"/g,''); }
-  var kachel = function(i){
+  var kachelRoh = function(i){
     var k = '', gemischt = false;
     if(!i.oesterreich){
       k += '<div class="card"><div class="t">'+i.name+'</div><p class="warn">Keine Daten verfügbar.</p></div>'; return k;
@@ -167,6 +167,8 @@ else {
       + '<div class="more">Details →</div></a>';
   return k;
   };
+  // ✦ auf der Kachel nur, wenn „Meine Sicht“ diese Kennzahl selbst wertet oder ausschließt (Standardwertung bleibt ohne Marke)
+  var kachel = function(i){ var k = kachelRoh(i), s = window.wertStern(i), r = '<div class="r">'; if(!s) return k; var p = k.indexOf(r); if(p < 0){ var q = k.indexOf('</div>'); p = q < 0 ? 0 : q + 6; } return k.slice(0,p)+s+k.slice(p); };
   var GRUPPEN = D.gruppen || ["Wirtschaft und Arbeit","Staatsfinanzen","Preise und Kosten","Gesellschaft","Sicherheit"];
   var trendBil = function(i){ var u=i.oesterreich && i.oesterreich.urteil; if(u==null && i.oesterreich && i.typ && i.typ!=="neutral") return "gleich"; return u==="besser"?"besser":u==="schlechter"?"schlechter":u==="unverändert"?"gleich":"neutral"; };
   // Bilanz "seit Amtsantritt": Vergleich des Werts beim Amtsantritt mit dem aktuellen Wert (seitStart). Ohne Startwert: "kein" (zählt bei "ohne Wertung").
