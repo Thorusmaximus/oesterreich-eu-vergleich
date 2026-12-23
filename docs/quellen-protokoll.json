@@ -1,5 +1,5 @@
 {
- "abgerufen": "2026-12-23T13:00:46.929Z",
+ "abgerufen": "2026-12-23T14:14:58.635Z",
  "aktualisiert": "2026-12-23",
  "anzahlTabellen": 120,
  "tabellen": [
@@ -62,7 +62,7 @@
   {
    "code": "demo_r_d2jan",
    "quelle": "Eurostat",
-   "anfragen": 4,
+   "anfragen": 3,
    "fehler": 0,
    "eurostatAktualisiert": "2026-12-10T23:00:00+0100"
   },

@@ -5802,13 +5802,13 @@
    "id": "schulabbruch",
    "name": "Frühe Schulabgänger",
    "gruppe": "Bildung und Forschung",
-   "typ": "niedrig",
+   "typ": "neutral",
    "dez": 1,
    "suffix": " %",
    "diffEinheit": "Prozentpunkte",
    "einheit": "Anteil der 18- bis 24-Jährigen ohne weiterführende Ausbildung, die nicht in Bildung oder Weiterbildung sind",
    "rangText": "Platz 1 = geringster Anteil",
-   "erklaerung": "Wie viele junge Menschen nach der Pflichtschule keine Ausbildung mehr machen. Die Stichprobe ist klein, die Werte schwanken deshalb von Jahr zu Jahr.",
+   "erklaerung": "Wie viele junge Menschen nach der Pflichtschule keine Ausbildung mehr machen. Die Stichprobe ist klein, die Werte schwanken deshalb von Jahr zu Jahr. Ohne Wertung, weil nicht für alle neun Länder Werte vorliegen.",
    "relativ": false,
    "ohneTrend": false,
    "trendInfo": null,
@@ -5831,7 +5831,7 @@
      "wertVor": 6.7,
      "diff": -1.5,
      "richtung": "sinkend",
-     "urteil": "besser",
+     "urteil": null,
      "rang": 1,
      "rangVor": 2,
      "prozent": -22.4
@@ -5844,7 +5844,7 @@
      "wertVor": 4.6,
      "diff": 1,
      "richtung": "steigend",
-     "urteil": "schlechter",
+     "urteil": null,
      "rang": 2,
      "rangVor": 1,
      "prozent": 21.7
@@ -5857,7 +5857,7 @@
      "wertVor": 7.2,
      "diff": -0.8,
      "richtung": "sinkend",
-     "urteil": "besser",
+     "urteil": null,
      "rang": 3,
      "rangVor": 3,
      "prozent": -11.1
@@ -5870,7 +5870,7 @@
      "wertVor": 7.5,
      "diff": 0.9,
      "richtung": "steigend",
-     "urteil": "schlechter",
+     "urteil": null,
      "rang": 4,
      "rangVor": 4,
      "prozent": 12
@@ -5896,7 +5896,7 @@
      "wertVor": 12.3,
      "diff": -0.4,
      "richtung": "sinkend",
-     "urteil": "besser",
+     "urteil": null,
      "rang": 6,
      "rangVor": 6,
      "prozent": -3.3
@@ -7714,13 +7714,13 @@
    "id": "insolvenzen",
    "name": "Insolvenzen je 1.000 Unternehmen",
    "gruppe": "Wirtschaft und Arbeit",
-   "typ": "niedrig",
+   "typ": "neutral",
    "dez": 1,
    "suffix": "",
    "diffEinheit": "pro 1.000 Unternehmen",
    "einheit": "Unternehmensinsolvenzen pro 1.000 Kammermitgliedschaften (Unternehmen) und Jahr, darunter die Gesamtzahl",
    "rangText": "Platz 1 = wenigste Insolvenzen je 1.000 Unternehmen",
-   "erklaerung": "Wie viele Unternehmen pro 1.000 Unternehmen insolvent wurden (eröffnete Verfahren und mangels Vermögen nicht eröffnete). Als Zahl der Unternehmen dienen die Kammermitgliedschaften der Wirtschaftskammern, das ist eine Näherung: Freie Berufe und Landwirtschaft fehlen, und manche Unternehmen haben mehrere Mitgliedschaften. Darunter steht die Gesamtzahl. Gewertet wird: weniger ist besser. Pfeil = Veränderung zum Vorjahr. Die Zahl pro Einwohner siehst du über die Auswahl oben.",
+   "erklaerung": "Wie viele Unternehmen pro 1.000 Unternehmen insolvent wurden (eröffnete Verfahren und mangels Vermögen nicht eröffnete). Als Zahl der Unternehmen dienen die Kammermitgliedschaften der Wirtschaftskammern, das ist eine Näherung: Freie Berufe und Landwirtschaft fehlen, und manche Unternehmen haben mehrere Mitgliedschaften. Darunter steht die Gesamtzahl. Ohne Wertung, wie im EU-Vergleich: Insolvenzen hängen stark von Konjunktur und Branchen ab, und manche holen nur Pleiten aus früheren Jahren nach. Pfeil = Veränderung zum Vorjahr. Die Zahl pro Einwohner siehst du über die Auswahl oben.",
    "relativ": false,
    "ohneTrend": false,
    "trendInfo": null,
@@ -7740,7 +7740,7 @@
      "wertVor": 5.4108078301626685,
      "diff": -0.169,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 1,
      "rangVor": 1,
      "prozent": -3.1,
@@ -7754,7 +7754,7 @@
      "wertVor": 6.081420673479645,
      "diff": 0.608,
      "richtung": "steigend",
-     "urteil": "schlechter",
+     "urteil": null,
      "rang": 2,
      "rangVor": 2,
      "prozent": 10,
@@ -7768,7 +7768,7 @@
      "wertVor": 7.305458883378848,
      "diff": -0.284,
      "richtung": "sinkend",
-     "urteil": "besser",
+     "urteil": null,
      "rang": 3,
      "rangVor": 5,
      "prozent": -3.9,
@@ -7782,7 +7782,7 @@
      "wertVor": 8.071274202796278,
      "diff": -0.471,
      "richtung": "sinkend",
-     "urteil": "besser",
+     "urteil": null,
      "rang": 4,
      "rangVor": 7,
      "prozent": -5.8,
@@ -7796,7 +7796,7 @@
      "wertVor": 7.689993212653852,
      "diff": -0.077,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 5,
      "rangVor": 6,
      "prozent": -1,
@@ -7810,7 +7810,7 @@
      "wertVor": 6.605218404412248,
      "diff": 1.15,
      "richtung": "steigend",
-     "urteil": "schlechter",
+     "urteil": null,
      "rang": 6,
      "rangVor": 3,
      "prozent": 17.4,
@@ -7824,7 +7824,7 @@
      "wertVor": 12.157713601675894,
      "diff": -4.146,
      "richtung": "sinkend",
-     "urteil": "besser",
+     "urteil": null,
      "rang": 7,
      "rangVor": 8,
      "prozent": -34.1,
@@ -7838,7 +7838,7 @@
      "wertVor": 6.986027944111776,
      "diff": 1.316,
      "richtung": "steigend",
-     "urteil": "schlechter",
+     "urteil": null,
      "rang": 8,
      "rangVor": 4,
      "prozent": 18.8,
@@ -7852,7 +7852,7 @@
      "wertVor": 16.57304118633689,
      "diff": 0.404,
      "richtung": "steigend",
-     "urteil": "schlechter",
+     "urteil": null,
      "rang": 9,
      "rangVor": 9,
      "prozent": 2.4,
@@ -7878,7 +7878,7 @@
    "diffEinheit": "pro 100.000 Einwohner",
    "einheit": "Unternehmensinsolvenzen pro 100.000 Einwohner und Jahr, darunter die Gesamtzahl",
    "rangText": "Platz 1 = wenigste Insolvenzen je 100.000 Einwohner",
-   "erklaerung": "Wie viele Unternehmen pro 100.000 Einwohner insolvent wurden. Ohne Wertung, damit Insolvenzen im Gesamtbild nicht doppelt zählen: Gewertet wird die Zahl pro Unternehmen, weil sie besser vergleichbar ist (Länder mit vielen Unternehmen haben auch mehr Insolvenzen). Pfeil = Veränderung zum Vorjahr.",
+   "erklaerung": "Wie viele Unternehmen pro 100.000 Einwohner insolvent wurden. Ohne Wertung. Länder mit vielen Unternehmen haben auch mehr Insolvenzen, besser vergleichbar ist deshalb die Zahl pro Unternehmen. Pfeil = Veränderung zum Vorjahr.",
    "relativ": false,
    "ohneTrend": false,
    "trendInfo": null,
@@ -10189,13 +10189,13 @@
    "id": "kinderbetreuung",
    "name": "Kinderbetreuung unter 3 Jahren",
    "gruppe": "Bevölkerung und Gesellschaft",
-   "typ": "hoch",
+   "typ": "neutral",
    "dez": 1,
    "suffix": " %",
    "diffEinheit": "Prozentpunkte",
    "einheit": "Anteil der 0- bis 2-Jährigen in Kindertagesheimen (Krippen, Kindergärten, Kleinkindgruppen), Schuljahr 2025/26",
    "rangText": "Platz 1 = höchste Betreuungsquote",
-   "erklaerung": "Wie viele Kinder unter 3 Jahren in einem Kindertagesheim betreut werden (ohne Tageseltern). Gewertet wird: höher ist besser, weil dadurch mehr Eltern arbeiten können. Es sagt aber nichts darüber, ob alle Eltern einen Platz wollen. Pfeil = Veränderung zum Vorjahr (Schuljahr 2024/25).",
+   "erklaerung": "Wie viele Kinder unter 3 Jahren in einem Kindertagesheim betreut werden (ohne Tageseltern). Ohne Wertung: Mehr Betreuung erleichtert Eltern die Arbeit, aber wie viele Kinder unter 3 außer Haus betreut werden sollen, wird unterschiedlich gesehen. Pfeil = Veränderung zum Vorjahr (Schuljahr 2024/25).",
    "relativ": false,
    "ohneTrend": false,
    "trendInfo": null,
@@ -10215,7 +10215,7 @@
      "wertVor": 46.4,
      "diff": -0.3,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 1,
      "rangVor": 1,
      "prozent": -0.6
@@ -10228,7 +10228,7 @@
      "wertVor": 44.1,
      "diff": -1.4,
      "richtung": "sinkend",
-     "urteil": "schlechter",
+     "urteil": null,
      "rang": 2,
      "rangVor": 2,
      "prozent": -3.2
@@ -10241,7 +10241,7 @@
      "wertVor": 38.6,
      "diff": 2.9,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": null,
      "rang": 3,
      "rangVor": 3,
      "prozent": 7.5
@@ -10254,7 +10254,7 @@
      "wertVor": 37.1,
      "diff": 0.3,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 4,
      "rangVor": 4,
      "prozent": 0.8
@@ -10267,7 +10267,7 @@
      "wertVor": 35.3,
      "diff": 1.6,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": null,
      "rang": 5,
      "rangVor": 5,
      "prozent": 4.5
@@ -10280,7 +10280,7 @@
      "wertVor": 32.8,
      "diff": 0.4,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 6,
      "rangVor": 6,
      "prozent": 1.2
@@ -10293,7 +10293,7 @@
      "wertVor": 30.6,
      "diff": 0.6,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 7,
      "rangVor": 7,
      "prozent": 2
@@ -10306,7 +10306,7 @@
      "wertVor": 24.9,
      "diff": 1.4,
      "richtung": "steigend",
-     "urteil": "besser",
+     "urteil": null,
      "rang": 8,
      "rangVor": 8,
      "prozent": 5.6
@@ -10319,7 +10319,7 @@
      "wertVor": 22.9,
      "diff": 1.1,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 9,
      "rangVor": 9,
      "prozent": 4.8
@@ -10654,13 +10654,13 @@
    "id": "budgetsaldo",
    "name": "Budgetsaldo pro Einwohner",
    "gruppe": "Wohnen und Kosten",
-   "typ": "neutral",
+   "typ": "hoch",
    "dez": 0,
    "suffix": " €",
    "diffEinheit": "Euro",
    "einheit": "Einnahmen minus Ausgaben von Land und Gemeinden in Euro pro Einwohner und Jahr (ESVG 2010), darunter der gesamte Saldo",
    "rangText": "Platz 1 = geringstes Defizit",
-   "erklaerung": "Um wie viel die Einnahmen von Land und Gemeinden zusammen über oder unter ihren Ausgaben liegen, je Einwohner. Minus heißt Defizit. Land und Gemeinden sind zusammengezählt, damit Wien vergleichbar ist, das beides zugleich ist. Darunter steht der gesamte Betrag. Pfeil = Veränderung zum Vorjahr. Die Werte für 2025 können noch leicht geändert werden.",
+   "erklaerung": "Um wie viel die Einnahmen von Land und Gemeinden zusammen über oder unter ihren Ausgaben liegen, je Einwohner. Minus heißt Defizit. Land und Gemeinden sind zusammengezählt, damit Wien vergleichbar ist, das beides zugleich ist. Darunter steht der gesamte Betrag. Gewertet wird wie beim Defizit im EU-Vergleich: ein geringeres Defizit ist besser. In Krisen kann ein Defizit aber sinnvoll sein. Pfeil = Veränderung zum Vorjahr. Die Werte für 2025 können noch leicht geändert werden.",
    "relativ": false,
    "ohneTrend": false,
    "trendInfo": null,
@@ -10680,7 +10680,7 @@
      "wertVor": -71.22558318396653,
      "diff": 26.94,
      "richtung": "steigend",
-     "urteil": null,
+     "urteil": "besser",
      "rang": 1,
      "rangVor": 1,
      "prozent": 37.8,
@@ -10694,7 +10694,7 @@
      "wertVor": -463.3660029767755,
      "diff": 147.63,
      "richtung": "steigend",
-     "urteil": null,
+     "urteil": "besser",
      "rang": 2,
      "rangVor": 3,
      "prozent": 31.9,
@@ -10708,7 +10708,7 @@
      "wertVor": -530.9483614057244,
      "diff": 178.61,
      "richtung": "steigend",
-     "urteil": null,
+     "urteil": "besser",
      "rang": 3,
      "rangVor": 4,
      "prozent": 33.6,
@@ -10722,7 +10722,7 @@
      "wertVor": -454.2493196412649,
      "diff": 64.67,
      "richtung": "steigend",
-     "urteil": null,
+     "urteil": "besser",
      "rang": 4,
      "rangVor": 2,
      "prozent": 14.2,
@@ -10736,7 +10736,7 @@
      "wertVor": -680.5326204408583,
      "diff": 165.7,
      "richtung": "steigend",
-     "urteil": null,
+     "urteil": "besser",
      "rang": 5,
      "rangVor": 6,
      "prozent": 24.3,
@@ -10750,7 +10750,7 @@
      "wertVor": -561.7004299370581,
      "diff": -12.62,
      "richtung": "stabil",
-     "urteil": null,
+     "urteil": "unverändert",
      "rang": 6,
      "rangVor": 5,
      "prozent": -2.2,
@@ -10764,7 +10764,7 @@
      "wertVor": -874.1527215681828,
      "diff": 96.46,
      "richtung": "steigend",
-     "urteil": null,
+     "urteil": "besser",
      "rang": 7,
      "rangVor": 7,
      "prozent": 11,
@@ -10778,7 +10778,7 @@
      "wertVor": -898.9111359285258,
      "diff": -317.88,
      "richtung": "sinkend",
-     "urteil": null,
+     "urteil": "schlechter",
      "rang": 8,
      "rangVor": 8,
      "prozent": -35.4,
@@ -10792,7 +10792,7 @@
      "wertVor": -1026.6566429652494,
      "diff": -282.2,
      "richtung": "sinkend",
-     "urteil": null,
+     "urteil": "schlechter",
      "rang": 9,
      "rangVor": 9,
      "prozent": -27.5,
@@ -10800,13 +10800,329 @@
     }
    ],
    "reihe": null,
-   "quelle": "Fiskalrat, Jahresbericht Dezember 2026, Tabelle 18 (Daten: Statistik Austria, ESVG 2010)",
+   "quelle": "Statistik Austria (ESVG 2010), aus dem Jahresbericht des Fiskalrats, Dezember 2026, Tabelle 18",
    "quelleUrl": "https://www.fiskalrat.at/dam/jcr:d0c7ec0f-02d5-4513-80ef-8903b97229e4/Jahresbericht-Dezember%202026.pdf",
    "zustaendig": "teils",
    "zustaendigText": "Das Land beschließt sein eigenes Budget. Die Einnahmen kommen großteils aus dem Finanzausgleich mit dem Bund, und die Gemeinden entscheiden selbst.",
    "ausgeblendet": false,
    "geaendert": "2026-12-23",
    "seit": "2026-12-23"
+  },
+  {
+   "id": "schulden",
+   "name": "Schulden pro Einwohner (Land und Gemeinden)",
+   "gruppe": "Wohnen und Kosten",
+   "typ": "niedrig",
+   "dez": 0,
+   "suffix": " €",
+   "diffEinheit": "Euro",
+   "einheit": "Schulden von Land und Gemeinden zu Jahresende in Euro pro Einwohner (ESVG 2010, mit ausgelagerten Einheiten), darunter die Gesamtsumme",
+   "rangText": "Platz 1 = niedrigste Schulden pro Einwohner",
+   "erklaerung": "Wie viel Schulden Land und Gemeinden zusammen haben, je Einwohner und nach einer einheitlichen europäischen Methode. Ausgelagerte Gesellschaften, die zum Staat zählen, sind enthalten. Für Wien ist beides eins. Darunter steht der gesamte Betrag. Gewertet wird: niedriger ist besser. Pfeil = Veränderung zum Vorjahr.",
+   "relativ": false,
+   "ohneTrend": false,
+   "trendInfo": null,
+   "periode": "2025",
+   "vorPeriode": "2024",
+   "schwelle": 190,
+   "schwelleArt": "relativ",
+   "dataset": "Handdaten",
+   "oesterreich": null,
+   "anzahl": 9,
+   "laender": [
+    {
+     "code": "AT33",
+     "name": "Tirol",
+     "kurz": "Tirol",
+     "wert": 3318.931152431654,
+     "wertVor": 2991.0950165599183,
+     "diff": 327.84,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "rang": 1,
+     "rangVor": 1,
+     "prozent": 11,
+     "zus": "2.581 Mio. €"
+    },
+    {
+     "code": "AT31",
+     "name": "Oberösterreich",
+     "kurz": "OÖ",
+     "wert": 3325.9113042560853,
+     "wertVor": 3122.163637183414,
+     "diff": 203.75,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "rang": 2,
+     "rangVor": 2,
+     "prozent": 6.5,
+     "zus": "5.107 Mio. €"
+    },
+    {
+     "code": "AT32",
+     "name": "Salzburg",
+     "kurz": "Sbg.",
+     "wert": 4294.347870108197,
+     "wertVor": 3651.9277173789415,
+     "diff": 642.42,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "rang": 3,
+     "rangVor": 3,
+     "prozent": 17.6,
+     "zus": "2.460 Mio. €"
+    },
+    {
+     "code": "AT34",
+     "name": "Vorarlberg",
+     "kurz": "Vbg.",
+     "wert": 5107.046412682377,
+     "wertVor": 4305.1615594197665,
+     "diff": 801.88,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "rang": 4,
+     "rangVor": 4,
+     "prozent": 18.6,
+     "zus": "2.103 Mio. €"
+    },
+    {
+     "code": "AT13",
+     "name": "Wien",
+     "kurz": "Wien",
+     "wert": 7398.847008488436,
+     "wertVor": 6318.80185067007,
+     "diff": 1080.05,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "rang": 5,
+     "rangVor": 5,
+     "prozent": 17.1,
+     "zus": "15.007 Mio. €"
+    },
+    {
+     "code": "AT12",
+     "name": "Niederösterreich",
+     "kurz": "NÖ",
+     "wert": 7547.840422711481,
+     "wertVor": 7245.943808837034,
+     "diff": 301.9,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "rang": 6,
+     "rangVor": 7,
+     "prozent": 4.2,
+     "zus": "13.039 Mio. €"
+    },
+    {
+     "code": "AT11",
+     "name": "Burgenland",
+     "kurz": "Bgld.",
+     "wert": 8201.066967096325,
+     "wertVor": 6607.03226682475,
+     "diff": 1594.03,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "rang": 7,
+     "rangVor": 6,
+     "prozent": 24.1,
+     "zus": "2.475 Mio. €"
+    },
+    {
+     "code": "AT21",
+     "name": "Kärnten",
+     "kurz": "Ktn.",
+     "wert": 8226.699058928774,
+     "wertVor": 7666.601140161195,
+     "diff": 560.1,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "rang": 8,
+     "rangVor": 9,
+     "prozent": 7.3,
+     "zus": "4.690 Mio. €"
+    },
+    {
+     "code": "AT22",
+     "name": "Steiermark",
+     "kurz": "Stmk.",
+     "wert": 8527.06107338431,
+     "wertVor": 7567.327478872674,
+     "diff": 959.73,
+     "richtung": "steigend",
+     "urteil": "schlechter",
+     "rang": 9,
+     "rangVor": 8,
+     "prozent": 12.7,
+     "zus": "10.844 Mio. €"
+    }
+   ],
+   "reihe": null,
+   "quelle": "Statistik Austria (ESVG 2010), aus dem Jahresbericht des Fiskalrats, Dezember 2026, Tabelle 21",
+   "quelleUrl": "https://www.fiskalrat.at/dam/jcr:d0c7ec0f-02d5-4513-80ef-8903b97229e4/Jahresbericht-Dezember%202026.pdf",
+   "zustaendig": "teils",
+   "zustaendigText": "Das Land bestimmt seine eigenen Schulden weitgehend selbst, die Gemeinden nur zum Teil. Sie stehen unter Aufsicht des Landes, ihre Einnahmen hängen aber vom Finanzausgleich des Bundes ab.",
+   "ausgeblendet": false,
+   "geaendert": "2026-12-23",
+   "seit": null
+  },
+  {
+   "id": "schuldenLand",
+   "name": "Schulden pro Einwohner (nur Land)",
+   "gruppe": "Wohnen und Kosten",
+   "typ": "neutral",
+   "dez": 0,
+   "suffix": " €",
+   "diffEinheit": "Euro",
+   "einheit": "Schulden des Landes ohne Gemeinden zu Jahresende in Euro pro Einwohner (ESVG 2010, mit ausgelagerten Einheiten), darunter die Gesamtsumme",
+   "rangText": "Platz 1 = niedrigste Schulden pro Einwohner",
+   "erklaerung": "Wie viel Schulden das Land allein hat, je Einwohner, ohne Gemeinden. Ohne Wertung: Aufgaben sind je nach Land anders zwischen Land und Gemeinden verteilt, und in Wien ist beides eins. Gewertet wird deshalb die Variante mit Land und Gemeinden. Es gibt keinen Pfeil, weil hier nur der Wert für 2025 erfasst ist.",
+   "relativ": false,
+   "ohneTrend": true,
+   "trendInfo": null,
+   "periode": "2025",
+   "vorPeriode": null,
+   "schwelle": 140,
+   "schwelleArt": "relativ",
+   "dataset": "Handdaten",
+   "oesterreich": null,
+   "anzahl": 9,
+   "laender": [
+    {
+     "code": "AT31",
+     "name": "Oberösterreich",
+     "kurz": "OÖ",
+     "wert": 1726.4520986063994,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 1,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "2.651 Mio. €"
+    },
+    {
+     "code": "AT33",
+     "name": "Tirol",
+     "kurz": "Tirol",
+     "wert": 1905.7171514543631,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 2,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "1.482 Mio. €"
+    },
+    {
+     "code": "AT34",
+     "name": "Vorarlberg",
+     "kurz": "Vbg.",
+     "wert": 2277.893264429895,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 3,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "938 Mio. €"
+    },
+    {
+     "code": "AT32",
+     "name": "Salzburg",
+     "kurz": "Sbg.",
+     "wert": 3596.07992374914,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 4,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "2.060 Mio. €"
+    },
+    {
+     "code": "AT22",
+     "name": "Steiermark",
+     "kurz": "Stmk.",
+     "wert": 5839.354069619318,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 5,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "7.426 Mio. €"
+    },
+    {
+     "code": "AT12",
+     "name": "Niederösterreich",
+     "kurz": "NÖ",
+     "wert": 5907.332733627629,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 6,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "10.205 Mio. €"
+    },
+    {
+     "code": "AT11",
+     "name": "Burgenland",
+     "kurz": "Bgld.",
+     "wert": 6789.489380032473,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 7,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "2.049 Mio. €"
+    },
+    {
+     "code": "AT13",
+     "name": "Wien",
+     "kurz": "Wien",
+     "wert": 7398.847008488436,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 8,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "15.007 Mio. €"
+    },
+    {
+     "code": "AT21",
+     "name": "Kärnten",
+     "kurz": "Ktn.",
+     "wert": 7551.373016777906,
+     "wertVor": null,
+     "diff": null,
+     "richtung": null,
+     "urteil": null,
+     "rang": 9,
+     "rangVor": null,
+     "prozent": null,
+     "zus": "4.305 Mio. €"
+    }
+   ],
+   "reihe": null,
+   "quelle": "Statistik Austria (ESVG 2010), aus dem Jahresbericht des Fiskalrats, Dezember 2026, Tabelle 21",
+   "quelleUrl": "https://www.fiskalrat.at/dam/jcr:d0c7ec0f-02d5-4513-80ef-8903b97229e4/Jahresbericht-Dezember%202026.pdf",
+   "zustaendig": "direkt",
+   "zustaendigText": "Landesfinanzen: Budget, Schulden und Haftungen legt das Land (mit seinen Beteiligungen) selbst fest.",
+   "ausgeblendet": false,
+   "geaendert": "2026-12-23",
+   "seit": "2026-12-17"
   },
   {
    "id": "parteienfoerderung",
@@ -10970,13 +11286,13 @@
    "id": "sozialhilfe",
    "name": "Mindestsicherung und Sozialhilfe",
    "gruppe": "Bevölkerung und Gesellschaft",
-   "typ": "niedrig",
+   "typ": "neutral",
    "dez": 1,
    "suffix": " %",
    "diffEinheit": "Prozentpunkte",
    "einheit": "Personen, die im Jahr Mindestsicherung oder Sozialhilfe bezogen haben, in % der Einwohner, darunter die Personenzahl",
    "rangText": "Platz 1 = niedrigster Anteil",
-   "erklaerung": "Wie viele Einwohner im Jahr Mindestsicherung oder Sozialhilfe bezogen haben (Personen laut Statistik Austria, über die Wirtschaftskammer). Darunter steht die Personenzahl. Gewertet wird: ein niedrigerer Anteil gilt als besser. Begründung: Wer weniger Menschen auf die letzte Auffangleistung angewiesen sieht, hat meist weniger Armut und mehr Erwerbseinkommen im Land. Die Wertung ist aber nur eine Annäherung: Ein niedriger Wert kann auch an strengeren Regeln oder höheren Hürden liegen, ein hoher an großzügigeren, und Zuwanderung und Städte treiben den Anteil unabhängig von der Landespolitik. Die Länder regeln die Leistung selbst, im Rahmen des Sozialhilfe-Grundsatzgesetzes des Bundes. In Wien bekommen zudem viele Personen ergänzende Leistungen, die anderswo anders organisiert sind, und seit März 2024 wurden Personen mit reiner Wohnbeihilfe herausgenommen. Der Vergleich ist daher nur grob. Pfeil = Veränderung zum Vorjahr.",
+   "erklaerung": "Wie viele Einwohner im Jahr Mindestsicherung oder Sozialhilfe bezogen haben (Personen laut Statistik Austria, über die Wirtschaftskammer). Darunter steht die Personenzahl. Ohne Wertung: Ein niedriger Anteil kann für weniger Armut stehen, aber auch für strengere Regeln oder höhere Hürden. Zuwanderung und Städte treiben den Anteil unabhängig von der Landespolitik. Die Länder regeln die Leistung selbst, im Rahmen des Sozialhilfe-Grundsatzgesetzes des Bundes. In Wien bekommen zudem viele Personen ergänzende Leistungen, die anderswo anders organisiert sind, und seit März 2024 wurden Personen mit reiner Wohnbeihilfe herausgenommen. Der Vergleich ist daher nur grob. Pfeil = Veränderung zum Vorjahr.",
    "relativ": false,
    "ohneTrend": false,
    "trendInfo": null,
@@ -10996,7 +11312,7 @@
      "wertVor": 0.4862672992628831,
      "diff": 0.025,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 1,
      "rangVor": 1,
      "prozent": 5.1,
@@ -11010,7 +11326,7 @@
      "wertVor": 0.7750657311980653,
      "diff": -0.013,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 2,
      "rangVor": 3,
      "prozent": -1.7,
@@ -11024,7 +11340,7 @@
      "wertVor": 0.828690860482561,
      "diff": 0.001,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 3,
      "rangVor": 4,
      "prozent": 0.1,
@@ -11038,7 +11354,7 @@
      "wertVor": 0.7658091286307054,
      "diff": 0.076,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 4,
      "rangVor": 2,
      "prozent": 9.9,
@@ -11052,7 +11368,7 @@
      "wertVor": 1.2538136979938277,
      "diff": -0.014,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 5,
      "rangVor": 5,
      "prozent": -1.1,
@@ -11066,7 +11382,7 @@
      "wertVor": 1.5854967691079005,
      "diff": -0.046,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 6,
      "rangVor": 6,
      "prozent": -2.9,
@@ -11080,7 +11396,7 @@
      "wertVor": 1.6108941051124013,
      "diff": 0.057,
      "richtung": "stabil",
-     "urteil": "unverändert",
+     "urteil": null,
      "rang": 7,
      "rangVor": 7,
      "prozent": 3.5,
@@ -11094,7 +11410,7 @@
      "wertVor": 2.2827544630224286,
      "diff": -0.459,
      "richtung": "sinkend",
-     "urteil": "besser",
+     "urteil": null,
      "rang": 8,
      "rangVor": 8,
      "prozent": -20.1,
@@ -11108,7 +11424,7 @@
      "wertVor": 8.393181564777102,
      "diff": 0.463,
      "richtung": "steigend",
-     "urteil": "schlechter",
+     "urteil": null,
      "rang": 9,
      "rangVor": 9,
      "prozent": 5.5,
@@ -13574,300 +13890,6 @@
    "ausgeblendet": false,
    "geaendert": "2026-12-14",
    "seit": null
-  },
-  {
-   "id": "schulden",
-   "name": "Schulden pro Einwohner (Land und Gemeinden)",
-   "gruppe": "Wohnen und Kosten",
-   "typ": "niedrig",
-   "dez": 0,
-   "suffix": " €",
-   "diffEinheit": "Euro",
-   "einheit": "Schulden von Land und Gemeinden in Euro pro Einwohner (ESVG, mit ausgelagerten Einheiten)",
-   "rangText": "Platz 1 = niedrigste Schulden pro Einwohner",
-   "erklaerung": "Schulden von Land und Gemeinden zusammen (nach der europäischen Berechnung ESVG, einschließlich ausgelagerter Einheiten), in Euro pro Einwohner, für Wien Land und Gemeinde in einem. Einheitliche Methode für alle neun Länder. Die Originaltabelle konnte nicht geöffnet werden, die Werte stammen aus Berichten, die sich auf sie beziehen. Es gibt keinen Trend, weil die Vorjahreswerte nicht für alle Länder vorliegen. Gewertet wird: niedriger ist besser, aber nur im Platz, es gibt keinen Trend. Diese Variante wird gewertet, weil sie die aktuellste ist (2025), für alle Länder dieselbe Methode nutzt und Wien enthält. Quelle: Statistik Austria (Schuldenstand der Länder und Gemeinden je Einwohner, Auswertung vom 2.9.2026, Stichtag 31.3.2026), Werte laut Berichten der ORF-Landesstudios und der Tiroler Landesmeldung.",
-   "relativ": false,
-   "periode": "2025",
-   "vorPeriode": null,
-   "schwelle": 0,
-   "schwelleArt": "absolut",
-   "dataset": "Statistik Austria",
-   "oesterreich": {
-    "wert": 6311
-   },
-   "anzahl": 9,
-   "laender": [
-    {
-     "code": "AT33",
-     "name": "Tirol",
-     "kurz": "Tirol",
-     "wert": 3285,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
-     "urteil": null,
-     "prozent": null,
-     "rang": 1,
-     "rangVor": null
-    },
-    {
-     "code": "AT31",
-     "name": "Oberösterreich",
-     "kurz": "OÖ",
-     "wert": 3336,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
-     "urteil": null,
-     "prozent": null,
-     "rang": 2,
-     "rangVor": null
-    },
-    {
-     "code": "AT32",
-     "name": "Salzburg",
-     "kurz": "Sbg.",
-     "wert": 4297,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
-     "urteil": null,
-     "prozent": null,
-     "rang": 3,
-     "rangVor": null
-    },
-    {
-     "code": "AT34",
-     "name": "Vorarlberg",
-     "kurz": "Vbg.",
-     "wert": 5012,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
-     "urteil": null,
-     "prozent": null,
-     "rang": 4,
-     "rangVor": null
-    },
-    {
-     "code": "AT13",
-     "name": "Wien",
-     "kurz": "Wien",
-     "wert": 7342,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
-     "urteil": null,
-     "prozent": null,
-     "rang": 5,
-     "rangVor": null
-    },
-    {
-     "code": "AT12",
-     "name": "Niederösterreich",
-     "kurz": "NÖ",
-     "wert": 7507,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
-     "urteil": null,
-     "prozent": null,
-     "rang": 6,
-     "rangVor": null
-    },
-    {
-     "code": "AT11",
-     "name": "Burgenland",
-     "kurz": "Bgld.",
-     "wert": 7783,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
-     "urteil": null,
-     "prozent": null,
-     "rang": 7,
-     "rangVor": null
-    },
-    {
-     "code": "AT21",
-     "name": "Kärnten",
-     "kurz": "Ktn.",
-     "wert": 8201,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
-     "urteil": null,
-     "prozent": null,
-     "rang": 8,
-     "rangVor": null
-    },
-    {
-     "code": "AT22",
-     "name": "Steiermark",
-     "kurz": "Stmk.",
-     "wert": 8611,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
-     "urteil": null,
-     "prozent": null,
-     "rang": 9,
-     "rangVor": null
-    }
-   ],
-   "ohneTrend": true,
-   "quelleUrl": "https://www.statistik.at/statistiken/volkswirtschaft-und-oeffentliche-finanzen/oeffentliche-finanzen/oeffentlicher-schuldenstand",
-   "zustaendig": "teils",
-   "zustaendigText": "Das Land bestimmt seine eigenen Schulden weitgehend selbst, die Gemeinden nur zum Teil. Sie stehen unter Aufsicht des Landes, ihre Einnahmen hängen aber vom Finanzausgleich des Bundes ab.",
-   "ausgeblendet": false,
-   "geaendert": "2026-12-17",
-   "seit": null
-  },
-  {
-   "id": "schuldenLand",
-   "name": "Schulden pro Einwohner (nur Land)",
-   "gruppe": "Wohnen und Kosten",
-   "typ": "neutral",
-   "dez": 0,
-   "suffix": " €",
-   "diffEinheit": "Euro",
-   "einheit": "Schulden des Landes in Euro pro Einwohner (ohne Gemeinden, mit ausgelagerten Einheiten)",
-   "rangText": "Platz 1 = niedrigste Schulden pro Einwohner",
-   "erklaerung": "Schulden des Landes (ohne Gemeinden), in Mio. Euro, geteilt durch die Einwohner am 1. Jänner. Ausgelagerte Landesunternehmen sind je nach Land unterschiedlich enthalten, deshalb ist der Vergleich nur eingeschränkt aussagekräftig. Stand 2024, ein Jahr und damit kein Trend. Ohne Wertung: Sie zeigt nur die Landesebene und ist älter (2024). Gewertet wird die Variante mit Land und Gemeinden. Quelle: Statistik Austria (Öffentlicher Schuldenstand nach Teilsektoren des Staates und Bundesländern), wiedergegeben von staatsschulden.at, Stand April 2025.",
-   "relativ": false,
-   "periode": "2024",
-   "vorPeriode": null,
-   "schwelle": 0,
-   "schwelleArt": "absolut",
-   "dataset": "Statistik Austria",
-   "oesterreich": null,
-   "anzahl": 9,
-   "laender": [
-    {
-     "code": "AT31",
-     "name": "Oberösterreich",
-     "kurz": "OÖ",
-     "wert": 1557,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
-     "urteil": null,
-     "prozent": null,
-     "rang": 1,
-     "rangVor": null
-    },
-    {
-     "code": "AT33",
-     "name": "Tirol",
-     "kurz": "Tirol",
-     "wert": 1684,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
-     "urteil": null,
-     "prozent": null,
-     "rang": 2,
-     "rangVor": null
-    },
-    {
-     "code": "AT34",
-     "name": "Vorarlberg",
-     "kurz": "Vbg.",
-     "wert": 1739,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
-     "urteil": null,
-     "prozent": null,
-     "rang": 3,
-     "rangVor": null
-    },
-    {
-     "code": "AT32",
-     "name": "Salzburg",
-     "kurz": "Sbg.",
-     "wert": 2973,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
-     "urteil": null,
-     "prozent": null,
-     "rang": 4,
-     "rangVor": null
-    },
-    {
-     "code": "AT11",
-     "name": "Burgenland",
-     "kurz": "Bgld.",
-     "wert": 4567,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
-     "urteil": null,
-     "prozent": null,
-     "rang": 5,
-     "rangVor": null
-    },
-    {
-     "code": "AT22",
-     "name": "Steiermark",
-     "kurz": "Stmk.",
-     "wert": 5050,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
-     "urteil": null,
-     "prozent": null,
-     "rang": 6,
-     "rangVor": null
-    },
-    {
-     "code": "AT12",
-     "name": "Niederösterreich",
-     "kurz": "NÖ",
-     "wert": 5560,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
-     "urteil": null,
-     "prozent": null,
-     "rang": 7,
-     "rangVor": null
-    },
-    {
-     "code": "AT13",
-     "name": "Wien",
-     "kurz": "Wien",
-     "wert": 6330,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
-     "urteil": null,
-     "prozent": null,
-     "rang": 8,
-     "rangVor": null
-    },
-    {
-     "code": "AT21",
-     "name": "Kärnten",
-     "kurz": "Ktn.",
-     "wert": 7086,
-     "wertVor": null,
-     "diff": null,
-     "richtung": null,
-     "urteil": null,
-     "prozent": null,
-     "rang": 9,
-     "rangVor": null
-    }
-   ],
-   "ohneTrend": true,
-   "quelleUrl": "https://staatsschulden.at/bundeslaender",
-   "zustaendig": "direkt",
-   "zustaendigText": "Landesfinanzen: Budget, Schulden und Haftungen legt das Land (mit seinen Beteiligungen) selbst fest.",
-   "ausgeblendet": false,
-   "geaendert": "2026-12-17",
-   "seit": "2026-12-17"
   }
  ],
  "zusammen": [
@@ -13879,18 +13901,23 @@
    ]
   },
   {
-   "name": "Lebenserwartung",
+   "name": "Lebenserwartung und Gesundheit",
    "ids": [
     "lebenserwartung",
-    "lebenserwartung65"
+    "lebenserwartung65",
+    "sterblichkeitBehandelbar",
+    "sterblichkeitPraeventabel"
    ]
   },
   {
-   "name": "Beschäftigungsquote",
+   "name": "Arbeitsmarkt",
    "ids": [
+    "arbeitslosigkeitAms",
+    "arbeitslosigkeit",
     "beschaeftigung",
     "beschaeftigung5564",
-    "frauenbeschaeftigung"
+    "frauenbeschaeftigung",
+    "neet"
    ]
   },
   {
@@ -13943,13 +13970,6 @@
    ]
   },
   {
-   "name": "Vermeidbare Sterblichkeit",
-   "ids": [
-    "sterblichkeitBehandelbar",
-    "sterblichkeitPraeventabel"
-   ]
-  },
-  {
    "name": "Kaufpreise Wohnimmobilien",
    "ids": [
     "kaufpreise",
@@ -13999,17 +14019,17 @@
    "code": "AT33",
    "name": "Tirol",
    "kurz": "Tirol",
-   "n": 20,
-   "durchschnittsrang": 3.03,
-   "besser": 8,
+   "n": 14,
+   "durchschnittsrang": 3.04,
+   "besser": 7,
    "schlechter": 2,
-   "unveraendert": 8,
-   "erste": 6,
+   "unveraendert": 3,
+   "erste": 3,
    "letzte": 0,
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
+     "name": "Arbeitsmarkt"
     },
     {
      "id": "lebenslangesLernen",
@@ -14024,51 +14044,153 @@
      "name": "Armut oder soziale Ausgrenzung"
     },
     {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "schulabbruch",
-     "name": "Frühe Schulabgänger"
+     "id": "lebenserwartung",
+     "name": "Lebenserwartung und Gesundheit"
     },
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
     },
     {
-     "id": "sterblichkeitBehandelbar",
-     "name": "Vermeidbare Sterblichkeit"
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
     }
    ],
    "schlechterListe": [
     {
-     "id": "insolvenzen",
-     "name": "Insolvenzen"
+     "id": "schulden",
+     "name": "Schulden"
     },
     {
      "id": "raub",
      "name": "Kriminalität"
     }
    ],
-   "durchschnittsrangVor": 3.77,
-   "platzVor": 1,
+   "durchschnittsrangVor": 3.8,
+   "platzVor": 2,
    "platz": 1
+  },
+  {
+   "code": "AT31",
+   "name": "Oberösterreich",
+   "kurz": "OÖ",
+   "n": 14,
+   "durchschnittsrang": 4.3,
+   "besser": 4,
+   "schlechter": 4,
+   "unveraendert": 4,
+   "erste": 1,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "lebenserwartung",
+     "name": "Lebenserwartung und Gesundheit"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
+    }
+   ],
+   "durchschnittsrangVor": 3.66,
+   "platzVor": 1,
+   "platz": 2
+  },
+  {
+   "code": "AT34",
+   "name": "Vorarlberg",
+   "kurz": "Vbg.",
+   "n": 14,
+   "durchschnittsrang": 4.32,
+   "besser": 5,
+   "schlechter": 4,
+   "unveraendert": 3,
+   "erste": 1,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "saeuglingssterblichkeit",
+     "name": "Säuglingssterblichkeit"
+    },
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    },
+    {
+     "id": "raub",
+     "name": "Kriminalität"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "lebenserwartung",
+     "name": "Lebenserwartung und Gesundheit"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
+    }
+   ],
+   "durchschnittsrangVor": 4.14,
+   "platzVor": 4,
+   "platz": 2
   },
   {
    "code": "AT32",
    "name": "Salzburg",
    "kurz": "Sbg.",
-   "n": 19,
-   "durchschnittsrang": 4.18,
-   "besser": 7,
-   "schlechter": 3,
-   "unveraendert": 7,
-   "erste": 2,
+   "n": 14,
+   "durchschnittsrang": 4.34,
+   "besser": 6,
+   "schlechter": 2,
+   "unveraendert": 4,
+   "erste": 0,
    "letzte": 0,
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
+     "name": "Arbeitsmarkt"
     },
     {
      "id": "lebenslangesLernen",
@@ -14077,10 +14199,6 @@
     {
      "id": "einkommen",
      "name": "Einkommen und Produktivität"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
     },
     {
      "id": "verkehrstote",
@@ -14101,188 +14219,62 @@
      "name": "Säuglingssterblichkeit"
     },
     {
-     "id": "insolvenzen",
-     "name": "Insolvenzen"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
+     "id": "schulden",
+     "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 4.03,
-   "platzVor": 4,
-   "platz": 2
-  },
-  {
-   "code": "AT34",
-   "name": "Vorarlberg",
-   "kurz": "Vbg.",
-   "n": 20,
-   "durchschnittsrang": 4.33,
-   "besser": 5,
-   "schlechter": 4,
-   "unveraendert": 8,
-   "erste": 2,
-   "letzte": 0,
-   "besserListe": [
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    },
-    {
-     "id": "saeuglingssterblichkeit",
-     "name": "Säuglingssterblichkeit"
-    },
-    {
-     "id": "sozialhilfe",
-     "name": "Mindestsicherung und Sozialhilfe"
-    },
-    {
-     "id": "raub",
-     "name": "Kriminalität"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
-    },
-    {
-     "id": "sterblichkeitBehandelbar",
-     "name": "Vermeidbare Sterblichkeit"
-    }
-   ],
-   "durchschnittsrangVor": 3.8,
-   "platzVor": 1,
-   "platz": 3
-  },
-  {
-   "code": "AT31",
-   "name": "Oberösterreich",
-   "kurz": "OÖ",
-   "n": 20,
-   "durchschnittsrang": 4.55,
-   "besser": 5,
-   "schlechter": 6,
-   "unveraendert": 7,
-   "erste": 1,
-   "letzte": 0,
-   "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
-    },
-    {
-     "id": "kinderbetreuung",
-     "name": "Kinderbetreuung"
-    },
-    {
-     "id": "sterblichkeitBehandelbar",
-     "name": "Vermeidbare Sterblichkeit"
-    }
-   ],
-   "schlechterListe": [
-    {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "schulabbruch",
-     "name": "Frühe Schulabgänger"
-    },
-    {
-     "id": "saeuglingssterblichkeit",
-     "name": "Säuglingssterblichkeit"
-    },
-    {
-     "id": "insolvenzen",
-     "name": "Insolvenzen"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
-    }
-   ],
-   "durchschnittsrangVor": 3.9,
+   "durchschnittsrangVor": 3.95,
    "platzVor": 3,
-   "platz": 4
+   "platz": 2
   },
   {
    "code": "AT21",
    "name": "Kärnten",
    "kurz": "Ktn.",
-   "n": 19,
-   "durchschnittsrang": 4.89,
-   "besser": 8,
-   "schlechter": 1,
-   "unveraendert": 8,
+   "n": 14,
+   "durchschnittsrang": 4.75,
+   "besser": 6,
+   "schlechter": 2,
+   "unveraendert": 4,
    "erste": 1,
    "letzte": 2,
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
+     "name": "Arbeitsmarkt"
     },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
     },
     {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
+     "id": "lebenserwartung",
+     "name": "Lebenserwartung und Gesundheit"
     },
     {
      "id": "saeuglingssterblichkeit",
      "name": "Säuglingssterblichkeit"
     },
     {
-     "id": "insolvenzen",
-     "name": "Insolvenzen"
-    },
-    {
-     "id": "kinderbetreuung",
-     "name": "Kinderbetreuung"
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
     },
     {
      "id": "raub",
      "name": "Kriminalität"
-    },
-    {
-     "id": "sterblichkeitBehandelbar",
-     "name": "Vermeidbare Sterblichkeit"
     }
    ],
    "schlechterListe": [
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 5.23,
+   "durchschnittsrangVor": 4.95,
    "platzVor": 5,
    "platz": 5
   },
@@ -14290,11 +14282,11 @@
    "code": "AT12",
    "name": "Niederösterreich",
    "kurz": "NÖ",
-   "n": 20,
-   "durchschnittsrang": 4.93,
+   "n": 14,
+   "durchschnittsrang": 5.25,
    "besser": 7,
-   "schlechter": 3,
-   "unveraendert": 8,
+   "schlechter": 2,
+   "unveraendert": 3,
    "erste": 0,
    "letzte": 0,
    "besserListe": [
@@ -14307,6 +14299,10 @@
      "name": "Armut oder soziale Ausgrenzung"
     },
     {
+     "id": "lebenserwartung",
+     "name": "Lebenserwartung und Gesundheit"
+    },
+    {
      "id": "verkehrstote",
      "name": "Verkehrstote"
     },
@@ -14315,47 +14311,39 @@
      "name": "Säuglingssterblichkeit"
     },
     {
-     "id": "kinderbetreuung",
-     "name": "Kinderbetreuung"
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
     },
     {
      "id": "raub",
      "name": "Kriminalität"
-    },
-    {
-     "id": "sterblichkeitBehandelbar",
-     "name": "Vermeidbare Sterblichkeit"
     }
    ],
    "schlechterListe": [
     {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
     },
     {
-     "id": "schulabbruch",
-     "name": "Frühe Schulabgänger"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
+     "id": "schulden",
+     "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 5.77,
-   "platzVor": 8,
-   "platz": 5
+   "durchschnittsrangVor": 5.98,
+   "platzVor": 7,
+   "platz": 6
   },
   {
    "code": "AT22",
    "name": "Steiermark",
    "kurz": "Stmk.",
-   "n": 20,
-   "durchschnittsrang": 5.43,
-   "besser": 7,
+   "n": 14,
+   "durchschnittsrang": 5.61,
+   "besser": 6,
    "schlechter": 4,
-   "unveraendert": 7,
-   "erste": 1,
-   "letzte": 2,
+   "unveraendert": 2,
+   "erste": 0,
+   "letzte": 1,
    "besserListe": [
     {
      "id": "lebenslangesLernen",
@@ -14366,45 +14354,41 @@
      "name": "Einkommen und Produktivität"
     },
     {
-     "id": "schulabbruch",
-     "name": "Frühe Schulabgänger"
+     "id": "lebenserwartung",
+     "name": "Lebenserwartung und Gesundheit"
     },
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
     },
     {
-     "id": "insolvenzen",
-     "name": "Insolvenzen"
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
     },
     {
      "id": "raub",
      "name": "Kriminalität"
-    },
-    {
-     "id": "sterblichkeitBehandelbar",
-     "name": "Vermeidbare Sterblichkeit"
     }
    ],
    "schlechterListe": [
     {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
     },
     {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
     },
     {
      "id": "saeuglingssterblichkeit",
      "name": "Säuglingssterblichkeit"
     },
     {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
+     "id": "schulden",
+     "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 5.33,
+   "durchschnittsrangVor": 5.34,
    "platzVor": 6,
    "platz": 7
   },
@@ -14412,13 +14396,13 @@
    "code": "AT11",
    "name": "Burgenland",
    "kurz": "Bgld.",
-   "n": 19,
-   "durchschnittsrang": 5.68,
-   "besser": 5,
-   "schlechter": 4,
-   "unveraendert": 7,
+   "n": 14,
+   "durchschnittsrang": 5.93,
+   "besser": 4,
+   "schlechter": 5,
+   "unveraendert": 3,
    "erste": 3,
-   "letzte": 2,
+   "letzte": 3,
    "besserListe": [
     {
      "id": "lebenslangesLernen",
@@ -14431,10 +14415,6 @@
     {
      "id": "verkehrstote",
      "name": "Verkehrstote"
-    },
-    {
-     "id": "insolvenzen",
-     "name": "Insolvenzen"
     },
     {
      "id": "aufklaerung",
@@ -14443,53 +14423,49 @@
    ],
    "schlechterListe": [
     {
+     "id": "lebenserwartung",
+     "name": "Lebenserwartung und Gesundheit"
+    },
+    {
      "id": "saeuglingssterblichkeit",
      "name": "Säuglingssterblichkeit"
     },
     {
-     "id": "kinderbetreuung",
-     "name": "Kinderbetreuung"
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     },
     {
      "id": "raub",
      "name": "Kriminalität"
-    },
-    {
-     "id": "sterblichkeitBehandelbar",
-     "name": "Vermeidbare Sterblichkeit"
     }
    ],
-   "durchschnittsrangVor": 5.5,
-   "platzVor": 7,
+   "durchschnittsrangVor": 6.06,
+   "platzVor": 8,
    "platz": 8
   },
   {
    "code": "AT13",
    "name": "Wien",
    "kurz": "Wien",
-   "n": 20,
-   "durchschnittsrang": 6.9,
-   "besser": 5,
-   "schlechter": 6,
-   "unveraendert": 7,
-   "erste": 3,
-   "letzte": 11,
+   "n": 14,
+   "durchschnittsrang": 6.79,
+   "besser": 3,
+   "schlechter": 5,
+   "unveraendert": 4,
+   "erste": 2,
+   "letzte": 5,
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
+     "name": "Arbeitsmarkt"
     },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "schulabbruch",
-     "name": "Frühe Schulabgänger"
     },
     {
      "id": "raub",
@@ -14510,19 +14486,15 @@
      "name": "Säuglingssterblichkeit"
     },
     {
-     "id": "insolvenzen",
-     "name": "Insolvenzen"
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
     },
     {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
-    },
-    {
-     "id": "sozialhilfe",
-     "name": "Mindestsicherung und Sozialhilfe"
+     "id": "schulden",
+     "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 7.03,
+   "durchschnittsrangVor": 6.73,
    "platzVor": 9,
    "platz": 9
   }
@@ -14577,16 +14549,12 @@
    "koalitionSeit": "März 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 8,
+   "n": 6,
    "zuKurz": false,
-   "besser": 3,
-   "schlechter": 2,
+   "besser": 2,
+   "schlechter": 1,
    "unveraendert": 3,
    "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
@@ -14600,10 +14568,6 @@
     {
      "id": "saeuglingssterblichkeit",
      "name": "Säuglingssterblichkeit"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -14627,23 +14591,19 @@
    "koalitionSeit": "April 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 8,
+   "n": 6,
    "zuKurz": false,
-   "besser": 4,
-   "schlechter": 4,
+   "besser": 3,
+   "schlechter": 3,
    "unveraendert": 0,
    "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
     },
     {
      "id": "lebenserwartung",
-     "name": "Lebenserwartung"
+     "name": "Lebenserwartung und Gesundheit"
     },
     {
      "id": "saeuglingssterblichkeit",
@@ -14652,20 +14612,16 @@
    ],
    "schlechterListe": [
     {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
     },
     {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
      "id": "verkehrstote",
      "name": "Verkehrstote"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -14689,23 +14645,19 @@
    "koalitionSeit": "Oktober 2021",
    "basis": 2021,
    "bis": 2025,
-   "n": 8,
+   "n": 6,
    "zuKurz": false,
-   "besser": 4,
-   "schlechter": 4,
+   "besser": 3,
+   "schlechter": 3,
    "unveraendert": 0,
    "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
     },
     {
      "id": "lebenserwartung",
-     "name": "Lebenserwartung"
+     "name": "Lebenserwartung und Gesundheit"
     },
     {
      "id": "verkehrstote",
@@ -14714,20 +14666,16 @@
    ],
    "schlechterListe": [
     {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
     },
     {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
      "id": "saeuglingssterblichkeit",
      "name": "Säuglingssterblichkeit"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -14737,16 +14685,12 @@
    "koalitionSeit": "Juni 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 8,
+   "n": 6,
    "zuKurz": false,
-   "besser": 2,
-   "schlechter": 5,
+   "besser": 1,
+   "schlechter": 4,
    "unveraendert": 1,
    "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -14754,12 +14698,12 @@
    ],
    "schlechterListe": [
     {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
     },
     {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
     },
     {
      "id": "verkehrstote",
@@ -14768,10 +14712,6 @@
     {
      "id": "saeuglingssterblichkeit",
      "name": "Säuglingssterblichkeit"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -14781,16 +14721,12 @@
    "koalitionSeit": "November 2022",
    "basis": 2022,
    "bis": 2025,
-   "n": 8,
+   "n": 6,
    "zuKurz": false,
-   "besser": 3,
-   "schlechter": 4,
+   "besser": 2,
+   "schlechter": 3,
    "unveraendert": 1,
    "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
@@ -14802,20 +14738,16 @@
    ],
    "schlechterListe": [
     {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
     },
     {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
      "id": "verkehrstote",
      "name": "Verkehrstote"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -14841,13 +14773,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 4,
+   "n": 3,
    "zuKurz": false,
    "besser": 0,
    "schlechter": 3,
-   "unveraendert": 1,
+   "unveraendert": 0,
    "besserListe": [],
    "schlechterListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -14855,10 +14791,6 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -14868,13 +14800,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 3,
    "zuKurz": false,
    "besser": 0,
-   "schlechter": 4,
-   "unveraendert": 1,
+   "schlechter": 3,
+   "unveraendert": 0,
    "besserListe": [],
    "schlechterListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -14882,14 +14818,6 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -14899,17 +14827,12 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 3,
    "zuKurz": false,
-   "besser": 1,
-   "schlechter": 3,
+   "besser": 0,
+   "schlechter": 2,
    "unveraendert": 1,
-   "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    }
-   ],
+   "besserListe": [],
    "schlechterListe": [
     {
      "id": "lebenslangesLernen",
@@ -14918,10 +14841,6 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -14931,24 +14850,20 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 3,
    "zuKurz": false,
    "besser": 0,
-   "schlechter": 3,
-   "unveraendert": 2,
+   "schlechter": 2,
+   "unveraendert": 1,
    "besserListe": [],
    "schlechterListe": [
     {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -14958,13 +14873,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 3,
    "zuKurz": false,
    "besser": 0,
-   "schlechter": 4,
-   "unveraendert": 1,
+   "schlechter": 3,
+   "unveraendert": 0,
    "besserListe": [],
    "schlechterListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -14972,14 +14891,6 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -14989,16 +14900,12 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 3,
    "zuKurz": false,
-   "besser": 2,
-   "schlechter": 3,
+   "besser": 1,
+   "schlechter": 2,
    "unveraendert": 0,
    "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
@@ -15006,16 +14913,12 @@
    ],
    "schlechterListe": [
     {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -15025,18 +14928,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 3,
    "zuKurz": false,
-   "besser": 1,
-   "schlechter": 4,
+   "besser": 0,
+   "schlechter": 3,
    "unveraendert": 0,
-   "besserListe": [
+   "besserListe": [],
+   "schlechterListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    }
-   ],
-   "schlechterListe": [
+     "name": "Arbeitsmarkt"
+    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -15044,14 +14946,6 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -15061,29 +14955,20 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 3,
    "zuKurz": false,
-   "besser": 1,
-   "schlechter": 3,
+   "besser": 0,
+   "schlechter": 2,
    "unveraendert": 1,
-   "besserListe": [
+   "besserListe": [],
+   "schlechterListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    }
-   ],
-   "schlechterListe": [
+     "name": "Arbeitsmarkt"
+    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -15093,25 +14978,16 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 3,
    "zuKurz": false,
-   "besser": 1,
-   "schlechter": 2,
+   "besser": 0,
+   "schlechter": 1,
    "unveraendert": 2,
-   "besserListe": [
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    }
-   ],
+   "besserListe": [],
    "schlechterListe": [
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   }
@@ -15121,17 +14997,17 @@
    "code": "AT33",
    "name": "Tirol",
    "kurz": "Tirol",
-   "n": 14,
-   "durchschnittsrang": 2.75,
-   "besser": 7,
-   "schlechter": 0,
-   "unveraendert": 5,
-   "erste": 5,
+   "n": 10,
+   "durchschnittsrang": 2.38,
+   "besser": 6,
+   "schlechter": 1,
+   "unveraendert": 1,
+   "erste": 3,
    "letzte": 0,
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
+     "name": "Arbeitsmarkt"
     },
     {
      "id": "lebenslangesLernen",
@@ -15142,87 +15018,41 @@
      "name": "Armut oder soziale Ausgrenzung"
     },
     {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "schulabbruch",
-     "name": "Frühe Schulabgänger"
-    },
-    {
      "id": "verkehrstote",
      "name": "Verkehrstote"
+    },
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
     },
     {
      "id": "sterblichkeitBehandelbar",
-     "name": "Vermeidbare Sterblichkeit"
-    }
-   ],
-   "schlechterListe": [],
-   "durchschnittsrangVor": 3.72,
-   "platzVor": 2,
-   "platz": 1
-  },
-  {
-   "code": "AT32",
-   "name": "Salzburg",
-   "kurz": "Sbg.",
-   "n": 13,
-   "durchschnittsrang": 4.04,
-   "besser": 4,
-   "schlechter": 2,
-   "unveraendert": 5,
-   "erste": 2,
-   "letzte": 0,
-   "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
+     "name": "Lebenserwartung und Gesundheit"
     }
    ],
    "schlechterListe": [
     {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
-    },
-    {
-     "id": "sterblichkeitBehandelbar",
-     "name": "Vermeidbare Sterblichkeit"
+     "id": "schulden",
+     "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 3.83,
-   "platzVor": 3,
-   "platz": 2
+   "durchschnittsrangVor": 3.29,
+   "platzVor": 2,
+   "platz": 1
   },
   {
    "code": "AT31",
    "name": "Oberösterreich",
    "kurz": "OÖ",
-   "n": 14,
-   "durchschnittsrang": 4.29,
-   "besser": 5,
-   "schlechter": 4,
-   "unveraendert": 3,
+   "n": 10,
+   "durchschnittsrang": 3.98,
+   "besser": 4,
+   "schlechter": 3,
+   "unveraendert": 1,
    "erste": 1,
    "letzte": 0,
    "besserListe": [
     {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
-    {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
     },
@@ -15231,96 +15061,80 @@
      "name": "Verkehrstote"
     },
     {
-     "id": "kinderbetreuung",
-     "name": "Kinderbetreuung"
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
     },
     {
      "id": "sterblichkeitBehandelbar",
-     "name": "Vermeidbare Sterblichkeit"
+     "name": "Lebenserwartung und Gesundheit"
     }
    ],
    "schlechterListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
     },
     {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "schulabbruch",
-     "name": "Frühe Schulabgänger"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
+     "id": "schulden",
+     "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 3.5,
+   "durchschnittsrangVor": 2.96,
    "platzVor": 1,
-   "platz": 3
+   "platz": 2
   },
   {
-   "code": "AT12",
-   "name": "Niederösterreich",
-   "kurz": "NÖ",
-   "n": 14,
-   "durchschnittsrang": 4.79,
-   "besser": 5,
-   "schlechter": 3,
-   "unveraendert": 4,
+   "code": "AT32",
+   "name": "Salzburg",
+   "kurz": "Sbg.",
+   "n": 10,
+   "durchschnittsrang": 4.4,
+   "besser": 3,
+   "schlechter": 2,
+   "unveraendert": 3,
    "erste": 0,
    "letzte": 0,
    "besserListe": [
     {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
     },
     {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
      "id": "verkehrstote",
      "name": "Verkehrstote"
-    },
-    {
-     "id": "kinderbetreuung",
-     "name": "Kinderbetreuung"
-    },
-    {
-     "id": "sterblichkeitBehandelbar",
-     "name": "Vermeidbare Sterblichkeit"
     }
    ],
    "schlechterListe": [
     {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
+     "id": "schulden",
+     "name": "Schulden"
     },
     {
-     "id": "schulabbruch",
-     "name": "Frühe Schulabgänger"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
+     "id": "sterblichkeitBehandelbar",
+     "name": "Lebenserwartung und Gesundheit"
     }
    ],
-   "durchschnittsrangVor": 5.44,
-   "platzVor": 5,
-   "platz": 4
+   "durchschnittsrangVor": 3.54,
+   "platzVor": 3,
+   "platz": 3
   },
   {
    "code": "AT34",
    "name": "Vorarlberg",
    "kurz": "Vbg.",
-   "n": 14,
-   "durchschnittsrang": 4.79,
+   "n": 10,
+   "durchschnittsrang": 4.47,
    "besser": 3,
    "schlechter": 4,
-   "unveraendert": 4,
+   "unveraendert": 1,
    "erste": 1,
    "letzte": 0,
    "besserListe": [
@@ -15333,29 +15147,29 @@
      "name": "Verkehrstote"
     },
     {
-     "id": "sozialhilfe",
-     "name": "Mindestsicherung und Sozialhilfe"
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
     }
    ],
    "schlechterListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
     },
     {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
+     "id": "schulden",
+     "name": "Schulden"
     },
     {
      "id": "sterblichkeitBehandelbar",
-     "name": "Vermeidbare Sterblichkeit"
+     "name": "Lebenserwartung und Gesundheit"
     }
    ],
-   "durchschnittsrangVor": 4.39,
+   "durchschnittsrangVor": 4.29,
    "platzVor": 4,
    "platz": 4
   },
@@ -15363,158 +15177,158 @@
    "code": "AT21",
    "name": "Kärnten",
    "kurz": "Ktn.",
-   "n": 13,
-   "durchschnittsrang": 5.42,
-   "besser": 5,
-   "schlechter": 1,
-   "unveraendert": 5,
+   "n": 10,
+   "durchschnittsrang": 5.33,
+   "besser": 4,
+   "schlechter": 2,
+   "unveraendert": 2,
    "erste": 0,
    "letzte": 2,
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
+     "name": "Arbeitsmarkt"
     },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
     },
     {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "kinderbetreuung",
-     "name": "Kinderbetreuung"
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
     },
     {
      "id": "sterblichkeitBehandelbar",
-     "name": "Vermeidbare Sterblichkeit"
+     "name": "Lebenserwartung und Gesundheit"
     }
    ],
    "schlechterListe": [
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 6.06,
+   "durchschnittsrangVor": 6.21,
    "platzVor": 8,
+   "platz": 5
+  },
+  {
+   "code": "AT12",
+   "name": "Niederösterreich",
+   "kurz": "NÖ",
+   "n": 10,
+   "durchschnittsrang": 5.38,
+   "besser": 5,
+   "schlechter": 2,
+   "unveraendert": 1,
+   "erste": 0,
+   "letzte": 0,
+   "besserListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    },
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Lebenserwartung und Gesundheit"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
+    }
+   ],
+   "durchschnittsrangVor": 5.96,
+   "platzVor": 7,
    "platz": 6
   },
   {
    "code": "AT22",
    "name": "Steiermark",
    "kurz": "Stmk.",
-   "n": 14,
-   "durchschnittsrang": 5.64,
+   "n": 10,
+   "durchschnittsrang": 5.63,
    "besser": 4,
    "schlechter": 3,
-   "unveraendert": 5,
-   "erste": 1,
-   "letzte": 2,
+   "unveraendert": 1,
+   "erste": 0,
+   "letzte": 1,
    "besserListe": [
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
     },
     {
-     "id": "schulabbruch",
-     "name": "Frühe Schulabgänger"
-    },
-    {
      "id": "verkehrstote",
      "name": "Verkehrstote"
     },
     {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    },
+    {
      "id": "sterblichkeitBehandelbar",
-     "name": "Vermeidbare Sterblichkeit"
+     "name": "Lebenserwartung und Gesundheit"
     }
    ],
    "schlechterListe": [
     {
-     "id": "armut",
-     "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
-    }
-   ],
-   "durchschnittsrangVor": 5.56,
-   "platzVor": 7,
-   "platz": 7
-  },
-  {
-   "code": "AT11",
-   "name": "Burgenland",
-   "kurz": "Bgld.",
-   "n": 13,
-   "durchschnittsrang": 5.77,
-   "besser": 3,
-   "schlechter": 2,
-   "unveraendert": 5,
-   "erste": 2,
-   "letzte": 2,
-   "besserListe": [
-    {
-     "id": "lebenslangesLernen",
-     "name": "Weiterbildung Erwachsener"
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
     },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
     },
     {
-     "id": "verkehrstote",
-     "name": "Verkehrstote"
+     "id": "schulden",
+     "name": "Schulden"
     }
    ],
-   "schlechterListe": [
-    {
-     "id": "kinderbetreuung",
-     "name": "Kinderbetreuung"
-    },
-    {
-     "id": "sterblichkeitBehandelbar",
-     "name": "Vermeidbare Sterblichkeit"
-    }
-   ],
-   "durchschnittsrangVor": 5.38,
+   "durchschnittsrangVor": 5.61,
    "platzVor": 5,
-   "platz": 8
+   "platz": 7
   },
   {
    "code": "AT13",
    "name": "Wien",
    "kurz": "Wien",
-   "n": 14,
-   "durchschnittsrang": 6.29,
-   "besser": 4,
+   "n": 10,
+   "durchschnittsrang": 6.25,
+   "besser": 2,
    "schlechter": 4,
-   "unveraendert": 4,
-   "erste": 3,
-   "letzte": 7,
+   "unveraendert": 2,
+   "erste": 2,
+   "letzte": 3,
    "besserListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
+     "name": "Arbeitsmarkt"
     },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "schulabbruch",
-     "name": "Frühe Schulabgänger"
     }
    ],
    "schlechterListe": [
@@ -15527,15 +15341,58 @@
      "name": "Verkehrstote"
     },
     {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
     },
     {
-     "id": "sozialhilfe",
-     "name": "Mindestsicherung und Sozialhilfe"
+     "id": "schulden",
+     "name": "Schulden"
     }
    ],
-   "durchschnittsrangVor": 6.17,
+   "durchschnittsrangVor": 5.93,
+   "platzVor": 6,
+   "platz": 8
+  },
+  {
+   "code": "AT11",
+   "name": "Burgenland",
+   "kurz": "Bgld.",
+   "n": 10,
+   "durchschnittsrang": 6.5,
+   "besser": 3,
+   "schlechter": 3,
+   "unveraendert": 2,
+   "erste": 2,
+   "letzte": 3,
+   "besserListe": [
+    {
+     "id": "lebenslangesLernen",
+     "name": "Weiterbildung Erwachsener"
+    },
+    {
+     "id": "armut",
+     "name": "Armut oder soziale Ausgrenzung"
+    },
+    {
+     "id": "verkehrstote",
+     "name": "Verkehrstote"
+    }
+   ],
+   "schlechterListe": [
+    {
+     "id": "budgetsaldo",
+     "name": "Budgetsaldo pro Einwohner"
+    },
+    {
+     "id": "schulden",
+     "name": "Schulden"
+    },
+    {
+     "id": "sterblichkeitBehandelbar",
+     "name": "Lebenserwartung und Gesundheit"
+    }
+   ],
+   "durchschnittsrangVor": 6.67,
    "platzVor": 9,
    "platz": 9
   }
@@ -15561,16 +15418,12 @@
    "koalitionSeit": "März 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 6,
+   "n": 4,
    "zuKurz": false,
-   "besser": 3,
-   "schlechter": 1,
+   "besser": 2,
+   "schlechter": 0,
    "unveraendert": 2,
    "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
@@ -15580,12 +15433,7 @@
      "name": "Verkehrstote"
     }
    ],
-   "schlechterListe": [
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
-    }
-   ]
+   "schlechterListe": []
   },
   {
    "code": "AT13",
@@ -15607,16 +15455,12 @@
    "koalitionSeit": "April 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 6,
+   "n": 4,
    "zuKurz": false,
-   "besser": 2,
-   "schlechter": 4,
+   "besser": 1,
+   "schlechter": 3,
    "unveraendert": 0,
    "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -15624,20 +15468,16 @@
    ],
    "schlechterListe": [
     {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
     },
     {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
      "id": "verkehrstote",
      "name": "Verkehrstote"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -15661,16 +15501,12 @@
    "koalitionSeit": "Oktober 2021",
    "basis": 2021,
    "bis": 2025,
-   "n": 6,
+   "n": 4,
    "zuKurz": false,
-   "besser": 3,
-   "schlechter": 3,
+   "besser": 2,
+   "schlechter": 2,
    "unveraendert": 0,
    "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -15682,16 +15518,12 @@
    ],
    "schlechterListe": [
     {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -15701,16 +15533,12 @@
    "koalitionSeit": "Juni 2023",
    "basis": 2022,
    "bis": 2025,
-   "n": 6,
+   "n": 4,
    "zuKurz": false,
-   "besser": 2,
-   "schlechter": 4,
+   "besser": 1,
+   "schlechter": 3,
    "unveraendert": 0,
    "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -15718,20 +15546,16 @@
    ],
    "schlechterListe": [
     {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
     },
     {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
      "id": "verkehrstote",
      "name": "Verkehrstote"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -15741,16 +15565,12 @@
    "koalitionSeit": "November 2022",
    "basis": 2022,
    "bis": 2025,
-   "n": 6,
+   "n": 4,
    "zuKurz": false,
-   "besser": 2,
-   "schlechter": 4,
+   "besser": 1,
+   "schlechter": 3,
    "unveraendert": 0,
    "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
@@ -15758,20 +15578,16 @@
    ],
    "schlechterListe": [
     {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
     },
     {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
      "id": "verkehrstote",
      "name": "Verkehrstote"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -15797,13 +15613,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 4,
+   "n": 3,
    "zuKurz": false,
    "besser": 0,
    "schlechter": 3,
-   "unveraendert": 1,
+   "unveraendert": 0,
    "besserListe": [],
    "schlechterListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -15811,10 +15631,6 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -15824,13 +15640,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 3,
    "zuKurz": false,
    "besser": 0,
-   "schlechter": 4,
-   "unveraendert": 1,
+   "schlechter": 3,
+   "unveraendert": 0,
    "besserListe": [],
    "schlechterListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -15838,14 +15658,6 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -15855,17 +15667,12 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 3,
    "zuKurz": false,
-   "besser": 1,
-   "schlechter": 3,
+   "besser": 0,
+   "schlechter": 2,
    "unveraendert": 1,
-   "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    }
-   ],
+   "besserListe": [],
    "schlechterListe": [
     {
      "id": "lebenslangesLernen",
@@ -15874,10 +15681,6 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -15887,24 +15690,20 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 3,
    "zuKurz": false,
    "besser": 0,
-   "schlechter": 3,
-   "unveraendert": 2,
+   "schlechter": 2,
+   "unveraendert": 1,
    "besserListe": [],
    "schlechterListe": [
     {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -15914,13 +15713,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 3,
    "zuKurz": false,
    "besser": 0,
-   "schlechter": 4,
-   "unveraendert": 1,
+   "schlechter": 3,
+   "unveraendert": 0,
    "besserListe": [],
    "schlechterListe": [
+    {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -15928,14 +15731,6 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -15945,16 +15740,12 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 3,
    "zuKurz": false,
-   "besser": 2,
-   "schlechter": 3,
+   "besser": 1,
+   "schlechter": 2,
    "unveraendert": 0,
    "besserListe": [
-    {
-     "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    },
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
@@ -15962,16 +15753,12 @@
    ],
    "schlechterListe": [
     {
+     "id": "beschaeftigung",
+     "name": "Arbeitsmarkt"
+    },
+    {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -15981,18 +15768,17 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 3,
    "zuKurz": false,
-   "besser": 1,
-   "schlechter": 4,
+   "besser": 0,
+   "schlechter": 3,
    "unveraendert": 0,
-   "besserListe": [
+   "besserListe": [],
+   "schlechterListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    }
-   ],
-   "schlechterListe": [
+     "name": "Arbeitsmarkt"
+    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
@@ -16000,14 +15786,6 @@
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -16017,29 +15795,20 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 3,
    "zuKurz": false,
-   "besser": 1,
-   "schlechter": 3,
+   "besser": 0,
+   "schlechter": 2,
    "unveraendert": 1,
-   "besserListe": [
+   "besserListe": [],
+   "schlechterListe": [
     {
      "id": "beschaeftigung",
-     "name": "Beschäftigungsquote"
-    }
-   ],
-   "schlechterListe": [
+     "name": "Arbeitsmarkt"
+    },
     {
      "id": "lebenslangesLernen",
      "name": "Weiterbildung Erwachsener"
-    },
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   },
@@ -16049,25 +15818,16 @@
    "koalitionSeit": "März 2025",
    "basis": 2024,
    "bis": 2025,
-   "n": 5,
+   "n": 3,
    "zuKurz": false,
-   "besser": 1,
-   "schlechter": 2,
+   "besser": 0,
+   "schlechter": 1,
    "unveraendert": 2,
-   "besserListe": [
-    {
-     "id": "neet",
-     "name": "Junge Menschen ohne Job und Ausbildung"
-    }
-   ],
+   "besserListe": [],
    "schlechterListe": [
     {
      "id": "armut",
      "name": "Armut oder soziale Ausgrenzung"
-    },
-    {
-     "id": "arbeitslosigkeitAms",
-     "name": "Arbeitslosenquote (AMS)"
     }
    ]
   }
